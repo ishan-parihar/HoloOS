@@ -1,0 +1,223 @@
+{
+  "consolidation_analysis": {
+    "original_count": 90,
+    "target_count": 22,
+    "reduction_ratio": "76%",
+    "strategy": "Keep ONLY abstract/visual metaphors that explain the Half-Updated OS. Remove real-world scenes (couples, markets, beaches, people) — these are user's video footage territory."
+  },
+  "essential_brolls": [
+    {
+      "id": "HOOK_01_WORKSPACE_OPEN",
+      "source": "BROLL_01",
+      "slide": 4,
+      "keep": true,
+      "reason": "BOOKEND: Opening workspace, sets creator context",
+      "timestamp": "0:06-0:08"
+    },
+    {
+      "id": "HOOK_02_EYES_OPEN",
+      "source": "BROLL_01",
+      "slide": 6,
+      "keep": true,
+      "reason": "BOOKEND: Observer eyes, 'seeing what others miss'",
+      "timestamp": "0:10-0:12"
+    },
+    {
+      "id": "HOOK_03_CLOCKWORK_GLASS",
+      "source": "BROLL_01",
+      "slide": 7,
+      "keep": true,
+      "reason": "Metaphor: Seeing the machinery of relationships through frosted glass",
+      "timestamp": "0:12-0:14"
+    },
+    {
+      "id": "TRAD_01_BALANCE_SCALE",
+      "source": "BROLL_02",
+      "slide": 9,
+      "keep": true,
+      "reason": "CLEAR EXCHANGE: Balanced tarazu = old system was fair",
+      "timestamp": "0:38-0:40"
+    },
+    {
+      "id": "DISRUPT_01_SPLIT_SCREEN_50_50",
+      "source": "BROLL_03",
+      "slide": 2,
+      "keep": true,
+      "reason": "CORE CONCEPT: One side evolved (color), one frozen (grayscale)",
+      "timestamp": "0:48-0:50",
+      "consolidation": "REPLACES: BROLL_03 slide 1, BROLL_07 slide 1 (same concept)"
+    },
+    {
+      "id": "DISRUPT_02_WOMAN_MIRROR_DYNAMIC",
+      "source": "BROLL_04",
+      "slide": 8,
+      "keep": true,
+      "reason": "ROLE DYNAMISM: Woman sees multiple versions of herself in mirror",
+      "timestamp": "1:24-1:26"
+    },
+    {
+      "id": "DISRUPT_03_MAN_MIRROR_LOCKED",
+      "source": "BROLL_04",
+      "slide": 9,
+      "keep": true,
+      "reason": "ROLE LOCK: Man sees only ONE version repeated in mirror",
+      "timestamp": "1:26-1:28"
+    },
+    {
+      "id": "DISRUPT_04_SCOREBOARD_FROZEN",
+      "source": "BROLL_04",
+      "slide": 10,
+      "keep": true,
+      "reason": "QUANTIFIED ASYMMETRY: Women's column dynamic, men's column frozen",
+      "timestamp": "1:28-1:30"
+    },
+    {
+      "id": "DISRUPT_05_CAGE_NO_KEY",
+      "source": "BROLL_04",
+      "slide": 11,
+      "keep": true,
+      "reason": "THE LOCK: Man in cage watching women walk free in sunlight",
+      "timestamp": "1:30-1:32"
+    },
+    {
+      "id": "SUCCESS_01_BEACH_WOMAN_HUMAN_BEING",
+      "source": "BROLL_05",
+      "slide": 1,
+      "keep": true,
+      "reason": "BEACH TEST: Woman lounging = Human Being (exist = valuable)",
+      "timestamp": "1:34-1:36"
+    },
+    {
+      "id": "SUCCESS_02_BEACH_MAN_HUMAN_DOING",
+      "source": "BROLL_05",
+      "slide": 2,
+      "keep": true,
+      "reason": "BEACH TEST: Same beach, same pose, but man's inaction = failure",
+      "timestamp": "1:36-1:38"
+    },
+    {
+      "id": "SUCCESS_03_RESIGNATION_RING",
+      "source": "BROLL_05",
+      "slide": 6,
+      "keep": true,
+      "reason": "CORRELATION: Termination letter + removed wedding ring",
+      "timestamp": "1:44-1:46"
+    },
+    {
+      "id": "SUCCESS_04_DATA_GRAPH_SPIKE",
+      "source": "BROLL_05",
+      "slide": 7,
+      "keep": true,
+      "reason": "DATA: Male unemployment = divorce spike. Female = flat line",
+      "timestamp": "1:46-1:48"
+    },
+    {
+      "id": "TAX_01_GAVEL_STRIKE",
+      "source": "BROLL_06",
+      "slide": 1,
+      "keep": true,
+      "reason": "LEGAL: Judgment delivered, the system enforces",
+      "timestamp": "1:56-1:58"
+    },
+    {
+      "id": "TAX_02_SCALES_TILTED",
+      "source": "BROLL_06",
+      "slide": 4,
+      "keep": true,
+      "reason": "ASYMETRY: Duties side heavy, Rights side feather-light",
+      "timestamp": "2:02-2:04"
+    },
+    {
+      "id": "TAX_03_SINKING_SHIP_FARE",
+      "source": "BROLL_06",
+      "slide": 7,
+      "keep": true,
+      "reason": "CAPTAIN TAX: Ship sinking but captain still collecting fare",
+      "timestamp": "2:08-2:10"
+    },
+    {
+      "id": "TAX_04_CALENDAR_FLIPPING",
+      "source": "BROLL_06",
+      "slide": 10,
+      "keep": true,
+      "reason": "LIFETIME: Pages flipping month/year, same payment due forever",
+      "timestamp": "2:14-2:16"
+    },
+    {
+      "id": "META_01_CRACKING_FOUNDATION",
+      "source": "BROLL_07",
+      "slide": 8,
+      "keep": true,
+      "reason": "STRUCTURAL: People arguing on platform cracking beneath them ALL",
+      "timestamp": "2:32-2:34"
+    },
+    {
+      "id": "META_02_CHESS_QUEEN_KING",
+      "source": "BROLL_07",
+      "slide": 7,
+      "keep": true,
+      "reason": "MOVEMENT: Queen free across board, King one square only",
+      "timestamp": "2:30-2:32"
+    },
+    {
+      "id": "META_03_TWO_TREES",
+      "source": "BROLL_07",
+      "slide": 11,
+      "keep": true,
+      "reason": "GROWTH: Same soil/sun, one tree many branches, one single trunk",
+      "timestamp": "2:38-2:40"
+    },
+    {
+      "id": "RES_01_EYES_CLARITY",
+      "source": "BROLL_08",
+      "slide": 5,
+      "keep": true,
+      "reason": "BOOKEND: Same eyes from hook, now brighter with understanding",
+      "timestamp": "2:48-2:50"
+    },
+    {
+      "id": "RES_02_WORKSPACE_LOOP",
+      "source": "BROLL_08",
+      "slide": 10,
+      "keep": true,
+      "reason": "BOOKEND: IDENTICAL to opening, but screen shows 'SYSTEM DECODED'",
+      "timestamp": "2:58-3:00"
+    }
+  ],
+  "removed_redundancies": {
+    "split_screens_consolidated": [
+      "BROLL_03 slide 1 (progress bar 50%)",
+      "BROLL_06 slide 6 (split celebration vs obligation)",
+      "BROLL_07 slide 1 (half-updated OS screen)",
+      "BROLL_07 slide 5 (city duality)"
+    ],
+    "ships_consolidated": [
+      "BROLL_02 slide 1 (captain at helm)",
+      "BROLL_02 slide 12 (handshake sunset transition)"
+    ],
+    "chains_consolidated": [
+      "BROLL_03 slide 11 (broken vs intact chains)"
+    ],
+    "mirrors_consolidated": [
+      "BROLL_08 slide 6 (corridor of mirrors)"
+    ],
+    "real_world_scenes_removed": [
+      "BROLL_01: Couples in market, phone scrolling, silhouettes — USER FOOTAGE",
+      "BROLL_02: Wedding baraat, man returning home, traditional ceremony, hands working — USER FOOTAGE",
+      "BROLL_03: Woman CEO, woman meditating, woman boxing, man cooking judged — USER FOOTAGE",
+      "BROLL_04: Woman motorcycle, woman crying with friends, arm wrestling, man sunset alone — USER FOOTAGE",
+      "BROLL_05: Machine metaphor, flower being — NOT ESSENTIAL",
+      "BROLL_06: Legal documents, wallet emptied, man writing checks — USER FOOTAGE",
+      "BROLL_08: Sunrise, puzzle, code screen, key turning, creator horizon — CAN BE ABSTRACTED OR FILMED"
+    ],
+    "conceptual_duplicates_removed": [
+      "BROLL_03 slide 12 (frozen update screen) — same as split-screen",
+      "BROLL_04 slide 12 (maze entrapment) — similar to cage",
+      "BROLL_05 slide 3 (hands building) — literal, not metaphor",
+      "BROLL_05 slide 4 (machine metaphor) — abstract but redundant",
+      "BROLL_05 slides 8-10 (walking away, empty chair, shattered trophy) — narrative, not essential concept",
+      "BROLL_06 slides 3, 5, 8, 9, 11 (wallet, man writing, handcuffs, doors, scroll) — redundant",
+      "BROLL_07 slides 2, 3, 4, 6, 9, 10 (blueprint, DNA, birds, crossroads, diagram, map) — overlapping metaphors"
+    ]
+  }
+}

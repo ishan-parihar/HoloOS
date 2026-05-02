@@ -1,0 +1,282 @@
+/home/ishanp/Documents/Knowledge-Base/0_DOMAINS/2_Sovereign
+├── 1_HumanOS
+│   ├── 0_storytelling
+│   ├── 1_main_modules
+│   │   ├── 01_loading
+│   │   │   ├── GLOSSARY.md
+│   │   │   ├── INITIALIZATION.md
+│   │   │   ├── OPTIMIZATION.md
+│   │   │   └── WORKBOOK.md
+│   │   ├── 02_archetypical_mind
+│   │   │   ├── GLOSSARY.md
+│   │   │   ├── INITIALIZATION.md
+│   │   │   ├── OPTIMIZATION.md
+│   │   │   ├── PROMPT_AI_Researcher_Comprehensive.md
+│   │   │   ├── VIDEO_Caption_LawOfOne_Community.md
+│   │   │   ├── VIDEO_Caption_Refined.md
+│   │   │   └── WORKBOOK.md
+│   │   ├── 03_epsilon_delta_config
+│   │   │   ├── GLOSSARY.md
+│   │   │   ├── INITIALIZATION.md
+│   │   │   ├── OPTIMIZATION.md
+│   │   │   └── WORKBOOK.md
+│   │   ├── 03_installation_one
+│   │   │   ├── GLOSSARY.md
+│   │   │   ├── INITIALIZATION.md
+│   │   │   ├── OPTIMIZATION.md
+│   │   │   └── WORKBOOK.md
+│   │   ├── 04_installation_two
+│   │   │   ├── GLOSSARY.md
+│   │   │   ├── INITIALIZATION.md
+│   │   │   ├── OPTIMIZATION.md
+│   │   │   └── WORKBOOK.md
+│   │   ├── 04_tau_processing
+│   │   │   ├── DOCUMENTATION_REVIEW_REPORT.md
+│   │   │   ├── GLOSSARY.md
+│   │   │   ├── INITIALIZATION.md
+│   │   │   ├── OPTIMIZATION.md
+│   │   │   ├── PHASE_1_COMPLETION_REPORT.md
+│   │   │   ├── TESTING_VALIDATION_REPORT.md
+│   │   │   └── WORKBOOK.md
+│   │   ├── 05_installation_three
+│   │   │   ├── GLOSSARY.md
+│   │   │   ├── INITIALIZATION.md
+│   │   │   ├── OPTIMIZATION.md
+│   │   │   └── WORKBOOK.md
+│   │   ├── 05_lambda_origin
+│   │   │   ├── GLOSSARY.md
+│   │   │   ├── INITIALIZATION.md
+│   │   │   ├── OPTIMIZATION.md
+│   │   │   └── WORKBOOK.md
+│   │   ├── 06_growing_up_levels
+│   │   │   ├── GLOSSARY.md
+│   │   │   ├── INITIALIZATION.md
+│   │   │   ├── OPTIMIZATION.md
+│   │   │   └── WORKBOOK.md
+│   │   ├── 06_installation_four
+│   │   │   ├── GLOSSARY.md
+│   │   │   ├── INITIALIZATION.md
+│   │   │   ├── OPTIMIZATION.md
+│   │   │   └── WORKBOOK.md
+│   │   ├── 07_growing_up_lines
+│   │   │   ├── GLOSSARY.md
+│   │   │   ├── INITIALIZATION.md
+│   │   │   ├── OPTIMIZATION.md
+│   │   │   └── WORKBOOK.md
+│   │   ├── 07_installation_five
+│   │   │   ├── GLOSSARY.md
+│   │   │   ├── INITIALIZATION.md
+│   │   │   ├── OPTIMIZATION.md
+│   │   │   └── WORKBOOK.md
+│   │   ├── 08a_geometric_principles
+│   │   │   ├── GLOSSARY.md
+│   │   │   ├── INITIALIZATION.md
+│   │   │   ├── OPTIMIZATION.md
+│   │   │   └── WORKBOOK.md
+│   │   ├── 08b_geometric_ratios
+│   │   │   ├── GLOSSARY.md
+│   │   │   ├── INITIALIZATION.md
+│   │   │   ├── OPTIMIZATION.md
+│   │   │   └── WORKBOOK.md
+│   │   ├── 08_waking_up_states
+│   │   │   ├── GLOSSARY.md
+│   │   │   ├── INITIALIZATION.md
+│   │   │   ├── OPTIMIZATION.md
+│   │   │   └── WORKBOOK.md
+│   │   ├── 09a_mind_geometry
+│   │   │   ├── GLOSSARY.md
+│   │   │   ├── INITIALIZATION.md
+│   │   │   ├── OPTIMIZATION.md
+│   │   │   └── WORKBOOK.md
+│   │   ├── 09_geometric_principles_ratios
+│   │   │   ├── GLOSSARY.md
+│   │   │   ├── INITIALIZATION.md
+│   │   │   ├── OPTIMIZATION.md
+│   │   │   └── WORKBOOK.md
+│   │   ├── 10b_body_optimization
+│   │   │   ├── GLOSSARY.md
+│   │   │   ├── INITIALIZATION.md
+│   │   │   ├── OPTIMIZATION.md
+│   │   │   └── WORKBOOK.md
+│   │   ├── 10_three_dimensional_metrics
+│   │   │   ├── GLOSSARY.md
+│   │   │   ├── INITIALIZATION.md
+│   │   │   ├── OPTIMIZATION.md
+│   │   │   └── WORKBOOK.md
+│   │   ├── 11c_spirit_practices
+│   │   │   ├── GLOSSARY.md
+│   │   │   ├── INITIALIZATION.md
+│   │   │   ├── OPTIMIZATION.md
+│   │   │   └── WORKBOOK.md
+│   │   ├── 11_mind_complex_mastery
+│   │   │   ├── GLOSSARY.md
+│   │   │   ├── INITIALIZATION.md
+│   │   │   ├── OPTIMIZATION.md
+│   │   │   ├── PHASE_2_MODULE_11_COMPLETION_REPORT.md
+│   │   │   ├── TASK_2.19_COMPLETION_REPORT.md
+│   │   │   └── WORKBOOK.md
+│   │   ├── 12_body_complex_mastery
+│   │   │   ├── GLOSSARY.md
+│   │   │   ├── INITIALIZATION.md
+│   │   │   ├── OPTIMIZATION.md
+│   │   │   ├── PHASE_2_MODULE_12_COMPLETION_REPORT.md
+│   │   │   └── WORKBOOK.md
+│   │   ├── 12_geometric_coupling
+│   │   │   ├── GLOSSARY.md
+│   │   │   ├── INITIALIZATION.md
+│   │   │   ├── OPTIMIZATION.md
+│   │   │   └── WORKBOOK.md
+│   │   ├── 13_geometric_mastery
+│   │   │   ├── GLOSSARY.md
+│   │   │   ├── INITIALIZATION.md
+│   │   │   ├── OPTIMIZATION.md
+│   │   │   └── WORKBOOK.md
+│   │   ├── 13_spirit_complex_mastery
+│   │   │   ├── GLOSSARY.md
+│   │   │   ├── INITIALIZATION.md
+│   │   │   ├── OPTIMIZATION.md
+│   │   │   ├── TASK_2.15_COMPLETION_REPORT.md
+│   │   │   ├── TASK_2.16_COMPLETION_REPORT.md
+│   │   │   ├── TASK_2.17_COMPLETION_REPORT.md
+│   │   │   ├── TASK_2.18_COMPLETION_REPORT.md
+│   │   │   └── WORKBOOK.md
+│   │   ├── 14_cross_complex_resonance
+│   │   │   ├── GLOSSARY.md
+│   │   │   ├── INITIALIZATION.md
+│   │   │   ├── OPTIMIZATION.md
+│   │   │   ├── PHASE_3_COMPLETION_REPORT.md
+│   │   │   ├── TASK_3.1_COMPLETION_REPORT.md
+│   │   │   ├── TASK_3.2_COMPLETION_REPORT.md
+│   │   │   ├── TASK_3.3_COMPLETION_REPORT.md
+│   │   │   ├── TASK_3.4_COMPLETION_REPORT.md
+│   │   │   ├── TASK_3.5_COMPLETION_REPORT.md
+│   │   │   ├── TASK_3.6_COMPLETION_REPORT.md
+│   │   │   ├── TASK_3.7_COMPLETION_REPORT.md
+│   │   │   ├── TASK_3.8_COMPLETION_REPORT.md
+│   │   │   ├── TASK_3.9_QA_TESTING_DOCUMENTATION_REPORT.md
+│   │   │   └── WORKBOOK.md
+│   │   ├── 15_harvestability_completion
+│   │   │   ├── GLOSSARY.md
+│   │   │   ├── INITIALIZATION.md
+│   │   │   ├── OPTIMIZATION.md
+│   │   │   ├── TASK_4.1_COMPLETION_REPORT.md
+│   │   │   ├── TASK_4.2_COMPLETION_REPORT.md
+│   │   │   ├── TASK_4.3_COMPLETION_REPORT.md
+│   │   │   ├── TASK_4.4_COMPLETION_REPORT.md
+│   │   │   ├── TASK_4.5_COMPLETION_REPORT.md
+│   │   │   ├── TASK_4.6_COMPLETION_REPORT.md
+│   │   │   ├── TASK_4.7_COMPLETION_REPORT.md
+│   │   │   ├── TASK_4.8_QA_TESTING_REPORT.md
+│   │   │   ├── TASK_4.9_DOCUMENTATION_REVIEW_REPORT.md
+│   │   │   └── WORKBOOK.md
+│   │   ├── combine_files.py
+│   │   ├── create_module_files.py
+│   │   └── .ruff_cache
+│   │       ├── 0.12.5
+│   │       │   └── 14550320722000679241
+│   │       ├── CACHEDIR.TAG
+│   │       └── .gitignore
+│   ├── combined_modules
+│   │   ├── 01_loading.md
+│   │   ├── 02_archetypical_mind.md
+│   │   ├── 03_epsilon_delta_config.md
+│   │   ├── 03_installation_one.md
+│   │   ├── 04_installation_two.md
+│   │   ├── 04_tau_processing.md
+│   │   ├── 05_installation_three.md
+│   │   ├── 05_lambda_origin.md
+│   │   ├── 06_growing_up_levels.md
+│   │   ├── 06_installation_four.md
+│   │   ├── 07_growing_up_lines.md
+│   │   ├── 07_installation_five.md
+│   │   ├── 08a_geometric_principles.md
+│   │   ├── 08b_geometric_ratios.md
+│   │   ├── 08_waking_up_states.md
+│   │   ├── 09a_mind_geometry.md
+│   │   ├── 09_geometric_principles_ratios.md
+│   │   ├── 10b_body_optimization.md
+│   │   ├── 10_three_dimensional_metrics.md
+│   │   ├── 11c_spirit_practices.md
+│   │   ├── 11_mind_complex_mastery.md
+│   │   ├── 12_body_complex_mastery.md
+│   │   ├── 12_geometric_coupling.md
+│   │   ├── 13_geometric_mastery.md
+│   │   ├── 13_spirit_complex_mastery.md
+│   │   ├── 14_cross_complex_resonance.md
+│   │   └── 15_harvestability_completion.md
+│   ├── combined_rag_knowledge_base.md
+│   ├── content_creation
+│   │   ├── a3_reports
+│   │   │   └── Position_9_Pattern_22_Choice_A3_Artifact.md
+│   │   ├── captions
+│   │   │   ├── Position_9_Pattern_22_Choice_Captions.md
+│   │   │   └── Position_9_Pattern_22_Choice_Captions_X.md
+│   │   ├── carousel_json
+│   │   │   └── Position_9_Pattern_22_Choice_Carousel.json
+│   │   └── reports
+│   │       └── Position_9_Pattern_22_Choice_Supreme_Breakthrough.md
+│   ├── MODULE_INDEX.md
+│   ├── README.md
+│   ├── reports
+│   │   ├── qa_progressive_revelation.md
+│   │   ├── qa_vocabulary_compliance.md
+│   │   └── week12_progress.md
+│   ├── templates
+│   │   ├── GLOSSARY_TEMPLATE.md
+│   │   ├── INITIALIZATION_TEMPLATE.md
+│   │   ├── OPTIMIZATION_TEMPLATE.md
+│   │   └── WORKBOOK_TEMPLATE.md
+│   ├── user_guides
+│   │   ├── best_practices
+│   │   │   ├── 00_INDEX.md
+│   │   │   ├── 01_VOCABULARY_GUIDE.md
+│   │   │   ├── 02_PROGRESSIVE_REVELATION.md
+│   │   │   └── 03_AGE_ADAPTATIONS.md
+│   │   └── getting_started
+│   │       ├── 00_INDEX.md
+│   │       ├── 01_WHERE_TO_START.md
+│   │       ├── 02_INITIALIZATION_GUIDE.md
+│   │       └── 03_OPTIMIZATION_GUIDE.md
+│   ├── z.docs
+│   │   ├── CLEAN_STATE_SUMMARY.md
+│   │   ├── DUAL_ARCHETYPAL_ANALYSIS.md
+│   │   ├── GEOMETRIC_BLOCKAGE_IDENTIFICATION.md
+│   │   ├── GEOMETRIC_HARMONY_MEASUREMENT.md
+│   │   ├── GEOMETRIC_RATIO_ASSESSMENT.md
+│   │   ├── GEOMETRIC_RESONANCE_TRACKING.md
+│   │   ├── HUMANOS_BODY_COMPLEX_GEOMETRIC_ARCHITECTURE_PROPOSAL.md
+│   │   ├── HUMANOS_DENSITY_VS_GEOMETRIC_GUIDE.md
+│   │   ├── HUMANOS_MIND_COMPLEX_GEOMETRIC_ARCHITECTURE_PROPOSAL.md
+│   │   ├── HUMANOS_SPIRIT_COMPLEX_GEOMETRIC_ARCHITECTURE_PROPOSAL.md
+│   │   ├── PROGRESSIVE_REVELATION_PROTOCOL.md
+│   │   ├── SHADOW_WORK_INTEGRATION_REFACTOR_ROADMAP.md
+│   │   ├── TENSOR_INTEGRATION_PROTOCOL.md
+│   │   └── TOIF_PROTOCOL.md
+│   └── z.pilot_program
+│       └── Rani
+│           ├── convert_to_pdf.py
+│           ├── html_to_pdf.js
+│           ├── html_to_pdf_v4.js
+│           ├── ONTSCHEMA.md
+│           ├── PDF_CONVERSION_SUMMARY.md
+│           ├── rani_presentation_archetypical_mind.html
+│           ├── rani_presentation_guided.html
+│           ├── rani_presentation_guided.pdf
+│           ├── rani_presentation_guided_pdf.html
+│           ├── rani_presentation.html
+│           ├── rani_presentation_loading.html
+│           └── simple_pdf_convert.py
+└── 2_LifeOS
+    ├── 0_storytelling
+    ├── Complete-LifeOS-Architecture-Comprehensive-Specification.md
+    ├── Functional-Holographic-LifeOS-Proposal.md
+    ├── Holographic-LifeOS-Executive-Summary.md
+    ├── Holographic-LifeOS-Hypothesis.md
+    ├── Ideal-LifeOS-Architecture-Proposal.md
+    ├── LifeOS-Architectural-Audit-and-Optimization-Proposal-CORRECTED.md
+    ├── LifeOS-Architectural-Audit-and-Optimization-Proposal.md
+    ├── LifeOS-Architectural-Optimization-Summary.md
+    ├── LifeOS-Architecture-Diagrams.md
+    └── Notion-Projects-Bloat-Analysis.md
+
+49 directories, 231 files

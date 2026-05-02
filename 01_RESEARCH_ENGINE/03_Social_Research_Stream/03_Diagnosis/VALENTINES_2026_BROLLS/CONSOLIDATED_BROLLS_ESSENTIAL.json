@@ -1,0 +1,325 @@
+{
+  "metadata": {
+    "title": "Valentine's 2026 Reel — Essential AI-Generated B-Rolls",
+    "description": "22 core visual metaphors that ONLY AI can generate. All real-world scenes removed (user provides video footage). Focus: abstract concepts that explain the Half-Updated OS.",
+    "total_slides": 22,
+    "timeline": "0:00 - 3:00",
+    "dimensions": "1080x1920",
+    "sections": [
+      "HOOK (3 slides)",
+      "TRADITIONAL SYSTEM (1 slide)",
+      "DISRUPTION (6 slides)",
+      "SUCCESS OBJECT (4 slides)",
+      "CAPTAIN TAX (4 slides)",
+      "META-FRAME (3 slides)",
+      "RESOLUTION (2 slides)"
+    ]
+  },
+  "section_01_hook": {
+    "section_title": "HOOK: Establishing the Observer",
+    "slides": [
+      {
+        "slide_number": 1,
+        "id": "HOOK_01_WORKSPACE_OPEN",
+        "timestamp": "0:06-0:08",
+        "concept": "Opening Establishment",
+        "prompt": "Top-down aerial view of a creator's workspace desk. Open laptop with code visible, scattered papers with handwritten notes, half-empty coffee cup, warm desk lamp casting amber light, 2-3 books stacked. Dark wood desk surface. Warm, intimate lighting. Text overlay: 'AZAADI SIRF EK TARAF GAYI'",
+        "why_essential": "BOOKEND — Opens the narrative. Establishes creator as empire-builder observing from outside Valentine's celebration.",
+        "composition": "Overhead bird's-eye view, warm lamp circle in center, edges fade to darkness",
+        "color_palette": ["#D4A726", "#1A1A2E", "#0D1117"]
+      },
+      {
+        "slide_number": 2,
+        "id": "HOOK_02_EYES_OPEN",
+        "timestamp": "0:10-0:12",
+        "concept": "The Observer Position",
+        "prompt": "Extreme close-up of intelligent, observant eyes — young Indian male. Looking directly at camera with knowing, penetrating expression. Amber-gold light reflects in irises. Rest of face fades into shadow. Cinematic shallow depth of field. Eyes convey someone who SEES what others miss.",
+        "why_essential": "BOOKEND — Returns at resolution with brighter clarity. The 'seer' motif.",
+        "composition": "Eyes centered filling middle third, extreme close-up, amber reflection in irises",
+        "color_palette": ["#D4A726", "#1A1A2E", "#0D1117"]
+      },
+      {
+        "slide_number": 3,
+        "id": "HOOK_03_CLOCKWORK_GLASS",
+        "timestamp": "0:12-0:14",
+        "concept": "Seeing the Machinery",
+        "prompt": "Close-up of intricate clockwork machinery visible through foggy, frosted glass panel. Golden brass gears, cogs, springs turning slowly. Glass creates barrier between viewer and mechanism — you can SEE the system but are usually separated from it. Warm amber backlighting through gears. Macro photography style.",
+        "why_essential": "Metaphor: 'seeing the machinery of relationships' — the system is visible if you look",
+        "composition": "Gears fill frame, frosted glass soft diffusion foreground, amber backlighting glows",
+        "color_palette": ["#D4A726", "#1A1A2E", "#0D1117"]
+      }
+    ]
+  },
+  "section_02_traditional": {
+    "section_title": "TRADITIONAL SYSTEM: The Old Deal",
+    "slides": [
+      {
+        "slide_number": 4,
+        "id": "TRAD_01_BALANCE_SCALE",
+        "timestamp": "0:38-0:40",
+        "concept": "Clear Exchange",
+        "prompt": "Traditional brass balance scale (tarazu) perfectly balanced, equal weights on both sides. Scale hangs against dark background with single beam of amber light from above. Both pans level — exchange is FAIR, system is BALANCED. Antique brass patina, ornate central column. Dramatic single-source lighting. Text overlay: 'EXCHANGE CLEAR THA'",
+        "why_essential": "The 'before' state — old system was FAIR and CLEAR. Necessary contrast to what follows.",
+        "composition": "Balance scale centered, single overhead light, both pans equal height",
+        "color_palette": ["#D4A726", "#1A1A2E", "#0D1117"]
+      }
+    ]
+  },
+  "section_03_disruption": {
+    "section_title": "DISRUPTION: The One-Sided Update",
+    "slides": [
+      {
+        "slide_number": 5,
+        "id": "DISRUPT_01_SPLIT_SCREEN",
+        "timestamp": "0:48-0:50",
+        "concept": "Half-Updated System",
+        "prompt": "Perfectly split vertical composition. LEFT SIDE: vibrant, colorful, dynamic — woman in modern clothing walking confidently through bright modern cityscape with flowing movement and warm colors. RIGHT SIDE: grayscale, static, frozen — man in same pose trapped in black-and-white, motionless world with stark rigid lines. Sharp dividing line between halves. Stark contrast — one evolved, one didn't. Text overlay: 'UPDATE AAYA... SIRF EK SIDE KA'",
+        "why_essential": "CORE CONCEPT of entire reel. The visual thesis.",
+        "composition": "Exact 50/50 vertical split, left color/movement, right grayscale/static, hard dividing line",
+        "color_palette": ["#D4A726 (left)", "#1A1A2E (right)", "#0D1117"]
+      },
+      {
+        "slide_number": 6,
+        "id": "DISRUPT_02_WOMAN_MIRROR",
+        "timestamp": "1:24-1:26",
+        "concept": "Role Dynamism",
+        "prompt": "Woman standing before large mirror in dressing room. Mirror shows MULTIPLE reflections in different roles: one in CEO business suit, another in casual athleisure, another in traditional sari, another in artistic/creative outfit. She stands in front in neutral base outfit, CHOOSING which version to become. Each reflection equally valid. Ornate mirror, well-lit. Text overlay: 'ROLE DYNAMISM ✓'",
+        "why_essential": "Women have OPTIONS — visual proof of freedom to choose",
+        "composition": "Woman center, mirror behind showing 4 different versions, well-lit dressing room",
+        "color_palette": ["#D4A726", "#1A1A2E", "#0D1117"]
+      },
+      {
+        "slide_number": 7,
+        "id": "DISRUPT_03_MAN_MIRROR",
+        "timestamp": "1:26-1:28",
+        "concept": "Role Lock",
+        "prompt": "Man standing before SAME type of ornate mirror. His reflection shows only ONE version — same formal suit, same provider role, repeated in every angle. No variation, no choice. Mirror shows same image slightly distorted/faded in repetition — monotony of one role forever. His expression: resignation. Dimmer lighting than woman's scene. Text overlay: 'ROLE LOCK ✗'",
+        "why_essential": "Men have NO options — visual contrast to woman's scene. The asymmetry made visceral.",
+        "composition": "Man center, mirror behind showing ONE repeated version, dimmer lighting",
+        "color_palette": ["#1A1A2E", "#8B1A1A", "#0D1117"]
+      },
+      {
+        "slide_number": 8,
+        "id": "DISRUPT_04_SCOREBOARD",
+        "timestamp": "1:28-1:30",
+        "concept": "Quantified Asymmetry",
+        "prompt": "Large stadium-style digital scoreboard in dark. Two columns: 'WOMEN' on left, 'MEN' on right. WOMEN's column shows rapidly changing numbers/stats — dynamic, updating, growing. MEN's column shows FROZEN number, no movement, static display. Red 'LOCKED' indicator flashing on men's side. Green 'LIVE' indicator on women's side. Stadium lights illuminate board from below.",
+        "why_essential": "DATA visualization of the asymmetry — makes it quantified, not just felt",
+        "composition": "Scoreboard fills upper 2/3, two columns contrasted, green vs red indicators",
+        "color_palette": ["#D4A726", "#8B1A1A", "#0D1117"]
+      },
+      {
+        "slide_number": 9,
+        "id": "DISRUPT_05_CAGE",
+        "timestamp": "1:30-1:32",
+        "concept": "The Lock Without Key",
+        "prompt": "Heavy iron cage with no key visible, door locked shut. Man sits on simple bench inside, looking out through bars. Through bars, OPEN FIELD visible where women walk freely in sunlight, moving in different directions. Cage in shadow; field in golden light. Man's expression: AWARENESS — he SEES the asymmetry. No visible door on cage. Heavy industrial aesthetic.",
+        "why_essential": "Most visceral metaphor: freedom visible but inaccessible. The system doesn't OFFER a key.",
+        "composition": "Cage foreground dark shadowed, man centered behind bars, sunlit field visible through bars",
+        "color_palette": ["#1A1A2E", "#D4A726", "#0D1117"]
+      }
+    ]
+  },
+  "section_04_success_object": {
+    "section_title": "SUCCESS OBJECT: Human Being vs Doing",
+    "slides": [
+      {
+        "slide_number": 10,
+        "id": "SUCCESS_01_BEACH_WOMAN",
+        "timestamp": "1:34-1:36",
+        "concept": "Human Being",
+        "prompt": "Beautiful Indian woman lounging on tropical beach at golden hour. Lies on beach towel, eyes closed, completely relaxed. Ocean waves softly in background. Palm tree shadows on sand. Doing NOTHING — just existing — image radiates beauty, peace, value. Warm golden light makes skin glow. Text overlay: 'HUMAN BEING — EXIST = VALUABLE'",
+        "why_essential": "BEACH TEST Part 1: Woman's existence IS her value",
+        "composition": "Woman lounging center-lower, ocean/sunset upper, golden hour warm glow",
+        "color_palette": ["#D4A726", "#F0EDE6", "#1A1A2E"]
+      },
+      {
+        "slide_number": 11,
+        "id": "SUCCESS_02_BEACH_MAN",
+        "timestamp": "1:36-1:38",
+        "concept": "Human Doing",
+        "prompt": "EXACT same beach scene — same lighting, same composition — but man lying in identical pose on beach towel. Doing NOTHING, same as woman. But energy completely different. Scene feels uncomfortable, judgmental. Same warm golden light but doesn't redeem him. Same beach, different perception. Text overlay: 'HUMAN DOING — PRODUCE = VALUABLE'",
+        "why_essential": "BEACH TEST Part 2: Same behavior, same setting — but HIS inaction = failure. The deepest cut.",
+        "composition": "IDENTICAL composition to woman's frame, man in same pose, same light but different energy",
+        "color_palette": ["#1A1A2E", "#8B1A1A", "#0D1117"]
+      },
+      {
+        "slide_number": 12,
+        "id": "SUCCESS_03_RESIGNATION_RING",
+        "timestamp": "1:44-1:46",
+        "concept": "Job-Love Correlation",
+        "prompt": "Desk scene: on left, resignation letter or termination notice lies flat, word 'TERMINATED' visible. On right, wedding ring sits next to it, removed from finger. Both on dark wooden desk, lit by single harsh overhead lamp. Correlation is visual: job gone → ring removed → love conditional. Man's hand visible at edge, fingers empty where ring was. Stark, documentary-style lighting. Text overlay: 'NAUKRI GAYI = PYAAR GAYA'",
+        "why_essential": "HARD TRUTH: Love is conditional on provision for men. Visual proof of correlation.",
+        "composition": "Termination letter left, ring right, connected by proximity, harsh overhead light",
+        "color_palette": ["#1A1A2E", "#8B1A1A", "#0D1117"]
+      },
+      {
+        "slide_number": 13,
+        "id": "SUCCESS_04_DATA_GRAPH",
+        "timestamp": "1:46-1:48",
+        "concept": "Statistical Asymmetry",
+        "prompt": "Clean, dramatic data visualization on dark background: graph showing two lines. X-axis 'Male Employment Status' (Employed to Unemployed). One line 'Divorce Risk' spikes sharply upward as employment decreases. Second flat line shows same metric for female employment — stays flat, no correlation. Graph rendered in amber (divorce spike) and gold (flat line) on dark navy. Clean, minimal typography.",
+        "why_essential": "DATA doesn't lie: male unemployment = divorce. Female unemployment = no correlation. The pattern is real.",
+        "composition": "Graph centered, amber spike line dramatic, flat comparison line shows asymmetry",
+        "color_palette": ["#D4A726", "#8B1A1A", "#0D1117"]
+      }
+    ]
+  },
+  "section_05_captain_tax": {
+    "section_title": "CAPTAIN TAX: The Legal Asymmetry",
+    "slides": [
+      {
+        "slide_number": 14,
+        "id": "TAX_01_GAVEL",
+        "timestamp": "1:56-1:58",
+        "concept": "Legal Enforcement",
+        "prompt": "Judge's wooden gavel striking sound block in dramatic slow motion. Dust particles and wood fragments fly from impact point, illuminated by single beam of amber light in otherwise dark courtroom. Gavel mid-strike — moment of impact. Sound block cracks slightly. Extreme close-up, cinematic slow-motion aesthetic. Judgment delivered.",
+        "why_essential": "LEGAL: The system doesn't just suggest — it ENFORCES provider obligation",
+        "composition": "Gavel mid-strike extreme close-up, dust particles flying, amber light beam cuts through darkness",
+        "color_palette": ["#1A1A2E", "#D4A726", "#0D1117"]
+      },
+      {
+        "slide_number": 15,
+        "id": "TAX_02_SCALES_TILTED",
+        "timestamp": "2:02-2:04",
+        "concept": "Rights vs Duties Imbalance",
+        "prompt": "Traditional brass balance scale (scales of justice) dramatically TILTED. One side hangs heavy, weighted down with stones labeled 'DUTIES' and 'OBLIGATIONS'. Other side raised high with feather-light objects labeled 'RIGHTS' and 'FREEDOM'. Imbalance extreme — one side nearly touches base. Scale against dark background, single amber spotlight from above. Text overlay: 'TRADITIONAL DUTY + MODERN RIGHTS = ?'",
+        "why_essential": "VISUAL EQUATION: Women got MODERN rights + kept TRADITIONAL protections. Men got TRADITIONAL duties + no MODERN rights.",
+        "composition": "Tilted scales centered, heavy duties side low, rights side elevated high, dramatic spotlight",
+        "color_palette": ["#D4A726", "#8B1A1A", "#0D1117"]
+      },
+      {
+        "slide_number": 16,
+        "id": "TAX_03_SINKING_SHIP",
+        "timestamp": "2:08-2:10",
+        "concept": "Obligation Beyond Failure",
+        "prompt": "Dramatic scene: wooden ship sinking in stormy waters — deck tilted, waves crashing over sides, mast cracking. But at ticket booth on sinking deck, CAPTAIN still stands collecting fare from line of passengers. Absurd and powerful: ship GOING DOWN but captain STILL obligated to provide. Dark stormy sky, crashing waves, amber lightning. The Captain Tax made literal. Text overlay: 'CHAHE SHIP DOOB JAAYE'",
+        "why_essential": "CAPTAIN TAX: The obligation continues even when the 'ship' (marriage) fails. Lifetime tax.",
+        "composition": "Sinking ship fills frame tilted dramatically, captain at booth collecting, stormy waters and lightning",
+        "color_palette": ["#1A1A2E", "#8B1A1A", "#0D1117"]
+      },
+      {
+        "slide_number": 17,
+        "id": "TAX_04_CALENDAR",
+        "timestamp": "2:14-2:16",
+        "concept": "Lifetime Obligation",
+        "prompt": "Desk calendar with pages rapidly flipping — showing months and years passing in rapid succession. Each page that flies off reveals same recurring payment: 'ALIMONY DUE', 'MAINTENANCE DUE', 'SUPPORT DUE'. Pages never stop — January through December, year after year, same obligation repeated. Calendar on dark desk, pages catching beam of light as flip upward.",
+        "why_essential": "TIME: The Captain Tax is not a one-time payment. It's forever.",
+        "composition": "Calendar centered on desk, pages mid-flip rapid motion, same obligation on each visible page",
+        "color_palette": ["#D4A726", "#8B1A1A", "#0D1117"]
+      }
+    ]
+  },
+  "section_06_meta_frame": {
+    "section_title": "META-FRAME: The System is the Villain",
+    "slides": [
+      {
+        "slide_number": 18,
+        "id": "META_01_CRACKING_FOUNDATION",
+        "timestamp": "2:32-2:34",
+        "concept": "Structural Not Personal",
+        "prompt": "Multiple people (men and women) standing on raised platform, pointing fingers at each other across divide. Blaming, arguing, accusing. But as camera zooms out, platform they ALL stand on is CRACKING — deep fissures running through concrete beneath everyone's feet. Structural failure is UNDER them all, not between them. Crack runs through SYSTEM they all stand on. Dramatic zoom-out composition. Text overlay: 'NA AURATON KI GALTI, NA MARDON KI'",
+        "why_essential": "META-FRAME: It's not women vs men. It's the SYSTEM failing BOTH. The crucial reframe.",
+        "composition": "People arguing center, camera zoomed out to show cracking foundation beneath them all",
+        "color_palette": ["#1A1A2E", "#8B1A1A", "#0D1117"]
+      },
+      {
+        "slide_number": 19,
+        "id": "META_02_CHESS",
+        "timestamp": "2:30-2:32",
+        "concept": "Movement Asymmetry",
+        "prompt": "Chess board from above. QUEEN piece moves freely across entire board — diagonal, straight, any direction, any distance. Movement pattern traced in golden light trails showing she can reach ANY square. KING piece sits nearby with tiny movement pattern traced in dim red — one square at a time, severely limited. Same game, same board — fundamentally different freedom of movement. Dark board, pieces illuminated, trails visible.",
+        "why_essential": "OLD GAME, NEW TRUTH: Chess itself encodes the asymmetry. Queen = freedom. King = trapped.",
+        "composition": "Chess board overhead view, queen's gold trails covering board, king's red trails tiny radius",
+        "color_palette": ["#D4A726", "#8B1A1A", "#0D1117"]
+      },
+      {
+        "slide_number": 20,
+        "id": "META_03_TWO_TREES",
+        "timestamp": "2:38-2:40",
+        "concept": "Same Soil, Different Growth",
+        "prompt": "Two trees growing side by side in same soil, lit by same sunlight. LEFT TREE: lush, wide, MANY branches spreading in all directions — each branch represents different role, different path, different possibility. Leaves golden-green, vibrant. RIGHT TREE: single straight trunk with ONE branch — tall, rigid, strong but LIMITED. No other branches. Leaves darker, fewer. Same soil, same sun, same species — different growth allowed. Cinematic nature photography at golden hour. Text overlay: 'SYSTEM KA DESIGN HAI'",
+        "why_essential": "NATURE METAPHOR: The asymmetry is DESIGNED into the system. Same inputs, different allowed outputs.",
+        "composition": "Two trees side by side centered, left many branches lush, right single trunk rigid, same ground same sky",
+        "color_palette": ["#D4A726", "#1A1A2E", "#0D1117"]
+      }
+    ]
+  },
+  "section_07_resolution": {
+    "section_title": "RESOLUTION: The Loop Completes",
+    "slides": [
+      {
+        "slide_number": 21,
+        "id": "RES_01_EYES_CLARITY",
+        "timestamp": "2:48-2:50",
+        "concept": "Clarity Achieved",
+        "prompt": "Extreme close-up of eyes OPENING slowly — SAME eyes from HOOK_02. But now amber-gold reflection in irises is BRIGHTER, more intense. Eyes opening from blink, and as they open, golden light intensifies. Expression is CLARITY — not anger, not bitterness, but genuine understanding. Fog has lifted. System is visible. Visual callback to opening creates narrative loop.",
+        "why_essential": "BOOKEND: Same eyes from hook, now with UNDERSTANDING. The journey complete.",
+        "composition": "SAME eyes as hook, extreme close-up, amber reflection BRIGHTER, slow open from blink",
+        "color_palette": ["#D4A726", "#1A1A2E", "#0D1117"]
+      },
+      {
+        "slide_number": 22,
+        "id": "RES_02_WORKSPACE_LOOP",
+        "timestamp": "2:58-3:00",
+        "concept": "The Loop Completes",
+        "prompt": "EXACT SAME workspace from HOOK_01 — overhead bird's-eye view of creator's desk. Laptop, books, coffee, warm lamp. But now laptop screen shows completed document titled 'SYSTEM DECODED' in amber text on dark background. Everything else identical — same arrangement, same lighting, same atmosphere. ONLY difference is screen content. He started working; he's STILL working — but now he UNDERSTANDS. Visual loop complete. Text overlay: 'YE CHEEZEIN KOI NAHI BOLEGA. MAIN BOLUNGA.'",
+        "why_essential": "PERFECT LOOP: Beginning and end are the same frame. The story circles back with new meaning.",
+        "composition": "IDENTICAL to hook workspace, same overhead angle, same objects, only laptop screen changed",
+        "color_palette": ["#D4A726", "#1A1A2E", "#0D1117"]
+      }
+    ]
+  },
+  "visual_system": {
+    "mood": "Cinematic, revelatory, emotionally weighted — the truth made visible",
+    "style": "Photorealistic with amber/gold dominant, deep shadows, dramatic single-source lighting",
+    "color_palette": {
+      "primary": "#1A1A2E (Deep Charcoal)",
+      "accent": "#D4A726 (Amber Gold)",
+      "tension": "#8B1A1A (Crimson)",
+      "text": "#F0EDE6 (Off-White)",
+      "background": "#0D1117 (Dark Navy)"
+    },
+    "typography": {
+      "headline_font": "Oswald Bold (700)",
+      "headline_size": "60-100pt",
+      "body_font": "Inter Medium (500)",
+      "body_size": "28-36pt"
+    }
+  },
+  "user_footage_recommendations": {
+    "description": "These scenes should be filmed by user, not AI-generated",
+    "suggested_footage": [
+      {
+        "timestamp": "0:00-0:06",
+        "scene": "Valentine's shop window, couples walking, phone scrolling Instagram",
+        "duration": "6 seconds"
+      },
+      {
+        "timestamp": "0:22-0:38",
+        "scene": "Traditional wedding baraat, man returning home from work, family dinner",
+        "duration": "16 seconds"
+      },
+      {
+        "timestamp": "0:50-1:10",
+        "scene": "Woman as CEO, woman meditating, woman boxing, man alone in park, emotional suppression",
+        "duration": "20 seconds"
+      },
+      {
+        "timestamp": "1:10-1:24",
+        "scene": "Headlines montage, woman on motorcycle, woman with friends, cultural conditioning",
+        "duration": "14 seconds"
+      },
+      {
+        "timestamp": "1:56-2:02",
+        "scene": "Legal documents, wallet emptied, man writing checks",
+        "duration": "6 seconds"
+      },
+      {
+        "timestamp": "2:40-2:58",
+        "scene": "Workspace from different angles, sunrise, puzzle, code screen, creator looking at horizon",
+        "duration": "18 seconds"
+      }
+    ]
+  }
+}
