@@ -3,8 +3,9 @@
 .hive/
 .memsearch/
 
-# Graphify output
-graphify-out/
+# Graphify output — track deliverables (graph.json, GRAPH_REPORT.md, graph.html), ignore intermediates
+graphify-out/cache/
+graphify-out/.graphify_*
 
 # OS files
 .DS_Store
@@ -22,3 +23,4 @@ __pycache__/
 *.pyc
 .venv/
 venv/
+.mempalace-venv/

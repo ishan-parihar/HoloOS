@@ -288,4 +288,69 @@ Transform governance, education, justice, economics, technology, environment, an
 
 ---
 
+---
+
+## Quick Start (for Collaborators)
+
+```bash
+# One-command bootstrap — creates venv, installs tools, configures hooks
+./setup.sh
+
+# Query the knowledge graph
+python3 -c "import json, networkx as nx; g=nx.node_link_graph(json.load(open('graphify-out/graph.json'))); print(g.number_of_nodes(), 'nodes', g.number_of_edges(), 'edges')"
+
+# Semantic search across documents
+.mempalace-venv/bin/mempalace search --wing civilizationos --results 5 "your topic here"
+
+# Interactive graph visualization — open in browser
+open graphify-out/graph.html
+```
+
+See [99_KNOWLEDGE_BASE_INTEGRATION.md](99_KNOWLEDGE_BASE_INTEGRATION.md) for full documentation of the knowledge base tools.
+
+---
+
+## Knowledge Base Tools
+
+CivilizationOS integrates two complementary memory systems:
+
+| System | Type | Strength | Use Case |
+|--------|------|----------|----------|
+| **graphify** | Knowledge Graph (NetworkX) | Structural relationships, community detection | Understanding how concepts connect, finding hidden relationships |
+| **mempalace** | Verbatim AI Memory (ChromaDB) | Exact text retrieval, hybrid semantic search | Finding exact passages, recalling specific facts |
+
+**graphify** builds a knowledge graph from all 288+ markdown files (627 nodes, 690 edges, 85 thematic communities). Outputs live in `graphify-out/`. Rebuild after large document changes via `cd graphify-out && python3 regenerate.py`.
+
+**mempalace** indexes verbatim document content for semantic search. Auto-saves via Claude Code hooks (every 15 exchanges). Search across all indexed documents with:
+
+```bash
+.mempalace-venv/bin/mempalace search --wing civilizationos --results 5 "your query"
+```
+
+## Prerequisites
+
+- **Python 3.10+** (required by chromadb)
+- **git**
+- **pip**
+
+## Setup
+
+```bash
+git clone <repo-url>
+cd CivilizationOS
+./setup.sh
+```
+
+The setup script will:
+1. Create a project-local Python virtual environment (`.mempalace-venv/`)
+2. Install mempalace (for semantic document search)
+3. Install graphify (for knowledge graph generation)
+4. Install Claude Code hooks for automatic memory saving
+5. Initialize the mempalace palace
+
+Environment variables (optional, see `.env.example`):
+- `MEMPALACE_VENV` — override venv path
+- `MEMPAL_PYTHON` — override Python interpreter
+- `MEMPAL_VERBOSE` — set to `true` to see save checkpoints in chat
+
 *CivilizationOS: Where metaphysical principles become societal reality.*
