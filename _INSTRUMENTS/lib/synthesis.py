@@ -13,6 +13,28 @@ from .paths import find_repo_root, QUADRANT_NAMES
 from .holon import Holon, discover_holons, find_holon_by_id, write_meta
 
 
+# ─── Scale ordering for holarchic distance —─────────────────────
+
+SCALE_ORDER = [
+    "S00", "S01", "S02", "S03", "S04",
+    "S10", "S11", "S12", "S13",
+    "S20", "S21", "S22", "S23",
+    "S30", "S31", "S32",
+    "S40", "S41",
+    "S50", "S60", "S70", "S80",
+]
+
+def calculate_holarchic_distance(h1: Holon, h2: Holon) -> int:
+    """Return the ordinal distance between two holons by scale code index.
+    Returns 99 if either scale code is unknown."""
+    try:
+        idx1 = SCALE_ORDER.index(h1.scale_code)
+        idx2 = SCALE_ORDER.index(h2.scale_code)
+        return abs(idx1 - idx2)
+    except (ValueError, AttributeError):
+        return 99
+
+
 # ─── Stub detection ───────────────────────────────────────────
 
 STUB_MARKERS = {"*stub*", "stub — to be developed", "stub", "(not yet written)",
@@ -391,6 +413,12 @@ def resolve_output_paths(holon: Holon, layer: str,
              "description": f"Polarity branch aggregation for {holon.name}"}
         ]
 
+    elif layer == "unified-understanding":
+        return [
+            {"path": rel(hp / "_Synthesis" / "_INTEGRATIVE_UNIFIED_UNDERSTANDING.md"),
+             "description": "Layer 16: Integrative Unified Understanding — tetra-quadrantic scale-coupling summary"}
+        ]
+
     return []
 
 
@@ -525,6 +553,26 @@ def collect_content(holon: Holon, layer: str,
                 lines.append(f"- {h.name} ({h.holon_id}): COG={cog}, Polarity={orientation} (ratio: {ratio})")
         ctx["branch_polarity_states"] = "\n".join(lines) if lines else "(no holons found in branch)"
 
+    elif layer == "unified-understanding":
+        coupled = collect_scale_coupled_context(holon)
+        ctx["parent_context"] = coupled.get("parent_context", "(not resolved)")
+        ctx["constituent_context"] = coupled.get("constituent_context", "(not resolved)")
+        ctx["meta_yaml"] = str(holon.meta)
+        # Collect meta overviews
+        for doc_name in ["_PROFILE.md", "_NARRATIVE.md"]:
+            dp = holon.path / doc_name
+            ctx[doc_name.replace(".", "_").lower()] = (
+                dp.read_text(encoding="utf-8") if dp.exists() and not is_stub(dp)
+                else f"({doc_name} not yet populated)"
+            )
+        # Collect quadrant overviews
+        for q in QUADRANT_NAMES:
+            fp = holon.path / q / "_focal" / "_OVERVIEW.md"
+            ctx[f"{q.lower()}_overview"] = (
+                fp.read_text(encoding="utf-8") if fp.exists() and not is_stub(fp)
+                else f"({q} quadrant not yet synthesized)"
+            )
+
     return ctx
 
 
@@ -578,6 +626,55 @@ def _collect_dir_texts(directory: Path) -> str:
         if not is_stub(f):
             parts.append(f"### {f.stem}\n{f.read_text(encoding='utf-8')}")
     return "\n\n".join(parts) if parts else "(no synthesized content yet)"
+
+
+# ─── Scale-coupling context collectors ────────────────────────
+
+def collect_scale_coupled_context(holon: Holon) -> dict:
+    """Collect parent (LL/LR) context for vertical INHERITANCE
+    and child (UL/UR) profiles for vertical AGGREGATION."""
+    ctx = {
+        "holon_id": holon.holon_id,
+        "holon_name": holon.name,
+        "parent_context": "(No parent context resolved)",
+        "constituent_context": "(No child constituent context resolved)",
+    }
+
+    # ── Vertical INHERITANCE: parent LL/LR ambient context ──
+    parent_id = holon.canonical_parent
+    if parent_id:
+        p_holon = find_holon_by_id(parent_id)
+        if p_holon:
+            p_ll = p_holon.path / "LL" / "_focal" / "_OVERVIEW.md"
+            p_lr = p_holon.path / "LR" / "_focal" / "_OVERVIEW.md"
+            parent_parts = []
+            if p_ll.exists() and not is_stub(p_ll):
+                parent_parts.append(f"[Super-Holon LL — {p_holon.name}]\n{p_ll.read_text(encoding='utf-8')}")
+            if p_lr.exists() and not is_stub(p_lr):
+                parent_parts.append(f"[Super-Holon LR — {p_holon.name}]\n{p_lr.read_text(encoding='utf-8')}")
+            ctx["parent_context"] = "\n\n".join(parent_parts) if parent_parts else (
+                f"(Super-holon {p_holon.name} LL/LR overviews not yet synthesized)"
+            )
+
+    # ── Vertical AGGREGATION: child UL/UR profiles ──
+    constituents = []
+    # Children are discovered via the filesystem (children reference parent via canonical_parent)
+    for h in discover_holons():
+        if h.canonical_parent == holon.holon_id:
+            c_profile = h.path / "_PROFILE.md"
+            c_meta = str(h.meta.get("stage", {}).get("center_of_gravity", []))
+            if c_profile.exists() and not is_stub(c_profile):
+                constituents.append(
+                    f"### {h.name} ({h.holon_id}) — COG: {c_meta}\n{c_profile.read_text(encoding='utf-8')}"
+                )
+            else:
+                constituents.append(
+                    f"### {h.name} ({h.holon_id}) — COG: {c_meta}\n*(profile stub — populate root layer first)*"
+                )
+
+    if constituents:
+        ctx["constituent_context"] = "\n\n".join(constituents)
+    return ctx
 
 
 # ─── Cross-holon content collectors ──────────────────────────
@@ -723,6 +820,74 @@ def collect_stage_slice_content(stage: str, holon_type: str) -> dict:
         "holon_count": len(holons_data),
         "holon_content": "\n\n".join(holons_data) if holons_data else f"(no {holon_type} holons have {stage} content yet)",
     }
+
+
+# ─── Dough-Kneader progressive branchial contraction ──────────
+
+def run_dough_kneader_sweeps(target_id: str, loops: int = 3) -> list[dict]:
+    """Execute progressive branchial contraction sweeps (Dough-Kneader).
+    
+    Each sweep collects files from holons at decreasing holarchic distance
+    thresholds (N±10 → N±5 → N±2), applying the Holographic Lens to
+    filter which files to include at each resolution.
+    
+    Args:
+        target_id: The holon_id of the target holon.
+        loops: 3 = full macro/meso/micro, 2 = macro/micro only.
+    
+    Returns:
+        List of sweep dicts, each with resolution, collected_files, etc.
+    """
+    target_holon = find_holon_by_id(target_id)
+    if not target_holon:
+        return []
+
+    if loops == 3:
+        thresholds = [10, 5, 2]
+        resolutions = ["macro", "meso", "micro"]
+    else:
+        thresholds = [10, 2]
+        resolutions = ["macro", "micro"]
+
+    sweeps = []
+    for i, threshold in enumerate(thresholds):
+        sweep_data = {
+            "resolution": resolutions[i],
+            "resolution_label": f"N±{threshold} ({resolutions[i]})",
+            "target_id": target_id,
+            "total_holons_in_scope": 0,
+            "collected_files": [],
+        }
+        for h in discover_holons():
+            dist = calculate_holarchic_distance(target_holon, h)
+            if dist > threshold:
+                continue
+            sweep_data["total_holons_in_scope"] += 1
+            # Holographic Lens: different file depth per resolution
+            sweep_data["collected_files"].append({
+                "path": str(h.path / "_PROFILE.md"),
+                "reason": f"{resolutions[i]}_profile",
+            })
+            if resolutions[i] in ("meso", "micro"):
+                for q in QUADRANT_NAMES:
+                    sweep_data["collected_files"].append({
+                        "path": str(h.path / q / "_focal" / "_OVERVIEW.md"),
+                        "reason": f"{resolutions[i]}_{q}_overview",
+                    })
+            if resolutions[i] == "micro":
+                for q in QUADRANT_NAMES:
+                    aspects_dir = h.path / q / "_focal" / "_Aspects"
+                    if aspects_dir.exists():
+                        for ad in sorted(aspects_dir.iterdir()):
+                            if ad.is_dir() and not ad.name.startswith("_"):
+                                sweep_data["collected_files"].append({
+                                    "path": str(ad / "_OVERVIEW.md"),
+                                    "reason": f"micro_{q}_{ad.name}_aspect",
+                                })
+        sweep_data["total_files"] = len(sweep_data["collected_files"])
+        sweeps.append(sweep_data)
+
+    return sweeps
 
 
 # ─── Synthesis state tracking ─────────────────────────────────
