@@ -38,15 +38,13 @@ CivilizationOS/
 ├── _OPEN_QUESTIONS.md          Q9: What don't we know?
 ├── _COVERAGE.md                Q10: How well do we know it? (auto)
 │
-├── 1_Collective/
-│   ├── LR_Systems/             Holon's systemic position in larger context
-│   └── LL_Culture/             Holon's relational/cultural position in larger context
-├── 2_Individual/
-│   ├── UR_Behavior/            Holon's observable behavior as a unit
-│   └── UL_Consciousness/       Holon's interior consciousness as a unit
-├── 3_Theaters/                 Cross-quadrant phenomena at this scale
-├── 4_Evidence/                 Raw data: Datasets/Primary/Secondary/AI_Generated/Images
-└── 5_Synthesis/                Cross-cutting integrations
+├── UL/                             Individual Interior (psyche, worldview, shadow)
+├── UR/                             Individual Exterior (observable behavior, habits)
+├── LL/                             Collective Interior (cultural/intersubjective field)
+├── LR/                             Collective Exterior (systemic position, PESTLE)
+├── _Theaters/                      Cross-quadrant phenomena at this scale
+├── _Evidence/                      Raw data: Datasets/Primary/Secondary/AI_Generated/Images
+└── _Synthesis/                     Cross-cutting integrations & dynamic reports
 ```
 
 Each quadrant contains:
@@ -145,7 +143,7 @@ The CLI is your primary interface. The codebase is structured so any AI agent ca
 
 1. **Discover** any holon via `./holos query` or `_MANIFEST.md`
 2. **Understand** any holon via its 10 root synthesis docs
-3. **Trace** any synthesis claim down through `_Aspects/by_Stage/` to evidence in `4_Evidence/`
+3. **Trace** any synthesis claim down through `_Aspects/by_Stage/` to evidence in `_Evidence/`
 4. **Synthesize** across holons via `./holos query` filters
 5. **Add** new holons via `./holos create-holon` with auto-generated anatomy
 6. **Validate** all changes via `./holos validate`

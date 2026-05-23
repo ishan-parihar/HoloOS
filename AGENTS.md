@@ -216,3 +216,215 @@ Each layer feeds the next. The `_Synthesis/_synthesis_prompts/` directory holds 
 - `_INSTRUMENTS/templates/synthesis/`: 15 synthesis prompt templates (01–15)
 - `_INSTRUMENTS/scripts/migrate_v3.py`: v2→v3 migration script (completed)
 - git: never commit unless requested, never force push
+
+---
+
+## AI Agent CLI & R&D Protocol (SOP v1.0)
+
+This section is the authoritative operational protocol for AI agents executing autonomous R&D loops in HoloOS. The CLI (`./holos`) is the **only** sanctioned interface — never navigate or write to the filesystem directly.
+
+---
+
+### Phase 0 — Orientation (run at session start)
+
+```bash
+./holos status                          # System overview: holon count, last audit
+./holos check                           # refresh + validate + audit (0 errors target)
+./holos query --scale S11               # List all civilization-scale holons
+./holos readiness                       # All-holons synthesis readiness dashboard
+```
+
+---
+
+### Phase 1 — Target Selection
+
+```bash
+./holos query --type civilization --stage L5a    # Filter by type + stage
+./holos info H.S11.T01.india                     # Full holon details: CoG, tier, metabolic state
+./holos readiness H.S11.T01.india                # Per-holon synthesis readiness (layer by layer)
+./holos agenda H.S11.T01.india                   # Prioritized research agenda (what to do next)
+./holos agenda H.S11.T01.india --branch          # Recursive agenda for entire branch
+./holos prompts                                  # List ALL pending *.prompt.md across repo
+./holos prompts H.S11.T01.india                  # Filter prompts for a specific holon
+./holos prompts --json                           # Machine-readable prompt list (for pipelines)
+```
+
+**Decision rule**: Start with `./holos readiness` to identify the lowest-coverage holon. Use `./holos agenda` to determine the next layer to synthesize. Use `./holos prompts` to discover pre-generated prompts ready for execution.
+
+---
+
+### Phase 2 — Evidence Ingestion
+
+```bash
+# Single file ingestion
+./holos ingest <path/to/source.pdf> \
+  --holon-id H.S11.T01.india \
+  --quadrant UL \
+  --aspect Significator_Configuration \
+  --ev-type Primary
+
+# Batch ingestion (directory of files)
+./holos ingest-batch \
+  --dir <path/to/sources/> \
+  --holon-id H.S11.T01.india \
+  --ev-type Secondary
+
+# After ingestion, always verify
+./holos readiness H.S11.T01.india
+```
+
+**Evidence types**: `Primary` (original source), `Secondary` (analysis of primary), `AI_Generated` (agent-produced), `Datasets`, `Images`.
+
+---
+
+### Phase 3 — Synthesis (15-Layer Pipeline)
+
+The synthesis pipeline is strictly bottom-up for preliminary layers and top-down for integration layers. **Each layer depends on the layers below it being populated.**
+
+#### Bottom-Up Layers (data → insight)
+
+| Layer | Command | Preliminary Files Required | Output |
+|-------|---------|---------------------------|--------|
+| 1. Stage (by_Stage) | `synthesize --layer stage` | Evidence in `_Evidence/` | `by_Stage/<code>/_SYNTHESIS.md` |
+| 2. Aspect | `synthesize --layer aspect --quadrant UL --aspect Significator_Configuration` | Stage files for aspect | `_Aspects/<name>/_SYNTHESIS.md` |
+| 3. Quadrant | `synthesize --layer quadrant --quadrant UL` | All aspect syntheses in quadrant | `<Q>/_focal/_OVERVIEW.md`, `_STAGE_HEATMAP.md` |
+| 4. Aggregate | `synthesize --layer aggregate --quadrant LR` | All quadrant overviews | `LR/_sub/_Aggregation_Synthesis.md` |
+| 5. Holon | `synthesize --layer holon` | All 4 quadrant syntheses | `_Synthesis/_INTEGRAL_COHERENCE.md`, `_SHADOW_ANALYSIS.md` |
+| 6. Root | `synthesize --layer root` | Holon synthesis complete | `_PROFILE.md`, `_NARRATIVE.md`, `_RELATIONS.md` |
+
+#### Integration Layers (insight → meaning)
+
+| Layer | Command | Preliminary Files Required | Output |
+|-------|---------|---------------------------|--------|
+| 7. Catalyst | `synthesize --layer catalyst` | `metabolic_dynamics` in `_meta.yaml` populated | `_Synthesis/_CATALYST_PROCESSING.md` |
+| 8. Shadow | `synthesize --layer shadow` | UL aspects: Submergent_Knot_Inventory, Emergent_Unconscious_Horizon | `_Synthesis/_SHADOW_ANALYSIS.md` |
+| 9. Drives | `synthesize --layer drives` | Shadow layer complete | `_Synthesis/_DRIVES_INTEGRATION.md` |
+| 10. Great Way | `synthesize --layer great-way` | `evolutionary_dynamics` in `_meta.yaml` populated | `_Synthesis/_GREAT_WAY.md` |
+| 11. Transformation | `synthesize --layer transformation` | Catalyst + Shadow + Great Way complete | `_Synthesis/_TRANSFORMATION_EVENTS.md` |
+| 12. Polarity | `synthesize --layer polarity` | Drives + Transformation complete | Written to `_RESEARCH/investigations/` |
+
+#### Cross-Holon Layers
+
+| Layer | Command | Notes |
+|-------|---------|-------|
+| 13. Compare | `synthesize --layer compare --holon-id H.S11.T01.india --compare-with H.S11.T01.china` | Output in `_Synthesis/Comparisons_Outbound/` |
+| 14. Stage-Slice | `synthesize --layer stage-slice --stage L4 --holon-type civilization` | Output in `_RESEARCH/stage_slices/` |
+| 15. Briefing | `./holos brief H.S11.T01.india` | Exports synthesis chain to `_RESEARCH/briefings/` |
+
+#### Full synthesis command pattern
+
+```bash
+# Basic
+./holos synthesize --holon-id H.S11.T01.india --layer catalyst
+
+# Force (skip readiness check)
+./holos synthesize --holon-id H.S11.T01.india --layer shadow --force
+
+# Auto-confirm readiness warning
+./holos synthesize --holon-id H.S11.T01.india --layer drives --force --yes
+
+# Aspect-specific
+./holos synthesize \
+  --holon-id H.S11.T01.india \
+  --layer aspect \
+  --quadrant UL \
+  --aspect Submergent_Knot_Inventory
+```
+
+---
+
+### Phase 4 — Prompt Execution
+
+Each `./holos synthesize` call generates a `*.prompt.md` file inside the holon's `_Synthesis/_synthesis_prompts/` directory. The file is a **complete, self-contained AI task** including:
+- All context fields drawn from `_meta.yaml`
+- Explicit preliminary files that must be read first
+- Exact output file paths and required YAML frontmatter
+
+**Standard execution loop for an AI agent:**
+
+```
+1. ./holos prompts H.S11.T01.india          ← list pending prompts
+2. Read the *.prompt.md file                 ← understand the task
+3. Read all listed "Preliminary Files"       ← load context
+4. Execute the synthesis task                ← write output files
+5. ./holos readiness H.S11.T01.india        ← verify progress
+6. ./holos check                             ← validate repo health
+7. Repeat from step 1
+```
+
+**Output file conventions (mandatory frontmatter):**
+```yaml
+---
+synthesis_status: ai-draft        # always start here
+generated_by: <template_name>
+generated_at: <ISO timestamp>
+holon_id: <holon_id>
+---
+```
+
+---
+
+### Phase 5 — Validation & Maintenance
+
+```bash
+./holos check                               # Full validation (always run after changes)
+./holos validate-meta <path/_meta.yaml>     # Validate a single meta file
+./holos diff H.S11.T01.india               # Compare current _meta.yaml vs git HEAD
+./holos lint                                # Lint all markdown frontmatter
+./holos upgrade-all                         # Add missing taxonomy aspects to all holons
+```
+
+---
+
+### Autonomous Execution Rules
+
+1. **CLI-only**: Never create directories or files by hand. Always use `./holos create-holon`, `./holos add-aspect`, `./holos ingest`, or `./holos synthesize`.
+2. **Validate first**: Always run `./holos check` at session start and after any batch of changes.
+3. **Readiness gating**: Do not synthesize a layer until its prerequisite layers are populated. Use `./holos readiness` to check.
+4. **Prompts are canonical**: The generated `*.prompt.md` file is the ground truth for what a synthesis task requires. Read it completely before executing.
+5. **Never overwrite evidence**: Evidence files in `_Evidence/` are read-only once ingested. Use `--ev-type AI_Generated` for agent-produced research files.
+6. **Draft first**: All agent-written synthesis files must start with `synthesis_status: ai-draft`. Elevation to `reviewed` or `published` requires human review.
+7. **Interior first**: Prioritize UL and LL quadrant synthesis. The LLM ecosystem already has UR/LR covered; HoloOS's unique value is making the interior legible.
+8. **No git commits**: Never commit to git unless explicitly instructed by the user.
+
+---
+
+### Quick Reference: Command Cheatsheet
+
+```bash
+# ── Discovery ──────────────────────────────────────────────────
+./holos status                              # system overview
+./holos query --scale S11 --type civilization
+./holos info <holon_id>                     # full holon details
+./holos tree                                # holarchical tree
+
+# ── Readiness & Agenda ─────────────────────────────────────────
+./holos readiness                           # all holons dashboard
+./holos readiness <holon_id>               # single holon
+./holos agenda <holon_id>                  # what to do next
+./holos agenda <holon_id> --branch         # recursive branch agenda
+./holos prompts                            # list ALL pending prompts
+./holos prompts <holon_id>                 # filter by holon
+./holos prompts --json                     # machine-readable
+
+# ── Ingestion ──────────────────────────────────────────────────
+./holos ingest <file> --holon-id <id> --quadrant UL --aspect <name>
+./holos ingest-batch --dir <dir> --holon-id <id> --ev-type Primary
+
+# ── Synthesis ──────────────────────────────────────────────────
+./holos synthesize --holon-id <id> --layer <layer>
+./holos synthesize --holon-id <id> --layer aspect --quadrant UL --aspect <name>
+./holos synthesize --layer compare --holon-id <id> --compare-with <id2>
+./holos synthesize --layer stage-slice --stage L4 --holon-type civilization
+
+# ── Validation ─────────────────────────────────────────────────
+./holos check                              # refresh + validate + audit
+./holos validate-meta <path/_meta.yaml>
+./holos diff <holon_id>
+./holos lint
+
+# ── Research Export ────────────────────────────────────────────
+./holos brief <holon_id>
+./holos search "shadow projection"
+```
+
