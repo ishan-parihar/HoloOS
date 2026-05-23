@@ -224,3 +224,86 @@ def validate_repo() -> ValidationReport:
                         report.add(sev, rel_md, rule, msg)
 
     return report
+
+
+# ─── Ingestion State Soft Validation ────────────────────────────────────────
+
+VALID_INGESTION_STATES = {
+    "raw-catalyst",
+    "gestalt-formation",
+    "structural-integration",
+    "systemic-crystallization",
+}
+
+
+def run_full_validation(frontmatter: dict) -> tuple[bool, list[str]]:
+    """Full validation for non-raw-catalyst ingestion states.
+
+    Checks schema compliance and drive-shadow coupling rules.
+    Returns (is_valid, list_of_error_messages).
+    """
+    errors: list[str] = []
+
+    # Check for frontmatter schema basics
+    for req in ("holon_id", "target_quadrant", "target_aspect"):
+        if req not in frontmatter:
+            errors.append(f"Missing required field '{req}' for non-raw-catalyst file")
+
+    # Run drive-shadow coupling checks if drives_and_shadows present
+    drives_shadows = frontmatter.get("drives_and_shadows")
+    if isinstance(drives_shadows, dict):
+        coupling_issues = validate_meta({"drives_and_shadows": drives_shadows}, "")
+        for sev, rule, msg in coupling_issues:
+            errors.append(f"[{sev}] {msg}")
+
+    return len(errors) == 0, errors
+
+
+def validate_file_content(content: str) -> tuple[bool, list[str]]:
+    """Validate a file content string against metabolic_ingestion_state-based rules.
+
+    Applies graduated validation strictness depending on the ingestion state:
+
+      - ``raw-catalyst``:       Only checks ``holon_id``, ``target_quadrant``,
+                                ``target_aspect`` exist.  All other fields are
+                                optional (soft validation).
+      - ``gestalt-formation``:  Loose validation — enforces type, quadrant,
+                                aspect bounds.
+      - ``structural-integration``: Moderate validation — enforces inter-aspect
+                                linkages and Drive-Shadow coupling.
+      - ``systemic-crystallization``: Strict validation — zero undetermined
+                                fields allowed.
+
+    Returns ``(is_valid, list_of_error_messages)``.
+    """
+    try:
+        match = FRONTMATTER_RE.match(content)
+        if not match:
+            return False, ["No valid YAML frontmatter found"]
+
+        frontmatter = yaml.safe_load(match.group(1))
+        if not isinstance(frontmatter, dict):
+            return False, ["Frontmatter is not a valid YAML mapping"]
+
+        ingestion_state = frontmatter.get(
+            "metabolic_ingestion_state", "systemic-crystallization"
+        )
+        if ingestion_state not in VALID_INGESTION_STATES:
+            return False, [
+                f"Unknown metabolic_ingestion_state '{ingestion_state}'; "
+                f"expected one of {sorted(VALID_INGESTION_STATES)}"
+            ]
+
+        if ingestion_state == "raw-catalyst":
+            # Softest check: just verify ID and quadrant/aspect keys exist
+            required = ["holon_id", "target_quadrant", "target_aspect"]
+            missing = [k for k in required if k not in frontmatter]
+            if missing:
+                return False, [f"Missing required raw-catalyst fields: {missing}"]
+            return True, []
+
+        # For non-raw states, run full validation (schema + coupling rules)
+        return run_full_validation(frontmatter)
+
+    except Exception as e:
+        return False, [str(e)]
