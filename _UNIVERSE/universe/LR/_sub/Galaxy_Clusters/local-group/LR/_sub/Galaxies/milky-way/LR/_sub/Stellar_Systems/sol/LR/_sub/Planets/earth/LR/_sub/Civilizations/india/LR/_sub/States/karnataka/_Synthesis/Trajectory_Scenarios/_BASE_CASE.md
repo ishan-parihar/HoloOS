@@ -1,0 +1,3 @@
+# Karnataka — Trajectory BASECASE
+
+*stub*

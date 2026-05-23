@@ -1,0 +1,1 @@
+/home/ishanp/Documents/CivilizationOS/02_CIVILIZATIONS/India/LR_Systems/06_Education/01_Diagnosis/Curriculum_Standardization_Cognitive_Capture.md

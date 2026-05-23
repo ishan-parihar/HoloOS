@@ -1,0 +1,43 @@
+{
+  "total": 68,
+  "by_scale": {
+    "S00": 2,
+    "S01": 1,
+    "S02": 1,
+    "S03": 1,
+    "S60": 6,
+    "S12": 2,
+    "S13": 4,
+    "S11": 5,
+    "S40": 6,
+    "S30": 6,
+    "S50": 3,
+    "S20": 10,
+    "S22": 3,
+    "S70": 11,
+    "S10": 6,
+    "S04": 1
+  },
+  "by_type": {
+    "universe": 1,
+    "galaxy_cluster": 1,
+    "galaxy": 1,
+    "stellar_system": 1,
+    "planet": 1,
+    "theater": 6,
+    "trans_national": 2,
+    "inter_govt_org": 4,
+    "civilization": 5,
+    "person": 6,
+    "organization": 5,
+    "network": 1,
+    "legal_document": 1,
+    "technology": 2,
+    "state": 10,
+    "city": 3,
+    "ideology": 4,
+    "civilization_bloc": 6,
+    "biosphere": 1,
+    "religion": 7
+  }
+}

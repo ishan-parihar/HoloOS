@@ -1,0 +1,3 @@
+# Earth — Noosphere Evidence
+
+*stub*

@@ -1,0 +1,12 @@
+id: xi_jinping
+type: person
+parent: china
+role: General Secretary CPC, President (2012-present)
+stage:
+  center_of_gravity: Blue (collectivist-authoritarian)
+  dominant: Blue (Confucian-Marxist duty, civilizational mission)
+  instrumental: Orange (techno-economic modernization)
+  shadow: Red (purges, control, paranoia)
+archetype: Emperor
+cross_links:
+  - 02_CIVILIZATIONS/China/LL_Culture/01_vMeme_Map/China_Cultural_Stage_Map.md

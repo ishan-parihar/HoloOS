@@ -1,0 +1,663 @@
+"""
+synthesis.py — Content readiness, output path resolution, synthesis state tracking.
+All synthesis logic lives here; cli/holos.py calls these functions.
+"""
+
+from __future__ import annotations
+from pathlib import Path
+from datetime import datetime, timezone, timedelta
+from typing import Optional
+import yaml
+
+from .paths import find_repo_root, QUADRANT_NAMES
+from .holon import Holon, discover_holons, find_holon_by_id, write_meta
+
+
+# ─── Stub detection ───────────────────────────────────────────
+
+STUB_MARKERS = {"*stub*", "stub — to be developed", "stub", "(not yet written)",
+                "(all stages are stubs", "(aspect overviews are stubs", "(no content yet)"}
+
+def is_stub(path: Path) -> bool:
+    """Return True if file is empty or contains only stub markers."""
+    if not path.exists():
+        return True
+    text = path.read_text(encoding="utf-8").strip().lower()
+    if not text:
+        return True
+    # Strip frontmatter
+    if text.startswith("---"):
+        parts = text.split("---", 2)
+        text = parts[2].strip() if len(parts) >= 3 else text
+    # Check if remaining content is just a title + stub marker
+    lines = [l.strip() for l in text.splitlines() if l.strip() and not l.startswith("#")]
+    return not lines or all(any(m in l for m in STUB_MARKERS) for l in lines)
+
+def content_density(path: Path) -> int:
+    """Count non-stub, non-header lines in a file."""
+    if not path.exists() or is_stub(path):
+        return 0
+    text = path.read_text(encoding="utf-8")
+    if text.startswith("---"):
+        parts = text.split("---", 2)
+        text = parts[2] if len(parts) >= 3 else text
+    return sum(1 for l in text.splitlines()
+               if l.strip() and not l.startswith("#") and not l.startswith("*stub"))
+
+
+# ─── Readiness computation ────────────────────────────────────
+
+def compute_readiness(holon: Holon) -> dict:
+    """
+    Compute synthesis readiness at every layer for a holon.
+    Returns a structured dict with per-layer readiness scores.
+    """
+    hp = holon.path
+    result = {
+        "holon_id": holon.holon_id,
+        "name": holon.name,
+        "layers": {},
+        "overall": "not_ready",
+    }
+
+    # ── Stage layer: count non-stub stage files per aspect per quadrant ──
+    stage_data = {}
+    for q in QUADRANT_NAMES:
+        aspects_path = hp / q / "_focal" / "_Aspects"
+        if not aspects_path.exists():
+            continue
+        for aspect_dir in sorted(aspects_path.iterdir()):
+            if not aspect_dir.is_dir() or aspect_dir.name.startswith("_"):
+                continue
+            bystage = aspect_dir / "01_Diagnosis" / "by_Stage"
+            if not bystage.exists():
+                continue
+            stage_dirs = [d for d in bystage.iterdir() if d.is_dir()]
+            populated = sum(1 for d in stage_dirs if not is_stub(d / "_SYNTHESIS.md"))
+            total = len(stage_dirs)
+            key = f"{q}/{aspect_dir.name}"
+            stage_data[key] = {"populated": populated, "total": total,
+                                "pct": round(100 * populated / total) if total else 0}
+
+    total_stage = sum(v["total"] for v in stage_data.values())
+    populated_stage = sum(v["populated"] for v in stage_data.values())
+    result["layers"]["stage"] = {
+        "populated": populated_stage,
+        "total": total_stage,
+        "pct": round(100 * populated_stage / total_stage) if total_stage else 0,
+        "by_aspect": stage_data,
+        "ready": populated_stage > 0,
+    }
+
+    # ── Aspect layer: count non-stub aspect _OVERVIEW.md ──
+    aspect_data = {}
+    for q in QUADRANT_NAMES:
+        aspects_path = hp / q / "_focal" / "_Aspects"
+        if not aspects_path.exists():
+            continue
+        for aspect_dir in sorted(aspects_path.iterdir()):
+            if not aspect_dir.is_dir() or aspect_dir.name.startswith("_"):
+                continue
+            ov = aspect_dir / "_OVERVIEW.md"
+            synthesized = ov.exists() and not is_stub(ov)
+            key = f"{q}/{aspect_dir.name}"
+            aspect_data[key] = {
+                "has_overview": synthesized,
+                "density": content_density(ov),
+            }
+
+    total_aspects = len(aspect_data)
+    synthesized_aspects = sum(1 for v in aspect_data.values() if v["has_overview"])
+    result["layers"]["aspect"] = {
+        "synthesized": synthesized_aspects,
+        "total": total_aspects,
+        "pct": round(100 * synthesized_aspects / total_aspects) if total_aspects else 0,
+        "by_aspect": aspect_data,
+        "ready": synthesized_aspects > 0,
+    }
+
+    # ── Quadrant layer: count non-stub quadrant _focal/_OVERVIEW.md ──
+    quadrant_data = {}
+    for q in QUADRANT_NAMES:
+        ov = hp / q / "_focal" / "_OVERVIEW.md"
+        synthesized = ov.exists() and not is_stub(ov)
+        quadrant_data[q] = {
+            "has_overview": synthesized,
+            "density": content_density(ov),
+        }
+    synthesized_q = sum(1 for v in quadrant_data.values() if v["has_overview"])
+    result["layers"]["quadrant"] = {
+        "synthesized": synthesized_q,
+        "total": 4,
+        "pct": round(100 * synthesized_q / 4),
+        "by_quadrant": quadrant_data,
+        "ready": synthesized_q > 0,
+    }
+
+    # ── Holon layer: _Synthesis/_INTEGRAL_COHERENCE.md ──
+    ic = hp / "_Synthesis" / "_INTEGRAL_COHERENCE.md"
+    sa = hp / "_Synthesis" / "_SHADOW_ANALYSIS.md"
+    result["layers"]["holon"] = {
+        "integral_coherence": not is_stub(ic),
+        "shadow_analysis": not is_stub(sa),
+        "ready": not is_stub(ic),
+        "requires": f"quadrant layer ({synthesized_q}/4 quadrants synthesized)",
+    }
+
+    # ── Root layer: _PROFILE.md, _NARRATIVE.md ──
+    profile = hp / "_PROFILE.md"
+    narrative = hp / "_NARRATIVE.md"
+    result["layers"]["root"] = {
+        "profile_synthesized": not is_stub(profile),
+        "narrative_synthesized": not is_stub(narrative),
+        "ready": not is_stub(ic),  # requires holon layer
+        "requires": "holon layer (integral coherence)",
+    }
+
+    # ── Overall score ──
+    scores = [
+        result["layers"]["stage"]["pct"],
+        result["layers"]["aspect"]["pct"],
+        result["layers"]["quadrant"]["pct"],
+        100 if result["layers"]["holon"]["integral_coherence"] else 0,
+        100 if result["layers"]["root"]["profile_synthesized"] else 0,
+    ]
+    overall_pct = sum(scores) // len(scores)
+    if overall_pct == 0:
+        result["overall"] = "stub"
+    elif overall_pct < 20:
+        result["overall"] = "minimal"
+    elif overall_pct < 50:
+        result["overall"] = "partial"
+    elif overall_pct < 80:
+        result["overall"] = "substantial"
+    else:
+        result["overall"] = "complete"
+    result["overall_pct"] = overall_pct
+
+    return result
+
+
+# ─── Output path resolution ───────────────────────────────────
+
+def resolve_output_paths(holon: Holon, layer: str,
+                         quadrant: str = None, aspect: str = None,
+                         stage: str = None) -> list[dict]:
+    """
+    Return list of {path, description} dicts for what a synthesis layer should write.
+    These are injected into the prompt as ## Output Targets.
+    """
+    hp = holon.path
+    repo = find_repo_root()
+
+    def rel(p): return str(p.relative_to(repo))
+
+    if layer == "stage":
+        stage_path = hp / quadrant / "_focal" / "_Aspects" / aspect / "01_Diagnosis" / "by_Stage"
+        stage_dir = next((d for d in stage_path.iterdir()
+                         if d.is_dir() and d.name.startswith(stage)), None) if stage_path.exists() else None
+        if not stage_dir:
+            return []
+        return [
+            {"path": rel(stage_dir / "_SYNTHESIS.md"),
+             "description": f"Stage synthesis — what {stage} looks like in {aspect}"},
+            {"path": rel(stage_dir / "_PATHOLOGY.md"),
+             "description": f"Pathological expression of {stage} in {aspect}"},
+            {"path": rel(stage_dir / "_HEALTH.md"),
+             "description": f"Healthy expression of {stage} in {aspect}"},
+        ]
+
+    elif layer == "aspect":
+        aspect_path = hp / quadrant / "_focal" / "_Aspects" / aspect
+        return [
+            {"path": rel(aspect_path / "_OVERVIEW.md"),
+             "description": f"Aspect overview — developmental profile of {aspect} in {quadrant}"},
+            {"path": rel(aspect_path / "01_Diagnosis" / "_SYNTHESIS.md"),
+             "description": f"Diagnosis synthesis — cross-stage diagnostic summary for {aspect}"},
+        ]
+
+    elif layer == "quadrant":
+        return [
+            {"path": rel(hp / quadrant / "_focal" / "_OVERVIEW.md"),
+             "description": f"Quadrant focal overview — cross-aspect synthesis for {quadrant}"},
+            {"path": rel(hp / quadrant / "_focal" / "_STAGE_HEATMAP.md"),
+             "description": f"Stage heatmap — which stages are active across {quadrant} aspects (auto-gen table)"},
+        ]
+
+    elif layer == "holon":
+        return [
+            {"path": rel(hp / "_Synthesis" / "_INTEGRAL_COHERENCE.md"),
+             "description": "Integral coherence — cross-quadrant synthesis, tetra-mesh analysis"},
+            {"path": rel(hp / "_Synthesis" / "_SHADOW_ANALYSIS.md"),
+             "description": "Shadow analysis — collective denial, projected enemies, structural violence"},
+        ]
+
+    elif layer == "root":
+        return [
+            {"path": rel(hp / "_PROFILE.md"),
+             "description": "Root profile — developmental identity card, AQAL snapshot, key pathologies"},
+            {"path": rel(hp / "_NARRATIVE.md"),
+             "description": "Narrative arc — developmental story, trajectory scenarios, leverage points"},
+        ]
+
+    elif layer == "compare":
+        return [
+            {"path": rel(hp / "_Synthesis" / "Comparisons_Outbound" /
+                        f"vs_{aspect}_{quadrant or 'all'}.md"),
+             "description": f"Comparative synthesis vs {aspect}"},
+        ]
+
+    elif layer == "aggregate":
+        return [
+            {"path": rel(hp / (quadrant or "LR") / "_sub" / "_Aggregation_Synthesis.md"),
+             "description": f"Aggregation synthesis — patterns across all sub-holons in {quadrant or 'LR'}"},
+        ]
+
+    elif layer == "theater":
+        return [
+            {"path": rel(hp / "_Synthesis" / "_THEATER_SYNTHESIS.md"),
+             "description": "Theater synthesis — cross-manifestation pattern analysis"},
+        ]
+
+    elif layer == "stage-slice":
+        return [
+            {"path": str(find_repo_root() / "_RESEARCH" / "stage_slices" /
+                        f"{stage}_{holon.holon_type}_synthesis.md"),
+             "description": f"Stage-slice synthesis — {stage} across all {holon.holon_type} holons"},
+        ]
+
+    elif layer == "catalyst":
+        return [
+            {"path": rel(hp / "_Synthesis" / "_CATALYST_PROCESSING.md"),
+             "description": f"Catalyst processing analysis for {holon.name}"}
+        ]
+
+    elif layer == "shadow":
+        return [
+            {"path": rel(hp / "_Synthesis" / "_SHADOW_ANALYSIS.md"),
+             "description": f"Shadow analysis for {holon.name}"}
+        ]
+
+    elif layer == "drives":
+        return [
+            {"path": rel(hp / "_Synthesis" / "_DRIVES_INTEGRATION.md"),
+             "description": f"Drives integration analysis for {holon.name}"}
+        ]
+
+    elif layer == "great-way":
+        return [
+            {"path": rel(hp / "_Synthesis" / "_GREAT_WAY.md"),
+             "description": f"Great Way container analysis for {holon.name}"}
+        ]
+
+    elif layer == "transformation":
+        return [
+            {"path": rel(hp / "_Synthesis" / "_TRANSFORMATION_EVENTS.md"),
+             "description": f"Transformation and frame-change analysis for {holon.name}"}
+        ]
+
+    elif layer == "polarity":
+        return [
+            {"path": rel(find_repo_root() / "_RESEARCH" / "investigations" / f"polarity_{holon.slug}_branch.md"),
+             "description": f"Polarity branch aggregation for {holon.name}"}
+        ]
+
+    return []
+
+
+# ─── Content collectors (upgraded from cli helpers) ───────────
+
+def collect_content(holon: Holon, layer: str,
+                    quadrant: str = None, aspect: str = None,
+                    stage: str = None) -> dict:
+    """
+    Collect all relevant content for a synthesis layer.
+    Returns dict of context variables for template substitution.
+    Skips stubs — only includes files with real content.
+    """
+    hp = holon.path
+    ctx = {
+        "holon_name": holon.name,
+        "holon_id": holon.holon_id,
+        "holon_type": holon.holon_type,
+        "stage_cog": str(holon.meta.get("stage", {}).get("center_of_gravity", []) or []),
+    }
+
+    if layer == "stage":
+        ctx["quadrant"] = quadrant
+        ctx["aspect"] = aspect
+        ctx["stage_code"] = stage
+        stage_path = hp / quadrant / "_focal" / "_Aspects" / aspect / "01_Diagnosis" / "by_Stage"
+        stage_dir = next((d for d in stage_path.iterdir()
+                         if d.is_dir() and d.name.startswith(stage)), None) if stage_path.exists() else None
+        ctx["stage_name"] = stage_dir.name if stage_dir else stage
+        ctx["evidence_files"] = _collect_evidence_content(hp, quadrant, aspect)
+
+    elif layer == "aspect":
+        ctx["quadrant"] = quadrant
+        ctx["aspect"] = aspect
+        aspect_path = hp / quadrant / "_focal" / "_Aspects" / aspect
+        ctx["stage_syntheses"] = _collect_stage_syntheses(aspect_path)
+
+    elif layer == "quadrant":
+        from .taxonomy import load_taxonomy
+        tax = load_taxonomy()
+        q_info = tax.get("quadrants", {}).get(quadrant, {})
+        ctx["quadrant"] = quadrant
+        ctx["quadrant_focus"] = q_info.get("focal_focus", "")
+        ctx["aspect_overviews"] = _collect_aspect_overviews(hp / quadrant / "_focal" / "_Aspects")
+
+    elif layer == "holon":
+        for q in QUADRANT_NAMES:
+            fp = hp / q / "_focal" / "_OVERVIEW.md"
+            ctx[f"{q.lower()}_overview"] = (
+                fp.read_text(encoding="utf-8") if fp.exists() and not is_stub(fp)
+                else f"({q} quadrant not yet synthesized)"
+            )
+
+    elif layer == "root":
+        ic = hp / "_Synthesis" / "_INTEGRAL_COHERENCE.md"
+        sa = hp / "_Synthesis" / "_SHADOW_ANALYSIS.md"
+        ts_dir = hp / "_Synthesis" / "Trajectory_Scenarios"
+        ctx["integral_coherence"] = (
+            ic.read_text(encoding="utf-8") if ic.exists() and not is_stub(ic)
+            else "(integral coherence not yet synthesized — run: holos synthesize --layer holon)"
+        )
+        ctx["shadow_analysis"] = (
+            sa.read_text(encoding="utf-8") if sa.exists() and not is_stub(sa)
+            else "(shadow analysis not yet synthesized)"
+        )
+        ctx["trajectory_scenarios"] = _collect_dir_texts(ts_dir)
+
+    elif layer == "catalyst":
+        metabolic = holon.meta.get("metabolic_dynamics", {}) or {}
+        boundary = metabolic.get("contact_boundary", {}) or {}
+        env_inputs = metabolic.get("environmental_inputs", {}) or {}
+        ctx["conscious_will_matrix"] = metabolic.get("conscious_will_matrix", "undetermined")
+        ctx["latent_emergent_potential"] = metabolic.get("latent_emergent_potential", "undetermined")
+        ctx["contact_boundary_permeability"] = boundary.get("permeability_state", "undetermined")
+        ctx["contact_boundary_distortion"] = boundary.get("distortion_mode", "undetermined")
+        ctx["dominant_unfinished_business"] = boundary.get("dominant_unfinished_business", "undetermined")
+        ctx["catalyst_ingestion_rate"] = env_inputs.get("catalyst_ingestion_rate", "undetermined")
+        ctx["processing_quality"] = env_inputs.get("processing_quality", "undetermined")
+        ctx["integration_trajectory"] = env_inputs.get("integration_trajectory", "undetermined")
+
+    elif layer == "shadow":
+        ds = holon.meta.get("drives_and_shadows", {}) or {}
+        shadows = ds.get("shadows", {}) or {}
+        drives = ds.get("drives", {}) or {}
+        ctx["submergent_structural_fractures"] = str(shadows.get("submergent_structural_fractures", []))
+        ctx["emergent_potential_horizon"] = str(shadows.get("emergent_potential_horizon", []))
+        ctx["substitute_transcendence_mechanisms"] = str(shadows.get("substitute_transcendence_mechanisms", []))
+        ctx["actualization_resistance"] = str(shadows.get("actualization_resistance", []))
+        ctx["projection_ecology"] = str(shadows.get("projection_ecology", {}))
+        ctx["quadrant_expressions"] = str(shadows.get("quadrant_expressions", {}))
+        ctx["drives_momentum"] = drives.get("momentum", "undetermined")
+        ctx["drives_inertia"] = drives.get("inertia", "undetermined")
+        ctx["drives_primary_vector"] = drives.get("primary_vector", "undetermined")
+
+    elif layer == "drives":
+        ds = holon.meta.get("drives_and_shadows", {}) or {}
+        ctx["drives"] = str(ds.get("drives", {}))
+        ctx["metabolic_dynamics"] = str(holon.meta.get("metabolic_dynamics", {}))
+
+    elif layer == "great-way":
+        parent_id = holon.canonical_parent
+        parent_ll = "(parent LL quadrant overview not yet synthesized)"
+        parent_lr = "(parent LR quadrant overview not yet synthesized)"
+        if parent_id:
+            p_holon = find_holon_by_id(parent_id)
+            if p_holon:
+                ll_path = p_holon.path / "LL" / "_focal" / "_OVERVIEW.md"
+                lr_path = p_holon.path / "LR" / "_focal" / "_OVERVIEW.md"
+                if ll_path.exists() and not is_stub(ll_path):
+                    parent_ll = ll_path.read_text(encoding="utf-8")
+                if lr_path.exists() and not is_stub(lr_path):
+                    parent_lr = lr_path.read_text(encoding="utf-8")
+        ctx["parent_ll_overview"] = parent_ll
+        ctx["parent_lr_overview"] = parent_lr
+
+    elif layer == "transformation":
+        ev_dyn = holon.meta.get("evolutionary_dynamics", {}) or {}
+        ctx["persistent_self_pattern"] = str(ev_dyn.get("persistent_self_pattern", {}))
+        ctx["structural_frame_change_status"] = str(ev_dyn.get("structural_frame_change_status", {}))
+        ctx["teleological_polarity"] = str(ev_dyn.get("teleological_polarity", {}))
+        ctx["epistemological_veil_status"] = ev_dyn.get("epistemological_veil_status", "undetermined")
+
+    elif layer == "polarity":
+        lines = []
+        for h in discover_holons():
+            if h.path == holon.path or h.path.is_relative_to(holon.path):
+                h_ev = h.meta.get("evolutionary_dynamics", {}) or {}
+                h_pol = h_ev.get("teleological_polarity", {}) or {}
+                orientation = h_pol.get("dominant_orientation", "undetermined")
+                ratio = h_pol.get("crystallization_ratio", 0.0)
+                cog = str(h.meta.get("stage", {}).get("center_of_gravity", []))
+                lines.append(f"- {h.name} ({h.holon_id}): COG={cog}, Polarity={orientation} (ratio: {ratio})")
+        ctx["branch_polarity_states"] = "\n".join(lines) if lines else "(no holons found in branch)"
+
+    return ctx
+
+
+def _collect_evidence_content(holon_path: Path, quadrant: str, aspect: str) -> str:
+    ev_dir = holon_path / "_Evidence"
+    pointer_file = holon_path / quadrant / "_focal" / "_Aspects" / aspect / "_evidence_pointers.md"
+    files = []
+    if ev_dir.exists():
+        for sub in ev_dir.iterdir():
+            if sub.is_dir():
+                files.extend(f"[{sub.name}] {f.name}" for f in sub.iterdir() if f.is_file())
+    if pointer_file.exists() and not is_stub(pointer_file):
+        files.append(f"\n[Evidence Pointers]\n{pointer_file.read_text(encoding='utf-8')}")
+    return "\n".join(f"- {f}" for f in files) if files else "(no evidence files ingested yet)"
+
+
+def _collect_stage_syntheses(aspect_path: Path) -> str:
+    bystage = aspect_path / "01_Diagnosis" / "by_Stage"
+    if not bystage.exists():
+        return "(no stage analyses yet)"
+    parts = []
+    for stage_dir in sorted(bystage.iterdir()):
+        if not stage_dir.is_dir():
+            continue
+        syn = stage_dir / "_SYNTHESIS.md"
+        if not is_stub(syn):
+            parts.append(f"### {stage_dir.name}\n{syn.read_text(encoding='utf-8')}")
+    return "\n\n".join(parts) if parts else "(all stage analyses are stubs — populate stage layer first)"
+
+
+def _collect_aspect_overviews(aspects_path: Path) -> str:
+    if not aspects_path.exists():
+        return "(no aspects found)"
+    parts = []
+    for aspect_dir in sorted(aspects_path.iterdir()):
+        if not aspect_dir.is_dir() or aspect_dir.name.startswith("_"):
+            continue
+        ov = aspect_dir / "_OVERVIEW.md"
+        if not is_stub(ov):
+            parts.append(f"### {aspect_dir.name}\n{ov.read_text(encoding='utf-8')}")
+        else:
+            parts.append(f"### {aspect_dir.name}\n*(stub — aspect not yet synthesized)*")
+    return "\n\n".join(parts) if parts else "(all aspect overviews are stubs)"
+
+
+def _collect_dir_texts(directory: Path) -> str:
+    if not directory.exists():
+        return "(directory not found)"
+    parts = []
+    for f in sorted(directory.glob("*.md")):
+        if not is_stub(f):
+            parts.append(f"### {f.stem}\n{f.read_text(encoding='utf-8')}")
+    return "\n\n".join(parts) if parts else "(no synthesized content yet)"
+
+
+# ─── Cross-holon content collectors ──────────────────────────
+
+def collect_compare_content(h1: Holon, h2: Holon,
+                             quadrant: str = None, aspect: str = None) -> dict:
+    """Collect content for a comparative synthesis between two holons."""
+    from .taxonomy import load_taxonomy
+    tax = load_taxonomy()
+
+    def get_quadrant_overview(h, q):
+        fp = h.path / q / "_focal" / "_OVERVIEW.md"
+        return fp.read_text(encoding="utf-8") if fp.exists() and not is_stub(fp) else f"({q} not synthesized)"
+
+    def get_aspect_overview(h, q, a):
+        fp = h.path / q / "_focal" / "_Aspects" / a / "_OVERVIEW.md"
+        return fp.read_text(encoding="utf-8") if fp.exists() and not is_stub(fp) else f"({a} not synthesized)"
+
+    ctx = {
+        "holon1_name": h1.name, "holon1_id": h1.holon_id,
+        "holon1_type": h1.holon_type,
+        "holon1_stage_cog": str(h1.meta.get("stage", {}).get("center_of_gravity", [])),
+        "holon2_name": h2.name, "holon2_id": h2.holon_id,
+        "holon2_type": h2.holon_type,
+        "holon2_stage_cog": str(h2.meta.get("stage", {}).get("center_of_gravity", [])),
+    }
+
+    if aspect and quadrant:
+        ctx["comparison_scope"] = f"{quadrant}/{aspect}"
+        ctx["holon1_content"] = get_aspect_overview(h1, quadrant, aspect)
+        ctx["holon2_content"] = get_aspect_overview(h2, quadrant, aspect)
+    elif quadrant:
+        ctx["comparison_scope"] = quadrant
+        ctx["holon1_content"] = get_quadrant_overview(h1, quadrant)
+        ctx["holon2_content"] = get_quadrant_overview(h2, quadrant)
+    else:
+        ctx["comparison_scope"] = "integral"
+        ic1 = h1.path / "_Synthesis" / "_INTEGRAL_COHERENCE.md"
+        ic2 = h2.path / "_Synthesis" / "_INTEGRAL_COHERENCE.md"
+        ctx["holon1_content"] = ic1.read_text(encoding="utf-8") if ic1.exists() and not is_stub(ic1) else "(not synthesized)"
+        ctx["holon2_content"] = ic2.read_text(encoding="utf-8") if ic2.exists() and not is_stub(ic2) else "(not synthesized)"
+
+    return ctx
+
+
+def collect_aggregate_content(parent: Holon, quadrant: str) -> dict:
+    """Collect sub-holon content for aggregation synthesis."""
+    sub_dir = parent.path / quadrant / "_sub"
+    sub_holons = []
+    if sub_dir.exists():
+        for type_dir in sub_dir.iterdir():
+            if not type_dir.is_dir() or type_dir.name.startswith("_"):
+                continue
+            for holon_dir in type_dir.iterdir():
+                if not holon_dir.is_dir():
+                    continue
+                meta_path = holon_dir / "_meta.yaml"
+                if not meta_path.exists():
+                    continue
+                ov = holon_dir / quadrant / "_focal" / "_OVERVIEW.md"
+                profile = holon_dir / "_PROFILE.md"
+                content = ""
+                if not is_stub(ov):
+                    content = ov.read_text(encoding="utf-8")
+                elif not is_stub(profile):
+                    content = profile.read_text(encoding="utf-8")
+                if content:
+                    sub_holons.append(f"### {holon_dir.name}\n{content}")
+
+    return {
+        "holon_name": parent.name,
+        "holon_id": parent.holon_id,
+        "holon_type": parent.holon_type,
+        "quadrant": quadrant,
+        "sub_holon_count": len(sub_holons),
+        "sub_holon_content": "\n\n".join(sub_holons) if sub_holons else "(no sub-holons synthesized yet)",
+    }
+
+
+def collect_theater_content(canonical: Holon) -> dict:
+    """Collect all manifestation holons for a theater synthesis."""
+    manifestations = []
+    for h in discover_holons():
+        mani = h.meta.get("relations", {}).get("manifestation", {})
+        if mani.get("is_manifestation_of") == canonical.holon_id:
+            profile = h.path / "_PROFILE.md"
+            content = profile.read_text(encoding="utf-8") if not is_stub(profile) else "(stub)"
+            manifestations.append({
+                "holon_id": h.holon_id,
+                "name": h.name,
+                "parent": h.canonical_parent,
+                "content": content,
+            })
+
+    return {
+        "theater_name": canonical.name,
+        "theater_id": canonical.holon_id,
+        "canonical_profile": (canonical.path / "_PROFILE.md").read_text(encoding="utf-8")
+            if not is_stub(canonical.path / "_PROFILE.md") else "(canonical theater not yet profiled)",
+        "manifestation_count": len(manifestations),
+        "manifestations": "\n\n".join(
+            f"### {m['name']} ({m['holon_id']})\n{m['content']}"
+            for m in manifestations
+        ) if manifestations else "(no manifestations linked yet — use: holos theater-link)",
+    }
+
+
+def collect_stage_slice_content(stage: str, holon_type: str) -> dict:
+    """Collect all holons of a type and their stage-specific content."""
+    from .taxonomy import stage_codes as get_stage_codes
+    sc = get_stage_codes()
+    stage_name = sc.get(stage, {}).get("name", stage)
+
+    holons_data = []
+    for h in discover_holons():
+        if h.holon_type != holon_type:
+            continue
+        # Collect any stage-specific content across all quadrants
+        stage_content = []
+        for q in QUADRANT_NAMES:
+            aspects_path = h.path / q / "_focal" / "_Aspects"
+            if not aspects_path.exists():
+                continue
+            for aspect_dir in aspects_path.iterdir():
+                if not aspect_dir.is_dir() or aspect_dir.name.startswith("_"):
+                    continue
+                bystage = aspect_dir / "01_Diagnosis" / "by_Stage"
+                if not bystage.exists():
+                    continue
+                stage_dir = next((d for d in bystage.iterdir()
+                                 if d.is_dir() and d.name.startswith(stage)), None)
+                if stage_dir:
+                    syn = stage_dir / "_SYNTHESIS.md"
+                    if not is_stub(syn):
+                        stage_content.append(f"**{q}/{aspect_dir.name}**: {syn.read_text(encoding='utf-8')[:500]}...")
+        if stage_content:
+            holons_data.append(f"### {h.name} ({h.holon_id})\n" + "\n".join(stage_content))
+
+    return {
+        "stage_code": stage,
+        "stage_name": stage_name,
+        "holon_type": holon_type,
+        "holon_count": len(holons_data),
+        "holon_content": "\n\n".join(holons_data) if holons_data else f"(no {holon_type} holons have {stage} content yet)",
+    }
+
+
+# ─── Synthesis state tracking ─────────────────────────────────
+
+def _now_ist() -> str:
+    ist = timezone(timedelta(hours=5, minutes=30))
+    return datetime.now(ist).strftime("%Y-%m-%dT%H:%M:%S%z")
+
+
+def update_synthesis_state(holon: Holon, layer: str,
+                           confidence: str = "ai-draft") -> None:
+    """Update _meta.yaml synthesis tracking after a synthesis runs."""
+    m = dict(holon.meta)
+    syn = m.setdefault("synthesis", {})
+    last = syn.setdefault("last_synthesized", {})
+    last[layer] = _now_ist()
+    conf = syn.setdefault("synthesis_confidence", {})
+    conf[layer] = confidence
+    write_meta(holon.path, m)
+
+
+def get_synthesis_state(holon: Holon) -> dict:
+    """Return synthesis state from _meta.yaml."""
+    return holon.meta.get("synthesis", {
+        "last_synthesized": {},
+        "synthesis_confidence": {},
+    })

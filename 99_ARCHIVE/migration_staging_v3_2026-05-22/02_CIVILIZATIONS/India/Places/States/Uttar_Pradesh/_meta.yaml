@@ -1,0 +1,10 @@
+id: uttar_pradesh
+type: state
+parent: india
+population: 231_million
+stage:
+  center_of_gravity: Purple-Blue
+  dominant: Purple (caste, feudal loyalty)
+  ascending: Blue (Hindutva consolidation under Yogi)
+  shadow: Red (communal violence, lawlessness)
+key_cities: [Lucknow, Varanasi, Agra, Prayagraj]

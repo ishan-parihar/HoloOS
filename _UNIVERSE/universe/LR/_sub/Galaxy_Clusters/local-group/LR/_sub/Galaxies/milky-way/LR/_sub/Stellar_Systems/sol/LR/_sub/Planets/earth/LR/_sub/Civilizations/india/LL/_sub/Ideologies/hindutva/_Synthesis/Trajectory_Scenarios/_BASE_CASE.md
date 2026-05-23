@@ -1,0 +1,3 @@
+# Hindutva — Trajectory BASECASE
+
+*stub*

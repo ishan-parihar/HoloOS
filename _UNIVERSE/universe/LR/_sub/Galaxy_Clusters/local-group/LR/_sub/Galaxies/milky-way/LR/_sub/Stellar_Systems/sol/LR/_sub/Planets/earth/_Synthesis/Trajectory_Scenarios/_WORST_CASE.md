@@ -1,0 +1,3 @@
+# Earth — Trajectory WORSTCASE
+
+*stub*

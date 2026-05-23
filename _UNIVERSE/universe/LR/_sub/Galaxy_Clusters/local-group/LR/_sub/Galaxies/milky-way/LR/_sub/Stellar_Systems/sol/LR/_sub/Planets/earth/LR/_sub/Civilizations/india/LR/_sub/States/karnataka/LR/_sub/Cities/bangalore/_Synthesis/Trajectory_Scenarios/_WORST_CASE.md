@@ -1,0 +1,3 @@
+# Bangalore — Trajectory WORSTCASE
+
+*stub*

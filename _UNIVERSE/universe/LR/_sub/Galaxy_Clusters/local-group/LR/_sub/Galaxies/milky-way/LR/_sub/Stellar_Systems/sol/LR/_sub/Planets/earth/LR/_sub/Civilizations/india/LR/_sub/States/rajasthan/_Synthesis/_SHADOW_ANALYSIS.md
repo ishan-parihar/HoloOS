@@ -1,0 +1,3 @@
+# Rajasthan — Shadow Analysis
+
+*stub*

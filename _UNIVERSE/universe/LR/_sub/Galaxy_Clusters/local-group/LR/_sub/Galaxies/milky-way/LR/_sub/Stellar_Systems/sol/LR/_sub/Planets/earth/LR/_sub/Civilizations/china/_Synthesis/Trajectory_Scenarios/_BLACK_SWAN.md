@@ -1,0 +1,3 @@
+# China — Trajectory BLACKSWAN
+
+*stub*

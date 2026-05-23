@@ -1,0 +1,13 @@
+id: aadhaar
+type: thing
+subtype: digital_infrastructure
+parent: india
+year: 2009
+stage:
+  design_stage: Orange (efficiency, identification, service delivery)
+  shadow: Red-Blue (surveillance potential, exclusion of marginalized)
+  tension: Orange efficiency vs. privacy rights
+significance: World's largest biometric ID system — Orange achievement with Red shadow
+cross_links:
+  - 02_CIVILIZATIONS/India/LR_Systems/03_Technology/
+  - 02_CIVILIZATIONS/India/LR_Systems/04_Justice/

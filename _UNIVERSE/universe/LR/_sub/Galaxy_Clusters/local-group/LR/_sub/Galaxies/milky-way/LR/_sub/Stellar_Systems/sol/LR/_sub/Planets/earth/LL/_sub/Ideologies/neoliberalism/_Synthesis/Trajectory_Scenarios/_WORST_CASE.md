@@ -1,0 +1,3 @@
+# Neoliberalism — Trajectory WORSTCASE
+
+*stub*

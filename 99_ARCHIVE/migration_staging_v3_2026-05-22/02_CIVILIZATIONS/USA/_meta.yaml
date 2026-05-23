@@ -1,0 +1,15 @@
+id: usa
+type: civilization
+parent: anglo_sphere
+stage:
+  center_of_gravity: Orange-Green
+  dominant: Orange (fragmenting)
+  ascending: Green
+  shadow: Red-Blue regression
+archetype: Hero/Rebel
+trajectory: vMeme fragmentation — no shared center
+children:
+  - type: states
+  - type: organizations
+  - type: people
+  - type: things

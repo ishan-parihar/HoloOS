@@ -24,3 +24,23 @@ __pycache__/
 .venv/
 venv/
 .mempalace-venv/
+
+# Legacy schema backups
+*.schema.json.legacy
+
+# Synthesis prompt scratch files (agent-generated, not research artifacts)
+# Note: Keep prompt files tracked so AI agents can use them
+# _Synthesis/_synthesis_prompts/
+
+# Instrument test fixtures (temp outputs)
+_INSTRUMENTS/tests/tmp/
+_INSTRUMENTS/tests/*.tmp
+
+# Editor / IDE
+.vscode/
+.idea/
+*.swp
+*~
+
+# Logs
+*.log

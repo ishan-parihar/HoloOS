@@ -1,0 +1,3 @@
+# Bangalore — Open Questions
+
+*stub*

@@ -1,0 +1,3 @@
+# Bangalore — Shadow Analysis
+
+*stub*

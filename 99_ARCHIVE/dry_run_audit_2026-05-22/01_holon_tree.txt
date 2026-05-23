@@ -1,0 +1,68 @@
+[36mH.S00.T20.universe[0m — Universe
+  [36mH.S00.T20.local-group[0m — Local Group
+    [36mH.S01.T20.milky-way[0m — Milky Way
+      [36mH.S02.T20.sol[0m — Sol
+        [36mH.S03.T12.earth[0m — Earth
+          [36mH.S04.T09.biosphere[0m — Earth Biosphere
+          [36mH.S10.T05.african-civilizations[0m — African Civilizations
+          [36mH.S10.T05.anglo-sphere[0m — Anglo Sphere
+          [36mH.S10.T05.indic-sphere[0m — Indic Sphere
+          [36mH.S10.T05.islamic-world[0m — Islamic World
+          [36mH.S10.T05.latin-world[0m — Latin World
+          [36mH.S10.T05.sino-sphere[0m — Sino Sphere
+          [36mH.S11.T01.china[0m — China
+            [36mH.S30.T01.ccp[0m — Chinese Communist Party
+            [36mH.S40.T13.xi-jinping[0m — Xi Jinping
+          [36mH.S11.T01.eu[0m — European Union
+          [36mH.S11.T01.india[0m — India
+            [36mH.S20.T12.bihar[0m — Bihar
+            [36mH.S20.T12.delhi[0m — Delhi
+              [36mH.S22.T12.new-delhi[0m — New Delhi
+            [36mH.S20.T12.gujarat[0m — Gujarat
+            [36mH.S20.T12.karnataka[0m — Karnataka
+              [36mH.S22.T12.bangalore[0m — Bangalore
+            [36mH.S20.T12.kerala[0m — Kerala
+            [36mH.S20.T12.maharashtra[0m — Maharashtra
+              [36mH.S22.T12.mumbai[0m — Mumbai
+            [36mH.S20.T12.rajasthan[0m — Rajasthan
+            [36mH.S20.T12.tamil-nadu[0m — Tamil Nadu
+            [36mH.S20.T12.uttar-pradesh[0m — Uttar Pradesh
+            [36mH.S20.T12.west-bengal[0m — West Bengal
+            [36mH.S30.T01.bjp[0m — Bharatiya Janata Party
+            [36mH.S30.T01.inc[0m — Indian National Congress
+            [36mH.S30.T02.tata-group[0m — Tata Group
+            [36mH.S30.T03.rss[0m — Rashtriya Swayamsevak Sangh
+            [36mH.S40.T13.ambedkar[0m — B.R. Ambedkar
+            [36mH.S40.T13.modi[0m — Narendra Modi
+            [36mH.S40.T13.rahul-gandhi[0m — Rahul Gandhi
+            [36mH.S50.T07.aadhaar[0m — Aadhaar
+            [36mH.S50.T07.upi[0m — UPI Architecture
+            [36mH.S50.T08.constitution-of-india[0m — Constitution of India
+            [36mH.S70.T04.hindutva[0m — Hindutva
+          [36mH.S11.T01.russia[0m — Russia
+            [36mH.S40.T13.putin[0m — Vladimir Putin
+          [36mH.S11.T01.usa[0m — United States of America
+            [36mH.S30.T17.epstein-network[0m — Epstein Network
+            [36mH.S40.T13.trump[0m — Donald Trump
+          [36mH.S12.T02.global-capital[0m — Global Capital
+          [36mH.S12.T07.internet[0m — Internet
+          [36mH.S13.T01.brics[0m — BRICS+
+          [36mH.S13.T01.un[0m — United Nations
+          [36mH.S13.T01.wto[0m — World Trade Organization
+          [36mH.S13.T02.imf[0m — International Monetary Fund
+          [36mH.S60.T16.ai-disruption[0m — AI Disruption
+          [36mH.S60.T16.climate-crisis[0m — Climate Crisis
+          [36mH.S60.T16.demographic-transition[0m — Demographic Transition
+          [36mH.S60.T16.gender-dynamics[0m — Gender Dynamics
+          [36mH.S60.T16.institutional-decay[0m — Institutional Decay
+          [36mH.S60.T16.theological-conflict[0m — Theological Conflict
+          [36mH.S70.T03.buddhism[0m — Buddhism
+          [36mH.S70.T03.christianity[0m — Christianity
+          [36mH.S70.T03.confucianism[0m — Confucianism
+          [36mH.S70.T03.hinduism[0m — Hinduism
+          [36mH.S70.T03.islam[0m — Islam
+          [36mH.S70.T03.judaism[0m — Judaism
+          [36mH.S70.T03.sikhism[0m — Sikhism
+          [36mH.S70.T04.liberalism[0m — Liberalism
+          [36mH.S70.T04.marxism[0m — Marxism
+          [36mH.S70.T04.neoliberalism[0m — Neoliberalism

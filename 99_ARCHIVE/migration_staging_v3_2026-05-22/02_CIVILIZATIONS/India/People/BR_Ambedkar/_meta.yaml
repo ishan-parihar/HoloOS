@@ -1,0 +1,13 @@
+id: br_ambedkar
+type: person
+parent: india
+role: Constitutional architect, social reformer (1891-1956)
+stage:
+  center_of_gravity: Yellow-Turquoise (Second Tier)
+  dominant: Yellow (systems thinking, constitutional design)
+  ascending: Turquoise (Buddhist conversion, civilizational vision)
+  shadow: Orange (rationalist dismissal of tradition)
+archetype: Sage/Liberator
+cross_links:
+  - 02_CIVILIZATIONS/India/Things/Constitution_of_India/
+  - 02_CIVILIZATIONS/India/LL_Culture/02_Cultural_Structures/Caste_System_vMeme_Locked.md

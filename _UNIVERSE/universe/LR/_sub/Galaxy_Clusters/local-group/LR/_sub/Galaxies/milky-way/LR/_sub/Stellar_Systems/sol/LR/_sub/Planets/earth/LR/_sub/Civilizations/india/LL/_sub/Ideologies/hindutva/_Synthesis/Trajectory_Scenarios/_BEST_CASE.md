@@ -1,0 +1,3 @@
+# Hindutva — Trajectory BESTCASE
+
+*stub*

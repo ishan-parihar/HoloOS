@@ -1,0 +1,3 @@
+# BRICS+ — Open Questions
+
+*stub*

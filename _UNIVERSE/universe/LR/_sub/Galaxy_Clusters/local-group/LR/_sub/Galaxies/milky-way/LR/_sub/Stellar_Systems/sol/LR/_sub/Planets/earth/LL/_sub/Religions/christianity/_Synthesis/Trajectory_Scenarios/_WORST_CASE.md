@@ -1,0 +1,3 @@
+# Christianity — Trajectory WORSTCASE
+
+*stub*

@@ -1,0 +1,11 @@
+id: theater_institutional_decay
+type: theater
+parent: earth
+stage:
+  center_of_gravity: varies by manifestation
+  western: Green pathology
+  developing: Blue-Red corruption
+manifestations:
+  - Western_Wokeism
+  - Indian_Bureaucratic_Capture
+  - Chinese_CCP_Ossification

@@ -1,0 +1,3 @@
+# Buddhism — Open Questions
+
+*stub*

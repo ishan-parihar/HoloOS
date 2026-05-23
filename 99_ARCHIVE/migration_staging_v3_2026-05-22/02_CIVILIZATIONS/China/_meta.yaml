@@ -1,0 +1,15 @@
+id: china
+type: civilization
+parent: sino_sphere
+stage:
+  center_of_gravity: Blue-Orange
+  dominant: Blue (Confucian-Marxist)
+  ascending: Orange (techno-economic)
+  shadow: Red (control infrastructure)
+archetype: Emperor/Strategist
+trajectory: Techno-authoritarian consolidation
+children:
+  - type: states
+  - type: organizations
+  - type: people
+  - type: things

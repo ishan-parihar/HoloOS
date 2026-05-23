@@ -1,0 +1,1 @@
+/home/ishanp/Documents/CivilizationOS/02_CIVILIZATIONS/India/LR_Systems/01_Governance/01_Diagnosis/Electoral-System-Degradation.md

@@ -1,0 +1,13 @@
+id: donald_trump
+type: person
+parent: usa
+role: President (2017-2021, 2025-present)
+stage:
+  center_of_gravity: Red-Orange
+  dominant: Red (power, dominance, loyalty demands)
+  instrumental: Orange (deal-making, brand management)
+  shadow: Total Red — no Blue moral constraint
+archetype: Trickster/Shadow King
+cross_links:
+  - 02_CIVILIZATIONS/USA/LL_Culture/01_vMeme_Map/USA_Developmental_Divergence.md
+  - 01_PLANETARY/Theaters/Institutional_Decay/3_Manifestations/Western_Wokeism/

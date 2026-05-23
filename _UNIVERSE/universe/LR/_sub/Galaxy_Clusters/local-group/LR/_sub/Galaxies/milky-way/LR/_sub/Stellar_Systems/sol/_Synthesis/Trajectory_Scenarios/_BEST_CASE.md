@@ -1,0 +1,3 @@
+# Sol — Trajectory BESTCASE
+
+*stub*

@@ -1,0 +1,10 @@
+id: kerala
+type: state
+parent: india
+population: 35_million
+stage:
+  center_of_gravity: Green (highest HDI, social indicators)
+  dominant: Green (social welfare, education, healthcare)
+  shadow: Blue-Red (political violence, religious conservatism)
+key_cities: [Kochi, Thiruvananthapuram, Kozhikode]
+note: Most developmentally advanced Indian state — Green center of gravity unique in India

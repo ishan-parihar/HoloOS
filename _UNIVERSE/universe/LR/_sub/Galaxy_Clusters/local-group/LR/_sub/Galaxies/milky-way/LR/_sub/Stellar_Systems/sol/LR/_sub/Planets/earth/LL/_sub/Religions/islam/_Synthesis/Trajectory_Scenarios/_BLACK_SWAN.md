@@ -1,0 +1,3 @@
+# Islam — Trajectory BLACKSWAN
+
+*stub*

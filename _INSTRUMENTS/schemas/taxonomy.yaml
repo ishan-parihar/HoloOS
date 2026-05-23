@@ -1,0 +1,619 @@
+# ════════════════════════════════════════════════════════════════
+# CivilizationOS Taxonomy v2.2 — single source of truth
+# ════════════════════════════════════════════════════════════════
+
+scale_codes:
+  S00: { name: Cosmic,               examples: [Universe, Galaxy_Cluster] }
+  S01: { name: Galactic,             examples: [Milky_Way, Andromeda] }
+  S02: { name: Stellar,              examples: [Sol_System, Alpha_Centauri] }
+  S03: { name: Planetary,            examples: [Earth, Mars, Moon] }
+  S04: { name: Biospheric,           examples: [Earth_Biosphere, Biome] }
+  S10: { name: Civilizational_Bloc,  examples: [Sino_Sphere, Anglo_Sphere, Indic_Sphere] }
+  S11: { name: Civilization,         examples: [India, USA, China, Russia] }
+  S12: { name: Trans_National,       examples: [Internet, Global_Capital, Indic_Diaspora] }
+  S13: { name: Inter_Govt_Org,       examples: [UN, WTO, IMF, BRICS] }
+  S20: { name: Sub_Civilizational,   examples: [Maharashtra, California, Bavaria] }
+  S21: { name: Metropolitan,         examples: [NCR, Greater_Tokyo, Bay_Area] }
+  S22: { name: Urban,                examples: [Mumbai, NYC, London] }
+  S23: { name: Communal,             examples: [Neighborhood, Village, Caste_Community] }
+  S30: { name: Organizational,       examples: [Tata, RSS, Goldman_Sachs, Vatican] }
+  S31: { name: Network,              examples: [BlackLivesMatter, MeToo, FOSS_Movement] }
+  S32: { name: Family,               examples: [Household, Royal_Lineage] }
+  S40: { name: Individual,           examples: [Modi, Trump, Xi_Jinping] }
+  S41: { name: Sub_Individual,       examples: [Modi-as-PM, Trump-as-Brand] }
+  S50: { name: Artifactual,          examples: [Constitution_of_India, UPI, Gita] }
+  S60: { name: Phenomenal,           examples: [Climate_Crisis, Theological_Conflict] }
+  S70: { name: Conceptual,           examples: [Hinduism, Marxism, Hindutva] }
+  S80: { name: Linguistic,           examples: [Hindi, Mandarin, English] }
+
+type_codes:
+  T01: { name: Polity,                   description: Governance entity,              valid_scales: [S11, S13, S20, S30] }
+  T02: { name: Economy,                  description: Economic entity,                valid_scales: [S11, S12, S13, S30] }
+  T03: { name: Religion,                 description: Religious/spiritual tradition,  valid_scales: [S30, S70] }
+  T04: { name: Ideology,                 description: Secular worldview/doctrine,     valid_scales: [S30, S70] }
+  T05: { name: Culture_Aesthetic,        description: Cultural-aesthetic formation,   valid_scales: [S10, S70] }
+  T06: { name: Knowledge_Epistemic,      description: Epistemic/scientific entity,    valid_scales: [S30, S50, S70] }
+  T07: { name: Technology,               description: Technical system,               valid_scales: [S30, S50] }
+  T08: { name: Legal_Juridical,          description: Juridical structure,            valid_scales: [S50] }
+  T09: { name: Environmental_Ecological, description: Ecological entity,              valid_scales: [S03, S04] }
+  T10: { name: Demographic,              description: Population grouping,            valid_scales: [S10, S11, S20, S23] }
+  T11: { name: Military_Coercive,        description: Coercive force,                 valid_scales: [S11, S20, S30] }
+  T12: { name: Place_Geographic,         description: Geographic entity,              valid_scales: [S03, S20, S21, S22, S23] }
+  T13: { name: Person,                   description: Individual human,               valid_scales: [S40, S41] }
+  T14: { name: Document,                 description: Textual artifact,               valid_scales: [S50] }
+  T15: { name: Movement,                 description: Social movement,                valid_scales: [S31, S70] }
+  T16: { name: Crisis_Theater,           description: Theater/disruption pattern,     valid_scales: [S60] }
+  T17: { name: Network_Relational,       description: Relational network,             valid_scales: [S31] }
+  T18: { name: Language,                 description: Linguistic system,              valid_scales: [S80] }
+  T19: { name: Identity_Group,           description: Group identity,                 valid_scales: [S10, S23, S70] }
+  T20: { name: Astronomical,             description: Cosmic body/system,             valid_scales: [S00, S01, S02] }
+  T21: { name: Biological_Species,       description: Biological taxon,              valid_scales: [S04] }
+
+stage_codes:
+  L1:  { name: "Infrared/Archaic",                   spiral: Beige,        tier: first,       ray: "Red-Ray",            sub_octave: 1  }
+  L2:  { name: "Magenta/Magic",                       spiral: Purple,       tier: first,       ray: "Orange-Ray",         sub_octave: 2  }
+  L3:  { name: "Red/Power",                           spiral: Red,          tier: first,       ray: "Yellow-Ray",         sub_octave: 3  }
+  L4:  { name: "Amber/Mythic-Membership",             spiral: Blue,         tier: first,       ray: "Green-Ray",          sub_octave: 4  }
+  L5a: { name: "Orange/Rational (Inflowing)",         spiral: Orange,       tier: first,       ray: "Blue-Ray (in)",      sub_octave: 5a }
+  L5b: { name: "Green/Pluralistic (Outflowing)",      spiral: Green,        tier: first,       ray: "Blue-Ray (out)",     sub_octave: 5b }
+  L6a: { name: "Teal/Integral (Gateway Open)",        spiral: Yellow,       tier: second,      ray: "Indigo-Ray (open)",  sub_octave: 6a }
+  L6b: { name: "Turquoise/Super-Integral (Adept)",    spiral: Turquoise,    tier: second,      ray: "Indigo-Ray (adept)", sub_octave: 6b }
+  L7:  { name: "Violet/Harvest",                      spiral: Coral/Clear,  tier: beyond_tier, ray: "Violet-Ray",         sub_octave: 7  }
+  L8:  { name: "4D Unity (Post-Harvest)",             spiral: Post-Harvest, tier: 4th_density, ray: "Green-Ray (density)",sub_octave: 4D }
+
+# ─── Quadrant definitions (short AQAL keys) ───────────────────
+quadrants:
+  UL:
+    name: Individual Interior
+    long_name: UL_Consciousness
+    focus: "The holon's interior consciousness — psyche, worldview, shadow, significator"
+    focal_focus: "This holon's own interior — mindset, thought-patterns, feeling-patterns, shadow"
+    sub_focus: "Individual persons whose consciousness constitutes this holon's interior"
+  UR:
+    name: Individual Exterior
+    long_name: UR_Behavior
+    focus: "The holon's observable behavior — actions, habits, performance, metrics"
+    focal_focus: "This holon's own behavioral patterns — decision cycles, crisis responses, metrics"
+    sub_focus: "Observable behavioral sub-units (roles, personas)"
+  LL:
+    name: Collective Interior
+    long_name: LL_Culture
+    focus: "The holon's relational/cultural field — shared meaning, worldviews, intersubjective space"
+    focal_focus: "This holon's own cultural anatomy — vMeme map, myths, languages, ideologies"
+    sub_focus: "Cultural sub-holons: religions, ideologies, languages, movements, identity groups"
+  LR:
+    name: Collective Exterior
+    long_name: LR_Systems
+    focus: "The holon's systemic position — observable structures, institutions, infrastructure"
+    focal_focus: "This holon's own systems — PESTLE domains, governance, economics, technology"
+    sub_focus: "Structural sub-holons: states, cities, organizations, things, networks"
+
+# ─── Default aspects per (quadrant × holon_type) ──────────────
+# Full 4×N matrix: every holon type has aspects for ALL 4 quadrants.
+# UL = interior consciousness/psyche/worldview
+# UR = observable behavior/performance/metrics
+# LL = cultural/relational/intersubjective
+# LR = structural/systemic/institutional
+default_aspects:
+
+  UL:
+    # Cosmic/Galactic/Stellar: human interior relationship to these scales
+    cosmic:            [Intelligent_Infinity, Logos_Intent, Primordial_Awareness, Cosmological_Consciousness, Noospheric_Projection, Substitute_Transcendence_Mechanisms, Emergent_Potential_Horizon, Submergent_Structural_Fractures, Conscious_Will_Matrix, Latent_Emergent_Potential, Environmental_Inputs, Contact_Boundary_State]
+    galactic:          [Galactic_Logos, Sub_Logos_Consciousness, Evolutionary_Intent, Density_Awareness, Conscious_Will_Matrix, Latent_Emergent_Potential, Environmental_Inputs, Contact_Boundary_State]
+    stellar_system:    [Solar_Logos, Stellar_Consciousness, Planetary_Intent, Harmonic_Resonance, Conscious_Will_Matrix, Latent_Emergent_Potential, Environmental_Inputs, Contact_Boundary_State]
+    planet:            [Noosphere, Gaia_Consciousness, Epistemological_Veil_Status, Submergent_Structural_Fractures, Evolutionary_Impulse, Noospheric_Stage, Substitute_Transcendence_Mechanisms, Emergent_Potential_Horizon, Conscious_Will_Matrix, Latent_Emergent_Potential, Environmental_Inputs, Contact_Boundary_State]
+    biosphere:         [Ecological_Sentience, Biospheric_Intelligence, Evolutionary_Drive, Homeostatic_Awareness, Conscious_Will_Matrix, Latent_Emergent_Potential, Environmental_Inputs, Contact_Boundary_State]
+    # Civilization bloc: civilizational Significator at macro scale
+    civilization_bloc: [Persistent_Self_Pattern, Bloc_Psyche, Civilizational_Archetype, Collective_Aspiration, Epistemological_Veil_Status, Submergent_Structural_Fractures, Emergent_Potential_Horizon, Substitute_Transcendence_Mechanisms, Teleological_Polarity_Crystallization, Structural_Frame_Change_Status, Conscious_Will_Matrix, Latent_Emergent_Potential, Environmental_Inputs, Contact_Boundary_State]
+    # Civilization: full shadow architecture — the most critical UL in the system
+    civilization:
+      - Persistent_Self_Pattern        # persistent self-pattern across centuries
+      - Embedded_Unconscious_Map          # the repressing OS — what can't it see?
+      - Civilizational_Psyche             # current psychological gestalt
+      - Active_Mythology                  # living myths driving collective behavior
+      - Spiritual_Substrate               # contemplative/mystical depth
+      - Collective_Dream_Life             # aspirational imagination
+      - Epistemological_Veil_Status                  # how much of its own shadow has it made visible?
+      - Submergent_Structural_Fractures         # dark shadow: historical fractures, repressed drives
+      - Emergent_Potential_Horizon      # golden shadow: blocked higher capacities
+      - Dark_Addiction_Map                # fixation on lower-stage structures
+      - Dark_Allergy_Map                  # pathological rejection of necessary capacities
+      - Golden_Addiction_Map              # spiritual bypassing / substitute transcendence
+      - Golden_Allergy_Map                # active resistance to emergent evolution
+      - Substitute_Transcendence_Mechanisms           # substitute gratifications for genuine transcendence
+      - Actualization_Resistance          # the specific greatness being refused
+      - Contact_Boundary_State    # how catalyst is regulated (confluence/isolation/projection)
+      - Environmental_Inputs       # what this civilization repeatedly attracts
+      - Teleological_Polarity_Crystallization   # service-to-others vs service-to-self trajectory
+      - Conscious_Will_Emergent_Integration    # conscious will ↔ emergent unconscious communication
+      - Structural_Frame_Change_Status          # approaching a frame-change threshold?
+      - Conscious_Will_Matrix                      # conditioned | clarified | hijacked
+      - Latent_Emergent_Potential                # blocked | partial | open
+    trans_national:    [Diaspora_Psyche, Deterritorialized_Identity, Collective_Longing, Hybrid_Consciousness, Persistent_Self_Pattern, Submergent_Structural_Fractures, Emergent_Potential_Horizon, Conscious_Will_Matrix, Latent_Emergent_Potential, Environmental_Inputs, Contact_Boundary_State]
+    inter_govt_org:    [Institutional_Psyche, Founding_Vision, Ideological_Substrate, Submergent_Structural_Fractures, Persistent_Self_Pattern, Embedded_Unconscious_Map, Substitute_Transcendence_Mechanisms, Structural_Frame_Change_Status, Conscious_Will_Matrix, Latent_Emergent_Potential, Environmental_Inputs, Contact_Boundary_State]
+    # State: sub-national shadow architecture
+    state:
+      - Persistent_Self_Pattern
+      - Regional_Psyche
+      - Collective_Identity
+      - Trauma_Patterns
+      - Aspirational_Narrative
+      - Submergent_Structural_Fractures
+      - Embedded_Unconscious_Map
+      - Dark_Addiction_Map
+      - Dark_Allergy_Map
+      - Emergent_Potential_Horizon
+      - Substitute_Transcendence_Mechanisms
+      - Developmental_Divergence_from_Parent
+      - Structural_Frame_Change_Status
+      - Conscious_Will_Matrix
+      - Latent_Emergent_Potential
+      - Environmental_Inputs
+      - Contact_Boundary_State
+    metropolitan:      [Metro_Psyche, Urban_Consciousness, Collective_Anxiety, Aspirational_Identity, Persistent_Self_Pattern, Epistemological_Veil_Status, Submergent_Structural_Fractures, Emergent_Potential_Horizon, Structural_Frame_Change_Status, Conscious_Will_Matrix, Latent_Emergent_Potential, Environmental_Inputs, Contact_Boundary_State]
+    city:              [City_Psyche, Urban_Soul, Collective_Memory, Place_Spirit, Submergent_Structural_Fractures, Persistent_Self_Pattern, Emergent_Potential_Horizon, Gentrification_Shadow_Dynamics, Structural_Frame_Change_Status, Conscious_Will_Matrix, Latent_Emergent_Potential, Environmental_Inputs, Contact_Boundary_State]
+    # Organization: Significator survives leadership changes
+    organization:
+      - Persistent_Self_Pattern
+      - Organizational_Psyche
+      - Shared_Beliefs
+      - Purpose_Clarity
+      - Founder_Imprint
+      - Founder_Embedded_Unconscious
+      - Submergent_Structural_Fractures
+      - Emergent_Potential_Horizon
+      - Substitute_Transcendence_Mechanisms
+      - Leadership_Developmental_Distribution
+      - Structural_Frame_Change_Status
+      - Teleological_Polarity_Crystallization
+      - Conscious_Will_Matrix
+      - Latent_Emergent_Potential
+      - Environmental_Inputs
+      - Contact_Boundary_State
+    network:           [Network_Consciousness, Emergent_Intent, Collective_Affect, Distributed_Awareness, Network_Shadow, Emergent_Potential_Horizon, Conscious_Will_Matrix, Latent_Emergent_Potential, Environmental_Inputs, Contact_Boundary_State]
+    # Person: full individual shadow architecture
+    person:
+      - Persistent_Self_Pattern
+      - Action_Logic_Stage
+      - Epistemological_Veil_Status
+      - Energy_Centers
+      - Mindset
+      - Thought_Patterns
+      - Feeling_Patterns
+      - Submergent_Structural_Fractures
+      - Emergent_Potential_Horizon
+      - Dark_Addiction_Profile
+      - Dark_Allergy_Profile
+      - Golden_Addiction_Profile
+      - Golden_Allergy_Profile
+      - Substitute_Transcendence_Mechanisms
+      - Actualization_Resistance
+      - Contact_Boundary_State
+      - Environmental_Inputs
+      - Teleological_Polarity_Crystallization
+      - Structural_Frame_Change_Status
+      - Conscious_Will_Emergent_Integration
+      - Heal_Evolve_Vector
+      - Conscious_Will_Matrix
+      - Latent_Emergent_Potential
+    legal_document:    [Legislative_Intent, Philosophical_Foundation, Implicit_Worldview, Embedded_Values, Persistent_Self_Pattern, Embedded_Unconscious_Map, Conscious_Will_Matrix, Latent_Emergent_Potential, Environmental_Inputs, Contact_Boundary_State]
+    technology:        [Design_Philosophy, Embedded_Assumptions, Creator_Intent, Implicit_Worldview, Submergent_Structural_Fractures, Substitute_Transcendence_Mechanisms, Conscious_Will_Matrix, Latent_Emergent_Potential, Environmental_Inputs, Contact_Boundary_State]
+    # Theater: collective shadow expression at crisis scale
+    theater:
+      - Persistent_Self_Pattern
+      - Psychological_Drivers
+      - Collective_Shadow_Expression
+      - Consciousness_Shift_Potential
+      - Archetypal_Pattern
+      - Submergent_Structural_Fractures
+      - Emergent_Potential_Horizon
+      - Substitute_Transcendence_Mechanisms
+      - Teleological_Polarity_Crystallization
+      - Structural_Frame_Change_Status
+      - Actualization_Resistance
+      - Conscious_Will_Matrix
+      - Latent_Emergent_Potential
+      - Environmental_Inputs
+      - Contact_Boundary_State
+    # Religion: Significator + shadow architecture of spiritual traditions
+    religion:
+      - Persistent_Self_Pattern
+      - Mystical_Core
+      - Contemplative_Depth
+      - Founder_Consciousness
+      - Soteriological_Vision
+      - Religion_Embedded_Unconscious
+      - Submergent_Structural_Fractures
+      - Emergent_Potential_Horizon
+      - Substitute_Transcendence_Mechanisms
+      - Structural_Frame_Change_Status
+      - Teleological_Polarity_Crystallization
+      - Religion_Stage_Distribution
+      - Conscious_Will_Matrix
+      - Latent_Emergent_Potential
+      - Environmental_Inputs
+      - Contact_Boundary_State
+    ideology:          [Worldview_Architecture, Psychological_Appeal, Cognitive_Framework, Implicit_Metaphysics, Persistent_Self_Pattern, Submergent_Structural_Fractures, Substitute_Transcendence_Mechanisms, Teleological_Polarity_Crystallization, Conscious_Will_Matrix, Latent_Emergent_Potential, Environmental_Inputs, Contact_Boundary_State]
+    movement:          [Movement_Consciousness, Collective_Grievance, Utopian_Vision, Emotional_Core, Persistent_Self_Pattern, Submergent_Structural_Fractures, Emergent_Potential_Horizon, Substitute_Transcendence_Mechanisms, Conscious_Will_Matrix, Latent_Emergent_Potential, Environmental_Inputs, Contact_Boundary_State]
+    identity_group:    [Group_Psyche, Collective_Memory, Shared_Trauma, Identity_Aspiration, Persistent_Self_Pattern, Submergent_Structural_Fractures, Emergent_Potential_Horizon, Substitute_Transcendence_Mechanisms, Conscious_Will_Matrix, Latent_Emergent_Potential, Environmental_Inputs, Contact_Boundary_State]
+    family:            [Family_Psyche, Intergenerational_Patterns, Attachment_Dynamics, Shared_Unconscious, Persistent_Self_Pattern, Submergent_Structural_Fractures, Emergent_Potential_Horizon, Intergenerational_Trauma_Map, Conscious_Will_Matrix, Latent_Emergent_Potential, Environmental_Inputs, Contact_Boundary_State]
+    language:          [Linguistic_Worldview, Cognitive_Framing, Sapir_Whorf_Effects, Conceptual_Metaphors, Conscious_Will_Matrix, Latent_Emergent_Potential, Environmental_Inputs, Contact_Boundary_State]
+
+  UR:
+    # UR = Individual Exterior: observable behavior, performance, metrics
+    # Drives (Eros/Agape/Agency/Communion) are NOT here — they are tetra-holonic and live in _meta.yaml
+    # UR contains: behavioral signatures, stress responses, catalyst processing behavior, somatic patterns
+    cosmic:            [Observable_Expansion, Cosmic_Radiation_Background, Large_Scale_Structure_Evolution, Entropy_Metrics]
+    galactic:          [Star_Formation_Rate, Galactic_Rotation, Emission_Spectra, Merger_Events]
+    stellar_system:    [Solar_Output, Orbital_Mechanics, Planetary_Transits, Heliospheric_Behavior]
+    planet:            [Climate_Metrics, Biosphere_Indicators, Geophysical_Events, Atmospheric_Composition, Orbital_Parameters]
+    biosphere:         [Biodiversity_Indices, Carbon_Flux, Extinction_Rate, Ecosystem_Health_Metrics]
+    civilization_bloc: [Bloc_GDP_Aggregate, Trade_Volume, Military_Posture, Diplomatic_Activity, Stress_Response_Patterns, Integration_Behavior, Submergent_Structural_Fractures, Emergent_Potential_Horizon]
+    civilization:
+      - Decision_Patterns
+      - Crisis_Responses
+      - Communication_Style
+      - Foreign_Policy_Behavior
+      - Economic_Behavior
+      - Electoral_Cycles
+      - Performance_Metrics
+      - Stress_Response_Patterns        # behavior under existential pressure — reveals actual stage
+      - Catalyst_Processing_Behavior    # observable response to challenging catalyst
+      - Boundary_Assertion_Patterns     # how autonomy is defended
+      - Integration_Behavior            # how new elements are absorbed
+      - Submergent_Structural_Fractures   # how dark shadow manifests in observable behavior
+      - Emergent_Potential_Horizon # how golden shadow manifests in behavior (Jonah Complex in action)
+    trans_national:    [Flow_Volume, Transaction_Frequency, Network_Activity, Growth_Metrics, Stress_Response_Patterns, Submergent_Structural_Fractures]
+    inter_govt_org:    [Resolution_Output, Enforcement_Actions, Meeting_Frequency, Budget_Execution, Stress_Response_Patterns, Integration_Behavior, Submergent_Structural_Fractures]
+    state:
+      - Governance_Behavior
+      - Economic_Behavior
+      - Social_Indicators
+      - Policy_Output
+      - Crisis_Response_Patterns
+      - Stress_Response_Patterns
+      - Boundary_Assertion_Patterns
+      - Integration_Behavior
+      - Submergent_Structural_Fractures
+      - Emergent_Potential_Horizon
+    metropolitan:      [Economic_Output, Commute_Patterns, Construction_Activity, Service_Delivery_Metrics, Stress_Response_Patterns, Submergent_Structural_Fractures]
+    city:              [Economic_Activity, Traffic_Patterns, Crime_Statistics, Service_Delivery, Growth_Metrics, Stress_Response_Patterns, Integration_Behavior, Submergent_Structural_Fractures]
+    organization:
+      - Decision_Making
+      - Crisis_Response
+      - Communication
+      - Performance
+      - Revenue_Metrics
+      - Stress_Response_Patterns
+      - Catalyst_Processing_Behavior
+      - Boundary_Assertion_Patterns
+      - Integration_Behavior
+      - Submergent_Structural_Fractures
+      - Emergent_Potential_Horizon
+    network:           [Activity_Volume, Growth_Rate, Mobilization_Speed, Reach_Metrics, Stress_Response_Patterns, Submergent_Structural_Fractures]
+    person:
+      - Decision_Patterns
+      - Habits_Routines
+      - Crisis_Responses
+      - Communication_Style
+      - Public_Performance
+      - Physiological_Patterns
+      - Stress_Response_Patterns        # somatic + behavioral stress signature
+      - Catalyst_Processing_Behavior    # how catalyst is metabolized behaviorally
+      - Boundary_Assertion_Patterns     # how autonomy is defended
+      - Integration_Behavior            # how new experience is absorbed
+      - Somatic_Patterns                # body-level behavioral signatures
+      - Energetic_Signature             # observable energy/vitality patterns
+      - Drive_Architecture              # observable Eros/Agape/Agency/Communion balance in behavior
+      - Submergent_Structural_Fractures
+      - Emergent_Potential_Horizon
+    legal_document:    [Citation_Frequency, Amendment_Rate, Compliance_Metrics, Judicial_Invocation, Submergent_Structural_Fractures]
+    technology:        [Adoption_Curve, Performance_Benchmarks, Failure_Rate, Usage_Patterns, Stress_Response_Patterns, Submergent_Structural_Fractures]
+    theater:
+      - Observable_Escalation
+      - Behavioral_Signatures
+      - Intervention_Responses
+      - Casualty_Metrics
+      - Stress_Response_Patterns
+      - Catalyst_Processing_Behavior
+      - Submergent_Structural_Fractures
+      - Emergent_Potential_Horizon
+    religion:
+      - Adherent_Growth
+      - Conversion_Rate
+      - Ritual_Participation
+      - Institutional_Activity
+      - Stress_Response_Patterns
+      - Integration_Behavior
+      - Submergent_Structural_Fractures
+      - Emergent_Potential_Horizon
+    ideology:          [Adoption_Spread, Electoral_Performance, Publication_Volume, Protest_Frequency, Stress_Response_Patterns, Boundary_Assertion_Patterns, Submergent_Structural_Fractures, Emergent_Potential_Horizon]
+    movement:          [Mobilization_Events, Participant_Count, Media_Mentions, Policy_Wins, Stress_Response_Patterns, Integration_Behavior, Submergent_Structural_Fractures, Emergent_Potential_Horizon]
+    identity_group:    [Population_Metrics, Economic_Indicators, Educational_Attainment, Health_Outcomes, Stress_Response_Patterns, Boundary_Assertion_Patterns, Submergent_Structural_Fractures, Emergent_Potential_Horizon]
+    family:            [Household_Income, Educational_Achievement, Health_Metrics, Mobility_Patterns, Stress_Response_Patterns, Integration_Behavior, Submergent_Structural_Fractures, Emergent_Potential_Horizon]
+    language:          [Speaker_Count, Acquisition_Rate, Digital_Presence, Publication_Volume]
+
+  LL:
+    cosmic:            [Cosmological_Mythology, Meaning_Structures, Creation_Narratives, Sacred_Cosmology, Dominant_Memetic_Ecology, Civilizational_Dialogue_Quality, Planetary_Myth_Vacuum]
+    galactic:          [Galactic_Mythology, Star_Lore, Astrological_Traditions, Cosmic_Narrative_Traditions]
+    stellar_system:    [Solar_Mythology, Planetary_Symbolism, Astrological_Culture, Celestial_Narratives]
+    planet:            [Global_Mythologies, Civilizational_Dialogues, Planetary_Consciousness_Emergence, Interfaith_Discourse, Dominant_Memetic_Ecology, Interspecies_Ethics_Stage, Planetary_Myth_Vacuum]
+    biosphere:         [Ecological_Worldviews, Nature_Spirituality, Environmental_Ethics, Interspecies_Relations]
+    civilization_bloc: [Shared_Mythology, Civilizational_Identity, Aesthetic_Forms, Inter_Civilizational_Dialogue, Inter_Civilizational_Contact_Boundary, Bloc_vMeme_Distribution, Bloc_Mythological_Core, Bloc_Aesthetic_Cosmology, Bloc_Relational_Ethic, Bloc_Trauma_Ecology, Submergent_Structural_Fractures, Emergent_Potential_Horizon]
+    # Civilization: full intersubjective field + tetra-holonic shadow expression
+    civilization:
+      - vMeme_Map
+      - vMeme_Conflict_Map
+      - Religious_Substrate
+      - Linguistic_Culture
+      - Identity_Markers
+      - Mythological_Ecology
+      - Aesthetic_Forms
+      - Relational_Patterns
+      - Collective_Trauma
+      - Projection_Ecology
+      - Contact_Boundary_Dynamics
+      - Collective_Gestalt_Interruptions
+      - Intersubjective_Contact_Quality
+      - Trauma_Substrate
+      - Mythological_Wound_Map
+      - Aesthetic_Stage_Distribution
+      - Dominant_Figure_Ground_Dynamics
+      - Submergent_Structural_Fractures     # how dark shadow manifests in the shared cultural field
+      - Emergent_Potential_Horizon   # how golden shadow manifests in culture (collective Jonah Complex)
+    trans_national:    [Diaspora_Culture, Hybrid_Identity, Transnational_Solidarity, Cultural_Remittance, Diaspora_Projection_Ecology, Diaspora_Contact_Boundary, Diaspora_Trauma_Substrate, Submergent_Structural_Fractures]
+    inter_govt_org:    [Diplomatic_Culture, Institutional_Norms, Shared_Protocols, Ideological_Consensus, Institutional_Projection_Ecology, Institutional_Contact_Boundary, Submergent_Structural_Fractures]
+    state:
+      - vMeme_Map
+      - Cultural_Identity
+      - Relational_Patterns
+      - Regional_Mythology
+      - Folk_Traditions
+      - Projection_Ecology
+      - Contact_Boundary_Dynamics
+      - Intersubjective_Contact_Quality
+      - Trauma_Substrate
+      - Stratification_Ecology
+      - Folk_Consciousness_Map
+      - Regional_Myth_Substrate
+      - Mythological_Wound_Map
+      - Dominant_Figure_Ground_Dynamics
+      - Submergent_Structural_Fractures
+      - Emergent_Potential_Horizon
+    metropolitan:      [Metro_Culture, Cross_Community_Relations, Shared_Urban_Identity, Cultural_Fusion, Urban_vMeme_Stratification, Urban_Contact_Zones, Urban_Projection_Ecology, Urban_Trauma_Geography, Submergent_Structural_Fractures]
+    city:              [Urban_Culture, Subcultures, Cultural_Institutions, Neighborhood_Identity, Street_Culture, Urban_vMeme_Stratification, Urban_Contact_Zones, Urban_Myth_Ecology, Urban_Trauma_Geography, Urban_Solidarity_Structures, Submergent_Structural_Fractures]
+    organization:
+      - Organizational_Culture
+      - Shared_Values
+      - Rituals_Norms
+      - Internal_Language
+      - Team_Dynamics
+      - Organizational_vMeme_Map
+      - Organizational_Contact_Boundary
+      - Internal_Projection_Ecology
+      - Ritual_Consciousness_Map
+      - Organizational_Trauma_History
+      - Organizational_Myth_Substrate
+      - Submergent_Structural_Fractures
+      - Emergent_Potential_Horizon
+    network:           [Network_Culture, Shared_Norms, Solidarity_Bonds, Memetic_Ecology, Network_Projection_Ecology, Network_Contact_Boundary, Submergent_Structural_Fractures]
+    person:
+      - Cultural_Embedment
+      - Relational_Network
+      - Identity_Affiliations
+      - Worldview_Substrate
+      - Projection_Map
+      - Retroflection_Patterns
+      - Confluence_Zones
+      - Isolation_Zones
+      - Intersubjective_Stage
+      - Cultural_Embedment_Depth
+      - Relational_Trauma_Map
+      - Relational_Contact_Quality
+    legal_document:    [Legal_Culture, Interpretive_Community, Jurisprudential_Tradition, Public_Perception, Legal_Projection_Ecology, Submergent_Structural_Fractures]
+    technology:        [User_Culture, Community_Norms, Developer_Ethos, Platform_Subcultures, Technology_Projection_Ecology, Submergent_Structural_Fractures]
+    theater:
+      - Cultural_Drivers
+      - Narrative_Frames
+      - Symbolic_Battlegrounds
+      - Memetic_Warfare
+      - Theater_Memetic_Warfare_Map
+      - Theater_Projection_Ecology
+      - Theater_Contact_Boundary_Dynamics
+      - Theater_vMeme_Conflict_Map
+      - Theater_Ritual_Expressions
+      - Theater_Solidarity_Emergence
+      - Submergent_Structural_Fractures
+      - Emergent_Potential_Horizon
+    religion:
+      - Cosmological_Vision
+      - Ethical_Framework
+      - Devotional_Culture
+      - Interfaith_Relations
+      - Liturgical_Tradition
+      - Religion_Contact_Boundary_State
+      - Religion_Projection_Ecology
+      - Religion_vMeme_Distribution
+      - Religion_Intersubjective_Quality
+      - Religion_Trauma_Substrate
+      - Aesthetic_Stage_Distribution
+      - Mythological_Wound_Map
+      - Submergent_Structural_Fractures
+      - Emergent_Potential_Horizon
+    ideology:          [Worldview_Architecture, Emotional_Appeal, Cultural_Carriers, Intellectual_Lineage, Ideology_Projection_Ecology, Ideology_Contact_Boundary, Ideology_vMeme_Distribution, Aesthetic_Stage_Distribution, Submergent_Structural_Fractures, Emergent_Potential_Horizon]
+    movement:          [Movement_Culture, Solidarity_Rituals, Shared_Symbols, Internal_Discourse, Movement_Projection_Ecology, Movement_Contact_Boundary, Movement_Trauma_Substrate, Mythological_Wound_Map, Submergent_Structural_Fractures, Emergent_Potential_Horizon]
+    identity_group:    [Group_Culture, Shared_Narratives, Boundary_Markers, Relational_Norms, Group_Projection_Ecology, Group_Contact_Boundary, Group_Trauma_Substrate, Group_vMeme_Distribution, Mythological_Wound_Map, Dominant_Figure_Ground_Dynamics, Submergent_Structural_Fractures, Emergent_Potential_Horizon]
+    family:            [Family_Culture, Kinship_Norms, Intergenerational_Stories, Relational_Rituals, Family_Projection_Ecology, Family_Contact_Boundary, Family_Trauma_Substrate, Submergent_Structural_Fractures, Emergent_Potential_Horizon]
+    language:          [Literary_Tradition, Oral_Culture, Linguistic_Community, Dialect_Relations]
+
+  LR:
+    # LR = Collective Exterior: systems, structures, institutions, infrastructure
+    # Every type needs: power distribution + resource allocation + boundary maintenance + integration mechanisms + evolutionary pressure
+    cosmic:            [Cosmological_Constants, Gravitational_Structure, Dark_Matter_Energy, Large_Scale_Topology]
+    galactic:          [Stellar_Formation, Galactic_Dynamics, Cosmic_Radiation, Galactic_Structure]
+    stellar_system:    [Planetary_Formation, Solar_Cycles, Heliosphere, Orbital_Architecture]
+    planet:            [Geophysical_Systems, Atmospheric_Systems, Hydrological_Systems, Biospheric_Systems, Tectonic_Systems]
+    biosphere:         [Ecosystem_Dynamics, Biodiversity, Carbon_Cycles, Extinction_Vectors, Nutrient_Cycles]
+    civilization_bloc: [Bloc_Governance, Bloc_Economics, Bloc_Military, Bloc_Cultural_Hegemony, Trade_Architecture, Power_Distribution_Architecture, Integration_Mechanisms, Evolutionary_Pressure_Points, Submergent_Structural_Fractures, Emergent_Potential_Horizon]
+    # Civilization: PESTLE + structural-drive aspects + structural shadow
+    civilization:
+      - Governance
+      - Economics
+      - Technology
+      - Justice
+      - Environment
+      - Education
+      - Healthcare
+      - Military
+      - Infrastructure
+      - Power_Distribution_Architecture
+      - Resource_Allocation_Mechanisms
+      - Boundary_Maintenance_Systems
+      - Integration_Mechanisms
+      - Evolutionary_Pressure_Points
+      - Submergent_Structural_Fractures    # dark shadow crystallized in systems/institutions
+      - Emergent_Potential_Horizon  # unrealized structural potential; structural Jonah Complex
+    trans_national:    [Network_Architecture, Governance_Mechanisms, Economic_Flows, Regulatory_Gaps, Infrastructure, Power_Distribution_Architecture, Integration_Mechanisms, Evolutionary_Pressure_Points, Submergent_Structural_Fractures]
+    inter_govt_org:    [Mandate_Structure, Enforcement_Capacity, Member_Dynamics, Reform_Vectors, Funding_Architecture, Power_Distribution_Architecture, Integration_Mechanisms, Evolutionary_Pressure_Points, Submergent_Structural_Fractures, Emergent_Potential_Horizon]
+    state:
+      - Governance
+      - Economics
+      - Social_Systems
+      - Education
+      - Environment
+      - Infrastructure
+      - Power_Distribution_Architecture
+      - Resource_Allocation_Mechanisms
+      - Boundary_Maintenance_Systems
+      - Integration_Mechanisms
+      - Evolutionary_Pressure_Points
+      - Submergent_Structural_Fractures
+      - Emergent_Potential_Horizon
+    metropolitan:      [Urban_Governance, Economic_Base, Infrastructure, Social_Fabric, Transport_Systems, Power_Distribution_Architecture, Resource_Allocation_Mechanisms, Integration_Mechanisms, Submergent_Structural_Fractures]
+    city:              [Governance, Economy, Infrastructure, Culture, Environment, Housing, Power_Distribution_Architecture, Resource_Allocation_Mechanisms, Boundary_Maintenance_Systems, Integration_Mechanisms, Submergent_Structural_Fractures]
+    organization:
+      - Structure
+      - Operations
+      - Resources
+      - Strategy
+      - Culture
+      - Legal_Framework
+      - Power_Distribution_Architecture
+      - Resource_Allocation_Mechanisms
+      - Boundary_Maintenance_Systems
+      - Integration_Mechanisms
+      - Evolutionary_Pressure_Points
+      - Submergent_Structural_Fractures
+      - Emergent_Potential_Horizon
+    network:           [Architecture, Nodes, Flows, Resilience, Communication_Infrastructure, Power_Distribution_Architecture, Integration_Mechanisms, Evolutionary_Pressure_Points, Submergent_Structural_Fractures]
+    person:
+      - Institutional_Position
+      - Policy_Impact
+      - Resource_Control
+      - Network_Position
+      - Biological_Substrate
+      - Material_Conditions
+      - Embodiment_Patterns
+      - Power_Distribution_Architecture
+      - Evolutionary_Pressure_Points
+    legal_document:    [Structural_Architecture, Amendment_History, Judicial_Interpretation, Enforcement_Mechanisms, Power_Distribution_Architecture, Evolutionary_Pressure_Points, Submergent_Structural_Fractures, Emergent_Potential_Horizon]
+    technology:        [Architecture, Adoption, Impact, Governance, Supply_Chain, Power_Distribution_Architecture, Integration_Mechanisms, Evolutionary_Pressure_Points, Submergent_Structural_Fractures, Emergent_Potential_Horizon]
+    theater:
+      - Trigger_Conditions
+      - Escalation_Dynamics
+      - Resolution_Pathways
+      - Manifestations
+      - Institutional_Responses
+      - Power_Distribution_Architecture
+      - Resource_Allocation_Mechanisms
+      - Boundary_Maintenance_Systems
+      - Integration_Mechanisms
+      - Evolutionary_Pressure_Points
+      - Submergent_Structural_Fractures
+      - Emergent_Potential_Horizon
+    religion:
+      - Institutional_Structure
+      - Doctrinal_System
+      - Ritual_Practice
+      - Political_Influence
+      - Economic_Assets
+      - Power_Distribution_Architecture
+      - Resource_Allocation_Mechanisms
+      - Boundary_Maintenance_Systems
+      - Integration_Mechanisms
+      - Evolutionary_Pressure_Points
+      - Submergent_Structural_Fractures
+      - Emergent_Potential_Horizon
+    ideology:          [Core_Tenets, Propagation_Mechanisms, Political_Capture, Contradictions, Institutional_Vehicles, Power_Distribution_Architecture, Integration_Mechanisms, Evolutionary_Pressure_Points, Submergent_Structural_Fractures, Emergent_Potential_Horizon]
+    movement:          [Organizational_Structure, Funding_Mechanisms, Communication_Channels, Legal_Status, Power_Distribution_Architecture, Resource_Allocation_Mechanisms, Evolutionary_Pressure_Points, Submergent_Structural_Fractures, Emergent_Potential_Horizon]
+    identity_group:    [Demographic_Structure, Economic_Position, Political_Representation, Institutional_Access, Power_Distribution_Architecture, Boundary_Maintenance_Systems, Evolutionary_Pressure_Points, Submergent_Structural_Fractures, Emergent_Potential_Horizon]
+    family:            [Household_Structure, Economic_Resources, Legal_Status, Property_Holdings, Power_Distribution_Architecture, Resource_Allocation_Mechanisms, Integration_Mechanisms, Submergent_Structural_Fractures]
+    language:          [Grammar_System, Writing_System, Institutional_Support, Digital_Infrastructure, Power_Distribution_Architecture, Evolutionary_Pressure_Points]
+
+# ─── Holon type → placement in parent ────────────────────────
+# quadrant: short key (UL/UR/LL/LR)
+# under_dir: subdirectory under quadrant/_sub/
+# special: root | theater
+# has_theaters: whether this holon type gets a _Theaters/ dir
+# theater_manifestation: whether this type manifests as a theater phenomenon
+holon_type_placement:
+  universe:          { special: root,    has_theaters: false, theater_manifestation: false }
+  galaxy_cluster:    { quadrant: LR, under_dir: Galaxy_Clusters,    has_theaters: false, theater_manifestation: false }
+  galaxy:            { quadrant: LR, under_dir: Galaxies,           has_theaters: false, theater_manifestation: false }
+  stellar_system:    { quadrant: LR, under_dir: Stellar_Systems,    has_theaters: false, theater_manifestation: false }
+  planet:            { quadrant: LR, under_dir: Planets,            has_theaters: true,  theater_manifestation: false }
+  biosphere:         { quadrant: LR, under_dir: Biospheric,         has_theaters: false, theater_manifestation: false }
+  biome:             { quadrant: LR, under_dir: Biospheric,         has_theaters: false, theater_manifestation: false }
+  civilization_bloc: { quadrant: LR, under_dir: Civilization_Blocs, has_theaters: true,  theater_manifestation: false }
+  civilization:      { quadrant: LR, under_dir: Civilizations,      has_theaters: true,  theater_manifestation: false }
+  trans_national:    { quadrant: LR, under_dir: Trans_National,     has_theaters: false, theater_manifestation: false }
+  inter_govt_org:    { quadrant: LR, under_dir: Inter_Govt_Orgs,    has_theaters: false, theater_manifestation: false }
+  state:             { quadrant: LR, under_dir: States,             has_theaters: true,  theater_manifestation: false }
+  metropolitan:      { quadrant: LR, under_dir: Metropolitan,       has_theaters: false, theater_manifestation: false }
+  city:              { quadrant: LR, under_dir: Cities,             has_theaters: false, theater_manifestation: false }
+  village:           { quadrant: LR, under_dir: Villages,           has_theaters: false, theater_manifestation: false }
+  neighborhood:      { quadrant: LR, under_dir: Neighborhoods,      has_theaters: false, theater_manifestation: false }
+  organization:      { quadrant: LR, under_dir: Organizations,      has_theaters: false, theater_manifestation: false }
+  network:           { quadrant: LR, under_dir: Networks,           has_theaters: false, theater_manifestation: false }
+  family:            { quadrant: LR, under_dir: Families,           has_theaters: false, theater_manifestation: false }
+  thing:             { quadrant: LR, under_dir: Things,             has_theaters: false, theater_manifestation: false }
+  document:          { quadrant: LR, under_dir: Things,             has_theaters: false, theater_manifestation: false }
+  legal_document:    { quadrant: LR, under_dir: Things,             has_theaters: false, theater_manifestation: false }
+  technology:        { quadrant: LR, under_dir: Things,             has_theaters: false, theater_manifestation: false }
+  building:          { quadrant: LR, under_dir: Things,             has_theaters: false, theater_manifestation: false }
+  species:           { quadrant: LR, under_dir: Things,             has_theaters: false, theater_manifestation: false }
+  astronomical:      { quadrant: LR, under_dir: Things,             has_theaters: false, theater_manifestation: false }
+  religion:          { quadrant: LL, under_dir: Religions,          has_theaters: false, theater_manifestation: false }
+  ideology:          { quadrant: LL, under_dir: Ideologies,         has_theaters: false, theater_manifestation: false }
+  language:          { quadrant: LL, under_dir: Languages,          has_theaters: false, theater_manifestation: false }
+  movement:          { quadrant: LL, under_dir: Movements,          has_theaters: false, theater_manifestation: false }
+  identity_group:    { quadrant: LL, under_dir: Identity_Groups,    has_theaters: false, theater_manifestation: false }
+  concept:           { quadrant: LL, under_dir: Concepts,           has_theaters: false, theater_manifestation: false }
+  person:            { quadrant: UL, under_dir: People,             has_theaters: false, theater_manifestation: false }
+  role:              { quadrant: UL, under_dir: Roles,              has_theaters: false, theater_manifestation: false }
+  theater:           { special: theater, has_theaters: false, theater_manifestation: true }
+  crisis:            { special: theater, has_theaters: false, theater_manifestation: true }
+
+# ─── Required anatomy ─────────────────────────────────────────
+required_anatomy:
+  files: [_meta.yaml, _PROFILE.md]
+  optional_root_files:
+    - _NARRATIVE.md
+    - _RELATIONS.md
+    - _OPEN_QUESTIONS.md
+    - _COVERAGE.md
+    - _INDEX.md
+  quadrants: [UL, UR, LL, LR]
+  quadrant_subdirs: [_focal, _sub]
+  special_dirs: [_Evidence, _Synthesis]
+  conditional_dirs: [_Theaters]
+
+density_thresholds:
+  EMPTY:    { min: 0,   max: 0    }
+  SPARSE:   { min: 1,   max: 3    }
+  MINIMAL:  { min: 4,   max: 10   }
+  MODERATE: { min: 11,  max: 30   }
+  ACTIVE:   { min: 31,  max: 100  }
+  DENSE:    { min: 101, max: 9999 }
+
+schema_version: "3.0"

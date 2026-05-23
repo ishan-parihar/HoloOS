@@ -1,0 +1,3 @@
+# Institutional Decay — Memetic_Warfare L3_Red Pathology
+
+*stub*

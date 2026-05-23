@@ -1,0 +1,13 @@
+id: epstein_network
+type: organization
+parent: earth
+stage:
+  center_of_gravity: Red-Orange
+  dominant: Red (power, exploitation)
+  instrumental: Orange (financial systems, legal manipulation)
+  shadow: Total — predatory power masked by elite legitimacy
+archetype: Shadow King
+trajectory: Exposed, dismantled (partially)
+children:
+  - type: people
+  - type: institutions

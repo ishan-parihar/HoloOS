@@ -1,0 +1,3 @@
+# Karnataka — Trajectory BESTCASE
+
+*stub*

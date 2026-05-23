@@ -1,0 +1,3 @@
+# Confucianism — Boundary Dynamics
+
+*stub*

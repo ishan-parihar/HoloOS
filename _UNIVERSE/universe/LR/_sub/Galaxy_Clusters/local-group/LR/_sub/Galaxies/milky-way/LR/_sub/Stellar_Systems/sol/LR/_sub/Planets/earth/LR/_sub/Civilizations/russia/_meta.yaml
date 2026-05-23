@@ -1,0 +1,124 @@
+holon_id: H.S11.T01.russia
+slug: russia
+name: Russia
+aliases: []
+holon_type: civilization
+scale_code: S11
+type_code: T01
+relations:
+  vertical:
+    canonical_parent: H.S03.T12.earth
+    canonical_path: _UNIVERSE/universe/LR/_sub/Galaxy_Clusters/local-group/LR/_sub/Galaxies/milky-way/LR/_sub/Stellar_Systems/sol/LR/_sub/Planets/earth/LR/_sub/Civilizations/russia
+    slot_in_parent: null
+    secondary_parents: []
+    children: {}
+  manifestation:
+    is_manifestation_of: null
+    manifests: []
+    pattern_strength: low
+    theater_type: null
+  semantic:
+    related: []
+    comparative_pairs: []
+    contrasts_with: []
+    influences: []
+    influenced_by: []
+  membership:
+    member_of: []
+    affiliations: []
+stage:
+  center_of_gravity:
+  - L3
+  - L4
+  ascending: []
+  descending: []
+  quadrant_stages:
+    UL: []
+    UR: []
+    LL: []
+    LR: []
+lines:
+  cognitive: undetermined
+  moral: undetermined
+  interpersonal: undetermined
+  self_identity: undetermined
+  spiritual: undetermined
+  affective: undetermined
+  aesthetic: undetermined
+  kinesthetic: undetermined
+  values: undetermined
+metabolic_dynamics:
+  conscious_will_matrix: undetermined
+  latent_emergent_potential: undetermined
+  environmental_inputs:
+    catalyst_ingestion_rate: undetermined
+    processing_quality: undetermined
+    integration_trajectory: undetermined
+  contact_boundary:
+    permeability_state: undetermined
+    distortion_mode: undetermined
+    dominant_unfinished_business: undetermined
+evolutionary_dynamics:
+  persistent_self_pattern:
+    description: undetermined
+    crystallization_degree: undetermined
+  structural_frame_change_status:
+    transition_state: undetermined
+    crucible_intensity: undetermined
+  macro_environmental_container:
+    parent_holon_id: H.S03.T12.earth
+    pestle_alignment:
+      political: undetermined
+      economic: undetermined
+      social: undetermined
+      technological: undetermined
+      legal: undetermined
+      environmental: undetermined
+  teleological_polarity:
+    dominant_orientation: undetermined
+    crystallization_ratio: 0.0
+  epistemological_veil_status: heavy
+drives_and_shadows:
+  drives:
+    primary_vector: undetermined
+    momentum: low
+    inertia: undetermined
+    eros_agape_balance: undetermined
+    agency_communion_balance: undetermined
+    distortion_factors: []
+  shadows:
+    submergent_structural_fractures:
+    - id: russia_submergent_L3_addiction
+      originating_stage: L3
+      distortion_type: addiction
+      repressed_content: undetermined
+    - id: russia_submergent_L5a_allergy
+      originating_stage: L5a
+      distortion_type: allergy
+      repressed_content: undetermined
+    emergent_potential_horizon: []
+    substitute_transcendence_mechanisms: []
+    actualization_resistance: []
+    projection_ecology:
+      dark_targets: []
+      golden_targets: []
+    quadrant_expressions:
+      UL: undetermined
+      UR: undetermined
+      LL: undetermined
+      LR: undetermined
+assessment:
+  status: STUB
+  confidence: low
+  last_audited: 2026-05-22T16:52:07+0530
+  audit_version: '3.0'
+  ai_assisted: true
+  peer_reviewed: false
+kb:
+  schema_version: '3.0'
+  created: 2026-05-22T16:52:07+0530
+  last_modified: 2026-05-22T16:52:07+0530
+  language: en
+  sensitivity: public
+  verification_status: ai-synthesized
+  trajectory_vector: undetermined

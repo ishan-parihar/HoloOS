@@ -1,0 +1,3 @@
+# Hindutva — Evidence Registry
+
+*stub*

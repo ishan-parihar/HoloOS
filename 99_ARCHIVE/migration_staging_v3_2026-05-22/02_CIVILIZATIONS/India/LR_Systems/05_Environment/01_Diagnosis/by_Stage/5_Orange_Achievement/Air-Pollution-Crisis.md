@@ -1,0 +1,1 @@
+/home/ishanp/Documents/CivilizationOS/02_CIVILIZATIONS/India/LR_Systems/05_Environment/01_Diagnosis/Air-Pollution-Crisis.md

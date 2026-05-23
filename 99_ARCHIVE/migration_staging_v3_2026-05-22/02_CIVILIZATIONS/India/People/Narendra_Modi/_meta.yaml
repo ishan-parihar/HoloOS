@@ -1,0 +1,14 @@
+id: narendra_modi
+type: person
+parent: india
+role: Prime Minister (2014–present)
+stage:
+  center_of_gravity: Blue-Orange
+  dominant: Blue (duty, order, civilizational mission)
+  instrumental: Orange (technocratic achievement)
+  shadow: Red (authoritarian power, vindictiveness)
+archetype: Warrior-King with Sage performance
+cross_links:
+  - 03_ORGANIZATIONS/RSS (formative institution)
+  - 01_PLANETARY/Theaters/Theological_Conflict/3_Manifestations/Hindu_Muslim_South_Asia/
+  - 02_CIVILIZATIONS/India/LR_Systems/01_Governance/

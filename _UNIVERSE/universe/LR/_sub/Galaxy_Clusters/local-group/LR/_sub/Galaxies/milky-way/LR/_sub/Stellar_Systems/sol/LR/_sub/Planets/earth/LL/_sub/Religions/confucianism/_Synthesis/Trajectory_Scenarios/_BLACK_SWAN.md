@@ -1,0 +1,3 @@
+# Confucianism — Trajectory BLACKSWAN
+
+*stub*

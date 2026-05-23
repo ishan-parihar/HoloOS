@@ -1,0 +1,3 @@
+# Liberalism — Shadow Analysis
+
+*stub*

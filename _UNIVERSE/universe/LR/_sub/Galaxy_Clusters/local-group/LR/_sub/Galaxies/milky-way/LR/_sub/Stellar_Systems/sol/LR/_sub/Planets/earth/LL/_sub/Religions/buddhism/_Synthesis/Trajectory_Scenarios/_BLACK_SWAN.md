@@ -1,0 +1,3 @@
+# Buddhism — Trajectory BLACKSWAN
+
+*stub*

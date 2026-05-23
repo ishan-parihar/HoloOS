@@ -1,0 +1,10 @@
+=== FILE COUNT COMPARISON ===
+
+Total files in _UNIVERSE/:
+33930
+
+Files per holon type (sample):
+  india (civilization): 7
+  india (all files recursively): 14635
+  modi (person): 815
+  universe (root): 7

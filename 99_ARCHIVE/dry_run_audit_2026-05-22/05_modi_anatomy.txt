@@ -1,0 +1,34 @@
+=== MODI ANATOMY ===
+Path: _UNIVERSE/universe/LR/_sub/Galaxy_Clusters/local-group/LR/_sub/Galaxies/milky-way/LR/_sub/Stellar_Systems/sol/LR/_sub/Planets/earth/LR/_sub/Civilizations/india/UL/_sub/People/modi
+Path length: 180
+
+--- Root files ---
+_COVERAGE.md
+_INDEX.md
+_meta.yaml
+_NARRATIVE.md
+_OPEN_QUESTIONS.md
+_PROFILE.md
+_RELATIONS.md
+
+--- Root dirs ---
+_Evidence
+LL
+LR
+_Synthesis
+UL
+UR
+
+--- UL/_focal/_Aspects/ (person aspects) ---
+Action_Logic_Stage
+Energy_Centers
+Feeling_Patterns
+_INDEX.md
+Mindset
+Shadow_Architecture
+Significator_State
+Thought_Patterns
+Veil_Status
+
+--- No _Theaters/ (person has_theaters=false) ---
+CORRECT: no _Theaters on person

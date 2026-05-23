@@ -1,0 +1,13 @@
+id: upi_architecture
+type: thing
+subtype: digital_infrastructure
+parent: india
+year: 2016
+stage:
+  design_stage: Orange-Yellow (open protocol, interoperable, scalable)
+  current_operation: Orange (financial inclusion, market efficiency)
+  potential: Yellow (governance leapfrogging — if extended to democratic participation)
+significance: Proof that India can leapfrog stages via digital infrastructure
+cross_links:
+  - 02_CIVILIZATIONS/India/LR_Systems/03_Technology/
+  - 02_CIVILIZATIONS/India/LR_Systems/02_Economics/

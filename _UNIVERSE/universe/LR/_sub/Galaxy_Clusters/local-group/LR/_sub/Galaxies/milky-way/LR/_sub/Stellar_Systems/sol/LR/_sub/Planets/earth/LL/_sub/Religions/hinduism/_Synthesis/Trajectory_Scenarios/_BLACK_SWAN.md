@@ -1,0 +1,3 @@
+# Hinduism — Trajectory BLACKSWAN
+
+*stub*

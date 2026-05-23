@@ -1,0 +1,12 @@
+id: vladimir_putin
+type: person
+parent: russia
+role: President (2000-present, with interruption)
+stage:
+  center_of_gravity: Red-Blue
+  dominant: Red (power, dominance, geopolitical chess)
+  legitimating: Blue (Orthodox-imperial civilizational narrative)
+  shadow: Red paranoia, imperial revanchism
+archetype: Bear/Strategist
+cross_links:
+  - 02_CIVILIZATIONS/Russia/LL_Culture/01_vMeme_Map/Russia_Complete_vMeme_Map.md

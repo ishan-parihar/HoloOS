@@ -1,0 +1,3 @@
+# Hinduism — Shadow Analysis
+
+*stub*

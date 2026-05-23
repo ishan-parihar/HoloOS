@@ -1,0 +1,15 @@
+id: russia
+type: civilization
+parent: slavic_sphere
+stage:
+  center_of_gravity: Red-Blue
+  dominant: Red (power)
+  ascending: Blue (Orthodox-imperial)
+  shadow: Post-Cold War trauma
+archetype: Bear/Orthodox Martyr
+trajectory: Blue rigidification under geopolitical threat
+children:
+  - type: states
+  - type: organizations
+  - type: people
+  - type: things

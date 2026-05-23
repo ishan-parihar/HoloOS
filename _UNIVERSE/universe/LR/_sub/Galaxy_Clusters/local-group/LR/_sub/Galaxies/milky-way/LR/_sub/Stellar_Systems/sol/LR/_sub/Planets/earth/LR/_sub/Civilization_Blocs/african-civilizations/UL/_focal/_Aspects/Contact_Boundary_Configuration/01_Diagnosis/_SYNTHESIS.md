@@ -1,0 +1,3 @@
+# African Civilizations — Contact_Boundary_Configuration Diagnosis Synthesis
+
+*stub*

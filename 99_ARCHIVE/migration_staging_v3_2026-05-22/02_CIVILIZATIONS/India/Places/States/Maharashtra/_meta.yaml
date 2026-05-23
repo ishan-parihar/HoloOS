@@ -1,0 +1,10 @@
+id: maharashtra
+type: state
+parent: india
+population: 124_million
+stage:
+  center_of_gravity: Orange (most industrialized state)
+  urban: Orange-Green (Mumbai, Pune)
+  rural: Purple-Blue (Vidarbha, Marathwada)
+  shadow: Red (political violence, caste conflict)
+key_cities: [Mumbai, Pune, Nagpur, Nashik]

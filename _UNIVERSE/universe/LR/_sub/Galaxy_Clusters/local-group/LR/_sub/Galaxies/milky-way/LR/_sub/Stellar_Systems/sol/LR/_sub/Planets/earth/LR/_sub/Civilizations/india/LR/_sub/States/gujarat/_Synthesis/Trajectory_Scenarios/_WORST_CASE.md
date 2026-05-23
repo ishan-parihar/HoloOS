@@ -1,0 +1,3 @@
+# Gujarat — Trajectory WORSTCASE
+
+*stub*

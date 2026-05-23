@@ -1,0 +1,3 @@
+# Institutional Decay — Institutional_Responses at L6b_Turquoise
+
+*stub*

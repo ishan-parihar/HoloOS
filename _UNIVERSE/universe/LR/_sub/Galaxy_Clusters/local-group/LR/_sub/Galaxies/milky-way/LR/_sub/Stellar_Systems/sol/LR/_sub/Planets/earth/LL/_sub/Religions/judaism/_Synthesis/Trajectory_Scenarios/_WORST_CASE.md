@@ -1,0 +1,3 @@
+# Judaism — Trajectory WORSTCASE
+
+*stub*

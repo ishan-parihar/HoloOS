@@ -1,0 +1,3 @@
+# Aadhaar — Trajectory WORSTCASE
+
+*stub*

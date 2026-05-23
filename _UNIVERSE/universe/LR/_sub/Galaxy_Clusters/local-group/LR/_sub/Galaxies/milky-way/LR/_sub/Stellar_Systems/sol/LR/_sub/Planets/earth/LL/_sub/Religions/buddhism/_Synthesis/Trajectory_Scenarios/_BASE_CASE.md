@@ -1,0 +1,3 @@
+# Buddhism — Trajectory BASECASE
+
+*stub*

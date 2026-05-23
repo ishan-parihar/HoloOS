@@ -1,0 +1,3 @@
+# Gujarat — Shadow Analysis
+
+*stub*

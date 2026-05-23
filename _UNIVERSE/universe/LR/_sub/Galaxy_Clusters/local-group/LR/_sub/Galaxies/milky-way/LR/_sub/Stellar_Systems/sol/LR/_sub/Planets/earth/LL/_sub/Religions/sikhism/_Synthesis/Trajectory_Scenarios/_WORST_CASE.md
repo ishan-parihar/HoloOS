@@ -1,0 +1,3 @@
+# Sikhism — Trajectory WORSTCASE
+
+*stub*

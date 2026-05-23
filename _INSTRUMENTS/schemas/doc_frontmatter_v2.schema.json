@@ -1,0 +1,60 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://civilizationos.local/schemas/doc-frontmatter-v2.json",
+  "title": "Document Frontmatter Schema v2",
+  "description": "Schema for YAML frontmatter in markdown synthesis documents",
+  "type": "object",
+  "required": ["doc_id", "doc_type", "holon_id", "scope", "layer"],
+  "properties": {
+    "doc_id": {"type": "string", "pattern": "^[a-z0-9_-]+(\\.[a-z0-9_-]+)*$"},
+    "doc_type": {
+      "type": "string",
+      "enum": [
+        "meta", "profile", "relations", "index",
+        "narrative-arc", "trajectory", "dynamics", "comparative",
+        "intervention", "integral-coherence", "coverage", "manifest",
+        "quadrant-overview", "aspect-overview", "aspect-diagnosis",
+        "aspect-models", "aspect-interventions",
+        "stage-synthesis", "stage-pathology", "stage-health", "stage-shadow",
+        "shadow-analysis", "archetypal-mind", "cross-line-profile",
+        "catalyst-experience", "energy-centers", "boundary-dynamics",
+        "veil-penetration", "comparison-pair", "trajectory-scenario",
+        "evidence-index", "evidence-provenance", "evidence-citation",
+        "evidence-metadata", "evidence-verification",
+        "open-questions", "tension", "tracker-entry", "key-dynamics",
+        "system-architecture", "usage-guide", "reference"
+      ]
+    },
+    "title": {"type": "string"},
+    "holon_id": {"type": "string"},
+    "holon_path": {"type": "string"},
+    "scope": {
+      "type": "string",
+      "enum": ["holon-root", "quadrant", "aspect", "stage", "evidence", "synthesis", "system", "theory"]
+    },
+    "quadrant": {
+      "type": ["string", "null"],
+      "enum": ["UL_Consciousness", "UR_Behavior", "LL_Culture", "LR_Systems", "cross", null]
+    },
+    "aspect": {"type": ["string", "null"]},
+    "stage": {"type": ["string", "null"], "pattern": "^(L[1-8][ab]?|null)$"},
+    "sub_holon": {"type": ["string", "null"]},
+    "layer": {"type": "integer", "minimum": 1, "maximum": 5},
+    "synthesis_confidence": {"type": "string", "enum": ["low", "medium", "high"]},
+    "synthesis_status": {"type": "string", "enum": ["draft", "in-review", "published", "needs-update", "stub"]},
+    "evidence_basis": {"type": "array", "items": {"type": "string"}},
+    "related_docs": {"type": "object"},
+    "open_questions_count": {"type": "integer", "minimum": 0},
+    "contradictions_count": {"type": "integer", "minimum": 0},
+    "created": {"type": "string"},
+    "last_synthesized": {"type": "string"},
+    "last_evidence_updated": {"type": "string"},
+    "synthesis_version": {"type": "string"},
+    "audience": {"type": "array"},
+    "sensitivity": {"type": "string", "enum": ["public", "sensitive", "restricted"]},
+    "language": {"type": "string"},
+    "ai_assisted": {"type": "boolean"},
+    "human_synthesizer": {"type": ["string", "null"]},
+    "peer_reviewers": {"type": "array"}
+  }
+}

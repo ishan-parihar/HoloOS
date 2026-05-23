@@ -1,0 +1,291 @@
+# CivilizationOS — Earth Civilizations Manifest
+# Civilization Blocs, Civilizations, IGOs, Trans-Nationals, World Religions, Theaters
+schema_version: "2.0"
+description: "Earth's civilizational layer — blocs, civilizations, IGOs, religions, theaters"
+
+holons:
+  # ─── Civilization Blocs ───────────────────────────────────
+  - slug: indic-sphere
+    name: Indic Sphere
+    type: T05
+    scale: S10
+    type_name: civilization_bloc
+    parent: H.S03.T12.earth
+
+  - slug: sino-sphere
+    name: Sino Sphere
+    type: T05
+    scale: S10
+    type_name: civilization_bloc
+    parent: H.S03.T12.earth
+
+  - slug: anglo-sphere
+    name: Anglo Sphere
+    type: T05
+    scale: S10
+    type_name: civilization_bloc
+    parent: H.S03.T12.earth
+
+  - slug: islamic-world
+    name: Islamic World
+    type: T05
+    scale: S10
+    type_name: civilization_bloc
+    parent: H.S03.T12.earth
+
+  - slug: latin-world
+    name: Latin World
+    type: T05
+    scale: S10
+    type_name: civilization_bloc
+    parent: H.S03.T12.earth
+
+  - slug: african-civilizations
+    name: African Civilizations
+    type: T05
+    scale: S10
+    type_name: civilization_bloc
+    parent: H.S03.T12.earth
+
+  # ─── Civilizations ────────────────────────────────────────
+  - slug: india
+    name: India
+    type: T01
+    scale: S11
+    type_name: civilization
+    parent: H.S03.T12.earth
+    stage:
+      center_of_gravity: [L5a, L4]
+      ascending: [L5b]
+      veil_status: heavy
+      shadow:
+        submergent:
+          dark_addictions: [L4, L3]
+          dark_allergies: [L5b]
+        emergent:
+          golden_addictions: [L7]
+          golden_allergies: [L6a]
+      archetypal_mind:
+        significator: Hierophant_Conflicted
+        transformation_phase: pre-Lovers
+        great_way: Chariot_Wobbling
+        choice_polarity: undetermined
+
+  - slug: usa
+    name: United States of America
+    type: T01
+    scale: S11
+    type_name: civilization
+    parent: H.S03.T12.earth
+    stage:
+      center_of_gravity: [L5a, L5b]
+      ascending: [L6a]
+      shadow:
+        submergent:
+          dark_addictions: [L3, L4]
+          dark_allergies: [L5b]
+        emergent:
+          golden_allergies: [L6a]
+
+  - slug: china
+    name: China
+    type: T01
+    scale: S11
+    type_name: civilization
+    parent: H.S03.T12.earth
+    stage:
+      center_of_gravity: [L4, L5a]
+      shadow:
+        submergent:
+          dark_addictions: [L4, L3]
+          dark_allergies: [L5b]
+
+  - slug: russia
+    name: Russia
+    type: T01
+    scale: S11
+    type_name: civilization
+    parent: H.S03.T12.earth
+    stage:
+      center_of_gravity: [L3, L4]
+      shadow:
+        submergent:
+          dark_addictions: [L3]
+          dark_allergies: [L5a]
+
+  - slug: eu
+    name: European Union
+    type: T01
+    scale: S11
+    type_name: civilization
+    parent: H.S03.T12.earth
+    stage:
+      center_of_gravity: [L5b, L6a]
+      ascending: [L6a]
+
+  # ─── Inter-Governmental Orgs ──────────────────────────────
+  - slug: un
+    name: United Nations
+    type: T01
+    scale: S13
+    type_name: inter_govt_org
+    parent: H.S03.T12.earth
+
+  - slug: brics
+    name: BRICS+
+    type: T01
+    scale: S13
+    type_name: inter_govt_org
+    parent: H.S03.T12.earth
+
+  - slug: wto
+    name: World Trade Organization
+    type: T01
+    scale: S13
+    type_name: inter_govt_org
+    parent: H.S03.T12.earth
+
+  - slug: imf
+    name: International Monetary Fund
+    type: T02
+    scale: S13
+    type_name: inter_govt_org
+    parent: H.S03.T12.earth
+
+  # ─── Trans-National ───────────────────────────────────────
+  - slug: internet
+    name: Internet
+    type: T07
+    scale: S12
+    type_name: trans_national
+    parent: H.S03.T12.earth
+
+  - slug: global-capital
+    name: Global Capital
+    type: T02
+    scale: S12
+    type_name: trans_national
+    parent: H.S03.T12.earth
+
+  # ─── World Religions (LL_Culture of Earth) ────────────────
+  - slug: hinduism
+    name: Hinduism
+    type: T03
+    scale: S70
+    type_name: religion
+    parent: H.S03.T12.earth
+    stage:
+      center_of_gravity: [L2, L4]
+
+  - slug: islam
+    name: Islam
+    type: T03
+    scale: S70
+    type_name: religion
+    parent: H.S03.T12.earth
+    stage:
+      center_of_gravity: [L4]
+
+  - slug: christianity
+    name: Christianity
+    type: T03
+    scale: S70
+    type_name: religion
+    parent: H.S03.T12.earth
+    stage:
+      center_of_gravity: [L4, L5b]
+
+  - slug: buddhism
+    name: Buddhism
+    type: T03
+    scale: S70
+    type_name: religion
+    parent: H.S03.T12.earth
+    stage:
+      center_of_gravity: [L4, L6b]
+
+  - slug: judaism
+    name: Judaism
+    type: T03
+    scale: S70
+    type_name: religion
+    parent: H.S03.T12.earth
+
+  - slug: sikhism
+    name: Sikhism
+    type: T03
+    scale: S70
+    type_name: religion
+    parent: H.S03.T12.earth
+
+  - slug: confucianism
+    name: Confucianism
+    type: T03
+    scale: S70
+    type_name: religion
+    parent: H.S03.T12.earth
+
+  # ─── Global Ideologies ────────────────────────────────────
+  - slug: liberalism
+    name: Liberalism
+    type: T04
+    scale: S70
+    type_name: ideology
+    parent: H.S03.T12.earth
+
+  - slug: marxism
+    name: Marxism
+    type: T04
+    scale: S70
+    type_name: ideology
+    parent: H.S03.T12.earth
+
+  - slug: neoliberalism
+    name: Neoliberalism
+    type: T04
+    scale: S70
+    type_name: ideology
+    parent: H.S03.T12.earth
+
+  # ─── Earth-Level Theaters ─────────────────────────────────
+  - slug: climate-crisis
+    name: Climate Crisis
+    type: T16
+    scale: S60
+    type_name: theater
+    parent: H.S03.T12.earth
+
+  - slug: ai-disruption
+    name: AI Disruption
+    type: T16
+    scale: S60
+    type_name: theater
+    parent: H.S03.T12.earth
+
+  - slug: demographic-transition
+    name: Demographic Transition
+    type: T16
+    scale: S60
+    type_name: theater
+    parent: H.S03.T12.earth
+
+  - slug: gender-dynamics
+    name: Gender Dynamics
+    type: T16
+    scale: S60
+    type_name: theater
+    parent: H.S03.T12.earth
+
+  - slug: theological-conflict
+    name: Theological Conflict
+    type: T16
+    scale: S60
+    type_name: theater
+    parent: H.S03.T12.earth
+
+  - slug: institutional-decay
+    name: Institutional Decay
+    type: T16
+    scale: S60
+    type_name: theater
+    parent: H.S03.T12.earth

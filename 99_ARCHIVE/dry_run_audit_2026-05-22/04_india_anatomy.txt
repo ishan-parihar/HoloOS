@@ -1,0 +1,71 @@
+=== INDIA ANATOMY ===
+
+--- Root files ---
+_COVERAGE.md
+_INDEX.md
+_meta.yaml
+_NARRATIVE.md
+_OPEN_QUESTIONS.md
+_PROFILE.md
+_RELATIONS.md
+
+--- Root dirs ---
+_Evidence
+LL
+LR
+_Synthesis
+_Theaters
+UL
+UR
+
+--- LR/ contents ---
+_focal
+_OVERVIEW.md
+_sub
+
+--- LR/_focal/ contents ---
+_Aspects
+by_Stage
+_OVERVIEW.md
+_STAGE_HEATMAP.md
+
+--- LR/_focal/_Aspects/ (default aspects) ---
+Economics
+Education
+Environment
+Governance
+Healthcare
+_INDEX.md
+Infrastructure
+Justice
+Military
+Technology
+
+--- LR/_sub/ (child holons) ---
+_INDEX.md
+Organizations
+States
+Things
+
+--- UL/_sub/People/ ---
+ambedkar
+modi
+rahul-gandhi
+
+--- LL/_sub/ ---
+Ideologies
+_INDEX.md
+
+--- _Theaters/ ---
+
+--- _Synthesis/ ---
+_ARCHETYPAL_MIND_REPORT.md
+_BOUNDARY_DYNAMICS.md
+_CATALYST_EXPERIENCE_LOG.md
+Comparisons_Outbound
+_CROSS_LINE_PROFILE.md
+_ENERGY_CENTERS_REPORT.md
+_INTEGRAL_COHERENCE.md
+_SHADOW_ANALYSIS.md
+Trajectory_Scenarios
+_VEIL_PENETRATION_REPORT.md

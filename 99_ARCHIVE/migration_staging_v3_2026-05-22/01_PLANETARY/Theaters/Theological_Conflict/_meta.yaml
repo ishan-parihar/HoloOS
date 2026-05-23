@@ -1,0 +1,11 @@
+id: theater_theological_conflict
+type: theater
+parent: earth
+stage:
+  center_of_gravity: Blue (globally)
+  active_conflict: Blue vs. Orange secularism
+manifestations:
+  - Hindu_Muslim_South_Asia
+  - Sunni_Shia_Middle_East
+  - Secular_Religious_West
+  - Buddhist_Muslim_SE_Asia

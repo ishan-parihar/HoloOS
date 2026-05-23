@@ -1,0 +1,3 @@
+# Karnataka — Trajectory WORSTCASE
+
+*stub*

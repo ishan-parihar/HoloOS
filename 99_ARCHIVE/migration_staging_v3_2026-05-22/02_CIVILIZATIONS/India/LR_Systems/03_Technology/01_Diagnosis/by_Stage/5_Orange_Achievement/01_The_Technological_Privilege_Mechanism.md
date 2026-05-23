@@ -1,0 +1,1 @@
+/home/ishanp/Documents/CivilizationOS/02_CIVILIZATIONS/India/LR_Systems/03_Technology/01_Diagnosis/01_The_Technological_Privilege_Mechanism.md

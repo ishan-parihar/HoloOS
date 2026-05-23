@@ -1,0 +1,3 @@
+# Hinduism — Religion_Dark_Shadow 03_Implementation
+
+*stub*

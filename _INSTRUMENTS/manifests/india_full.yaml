@@ -1,0 +1,276 @@
+# CivilizationOS — India Full Manifest
+# All sub-holons of India: states, orgs, people, things, ideologies
+schema_version: "2.0"
+description: "India's complete sub-holon tree"
+
+holons:
+  # ─── States ───────────────────────────────────────────────
+  - slug: maharashtra
+    name: Maharashtra
+    type: T12
+    scale: S20
+    type_name: state
+    parent: H.S11.T01.india
+    stage:
+      center_of_gravity: [L5a]
+
+  - slug: uttar-pradesh
+    name: Uttar Pradesh
+    type: T12
+    scale: S20
+    type_name: state
+    parent: H.S11.T01.india
+    stage:
+      center_of_gravity: [L2, L4]
+
+  - slug: karnataka
+    name: Karnataka
+    type: T12
+    scale: S20
+    type_name: state
+    parent: H.S11.T01.india
+
+  - slug: tamil-nadu
+    name: Tamil Nadu
+    type: T12
+    scale: S20
+    type_name: state
+    parent: H.S11.T01.india
+
+  - slug: kerala
+    name: Kerala
+    type: T12
+    scale: S20
+    type_name: state
+    parent: H.S11.T01.india
+    stage:
+      center_of_gravity: [L5b]
+
+  - slug: gujarat
+    name: Gujarat
+    type: T12
+    scale: S20
+    type_name: state
+    parent: H.S11.T01.india
+    stage:
+      center_of_gravity: [L4, L5a]
+
+  - slug: west-bengal
+    name: West Bengal
+    type: T12
+    scale: S20
+    type_name: state
+    parent: H.S11.T01.india
+
+  - slug: delhi
+    name: Delhi
+    type: T12
+    scale: S20
+    type_name: state
+    parent: H.S11.T01.india
+
+  - slug: bihar
+    name: Bihar
+    type: T12
+    scale: S20
+    type_name: state
+    parent: H.S11.T01.india
+    stage:
+      center_of_gravity: [L2, L3]
+
+  - slug: rajasthan
+    name: Rajasthan
+    type: T12
+    scale: S20
+    type_name: state
+    parent: H.S11.T01.india
+
+  # ─── Cities ───────────────────────────────────────────────
+  - slug: mumbai
+    name: Mumbai
+    type: T12
+    scale: S22
+    type_name: city
+    parent: H.S20.T12.maharashtra
+
+  - slug: bangalore
+    name: Bangalore
+    type: T12
+    scale: S22
+    type_name: city
+    parent: H.S20.T12.karnataka
+
+  - slug: new-delhi
+    name: New Delhi
+    type: T12
+    scale: S22
+    type_name: city
+    parent: H.S20.T12.delhi
+
+  # ─── Organizations ────────────────────────────────────────
+  - slug: rss
+    name: Rashtriya Swayamsevak Sangh
+    type: T03
+    scale: S30
+    type_name: organization
+    parent: H.S11.T01.india
+    stage:
+      center_of_gravity: [L4]
+      shadow:
+        submergent:
+          dark_addictions: [L3, L4]
+          dark_allergies: [L5b]
+        emergent:
+          golden_allergies: [L6a]
+
+  - slug: bjp
+    name: Bharatiya Janata Party
+    type: T01
+    scale: S30
+    type_name: organization
+    parent: H.S11.T01.india
+
+  - slug: inc
+    name: Indian National Congress
+    type: T01
+    scale: S30
+    type_name: organization
+    parent: H.S11.T01.india
+
+  - slug: tata-group
+    name: Tata Group
+    type: T02
+    scale: S30
+    type_name: organization
+    parent: H.S11.T01.india
+
+  # ─── People ───────────────────────────────────────────────
+  - slug: modi
+    name: Narendra Modi
+    type: T13
+    scale: S40
+    type_name: person
+    parent: H.S11.T01.india
+    stage:
+      center_of_gravity: [L4, L5a]
+      shadow:
+        submergent:
+          dark_addictions: [L3, L4]
+          dark_allergies: [L5b, L6a]
+        emergent:
+          golden_allergies: [L5b, L6a]
+      archetypal_mind:
+        significator: Hierophant_Warrior
+        transformation_phase: stalled
+        choice_polarity: leans_STS
+
+  - slug: ambedkar
+    name: B.R. Ambedkar
+    type: T13
+    scale: S40
+    type_name: person
+    parent: H.S11.T01.india
+    stage:
+      center_of_gravity: [L6a, L6b]
+      tier: second
+      archetypal_mind:
+        significator: Sage_Liberator
+        transformation_phase: post-Lovers
+        choice_polarity: STO
+
+  - slug: rahul-gandhi
+    name: Rahul Gandhi
+    type: T13
+    scale: S40
+    type_name: person
+    parent: H.S11.T01.india
+    stage:
+      center_of_gravity: [L5b, L5a]
+
+  # ─── Things ───────────────────────────────────────────────
+  - slug: constitution-of-india
+    name: Constitution of India
+    type: T08
+    scale: S50
+    type_name: legal_document
+    parent: H.S11.T01.india
+    stage:
+      center_of_gravity: [L6a]
+
+  - slug: upi
+    name: UPI Architecture
+    type: T07
+    scale: S50
+    type_name: technology
+    parent: H.S11.T01.india
+
+  - slug: aadhaar
+    name: Aadhaar
+    type: T07
+    scale: S50
+    type_name: technology
+    parent: H.S11.T01.india
+
+  # ─── India-specific Ideologies (LL_Culture) ───────────────
+  - slug: hindutva
+    name: Hindutva
+    type: T04
+    scale: S70
+    type_name: ideology
+    parent: H.S11.T01.india
+    stage:
+      center_of_gravity: [L4, L3]
+
+  # ─── USA sub-holons ───────────────────────────────────────
+  - slug: trump
+    name: Donald Trump
+    type: T13
+    scale: S40
+    type_name: person
+    parent: H.S11.T01.usa
+    stage:
+      center_of_gravity: [L3, L5a]
+      shadow:
+        submergent:
+          dark_addictions: [L3]
+          dark_allergies: [L5b]
+
+  - slug: epstein-network
+    name: Epstein Network
+    type: T17
+    scale: S30
+    type_name: network
+    parent: H.S11.T01.usa
+
+  # ─── China sub-holons ─────────────────────────────────────
+  - slug: xi-jinping
+    name: Xi Jinping
+    type: T13
+    scale: S40
+    type_name: person
+    parent: H.S11.T01.china
+    stage:
+      center_of_gravity: [L4, L5a]
+      archetypal_mind:
+        significator: Hierophant_Emperor
+        choice_polarity: leans_STS
+
+  - slug: ccp
+    name: Chinese Communist Party
+    type: T01
+    scale: S30
+    type_name: organization
+    parent: H.S11.T01.china
+
+  # ─── Russia sub-holons ────────────────────────────────────
+  - slug: putin
+    name: Vladimir Putin
+    type: T13
+    scale: S40
+    type_name: person
+    parent: H.S11.T01.russia
+    stage:
+      center_of_gravity: [L3, L4]
+      archetypal_mind:
+        significator: Warrior_Strategist
+        choice_polarity: leans_STS

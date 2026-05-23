@@ -1,0 +1,12 @@
+id: theater_gender_dynamics
+type: theater
+parent: earth
+stage:
+  center_of_gravity: Orange-Green (globally)
+  active_conflict: Blue vs. Green
+manifestations:
+  - In_India
+  - In_USA
+  - In_China
+  - In_Islamic_World
+  - In_EU

@@ -1,0 +1,3 @@
+# Liberalism — Trajectory BLACKSWAN
+
+*stub*

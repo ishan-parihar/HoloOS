@@ -1,0 +1,15 @@
+id: eu
+type: civilization_bloc
+parent: earth
+stage:
+  center_of_gravity: Green-Yellow
+  dominant: Green
+  ascending: Yellow
+  shadow: Green pathology (moral superiority, boundary failure)
+archetype: Sage/Diplomat
+trajectory: Green-Yellow integration under Blue regression stress
+children:
+  - type: member_states
+  - type: organizations
+  - type: people
+  - type: things

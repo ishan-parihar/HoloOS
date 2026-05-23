@@ -1,0 +1,3 @@
+# Bangalore — Evidence Registry
+
+*stub*

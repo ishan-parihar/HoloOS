@@ -1,0 +1,13 @@
+id: rss
+type: organization
+parent: india
+stage:
+  center_of_gravity: Blue
+  dominant: Blue (order, duty, tradition)
+  shadow: Red (power enforcement masked by Blue morality)
+archetype: Warrior-Priest
+trajectory: Blue consolidation technology resisting Orange/Green
+children:
+  - type: sub_organizations
+    items: [VHP, Bajrang_Dal, ABVP, BJP]
+  - type: people

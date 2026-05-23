@@ -1,0 +1,3 @@
+# Earth — Collective_Veil_Status Diagnosis Synthesis
+
+*stub*

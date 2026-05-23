@@ -1,0 +1,15 @@
+id: constitution_of_india
+type: thing
+subtype: legal_document
+parent: india
+creator: BR_Ambedkar (primary architect)
+year: 1950
+stage:
+  design_stage: Yellow (systems thinking, balancing competing interests)
+  current_interpretation: Blue-Orange (legalistic + market-oriented)
+  shadow: Gap between constitutional vision and implementation
+significance: Most sophisticated Yellow-stage governance document in Indian history
+cross_links:
+  - 02_CIVILIZATIONS/India/People/BR_Ambedkar/
+  - 02_CIVILIZATIONS/India/LR_Systems/01_Governance/
+  - 02_CIVILIZATIONS/India/LR_Systems/04_Justice/

@@ -1,0 +1,11 @@
+id: gujarat
+type: state
+parent: india
+population: 63_million
+stage:
+  center_of_gravity: Blue-Orange
+  dominant: Orange (entrepreneurial, business-oriented)
+  substrate: Blue (Hindutva laboratory, 2002 trauma)
+  shadow: Red (communal violence history)
+key_cities: [Ahmedabad, Surat, Vadodara]
+note: Modi's home state — Blue-Orange developmental model
