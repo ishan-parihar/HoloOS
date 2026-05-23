@@ -7,17 +7,30 @@ from typing import Optional
 from .paths import find_repo_root, QUADRANT_NAMES, SKIP_DIRS, ROOT_SYNTHESIS_DOCS
 from .holon import discover_holons, Holon
 from .taxonomy import density_label, stage_codes
+from .synthesis import is_stub
 
 
 def _count_content_files(directory: Path) -> int:
-    """Count non-meta content files (excluding _-prefixed)."""
+    """Count non-meta content files (including non-stub aspect/stage syntheses, custom notes)."""
     if not directory.exists():
         return 0
     n = 0
     for p in directory.rglob("*"):
-        if p.is_file() and not p.name.startswith("_") and not p.name.startswith("."):
-            if not any(part in SKIP_DIRS for part in p.parts):
+        if not p.is_file():
+            continue
+        parts = p.parts
+        # Skip sub-holons, evidence, theaters, and prompts
+        if any(part in SKIP_DIRS or part in ["_sub", "_Evidence", "_Theaters", "_synthesis_prompts"] for part in parts):
+            continue
+        if p.name.startswith("."):
+            continue
+        # If it starts with an underscore, only count if it is not a stub
+        if p.name.startswith("_"):
+            if not is_stub(p):
                 n += 1
+        else:
+            # Custom research files (do not start with underscore)
+            n += 1
     return n
 
 
@@ -73,12 +86,12 @@ def audit_holon(holon: Holon) -> dict:
                                 result["stages_mapped"].append(stage_code)
 
     # Evidence
-    ev = base / "4_Evidence"
+    ev = base / "_Evidence"
     if ev.exists():
         for et in ["Datasets", "Primary", "Secondary", "AI_Generated", "Images"]:
             etp = ev / et
             if etp.exists():
-                result["evidence"][et] = sum(1 for x in etp.iterdir() if x.is_dir())
+                result["evidence"][et] = sum(1 for x in etp.iterdir() if x.is_file() and not x.name.startswith("."))
             else:
                 result["evidence"][et] = 0
 

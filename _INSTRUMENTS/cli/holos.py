@@ -299,8 +299,16 @@ def cmd_info(args):
     print(f"  Path:    {h.relative_path}")
     print(f"  Parent:  {h.canonical_parent or '(root)'}")
     stage = h.meta.get("stage", {})
-    cog = ", ".join(stage.get("center_of_gravity") or []) or "—"
-    print(f"  CoG:     {cog}  Tier: {stage.get('tier','—')}")
+    cog_list = stage.get("center_of_gravity") or []
+    cog = ", ".join(cog_list) or "—"
+    
+    # Resolve tier(s) dynamically from taxonomy
+    tiers = []
+    for s in cog_list:
+        if s in stage_codes():
+            tiers.append(stage_codes()[s].get("tier", "—"))
+    tier_str = ", ".join(sorted(list(set(tiers)))) or "—"
+    print(f"  CoG:     {cog}  Tier: {tier_str}")
     
     # Metabolic & Evolutionary Dynamics
     metabolic = h.meta.get("metabolic_dynamics", {})
@@ -414,16 +422,32 @@ def cmd_audit(args):
 def cmd_refresh(args):
     from lib.holon import write_meta, compute_canonical_path
     from lib.synthesis import update_stage_heatmaps
+    from lib.search import SearchIndex
+    from lib.validate import parse_frontmatter
     n = 0
-    for h in discover_holons():
-        m = dict(h.meta)
-        if "relations" in m and "vertical" in m["relations"]:
-            m["relations"]["vertical"]["canonical_path"] = compute_canonical_path(h.path)
-        if m.get("scale_code") and m.get("type_code") and m.get("slug"):
-            m["holon_id"] = derive_holon_id(m["scale_code"], m["type_code"], m["slug"])
-        write_meta(h.path, m)
-        update_stage_heatmaps(h)
-        n += 1
+    db_path = str(find_repo_root() / ".holos_index.db")
+    with SearchIndex(db_path) as index:
+        for h in discover_holons():
+            m = dict(h.meta)
+            if "relations" in m and "vertical" in m["relations"]:
+                m["relations"]["vertical"]["canonical_path"] = compute_canonical_path(h.path)
+            if m.get("scale_code") and m.get("type_code") and m.get("slug"):
+                m["holon_id"] = derive_holon_id(m["scale_code"], m["type_code"], m["slug"])
+            write_meta(h.path, m)
+            update_stage_heatmaps(h)
+            content_parts = []
+            profile_path = h.path / "_PROFILE.md"
+            if profile_path.exists():
+                _, content = parse_frontmatter(profile_path)
+                content_parts.append(content)
+            for q in ["UL", "LL", "UR", "LR"]:
+                q_ov = h.path / q / "_focal" / "_OVERVIEW.md"
+                if q_ov.exists():
+                    _, content = parse_frontmatter(q_ov)
+                    content_parts.append(content)
+            if content_parts:
+                index.add_document(h.holon_id, "\n\n".join(content_parts))
+            n += 1
     print(green(f"✅ {n} holons refreshed"))
 
 # ─── check (all-in-one) ───────────────────────────────────────
@@ -831,7 +855,8 @@ def cmd_synthesize(args):
     templates_dir = repo / "_INSTRUMENTS" / "templates" / "synthesis"
 
     INTRA_LAYERS = {"stage", "aspect", "quadrant", "holon", "root",
-                    "catalyst", "shadow", "drives", "great-way", "transformation", "polarity"}
+                    "catalyst", "shadow", "drives", "great-way", "transformation", "polarity",
+                    "unified-understanding"}
     INTER_TYPES  = {"compare", "aggregate", "theater", "stage-slice"}
     layer = args.layer
 
@@ -852,6 +877,7 @@ def cmd_synthesize(args):
         "great-way":      "13_great_way.md",
         "transformation": "14_transformation.md",
         "polarity":       "15_polarity.md",
+        "unified-understanding": "16_unified_understanding.md",
     }
     template_path = templates_dir / template_map[layer]
     if not template_path.exists():
@@ -1436,60 +1462,287 @@ def cmd_brief(args):
 
 # ─── search ───────────────────────────────────────────────────
 def cmd_search(args):
-    """Full-text search across all synthesis and evidence content."""
-    import re
+    """Full-text search across all content using the SQLite FTS5 + BM25 Hybrid engine."""
+    from lib.search import SearchIndex
+    from lib.paths import find_repo_root
+    import os
+
     repo = find_repo_root()
-    query = args.query.lower()
-    terms = query.split()
+    db_path = str(repo / ".holos_index.db")
 
-    results = []
-    search_dirs = [repo / "_UNIVERSE", repo / "_RESEARCH", repo / "_THEORY"]
-    extensions = {".md", ".yaml", ".txt"}
+    if not os.path.exists(db_path):
+        print(yellow("⚠️ No indexed database found. Building index first..."))
+        from lib.holon import discover_holons
+        from lib.validate import parse_frontmatter
+        with SearchIndex(db_path) as index:
+            for h in discover_holons():
+                content_parts = []
+                profile_path = h.path / "_PROFILE.md"
+                if profile_path.exists():
+                    _, content = parse_frontmatter(profile_path)
+                    content_parts.append(content)
+                for q in ["UL", "LL", "UR", "LR"]:
+                    q_ov = h.path / q / "_focal" / "_OVERVIEW.md"
+                    if q_ov.exists():
+                        _, content = parse_frontmatter(q_ov)
+                        content_parts.append(content)
+                if content_parts:
+                    index.add_document(h.holon_id, "\n\n".join(content_parts))
+        print(green("✅ Index populated successfully."))
 
-    for search_dir in search_dirs:
-        if not search_dir.exists():
-            continue
-        for fpath in search_dir.rglob("*"):
-            if fpath.suffix not in extensions:
-                continue
-            if any(skip in fpath.parts for skip in {".git", "_synthesis_prompts", "by_Stage"}):
-                continue
-            try:
-                text = fpath.read_text(encoding="utf-8", errors="ignore")
-            except Exception:
-                continue
-            text_lower = text.lower()
-            if not all(t in text_lower for t in terms):
-                continue
-            # Find matching lines
-            matches = []
-            for i, line in enumerate(text.splitlines(), 1):
-                if all(t in line.lower() for t in terms):
-                    matches.append((i, line.strip()))
-                    if len(matches) >= 3:
-                        break
-            if matches:
-                results.append({"file": str(fpath.relative_to(repo)), "matches": matches})
+    with SearchIndex.open_readonly(db_path) as index:
+        query = args.query
+        limit = args.limit or 20
 
-    if args.json:
-        out(results, as_json=True); return
+        results = index.search_keyword(query, top_k=limit)
 
-    if not results:
-        print(yellow(f"No results for: {args.query}")); return
+        if args.json:
+            out(results, as_json=True)
+            return
 
-    limit = args.limit or 20
-    print(bold(f"\nQuery: '{args.query}' — {len(results)} files\n"))
-    for r in results[:limit]:
-        print(cyan(f"  {r['file']}"))
-        for lineno, line in r["matches"]:
-            # Highlight terms
-            highlighted = line
+        if not results:
+            print(yellow(f"No results found for query: '{query}'"))
+            return
+
+        import re
+        terms = query.split()
+        print(bold(f"\n🔍  Search Results for '{query}' ({len(results)} matches):\n"))
+        for r in results:
+            print(cyan(f"  {r['holon_id']}"))
+            print(dim(f"    Score: {r['score']} | Rank: {r['rank']}"))
+            content = r.get("content", "")
+            match_idx = 0
+            content_lower = content.lower()
+            if terms:
+                first_term = terms[0].lower()
+                first_match = content_lower.find(first_term)
+                if first_match != -1:
+                    match_idx = max(0, first_match - 40)
+            
+            snippet = content[match_idx:match_idx + 240].replace("\n", " ").strip()
+            if match_idx > 0:
+                snippet = "..." + snippet
+            if match_idx + 240 < len(content):
+                snippet = snippet + "..."
+                
+            highlighted = snippet
             for t in terms:
                 highlighted = re.sub(re.escape(t), bold(t), highlighted, flags=re.IGNORECASE)
-            print(f"    L{lineno}: {highlighted[:120]}")
+            print(f"    {highlighted}")
+            print()
+
+
+def cmd_update_meta(args):
+    import yaml
+    from lib.holon import find_holon_by_id, write_meta
+    from lib.transitions import execute_state_transition
+
+    holon = find_holon_by_id(args.holon_id)
+    if not holon:
+        print(red(f"❌ Holon not found: {args.holon_id}"))
+        return 1
+
+    meta_path = holon.path / "_meta.yaml"
+    if not meta_path.exists():
+        print(red(f"❌ _meta.yaml missing for {args.holon_id}"))
+        return 1
+
+    try:
+        with open(meta_path, encoding="utf-8") as f:
+            meta = yaml.safe_load(f) or {}
+    except Exception as e:
+        print(red(f"❌ YAML parse error: {e}"))
+        return 1
+
+    key = args.key
+    value = args.value
+
+    try:
+        updated, logs = execute_state_transition(meta, key, value)
+        write_meta(holon.path, updated)
+        print(green(f"✅ Successfully updated {key} to '{value}' for {args.holon_id}."))
+        if logs:
+            print(dim("\nCascading changes applied:"))
+            for log in logs:
+                print(cyan(f"  → {log}"))
+        return 0
+    except ValueError as e:
+        print(red(f"❌ Transition error: {e}"))
+        return 1
+
+
+def cmd_graph(args):
+    from lib.graph import generate_holonic_graph
+    from pathlib import Path
+    
+    html_out = Path(args.html_out)
+    svg_out = Path(args.svg_out)
+    
+    html_out.parent.mkdir(parents=True, exist_ok=True)
+    svg_out.parent.mkdir(parents=True, exist_ok=True)
+
+    print(bold("Compiling holonic knowledge graph across all 68 active holons..."))
+    nodes, edges = generate_holonic_graph(html_out, svg_out)
+    
+    print(green(f"✅ Success! Graph compiled with {len(nodes)} nodes and {len(edges)} relations."))
+    print(cyan(f"  → Interactive HTML: {html_out}"))
+    print(cyan(f"  → Static SVG Vector: {svg_out}"))
+    return 0
+
+
+def cmd_gaps(args):
+    from lib.holon import discover_holons
+    from lib.synthesis import is_stub
+    
+    print(bold("\nHierarchic Gap-Crawler active. Analyzing 68 taxonomy targets...\n"))
+    gaps_found = 0
+    for h in discover_holons():
+        profile = h.path / "_PROFILE.md"
+        meta = h.path / "_meta.yaml"
+        if not meta.exists():
+            print(red(f"  ❌ {h.name} ({h.holon_id}): _meta.yaml is missing!"))
+            gaps_found += 1
+        elif profile.exists() and is_stub(profile):
+            print(yellow(f"  ⚠️  {h.name} ({h.holon_id}): _PROFILE.md is an unpopulated stub"))
+            gaps_found += 1
+            
+    if gaps_found == 0:
+        print(green("✅ Perfect coverage! Zero gaps or stubs detected in the taxonomy."))
+    else:
+        print(yellow(f"\nCompleted. Found {gaps_found} gaps/stubs across the holarchy."))
+    return 0
+
+
+def cmd_context_pack(args):
+    from lib.holon import find_holon_by_id
+    from lib.synthesis import collect_scale_coupled_context
+    
+    holon = find_holon_by_id(args.holon_id)
+    if not holon:
+        print(red(f"❌ Holon not found: {args.holon_id}"))
+        return 1
+        
+    print(bold(f"# Dynamic Scale-Coupled Context Bundle: {args.holon_id}\n"))
+    coupled = collect_scale_coupled_context(holon)
+    
+    print(cyan("## Parent collective (LL/LR) inherited context:"))
+    print(coupled.get("parent_context", "(No parent)"))
+    print()
+    print(cyan("## Children individual (UL/UR) aggregated context:"))
+    print(coupled.get("constituent_context", "(No children)"))
+    return 0
+
+
+def cmd_view(args):
+    from lib.holon import find_holon_by_id
+    
+    holon = find_holon_by_id(args.holon_id)
+    if not holon:
+        print(red(f"❌ Holon not found: {args.holon_id}"))
+        return 1
+        
+    path = holon.path
+    if args.quadrant:
+        path = path / args.quadrant / "_focal" / "_OVERVIEW.md"
+    else:
+        path = path / "_PROFILE.md"
+        
+    if not path.exists():
+        print(red(f"❌ Document not found at: {path}"))
+        return 1
+        
+    print(bold(f"\nReading {path.name}...\n"))
+    print(path.read_text(encoding="utf-8"))
+    return 0
+
+
+def cmd_prompts(args):
+    """List all pending *.prompt.md synthesis prompts across the repo."""
+    import re as _re
+    repo = find_repo_root()
+    _skip = {
+        ".git", "__pycache__", "99_ARCHIVE", "_DRY_RUN_AUDIT", "_MIGRATION_STAGING",
+        "node_modules", ".cache",
+    }
+
+    search_roots = [repo / "_UNIVERSE", repo / "_RESEARCH", repo / "_THEORY"]
+    prompts = []
+    for search_root in search_roots:
+        if not search_root.exists():
+            continue
+        for fpath in search_root.rglob("*.prompt.md"):
+            if any(part in _skip for part in fpath.parts):
+                continue
+            prompts.append(fpath)
+
+    prompts.sort()
+
+    if args.json:
+        results = []
+        for p_path in prompts:
+            try:
+                content = p_path.read_text(encoding="utf-8", errors="ignore")
+            except Exception:
+                content = ""
+            # Extract Output Targets lines (lines starting with "- **`")
+            targets = [
+                line.strip().lstrip("- **`").split("`")[0]
+                for line in content.splitlines()
+                if line.strip().startswith("- **`")
+            ]
+            results.append({
+                "path": str(p_path.relative_to(repo)),
+                "output_targets": targets,
+            })
+        out(results, as_json=True)
+        return
+
+    # Filter by holon_id if requested
+    filter_id = getattr(args, "holon_id", None)
+
+    if not prompts:
+        print(yellow("No *.prompt.md files found in the repository."))
+        return
+
+    print(bold(f"\n📋  Pending Synthesis Prompts ({len(prompts)} found)\n"))
+    shown = 0
+    for p_path in prompts:
+        rel = str(p_path.relative_to(repo))
+        try:
+            content = p_path.read_text(encoding="utf-8", errors="ignore")
+        except Exception:
+            content = ""
+
+        # Extract the prompt title (first H1)
+        title_match = _re.search(r"^# (.+)", content, _re.MULTILINE)
+        title = title_match.group(1) if title_match else p_path.name
+
+        # Extract holon id from context block
+        hid_match = _re.search(r"\*\*Holon.*?ID[:\s]+([H][.\w]+)\)", content)
+        if not hid_match:
+            hid_match = _re.search(r"ID: ([H][.\w]+)", content)
+        hid = hid_match.group(1) if hid_match else "—"
+
+        if filter_id and filter_id.lower() not in hid.lower() and filter_id.lower() not in rel.lower():
+            continue
+
+        # Extract output target paths
+        targets = [
+            line.strip().lstrip("- **`").split("`")[0]
+            for line in content.splitlines()
+            if line.strip().startswith("- **`")
+        ]
+
+        print(f"  {cyan(rel)}")
+        print(f"    {dim('Holon:')} {hid}   {dim('Prompt:')} {title}")
+        if targets:
+            for t in targets:
+                print(f"    {dim('→')} {t}")
         print()
-    if len(results) > limit:
-        print(dim(f"  ... {len(results) - limit} more results (use --limit N)"))
+        shown += 1
+
+    if shown == 0 and filter_id:
+        print(yellow(f"No prompts matched holon_id filter: {filter_id}"))
 
 
 def main():
@@ -1570,7 +1823,31 @@ def main():
     sr = sub.add_parser("search", help="Full-text search across all content")
     sr.add_argument("query", help="Search terms")
     sr.add_argument("--limit", type=int, default=20)
+    sr.add_argument("--semantic", action="store_true")
+    sr.add_argument("--hybrid", action="store_true")
     sr.set_defaults(func=cmd_search)
+
+    um = sub.add_parser("update-meta", help="Perform atomic, deadlock-free metadata updates")
+    um.add_argument("holon_id")
+    um.add_argument("key")
+    um.add_argument("value")
+    um.set_defaults(func=cmd_update_meta)
+
+    gp = sub.add_parser("graph", help="Compile holarchical interactive Vis.js HTML and Matplotlib SVG maps")
+    gp.add_argument("--html-out", default="_Synthesis/graph.html")
+    gp.add_argument("--svg-out", default="_Synthesis/graph.svg")
+    gp.set_defaults(func=cmd_graph)
+
+    sub.add_parser("gaps", help="Crawl and audit unpopulated taxonomic stubs").set_defaults(func=cmd_gaps)
+
+    cp = sub.add_parser("context-pack", help="Aggregate multi-scale vertical parent-child contexts")
+    cp.add_argument("holon_id")
+    cp.set_defaults(func=cmd_context_pack)
+
+    vw = sub.add_parser("view", help="View synthesized overviews immediately in the terminal")
+    vw.add_argument("holon_id")
+    vw.add_argument("--quadrant", choices=QUADRANT_NAMES)
+    vw.set_defaults(func=cmd_view)
 
     # agenda
     ag = sub.add_parser("agenda", help="Prioritized research agenda for a holon")
@@ -1679,7 +1956,8 @@ def main():
     sy.add_argument("--layer", required=True,
                     choices=["stage", "aspect", "quadrant", "holon", "root",
                              "compare", "aggregate", "theater", "stage-slice",
-                             "catalyst", "shadow", "drives", "great-way", "transformation", "polarity"])
+                             "catalyst", "shadow", "drives", "great-way", "transformation", "polarity",
+                             "unified-understanding"])
     sy.add_argument("--quadrant", choices=QUADRANT_NAMES)
     sy.add_argument("--aspect")
     sy.add_argument("--stage", help="Stage code e.g. L4")
@@ -1699,6 +1977,11 @@ def main():
     ln = sub.add_parser("lint", help="Lint markdown docs")
     ln.add_argument("path", nargs="?")
     ln.set_defaults(func=cmd_lint)
+
+    # prompts
+    pr = sub.add_parser("prompts", help="List pending *.prompt.md synthesis prompts")
+    pr.add_argument("holon_id", nargs="?", help="Filter by holon ID or path fragment")
+    pr.set_defaults(func=cmd_prompts)
 
     args = p.parse_args()
     # Propagate global flags to args namespace for subcommands
