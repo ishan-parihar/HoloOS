@@ -7,6 +7,15 @@
 graphify-out/cache/
 graphify-out/.graphify_*
 
+# Generated search index
+.holos_index.db
+
+# Agent working directories
+.agents/
+
+# Generated synthesis output (graph.html, graph.svg — regenerated via ./holos graph)
+_Synthesis/
+
 # OS files
 .DS_Store
 Thumbs.db
