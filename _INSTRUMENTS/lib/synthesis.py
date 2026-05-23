@@ -154,6 +154,89 @@ def compute_readiness(holon: Holon) -> dict:
         "requires": "holon layer (integral coherence)",
     }
 
+    # Helper to check aspect overviews
+    def _has_aspect_overview(q: str, asp: str) -> bool:
+        ov = hp / q / "_focal" / "_Aspects" / asp / "_OVERVIEW.md"
+        return ov.exists() and not is_stub(ov)
+
+    # ── Catalyst layer ──
+    cat_cb = _has_aspect_overview("UL", "Contact_Boundary_Configuration")
+    cat_ip = _has_aspect_overview("UL", "Catalyst_Ingestion_Patterns")
+    result["layers"]["catalyst"] = {
+        "contact_boundary": cat_cb,
+        "ingestion_patterns": cat_ip,
+        "ready": cat_cb and cat_ip,
+        "requires": "UL aspects (Contact_Boundary_Configuration and Catalyst_Ingestion_Patterns)",
+    }
+
+    # ── Shadow layer ──
+    cat_proc = hp / "_Synthesis" / "_CATALYST_PROCESSING.md"
+    sh_knot = _has_aspect_overview("UL", "Submergent_Knot_Inventory")
+    sh_horiz = _has_aspect_overview("UL", "Emergent_Unconscious_Horizon")
+    sh_emb = _has_aspect_overview("UL", "Embedded_Unconscious_Map")
+    result["layers"]["shadow"] = {
+        "catalyst_processing_populated": not is_stub(cat_proc),
+        "submergent_knot_inventory": sh_knot,
+        "emergent_unconscious_horizon": sh_horiz,
+        "embedded_unconscious_map": sh_emb,
+        "ready": (not is_stub(cat_proc)) and sh_knot and sh_horiz and sh_emb,
+        "requires": "Catalyst Processing (_CATALYST_PROCESSING.md) and UL aspects (Submergent_Knot_Inventory, Emergent_Unconscious_Horizon, Embedded_Unconscious_Map)",
+    }
+
+    # ── Drives layer ──
+    sh_anal = hp / "_Synthesis" / "_SHADOW_ANALYSIS.md"
+    dr_arch = _has_aspect_overview("UR", "Drive_Architecture")
+    result["layers"]["drives"] = {
+        "shadow_analysis_populated": not is_stub(sh_anal),
+        "drive_architecture": dr_arch,
+        "ready": (not is_stub(sh_anal)) and dr_arch,
+        "requires": "Shadow Analysis (_SHADOW_ANALYSIS.md) and UR aspect (Drive_Architecture)",
+    }
+
+    # ── Great Way layer ──
+    dr_integ = hp / "_Synthesis" / "_DRIVES_INTEGRATION.md"
+    parent_ready = True
+    parent_id = holon.canonical_parent
+    parent_details = "None (root)"
+    if parent_id:
+        p_holon = find_holon_by_id(parent_id)
+        if p_holon:
+            p_ll = p_holon.path / "LL" / "_focal" / "_OVERVIEW.md"
+            p_lr = p_holon.path / "LR" / "_focal" / "_OVERVIEW.md"
+            has_ll = p_ll.exists() and not is_stub(p_ll)
+            has_lr = p_lr.exists() and not is_stub(p_lr)
+            parent_ready = has_ll and has_lr
+            parent_details = f"Parent {parent_id}: LL={has_ll}, LR={has_lr}"
+        else:
+            parent_ready = False
+            parent_details = f"Parent {parent_id} not found"
+            
+    result["layers"]["great-way"] = {
+        "drives_integration_populated": not is_stub(dr_integ),
+        "parent_ready": parent_ready,
+        "parent_details": parent_details,
+        "ready": (not is_stub(dr_integ)) and parent_ready,
+        "requires": "Drives Integration (_DRIVES_INTEGRATION.md) and Parent LL/LR overviews",
+    }
+
+    # ── Transformation layer ──
+    great_way_doc = hp / "_Synthesis" / "_GREAT_WAY.md"
+    tr_readiness = _has_aspect_overview("UL", "Transformation_Readiness")
+    result["layers"]["transformation"] = {
+        "great_way_populated": not is_stub(great_way_doc),
+        "transformation_readiness": tr_readiness,
+        "ready": (not is_stub(great_way_doc)) and tr_readiness,
+        "requires": "Great Way (_GREAT_WAY.md) and UL aspect (Transformation_Readiness)",
+    }
+
+    # ── Polarity layer ──
+    tr_events = hp / "_Synthesis" / "_TRANSFORMATION_EVENTS.md"
+    result["layers"]["polarity"] = {
+        "transformation_events_populated": not is_stub(tr_events),
+        "ready": not is_stub(tr_events),
+        "requires": "Transformation Events (_TRANSFORMATION_EVENTS.md)",
+    }
+
     # ── Overall score ──
     scores = [
         result["layers"]["stage"]["pct"],
@@ -161,6 +244,12 @@ def compute_readiness(holon: Holon) -> dict:
         result["layers"]["quadrant"]["pct"],
         100 if result["layers"]["holon"]["integral_coherence"] else 0,
         100 if result["layers"]["root"]["profile_synthesized"] else 0,
+        100 if result["layers"]["catalyst"]["ready"] else 0,
+        100 if result["layers"]["shadow"]["ready"] else 0,
+        100 if result["layers"]["drives"]["ready"] else 0,
+        100 if result["layers"]["great-way"]["ready"] else 0,
+        100 if result["layers"]["transformation"]["ready"] else 0,
+        100 if result["layers"]["polarity"]["ready"] else 0,
     ]
     overall_pct = sum(scores) // len(scores)
     if overall_pct == 0:
@@ -661,3 +750,60 @@ def get_synthesis_state(holon: Holon) -> dict:
         "last_synthesized": {},
         "synthesis_confidence": {},
     })
+
+
+def update_stage_heatmaps(holon: Holon) -> None:
+    """Regenerate _STAGE_HEATMAP.md for all quadrants of a holon based on content density."""
+    hp = holon.path
+    stages = ["L1", "L2", "L3", "L4", "L5a", "L5b", "L6a", "L6b", "L7", "L8"]
+    
+    for q in QUADRANT_NAMES:
+        focal_dir = hp / q / "_focal"
+        if not focal_dir.exists():
+            continue
+            
+        heatmap_path = focal_dir / "_STAGE_HEATMAP.md"
+        
+        lines = [
+            f"# {holon.name} — {q} Stage Heatmap\n",
+            "*Auto-generated by `holos refresh`. Do not edit manually.*\n",
+            "| Stage | Aspects Covered | Density |",
+            "|---|---|---|"
+        ]
+        
+        aspects_dir = focal_dir / "_Aspects"
+        aspect_list = []
+        if aspects_dir.exists():
+            aspect_list = [d for d in aspects_dir.iterdir() if d.is_dir() and not d.name.startswith("_")]
+            
+        for stage in stages:
+            covered = []
+            total_lines = 0
+            for ad in aspect_list:
+                by_stage_dir = ad / "01_Diagnosis" / "by_Stage"
+                if not by_stage_dir.exists():
+                    continue
+                match_dir = None
+                for d in by_stage_dir.iterdir():
+                    if d.is_dir() and (d.name == stage or d.name.startswith(stage + "_")):
+                        match_dir = d
+                        break
+                if match_dir:
+                    syn_file = match_dir / "_SYNTHESIS.md"
+                    if syn_file.exists() and not is_stub(syn_file):
+                        covered.append(ad.name)
+                        total_lines += content_density(syn_file)
+            
+            if not covered:
+                density = "EMPTY"
+            elif total_lines < 10:
+                density = "LOW"
+            elif total_lines < 30:
+                density = "MEDIUM"
+            else:
+                density = "HIGH"
+                
+            aspects_str = ", ".join(covered) if covered else "—"
+            lines.append(f"| {stage} | {aspects_str} | {density} |")
+            
+        heatmap_path.write_text("\n".join(lines) + "\n", encoding="utf-8")

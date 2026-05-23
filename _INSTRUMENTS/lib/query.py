@@ -19,11 +19,37 @@ def _matches_stage_cog(holon: Holon, stage: str) -> bool:
 
 def _matches_shadow(holon: Holon, kind: str, stage: str) -> bool:
     """kind = 'dark_addictions' | 'dark_allergies' | 'golden_addictions' | 'golden_allergies'"""
-    shadow = holon.meta.get("stage", {}).get("shadow", {})
-    if kind in ("dark_addictions", "dark_allergies"):
-        return stage in (shadow.get("submergent", {}).get(kind) or [])
-    if kind in ("golden_addictions", "golden_allergies"):
-        return stage in (shadow.get("emergent", {}).get(kind) or [])
+    ds = holon.meta.get("drives_and_shadows", {}) or {}
+    shadows = ds.get("shadows", {}) or {}
+    
+    if kind == "dark_addictions":
+        fractures = shadows.get("submergent_structural_fractures", []) or []
+        return any(
+            isinstance(f, dict) and f.get("originating_stage") == stage and f.get("distortion_type") == "addiction"
+            for f in fractures
+        )
+    elif kind == "dark_allergies":
+        fractures = shadows.get("submergent_structural_fractures", []) or []
+        return any(
+            isinstance(f, dict) and f.get("originating_stage") == stage and f.get("distortion_type") == "allergy"
+            for f in fractures
+        )
+    elif kind == "golden_addictions":
+        horizon = shadows.get("emergent_potential_horizon", []) or []
+        return any(
+            isinstance(h, dict) and h.get("target_stage") == stage and (
+                h.get("resistance_mechanism") == "substitution" or "addiction" in h.get("id", "").lower()
+            )
+            for h in horizon
+        )
+    elif kind == "golden_allergies":
+        horizon = shadows.get("emergent_potential_horizon", []) or []
+        return any(
+            isinstance(h, dict) and h.get("target_stage") == stage and (
+                h.get("resistance_mechanism") in ("isolation", "desacralizing", "rationalization") or "allergy" in h.get("id", "").lower()
+            )
+            for h in horizon
+        )
     return False
 
 
@@ -40,7 +66,12 @@ def query(scale: str = None,
           golden_addiction: str = None,
           golden_allergy: str = None,
           parent: str = None,
-          tier: str = None) -> list:
+          tier: str = None,
+          conscious_will: str = None,
+          distortion_mode: str = None,
+          transition_state: str = None,
+          teleological_polarity: str = None,
+          drives_momentum: str = None) -> list:
     """Filter holons by criteria. Returns list of matching Holon objects."""
     results = []
     for holon in discover_holons():
@@ -63,6 +94,16 @@ def query(scale: str = None,
         if parent and holon.canonical_parent != parent:
             continue
         if tier and holon.meta.get("stage", {}).get("tier") != tier:
+            continue
+        if conscious_will and holon.meta.get("metabolic_dynamics", {}).get("conscious_will_matrix") != conscious_will:
+            continue
+        if distortion_mode and holon.meta.get("metabolic_dynamics", {}).get("contact_boundary", {}).get("distortion_mode") != distortion_mode:
+            continue
+        if transition_state and holon.meta.get("evolutionary_dynamics", {}).get("structural_frame_change_status", {}).get("transition_state") != transition_state:
+            continue
+        if teleological_polarity and holon.meta.get("evolutionary_dynamics", {}).get("teleological_polarity", {}).get("dominant_orientation") != teleological_polarity:
+            continue
+        if drives_momentum and holon.meta.get("drives_and_shadows", {}).get("drives", {}).get("momentum") != drives_momentum:
             continue
         results.append(holon)
     return results

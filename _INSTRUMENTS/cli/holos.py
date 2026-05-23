@@ -234,6 +234,11 @@ def cmd_query(args):
         stage_cog=args.stage, dark_addiction=args.dark_addiction,
         dark_allergy=args.dark_allergy, golden_addiction=args.golden_addiction,
         golden_allergy=args.golden_allergy, parent=args.parent, tier=args.tier,
+        conscious_will=getattr(args, "conscious_will", None),
+        distortion_mode=getattr(args, "distortion_mode", None),
+        transition_state=getattr(args, "transition_state", None),
+        teleological_polarity=getattr(args, "teleological_polarity", None),
+        drives_momentum=getattr(args, "drives_momentum", None),
     )
     if args.json:
         out([{"holon_id": h.holon_id, "name": h.name, "path": str(h.relative_path)}
@@ -296,11 +301,60 @@ def cmd_info(args):
     stage = h.meta.get("stage", {})
     cog = ", ".join(stage.get("center_of_gravity") or []) or "—"
     print(f"  CoG:     {cog}  Tier: {stage.get('tier','—')}")
-    shadow = stage.get("shadow", {})
-    da = shadow.get("submergent", {}).get("dark_addictions") or []
-    ga = shadow.get("emergent", {}).get("golden_allergies") or []
-    if da: print(f"  Dark addictions: {', '.join(da)}")
-    if ga: print(f"  Golden allergies: {', '.join(ga)}")
+    
+    # Metabolic & Evolutionary Dynamics
+    metabolic = h.meta.get("metabolic_dynamics", {})
+    ev_dyn = h.meta.get("evolutionary_dynamics", {})
+    drives_sh = h.meta.get("drives_and_shadows", {}) or {}
+    
+    cw = metabolic.get("conscious_will_matrix", "—")
+    dist = metabolic.get("contact_boundary", {}).get("distortion_mode", "—")
+    ts = ev_dyn.get("structural_frame_change_status", {}).get("transition_state", "—")
+    tp = ev_dyn.get("teleological_polarity", {}).get("dominant_orientation", "—")
+    
+    print(f"  Metabolic: Will={cw}  Distortion Mode={dist}")
+    print(f"  Evolution: Transition={ts}  Polarity={tp}")
+
+    # Drives
+    drives = drives_sh.get("drives", {})
+    d_vec = drives.get("primary_vector", "—")
+    d_mom = drives.get("momentum", "—")
+    d_ine = drives.get("inertia", "—")
+    print(f"  Drives:    Vector={d_vec}  Momentum={d_mom}  Inertia={d_ine}")
+    
+    # Shadows
+    shadows = drives_sh.get("shadows", {}) or {}
+    # Dark Addictions & Allergies
+    da_stages = []
+    dy_stages = []
+    fractures = shadows.get("submergent_structural_fractures", []) or []
+    for f in fractures:
+        if not isinstance(f, dict):
+            continue
+        stage_val = f.get("originating_stage")
+        if f.get("distortion_type") == "addiction" and stage_val:
+            da_stages.append(stage_val)
+        elif f.get("distortion_type") == "allergy" and stage_val:
+            dy_stages.append(stage_val)
+            
+    # Golden Addictions & Allergies
+    ga_stages = []
+    gy_stages = []
+    horizon = shadows.get("emergent_potential_horizon", []) or []
+    for h_item in horizon:
+        if not isinstance(h_item, dict):
+            continue
+        stage_val = h_item.get("target_stage")
+        mech = h_item.get("resistance_mechanism")
+        if (mech == "substitution" or "addiction" in h_item.get("id", "").lower()) and stage_val:
+            ga_stages.append(stage_val)
+        elif (mech in ("isolation", "desacralizing", "rationalization") or "allergy" in h_item.get("id", "").lower()) and stage_val:
+            gy_stages.append(stage_val)
+            
+    if da_stages: print(f"  Dark Addictions:   {', '.join(sorted(list(set(da_stages))))}")
+    if dy_stages: print(f"  Dark Allergies:    {', '.join(sorted(list(set(dy_stages))))}")
+    if ga_stages: print(f"  Golden Addictions: {', '.join(sorted(list(set(ga_stages))))}")
+    if gy_stages: print(f"  Golden Allergies:  {', '.join(sorted(list(set(gy_stages))))}")
 
 # ─── list ─────────────────────────────────────────────────────
 def cmd_list(args):
@@ -359,6 +413,7 @@ def cmd_audit(args):
 # ─── refresh ──────────────────────────────────────────────────
 def cmd_refresh(args):
     from lib.holon import write_meta, compute_canonical_path
+    from lib.synthesis import update_stage_heatmaps
     n = 0
     for h in discover_holons():
         m = dict(h.meta)
@@ -367,6 +422,7 @@ def cmd_refresh(args):
         if m.get("scale_code") and m.get("type_code") and m.get("slug"):
             m["holon_id"] = derive_holon_id(m["scale_code"], m["type_code"], m["slug"])
         write_meta(h.path, m)
+        update_stage_heatmaps(h)
         n += 1
     print(green(f"✅ {n} holons refreshed"))
 
@@ -955,6 +1011,31 @@ def _print_readiness_warning(readiness: dict, layer: str) -> None:
     elif layer == "root":
         ic = readiness["layers"]["holon"]["integral_coherence"]
         print(yellow(f"   Integral coherence: {'✅' if ic else '❌ not synthesized'}"))
+    elif layer == "catalyst":
+        cat = readiness["layers"]["catalyst"]
+        print(yellow(f"   Contact Boundary overview: {'✅' if cat['contact_boundary'] else '❌ not synthesized'}"))
+        print(yellow(f"   Ingestion Patterns overview: {'✅' if cat['ingestion_patterns'] else '❌ not synthesized'}"))
+    elif layer == "shadow":
+        sh = readiness["layers"]["shadow"]
+        print(yellow(f"   Catalyst Processing: {'✅' if sh['catalyst_processing_populated'] else '❌ not synthesized'}"))
+        print(yellow(f"   Submergent Knot Inventory: {'✅' if sh['submergent_knot_inventory'] else '❌ not synthesized'}"))
+        print(yellow(f"   Emergent Unconscious Horizon: {'✅' if sh['emergent_unconscious_horizon'] else '❌ not synthesized'}"))
+        print(yellow(f"   Embedded Unconscious Map: {'✅' if sh['embedded_unconscious_map'] else '❌ not synthesized'}"))
+    elif layer == "drives":
+        dr = readiness["layers"]["drives"]
+        print(yellow(f"   Shadow Analysis: {'✅' if dr['shadow_analysis_populated'] else '❌ not synthesized'}"))
+        print(yellow(f"   Drive Architecture overview: {'✅' if dr['drive_architecture'] else '❌ not synthesized'}"))
+    elif layer == "great-way":
+        gw = readiness["layers"]["great-way"]
+        print(yellow(f"   Drives Integration: {'✅' if gw['drives_integration_populated'] else '❌ not synthesized'}"))
+        print(yellow(f"   Parent LL/LR ready: {'✅' if gw['parent_ready'] else '❌ not ready'} ({gw['parent_details']})"))
+    elif layer == "transformation":
+        tr = readiness["layers"]["transformation"]
+        print(yellow(f"   Great Way: {'✅' if tr['great_way_populated'] else '❌ not synthesized'}"))
+        print(yellow(f"   Transformation Readiness overview: {'✅' if tr['transformation_readiness'] else '❌ not synthesized'}"))
+    elif layer == "polarity":
+        pol = readiness["layers"]["polarity"]
+        print(yellow(f"   Transformation Events: {'✅' if pol['transformation_events_populated'] else '❌ not synthesized'}"))
     print(yellow(f"   Overall readiness: {readiness['overall_pct']}% ({readiness['overall']})"))
 
 
@@ -979,21 +1060,28 @@ def cmd_readiness(args):
             out(results, as_json=True); return
 
         print(bold(f"\nSynthesis Readiness — {len(holons)} holons\n"))
-        print(f"  {'Holon ID':50s} {'Type':15s} {'Overall':10s} {'Stage%':8s} {'Aspect%':8s} {'Q%':5s} {'IC':4s} {'Profile':7s}")
-        print(f"  {'-'*50} {'-'*15} {'-'*10} {'-'*8} {'-'*8} {'-'*5} {'-'*4} {'-'*7}")
+        print(f"  {'Holon ID':40s} {'Overall':10s} {'Stg%':4s} {'Asp%':4s} {'Q%':3s} {'IC':2s} {'Pr':2s} {'Ct':2s} {'Sh':2s} {'Dr':2s} {'GW':2s} {'Tr':2s} {'Po':2s}")
+        print(f"  {'-'*40} {'-'*10} {'-'*4} {'-'*4} {'-'*3} {'-'*2} {'-'*2} {'-'*2} {'-'*2} {'-'*2} {'-'*2} {'-'*2} {'-'*2}")
 
         for h in sorted(holons, key=lambda x: x.holon_id):
             r = syn.compute_readiness(h)
             layers = r["layers"]
             ic = "✅" if layers["holon"]["integral_coherence"] else "❌"
             prof = "✅" if layers["root"]["profile_synthesized"] else "❌"
+            cat = "✅" if layers["catalyst"]["ready"] else "❌"
+            sha = "✅" if layers["shadow"]["ready"] else "❌"
+            dri = "✅" if layers["drives"]["ready"] else "❌"
+            gw = "✅" if layers["great-way"]["ready"] else "❌"
+            tr = "✅" if layers["transformation"]["ready"] else "❌"
+            pol = "✅" if layers["polarity"]["ready"] else "❌"
             overall_color = green if r["overall_pct"] > 50 else (yellow if r["overall_pct"] > 0 else red)
-            print(f"  {cyan(h.holon_id):59s} {h.holon_type:15s} "
+            
+            print(f"  {cyan(h.holon_id):49s} "
                   f"{overall_color(r['overall']):19s} "
-                  f"{layers['stage']['pct']:7d}% "
-                  f"{layers['aspect']['pct']:7d}% "
-                  f"{layers['quadrant']['pct']:4d}% "
-                  f"{ic:4s} {prof}")
+                  f"{layers['stage']['pct']:3d}% "
+                  f"{layers['aspect']['pct']:3d}% "
+                  f"{layers['quadrant']['pct']:2d}%  "
+                  f"{ic:2s} {prof:2s} {cat:2s} {sha:2s} {dri:2s} {gw:2s} {tr:2s} {pol:2s}")
 
 
 def _print_readiness_report(r: dict, verbose: bool = False) -> None:
@@ -1005,31 +1093,66 @@ def _print_readiness_report(r: dict, verbose: bool = False) -> None:
     print(bold(f"\n{r['name']} ({r['holon_id']})"))
     print(f"  Overall: {overall_color(r['overall'])} ({r['overall_pct']}%)\n")
 
+    print(f"  {'Layer':15s} {'Status':12s} {'Coverage / Requirements'}")
+    print(f"  {'-'*15} {'-'*12} {'-'*55}")
+
     # Stage layer
     sl = layers["stage"]
-    print(f"  {'Layer':12s} {'Status':12s} {'Coverage'}")
-    print(f"  {'-'*12} {'-'*12} {'-'*40}")
     stage_color = green if sl["pct"] > 50 else (yellow if sl["pct"] > 0 else red)
     stage_pct = f"{sl['pct']}%"
-    print(f"  {'stage':12s} {stage_color(stage_pct):21s} {sl['populated']}/{sl['total']} stage files populated")
+    print(f"  {'stage':15s} {stage_color(stage_pct):21s} {sl['populated']}/{sl['total']} stage files populated")
 
+    # Aspect layer
     al = layers["aspect"]
     aspect_color = green if al["pct"] > 50 else (yellow if al["pct"] > 0 else red)
     aspect_pct = f"{al['pct']}%"
-    print(f"  {'aspect':12s} {aspect_color(aspect_pct):21s} {al['synthesized']}/{al['total']} aspect overviews written")
+    print(f"  {'aspect':15s} {aspect_color(aspect_pct):21s} {al['synthesized']}/{al['total']} aspect overviews written")
 
+    # Quadrant layer
     ql = layers["quadrant"]
     q_color = green if ql["pct"] > 50 else (yellow if ql["pct"] > 0 else red)
     q_pct = f"{ql['pct']}%"
-    print(f"  {'quadrant':12s} {q_color(q_pct):21s} {ql['synthesized']}/4 quadrant overviews written")
+    print(f"  {'quadrant':15s} {q_color(q_pct):21s} {ql['synthesized']}/4 quadrant overviews written")
 
+    # Holon layer
     hl = layers["holon"]
     h_status = "✅ done" if hl["integral_coherence"] else "❌ pending"
-    print(f"  {'holon':12s} {h_status:12s} integral coherence + shadow analysis")
+    print(f"  {'holon':15s} {h_status:12s} integral coherence + shadow analysis")
 
+    # Root layer
     rl = layers["root"]
     r_status = "✅ done" if rl["profile_synthesized"] else "❌ pending"
-    print(f"  {'root':12s} {r_status:12s} _PROFILE.md + _NARRATIVE.md")
+    print(f"  {'root':15s} {r_status:12s} _PROFILE.md + _NARRATIVE.md")
+
+    # Catalyst layer
+    cat = layers["catalyst"]
+    cat_status = "✅ done" if cat["ready"] else "❌ pending"
+    print(f"  {'catalyst':15s} {cat_status:12s} contact boundary ({'✅' if cat['contact_boundary'] else '❌'}) + ingestion patterns ({'✅' if cat['ingestion_patterns'] else '❌'})")
+
+    # Shadow layer
+    sh = layers["shadow"]
+    sh_status = "✅ done" if sh["ready"] else "❌ pending"
+    print(f"  {'shadow':15s} {sh_status:12s} catalyst processing ({'✅' if sh['catalyst_processing_populated'] else '❌'}) + shadow aspects ({'✅' if sh['submergent_knot_inventory'] and sh['emergent_unconscious_horizon'] and sh['embedded_unconscious_map'] else '❌'})")
+
+    # Drives layer
+    dr = layers["drives"]
+    dr_status = "✅ done" if dr["ready"] else "❌ pending"
+    print(f"  {'drives':15s} {dr_status:12s} shadow analysis ({'✅' if dr['shadow_analysis_populated'] else '❌'}) + drive architecture ({'✅' if dr['drive_architecture'] else '❌'})")
+
+    # Great-Way layer
+    gw = layers["great-way"]
+    gw_status = "✅ done" if gw["ready"] else "❌ pending"
+    print(f"  {'great-way':15s} {gw_status:12s} drives integration ({'✅' if gw['drives_integration_populated'] else '❌'}) + parent overviews ({'✅' if gw['parent_ready'] else '❌'})")
+
+    # Transformation layer
+    tr = layers["transformation"]
+    tr_status = "✅ done" if tr["ready"] else "❌ pending"
+    print(f"  {'transformation':15s} {tr_status:12s} great way ({'✅' if tr['great_way_populated'] else '❌'}) + transformation readiness ({'✅' if tr['transformation_readiness'] else '❌'})")
+
+    # Polarity layer
+    pol = layers["polarity"]
+    pol_status = "✅ done" if pol["ready"] else "❌ pending"
+    print(f"  {'polarity':15s} {pol_status:12s} transformation events ({'✅' if pol['transformation_events_populated'] else '❌'})")
 
     if verbose:
         # Per-quadrant breakdown
@@ -1054,6 +1177,18 @@ def _print_readiness_report(r: dict, verbose: bool = False) -> None:
             print(yellow(f"    → holos synthesize --holon-id {r['holon_id']} --layer holon"))
         elif not rl["profile_synthesized"]:
             print(yellow(f"    → holos synthesize --holon-id {r['holon_id']} --layer root"))
+        elif not cat["ready"]:
+            print(yellow(f"    → holos synthesize --holon-id {r['holon_id']} --layer catalyst"))
+        elif not sh["ready"]:
+            print(yellow(f"    → holos synthesize --holon-id {r['holon_id']} --layer shadow"))
+        elif not dr["ready"]:
+            print(yellow(f"    → holos synthesize --holon-id {r['holon_id']} --layer drives"))
+        elif not gw["ready"]:
+            print(yellow(f"    → holos synthesize --holon-id {r['holon_id']} --layer great-way"))
+        elif not tr["ready"]:
+            print(yellow(f"    → holos synthesize --holon-id {r['holon_id']} --layer transformation"))
+        elif not pol["ready"]:
+            print(yellow(f"    → holos synthesize --holon-id {r['holon_id']} --layer polarity"))
         else:
             print(green(f"    → All layers synthesized! Run: holos check"))
 
@@ -1184,6 +1319,44 @@ def _build_agenda(holon, readiness: dict) -> list:
             "priority": "MED" if layers["quadrant"]["pct"] > 50 else "LOW",
             "action": f"holos synthesize --holon-id {hid} --layer holon",
             "rationale": "Integral coherence + shadow analysis not yet synthesized",
+        })
+
+    # Priority 3.5: v3.0 Dynamics Pipeline layers
+    if not layers["catalyst"]["ready"]:
+        items.append({
+            "priority": "HIGH" if layers["quadrant"]["pct"] > 50 else "MED",
+            "action": f"holos synthesize --holon-id {hid} --layer catalyst",
+            "rationale": "Catalyst processing analysis pending (requires Contact_Boundary_Configuration and Catalyst_Ingestion_Patterns)",
+        })
+    elif not layers["shadow"]["ready"]:
+        items.append({
+            "priority": "HIGH",
+            "action": f"holos synthesize --holon-id {hid} --layer shadow",
+            "rationale": "Shadow analysis pending (requires Catalyst Processing and UL shadow aspects)",
+        })
+    elif not layers["drives"]["ready"]:
+        items.append({
+            "priority": "HIGH",
+            "action": f"holos synthesize --holon-id {hid} --layer drives",
+            "rationale": "Drives integration analysis pending (requires Shadow Analysis and Drive_Architecture overview)",
+        })
+    elif not layers["great-way"]["ready"]:
+        items.append({
+            "priority": "MED",
+            "action": f"holos synthesize --holon-id {hid} --layer great-way",
+            "rationale": "Great Way container analysis pending (requires Drives Integration and Parent LL/LR overviews)",
+        })
+    elif not layers["transformation"]["ready"]:
+        items.append({
+            "priority": "MED",
+            "action": f"holos synthesize --holon-id {hid} --layer transformation",
+            "rationale": "Transformation/frame-change analysis pending (requires Great Way and UL Transformation_Readiness)",
+        })
+    elif not layers["polarity"]["ready"]:
+        items.append({
+            "priority": "MED",
+            "action": f"holos synthesize --holon-id {hid} --layer polarity",
+            "rationale": "Polarity branch aggregation pending (requires Transformation Events)",
         })
 
     # Priority 4: evidence ingestion (if stage layer is empty)
@@ -1386,6 +1559,11 @@ def main():
     q.add_argument("--dark-allergy", dest="dark_allergy")
     q.add_argument("--golden-addiction", dest="golden_addiction")
     q.add_argument("--golden-allergy", dest="golden_allergy")
+    q.add_argument("--conscious-will", dest="conscious_will")
+    q.add_argument("--distortion-mode", dest="distortion_mode")
+    q.add_argument("--transition-state", dest="transition_state")
+    q.add_argument("--teleological-polarity", dest="teleological_polarity")
+    q.add_argument("--drives-momentum", dest="drives_momentum")
     q.set_defaults(func=cmd_query)
 
     # search (full-text across all content)
