@@ -19,9 +19,17 @@
 | UL | 0 | 0 | EMPTY |
 | UR | 0 | 0 | EMPTY |
 | LL | 0 | 0 | EMPTY |
-| LR | 11 | 1 | MODERATE |
+| LR | 0 | 1 | EMPTY |
 
-**Total content files:** 11
+**Total content files:** 0
 
-## Verdict: 🟡 MINIMAL
+## Evidence
+
+- Datasets: 0
+- Primary: 0
+- Secondary: 0
+- AI_Generated: 0
+- Images: 0
+
+## Verdict: 🔴 STUB
 
