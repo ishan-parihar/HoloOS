@@ -61,7 +61,8 @@
           "properties": {
             "is_manifestation_of": { "type": ["string", "null"] },
             "manifests": { "type": "array" },
-            "pattern_strength": { "type": "string", "enum": ["low", "medium", "high", "universal"] }
+            "pattern_strength": { "type": "string", "enum": ["low", "medium", "high", "universal"] },
+            "theater_type": { "type": ["string", "null"] }
           }
         },
         "semantic": {
@@ -295,6 +296,19 @@
         "trajectory_vector": {
           "type": "string",
           "enum": ["ascending", "stable", "descending", "oscillating", "undetermined"]
+        }
+      }
+    },
+    "synthesis": {
+      "type": "object",
+      "properties": {
+        "last_synthesized": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
+        },
+        "synthesis_confidence": {
+          "type": "object",
+          "additionalProperties": { "type": "string" }
         }
       }
     }
