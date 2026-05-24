@@ -11,7 +11,7 @@ import inquirer
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from lib.paths import find_repo_root, TOP_LEVEL_DIRS, QUADRANT_NAMES
+from lib.paths import find_repo_root, TOP_LEVEL_DIRS, QUADRANT_NAMES, DIMENSION_NAMES, QUADRANT_TO_DIMENSION, DIMENSION_QUADRANTS
 from lib.holon import discover_holons, find_holon_by_id, derive_holon_id
 from lib.taxonomy import scale_codes, type_codes, stage_codes, get_placement, load_taxonomy
 from lib import scaffold as sc
@@ -442,7 +442,7 @@ def cmd_refresh(args):
             if profile_path.exists():
                 _, content = parse_frontmatter(profile_path)
                 content_parts.append(content)
-            for q in ["UL", "LL", "UR", "LR"]:
+            for q in QUADRANT_NAMES:
                 q_ov = h.path / q / "_focal" / "_OVERVIEW.md"
                 if q_ov.exists():
                     _, content = parse_frontmatter(q_ov)
@@ -1317,7 +1317,7 @@ def _build_agenda(holon, readiness: dict) -> list:
         "Contact_Boundary_Dynamics", "Intersubjective_Contact_Quality",
     }
 
-    for q in ["UL", "LL", "UR", "LR"]:
+    for q in QUADRANT_NAMES:
         aspects_path = holon.path / q / "_focal" / "_Aspects"
         if not aspects_path.exists():
             continue
@@ -1431,7 +1431,7 @@ def cmd_brief(args):
         sections.append(f"\n---\n\n{profile.read_text(encoding='utf-8')}")
 
     # Quadrant overviews
-    for q in ["UL", "LL", "UR", "LR"]:
+    for q in QUADRANT_NAMES:
         ov = hp / q / "_focal" / "_OVERVIEW.md"
         if not is_stub(ov):
             sections.append(f"\n---\n\n{ov.read_text(encoding='utf-8')}")
@@ -1486,7 +1486,7 @@ def cmd_search(args):
                 if profile_path.exists():
                     _, content = parse_frontmatter(profile_path)
                     content_parts.append(content)
-                for q in ["UL", "LL", "UR", "LR"]:
+                for q in QUADRANT_NAMES:
                     q_ov = h.path / q / "_focal" / "_OVERVIEW.md"
                     if q_ov.exists():
                         _, content = parse_frontmatter(q_ov)

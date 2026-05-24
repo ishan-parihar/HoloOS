@@ -138,6 +138,108 @@ lines_of_development:
       - Economic
       - Social
 
+# ─── Developmental stage codes (L-codes, v3 compatible) ────────
+# These map to the same developmental stages as the v2/v3 L-codes.
+# Each links to a specific tier and ray in the developmental spectrum.
+stage_codes:
+  L1:  { name: "Infrared/Archaic",                  tier: first,       ray: "Red-Ray" }
+  L2:  { name: "Magenta/Magic",                      tier: first,       ray: "Orange-Ray" }
+  L3:  { name: "Red/Power Gods",                    tier: first,       ray: "Yellow-Ray" }
+  L4:  { name: "Amber/Mythic-Membership",            tier: first,       ray: "Green-Ray" }
+  L5a: { name: "Orange/Rational (Inflowing)",        tier: first,       ray: "Blue-Ray (in)" }
+  L5b: { name: "Green/Pluralistic (Outflowing)",     tier: first,       ray: "Blue-Ray (out)" }
+  L6a: { name: "Teal/Integral (Gateway Open)",       tier: second,      ray: "Indigo-Ray (open)" }
+  L6b: { name: "Turquoise/Super-Integral (Adept)",   tier: second,      ray: "Indigo-Ray (adept)" }
+  L7:  { name: "Violet/Harvest",                      tier: beyond_tier, ray: "Violet-Ray" }
+  L8:  { name: "4D Unity (Post-Harvest)",             tier: 4th_density, ray: "Green-Ray (density)" }
+
+# ─── Stage→Scale mapping ───────────────────────────────────────
+# Maps developmental stages (L-codes) to the holon scales (S-codes from v2 taxonomy)
+# where they typically manifest. Useful for validation: a L4 stage assigned to S00
+# would be flagged as unusual.
+stage_scale:
+  L1:  { typology: "Pre-personal / archaic",                 scales: [S10, S20, S30, S40] }
+  L2:  { typology: "Magical / animistic",                    scales: [S11, S20, S21, S23, S32] }
+  L3:  { typology: "Power / egocentric-warrior",              scales: [S11, S20, S21, S30, S40] }
+  L4:  { typology: "Mythic / conformist-authoritarian",       scales: [S10, S11, S12, S13, S20, S21, S22, S23, S30, S31, S32] }
+  L5a: { typology: "Rational / achievement-individualist",    scales: [S10, S11, S12, S13, S20, S21, S22, S30, S40, S50, S70] }
+  L5b: { typology: "Pluralistic / relativistic",             scales: [S10, S11, S12, S13, S31, S70] }
+  L6a: { typology: "Integral / systemic",                     scales: [S11, S12, S30, S40] }
+  L6b: { typology: "Super-integral / meta-systemic",          scales: [S10, S11, S12, S30, S40] }
+  L7:  { typology: "Meta-systemic / harvest-phase",          scales: [S00, S10, S11, S40] }
+  L8:  { typology: "4th-density / post-harvest",             scales: [S00, S10, S11, S12] }
+
+# ─── Tetra-scalar metrics (quadrant-aware evaluation) ─────────
+# Each quadrant has its own set of measurable / evaluable dimensions.
+# UL = interior individual, UR = exterior individual,
+# LL = interior collective, LR = exterior collective.
+tetra_scalar:
+  UL:
+    consciousness_depth:            { description: "Depth of interior awareness and self-reflection",          range: [0.0, 1.0] }
+    shadow_density:                 { description: "How much shadow material remains unintegrated",           range: [0.0, 1.0] }
+    epistemological_veil:           { description: "How heavy the veil on own interior is",                   range: [0.0, 1.0] }
+    significator_coherence:         { description: "How integrated the persistent self-pattern is",           range: [0.0, 1.0] }
+    contact_boundary_quality:       { description: "Quality of contact boundary regulation (0=rigid, 1=fluid)", range: [0.0, 1.0] }
+  UR:
+    behavioral_complexity:          { description: "Complexity of observable behavioral patterns",            range: [0.0, 1.0] }
+    decision_cycle_speed:           { description: "How fast decisions are made under normal conditions",     range: [0.0, 1.0] }
+    stress_response_quality:        { description: "Quality of response under pressure",                      range: [0.0, 1.0] }
+    performance_consistency:        { description: "Reliability of output over time",                         range: [0.0, 1.0] }
+    catalyst_processing_efficiency: { description: "How efficiently catalyst is metabolized behaviorally",   range: [0.0, 1.0] }
+  LL:
+    cultural_differentiation:       { description: "Diversity and complexity of shared meaning",              range: [0.0, 1.0] }
+    intersubjective_coherence:      { description: "Depth of genuine meeting between subjects",              range: [0.0, 1.0] }
+    projection_ecology_health:      { description: "How conscious the projection dynamics are",              range: [0.0, 1.0] }
+    relational_resilience:          { description: "Ability to maintain quality contact under stress",        range: [0.0, 1.0] }
+    collective_gestalt_health:      { description: "Health of collective gestalt (interruptions resolved)",  range: [0.0, 1.0] }
+  LR:
+    structural_complexity:          { description: "Complexity of systems and institutions",                  range: [0.0, 1.0] }
+    integration_capacity:           { description: "Ability to integrate new elements into existing systems", range: [0.0, 1.0] }
+    boundary_maintenance_quality:   { description: "Quality of structural boundary regulation",              range: [0.0, 1.0] }
+    evolutionary_pressure_response: { description: "Quality of response to evolutionary pressures",           range: [0.0, 1.0] }
+    resource_allocation_efficiency: { description: "Efficiency of resource distribution mechanisms",         range: [0.0, 1.0] }
+
+# ─── Scale coupling ────────────────────────────────────────────
+scale_coupling:
+  LL_broadcast: "Collective interior context propagated downward (norms, values, shared meaning from parent to child holons)"
+  LR_receive: "Systems context received upward (structural feedback, resource constraints from children to parent)"
+  ambident_container_id: "Optional reference to the broader container holon that provides the ambient field for this holon's evolutionary trajectory"
+
+# ─── Stage↔Scale crosswalk (join table) ────────────────────────
+# Detailed constraints on which stages are possible at which scale ranges.
+# More granular than stage_scale — includes constraints on expression.
+stage_scale_crosswalk:
+  - stage: L1
+    scale_range: { min: S10, max: S40 }
+    constraints: ["Pre-personal; typically at sub-civilizational or individual scales"]
+  - stage: L2
+    scale_range: { min: S11, max: S32 }
+    constraints: ["Magical; tribal/clan scales, family/organizational"]
+  - stage: L3
+    scale_range: { min: S11, max: S40 }
+    constraints: ["Power gods; civilizational leaders, strong organizations"]
+  - stage: L4
+    scale_range: { min: S10, max: S32 }
+    constraints: ["Typically requires collective/organizational context for full expression", "Most common stage at civilization scale"]
+  - stage: L5a
+    scale_range: { min: S10, max: S70 }
+    constraints: ["Can manifest at most scales", "Typically individual (S40) or civilizational (S11)"]
+  - stage: L5b
+    scale_range: { min: S10, max: S70 }
+    constraints: ["Typically social/cultural scales", "Less common at organizational scales", "Often trans-national (S12) or movement (S31)"]
+  - stage: L6a
+    scale_range: { min: S11, max: S40 }
+    constraints: ["Rare at scale", "Mostly individuals + edges of civilization", "Emergent at organizational edges"]
+  - stage: L6b
+    scale_range: { min: S10, max: S40 }
+    constraints: ["Very rare", "Primarily individuals", "Some civilizational (S10/S11) edge expression"]
+  - stage: L7
+    scale_range: { min: S00, max: S40 }
+    constraints: ["Transcends scale", "Harvest phase — meta-systemic integration"]
+  - stage: L8
+    scale_range: { min: S00, max: S12 }
+    constraints: ["Post-harvest", "4th density — trans-scalar"]
+
 schema_version: "4.0"
 
 density_thresholds:

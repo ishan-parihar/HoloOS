@@ -4,7 +4,8 @@ from pathlib import Path
 import yaml
 
 from .paths import (
-    find_repo_root, QUADRANT_NAMES, SPECIAL_DIRS, EVIDENCE_TYPES,
+    find_repo_root, QUADRANT_NAMES, DIMENSION_NAMES, QUADRANT_TO_DIMENSION,
+    DIMENSION_QUADRANTS, SPECIAL_DIRS, EVIDENCE_TYPES,
 )
 from .taxonomy import get_placement, load_taxonomy, stage_codes
 from .holon import derive_holon_id, find_parent_holon, compute_canonical_path
@@ -940,7 +941,7 @@ def scaffold_holon(
     ops.append(("dir", holon_path / "Exterior" / "_sub", None))
 
     # Scaffold aspects from UL and LL into Interior, UR and LR into Exterior
-    for q, dim in [("UL", "Interior"), ("LL", "Interior"), ("UR", "Exterior"), ("LR", "Exterior")]:
+    for q, dim in QUADRANT_TO_DIMENSION.items():
         aspects_dir = holon_path / dim / "_focal" / "_Aspects"
         for aspect in get_default_aspects(q, holon_type):
             ops.extend(_scaffold_aspect(aspects_dir / aspect, aspect, q, ctx))
@@ -1225,7 +1226,7 @@ def _deep_merge(base: dict, override: dict) -> None:
 
 def add_aspect(holon_path: Path, aspect: str, quadrant: str) -> list:
     """Add a single aspect to an existing holon's quadrant."""
-    dim = "Interior" if quadrant in ["UL", "LL"] else "Exterior"
+    dim = QUADRANT_TO_DIMENSION[quadrant]
     aspects_path = holon_path / dim / "_focal" / "_Aspects" / aspect
     if aspects_path.exists():
         return []

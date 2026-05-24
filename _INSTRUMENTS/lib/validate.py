@@ -14,7 +14,7 @@ try:
 except ImportError:
     HAS_JSONSCHEMA = False
 
-from .paths import schemas_dir, find_repo_root, ROOT_SYNTHESIS_DOCS, QUADRANT_NAMES
+from .paths import schemas_dir, find_repo_root, ROOT_SYNTHESIS_DOCS, QUADRANT_NAMES, DIMENSION_NAMES, QUADRANT_TO_DIMENSION
 from .holon import discover_holons, Holon, load_meta
 
 
@@ -192,7 +192,7 @@ def validate_holon_anatomy(holon: Holon) -> list:
         issues.append(("warning", "anatomy-missing-profile", "_PROFILE.md is missing"))
 
     # Required dimension dirs
-    for d in ["Interior", "Exterior"]:
+    for d in DIMENSION_NAMES:
         dpath = base / d
         if not dpath.is_dir():
             issues.append(("warning", "anatomy-missing-dimension", f"Missing dimension: {d}"))

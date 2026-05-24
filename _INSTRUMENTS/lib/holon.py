@@ -7,7 +7,14 @@ from typing import Iterator, Optional
 
 import yaml
 
-from .paths import find_repo_root, SKIP_DIRS, QUADRANT_NAMES
+from .paths import (
+    find_repo_root,
+    SKIP_DIRS,
+    QUADRANT_NAMES,
+    DIMENSION_NAMES,
+    QUADRANT_TO_DIMENSION,
+    DIMENSION_QUADRANTS,
+)
 from .taxonomy import is_valid_scale, is_valid_type
 
 
@@ -51,6 +58,13 @@ class Holon:
         elif htype:
             return "LR"
         return ""
+
+    @property
+    def dimension_code(self) -> Optional[str]:
+        """Return 'Interior' or 'Exterior' based on this holon's type_code (quadrant)."""
+        if self.type_code is None:
+            return None
+        return QUADRANT_TO_DIMENSION.get(self.type_code)
 
     @property
     def holon_type(self) -> str:

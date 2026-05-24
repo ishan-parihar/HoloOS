@@ -14,6 +14,25 @@ def find_repo_root(start: Path = None) -> Path:
 # ─── Quadrant names (short AQAL coordinates) ──────────────────
 QUADRANT_NAMES = ["UL", "UR", "LL", "LR"]
 
+# ─── Dimension names (v4.0 — Interior/Exterior grouping) ──────
+DIMENSION_NAMES = ["Interior", "Exterior"]
+
+# Map each quadrant to its dimension
+# UL + LL = Interior (subjective + intersubjective)
+# UR + LR = Exterior (objective + interobjective)
+QUADRANT_TO_DIMENSION = {
+    "UL": "Interior",
+    "LL": "Interior",
+    "UR": "Exterior",
+    "LR": "Exterior",
+}
+
+# Reverse: which quadrants belong to each dimension
+DIMENSION_QUADRANTS = {
+    "Interior": ["UL", "LL"],
+    "Exterior": ["UR", "LR"],
+}
+
 # Quadrant relational subdirs (no _super — parent IS ..)
 QUADRANT_SUBDIRS = ["_focal", "_sub"]
 

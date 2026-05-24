@@ -1,4 +1,4 @@
-"""Taxonomy loader — reads schemas/taxonomy.yaml as single source of truth."""
+"""Taxonomy loader — reads schemas/taxonomy_v4.yaml as single source of truth."""
 
 from functools import lru_cache
 from pathlib import Path
@@ -24,7 +24,7 @@ def type_codes() -> dict:
 
 
 def stage_codes() -> dict:
-    return load_taxonomy()["scale_codes"]
+    return load_taxonomy()["stage_codes"]
 
 
 def quadrants() -> dict:
@@ -79,3 +79,29 @@ def stage_dir_name(stage_code: str) -> str:
     info = stage_codes()[stage_code]
     name_parts = info["name"].split("/")[0].replace(" ", "")
     return f"{stage_code}_{name_parts}"
+
+
+def general_specific(category: str | None = None, code: str | None = None) -> dict:
+    """Unified taxonomy accessor — fetch a full section or a specific code within it.
+
+    Args:
+        category: Top-level taxonomy key (e.g. 'stage_codes', 'tetra_scalar', 'stage_scale')
+        code:     Specific entry code within that category (e.g. 'L4', 'UL')
+
+    Returns:
+        If category+code: the specific entry dict.
+        If category only: the full section dict.
+        If neither: the entire taxonomy.
+
+    Examples:
+        general_specific('stage_codes', 'L4')       → {"name": "Amber/Mythic-Membership", ...}
+        general_specific('tetra_scalar', 'UL')      → {"consciousness_depth": {...}, ...}
+        general_specific('stage_scale')             → {"L1": {...}, "L2": {...}, ...}
+    """
+    data = load_taxonomy()
+    if category:
+        section = data.get(category, {})
+        if code:
+            return section.get(code, {})
+        return section
+    return data

@@ -133,7 +133,8 @@
                 "legal": { "type": "string" },
                 "environmental": { "type": "string" }
               }
-            }
+            },
+            "ambient_container_id": { "type": ["string", "null"] }
           }
         },
         "teleological_polarity": {

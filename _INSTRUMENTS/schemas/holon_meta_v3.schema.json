@@ -167,7 +167,8 @@
               }
             },
             "LL_broadcast": { "type": "string" },
-            "LR_receive": { "type": "string" }
+            "LR_receive": { "type": "string" },
+            "ambient_container_id": { "type": ["string", "null"] }
           }
         },
         "teleological_polarity": {
