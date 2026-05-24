@@ -1,3 +1,0 @@
-# Mumbai — Trajectory BASECASE
-
-*stub*

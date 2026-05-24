@@ -1,3 +1,0 @@
-# Gujarat — Trajectory BESTCASE
-
-*stub*

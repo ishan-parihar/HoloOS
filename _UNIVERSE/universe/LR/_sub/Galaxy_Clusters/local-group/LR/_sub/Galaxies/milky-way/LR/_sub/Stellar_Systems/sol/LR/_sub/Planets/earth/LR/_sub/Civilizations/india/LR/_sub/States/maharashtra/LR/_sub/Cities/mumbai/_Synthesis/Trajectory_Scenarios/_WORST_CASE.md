@@ -1,3 +1,0 @@
-# Mumbai — Trajectory WORSTCASE
-
-*stub*

@@ -1,3 +1,0 @@
-# Judaism — Boundary Dynamics
-
-*stub*

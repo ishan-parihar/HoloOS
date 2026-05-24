@@ -1,3 +1,0 @@
-# Hinduism — Trajectory BESTCASE
-
-*stub*

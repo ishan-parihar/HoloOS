@@ -1,3 +1,0 @@
-# Universe — Shadow Analysis
-
-*stub*

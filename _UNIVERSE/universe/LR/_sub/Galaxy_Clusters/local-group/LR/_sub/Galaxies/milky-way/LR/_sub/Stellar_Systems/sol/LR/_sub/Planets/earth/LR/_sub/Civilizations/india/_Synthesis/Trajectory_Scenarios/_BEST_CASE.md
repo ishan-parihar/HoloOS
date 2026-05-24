@@ -1,3 +1,0 @@
-# India — Trajectory BESTCASE
-
-*stub*

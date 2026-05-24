@@ -1,3 +1,0 @@
-# Internet — Trajectory BLACKSWAN
-
-*stub*

@@ -1,3 +1,0 @@
-# Karnataka — Shadow Analysis
-
-*stub*

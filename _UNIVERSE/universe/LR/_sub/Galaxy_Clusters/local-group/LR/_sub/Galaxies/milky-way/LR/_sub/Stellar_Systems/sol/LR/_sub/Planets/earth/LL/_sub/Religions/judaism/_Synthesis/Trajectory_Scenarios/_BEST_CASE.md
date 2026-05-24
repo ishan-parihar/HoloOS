@@ -1,3 +1,0 @@
-# Judaism — Trajectory BESTCASE
-
-*stub*

@@ -1,3 +1,0 @@
-# Liberalism — Trajectory BESTCASE
-
-*stub*

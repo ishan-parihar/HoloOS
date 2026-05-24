@@ -1,3 +1,0 @@
-# China — Trajectory BESTCASE
-
-*stub*

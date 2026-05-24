@@ -1,3 +1,0 @@
-# Hinduism — Trajectory BASECASE
-
-*stub*

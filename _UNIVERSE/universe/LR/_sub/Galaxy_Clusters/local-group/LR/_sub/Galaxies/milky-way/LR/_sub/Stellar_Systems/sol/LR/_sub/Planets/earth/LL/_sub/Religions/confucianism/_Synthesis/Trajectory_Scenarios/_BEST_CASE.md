@@ -1,3 +1,0 @@
-# Confucianism — Trajectory BESTCASE
-
-*stub*

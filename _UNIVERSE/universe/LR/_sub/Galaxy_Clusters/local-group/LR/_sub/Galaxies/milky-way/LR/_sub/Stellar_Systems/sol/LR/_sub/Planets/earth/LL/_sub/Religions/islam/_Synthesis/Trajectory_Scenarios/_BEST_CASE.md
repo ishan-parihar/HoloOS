@@ -1,3 +1,0 @@
-# Islam — Trajectory BESTCASE
-
-*stub*

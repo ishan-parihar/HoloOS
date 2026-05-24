@@ -1,3 +1,0 @@
-# Bangalore — Trajectory BASECASE
-
-*stub*

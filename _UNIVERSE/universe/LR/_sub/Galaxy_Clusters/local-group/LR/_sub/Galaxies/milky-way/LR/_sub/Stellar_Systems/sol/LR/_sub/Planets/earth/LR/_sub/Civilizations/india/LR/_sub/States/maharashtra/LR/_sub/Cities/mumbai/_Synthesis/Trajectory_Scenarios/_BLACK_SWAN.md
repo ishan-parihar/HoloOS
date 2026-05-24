@@ -1,3 +1,0 @@
-# Mumbai — Trajectory BLACKSWAN
-
-*stub*

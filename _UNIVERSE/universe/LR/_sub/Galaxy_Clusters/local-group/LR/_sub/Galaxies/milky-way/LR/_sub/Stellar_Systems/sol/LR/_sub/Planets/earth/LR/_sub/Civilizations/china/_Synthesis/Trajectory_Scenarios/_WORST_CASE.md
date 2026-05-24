@@ -1,3 +1,0 @@
-# China — Trajectory WORSTCASE
-
-*stub*

@@ -1,3 +1,0 @@
-# Russia — Trajectory WORSTCASE
-
-*stub*

@@ -1,3 +1,0 @@
-# Marxism — Trajectory BLACKSWAN
-
-*stub*

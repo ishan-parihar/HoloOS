@@ -1,3 +1,0 @@
-# Rajasthan — Boundary Dynamics
-
-*stub*

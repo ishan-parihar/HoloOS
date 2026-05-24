@@ -1,3 +1,0 @@
-# India — Boundary Dynamics
-
-*stub*

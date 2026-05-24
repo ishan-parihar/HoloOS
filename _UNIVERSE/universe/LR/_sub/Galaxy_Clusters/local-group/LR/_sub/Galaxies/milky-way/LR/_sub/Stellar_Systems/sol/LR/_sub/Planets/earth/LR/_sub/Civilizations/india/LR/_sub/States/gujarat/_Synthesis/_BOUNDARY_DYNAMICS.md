@@ -1,3 +1,0 @@
-# Gujarat — Boundary Dynamics
-
-*stub*

@@ -1,3 +1,0 @@
-# Delhi — Boundary Dynamics
-
-*stub*

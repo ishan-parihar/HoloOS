@@ -10,7 +10,7 @@ from .paths import schemas_dir
 @lru_cache(maxsize=1)
 def load_taxonomy() -> dict:
     """Load the taxonomy YAML once, cached."""
-    path = schemas_dir() / "taxonomy.yaml"
+    path = schemas_dir() / "taxonomy_v4.yaml"
     with open(path) as f:
         return yaml.safe_load(f)
 
@@ -24,11 +24,11 @@ def type_codes() -> dict:
 
 
 def stage_codes() -> dict:
-    return load_taxonomy()["stage_codes"]
+    return load_taxonomy()["scale_codes"]
 
 
 def quadrants() -> dict:
-    return load_taxonomy()["quadrants"]
+    return load_taxonomy().get("dimensions", {})
 
 
 def holon_type_placement() -> dict:

@@ -1,3 +1,0 @@
-# Delhi — Trajectory WORSTCASE
-
-*stub*

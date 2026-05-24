@@ -1,3 +1,0 @@
-# Christianity — Trajectory BASECASE
-
-*stub*

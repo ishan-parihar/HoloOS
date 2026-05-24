@@ -1,0 +1,149 @@
+# ════════════════════════════════════════════════════════════════
+# HoloOS Taxonomy v4.0 — single source of truth for v4.0 architecture
+# ════════════════════════════════════════════════════════════════
+
+scale_codes:
+  S01:     { name: "Physical / Prehension",                  sub_octave: "1",    stage: 1,  tier: first,       ray: "Red-Ray" }
+  S02:     { name: "Protoplasmic / Cellular",                sub_octave: "2",    stage: 2,  tier: first,       ray: "Orange-Ray" }
+  S03:     { name: "Instinctive / Neural",                  sub_octave: "3",    stage: 3,  tier: first,       ray: "Yellow-Ray" }
+  S04:     { name: "Emotional / Mammalian",                 sub_octave: "4",    stage: 4,  tier: first,       ray: "Green-Ray" }
+  S05a:    { name: "Symbolic / Rational (Inflowing)",       sub_octave: "5a",   stage: 5,  tier: first,       ray: "Blue-Ray (in)" }
+  S05ap:   { name: "Early Rational / Rule-Role",            sub_octave: "5a+",  stage: 6,  tier: first,       ray: "Blue-Ray (in)" }
+  S05b:    { name: "Pluralistic / Outflowing",              sub_octave: "5b",   stage: 7,  tier: first,       ray: "Blue-Ray (out)" }
+  S06a:    { name: "Teal / Integral (Gateway Open)",        sub_octave: "6a",   stage: 8,  tier: second,      ray: "Indigo-Ray (open)" }
+  S06b:    { name: "Turquoise / Super-Integral (Adept)",    sub_octave: "6b",   stage: 9,  tier: second,      ray: "Indigo-Ray (adept)" }
+  S06bp:   { name: "Second Tier+ (Gateway Extended)",       sub_octave: "6b+",  stage: 10, tier: second,      ray: "Indigo-Ray (ext)" }
+  S06bpp:  { name: "Vision-Logic (Gateway Master)",         sub_octave: "6b++", stage: 11, tier: second,      ray: "Indigo-Ray (master)" }
+  S07:     { name: "Meta-Systemic / Holistic (Harvest)",    sub_octave: "7",    stage: 12, tier: beyond_tier, ray: "Violet-Ray" }
+  S08:     { name: "Planetary / Transcendent (Post-Harvest)",sub_octave: "4D",   stage: 13, tier: 4th_density, ray: "Green-Ray (density)" }
+
+# Keep type codes for mapping compatibility, but they are not used in IDs
+type_codes:
+  T01: { name: Polity,                   description: Governance entity }
+  T02: { name: Economy,                  description: Economic entity }
+  T03: { name: Religion,                 description: Religious/spiritual tradition }
+  T04: { name: Ideology,                 description: Secular worldview/doctrine }
+  T05: { name: Culture_Aesthetic,        description: Cultural-aesthetic formation }
+  T06: { name: Knowledge_Epistemic,      description: Epistemic/scientific entity }
+  T07: { name: Technology,               description: Technical system }
+  T08: { name: Legal_Juridical,          description: Juridical structure }
+  T09: { name: Environmental_Ecological, description: Ecological entity }
+  T10: { name: Demographic,              description: Population grouping }
+  T11: { name: Military_Coercive,        description: Coercive force }
+  T12: { name: Place_Geographic,         description: Geographic entity }
+  T13: { name: Person,                   description: Individual human }
+  T14: { name: Document,                 description: Textual artifact }
+  T15: { name: Movement,                 description: Social movement }
+  T16: { name: Crisis_Theater,           description: Theater/disruption pattern }
+  T17: { name: Network_Relational,       description: Relational network }
+  T18: { name: Language,                 description: Linguistic system }
+  T19: { name: Identity_Group,           description: Group identity }
+  T20: { name: Astronomical,             description: Cosmic body/system }
+  T21: { name: Biological_Species,       description: Biological taxon }
+
+dimensions:
+  Interior:
+    focus: "The holon's interiority — consciousness, psyche, shadow, cultural depth, intersubjectivity"
+  Exterior:
+    focus: "The holon's exteriority — behavior, decisions, metrics, systems, structures, infrastructure"
+
+# Placement rules mapping type -> dimension + subdirectory
+holon_type_placement:
+  universe:          { special: root }
+  # ── Interior Substrate Holons ──────────────────────
+  person:            { dimension: Interior, under_dir: People }
+  role:              { dimension: Interior, under_dir: Roles }
+  religion:          { dimension: Interior, under_dir: Religions }
+  ideology:          { dimension: Interior, under_dir: Ideologies }
+  language:          { dimension: Interior, under_dir: Languages }
+  movement:          { dimension: Interior, under_dir: Movements }
+  identity_group:    { dimension: Interior, under_dir: Identity_Groups }
+  concept:           { dimension: Interior, under_dir: Concepts }
+
+  # ── Exterior Substrate Holons ──────────────────────
+  galaxy_cluster:    { dimension: Exterior, under_dir: Galaxy_Clusters }
+  galaxy:            { dimension: Exterior, under_dir: Galaxies }
+  stellar_system:    { dimension: Exterior, under_dir: Stellar_Systems }
+  planet:            { dimension: Exterior, under_dir: Planets, has_theaters: true }
+  biosphere:         { dimension: Exterior, under_dir: Biospheric }
+  biome:             { dimension: Exterior, under_dir: Biospheric }
+  civilization_bloc: { dimension: Exterior, under_dir: Civilization_Blocs, has_theaters: true }
+  civilization:      { dimension: Exterior, under_dir: Civilizations, has_theaters: true }
+  trans_national:    { dimension: Exterior, under_dir: Trans_National }
+  inter_govt_org:    { dimension: Exterior, under_dir: Inter_Govt_Orgs }
+  state:             { dimension: Exterior, under_dir: States, has_theaters: true }
+  metropolitan:      { dimension: Exterior, under_dir: Metropolitan }
+  city:              { dimension: Exterior, under_dir: Cities }
+  village:           { dimension: Exterior, under_dir: Villages }
+  neighborhood:      { dimension: Exterior, under_dir: Neighborhoods }
+  organization:      { dimension: Exterior, under_dir: Organizations }
+  network:           { dimension: Exterior, under_dir: Networks }
+  family:            { dimension: Exterior, under_dir: Families }
+  
+  # UR-Types
+  technology:        { dimension: Exterior, under_dir: Things }
+  document:          { dimension: Exterior, under_dir: Things }
+  legal_document:    { dimension: Exterior, under_dir: Things }
+  thing:             { dimension: Exterior, under_dir: Things }
+  building:          { dimension: Exterior, under_dir: Things }
+  species:           { dimension: Exterior, under_dir: Things }
+  astronomical:      { dimension: Exterior, under_dir: Things }
+
+  # Special
+  theater:           { special: theater, theater_manifestation: true }
+  crisis:            { special: theater, theater_manifestation: true }
+
+required_anatomy:
+  files: [_meta.yaml, _PROFILE.md]
+  optional_root_files:
+    - _NARRATIVE.md
+    - _RELATIONS.md
+    - _OPEN_QUESTIONS.md
+    - _COVERAGE.md
+    - _INDEX.md
+  dimensions: [Interior, Exterior]
+  dimension_subdirs: [_focal, _sub]
+  special_dirs: [_Evidence, _Synthesis]
+  conditional_dirs: [_Theaters]
+
+lines_of_development:
+  universal:
+    - Cognitive
+    - Moral
+    - Relational
+    - Technological
+  typology_specific:
+    civilization:
+      - Economic
+      - Governance
+      - Infrastructural
+      - Moral_Cultural
+    religion:
+      - Theological
+      - Liturgical
+      - Devotional
+    ideology:
+      - Philosophical
+      - Propagational
+    person:
+      - Action_Logic
+      - Somatic
+      - Emotional
+    organization:
+      - Strategic
+      - Operational
+      - Cultural
+    state:
+      - Governance
+      - Economic
+      - Social
+
+schema_version: "4.0"
+
+density_thresholds:
+  EMPTY:    { min: 0,   max: 0    }
+  SPARSE:   { min: 1,   max: 3    }
+  MINIMAL:  { min: 4,   max: 10   }
+  MODERATE: { min: 11,  max: 30   }
+  ACTIVE:   { min: 31,  max: 100  }
+  DENSE:    { min: 101, max: 9999 }

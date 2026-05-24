@@ -1,3 +1,0 @@
-# Islam — Boundary Dynamics
-
-*stub*

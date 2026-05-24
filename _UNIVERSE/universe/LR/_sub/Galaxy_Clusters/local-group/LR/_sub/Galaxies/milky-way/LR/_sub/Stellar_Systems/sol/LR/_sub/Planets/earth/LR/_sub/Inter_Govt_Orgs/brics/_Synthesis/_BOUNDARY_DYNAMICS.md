@@ -1,3 +1,0 @@
-# BRICS+ — Boundary Dynamics
-
-*stub*

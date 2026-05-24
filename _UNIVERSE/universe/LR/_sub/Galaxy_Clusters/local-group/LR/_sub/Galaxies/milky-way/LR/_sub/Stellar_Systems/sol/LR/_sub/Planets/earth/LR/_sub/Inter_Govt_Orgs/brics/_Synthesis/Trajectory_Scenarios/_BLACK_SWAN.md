@@ -1,3 +1,0 @@
-# BRICS+ — Trajectory BLACKSWAN
-
-*stub*

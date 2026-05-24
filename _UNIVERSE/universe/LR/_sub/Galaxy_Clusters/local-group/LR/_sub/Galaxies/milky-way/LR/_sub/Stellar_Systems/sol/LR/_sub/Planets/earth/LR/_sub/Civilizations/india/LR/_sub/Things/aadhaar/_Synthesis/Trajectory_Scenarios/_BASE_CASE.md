@@ -1,3 +1,0 @@
-# Aadhaar — Trajectory BASECASE
-
-*stub*

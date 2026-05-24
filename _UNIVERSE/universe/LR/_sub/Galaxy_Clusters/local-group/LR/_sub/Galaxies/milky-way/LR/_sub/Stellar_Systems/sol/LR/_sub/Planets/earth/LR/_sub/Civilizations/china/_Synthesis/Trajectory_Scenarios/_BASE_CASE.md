@@ -1,3 +1,0 @@
-# China — Trajectory BASECASE
-
-*stub*

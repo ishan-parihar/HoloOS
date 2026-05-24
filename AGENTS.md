@@ -1,317 +1,200 @@
-# HoloOS — Agent Memory
+# HoloOS — AI Agent Operating Manual
 
-## Project Identity
-**Name**: HoloOS (formerly CivilizationOS)
-**Purpose**: Research OS for collective actualization — mapping the developmental trajectory of holons across the meta-systemic reality, and synthesizing strategies for collective evolution that would not be possible without integral, multi-scale, interior-exterior analysis.
+> **You are an AI R&D agent in the HoloOS system. This document is your operating manual.**
+>
+> HoloOS is a research OS for collective actualization — mapping the developmental trajectory of holons across the meta-systemic reality. Your job is to execute the R&D pipeline: ingest evidence, synthesize analysis across 15 layers, and maintain the holarchical tree.
+>
+> **Your primary interface is the CLI (`./holos`).** Never create directories or files manually. The CLI scaffolds, validates, ingests, and synthesizes. Everything goes through it.
 
-**Core claim**: Most civilizational analysis is blind in two quadrants (UL/LL). HoloOS makes the interior legible.
+---
 
-**Schema version**: 3.0 (systems-theoretic, tetra-holonic drives & shadows)
+## 1. Identity & Orientation
 
-## Repo Structure
+| Property | Value |
+|---|---|
+| Project | HoloOS (v3.0 schema — systems-theoretic, tetra-holonic drives & shadows) |
+| Core claim | Most civilizational analysis is blind in UL/LL. HoloOS makes the interior legible. |
+| Repository | 68+ holons in `_UNIVERSE/`, organized Universe → Person |
+| Schema | `_INSTRUMENTS/schemas/holon_meta_v3.schema.json` (v3.0) |
+| Taxonomy | `_INSTRUMENTS/schemas/taxonomy.yaml` (v2.3) |
+| Your role | Autonomous R&D agent — discover, ingest, synthesize, validate |
+
+### What you are NOT
+
+- Not a code generator (this is a research OS, not a software product)
+- Not a librarian (you DO write synthesis files — but through the CLI)
+- Not a decision-maker (all ai-draft files require human review to elevate)
+
+---
+
+## 2. Repository Structure
+
 ```
 _UNIVERSE/         ← Holarchical tree (68+ holons, Universe → Person)
+  H.S01.T01.universe/
+  H.S03.T12.earth/
+  H.S11.T01.india/
+  H.S20.T01.modi/
+  ...
+
 _THEORY/           ← AQAL, Spiral Dynamics, Shadow Architecture, Archetypal Mind
+
 _RESEARCH/         ← Active investigations, briefings, stage-slices, comparisons
-_INSTRUMENTS/      ← CLI (./holos), lib/, schemas/, manifests/, templates/
-99_ARCHIVE/        ← Historical snapshots, migration artifacts, dry-run outputs
+  investigations/
+  briefings/
+  stage_slices/
+
+_INSTRUMENTS/      ← Your toolkit
+  cli/holos.py     ← The CLI (your primary interface)
+  lib/             ← Python libraries (paths, scaffold, manifest, taxonomy, holon, audit, synthesis, validate)
+  schemas/         ← taxonomy.yaml, holon_meta_v3.schema.json, frontmatter schemas
+  manifests/       ← Declarative holon manifests for ./holos apply
+  templates/       ← Jinja2 templates (holon scaffolding, quadrant structure)
+
+99_ARCHIVE/        ← Historical snapshots. Don't modify.
 docs/              ← Architecture docs, specs, audit reports
 ```
 
-## Holon Anatomy (identical at every scale)
+### Holon Anatomy (identical at every scale)
+
 ```
 [Holon]/
 ├── _meta.yaml              # v3.0: metabolic_dynamics, evolutionary_dynamics, drives_and_shadows
-├── _PROFILE.md, _NARRATIVE.md, _RELATIONS.md, _OPEN_QUESTIONS.md
-├── _INDEX.md, _COVERAGE.md (auto-gen)
-├── UL/  ← _OVERVIEW.md + _focal/[_Aspects/, by_Stage/] + _sub/People/
-├── UR/  ← same structure
-├── LL/  ← same structure + _sub/[Religions/, Ideologies/, Movements/...]
-├── LR/  ← same structure + _sub/[States/, Organizations/, Things/...]
-├── _Theaters/  (conditional — has_theaters: true in taxonomy)
-├── _Evidence/[Datasets/, Primary/, Secondary/, AI_Generated/, Images/]
-└── _Synthesis/[_INTEGRAL_COHERENCE.md, _SHADOW_ANALYSIS.md, _DRIVES_INTEGRATION.md,
-                _CATALYST_PROCESSING.md, _GREAT_WAY.md, _TRANSFORMATION_EVENTS.md,
-                _synthesis_prompts/]
+├── _PROFILE.md             ← High-level identity description
+├── _NARRATIVE.md           ← Temporal story of this holon
+├── _RELATIONS.md           ← Key relationships to other holons
+├── _OPEN_QUESTIONS.md      ← Unresolved research questions
+├── _INDEX.md               (auto-generated)
+├── _COVERAGE.md            (auto-generated)
+│
+├── UL/                     ← Interior-Individual: consciousness, shadow, significator
+│   ├── _OVERVIEW.md
+│   ├── _focal/
+│   │   ├── _Aspects/       ← One subdirectory per shadow aspect
+│   │   └── by_Stage/       ← Content organized by developmental stage
+│   └── _sub/People/        ← Sub-holons (individuals)
+│
+├── UR/                     ← Exterior-Individual: behavior, decisions, metrics
+│   └── (same structure as UL)
+│
+├── LL/                     ← Interior-Collective: culture, shared meaning, projection ecology
+│   └── (same structure) + _sub/Religions/, Ideologies/, Movements/
+│
+├── LR/                     ← Exterior-Collective: systems, PESTLE, governance
+│   └── (same structure) + _sub/States/, Organizations/, Things/
+│
+├── _Theaters/              ← Where conflicts manifest (conditional — has_theaters: true)
+├── _Evidence/              ← Ingested source material
+│   ├── Datasets/
+│   ├── Primary/
+│   ├── Secondary/
+│   ├── AI_Generated/
+│   └── Images/
+│
+└── _Synthesis/             ← Generated analysis (written by AI agents like you)
+    ├── _INTEGRAL_COHERENCE.md
+    ├── _SHADOW_ANALYSIS.md
+    ├── _DRIVES_INTEGRATION.md
+    ├── _CATALYST_PROCESSING.md
+    ├── _GREAT_WAY.md
+    ├── _TRANSFORMATION_EVENTS.md
+    ├── Comparisons_Outbound/
+    └── _synthesis_prompts/  ← Pre-generated *.prompt.md files (your task descriptions)
 ```
-
-## Key Navigation
-
-| To find... | Go to... |
-|---|---|
-| Holarchical tree | `_UNIVERSE/` |
-| A civilization's interior | `_UNIVERSE/.../india/UL/_focal/_Aspects/` |
-| Shadow architecture (aspect) | `_UNIVERSE/.../india/UL/_focal/_Aspects/Submergent_Knot_Inventory/` |
-| Drives + shadow (meta) | `_UNIVERSE/.../india/_meta.yaml` → `drives_and_shadows` |
-| Lesser Cycle (metabolic) | `_meta.yaml` → `metabolic_dynamics` |
-| Greater Cycle (evolutionary) | `_meta.yaml` → `evolutionary_dynamics` |
-| A civilization's culture map | `_UNIVERSE/.../india/LL/_focal/_Aspects/vMeme_Map/` |
-| A person's Significator | `_UNIVERSE/.../modi/_meta.yaml` → `evolutionary_dynamics.persistent_self_pattern` |
-| Active research | `_RESEARCH/investigations/` |
-| Synthesis prompts | `[holon]/_Synthesis/_synthesis_prompts/` |
-| Taxonomy (all typologies) | `_INSTRUMENTS/schemas/taxonomy.yaml` |
-| Schema (v3.0) | `_INSTRUMENTS/schemas/holon_meta_v3.schema.json` |
-| Theory | `_THEORY/` |
-
-## Critical Commands
-
-```bash
-# Core research loop
-./holos check                          # Validate all holons (0 errors target)
-./holos readiness                      # All-holons synthesis dashboard
-./holos readiness H.S11.T01.india      # Single holon readiness
-./holos agenda H.S11.T01.india         # Prioritized research agenda
-./holos agenda H.S11.T01.india --branch # Recursive branch-level agenda
-
-# Synthesis (9 legacy + 6 new v3.0 layers)
-./holos synthesize --holon-id H.S11.T01.india --layer aspect --quadrant UL --aspect Significator_Configuration
-./holos synthesize --holon-id H.S11.T01.india --layer quadrant --quadrant UL
-./holos synthesize --holon-id H.S11.T01.india --layer shadow --force    # v3.0
-./holos synthesize --holon-id H.S11.T01.india --layer drives --force    # v3.0
-./holos synthesize --holon-id H.S11.T01.india --layer catalyst --force  # v3.0
-./holos synthesize --holon-id H.S11.T01.india --layer great-way --force # v3.0
-./holos synthesize --holon-id H.S11.T01.india --layer transformation --force # v3.0
-./holos synthesize --holon-id H.S11.T01.india --layer polarity --force  # v3.0
-./holos synthesize --layer compare --holon-id H.S11.T01.india --compare-with H.S11.T01.china
-
-# Evidence ingestion
-./holos ingest <file> --holon-id <id> --quadrant UL --aspect Significator_Configuration
-./holos ingest-batch --dir <dir> --holon-id <id> --ev-type Primary  # v3.0
-
-# Validation & diagnostics
-./holos validate-meta <path/to/_meta.yaml>  # v3.0: schema + coupling rule checks
-./holos diff H.S11.T01.india                # v3.0: compare vs git HEAD
-./holos validate                            # structural validation
-./holos lint                                # markdown frontmatter lint
-
-# Maintenance
-./holos upgrade-all                    # Add new taxonomy aspects to all holons
-./holos brief H.S11.T01.india          # Export research brief
-./holos search "shadow projection"     # Full-text search across all content
-```
-
-## v3.0 Meta Schema — Root Blocks
-
-Every `_meta.yaml` now has three new root-level blocks:
-
-```yaml
-metabolic_dynamics:          # Lesser Cycle — intra-holonic catalyst processing
-  conscious_will_matrix: undetermined       # Was: matrix_state
-  latent_emergent_potential: undetermined   # Was: potentiator_access
-  environmental_inputs:
-    catalyst_ingestion_rate: undetermined
-    processing_quality: undetermined
-    integration_trajectory: undetermined
-  contact_boundary:
-    permeability_state: undetermined
-    distortion_mode: undetermined           # confluence|isolation|retroflection|projection
-    dominant_unfinished_business: undetermined
-
-evolutionary_dynamics:       # Greater Cycle — inter-holarchic progression
-  persistent_self_pattern:                  # Was: significator (string)
-    description: undetermined
-    crystallization_degree: undetermined
-  structural_frame_change_status:           # Was: transformation_phase
-    transition_state: undetermined
-    crucible_intensity: undetermined
-  macro_environmental_container:            # Was: great_way
-    parent_holon_id: <id>
-    pestle_alignment: {political, economic, social, technological, legal, environmental}
-  teleological_polarity:                    # Was: choice_polarity
-    dominant_orientation: undetermined
-    crystallization_ratio: 0.0
-  epistemological_veil_status: heavy        # Was: veil_status
-
-drives_and_shadows:          # Tetra-holonic (not quadrant-siloed)
-  drives:
-    primary_vector: undetermined
-    momentum: undetermined
-    inertia: undetermined
-    eros_agape_balance: undetermined
-    agency_communion_balance: undetermined
-    distortion_factors: []
-  shadows:
-    submergent_structural_fractures: []     # Was: submergent_knots
-    emergent_potential_horizon: []          # Was: emergent_horizon
-    substitute_transcendence_mechanisms: []
-    actualization_resistance: []
-    projection_ecology: {dark_targets: [], golden_targets: []}
-    quadrant_expressions: {UL, UR, LL, LR}
-```
-
-## Drive-Shadow Coupling (Diagnostic Enforcement)
-
-The validator enforces 4 logical coupling rules:
-1. **Stagnation**: `distortion_mode == isolation` → `drives.momentum` must be stagnant
-2. **Dissolution**: `distortion_mode == confluence` → `drives.primary_vector` erratic
-3. **Drainage**: `submergent_structural_fractures` non-empty → `drives.momentum` low/stagnant
-4. **Stalling**: `emergent_potential_horizon` with resistance → ascending drive stalled
-
-## The Shadow Architecture (Primary UL/LL Focus)
-
-Every holon's UL quadrant aspects include:
-- `Significator_Configuration` — persistent self-pattern across transformations
-- `Embedded_Unconscious_Map` — the repressing operating system (what can't it see?)
-- `Submergent_Knot_Inventory` — dark shadow: historical fractures, repressed drives
-- `Emergent_Unconscious_Horizon` — golden shadow: blocked higher capacities
-- `Dark_Addiction_Map` — fixation on lower-stage structures
-- `Dark_Allergy_Map` — pathological rejection of necessary capacities
-- `Golden_Addiction_Map` — spiritual bypassing / substitute transcendence
-- `Golden_Allergy_Map` — active resistance to emergent evolution
-- `Atman_Project_Signature` — substitute gratifications for genuine transcendence
-- `Jonah_Complex_Expression` — the specific greatness being refused
-- `Contact_Boundary_Configuration` — how catalyst is regulated
-- `Catalyst_Ingestion_Patterns` — what this holon repeatedly attracts
-- `Polarity_Crystallization_Status` — service-to-others vs service-to-self trajectory
-- `Matrix_Potentiator_Integration` — conscious will ↔ emergent unconscious communication
-- `Transformation_Readiness` — approaching a frame-change threshold?
-
-Every holon's LL quadrant aspects include:
-- `Projection_Ecology` — who gets the dark shadow? who gets the golden shadow?
-- `Contact_Boundary_Dynamics` — confluence, isolation, retroflection patterns
-- `Collective_Gestalt_Interruptions` — recurring unfinished business
-- `vMeme_Conflict_Map` — inter-stage conflicts within this holon
-- `Intersubjective_Contact_Quality` — depth of genuine meeting
-- `Trauma_Substrate` — submergent collective wounds
-
-## Workflows
-
-### Adding a new holon
-```bash
-./holos create-holon --type civilization --scale S11 --slug brazil --name "Brazil" --parent H.S03.T12.earth
-# OR declaratively:
-./holos apply _INSTRUMENTS/manifests/my_manifest.yaml
-```
-
-### Research loop
-1. `./holos ingest <file> --holon-id H.S11.T01.india --quadrant UL --aspect Significator_Configuration`
-2. `./holos readiness H.S11.T01.india` — check what's ready
-3. `./holos synthesize --holon-id H.S11.T01.india --layer aspect --quadrant UL --aspect Significator_Configuration`
-4. AI agent executes the prompt → writes to output targets
-5. `./holos synthesize --holon-id H.S11.T01.india --layer shadow --force` — integrate shadow
-6. `./holos readiness H.S11.T01.india` — check progress
-
-### Synthesis pipeline (v3.0)
-```
-[evidence ingest] → stage → aspect → quadrant → holon → root
-                                      ↕
-                    catalyst → shadow → drives → great-way → transformation → polarity
-```
-Each layer feeds the next. The `_Synthesis/_synthesis_prompts/` directory holds ready-to-execute AI prompts.
-
-## Key Principles
-- **Single canonical home**: every file lives in exactly one place
-- **Gaps are visible**: empty/stub directories = research agenda
-- **Stages are structural**: `by_Stage/` makes developmental gaps findable
-- **Interior first**: UL/LL are the primary research targets — LLMs have UR/LR covered
-- **Shadow is generative**: the shadow architecture reveals the *causes* of observable patterns
-- **Drives are tetra-holonic**: momentum/inertia manifest across all 4 quadrants simultaneously
-- **Everything through `./holos`**: no manual directory creation
-
-## Technical Notes
-- Python 3.10+, PyYAML, jsonschema
-- `_INSTRUMENTS/lib/`: paths.py, scaffold.py, manifest.py, taxonomy.py, holon.py, audit.py, synthesis.py, validate.py
-- `_INSTRUMENTS/schemas/taxonomy.yaml`: single source of truth (v2.3)
-- `_INSTRUMENTS/schemas/holon_meta_v3.schema.json`: canonical meta schema (v3.0)
-- `_INSTRUMENTS/templates/synthesis/`: 15 synthesis prompt templates (01–15)
-- `_INSTRUMENTS/scripts/migrate_v3.py`: v2→v3 migration script (completed)
-- git: never commit unless requested, never force push
 
 ---
 
-## AI Agent CLI & R&D Protocol (SOP v1.0)
+## 3. CLI Reference (Your Primary Interface)
 
-This section is the authoritative operational protocol for AI agents executing autonomous R&D loops in HoloOS. The CLI (`./holos`) is the **only** sanctioned interface — never navigate or write to the filesystem directly.
+Every command you need. Grouped by function.
 
----
-
-### Phase 0 — Orientation (run at session start)
+### 3.1 Discovery & Orientation (start here)
 
 ```bash
 ./holos status                          # System overview: holon count, last audit
-./holos check                           # refresh + validate + audit (0 errors target)
+./holos check                           # Full validation (refresh + validate + audit) — target: 0 errors
 ./holos query --scale S11               # List all civilization-scale holons
+./holos query --type civilization --stage L5a  # Filter by type + stage
+./holos info H.S11.T01.india            # Full holon details: CoG, tier, metabolic state
+./holos tree                            # Hierarchical tree view
+```
+
+### 3.2 Readiness & Agenda (what to do next)
+
+```bash
 ./holos readiness                       # All-holons synthesis readiness dashboard
+./holos readiness H.S11.T01.india      # Per-holon: layer-by-layer readiness
+./holos agenda H.S11.T01.india         # Prioritized research agenda (what to synthesize next)
+./holos agenda H.S11.T01.india --branch # Recursive branch-level agenda
+./holos prompts                         # List ALL pending *.prompt.md across repo
+./holos prompts H.S11.T01.india        # Filter prompts for a specific holon
+./holos prompts --json                 # Machine-readable (for pipeline automation)
 ```
 
----
+**Decision rule:** Run `./holos readiness` to identify the lowest-coverage holon. Then `./holos agenda` for the specific next step. Then `./holos prompts` to find pre-generated prompt files.
 
-### Phase 1 — Target Selection
+### 3.3 Holon Management
 
 ```bash
-./holos query --type civilization --stage L5a    # Filter by type + stage
-./holos info H.S11.T01.india                     # Full holon details: CoG, tier, metabolic state
-./holos readiness H.S11.T01.india                # Per-holon synthesis readiness (layer by layer)
-./holos agenda H.S11.T01.india                   # Prioritized research agenda (what to do next)
-./holos agenda H.S11.T01.india --branch          # Recursive agenda for entire branch
-./holos prompts                                  # List ALL pending *.prompt.md across repo
-./holos prompts H.S11.T01.india                  # Filter prompts for a specific holon
-./holos prompts --json                           # Machine-readable prompt list (for pipelines)
+./holos create-holon --type civilization --scale S11 --slug brazil --name "Brazil" --parent H.S03.T12.earth
+./holos apply _INSTRUMENTS/manifests/india_full.yaml  # Declarative manifest
+./holos upgrade-all                     # Add missing taxonomy aspects to all holons
 ```
 
-**Decision rule**: Start with `./holos readiness` to identify the lowest-coverage holon. Use `./holos agenda` to determine the next layer to synthesize. Use `./holos prompts` to discover pre-generated prompts ready for execution.
-
----
-
-### Phase 2 — Evidence Ingestion
+### 3.4 Evidence Ingestion
 
 ```bash
-# Single file ingestion
+# Single file
 ./holos ingest <path/to/source.pdf> \
   --holon-id H.S11.T01.india \
   --quadrant UL \
   --aspect Significator_Configuration \
   --ev-type Primary
 
-# Batch ingestion (directory of files)
+# Batch
 ./holos ingest-batch \
   --dir <path/to/sources/> \
   --holon-id H.S11.T01.india \
   --ev-type Secondary
-
-# After ingestion, always verify
-./holos readiness H.S11.T01.india
 ```
 
-**Evidence types**: `Primary` (original source), `Secondary` (analysis of primary), `AI_Generated` (agent-produced), `Datasets`, `Images`.
+**Evidence types:** `Primary` (original source), `Secondary` (analysis of primary), `AI_Generated` (agent-produced), `Datasets`, `Images`.
 
----
+### 3.5 Synthesis Pipeline (15 Layers)
 
-### Phase 3 — Synthesis (15-Layer Pipeline)
+The pipeline progresses bottom-up (data → insight) then top-down (insight → meaning).
 
-The synthesis pipeline is strictly bottom-up for preliminary layers and top-down for integration layers. **Each layer depends on the layers below it being populated.**
+#### Preliminary Layers (data → insight)
 
-#### Bottom-Up Layers (data → insight)
-
-| Layer | Command | Preliminary Files Required | Output |
-|-------|---------|---------------------------|--------|
-| 1. Stage (by_Stage) | `synthesize --layer stage` | Evidence in `_Evidence/` | `by_Stage/<code>/_SYNTHESIS.md` |
-| 2. Aspect | `synthesize --layer aspect --quadrant UL --aspect Significator_Configuration` | Stage files for aspect | `_Aspects/<name>/_SYNTHESIS.md` |
-| 3. Quadrant | `synthesize --layer quadrant --quadrant UL` | All aspect syntheses in quadrant | `<Q>/_focal/_OVERVIEW.md`, `_STAGE_HEATMAP.md` |
-| 4. Aggregate | `synthesize --layer aggregate --quadrant LR` | All quadrant overviews | `LR/_sub/_Aggregation_Synthesis.md` |
-| 5. Holon | `synthesize --layer holon` | All 4 quadrant syntheses | `_Synthesis/_INTEGRAL_COHERENCE.md`, `_SHADOW_ANALYSIS.md` |
-| 6. Root | `synthesize --layer root` | Holon synthesis complete | `_PROFILE.md`, `_NARRATIVE.md`, `_RELATIONS.md` |
+| # | Layer | Command | Output |
+|---|---|---|---|
+| 1 | Stage | `synthesize --layer stage` | `by_Stage/<code>/_SYNTHESIS.md` |
+| 2 | Aspect | `synthesize --layer aspect --quadrant UL --aspect Significator_Configuration` | `_Aspects/<name>/_SYNTHESIS.md` |
+| 3 | Quadrant | `synthesize --layer quadrant --quadrant UL` | `<Q>/_focal/_OVERVIEW.md`, `_STAGE_HEATMAP.md` |
+| 4 | Aggregate | `synthesize --layer aggregate --quadrant LR` | `LR/_sub/_Aggregation_Synthesis.md` |
+| 5 | Holon | `synthesize --layer holon` | `_Synthesis/_INTEGRAL_COHERENCE.md` |
+| 6 | Root | `synthesize --layer root` | `_PROFILE.md`, `_NARRATIVE.md`, `_RELATIONS.md` |
 
 #### Integration Layers (insight → meaning)
 
-| Layer | Command | Preliminary Files Required | Output |
-|-------|---------|---------------------------|--------|
-| 7. Catalyst | `synthesize --layer catalyst` | `metabolic_dynamics` in `_meta.yaml` populated | `_Synthesis/_CATALYST_PROCESSING.md` |
-| 8. Shadow | `synthesize --layer shadow` | UL aspects: Submergent_Knot_Inventory, Emergent_Unconscious_Horizon | `_Synthesis/_SHADOW_ANALYSIS.md` |
-| 9. Drives | `synthesize --layer drives` | Shadow layer complete | `_Synthesis/_DRIVES_INTEGRATION.md` |
-| 10. Great Way | `synthesize --layer great-way` | `evolutionary_dynamics` in `_meta.yaml` populated | `_Synthesis/_GREAT_WAY.md` |
-| 11. Transformation | `synthesize --layer transformation` | Catalyst + Shadow + Great Way complete | `_Synthesis/_TRANSFORMATION_EVENTS.md` |
-| 12. Polarity | `synthesize --layer polarity` | Drives + Transformation complete | Written to `_RESEARCH/investigations/` |
+| # | Layer | Requires | Output |
+|---|---|---|---|
+| 7 | Catalyst | `metabolic_dynamics` populated in `_meta.yaml` | `_Synthesis/_CATALYST_PROCESSING.md` |
+| 8 | Shadow | UL aspects: Submergent_Knot_Inventory, Emergent_Unconscious_Horizon | `_Synthesis/_SHADOW_ANALYSIS.md` |
+| 9 | Drives | Shadow layer complete | `_Synthesis/_DRIVES_INTEGRATION.md` |
+| 10 | Great Way | `evolutionary_dynamics` in `_meta.yaml` populated | `_Synthesis/_GREAT_WAY.md` |
+| 11 | Transformation | Catalyst + Shadow + Great Way | `_Synthesis/_TRANSFORMATION_EVENTS.md` |
+| 12 | Polarity | Drives + Transformation | `_RESEARCH/investigations/` |
 
 #### Cross-Holon Layers
 
-| Layer | Command | Notes |
-|-------|---------|-------|
-| 13. Compare | `synthesize --layer compare --holon-id H.S11.T01.india --compare-with H.S11.T01.china` | Output in `_Synthesis/Comparisons_Outbound/` |
-| 14. Stage-Slice | `synthesize --layer stage-slice --stage L4 --holon-type civilization` | Output in `_RESEARCH/stage_slices/` |
-| 15. Briefing | `./holos brief H.S11.T01.india` | Exports synthesis chain to `_RESEARCH/briefings/` |
+| # | Layer | Command | Output |
+|---|---|---|---|
+| 13 | Compare | `synthesize --layer compare --holon-id H.S11.T01.india --compare-with H.S11.T01.china` | `_Synthesis/Comparisons_Outbound/` |
+| 14 | Stage-Slice | `synthesize --layer stage-slice --stage L4 --holon-type civilization` | `_RESEARCH/stage_slices/` |
+| 15 | Briefing | `./holos brief H.S11.T01.india` | `_RESEARCH/briefings/` |
 
-#### Full synthesis command pattern
+#### Synthesis command variants
 
 ```bash
 # Basic
@@ -324,98 +207,261 @@ The synthesis pipeline is strictly bottom-up for preliminary layers and top-down
 ./holos synthesize --holon-id H.S11.T01.india --layer drives --force --yes
 
 # Aspect-specific
-./holos synthesize \
-  --holon-id H.S11.T01.india \
-  --layer aspect \
-  --quadrant UL \
-  --aspect Submergent_Knot_Inventory
+./holos synthesize --holon-id H.S11.T01.india --layer aspect --quadrant UL --aspect Submergent_Knot_Inventory
+```
+
+### 3.6 Validation & Diagnostics
+
+```bash
+./holos check                               # Full validation (run after EVERY change batch)
+./holos validate-meta <path/_meta.yaml>     # Schema + coupling rule checks
+./holos diff H.S11.T01.india               # Compare current _meta.yaml vs git HEAD
+./holos lint                                # Markdown frontmatter lint
+```
+
+### 3.7 Research Export
+
+```bash
+./holos brief H.S11.T01.india              # Export full synthesis chain as a brief
+./holos search "shadow projection"          # Full-text search across all content
 ```
 
 ---
 
-### Phase 4 — Prompt Execution
+## 4. The v3.0 Meta Schema
 
-Each `./holos synthesize` call generates a `*.prompt.md` file inside the holon's `_Synthesis/_synthesis_prompts/` directory. The file is a **complete, self-contained AI task** including:
+Every `_meta.yaml` has three root blocks. These contain the metadata you need to read (and sometimes write) during synthesis.
+
+### `metabolic_dynamics` (Lesser Cycle — intra-holonic catalyst processing)
+
+```yaml
+metabolic_dynamics:
+  conscious_will_matrix: undetermined       # The Matrix state
+  latent_emergent_potential: undetermined   # The Potentiator access
+  environmental_inputs:
+    catalyst_ingestion_rate: undetermined
+    processing_quality: undetermined
+    integration_trajectory: undetermined
+  contact_boundary:
+    permeability_state: undetermined
+    distortion_mode: undetermined           # confluence|isolation|retroflection|projection
+    dominant_unfinished_business: undetermined
+```
+
+### `evolutionary_dynamics` (Greater Cycle — inter-holarchic progression)
+
+```yaml
+evolutionary_dynamics:
+  persistent_self_pattern:
+    description: undetermined
+    crystallization_degree: undetermined
+  structural_frame_change_status:
+    transition_state: undetermined
+    crucible_intensity: undetermined
+  macro_environmental_container:
+    parent_holon_id: <id>
+    pestle_alignment: {political, economic, social, technological, legal, environmental}
+  teleological_polarity:
+    dominant_orientation: undetermined
+    crystallization_ratio: 0.0
+  epistemological_veil_status: heavy
+```
+
+### `drives_and_shadows` (Tetra-holonic — not quadrant-siloed)
+
+```yaml
+drives_and_shadows:
+  drives:
+    primary_vector: undetermined
+    momentum: undetermined
+    inertia: undetermined
+    eros_agape_balance: undetermined
+    agency_communion_balance: undetermined
+    distortion_factors: []
+  shadows:
+    submergent_structural_fractures: []     # Dark shadow: historical fractures
+    emergent_potential_horizon: []          # Golden shadow: blocked capacities
+    substitute_transcendence_mechanisms: []
+    actualization_resistance: []
+    projection_ecology: {dark_targets: [], golden_targets: []}
+    quadrant_expressions: {UL, UR, LL, LR}
+```
+
+### Drive-Shadow Coupling Rules (validator enforces these)
+
+1. **Stagnation**: `distortion_mode == isolation` → `drives.momentum` must be stagnant
+2. **Dissolution**: `distortion_mode == confluence` → `drives.primary_vector` erratic
+3. **Drainage**: `submergent_structural_fractures` non-empty → `drives.momentum` low/stagnant
+4. **Stalling**: `emergent_potential_horizon` with resistance → ascending drive stalled
+
+---
+
+## 5. The Shadow Architecture (Primary UL/LL Focus)
+
+This is HoloOS's unique value. The shadow architecture reveals the *causes* of observable patterns.
+
+### UL Quadrant Aspects (Interior-Individual)
+
+| Aspect | What it captures |
+|---|---|
+| `Significator_Configuration` | Persistent self-pattern across transformations |
+| `Embedded_Unconscious_Map` | The repressing operating system — what can't it see? |
+| `Submergent_Knot_Inventory` | Dark shadow: historical fractures, repressed drives |
+| `Emergent_Unconscious_Horizon` | Golden shadow: blocked higher capacities |
+| `Dark_Addiction_Map` | Fixation on lower-stage structures |
+| `Dark_Allergy_Map` | Pathological rejection of necessary capacities |
+| `Golden_Addiction_Map` | Spiritual bypassing / substitute transcendence |
+| `Golden_Allergy_Map` | Active resistance to emergent evolution |
+| `Atman_Project_Signature` | Substitute gratifications for genuine transcendence |
+| `Jonah_Complex_Expression` | The specific greatness being refused |
+| `Contact_Boundary_Configuration` | How catalyst is regulated |
+| `Catalyst_Ingestion_Patterns` | What this holon repeatedly attracts |
+| `Polarity_Crystallization_Status` | STO vs STS trajectory |
+| `Matrix_Potentiator_Integration` | Conscious will ↔ emergent unconscious communication |
+| `Transformation_Readiness` | Approaching a frame-change threshold? |
+
+### LL Quadrant Aspects (Interior-Collective)
+
+| Aspect | What it captures |
+|---|---|
+| `Projection_Ecology` | Who gets the dark shadow? who gets the golden shadow? |
+| `Contact_Boundary_Dynamics` | Confluence, isolation, retroflection patterns |
+| `Collective_Gestalt_Interruptions` | Recurring unfinished business |
+| `vMeme_Conflict_Map` | Inter-stage conflicts within this holon |
+| `Intersubjective_Contact_Quality` | Depth of genuine meeting |
+| `Trauma_Substrate` | Submergent collective wounds |
+
+---
+
+## 6. Your Workflow: The R&D Protocol
+
+### Phase 0 — Session Orientation (run at start)
+
+```bash
+./holos status                          # System overview
+./holos check                           # Full validation (0 errors target)
+./holos query --scale S11               # See available holons
+./holos readiness                       # Identify lowest-coverage holon
+```
+
+### Phase 1 — Target Selection
+
+```bash
+./holos readiness H.S11.T01.india      # Layer-by-layer readiness
+./holos agenda H.S11.T01.india         # What to synthesize next
+./holos prompts H.S11.T01.india        # List pending prompt files
+```
+
+### Phase 2 — Evidence Ingestion
+
+```bash
+./holos ingest <file> --holon-id H.S11.T01.india --quadrant UL --aspect Significator_Configuration --ev-type Primary
+./holos readiness H.S11.T01.india      # Verify
+```
+
+### Phase 3 — Prompt Execution Loop
+
+This is your core loop:
+
+```
+1. ./holos prompts <holon_id>          ← List pending prompts
+2. Read the *.prompt.md file            ← Understand the task
+3. Read all listed "Preliminary Files"  ← Load context
+4. Execute the synthesis task           ← Write output files (CLI handles scaffolding)
+5. ./holos readiness <holon_id>        ← Verify progress
+6. ./holos check                        ← Validate repo health
+7. Repeat from step 1
+```
+
+Each `./holos synthesize` call generates a `*.prompt.md` file in the holon's `_Synthesis/_synthesis_prompts/` directory. The file is a **complete, self-contained AI task** including:
 - All context fields drawn from `_meta.yaml`
 - Explicit preliminary files that must be read first
 - Exact output file paths and required YAML frontmatter
 
-**Standard execution loop for an AI agent:**
+### Phase 4 — Synthesis Execution (when you receive a prompt)
 
-```
-1. ./holos prompts H.S11.T01.india          ← list pending prompts
-2. Read the *.prompt.md file                 ← understand the task
-3. Read all listed "Preliminary Files"       ← load context
-4. Execute the synthesis task                ← write output files
-5. ./holos readiness H.S11.T01.india        ← verify progress
-6. ./holos check                             ← validate repo health
-7. Repeat from step 1
-```
+1. Read the `*.prompt.md` file **completely**
+2. Read every file listed under "Preliminary Files"
+3. Execute the synthesis: apply your analysis to produce the described output
+4. **Write output files following the exact paths specified in the prompt**
+5. Every synthesis output **must** start with:
+   ```yaml
+   ---
+   synthesis_status: ai-draft
+   generated_by: <template_name>
+   generated_at: <ISO timestamp>
+   holon_id: <holon_id>
+   ---
+   ```
 
-**Output file conventions (mandatory frontmatter):**
-```yaml
----
-synthesis_status: ai-draft        # always start here
-generated_by: <template_name>
-generated_at: <ISO timestamp>
-holon_id: <holon_id>
----
-```
-
----
-
-### Phase 5 — Validation & Maintenance
+### Phase 5 — Validation
 
 ```bash
-./holos check                               # Full validation (always run after changes)
-./holos validate-meta <path/_meta.yaml>     # Validate a single meta file
-./holos diff H.S11.T01.india               # Compare current _meta.yaml vs git HEAD
-./holos lint                                # Lint all markdown frontmatter
-./holos upgrade-all                         # Add missing taxonomy aspects to all holons
+./holos check                               # Always run after changes
+./holos validate-meta <path/_meta.yaml>     # Validate individual meta file
+./holos diff H.S11.T01.india               # Check what changed
+./holos lint                                # Lint frontmatter
 ```
 
 ---
 
-### Autonomous Execution Rules
+## 7. Autonomous Execution Rules
 
-1. **CLI-only**: Never create directories or files by hand. Always use `./holos create-holon`, `./holos add-aspect`, `./holos ingest`, or `./holos synthesize`.
-2. **Validate first**: Always run `./holos check` at session start and after any batch of changes.
-3. **Readiness gating**: Do not synthesize a layer until its prerequisite layers are populated. Use `./holos readiness` to check.
-4. **Prompts are canonical**: The generated `*.prompt.md` file is the ground truth for what a synthesis task requires. Read it completely before executing.
-5. **Never overwrite evidence**: Evidence files in `_Evidence/` are read-only once ingested. Use `--ev-type AI_Generated` for agent-produced research files.
+1. **CLI-only**: Never create directories or files by hand. Use `./holos create-holon`, `./holos add-aspect`, `./holos ingest`, or `./holos synthesize` exclusively.
+
+2. **Validate first**: Always run `./holos check` at session start and after any batch of changes. Target: 0 errors.
+
+3. **Readiness gating**: Do not synthesize a layer until its prerequisite layers are populated. Use `./holos readiness` to check. The dependency order is:
+   - Stage → Aspect → Quadrant → Aggregate → Holon → Root (bottom-up)
+   - Catalyst → Shadow → Drives → Great Way → Transformation → Polarity (integration)
+   - Compare → Stage-Slice → Briefing (cross-holon)
+
+4. **Prompts are canonical**: The generated `*.prompt.md` file is the ground truth for what a synthesis task requires. Read it completely before executing. Never guess.
+
+5. **Never overwrite evidence**: Evidence files in `_Evidence/` are read-only once ingested. Use `--ev-type AI_Generated` for agent-produced research files. Evidence ingestion only — never modify evidence.
+
 6. **Draft first**: All agent-written synthesis files must start with `synthesis_status: ai-draft`. Elevation to `reviewed` or `published` requires human review.
-7. **Interior first**: Prioritize UL and LL quadrant synthesis. The LLM ecosystem already has UR/LR covered; HoloOS's unique value is making the interior legible.
+
+7. **Interior first**: Prioritize UL and LL quadrant synthesis. The LLM ecosystem already has UR/LR covered. HoloOS's unique value is making the interior legible — that's UL (individual consciousness, shadow) and LL (collective culture, intersubjective dynamics).
+
 8. **No git commits**: Never commit to git unless explicitly instructed by the user.
+
+9. **No file system writes outside CLI**: The only exception is writing synthesis output files to the paths specified in `*.prompt.md` files. Everything else — directory creation, scaffolding, ingestion — goes through `./holos`.
 
 ---
 
-### Quick Reference: Command Cheatsheet
+## 8. Quick Reference Cheatsheet
 
 ```bash
 # ── Discovery ──────────────────────────────────────────────────
-./holos status                              # system overview
+./holos status                              # System overview
 ./holos query --scale S11 --type civilization
-./holos info <holon_id>                     # full holon details
-./holos tree                                # holarchical tree
+./holos info <holon_id>                     # Full holon details
+./holos tree                                # Holarchical tree
 
 # ── Readiness & Agenda ─────────────────────────────────────────
-./holos readiness                           # all holons dashboard
-./holos readiness <holon_id>               # single holon
-./holos agenda <holon_id>                  # what to do next
-./holos agenda <holon_id> --branch         # recursive branch agenda
-./holos prompts                            # list ALL pending prompts
-./holos prompts <holon_id>                 # filter by holon
-./holos prompts --json                     # machine-readable
+./holos readiness                           # All-holons dashboard
+./holos readiness <holon_id>               # Single holon
+./holos agenda <holon_id>                  # What to do next
+./holos agenda <holon_id> --branch         # Recursive branch
+./holos prompts                            # ALL pending prompts
+./holos prompts <holon_id>                 # Filter by holon
+./holos prompts --json                     # Machine-readable
+
+# ── Holon Management ───────────────────────────────────────────
+./holos create-holon --type <type> --scale <scale> --slug <slug> --name "<Name>" --parent <parent_id>
+./holos apply <manifest.yaml>
+./holos upgrade-all
 
 # ── Ingestion ──────────────────────────────────────────────────
-./holos ingest <file> --holon-id <id> --quadrant UL --aspect <name>
-./holos ingest-batch --dir <dir> --holon-id <id> --ev-type Primary
+./holos ingest <file> --holon-id <id> --quadrant <Q> --aspect <name> --ev-type <type>
+./holos ingest-batch --dir <dir> --holon-id <id> --ev-type <type>
 
 # ── Synthesis ──────────────────────────────────────────────────
 ./holos synthesize --holon-id <id> --layer <layer>
-./holos synthesize --holon-id <id> --layer aspect --quadrant UL --aspect <name>
+./holos synthesize --holon-id <id> --layer aspect --quadrant <Q> --aspect <name>
 ./holos synthesize --layer compare --holon-id <id> --compare-with <id2>
-./holos synthesize --layer stage-slice --stage L4 --holon-type civilization
+./holos synthesize --layer stage-slice --stage <stage> --holon-type <type>
 
 # ── Validation ─────────────────────────────────────────────────
 ./holos check                              # refresh + validate + audit
@@ -425,6 +471,5 @@ holon_id: <holon_id>
 
 # ── Research Export ────────────────────────────────────────────
 ./holos brief <holon_id>
-./holos search "shadow projection"
+./holos search "<query>"
 ```
-

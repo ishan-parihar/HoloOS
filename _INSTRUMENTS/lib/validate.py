@@ -63,7 +63,7 @@ def validate_meta(meta: dict, path: str = "") -> list:
     if not HAS_JSONSCHEMA:
         return [("warning", "schema-skip", "jsonschema not installed; skipping schema validation")]
     issues = []
-    schema = _load_schema("holon_meta_v3.schema.json")
+    schema = _load_schema("holon_meta_v4.schema.json")
     validator = Draft7Validator(schema)
     for err in validator.iter_errors(meta):
         loc = ".".join(str(p) for p in err.absolute_path) or "(root)"
@@ -149,6 +149,32 @@ def validate_doc_frontmatter(meta: dict, path: str = "") -> list:
     return issues
 
 
+def validate_profile_frontmatter(meta: dict, path: str = "") -> list:
+    """Validate _PROFILE.md frontmatter."""
+    if not HAS_JSONSCHEMA:
+        return []
+    schema = _load_schema("profile_frontmatter.schema.json")
+    validator = Draft7Validator(schema)
+    issues = []
+    for err in validator.iter_errors(meta):
+        loc = ".".join(str(p) for p in err.absolute_path) or "(root)"
+        issues.append(("warning", "profile-schema", f"{loc}: {err.message}"))
+    return issues
+
+
+def validate_synthesis_frontmatter(meta: dict, path: str = "") -> list:
+    """Validate _Synthesis/ document frontmatter."""
+    if not HAS_JSONSCHEMA:
+        return []
+    schema = _load_schema("synthesis_frontmatter.schema.json")
+    validator = Draft7Validator(schema)
+    issues = []
+    for err in validator.iter_errors(meta):
+        loc = ".".join(str(p) for p in err.absolute_path) or "(root)"
+        issues.append(("warning", "synthesis-schema", f"{loc}: {err.message}"))
+    return issues
+
+
 def validate_holon_anatomy(holon: Holon) -> list:
     """Check that a holon has required directories and files."""
     issues = []
@@ -157,17 +183,22 @@ def validate_holon_anatomy(holon: Holon) -> list:
     # Required files
     if not (base / "_meta.yaml").exists():
         issues.append(("error", "anatomy-missing-meta", "_meta.yaml is missing"))
+
+    # Skip detailed checks for general, stage, or module classes
+    if holon.meta.get("holon_class") in ["general", "stage", "module"]:
+        return issues
+
     if not (base / "_PROFILE.md").exists():
         issues.append(("warning", "anatomy-missing-profile", "_PROFILE.md is missing"))
 
-    # Required quadrant dirs
-    for q in QUADRANT_NAMES:
-        qpath = base / q
-        if not qpath.is_dir():
-            issues.append(("warning", "anatomy-missing-quadrant", f"Missing quadrant: {q}"))
+    # Required dimension dirs
+    for d in ["Interior", "Exterior"]:
+        dpath = base / d
+        if not dpath.is_dir():
+            issues.append(("warning", "anatomy-missing-dimension", f"Missing dimension: {d}"))
 
     # Required other dirs
-    for d in ["_Theaters", "_Evidence", "_Synthesis"]:
+    for d in ["_Evidence", "_Synthesis"]:
         if not (base / d).is_dir():
             issues.append(("info", "anatomy-missing-dir", f"Missing directory: {d}"))
 
@@ -175,10 +206,29 @@ def validate_holon_anatomy(holon: Holon) -> list:
 
 
 def validate_holon_id_consistency(holon: Holon) -> list:
-    """Check holon_id matches scale_code + type_code + slug."""
+    """Check holon_id matches stage_of_complexity + dimension_abbrev + slug."""
+    if holon.meta.get("holon_class") in ["general", "stage", "module"]:
+        return []
+    if not holon.holon_id:
+        return []
+    
+    # Get expected dimension abbreviation
+    if holon.holon_type in ["person", "role"]:
+        dim = "UL"
+    elif holon.holon_type in ["religion", "ideology", "language", "movement", "identity_group", "concept"]:
+        dim = "LL"
+    elif holon.holon_type in ["technology", "document", "legal_document", "thing", "building", "species", "astronomical"]:
+        dim = "UR"
+    else:
+        dim = "LR"
+        
+    if holon.slug == "universe":
+        expected = "H.S01.LR.universe"
+    else:
+        expected = f"H.{holon.scale_code}.{dim}.{holon.slug}"
+        
     issues = []
-    expected = f"H.{holon.scale_code}.{holon.type_code}.{holon.slug}"
-    if holon.holon_id and holon.holon_id != expected:
+    if holon.holon_id != expected:
         issues.append(("error", "id-mismatch",
                       f"holon_id={holon.holon_id} but expected {expected} from fields"))
     return issues
@@ -186,6 +236,16 @@ def validate_holon_id_consistency(holon: Holon) -> list:
 
 def validate_repo() -> ValidationReport:
     """Full repository validation."""
+    # Compile CCI for all specific holons bottom-up first
+    from .diagnostics import compile_holon_cci
+    try:
+        all_holons = list(discover_holons())
+        for holon in sorted(all_holons, key=lambda x: len(str(x.path)), reverse=True):
+            if holon.meta.get("holon_class") == "specific":
+                compile_holon_cci(holon.path)
+    except Exception as e:
+        print(f"Warning during CCI compilation in validation: {e}")
+
     report = ValidationReport()
     seen_ids = {}
 
@@ -205,7 +265,7 @@ def validate_repo() -> ValidationReport:
             report.add(sev, rel, rule, msg)
 
         # Duplicate IDs
-        if holon.holon_id:
+        if holon.holon_id and holon.meta.get("holon_class") == "specific":
             if holon.holon_id in seen_ids:
                 report.add("error", rel, "id-duplicate",
                           f"holon_id {holon.holon_id} also at {seen_ids[holon.holon_id]}")
@@ -222,6 +282,28 @@ def validate_repo() -> ValidationReport:
                     rel_md = str(md_file.relative_to(find_repo_root()))
                     for sev, rule, msg in validate_doc_frontmatter(meta, rel_md):
                         report.add(sev, rel_md, rule, msg)
+
+    # Validate _PROFILE.md frontmatter
+    for holon in discover_holons():
+        profile_path = holon.path / "_PROFILE.md"
+        if profile_path.exists():
+            rel_p = str(profile_path.relative_to(find_repo_root()))
+            meta, _ = parse_frontmatter(profile_path)
+            if meta:
+                for sev, rule, msg in validate_profile_frontmatter(meta, rel_p):
+                    report.add(sev, rel_p, rule, msg)
+
+    # Validate _Synthesis/ frontmatter
+    for holon in discover_holons():
+        synth_dir = holon.path / "_Synthesis"
+        if synth_dir.exists():
+            for md_file in synth_dir.rglob("*.md"):
+                if md_file.name.startswith("_") or md_file.name.startswith("."):
+                    meta, _ = parse_frontmatter(md_file)
+                    if meta:
+                        rel_md = str(md_file.relative_to(find_repo_root()))
+                        for sev, rule, msg in validate_synthesis_frontmatter(meta, rel_md):
+                            report.add(sev, rel_md, rule, msg)
 
     return report
 

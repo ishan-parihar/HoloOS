@@ -1,3 +1,0 @@
-# Islam — Trajectory WORSTCASE
-
-*stub*

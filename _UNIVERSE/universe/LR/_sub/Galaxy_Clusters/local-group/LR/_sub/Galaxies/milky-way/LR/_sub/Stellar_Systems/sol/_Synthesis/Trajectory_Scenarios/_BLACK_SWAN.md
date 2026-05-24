@@ -1,3 +1,0 @@
-# Sol — Trajectory BLACKSWAN
-
-*stub*

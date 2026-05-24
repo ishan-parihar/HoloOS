@@ -1,3 +1,0 @@
-# Sol — Shadow Analysis
-
-*stub*

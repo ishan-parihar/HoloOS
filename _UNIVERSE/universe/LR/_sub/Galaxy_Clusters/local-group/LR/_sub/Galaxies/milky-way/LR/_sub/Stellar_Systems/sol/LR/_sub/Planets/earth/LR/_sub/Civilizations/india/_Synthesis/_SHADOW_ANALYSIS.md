@@ -1,3 +1,0 @@
-# India — Shadow Analysis
-
-*stub*

@@ -1,3 +1,0 @@
-# Hinduism — Boundary Dynamics
-
-*stub*

@@ -1,3 +1,0 @@
-# Marxism — Boundary Dynamics
-
-*stub*

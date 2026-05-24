@@ -1,3 +1,0 @@
-# Maharashtra — Trajectory BLACKSWAN
-
-*stub*

@@ -1,3 +1,0 @@
-# Bihar — Boundary Dynamics
-
-*stub*

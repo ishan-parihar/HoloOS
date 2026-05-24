@@ -1,3 +1,0 @@
-# Hindutva — Shadow Analysis
-
-*stub*

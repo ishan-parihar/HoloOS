@@ -1,3 +1,0 @@
-# Russia — Boundary Dynamics
-
-*stub*

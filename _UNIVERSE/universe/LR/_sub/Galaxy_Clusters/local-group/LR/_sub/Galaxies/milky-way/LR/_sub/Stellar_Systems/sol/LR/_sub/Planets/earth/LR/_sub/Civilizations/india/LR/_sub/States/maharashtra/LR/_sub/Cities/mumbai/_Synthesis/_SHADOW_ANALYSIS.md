@@ -1,3 +1,0 @@
-# Mumbai — Shadow Analysis
-
-*stub*

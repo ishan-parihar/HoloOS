@@ -1,3 +1,0 @@
-# Maharashtra — Boundary Dynamics
-
-*stub*

@@ -1,3 +1,0 @@
-# Neoliberalism — Shadow Analysis
-
-*stub*

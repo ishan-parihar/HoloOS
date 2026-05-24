@@ -1,3 +1,0 @@
-# Hindutva — Boundary Dynamics
-
-*stub*

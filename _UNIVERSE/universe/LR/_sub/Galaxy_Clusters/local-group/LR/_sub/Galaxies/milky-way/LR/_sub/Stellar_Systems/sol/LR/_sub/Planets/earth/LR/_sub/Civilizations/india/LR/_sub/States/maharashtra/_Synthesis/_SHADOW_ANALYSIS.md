@@ -1,3 +1,0 @@
-# Maharashtra — Shadow Analysis
-
-*stub*

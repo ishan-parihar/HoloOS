@@ -1,3 +1,0 @@
-# Marxism — Shadow Analysis
-
-*stub*

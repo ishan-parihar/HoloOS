@@ -1,3 +1,0 @@
-# Kerala — Shadow Analysis
-
-*stub*

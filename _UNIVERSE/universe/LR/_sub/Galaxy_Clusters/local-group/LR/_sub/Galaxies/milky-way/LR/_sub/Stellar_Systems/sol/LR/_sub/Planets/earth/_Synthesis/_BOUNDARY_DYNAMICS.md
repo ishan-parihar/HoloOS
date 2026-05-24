@@ -1,3 +1,0 @@
-# Earth — Boundary Dynamics
-
-*stub*

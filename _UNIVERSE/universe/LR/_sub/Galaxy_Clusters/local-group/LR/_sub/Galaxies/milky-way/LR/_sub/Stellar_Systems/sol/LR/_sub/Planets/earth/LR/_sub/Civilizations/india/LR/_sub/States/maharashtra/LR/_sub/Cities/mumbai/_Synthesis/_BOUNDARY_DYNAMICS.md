@@ -1,3 +1,0 @@
-# Mumbai — Boundary Dynamics
-
-*stub*

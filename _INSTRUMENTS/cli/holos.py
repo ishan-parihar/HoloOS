@@ -4,8 +4,10 @@
 import argparse
 import json
 import sys
+import shutil
 from pathlib import Path
 import yaml
+import inquirer
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
@@ -76,7 +78,7 @@ def cmd_create_holon(args):
         if placement.get("special") == "theater":
             parent_path = ph.path / "_Theaters"
         else:
-            q = args.in_quadrant or placement.get("quadrant")
+            q = args.in_quadrant or placement.get("dimension")
             ud = args.under_dir or placement.get("under_dir")
             parent_path = ph.path / q / "_sub" / ud
     else:
@@ -153,7 +155,7 @@ def cmd_move(args):
     if placement.get("special") == "theater":
         dest_parent = new_parent.path / "_Theaters"
     else:
-        q, ud = placement["quadrant"], placement["under_dir"]
+        q, ud = placement.get("dimension", "Exterior"), placement["under_dir"]
         dest_parent = new_parent.path / q / "_sub" / ud
     dest_parent.mkdir(parents=True, exist_ok=True)
     dest = dest_parent / holon.path.name
@@ -945,7 +947,10 @@ def cmd_synthesize(args):
     elif layer == "aggregate":
         holon = find_holon_by_id(args.holon_id)
         if not holon: print(red(f"❌ Not found: {args.holon_id}")); sys.exit(1)
-        q = getattr(args, "quadrant", None) or "LR"
+        if holon.meta.get("holon_class") == "general":
+            q = "general"
+        else:
+            q = getattr(args, "quadrant", None) or "LR"
         ctx = syn.collect_aggregate_content(holon, q)
         output_paths = syn.resolve_output_paths(holon, "aggregate", quadrant=q)
         prompt_dir = holon.path / "_Synthesis" / "_synthesis_prompts"
@@ -1033,7 +1038,7 @@ def _print_readiness_warning(readiness: dict, layer: str) -> None:
         print(yellow(f"   Aspect overviews available: {pct}% (quadrant synthesis needs aspect overviews)"))
     elif layer == "holon":
         q_pct = readiness["layers"]["quadrant"]["pct"]
-        print(yellow(f"   Quadrants synthesized: {q_pct}% (holon synthesis needs all 4 quadrants)"))
+        print(yellow(f"   Dimensions synthesized: {q_pct}% (holon synthesis needs both dimensions)"))
     elif layer == "root":
         ic = readiness["layers"]["holon"]["integral_coherence"]
         print(yellow(f"   Integral coherence: {'✅' if ic else '❌ not synthesized'}"))
@@ -1138,7 +1143,7 @@ def _print_readiness_report(r: dict, verbose: bool = False) -> None:
     ql = layers["quadrant"]
     q_color = green if ql["pct"] > 50 else (yellow if ql["pct"] > 0 else red)
     q_pct = f"{ql['pct']}%"
-    print(f"  {'quadrant':15s} {q_color(q_pct):21s} {ql['synthesized']}/4 quadrant overviews written")
+    print(f"  {'quadrant':15s} {q_color(q_pct):21s} {ql['synthesized']}/{ql['total']} dimension overviews written")
 
     # Holon layer
     hl = layers["holon"]
@@ -1613,6 +1618,98 @@ def cmd_gaps(args):
     return 0
 
 
+def cmd_explore(args):
+    holons = sorted(discover_holons(), key=lambda h: h.holon_id)
+    while True:
+        choices = [(f"{h.name} ({h.holon_id})", h.holon_id) for h in holons]
+        choices.append(("Exit explore mode", "__EXIT__"))
+        try:
+            q = [inquirer.List("holon", message="Select a holon to inspect", choices=choices)]
+            answer = inquirer.prompt(q)
+        except (KeyboardInterrupt, Exception):
+            print(yellow("\nExiting explore mode."))
+            return 0
+        if not answer or answer["holon"] == "__EXIT__":
+            print("Exiting explore mode.")
+            return 0
+
+        h = find_holon_by_id(answer["holon"])
+        if not h:
+            print(red(f"Holon not found: {answer['holon']}"))
+            continue
+
+        while True:
+            print(bold(f"\n{'='*60}"))
+            print(bold(f"  {h.name}"))
+            print(bold(f"{'='*60}"))
+            print(f"  {cyan('ID:')}       {h.holon_id}")
+            print(f"  {cyan('Path:')}     {h.relative_path}")
+            print(f"  {cyan('Scale:')}    {h.scale_code}  {cyan('Type:')}  {h.type_code}")
+
+            meta = h.meta or {}
+            stage = meta.get("stage", {})
+            cog = stage.get("center_of_gravity", [])
+            cog_str = ", ".join(cog) if cog else yellow("—")
+            print(f"  {cyan('Stage:')}    {cog_str}")
+
+            ds = meta.get("drives_and_shadows", {}) or {}
+            drives = ds.get("drives", {}) or {}
+            mom = drives.get("momentum", yellow("—"))
+            ine = drives.get("inertia", yellow("—"))
+            print(f"  {cyan('Momentum:')} {mom}")
+            print(f"  {cyan('Inertia:')}  {ine}")
+
+            sub_count = sum(1 for other in holons if other.canonical_parent == h.holon_id)
+            print(f"  {cyan('Subs:')}     {sub_count}")
+
+            actions = [
+                ("View profile", "profile"),
+                ("View gaps", "gaps"),
+                ("Back to holon list", "back"),
+                ("Exit explore mode", "exit"),
+            ]
+            try:
+                aq = [inquirer.List("action", message="Action", choices=actions)]
+                a_ans = inquirer.prompt(aq)
+            except (KeyboardInterrupt, Exception):
+                print(yellow("\nReturning to holon list..."))
+                break
+            if not a_ans:
+                break
+
+            a = a_ans["action"]
+            if a == "profile":
+                p = h.path / "_PROFILE.md"
+                if p.exists():
+                    print(bold(f"\n--- {h.name} PROFILE ---\n"))
+                    print(p.read_text(encoding="utf-8"))
+                else:
+                    print(yellow(f"\nNo _PROFILE.md found for {h.holon_id}"))
+                input(bold("\nPress Enter to continue..."))
+            elif a == "gaps":
+                mp = h.path / "_meta.yaml"
+                pp = h.path / "_PROFILE.md"
+                print(bold(f"\n--- Gaps: {h.name} ---\n"))
+                if not mp.exists():
+                    print(red("  ❌ _meta.yaml missing"))
+                else:
+                    print(green("  ✓ _meta.yaml present"))
+                if not pp.exists():
+                    print(red("  ❌ _PROFILE.md missing"))
+                else:
+                    content = pp.read_text(encoding="utf-8")
+                    if len(content.strip()) < 50:
+                        print(yellow("  ⚠  _PROFILE.md is a stub"))
+                    else:
+                        print(green("  ✓ _PROFILE.md populated"))
+                input(bold("\nPress Enter to continue..."))
+            elif a == "back":
+                break
+            elif a == "exit":
+                print("Exiting explore mode.")
+                return 0
+
+
 def cmd_context_pack(args):
     from lib.holon import find_holon_by_id
     from lib.synthesis import collect_scale_coupled_context
@@ -1745,6 +1842,86 @@ def cmd_prompts(args):
         print(yellow(f"No prompts matched holon_id filter: {filter_id}"))
 
 
+# ─── stage ────────────────────────────────────────────────────
+def cmd_stage(args):
+    """Stage a file for evidence ingestion."""
+    from lib.holon import find_holon_by_id
+
+    holon = find_holon_by_id(args.holon_id)
+    if not holon:
+        print(red(f"Holon not found: {args.holon_id}"))
+        return 1
+
+    src = Path(args.source)
+    if not src.exists():
+        print(red(f"Source file not found: {src}"))
+        return 1
+
+    staging_dir = holon.path / "_Evidence" / ".staging"
+    staging_dir.mkdir(parents=True, exist_ok=True)
+
+    dest = staging_dir / src.name
+    shutil.copy2(str(src), str(dest))
+    print(green(f"Staged {src.name} -> {dest}"))
+    return 0
+
+
+def cmd_stage_list(args):
+    """List staged files for a holon."""
+    from lib.holon import find_holon_by_id
+
+    holon = find_holon_by_id(args.holon_id)
+    if not holon:
+        print(red(f"Holon not found: {args.holon_id}"))
+        return 1
+
+    staging_dir = holon.path / "_Evidence" / ".staging"
+    if not staging_dir.exists():
+        print(yellow(f"No staging directory for {args.holon_id}"))
+        return 0
+
+    files = list(staging_dir.iterdir())
+    if not files:
+        print(yellow(f"Staging directory is empty for {args.holon_id}"))
+        return 0
+
+    print(bold(f"Staged files for {args.holon_id}:"))
+    for f in sorted(files):
+        size = f.stat().st_size
+        print(f"  {cyan(f.name)} ({size} bytes)")
+    return 0
+
+
+def cmd_stage_promote(args):
+    """Promote a staged file to the proper _Evidence/ subdirectory."""
+    from lib.holon import find_holon_by_id
+
+    holon = find_holon_by_id(args.holon_id)
+    if not holon:
+        print(red(f"Holon not found: {args.holon_id}"))
+        return 1
+
+    staging_dir = holon.path / "_Evidence" / ".staging"
+    src = staging_dir / args.filename
+    if not src.exists():
+        print(red(f"Staged file not found: {args.filename}"))
+        return 1
+
+    ev_type = args.ev_type
+    valid_types = ["Primary", "Secondary", "AI_Generated", "Datasets", "Images"]
+    if ev_type not in valid_types:
+        print(red(f"Invalid evidence type. Choose from: {valid_types}"))
+        return 1
+
+    target_dir = holon.path / "_Evidence" / ev_type
+    target_dir.mkdir(parents=True, exist_ok=True)
+    dest = target_dir / args.filename
+
+    shutil.move(str(src), str(dest))
+    print(green(f"Promoted {args.filename} -> {dest}"))
+    return 0
+
+
 def main():
     p = argparse.ArgumentParser(description="holos — HoloOS CLI")
     p.add_argument("--json", action="store_true", help="Machine-readable JSON output")
@@ -1840,6 +2017,8 @@ def main():
 
     sub.add_parser("gaps", help="Crawl and audit unpopulated taxonomic stubs").set_defaults(func=cmd_gaps)
 
+    sub.add_parser("explore", help="Interactive TUI: browse and inspect holons").set_defaults(func=cmd_explore)
+
     cp = sub.add_parser("context-pack", help="Aggregate multi-scale vertical parent-child contexts")
     cp.add_argument("holon_id")
     cp.set_defaults(func=cmd_context_pack)
@@ -1930,6 +2109,24 @@ def main():
     ib.add_argument("--aspect")
     ib.add_argument("--note")
     ib.set_defaults(func=cmd_ingest_batch)
+
+    # stage
+    st = sub.add_parser("stage", help="Stage a file for evidence ingestion")
+    st.add_argument("holon_id")
+    st.add_argument("source", help="Path to the source file to stage")
+    st.set_defaults(func=cmd_stage)
+
+    # stage-list
+    sl = sub.add_parser("stage-list", help="List staged files for a holon")
+    sl.add_argument("holon_id")
+    sl.set_defaults(func=cmd_stage_list)
+
+    # stage-promote
+    sp = sub.add_parser("stage-promote", help="Promote a staged file to a specific _Evidence/ subdirectory")
+    sp.add_argument("holon_id")
+    sp.add_argument("filename", help="Filename in the staging directory")
+    sp.add_argument("--ev-type", required=True, choices=["Primary", "Secondary", "AI_Generated", "Datasets", "Images"], help="Target evidence type directory")
+    sp.set_defaults(func=cmd_stage_promote)
 
     # validate-meta
     vm = sub.add_parser("validate-meta", help="Load any _meta.yaml and validate against the schema")

@@ -165,7 +165,9 @@
                 "legal": { "type": "string" },
                 "environmental": { "type": "string" }
               }
-            }
+            },
+            "LL_broadcast": { "type": "string" },
+            "LR_receive": { "type": "string" }
           }
         },
         "teleological_polarity": {

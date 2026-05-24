@@ -1,3 +1,0 @@
-# Sikhism — Shadow Analysis
-
-*stub*

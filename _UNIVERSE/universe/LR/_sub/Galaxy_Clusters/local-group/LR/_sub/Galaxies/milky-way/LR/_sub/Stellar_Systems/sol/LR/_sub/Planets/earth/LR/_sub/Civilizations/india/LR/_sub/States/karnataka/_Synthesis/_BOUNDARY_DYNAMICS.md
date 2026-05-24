@@ -1,3 +1,0 @@
-# Karnataka — Boundary Dynamics
-
-*stub*

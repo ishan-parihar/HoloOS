@@ -1,3 +1,0 @@
-# Earth — Shadow Analysis
-
-*stub*

@@ -1,3 +1,0 @@
-# Christianity — Shadow Analysis
-
-*stub*

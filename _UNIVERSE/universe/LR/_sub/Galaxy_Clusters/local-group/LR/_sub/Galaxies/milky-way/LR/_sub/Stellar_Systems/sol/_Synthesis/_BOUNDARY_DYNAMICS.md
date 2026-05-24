@@ -1,3 +1,0 @@
-# Sol — Boundary Dynamics
-
-*stub*

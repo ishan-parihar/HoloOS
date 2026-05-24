@@ -1,3 +1,0 @@
-# China — Boundary Dynamics
-
-*stub*

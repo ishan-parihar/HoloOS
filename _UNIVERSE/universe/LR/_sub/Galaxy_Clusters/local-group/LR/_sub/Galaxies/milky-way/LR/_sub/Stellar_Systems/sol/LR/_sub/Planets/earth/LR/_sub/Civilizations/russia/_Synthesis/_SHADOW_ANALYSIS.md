@@ -1,3 +1,0 @@
-# Russia — Shadow Analysis
-
-*stub*

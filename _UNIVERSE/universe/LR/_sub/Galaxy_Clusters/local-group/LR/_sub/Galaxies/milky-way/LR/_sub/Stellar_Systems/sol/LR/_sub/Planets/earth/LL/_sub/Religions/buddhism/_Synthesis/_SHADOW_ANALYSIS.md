@@ -1,3 +1,0 @@
-# Buddhism — Shadow Analysis
-
-*stub*

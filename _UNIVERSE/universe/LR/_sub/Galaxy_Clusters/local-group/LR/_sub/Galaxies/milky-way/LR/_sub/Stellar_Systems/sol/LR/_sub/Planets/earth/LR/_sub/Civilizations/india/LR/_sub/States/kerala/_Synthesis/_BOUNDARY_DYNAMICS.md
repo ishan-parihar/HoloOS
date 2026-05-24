@@ -1,3 +1,0 @@
-# Kerala — Boundary Dynamics
-
-*stub*

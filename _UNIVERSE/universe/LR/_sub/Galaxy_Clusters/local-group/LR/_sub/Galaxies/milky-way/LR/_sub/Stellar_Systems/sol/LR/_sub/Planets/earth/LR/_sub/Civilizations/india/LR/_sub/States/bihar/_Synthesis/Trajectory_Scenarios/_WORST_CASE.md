@@ -1,3 +1,0 @@
-# Bihar — Trajectory WORSTCASE
-
-*stub*

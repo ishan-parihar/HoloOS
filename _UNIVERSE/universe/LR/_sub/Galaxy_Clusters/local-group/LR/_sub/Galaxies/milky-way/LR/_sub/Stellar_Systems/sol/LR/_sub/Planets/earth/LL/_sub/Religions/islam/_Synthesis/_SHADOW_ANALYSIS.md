@@ -1,3 +1,0 @@
-# Islam — Shadow Analysis
-
-*stub*

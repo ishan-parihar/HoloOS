@@ -793,13 +793,131 @@ def scaffold_holon(
     syn_files = renderer.render_synthesis_docs(ctx)
     ev_files = renderer.render_evidence_docs(ctx)
 
-    # 1. _meta.yaml
-    meta_content = root_files["_meta.yaml"]
+    # 1. Construct v4 _meta.yaml
+    meta_dict = {
+        "holon_id": holon_id,
+        "slug": slug,
+        "name": name,
+        "holon_type": holon_type,
+        "holon_class": "specific",
+        "stage_of_complexity": scale_code,
+        "cumulative_consciousness_index": 0.5,
+        "holonic_integrity": 0.5,
+        "balance_multiplier": 0.5,
+        "aliases": [],
+        "relations": {
+            "vertical": {
+                "superstrate": canonical_parent,
+                "general_parent": f"_{placement.get('under_dir', 'Things')}" if slug != "universe" else None,
+                "substrates": {
+                    "interior": [],
+                    "exterior": []
+                }
+            }
+        },
+        "metabolic_dynamics": {
+            "conscious_will_matrix": "undetermined",
+            "latent_emergent_potential": "undetermined",
+            "environmental_inputs": {
+                "catalyst_ingestion_rate": "undetermined",
+                "processing_quality": "undetermined",
+                "integration_trajectory": "undetermined"
+            },
+            "contact_boundary": {
+                "permeability_state": "undetermined",
+                "distortion_mode": "undetermined",
+                "dominant_unfinished_business": "undetermined"
+            }
+        },
+        "evolutionary_dynamics": {
+            "persistent_self_pattern": {
+                "description": "undetermined",
+                "crystallization_degree": "undetermined"
+            },
+            "structural_frame_change_status": {
+                "transition_state": "undetermined",
+                "crucible_intensity": "undetermined"
+            },
+            "macro_environmental_container": {
+                "parent_holon_id": canonical_parent,
+                "pestle_alignment": {
+                    "political": "undetermined",
+                    "economic": "undetermined",
+                    "social": "undetermined",
+                    "technological": "undetermined",
+                    "legal": "undetermined",
+                    "environmental": "undetermined"
+                }
+            },
+            "teleological_polarity": {
+                "dominant_orientation": "undetermined",
+                "crystallization_ratio": 0.0
+            },
+            "epistemological_veil_status": "heavy"
+        },
+        "drives_and_shadows": {
+            "drives": {
+                "primary_vector": "undetermined",
+                "momentum": "undetermined",
+                "inertia": "undetermined",
+                "eros_agape_balance": "undetermined",
+                "agency_communion_balance": "undetermined",
+                "distortion_factors": []
+            },
+            "shadows": {
+                "submergent_structural_fractures": [],
+                "emergent_potential_horizon": [],
+                "substitute_transcendence_mechanisms": [],
+                "actualization_resistance": [],
+                "projection_ecology": {
+                    "dark_targets": [],
+                    "golden_targets": []
+                },
+                "quadrant_expressions": {
+                    "UL": "undetermined",
+                    "UR": "undetermined",
+                    "LL": "undetermined",
+                    "LR": "undetermined"
+                }
+            }
+        },
+        "kb": {
+            "schema_version": "4.0",
+            "created": ts,
+            "last_modified": ts,
+            "language": "en",
+            "sensitivity": "public",
+            "verification_status": "ai-synthesized",
+            "trajectory_vector": "undetermined"
+        }
+    }
+
     if extra_meta:
-        meta_dict = yaml.safe_load(meta_content)
         _deep_merge(meta_dict, extra_meta)
-        meta_content = yaml.dump(meta_dict, sort_keys=False, default_flow_style=False, allow_unicode=True)
+        
+    meta_content = yaml.dump(meta_dict, sort_keys=False, default_flow_style=False, allow_unicode=True)
     ops.append(("file", holon_path / "_meta.yaml", meta_content))
+
+    # Update parent relations
+    if parent_holon and not dry_run:
+        try:
+            p_meta = load_meta(parent_holon.path)
+            if p_meta:
+                rel = p_meta.setdefault("relations", {})
+                vert = rel.setdefault("vertical", {})
+                subs = vert.setdefault("substrates", {"interior": [], "exterior": []})
+                
+                # Determine child category (interior or exterior)
+                if holon_type in ["person", "role", "religion", "ideology", "language", "movement", "identity_group", "concept"]:
+                    category = "interior"
+                else:
+                    category = "exterior"
+                    
+                if holon_id not in subs.get(category, []):
+                    subs.setdefault(category, []).append(holon_id)
+                    write_meta(parent_holon.path, p_meta)
+        except Exception as e:
+            print(f"Warning: could not update parent relations: {e}")
 
     # 2. Root docs
     ops.append(("file", holon_path / "_PROFILE.md", root_files["_PROFILE.md"]))
@@ -810,15 +928,79 @@ def scaffold_holon(
     ops.append(("file", holon_path / "_COVERAGE.md",
                 f"# {name} — Coverage\n\n*Auto-generated by `holos audit`. Do not edit manually.*\n"))
 
-    # 4 flat quadrants
-    for q in QUADRANT_NAMES:
-        qpath = holon_path / q
-        ops.append(("dir", qpath, None))
-        ops.extend(_scaffold_quadrant(qpath, q, holon_type, ctx, renderer))
+    # Merged dimensions (Interior and Exterior)
+    ops.append(("dir", holon_path / "Interior", None))
+    ops.append(("dir", holon_path / "Interior" / "_focal", None))
+    ops.append(("dir", holon_path / "Interior" / "_focal" / "_Aspects", None))
+    ops.append(("dir", holon_path / "Interior" / "_sub", None))
+
+    ops.append(("dir", holon_path / "Exterior", None))
+    ops.append(("dir", holon_path / "Exterior" / "_focal", None))
+    ops.append(("dir", holon_path / "Exterior" / "_focal" / "_Aspects", None))
+    ops.append(("dir", holon_path / "Exterior" / "_sub", None))
+
+    # Scaffold aspects from UL and LL into Interior, UR and LR into Exterior
+    for q, dim in [("UL", "Interior"), ("LL", "Interior"), ("UR", "Exterior"), ("LR", "Exterior")]:
+        aspects_dir = holon_path / dim / "_focal" / "_Aspects"
+        for aspect in get_default_aspects(q, holon_type):
+            ops.extend(_scaffold_aspect(aspects_dir / aspect, aspect, q, ctx))
 
     # _Theaters/ — conditional
     if has_theaters:
         ops.append(("dir", holon_path / "_Theaters", None))
+
+    # _Lines/ — universal and typology-specific lines of development
+    lines_config = load_taxonomy().get("lines_of_development", {})
+    universal_lines = lines_config.get("universal", [])
+    typology_specific_lines = lines_config.get("typology_specific", {})
+    
+    lines = list(universal_lines)
+    if holon_type in typology_specific_lines:
+        lines.extend(typology_specific_lines[holon_type])
+        
+    ops.append(("dir", holon_path / "_Lines", None))
+    for line in lines:
+        line_dir = holon_path / "_Lines" / line
+        ops.append(("dir", line_dir, None))
+        
+        # Layer 2 line _meta.yaml
+        lmeta = {
+            "holon_class": "module",
+            "line": line,
+            "stage": "Line",
+            "health_score": 0.5,
+            "components": {
+                "capacity": 0.5,
+                "drive_health": 0.5,
+                "shadow_integration": 0.5,
+                "theta_decay": 0.0
+            }
+        }
+        ops.append(("file", line_dir / "_meta.yaml", yaml.dump(lmeta, sort_keys=False, default_flow_style=False)))
+        ops.append(("file", line_dir / "_SYNTHESIS.md", f"# {name} — {line} Line Synthesis\n\n*stub*\n"))
+        
+        # Layer 1 stage modules
+        ops.append(("dir", line_dir / "_Stages", None))
+        for stage in [
+            "S01_Physical", "S02_Protoplasmic", "S03_Instinctive", "S04_Emotional",
+            "S05a_Symbolic", "S05ap_EarlyRational", "S05b_Pluralistic", "S06a_Teal",
+            "S06b_Turquoise", "S06bp_Extended", "S06bpp_Master", "S07_Harvest", "S08_Planetary"
+        ]:
+            stage_dir = line_dir / "_Stages" / stage
+            ops.append(("dir", stage_dir, None))
+            smeta = {
+                "holon_class": "module",
+                "line": line,
+                "stage": stage,
+                "health_score": 0.5,
+                "components": {
+                    "capacity": 0.5,
+                    "drive_health": 0.5,
+                    "shadow_integration": 0.5,
+                    "theta_decay": 0.0
+                }
+            }
+            ops.append(("file", stage_dir / "_meta.yaml", yaml.dump(smeta, sort_keys=False, default_flow_style=False)))
 
     # _Evidence/
     ev = holon_path / "_Evidence"
@@ -1043,7 +1225,8 @@ def _deep_merge(base: dict, override: dict) -> None:
 
 def add_aspect(holon_path: Path, aspect: str, quadrant: str) -> list:
     """Add a single aspect to an existing holon's quadrant."""
-    aspects_path = holon_path / quadrant / "_focal" / "_Aspects" / aspect
+    dim = "Interior" if quadrant in ["UL", "LL"] else "Exterior"
+    aspects_path = holon_path / dim / "_focal" / "_Aspects" / aspect
     if aspects_path.exists():
         return []
     meta_path = holon_path / "_meta.yaml"

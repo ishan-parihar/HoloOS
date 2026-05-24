@@ -1,3 +1,0 @@
-# Christianity — Boundary Dynamics
-
-*stub*

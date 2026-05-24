@@ -1,3 +1,0 @@
-# Delhi — Shadow Analysis
-
-*stub*

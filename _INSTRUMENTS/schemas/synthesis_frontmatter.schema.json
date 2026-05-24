@@ -1,0 +1,22 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://civilizationos.local/schemas/synthesis-frontmatter.json",
+  "title": "Synthesis Frontmatter Schema",
+  "description": "Schema for YAML frontmatter in _Synthesis/ markdown documents",
+  "type": "object",
+  "required": ["synthesis_status", "generated_by", "generated_at", "holon_id"],
+  "properties": {
+    "synthesis_status": {"type": "string", "enum": ["ai-draft", "human-draft", "reviewed", "published", "stub"]},
+    "generated_by": {"type": "string"},
+    "generated_at": {"type": "string"},
+    "holon_id": {"type": "string"},
+    "layer": {"type": "string"},
+    "quadrant": {"type": ["string", "null"], "enum": ["UL", "UR", "LL", "LR", "cross", null]},
+    "aspect": {"type": ["string", "null"]},
+    "target_quadrant": {"type": ["string", "null"]},
+    "target_aspect": {"type": ["string", "null"]},
+    "stage": {"type": ["string", "null"]},
+    "synthesis_confidence": {"type": ["string", "null"], "enum": ["low", "medium", "high", null]},
+    "evidence_refs": {"type": "array", "items": {"type": "string"}}
+  }
+}

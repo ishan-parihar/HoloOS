@@ -1,3 +1,0 @@
-# Sikhism — Boundary Dynamics
-
-*stub*

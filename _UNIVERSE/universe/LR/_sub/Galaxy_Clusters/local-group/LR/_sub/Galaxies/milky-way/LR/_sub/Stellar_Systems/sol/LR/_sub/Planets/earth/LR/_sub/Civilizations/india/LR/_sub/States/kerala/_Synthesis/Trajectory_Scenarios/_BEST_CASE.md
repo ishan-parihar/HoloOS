@@ -1,3 +1,0 @@
-# Kerala — Trajectory BESTCASE
-
-*stub*

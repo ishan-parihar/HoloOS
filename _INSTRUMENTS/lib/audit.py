@@ -1,10 +1,10 @@
-"""Audit: count files, detect gaps, generate _COVERAGE.md and _GLOBAL_COVERAGE.md."""
+"""Audit: count files, detect gaps, generate _COVERAGE.md and global reports for HoloOS v4.0."""
 
 from pathlib import Path
 from datetime import datetime
 from typing import Optional
 
-from .paths import find_repo_root, QUADRANT_NAMES, SKIP_DIRS, ROOT_SYNTHESIS_DOCS
+from .paths import find_repo_root, SKIP_DIRS, ROOT_SYNTHESIS_DOCS
 from .holon import discover_holons, Holon
 from .taxonomy import density_label, stage_codes
 from .synthesis import is_stub
@@ -43,7 +43,7 @@ def audit_holon(holon: Holon) -> dict:
         "path": str(holon.relative_path),
         "type": holon.holon_type,
         "scale": holon.scale_code,
-        "stage_cog": ", ".join(holon.meta.get("stage", {}).get("center_of_gravity", []) or []),
+        "stage_cog": holon.meta.get("stage_of_complexity", ""),
         "anatomy": {
             "has_meta": (base / "_meta.yaml").exists(),
             "has_profile": (base / "_PROFILE.md").exists(),
@@ -52,35 +52,39 @@ def audit_holon(holon: Holon) -> dict:
             "has_index": (base / "_INDEX.md").exists(),
             "synthesis_docs_present": sum(1 for d in ROOT_SYNTHESIS_DOCS if (base / d).exists()),
         },
-        "quadrants": {},
+        "dimensions": {},
         "stages_mapped": [],
         "evidence": {},
         "children_count": 0,
     }
 
-    # Quadrant counts — flat structure: holon/LR_Systems/, holon/LL_Culture/, etc.
-    for q in QUADRANT_NAMES:
-        qpath = holon.path / q
-        count = _count_content_files(qpath) if qpath.exists() else 0
-        sub_count = 0
-        sub_dir = qpath / "_sub"
-        if sub_dir.exists():
-            sub_count = sum(1 for x in sub_dir.iterdir() if x.is_dir())
-        result["quadrants"][q] = {
-            "files": count,
-            "sub_holons": sub_count,
-            "density": density_label(count),
-        }
+    # Skip general/stage/module classes from dimension auditing
+    is_specific = holon.meta.get("holon_class") == "specific"
 
-    # Stage mapping detection — flat: holon/LR_Systems/_focal/_Aspects/*/01_Diagnosis/by_Stage
-    for q in QUADRANT_NAMES:
-        focal_path = holon.path / q / "_focal" / "_Aspects"
-        if focal_path.exists():
-            for aspect_dir in focal_path.iterdir():
-                bystage = aspect_dir / "01_Diagnosis" / "by_Stage"
-                if bystage.exists():
-                    for stage_dir in bystage.iterdir():
-                        if stage_dir.is_dir() and any(stage_dir.iterdir()):
+    if is_specific:
+        # Dimension counts — Interior and Exterior
+        for d in ["Interior", "Exterior"]:
+            dpath = holon.path / d
+            count = _count_content_files(dpath) if dpath.exists() else 0
+            sub_count = 0
+            sub_dir = dpath / "_sub"
+            if sub_dir.exists():
+                sub_count = sum(1 for x in sub_dir.iterdir() if x.is_dir())
+            result["dimensions"][d] = {
+                "files": count,
+                "sub_holons": sub_count,
+                "density": density_label(count),
+            }
+
+        # Stage mapping detection from _Lines/
+        lines_dir = holon.path / "_Lines"
+        if lines_dir.exists():
+            for line_dir in lines_dir.iterdir():
+                stages_root = line_dir / "_Stages"
+                if stages_root.exists():
+                    for stage_dir in stages_root.iterdir():
+                        # If the stage module has custom non-stub files, count it as mapped
+                        if stage_dir.is_dir() and any(x.is_file() and not is_stub(x) for x in stage_dir.iterdir()):
                             stage_code = stage_dir.name.split("_")[0]
                             if stage_code not in result["stages_mapped"]:
                                 result["stages_mapped"].append(stage_code)
@@ -96,28 +100,35 @@ def audit_holon(holon: Holon) -> dict:
                 result["evidence"][et] = 0
 
     # Total content
-    total = sum(q["files"] for q in result["quadrants"].values())
+    total = sum(d["files"] for d in result["dimensions"].values()) if is_specific else 0
     result["total_files"] = total
 
     # Verdict
-    empty_q = sum(1 for q in result["quadrants"].values() if q["files"] == 0)
-    if total == 0:
-        result["verdict"] = "🔴 STUB"
-    elif empty_q >= 3:
-        result["verdict"] = "🟡 MINIMAL"
-    elif empty_q >= 2:
-        result["verdict"] = "🟡 UNBALANCED"
+    if not is_specific:
+        result["verdict"] = "🟢 GENERAL" if holon.meta.get("holon_class") == "general" else "🟢 MODULE"
     else:
-        result["verdict"] = "🟢 ACTIVE"
+        empty_d = sum(1 for d in result["dimensions"].values() if d["files"] == 0)
+        if total == 0:
+            result["verdict"] = "🔴 STUB"
+        elif empty_d >= 2:
+            result["verdict"] = "🟡 MINIMAL"
+        elif empty_d >= 1:
+            result["verdict"] = "🟡 UNBALANCED"
+        else:
+            result["verdict"] = "🟢 ACTIVE"
 
-    if total > 50:
-        result["verdict"] = "🟢 DENSE"
+        if total > 50:
+            result["verdict"] = "🟢 DENSE"
 
     return result
 
 
 def write_holon_coverage(holon: Holon, audit: dict) -> None:
     """Write _COVERAGE.md for a holon."""
+    # Only write coverage for specific and general classes
+    if holon.meta.get("holon_class") not in ["specific", "general"]:
+        return
+        
     lines = [f"# Coverage — {audit['name']}\n"]
     lines.append(f"**Holon ID:** `{audit['holon_id']}`")
     lines.append(f"**Type:** {audit['type']} | **Scale:** {audit['scale']}")
@@ -131,20 +142,21 @@ def write_holon_coverage(holon: Holon, audit: dict) -> None:
     lines.append(f"- {'✅' if a['has_open_questions'] else '❌'} `_OPEN_QUESTIONS.md`")
     lines.append(f"- Synthesis docs present: **{a['synthesis_docs_present']}/{len(ROOT_SYNTHESIS_DOCS)}**\n")
 
-    lines.append("## Quadrant Density\n")
-    lines.append("| Quadrant | Files | Sub-Holons | Density |")
-    lines.append("|----------|-------|-----------|---------|")
-    for q, qd in audit["quadrants"].items():
-        lines.append(f"| {q} | {qd['files']} | {qd['sub_holons']} | {qd['density']} |")
-    lines.append(f"\n**Total content files:** {audit['total_files']}\n")
+    if holon.meta.get("holon_class") == "specific":
+        lines.append("## Dimension Density\n")
+        lines.append("| Dimension | Files | Sub-Holons | Density |")
+        lines.append("|-----------|-------|-----------|---------|")
+        for d, dd in audit["dimensions"].items():
+            lines.append(f"| {d} | {dd['files']} | {dd['sub_holons']} | {dd['density']} |")
+        lines.append(f"\n**Total content files:** {audit['total_files']}\n")
 
-    if audit["stages_mapped"]:
-        lines.append("## Stages Mapped\n")
-        lines.append(f"{', '.join(sorted(audit['stages_mapped']))} ({len(audit['stages_mapped'])}/9)\n")
-        all_stages = list(stage_codes().keys())
-        unmapped = [s for s in all_stages if s not in audit["stages_mapped"]]
-        if unmapped:
-            lines.append(f"**Gaps:** {', '.join(unmapped)}\n")
+        if audit["stages_mapped"]:
+            lines.append("## Stages Mapped\n")
+            lines.append(f"{', '.join(sorted(audit['stages_mapped']))} ({len(audit['stages_mapped'])}/13)\n")
+            all_stages = list(stage_codes().keys())
+            unmapped = [s for s in all_stages if s not in audit["stages_mapped"]]
+            if unmapped:
+                lines.append(f"**Gaps:** {', '.join(unmapped)}\n")
 
     if audit["evidence"]:
         lines.append("## Evidence\n")
@@ -157,39 +169,44 @@ def write_holon_coverage(holon: Holon, audit: dict) -> None:
 
 
 def write_global_coverage(audits: list) -> Path:
-    """Write _GLOBAL_COVERAGE.md at repo root."""
+    """Write _GLOBAL_COVERAGE.md at repo root (representing all specific/general holons)."""
     root = find_repo_root()
+    # Filter to only general and specific holons
+    relevant_audits = [a for a in audits if a.get("verdict") not in ["🟢 MODULE"]]
+    
     lines = ["# CivilizationOS — Global Coverage Report\n",
              f"*Auto-generated by `holos audit` on {datetime.now().isoformat()}*\n",
-             f"**Total holons:** {len(audits)}\n",
+             f"**Total holons:** {len(relevant_audits)}\n",
              "## Holon Matrix\n",
-             "| Holon ID | Type | Scale | CoG | LR | LL | UR | UL | Total | Verdict |",
-             "|----------|------|-------|-----|----|----|----|----|-------|---------|"]
-    for a in sorted(audits, key=lambda x: -x["total_files"]):
-        q = a["quadrants"]
+             "| Holon ID | Type | Scale | CoG | Exterior | Interior | Total | Verdict |",
+             "|----------|------|-------|-----|----------|----------|-------|---------|"]
+             
+    for a in sorted(relevant_audits, key=lambda x: -x["total_files"]):
+        d = a.get("dimensions", {})
+        ext_files = d.get("Exterior", {}).get("files", 0)
+        int_files = d.get("Interior", {}).get("files", 0)
         lines.append(
             f"| `{a['holon_id']}` | {a['type']} | {a['scale']} | {a['stage_cog'] or '—'} | "
-            f"{q['LR']['files']} | {q['LL']['files']} | "
-            f"{q['UR']['files']} | {q['UL']['files']} | "
+            f"{ext_files} | {int_files} | "
             f"{a['total_files']} | {a['verdict']} |"
         )
 
     lines.extend(["", "## Critical Gaps\n"])
-    stubs = [a for a in audits if a["total_files"] == 0]
+    stubs = [a for a in relevant_audits if a["total_files"] == 0 and a["verdict"] == "🔴 STUB"]
     if stubs:
         lines.append(f"### 🔴 {len(stubs)} Stub Holons\n")
         for s in stubs:
             lines.append(f"- `{s['path']}` — {s['type']}")
         lines.append("")
 
-    unbalanced = [a for a in audits
+    unbalanced = [a for a in relevant_audits
                   if a["total_files"] > 0
-                  and sum(1 for q in a["quadrants"].values() if q["files"] == 0) >= 2]
+                  and a.get("verdict") == "🟡 UNBALANCED"]
     if unbalanced:
         lines.append(f"### 🟡 {len(unbalanced)} Unbalanced Holons\n")
         for u in unbalanced:
-            empty_q = [q for q, qd in u["quadrants"].items() if qd["files"] == 0]
-            lines.append(f"- `{u['path']}` — missing: {', '.join(empty_q)}")
+            empty_d = [dim for dim, dd in u.get("dimensions", {}).items() if dd["files"] == 0]
+            lines.append(f"- `{u['path']}` — missing: {', '.join(empty_d)}")
         lines.append("")
 
     out = root / "_COVERAGE.md"
@@ -200,12 +217,15 @@ def write_global_coverage(audits: list) -> Path:
 def write_global_manifest(audits: list) -> Path:
     """Write _MANIFEST.md — auto-generated registry of all holon IDs."""
     root = find_repo_root()
+    # Filter to only specific and general holons
+    relevant_audits = [a for a in audits if a.get("verdict") not in ["🟢 MODULE"]]
+    
     lines = ["# CivilizationOS — Holon Manifest\n",
-             f"*Auto-generated registry. {len(audits)} holons.*\n",
+             f"*Auto-generated registry. {len(relevant_audits)} holons.*\n",
              "## All Holons (by Holon ID)\n",
              "| Holon ID | Name | Type | Scale | Path |",
              "|----------|------|------|-------|------|"]
-    for a in sorted(audits, key=lambda x: x["holon_id"]):
+    for a in sorted(relevant_audits, key=lambda x: x["holon_id"]):
         lines.append(f"| `{a['holon_id']}` | {a['name']} | {a['type']} | {a['scale']} | `{a['path']}` |")
 
     out = root / "_MANIFEST.md"

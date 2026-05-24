@@ -1,3 +1,0 @@
-# Universe — Boundary Dynamics
-
-*stub*

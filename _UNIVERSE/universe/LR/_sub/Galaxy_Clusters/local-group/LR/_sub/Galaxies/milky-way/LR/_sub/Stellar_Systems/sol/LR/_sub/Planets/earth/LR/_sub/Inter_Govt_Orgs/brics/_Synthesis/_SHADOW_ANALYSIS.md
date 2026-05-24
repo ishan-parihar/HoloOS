@@ -1,3 +1,0 @@
-# BRICS+ — Shadow Analysis
-
-*stub*

@@ -1,3 +1,0 @@
-# BRICS+ — Trajectory WORSTCASE
-
-*stub*

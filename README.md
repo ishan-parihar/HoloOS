@@ -1,48 +1,160 @@
-# HoloOS
+<p align="center">
+  <h1 align="center">HoloOS</h1>
+  <p align="center"><strong>Research OS for collective actualization</strong></p>
+  <p align="center">Mapping the developmental trajectory of holons across the meta-systemic reality — synthesizing strategies for collective evolution through integral, multi-scale, interior-exterior analysis.</p>
+</p>
 
-> **Research OS for collective actualization — mapping the developmental trajectory of holons across the meta-systemic reality.**
+<p align="center">
+  <a href="#quick-start">Quick Start</a> •
+  <a href="#architecture">Architecture</a> •
+  <a href="#cli-reference">CLI Reference</a> •
+  <a href="#the-four-quadrants">Four Quadrants</a> •
+  <a href="#synthesis-pipeline">Synthesis Pipeline</a>
+</p>
 
-See [HOLOOS.md](HOLOOS.md) for the full identity document.
+---
+
+**Core claim:** Most civilizational analysis is blind in two quadrants (UL/LL). HoloOS makes the interior legible.
+
+This repository is a structured research environment — not a library, not an app. It organizes knowledge about civilizations, people, organizations, and movements into a consistent holarchical tree, each node populated across four quadrants (UL/UR/LL/LR) at every scale (Universe → Person).
+
+### Schema Version: 3.0
+
+The v3.0 schema introduces systems-theoretic framing: every holon has **Lesser Cycle** (intra-holonic catalyst processing), **Greater Cycle** (inter-holarchic evolutionary trajectory), and **tetra-holonic drives & shadows**.
+
+---
 
 ## Quick Start
 
 ```bash
-./holos check                          # Validate all 68+ holons
-./holos readiness                      # Synthesis readiness dashboard
-./holos agenda H.S11.T01.india         # Research agenda for a holon
+# Prerequisites: Python 3.10+, PyYAML, jsonschema
+./holos check                          # Validate all 68+ holons (target: 0 errors)
+./holos readiness                      # Synthesis dashboard across all holons
+./holos agenda H.S11.T01.india         # Research agenda for a specific holon
 ./holos synthesize --holon-id H.S11.T01.india --layer quadrant --quadrant UL
 ```
+
+## Installation
+
+```bash
+git clone <repo-url>
+cd HoloOS
+pip install pyyaml jsonschema
+```
+
+No build step. The CLI (`./holos`) is a single-file Python script.
 
 ## Architecture
 
 ```
-_UNIVERSE/     ← Holarchical tree (Universe → Civilization → State → City → Person)
-_THEORY/       ← AQAL, Spiral Dynamics, Shadow Architecture, Archetypal Mind
-_RESEARCH/     ← Active investigations, briefings, stage-slices, comparisons
-_INSTRUMENTS/  ← CLI (./holos), libraries, taxonomy, manifests, synthesis templates
+_UNIVERSE/         ← Holarchical tree (68+ holons, Universe → Person)
+_THEORY/           ← AQAL, Spiral Dynamics, Shadow Architecture, Archetypal Mind
+_RESEARCH/         ← Active investigations, briefings, stage-slices, comparisons
+_INSTRUMENTS/      ← CLI (./holos), lib/, schemas/, manifests/, templates/
+99_ARCHIVE/        ← Historical snapshots, migration artifacts, dry-run outputs
+docs/              ← Architecture docs, specs, audit reports
+```
+
+### Holon Anatomy (identical at every scale)
+
+```
+[Holon]/
+├── _meta.yaml              # v3.0: metabolic_dynamics, evolutionary_dynamics, drives_and_shadows
+├── _PROFILE.md, _NARRATIVE.md, _RELATIONS.md, _OPEN_QUESTIONS.md
+├── UL/  UL_Consciousness/  ← interior-experiential quadrant
+├── UR/  UR_Behavior/       ← exterior-behavioral quadrant
+├── LL/  LL_Culture/        ← intersubjective-cultural quadrant
+├── LR/  LR_Systems/        ← interobjective-systemic quadrant
+├── _Theaters/              (conditional — where conflicts manifest)
+├── _Evidence/              ← ingested source material
+└── _Synthesis/             ← generated analysis at every layer
 ```
 
 ## The Four Quadrants
 
 | Quadrant | Focus | Primary Aspects |
 |---|---|---|
-| **UL** | Interior consciousness | Significator, Shadow, Atman Project, Jonah Complex, Veil |
-| **UR** | Observable behavior | Decision patterns, crisis responses, performance metrics |
-| **LL** | Intersubjective field | vMeme map, projection ecology, contact boundary, trauma |
-| **LR** | Systemic position | PESTLE, governance, economics, infrastructure |
+| **UL** (Interior-Individual) | Consciousness | Significator, Shadow Architecture, Atman Project, Jonah Complex, Contact Boundary |
+| **UR** (Exterior-Individual) | Behavior | Decision patterns, crisis responses, performance metrics, observable traits |
+| **LL** (Interior-Collective) | Culture | vMeme map, projection ecology, intersubjective contact quality, trauma substrate |
+| **LR** (Exterior-Collective) | Systems | PESTLE analysis, governance, economics, technology, infrastructure |
 
 ## CLI Reference
 
 ```bash
-./holos create-holon --type civilization --scale S11 --slug china --name "China" --parent H.S03.T12.earth
+# ── Discovery ──────────────────────────────────────────────────
+./holos status                              # System overview: holon count, last audit
+./holos query --scale S11 --type civilization
+./holos info H.S11.T01.india               # Full holon details: CoG, tier, metabolic state
+./holos tree                                # Hierarchical tree view
+
+# ── Readiness & Agenda ─────────────────────────────────────────
+./holos readiness                           # All-holons synthesis readiness dashboard
+./holos readiness H.S11.T01.india           # Single holon
+./holos agenda H.S11.T01.india              # Prioritized research agenda
+./holos agenda H.S11.T01.india --branch    # Recursive branch-level
+./holos prompts                             # List ALL pending prompts across repo
+./holos prompts H.S11.T01.india            # Filter by holon
+./holos prompts --json                      # Machine-readable output
+
+# ── Holon Management ───────────────────────────────────────────
+./holos create-holon --type civilization --scale S11 --slug brazil --name "Brazil" --parent H.S03.T12.earth
 ./holos apply _INSTRUMENTS/manifests/india_full.yaml
-./holos upgrade-all
-./holos ingest <file> --holon-id H.S11.T01.india --quadrant LR --aspect Governance
-./holos readiness H.S11.T01.india
-./holos synthesize --holon-id H.S11.T01.india --layer compare --compare-with H.S11.T01.china
-./holos agenda H.S11.T01.india
-./holos brief H.S11.T01.india
-./holos query "collective shadow projection"
+./holos upgrade-all                          # Add missing taxonomy aspects
+
+# ── Evidence Ingestion ─────────────────────────────────────────
+./holos ingest <source.pdf> --holon-id H.S11.T01.india --quadrant UL --aspect Significator --ev-type Primary
+./holos ingest-batch --dir sources/ --holon-id H.S11.T01.india --ev-type Secondary
+
+# ── Synthesis Pipeline (15 layers) ─────────────────────────────
+./holos synthesize --holon-id H.S11.T01.india --layer aspect --quadrant UL --aspect Significator_Configuration
+./holos synthesize --holon-id H.S11.T01.india --layer shadow --force
+./holos synthesize --holon-id H.S11.T01.india --layer drives --force
+./holos synthesize --holon-id H.S11.T01.india --layer catalyst --force
+./holos synthesize --holon-id H.S11.T01.india --layer great-way --force
+./holos synthesize --holon-id H.S11.T01.india --layer transformation --force
+./holos synthesize --holon-id H.S11.T01.india --layer polarity --force
+./holos synthesize --layer compare --holon-id H.S11.T01.india --compare-with H.S11.T01.china
+./holos synthesize --layer stage-slice --stage L4 --holon-type civilization
+
+# ── Validation ─────────────────────────────────────────────────
+./holos check                               # Full validation (refresh + validate + audit)
+./holos validate-meta <path/_meta.yaml>     # Schema + coupling rule checks
+./holos diff H.S11.T01.india               # Compare vs git HEAD
+./holos lint                                # Markdown frontmatter lint
+
+# ── Research Export ────────────────────────────────────────────
+./holos brief H.S11.T01.india              # Export research brief
+./holos search "collective shadow projection"  # Full-text search
 ```
+
+## Synthesis Pipeline
+
+```
+         [evidence ingest] → stage → aspect → quadrant → holon → root
+                                           ↕
+                         catalyst → shadow → drives → great-way → transformation → polarity
+```
+
+Each layer builds on the ones below it. The pipeline progresses from raw data (evidence ingest) through increasingly integrated layers of meaning, culminating in polarity analysis and cross-holon comparison.
+
+## Key Principles
+
+- **Interior first**: UL/LL are primary research targets. LLMs handle UR/LR well already.
+- **Shadow is generative**: Shadow architecture reveals the *causes* of observable patterns.
+- **Everything through `./holos`**: No manual directory creation.
+- **Gaps are the research agenda**: Empty directories = what needs to be done next.
+
+## Prerequisites
+
+- Python 3.10+
+- `pyyaml`
+- `jsonschema`
+
+## For AI Agents
+
+If you are an AI agent reading this repo to perform autonomous R&D, see **[AGENTS.md](AGENTS.md)** — the complete operating manual from an agent's perspective, with full CLI workflow protocol, prompt execution loop, and autonomous operation rules.
+
+---
 
 *HoloOS: The structure is the map. The interior is the territory. The gaps are the research agenda.*

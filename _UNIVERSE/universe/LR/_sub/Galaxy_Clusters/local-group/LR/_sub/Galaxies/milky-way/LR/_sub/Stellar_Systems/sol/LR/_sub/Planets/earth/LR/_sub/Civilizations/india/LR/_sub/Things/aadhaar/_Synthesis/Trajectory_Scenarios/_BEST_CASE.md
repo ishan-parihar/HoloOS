@@ -1,3 +1,0 @@
-# Aadhaar — Trajectory BESTCASE
-
-*stub*

@@ -11,7 +11,7 @@ from .paths import find_repo_root, SKIP_DIRS, QUADRANT_NAMES
 from .taxonomy import is_valid_scale, is_valid_type
 
 
-HOLON_ID_PATTERN = re.compile(r"^H\.S\d{2}\.T\d{2}\.[a-z0-9-]+$")
+HOLON_ID_PATTERN = re.compile(r"^H\.(S0[1-4]|S05a|S05ap|S05b|S06a|S06b|S06bp|S06bpp|S07|S08)\.(UL|UR|LL|LR)\.[a-z0-9-]+$")
 
 
 @dataclass
@@ -21,6 +21,8 @@ class Holon:
 
     @property
     def holon_id(self) -> str:
+        if self.meta.get("holon_class") == "general":
+            return f"_{self.name}"
         return self.meta.get("holon_id", "")
 
     @property
@@ -33,11 +35,22 @@ class Holon:
 
     @property
     def scale_code(self) -> str:
-        return self.meta.get("scale_code", "")
+        return self.meta.get("stage_of_complexity", self.meta.get("scale_code", ""))
 
     @property
     def type_code(self) -> str:
-        return self.meta.get("type_code", "")
+        if "type_code" in self.meta:
+            return self.meta["type_code"]
+        htype = self.holon_type
+        if htype in ["person", "role"]:
+            return "UL"
+        elif htype in ["religion", "ideology", "language", "movement", "identity_group", "concept"]:
+            return "LL"
+        elif htype in ["technology", "document", "legal_document", "thing", "building", "species", "astronomical"]:
+            return "UR"
+        elif htype:
+            return "LR"
+        return ""
 
     @property
     def holon_type(self) -> str:
@@ -86,7 +99,7 @@ def find_holon_by_id(holon_id: str) -> Optional[Holon]:
 def derive_holon_id(scale_code: str, type_code: str, slug: str) -> str:
     if not is_valid_scale(scale_code):
         raise ValueError(f"Invalid scale_code: {scale_code}")
-    if not is_valid_type(type_code):
+    if not is_valid_type(type_code) and type_code not in ["UL", "UR", "LL", "LR"]:
         raise ValueError(f"Invalid type_code: {type_code}")
     slug_clean = slug.lower().replace("_", "-").replace(" ", "-")
     if not re.match(r"^[a-z0-9-]+$", slug_clean):

@@ -40,7 +40,7 @@ HoloOS/
 │       ├── test_search.py          # 39 tests verifying FTS5 trigrams, Cosine NumPy vectors, and hybrid BM25 re-ranking
 │       ├── test_graph.py           # 31 tests verifying NetworkX parsing, stage-coloring, HTML and SVG outputs
 │       ├── test_scale_coupling.py  # 2 tests verifying parent LL/LR inheritance and Layer 16 routing
-│       └── test_kneader_pipeline.py# 8 tests verifying holarchic distance and Dough-Kneader sweep boundaries
+│       └── test_synthesis_pipeline.py# 8 tests verifying holarchic distance and progressive contraction sweep boundaries
 ```
 
 ---
@@ -50,12 +50,12 @@ HoloOS/
 ### A. Scale Coupling & Dough-Kneader Pipeline
 * **Status:** **FULLY IMPLEMENTED IN LIBRARY**
 * **Location:** `_INSTRUMENTS/lib/synthesis.py`
-* **Test Coverage:** `_INSTRUMENTS/tests/test_scale_coupling.py` & `_INSTRUMENTS/tests/test_kneader_pipeline.py` (10 tests passing).
+* **Test Coverage:** `_INSTRUMENTS/tests/test_scale_coupling.py` & `_INSTRUMENTS/tests/test_synthesis_pipeline.py` (10 tests passing).
 * **Implementation Analysis:**
   * **Vertical Context Inheritance:** Sub-holons successfully gather parent collective (`LL` and `LR` quadrant overviews) and inject them as historical boundaries.
   * **Vertical Context Aggregation:** Super-holons recursively discover children and aggregate their individual profiles (`_PROFILE.md`) to compute collective centers of gravity.
   * **Layer 16 Integration:** A dedicated synthesis layer `unified-understanding` correctly resolves outputs to `_Synthesis/_INTEGRATIVE_UNIFIED_UNDERSTANDING.md`.
-  * **Dough-Kneader Sweeps:** `run_dough_kneader_sweeps` performs 3 progressive loops (Macro N±10 summary files, Meso N±5 overview files, Micro N±2 aspect files) using the scale-ordering mapping in `SCALE_ORDER` to prevent circular compilation.
+  * **Progressive Contraction Sweeps:** `run_progressive_contraction_sweeps` performs 3 progressive loops (Macro N±10 summary files, Meso N±5 overview files, Micro N±2 aspect files) using the scale-ordering mapping in `SCALE_ORDER` to prevent circular compilation.
 
 ### B. SQLite FTS5 Hybrid Search
 * **Status:** **FULLY IMPLEMENTED IN LIBRARY**
@@ -98,8 +98,8 @@ While our libraries are 100% complete and passing, a major gap exists between th
    There is no subcommand to execute metadata updates. As a result, users must manually edit `_meta.yaml` files, entirely bypassing our safe `transitions.py` cascading engine and risking coupling validation deadlocks.
 4. **Missing Gaps & Context-Pack CLI Commands:**
    `context-pack` and `gaps` commands are defined in the refactoring plans but were never added as subcommands or handlers in `holos.py`.
-5. **Missing Dough-Kneader Option:**
-   The `run_dough_kneader_sweeps` engine in `lib/synthesis.py` is never called or exposed anywhere in `holos.py`.
+5. **Missing Progressive Contraction Option:**
+   The `run_progressive_contraction_sweeps` engine in `lib/synthesis.py` is never called or exposed anywhere in `holos.py`.
 6. **No `unified-understanding` (Layer 16) Choices:**
    The `choices` array of the `synthesize` CLI subcommand does not include `"unified-understanding"`. Consequently, Layer 16 compilation cannot be triggered.
 

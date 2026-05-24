@@ -1,3 +1,0 @@
-# Gujarat — Trajectory BASECASE
-
-*stub*

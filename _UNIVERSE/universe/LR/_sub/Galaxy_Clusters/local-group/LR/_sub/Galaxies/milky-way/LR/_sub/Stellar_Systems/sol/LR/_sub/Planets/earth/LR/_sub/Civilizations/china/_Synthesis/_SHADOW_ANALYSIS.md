@@ -1,3 +1,0 @@
-# China — Shadow Analysis
-
-*stub*

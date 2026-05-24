@@ -1,3 +1,0 @@
-# Rajasthan — Trajectory BESTCASE
-
-*stub*

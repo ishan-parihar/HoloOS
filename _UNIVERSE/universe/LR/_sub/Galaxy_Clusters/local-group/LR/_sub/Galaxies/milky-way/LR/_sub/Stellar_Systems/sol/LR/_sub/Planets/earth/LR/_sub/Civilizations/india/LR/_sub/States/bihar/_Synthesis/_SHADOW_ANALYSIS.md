@@ -1,3 +1,0 @@
-# Bihar — Shadow Analysis
-
-*stub*

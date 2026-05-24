@@ -1,3 +1,0 @@
-# Gujarat — Trajectory BLACKSWAN
-
-*stub*

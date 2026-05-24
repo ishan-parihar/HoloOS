@@ -616,4 +616,8 @@ density_thresholds:
   ACTIVE:   { min: 31,  max: 100  }
   DENSE:    { min: 101, max: 9999 }
 
+scale_coupling:
+  LL_broadcast: "Collective interior context propagated downward (norms, values, shared meaning from parent to child holons)"
+  LR_receive: "Systems context received upward (structural feedback, resource constraints from children to parent)"
+
 schema_version: "3.0"

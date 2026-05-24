@@ -1,3 +1,0 @@
-# Russia — Trajectory BESTCASE
-
-*stub*

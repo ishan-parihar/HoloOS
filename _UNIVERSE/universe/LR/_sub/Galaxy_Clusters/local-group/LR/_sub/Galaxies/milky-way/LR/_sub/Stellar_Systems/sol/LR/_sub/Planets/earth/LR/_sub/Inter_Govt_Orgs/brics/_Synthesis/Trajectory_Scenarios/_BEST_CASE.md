@@ -1,3 +1,0 @@
-# BRICS+ — Trajectory BESTCASE
-
-*stub*

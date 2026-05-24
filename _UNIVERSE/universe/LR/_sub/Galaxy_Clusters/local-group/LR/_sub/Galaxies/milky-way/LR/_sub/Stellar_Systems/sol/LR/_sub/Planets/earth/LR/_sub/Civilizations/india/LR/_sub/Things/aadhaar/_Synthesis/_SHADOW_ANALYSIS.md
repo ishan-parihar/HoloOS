@@ -1,3 +1,0 @@
-# Aadhaar — Shadow Analysis
-
-*stub*

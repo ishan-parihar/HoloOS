@@ -1,3 +1,0 @@
-# Sikhism — Trajectory BLACKSWAN
-
-*stub*

@@ -1,3 +1,0 @@
-# Sol — Trajectory WORSTCASE
-
-*stub*

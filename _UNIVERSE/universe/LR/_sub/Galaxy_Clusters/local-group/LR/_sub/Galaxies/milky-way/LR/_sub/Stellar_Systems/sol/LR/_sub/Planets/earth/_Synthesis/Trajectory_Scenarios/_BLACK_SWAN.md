@@ -1,3 +1,0 @@
-# Earth — Trajectory BLACKSWAN
-
-*stub*

@@ -1,3 +1,0 @@
-# Marxism — Trajectory WORSTCASE
-
-*stub*

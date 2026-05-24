@@ -1,3 +1,0 @@
-# Universe — Trajectory BASECASE
-
-*stub*

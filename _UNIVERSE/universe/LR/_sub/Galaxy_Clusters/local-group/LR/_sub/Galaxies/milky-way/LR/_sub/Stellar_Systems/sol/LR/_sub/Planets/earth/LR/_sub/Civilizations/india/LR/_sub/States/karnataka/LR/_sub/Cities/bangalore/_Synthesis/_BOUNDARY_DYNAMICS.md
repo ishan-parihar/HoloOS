@@ -1,3 +1,0 @@
-# Bangalore — Boundary Dynamics
-
-*stub*

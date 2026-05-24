@@ -1,3 +1,0 @@
-# Confucianism — Shadow Analysis
-
-*stub*

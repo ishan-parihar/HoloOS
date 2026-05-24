@@ -1,3 +1,0 @@
-# Hindutva — Trajectory BLACKSWAN
-
-*stub*

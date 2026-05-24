@@ -1,3 +1,0 @@
-# Tata Group — UR at L5a_Orange
-
-*stub*

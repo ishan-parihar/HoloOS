@@ -1,3 +1,0 @@
-# Buddhism — Boundary Dynamics
-
-*stub*
