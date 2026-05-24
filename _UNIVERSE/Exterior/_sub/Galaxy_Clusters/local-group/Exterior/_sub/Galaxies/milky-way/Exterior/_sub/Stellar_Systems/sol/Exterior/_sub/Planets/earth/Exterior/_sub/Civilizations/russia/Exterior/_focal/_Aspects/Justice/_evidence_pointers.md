@@ -1,3 +1,0 @@
-# Russia — Justice Evidence
-
-*stub*

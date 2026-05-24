@@ -1,3 +1,0 @@
-# Aadhaar — Adoption Evidence
-
-*stub*

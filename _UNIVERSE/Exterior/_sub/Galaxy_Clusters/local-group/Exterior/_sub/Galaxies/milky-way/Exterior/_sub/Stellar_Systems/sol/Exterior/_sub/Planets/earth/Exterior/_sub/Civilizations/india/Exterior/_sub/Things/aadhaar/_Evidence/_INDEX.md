@@ -1,3 +1,0 @@
-# Aadhaar — Evidence Registry
-
-*stub*

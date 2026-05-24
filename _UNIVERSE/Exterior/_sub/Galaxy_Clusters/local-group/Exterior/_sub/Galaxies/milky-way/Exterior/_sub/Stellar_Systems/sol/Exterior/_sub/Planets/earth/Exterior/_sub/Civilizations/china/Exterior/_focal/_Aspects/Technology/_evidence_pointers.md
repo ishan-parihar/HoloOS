@@ -1,3 +1,0 @@
-# China — Technology Evidence
-
-*stub*

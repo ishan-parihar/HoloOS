@@ -1,3 +1,0 @@
-# Sol — Evidence Registry
-
-*stub*

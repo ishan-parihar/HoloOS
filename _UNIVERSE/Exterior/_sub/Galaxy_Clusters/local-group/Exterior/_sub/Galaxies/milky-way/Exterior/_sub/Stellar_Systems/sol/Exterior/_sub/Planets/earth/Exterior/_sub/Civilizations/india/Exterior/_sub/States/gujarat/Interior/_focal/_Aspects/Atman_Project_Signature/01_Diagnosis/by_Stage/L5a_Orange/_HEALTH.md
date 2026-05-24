@@ -1,3 +1,0 @@
-# Gujarat — Atman_Project_Signature L5a_Orange Health
-
-*stub*

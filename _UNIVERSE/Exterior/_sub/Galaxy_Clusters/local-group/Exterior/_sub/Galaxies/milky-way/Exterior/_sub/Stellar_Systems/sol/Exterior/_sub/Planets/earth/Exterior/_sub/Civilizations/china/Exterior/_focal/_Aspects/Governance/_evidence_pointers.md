@@ -1,3 +1,0 @@
-# China — Governance Evidence
-
-*stub*

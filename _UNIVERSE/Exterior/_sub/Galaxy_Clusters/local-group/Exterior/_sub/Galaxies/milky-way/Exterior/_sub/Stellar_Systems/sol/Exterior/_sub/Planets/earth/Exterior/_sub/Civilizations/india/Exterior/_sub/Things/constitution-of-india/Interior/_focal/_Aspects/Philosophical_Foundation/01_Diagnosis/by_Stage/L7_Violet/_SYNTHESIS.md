@@ -1,3 +1,0 @@
-# Constitution of India — Philosophical_Foundation at L7_Violet
-
-*stub*

@@ -1,3 +1,0 @@
-# Confucianism — Evidence Registry
-
-*stub*

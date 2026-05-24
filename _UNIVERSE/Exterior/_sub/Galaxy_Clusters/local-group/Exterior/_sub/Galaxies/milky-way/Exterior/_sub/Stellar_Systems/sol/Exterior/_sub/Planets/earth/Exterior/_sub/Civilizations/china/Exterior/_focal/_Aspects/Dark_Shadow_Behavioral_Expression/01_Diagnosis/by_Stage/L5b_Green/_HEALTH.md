@@ -1,3 +1,0 @@
-# China — Dark_Shadow_Behavioral_Expression L5b_Green Health
-
-*stub*

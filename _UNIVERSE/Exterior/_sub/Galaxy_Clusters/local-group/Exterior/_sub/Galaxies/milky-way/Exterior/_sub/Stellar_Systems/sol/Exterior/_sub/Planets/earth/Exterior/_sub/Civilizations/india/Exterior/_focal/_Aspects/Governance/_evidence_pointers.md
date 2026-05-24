@@ -1,3 +1,0 @@
-# India — Governance Evidence
-
-*stub*

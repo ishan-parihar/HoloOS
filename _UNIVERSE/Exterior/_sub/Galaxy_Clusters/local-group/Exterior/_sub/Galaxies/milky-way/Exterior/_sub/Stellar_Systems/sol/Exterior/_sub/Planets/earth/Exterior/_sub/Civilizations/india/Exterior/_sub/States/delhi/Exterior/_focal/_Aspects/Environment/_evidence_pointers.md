@@ -1,3 +1,0 @@
-# Delhi — Environment Evidence
-
-*stub*

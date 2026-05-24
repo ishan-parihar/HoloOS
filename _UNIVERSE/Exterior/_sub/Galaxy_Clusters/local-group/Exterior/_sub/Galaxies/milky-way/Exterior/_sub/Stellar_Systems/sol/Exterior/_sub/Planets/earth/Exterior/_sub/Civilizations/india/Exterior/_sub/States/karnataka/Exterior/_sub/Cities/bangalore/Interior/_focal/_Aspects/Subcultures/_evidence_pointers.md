@@ -1,3 +1,0 @@
-# Bangalore — Subcultures Evidence
-
-*stub*

@@ -1,3 +1,0 @@
-# Delhi — Open Questions
-
-*stub*

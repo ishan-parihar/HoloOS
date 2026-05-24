@@ -1,3 +1,0 @@
-# Marxism — Open Questions
-
-*stub*

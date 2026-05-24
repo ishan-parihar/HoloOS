@@ -1,3 +1,0 @@
-# India — Evidence Registry
-
-*stub*

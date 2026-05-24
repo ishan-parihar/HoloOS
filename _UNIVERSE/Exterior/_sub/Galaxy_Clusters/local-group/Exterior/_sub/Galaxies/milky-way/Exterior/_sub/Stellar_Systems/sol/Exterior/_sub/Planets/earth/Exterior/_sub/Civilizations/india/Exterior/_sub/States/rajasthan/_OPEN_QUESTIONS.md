@@ -1,3 +1,0 @@
-# Rajasthan — Open Questions
-
-*stub*

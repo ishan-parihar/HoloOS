@@ -1,3 +1,0 @@
-# China — Open Questions
-
-*stub*

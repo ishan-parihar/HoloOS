@@ -1,3 +1,0 @@
-# Xi Jinping — Thought_Patterns at L6a_Teal
-
-*stub*

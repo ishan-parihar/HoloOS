@@ -1,3 +1,0 @@
-# Maharashtra — Evidence Registry
-
-*stub*

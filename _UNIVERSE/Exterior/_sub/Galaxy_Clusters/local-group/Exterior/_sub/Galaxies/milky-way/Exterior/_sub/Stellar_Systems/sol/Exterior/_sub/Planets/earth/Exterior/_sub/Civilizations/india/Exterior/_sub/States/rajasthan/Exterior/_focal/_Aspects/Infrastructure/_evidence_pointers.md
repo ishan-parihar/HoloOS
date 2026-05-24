@@ -1,3 +1,0 @@
-# Rajasthan — Infrastructure Evidence
-
-*stub*

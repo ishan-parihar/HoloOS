@@ -1,3 +1,0 @@
-# Earth — Evidence Registry
-
-*stub*

@@ -1,3 +1,0 @@
-# Confucianism — Open Questions
-
-*stub*

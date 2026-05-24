@@ -1,3 +1,0 @@
-# Indian National Congress — Organizational_Atman_Project L8_4D_Unity_(Post_Harvest) Health
-
-*stub*

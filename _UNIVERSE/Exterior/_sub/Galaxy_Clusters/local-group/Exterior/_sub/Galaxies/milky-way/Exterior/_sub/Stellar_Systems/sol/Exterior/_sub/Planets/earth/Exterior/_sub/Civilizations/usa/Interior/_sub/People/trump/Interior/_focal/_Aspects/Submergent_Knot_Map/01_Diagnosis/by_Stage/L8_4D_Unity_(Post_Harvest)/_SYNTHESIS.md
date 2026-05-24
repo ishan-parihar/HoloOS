@@ -1,3 +1,0 @@
-# Donald Trump — Submergent_Knot_Map at L8_4D_Unity_(Post_Harvest)
-
-*stub*

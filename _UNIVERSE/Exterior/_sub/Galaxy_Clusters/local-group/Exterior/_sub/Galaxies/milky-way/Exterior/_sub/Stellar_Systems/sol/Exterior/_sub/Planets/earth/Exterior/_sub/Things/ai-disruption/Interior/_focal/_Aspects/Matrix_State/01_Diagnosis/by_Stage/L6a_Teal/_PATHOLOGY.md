@@ -1,3 +1,0 @@
-# AI Disruption — Matrix_State L6a_Teal Pathology
-
-*stub*

@@ -1,3 +1,0 @@
-# Mumbai — Subcultures Evidence
-
-*stub*

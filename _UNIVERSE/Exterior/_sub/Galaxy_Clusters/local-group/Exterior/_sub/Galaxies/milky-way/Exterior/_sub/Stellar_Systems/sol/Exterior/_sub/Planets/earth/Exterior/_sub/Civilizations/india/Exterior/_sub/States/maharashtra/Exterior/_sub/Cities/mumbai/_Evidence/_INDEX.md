@@ -1,3 +1,0 @@
-# Mumbai — Evidence Registry
-
-*stub*

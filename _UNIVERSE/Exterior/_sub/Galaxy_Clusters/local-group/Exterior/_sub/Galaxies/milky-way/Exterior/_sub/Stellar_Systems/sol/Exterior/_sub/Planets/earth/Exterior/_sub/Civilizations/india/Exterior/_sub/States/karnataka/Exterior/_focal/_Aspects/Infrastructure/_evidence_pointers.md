@@ -1,3 +1,0 @@
-# Karnataka — Infrastructure Evidence
-
-*stub*

@@ -1,3 +1,0 @@
-# Sino Sphere — Evolutionary_Pressure_Points L4_Amber Health
-
-*stub*

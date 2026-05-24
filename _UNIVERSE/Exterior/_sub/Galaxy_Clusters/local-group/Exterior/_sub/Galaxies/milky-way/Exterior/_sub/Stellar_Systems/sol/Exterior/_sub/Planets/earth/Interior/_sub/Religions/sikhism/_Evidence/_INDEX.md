@@ -1,3 +1,0 @@
-# Sikhism — Evidence Registry
-
-*stub*

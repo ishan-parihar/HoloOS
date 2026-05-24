@@ -1,3 +1,0 @@
-# Gujarat — Collective_Golden_Shadow_Field L8_4D_Unity_(Post_Harvest) Health
-
-*stub*

@@ -1,3 +1,0 @@
-# Russia — Technology Evidence
-
-*stub*

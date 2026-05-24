@@ -1,3 +1,0 @@
-# China — Environment Evidence
-
-*stub*

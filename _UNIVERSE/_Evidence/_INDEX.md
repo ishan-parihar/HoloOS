@@ -1,3 +1,0 @@
-# Universe — Evidence Registry
-
-*stub*

@@ -1,3 +1,0 @@
-# B.R. Ambedkar — Integration_Behavior L5b_Green Pathology
-
-*stub*

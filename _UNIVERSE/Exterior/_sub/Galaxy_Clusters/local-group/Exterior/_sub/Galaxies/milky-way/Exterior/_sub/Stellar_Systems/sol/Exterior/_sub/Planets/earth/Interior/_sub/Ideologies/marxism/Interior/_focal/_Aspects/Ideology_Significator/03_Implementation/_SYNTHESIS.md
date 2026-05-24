@@ -1,3 +1,0 @@
-# Marxism — Ideology_Significator 03_Implementation
-
-*stub*

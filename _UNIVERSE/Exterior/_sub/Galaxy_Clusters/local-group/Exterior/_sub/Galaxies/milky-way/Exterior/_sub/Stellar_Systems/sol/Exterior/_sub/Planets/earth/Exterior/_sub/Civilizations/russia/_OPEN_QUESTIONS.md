@@ -1,3 +1,0 @@
-# Russia — Open Questions
-
-*stub*

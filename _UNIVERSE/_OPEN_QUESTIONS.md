@@ -1,3 +1,0 @@
-# Universe — Open Questions
-
-*stub*

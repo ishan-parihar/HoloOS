@@ -1,3 +1,0 @@
-# India — Collective_Golden_Shadow_Field L6a_Teal Health
-
-*stub*

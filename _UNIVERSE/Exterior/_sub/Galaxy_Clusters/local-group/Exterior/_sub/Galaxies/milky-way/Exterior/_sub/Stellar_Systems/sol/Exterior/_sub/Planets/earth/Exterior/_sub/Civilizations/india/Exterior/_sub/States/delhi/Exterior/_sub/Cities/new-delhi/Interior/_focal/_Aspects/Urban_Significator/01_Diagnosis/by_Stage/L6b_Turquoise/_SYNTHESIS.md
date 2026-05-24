@@ -1,3 +1,0 @@
-# New Delhi — Urban_Significator at L6b_Turquoise
-
-*stub*

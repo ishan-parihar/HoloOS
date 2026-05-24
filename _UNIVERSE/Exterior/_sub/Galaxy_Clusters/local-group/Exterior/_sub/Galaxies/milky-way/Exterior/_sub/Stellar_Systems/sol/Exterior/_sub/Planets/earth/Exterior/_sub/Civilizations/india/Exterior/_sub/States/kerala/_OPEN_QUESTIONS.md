@@ -1,3 +1,0 @@
-# Kerala — Open Questions
-
-*stub*

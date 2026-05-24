@@ -1,3 +1,0 @@
-# African Civilizations — Agency_Expression L6a_Teal Pathology
-
-*stub*

@@ -1,3 +1,0 @@
-# Mumbai — Open Questions
-
-*stub*

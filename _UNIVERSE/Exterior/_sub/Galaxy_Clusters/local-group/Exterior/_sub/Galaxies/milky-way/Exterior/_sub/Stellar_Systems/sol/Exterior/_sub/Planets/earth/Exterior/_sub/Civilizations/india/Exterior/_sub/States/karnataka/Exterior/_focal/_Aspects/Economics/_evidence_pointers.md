@@ -1,3 +1,0 @@
-# Karnataka — Economics Evidence
-
-*stub*

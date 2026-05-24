@@ -1,3 +1,0 @@
-# Russia — Evidence Registry
-
-*stub*

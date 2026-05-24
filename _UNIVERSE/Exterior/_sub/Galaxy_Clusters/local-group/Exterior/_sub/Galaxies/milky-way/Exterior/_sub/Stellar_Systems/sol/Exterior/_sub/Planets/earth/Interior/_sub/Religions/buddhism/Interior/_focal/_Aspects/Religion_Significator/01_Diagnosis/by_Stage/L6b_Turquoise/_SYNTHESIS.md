@@ -1,3 +1,0 @@
-# Buddhism — Religion_Significator at L6b_Turquoise
-
-*stub*

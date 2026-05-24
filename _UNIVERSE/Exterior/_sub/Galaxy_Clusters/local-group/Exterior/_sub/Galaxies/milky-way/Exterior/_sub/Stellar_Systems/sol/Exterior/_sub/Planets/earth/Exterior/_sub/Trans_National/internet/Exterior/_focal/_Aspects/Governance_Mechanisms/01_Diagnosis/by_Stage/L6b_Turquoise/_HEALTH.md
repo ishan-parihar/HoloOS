@@ -1,3 +1,0 @@
-# Internet — Governance_Mechanisms L6b_Turquoise Health
-
-*stub*

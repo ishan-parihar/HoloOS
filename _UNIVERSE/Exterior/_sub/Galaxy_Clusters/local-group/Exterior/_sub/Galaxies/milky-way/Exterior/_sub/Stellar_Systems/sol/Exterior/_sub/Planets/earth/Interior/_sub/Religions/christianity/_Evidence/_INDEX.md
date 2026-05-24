@@ -1,3 +1,0 @@
-# Christianity — Evidence Registry
-
-*stub*

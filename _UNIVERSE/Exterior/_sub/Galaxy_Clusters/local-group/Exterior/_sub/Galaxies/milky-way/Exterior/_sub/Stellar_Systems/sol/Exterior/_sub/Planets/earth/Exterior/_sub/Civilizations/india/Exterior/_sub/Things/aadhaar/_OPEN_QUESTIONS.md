@@ -1,3 +1,0 @@
-# Aadhaar — Open Questions
-
-*stub*

@@ -1,3 +1,0 @@
-# Islam — Mythological_Wound_Map Evidence
-
-*stub*

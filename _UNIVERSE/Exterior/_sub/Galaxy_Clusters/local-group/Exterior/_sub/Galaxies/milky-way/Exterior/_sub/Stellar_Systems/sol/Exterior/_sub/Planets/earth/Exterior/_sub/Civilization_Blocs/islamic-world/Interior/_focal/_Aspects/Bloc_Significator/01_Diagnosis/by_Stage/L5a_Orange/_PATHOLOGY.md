@@ -1,3 +1,0 @@
-# Islamic World — Bloc_Significator L5a_Orange Pathology
-
-*stub*

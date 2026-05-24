@@ -1,3 +1,0 @@
-# Mumbai — Governance Evidence
-
-*stub*

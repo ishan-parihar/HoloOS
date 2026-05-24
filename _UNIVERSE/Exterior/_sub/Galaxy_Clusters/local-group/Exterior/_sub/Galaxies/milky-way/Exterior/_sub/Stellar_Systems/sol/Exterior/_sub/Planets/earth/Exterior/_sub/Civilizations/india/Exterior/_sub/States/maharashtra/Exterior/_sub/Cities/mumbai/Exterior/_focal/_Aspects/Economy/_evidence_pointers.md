@@ -1,3 +1,0 @@
-# Mumbai — Economy Evidence
-
-*stub*

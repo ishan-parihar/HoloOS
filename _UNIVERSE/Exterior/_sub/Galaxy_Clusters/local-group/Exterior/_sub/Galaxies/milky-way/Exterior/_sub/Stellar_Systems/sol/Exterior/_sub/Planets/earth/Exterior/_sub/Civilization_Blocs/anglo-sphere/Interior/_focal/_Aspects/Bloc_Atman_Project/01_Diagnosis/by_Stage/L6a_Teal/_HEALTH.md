@@ -1,3 +1,0 @@
-# Anglo Sphere — Bloc_Atman_Project L6a_Teal Health
-
-*stub*

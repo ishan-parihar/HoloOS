@@ -1,3 +1,0 @@
-# Hinduism — Religion_Polarity_Orientation L3_Red Pathology
-
-*stub*

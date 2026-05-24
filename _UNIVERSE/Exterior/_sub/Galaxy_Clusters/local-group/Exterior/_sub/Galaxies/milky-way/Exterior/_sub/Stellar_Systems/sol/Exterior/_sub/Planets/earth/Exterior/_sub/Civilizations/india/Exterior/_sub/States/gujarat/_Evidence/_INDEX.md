@@ -1,3 +1,0 @@
-# Gujarat — Evidence Registry
-
-*stub*

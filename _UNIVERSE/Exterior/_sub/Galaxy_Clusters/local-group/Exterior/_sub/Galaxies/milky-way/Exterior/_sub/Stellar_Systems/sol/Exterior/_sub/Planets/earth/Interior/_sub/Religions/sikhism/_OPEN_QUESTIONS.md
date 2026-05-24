@@ -1,3 +1,0 @@
-# Sikhism — Open Questions
-
-*stub*

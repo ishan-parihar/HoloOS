@@ -1,3 +1,0 @@
-# Epstein Network — Matrix_State at L5b_Green
-
-*stub*

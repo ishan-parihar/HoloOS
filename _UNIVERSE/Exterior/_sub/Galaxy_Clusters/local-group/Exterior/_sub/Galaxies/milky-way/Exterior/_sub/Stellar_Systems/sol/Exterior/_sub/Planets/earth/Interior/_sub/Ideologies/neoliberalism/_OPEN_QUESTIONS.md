@@ -1,3 +1,0 @@
-# Neoliberalism — Open Questions
-
-*stub*

@@ -1,3 +1,0 @@
-# BRICS+ — Evidence Registry
-
-*stub*

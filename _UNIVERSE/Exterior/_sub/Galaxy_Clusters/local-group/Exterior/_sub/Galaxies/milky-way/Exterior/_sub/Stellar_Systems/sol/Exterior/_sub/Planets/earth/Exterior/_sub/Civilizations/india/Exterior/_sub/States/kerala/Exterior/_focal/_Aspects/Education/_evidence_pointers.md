@@ -1,3 +1,0 @@
-# Kerala — Education Evidence
-
-*stub*

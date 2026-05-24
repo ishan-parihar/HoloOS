@@ -1,3 +1,0 @@
-# Marxism — Worldview_Architecture at L7_Violet
-
-*stub*

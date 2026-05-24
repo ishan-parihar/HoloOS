@@ -1,3 +1,0 @@
-# Aadhaar — Governance Evidence
-
-*stub*

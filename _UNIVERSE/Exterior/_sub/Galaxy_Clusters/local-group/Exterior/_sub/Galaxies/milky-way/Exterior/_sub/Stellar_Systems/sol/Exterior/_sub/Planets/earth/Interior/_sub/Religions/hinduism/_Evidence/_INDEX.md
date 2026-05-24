@@ -1,3 +1,0 @@
-# Hinduism — Evidence Registry
-
-*stub*

@@ -1,3 +1,0 @@
-# Russia — Economics Evidence
-
-*stub*

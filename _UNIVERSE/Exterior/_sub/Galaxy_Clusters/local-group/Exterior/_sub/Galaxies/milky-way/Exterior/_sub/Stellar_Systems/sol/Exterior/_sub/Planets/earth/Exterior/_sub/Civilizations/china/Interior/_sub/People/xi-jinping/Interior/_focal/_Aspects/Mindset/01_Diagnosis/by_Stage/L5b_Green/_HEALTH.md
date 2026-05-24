@@ -1,3 +1,0 @@
-# Xi Jinping — Mindset L5b_Green Health
-
-*stub*

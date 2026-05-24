@@ -1,3 +1,0 @@
-# Marxism — Ideology_Shadow at L6a_Teal
-
-*stub*

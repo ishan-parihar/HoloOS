@@ -1,3 +1,0 @@
-# Sol — Open Questions
-
-*stub*

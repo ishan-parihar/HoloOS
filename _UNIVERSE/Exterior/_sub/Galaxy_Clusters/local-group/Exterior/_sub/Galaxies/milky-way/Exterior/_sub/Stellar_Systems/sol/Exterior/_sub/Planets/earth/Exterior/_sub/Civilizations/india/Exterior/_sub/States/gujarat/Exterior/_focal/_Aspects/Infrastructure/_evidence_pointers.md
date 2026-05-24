@@ -1,3 +1,0 @@
-# Gujarat — Infrastructure Evidence
-
-*stub*

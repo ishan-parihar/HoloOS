@@ -1,3 +1,0 @@
-# Gujarat — Economics Evidence
-
-*stub*

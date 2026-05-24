@@ -1,3 +1,0 @@
-# Earth — Open Questions
-
-*stub*

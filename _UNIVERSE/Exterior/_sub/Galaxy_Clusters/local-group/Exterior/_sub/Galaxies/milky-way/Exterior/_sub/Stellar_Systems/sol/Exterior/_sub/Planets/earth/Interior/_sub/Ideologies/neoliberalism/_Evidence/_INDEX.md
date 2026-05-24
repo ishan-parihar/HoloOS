@@ -1,3 +1,0 @@
-# Neoliberalism — Evidence Registry
-
-*stub*

@@ -1,3 +1,7 @@
+# HoloOS R&D data — 120K+ files, 476MB, not source code
+# Ignore to keep git operations fast (project source is only 609 files outside this)
+_UNIVERSE/
+
 # Agent/tool directories
 .contexty/
 .hive/

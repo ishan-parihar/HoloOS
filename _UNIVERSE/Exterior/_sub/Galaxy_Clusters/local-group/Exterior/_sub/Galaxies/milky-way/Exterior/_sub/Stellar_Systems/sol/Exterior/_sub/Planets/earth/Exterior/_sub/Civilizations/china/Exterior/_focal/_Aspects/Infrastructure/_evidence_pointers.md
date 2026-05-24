@@ -1,3 +1,0 @@
-# China — Infrastructure Evidence
-
-*stub*

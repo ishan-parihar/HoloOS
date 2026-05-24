@@ -1,3 +1,0 @@
-# Russia — Healthcare Evidence
-
-*stub*

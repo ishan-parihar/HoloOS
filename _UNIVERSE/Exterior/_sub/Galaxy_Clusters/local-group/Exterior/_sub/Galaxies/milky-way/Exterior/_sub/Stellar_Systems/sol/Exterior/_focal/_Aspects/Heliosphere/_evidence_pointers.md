@@ -1,3 +1,0 @@
-# Sol — Heliosphere Evidence
-
-*stub*

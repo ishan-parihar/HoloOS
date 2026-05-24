@@ -1,3 +1,0 @@
-# Christianity — Open Questions
-
-*stub*

@@ -1,3 +1,0 @@
-# Karnataka — Open Questions
-
-*stub*

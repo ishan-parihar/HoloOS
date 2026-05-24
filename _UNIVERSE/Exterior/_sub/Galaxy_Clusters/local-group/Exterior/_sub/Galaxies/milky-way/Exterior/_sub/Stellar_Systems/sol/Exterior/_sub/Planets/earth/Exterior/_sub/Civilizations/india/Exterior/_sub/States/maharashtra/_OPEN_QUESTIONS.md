@@ -1,3 +1,0 @@
-# Maharashtra — Open Questions
-
-*stub*

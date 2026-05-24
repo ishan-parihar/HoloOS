@@ -1,3 +1,0 @@
-# India — Open Questions
-
-*stub*

@@ -1,3 +1,0 @@
-# Bangalore — Economy Evidence
-
-*stub*

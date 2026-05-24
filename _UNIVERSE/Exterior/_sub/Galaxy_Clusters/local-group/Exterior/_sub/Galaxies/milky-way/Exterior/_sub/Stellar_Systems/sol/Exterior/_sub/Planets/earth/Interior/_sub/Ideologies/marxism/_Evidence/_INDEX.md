@@ -1,3 +1,0 @@
-# Marxism — Evidence Registry
-
-*stub*

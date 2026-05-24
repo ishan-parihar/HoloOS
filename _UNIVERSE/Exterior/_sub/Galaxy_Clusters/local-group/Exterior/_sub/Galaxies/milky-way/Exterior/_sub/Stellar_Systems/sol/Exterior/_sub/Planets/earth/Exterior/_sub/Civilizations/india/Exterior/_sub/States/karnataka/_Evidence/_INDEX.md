@@ -1,3 +1,0 @@
-# Karnataka — Evidence Registry
-
-*stub*

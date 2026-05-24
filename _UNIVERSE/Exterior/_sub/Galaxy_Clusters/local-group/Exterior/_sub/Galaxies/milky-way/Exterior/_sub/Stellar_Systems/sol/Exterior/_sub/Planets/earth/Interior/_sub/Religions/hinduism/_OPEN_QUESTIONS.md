@@ -1,3 +1,0 @@
-# Hinduism — Open Questions
-
-*stub*

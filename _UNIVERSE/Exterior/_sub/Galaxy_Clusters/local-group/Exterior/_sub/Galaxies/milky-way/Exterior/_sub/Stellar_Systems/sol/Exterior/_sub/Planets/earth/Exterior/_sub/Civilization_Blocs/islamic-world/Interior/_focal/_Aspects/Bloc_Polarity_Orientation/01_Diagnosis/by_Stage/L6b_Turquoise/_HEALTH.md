@@ -1,3 +1,0 @@
-# Islamic World — Bloc_Polarity_Orientation L6b_Turquoise Health
-
-*stub*

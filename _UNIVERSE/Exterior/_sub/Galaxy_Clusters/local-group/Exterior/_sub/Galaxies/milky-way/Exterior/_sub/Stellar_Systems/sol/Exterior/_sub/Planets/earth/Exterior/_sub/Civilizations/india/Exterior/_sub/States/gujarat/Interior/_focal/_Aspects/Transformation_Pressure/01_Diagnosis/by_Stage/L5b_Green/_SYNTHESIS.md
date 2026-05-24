@@ -1,3 +1,0 @@
-# Gujarat — Transformation_Pressure at L5b_Green
-
-*stub*

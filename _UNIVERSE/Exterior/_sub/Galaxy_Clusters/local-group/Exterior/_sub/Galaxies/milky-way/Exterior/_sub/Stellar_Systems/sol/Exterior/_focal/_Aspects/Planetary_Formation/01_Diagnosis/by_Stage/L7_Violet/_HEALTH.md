@@ -1,3 +1,0 @@
-# Sol — Planetary_Formation L7_Violet Health
-
-*stub*

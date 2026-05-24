@@ -1,3 +1,0 @@
-# Liberalism — Contradictions Evidence
-
-*stub*

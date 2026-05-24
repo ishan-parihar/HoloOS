@@ -1,3 +1,0 @@
-# Sikhism — Aesthetic_Stage_Distribution L6b_Turquoise Health
-
-*stub*

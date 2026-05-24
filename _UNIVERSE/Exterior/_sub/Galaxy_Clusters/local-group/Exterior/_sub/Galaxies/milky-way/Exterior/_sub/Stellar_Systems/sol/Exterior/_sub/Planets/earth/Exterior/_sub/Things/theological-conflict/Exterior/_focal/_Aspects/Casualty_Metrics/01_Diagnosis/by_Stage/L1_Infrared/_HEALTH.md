@@ -1,3 +1,0 @@
-# Theological Conflict — Casualty_Metrics L1_Infrared Health
-
-*stub*

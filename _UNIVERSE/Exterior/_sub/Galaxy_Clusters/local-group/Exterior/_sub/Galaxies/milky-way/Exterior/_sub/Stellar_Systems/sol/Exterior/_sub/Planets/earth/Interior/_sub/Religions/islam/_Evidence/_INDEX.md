@@ -1,3 +1,0 @@
-# Islam — Evidence Registry
-
-*stub*

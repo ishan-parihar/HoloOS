@@ -1,3 +1,0 @@
-# Hindutva — Open Questions
-
-*stub*

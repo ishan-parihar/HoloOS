@@ -1,3 +1,0 @@
-# Russia — Environment Evidence
-
-*stub*

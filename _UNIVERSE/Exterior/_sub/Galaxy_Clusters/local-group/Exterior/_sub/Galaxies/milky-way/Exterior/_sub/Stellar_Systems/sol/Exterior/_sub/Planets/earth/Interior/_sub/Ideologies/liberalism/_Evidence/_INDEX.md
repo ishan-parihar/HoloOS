@@ -1,3 +1,0 @@
-# Liberalism — Evidence Registry
-
-*stub*

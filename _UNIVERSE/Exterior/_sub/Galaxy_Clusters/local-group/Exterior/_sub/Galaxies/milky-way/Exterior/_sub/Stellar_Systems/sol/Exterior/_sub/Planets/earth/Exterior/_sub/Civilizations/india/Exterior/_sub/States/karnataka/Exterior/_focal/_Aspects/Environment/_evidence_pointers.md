@@ -1,3 +1,0 @@
-# Karnataka — Environment Evidence
-
-*stub*

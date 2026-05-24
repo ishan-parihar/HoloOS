@@ -1,3 +1,0 @@
-# Sol — Celestial_Narratives at L4_Amber
-
-*stub*

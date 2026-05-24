@@ -1,3 +1,0 @@
-# Kerala — Evidence Registry
-
-*stub*

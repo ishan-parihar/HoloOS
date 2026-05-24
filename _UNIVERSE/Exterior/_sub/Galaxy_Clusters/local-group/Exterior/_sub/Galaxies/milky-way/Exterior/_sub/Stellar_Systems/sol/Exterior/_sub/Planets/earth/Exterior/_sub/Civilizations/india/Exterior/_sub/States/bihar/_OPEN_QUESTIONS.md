@@ -1,3 +1,0 @@
-# Bihar — Open Questions
-
-*stub*

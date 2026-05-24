@@ -1,3 +1,0 @@
-# Mumbai — Infrastructure Evidence
-
-*stub*

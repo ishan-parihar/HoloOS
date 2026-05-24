@@ -1,3 +1,0 @@
-# UPI Architecture — Platform_Subcultures L2_Magenta Health
-
-*stub*

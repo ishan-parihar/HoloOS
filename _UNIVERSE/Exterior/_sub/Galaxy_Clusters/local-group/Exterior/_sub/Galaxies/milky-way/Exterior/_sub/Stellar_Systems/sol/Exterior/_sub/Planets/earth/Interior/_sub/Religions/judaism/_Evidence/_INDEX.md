@@ -1,3 +1,0 @@
-# Judaism — Evidence Registry
-
-*stub*

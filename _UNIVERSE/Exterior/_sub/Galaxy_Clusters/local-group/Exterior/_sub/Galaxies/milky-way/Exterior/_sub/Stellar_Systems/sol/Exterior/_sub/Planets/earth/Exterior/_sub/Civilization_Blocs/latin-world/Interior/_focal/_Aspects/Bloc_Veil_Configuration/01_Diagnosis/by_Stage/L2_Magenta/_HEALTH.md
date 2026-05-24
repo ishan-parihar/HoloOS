@@ -1,3 +1,0 @@
-# Latin World — Bloc_Veil_Configuration L2_Magenta Health
-
-*stub*

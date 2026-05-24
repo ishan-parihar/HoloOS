@@ -1,3 +1,0 @@
-# Tamil Nadu — Collective_Identity at L2_Magenta
-
-*stub*

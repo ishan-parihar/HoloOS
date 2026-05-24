@@ -1,3 +1,0 @@
-# Delhi — Evidence Registry
-
-*stub*

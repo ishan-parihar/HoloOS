@@ -1,3 +1,0 @@
-# Bihar — Evidence Registry
-
-*stub*

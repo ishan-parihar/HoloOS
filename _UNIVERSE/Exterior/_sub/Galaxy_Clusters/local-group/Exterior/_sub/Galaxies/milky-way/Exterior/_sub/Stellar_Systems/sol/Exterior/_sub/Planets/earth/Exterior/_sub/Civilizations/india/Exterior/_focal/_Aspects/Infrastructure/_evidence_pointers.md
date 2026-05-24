@@ -1,3 +1,0 @@
-# India — Infrastructure Evidence
-
-*stub*

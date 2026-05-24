@@ -1,3 +1,0 @@
-# Maharashtra — Golden_Shadow_Expression L6b_Turquoise Health
-
-*stub*

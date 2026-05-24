@@ -1,3 +1,0 @@
-# Rajasthan — Evidence Registry
-
-*stub*

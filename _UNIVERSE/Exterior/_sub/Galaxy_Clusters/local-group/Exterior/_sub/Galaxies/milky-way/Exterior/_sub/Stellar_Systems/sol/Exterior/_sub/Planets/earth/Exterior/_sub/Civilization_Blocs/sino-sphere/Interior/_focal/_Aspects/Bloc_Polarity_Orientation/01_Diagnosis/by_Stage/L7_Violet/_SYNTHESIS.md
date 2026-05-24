@@ -1,3 +1,0 @@
-# Sino Sphere — Bloc_Polarity_Orientation at L7_Violet
-
-*stub*

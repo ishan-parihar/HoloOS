@@ -1,3 +1,0 @@
-# Mumbai — Housing Evidence
-
-*stub*

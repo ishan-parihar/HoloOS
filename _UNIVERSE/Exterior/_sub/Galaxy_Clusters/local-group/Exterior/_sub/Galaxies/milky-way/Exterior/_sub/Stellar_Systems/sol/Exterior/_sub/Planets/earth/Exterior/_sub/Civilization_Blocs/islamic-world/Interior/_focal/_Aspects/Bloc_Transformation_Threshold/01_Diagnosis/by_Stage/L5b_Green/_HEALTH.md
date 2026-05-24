@@ -1,3 +1,0 @@
-# Islamic World — Bloc_Transformation_Threshold L5b_Green Health
-
-*stub*

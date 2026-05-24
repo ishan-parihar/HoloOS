@@ -1,3 +1,0 @@
-# China — Healthcare Evidence
-
-*stub*

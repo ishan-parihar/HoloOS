@@ -1,3 +1,0 @@
-# Judaism — Devotional_Culture L7_Violet Health
-
-*stub*

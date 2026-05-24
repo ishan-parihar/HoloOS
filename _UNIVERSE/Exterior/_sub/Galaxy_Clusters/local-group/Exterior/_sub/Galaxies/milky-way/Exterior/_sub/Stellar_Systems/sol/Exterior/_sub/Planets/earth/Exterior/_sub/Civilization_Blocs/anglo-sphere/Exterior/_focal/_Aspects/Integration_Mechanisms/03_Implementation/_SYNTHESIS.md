@@ -1,3 +1,0 @@
-# Anglo Sphere — Integration_Mechanisms 03_Implementation
-
-*stub*

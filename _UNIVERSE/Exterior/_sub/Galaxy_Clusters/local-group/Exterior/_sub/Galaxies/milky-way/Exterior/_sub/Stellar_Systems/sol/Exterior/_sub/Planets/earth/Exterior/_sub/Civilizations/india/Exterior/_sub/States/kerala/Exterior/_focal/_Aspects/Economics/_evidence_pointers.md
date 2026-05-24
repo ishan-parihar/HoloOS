@@ -1,3 +1,0 @@
-# Kerala — Economics Evidence
-
-*stub*

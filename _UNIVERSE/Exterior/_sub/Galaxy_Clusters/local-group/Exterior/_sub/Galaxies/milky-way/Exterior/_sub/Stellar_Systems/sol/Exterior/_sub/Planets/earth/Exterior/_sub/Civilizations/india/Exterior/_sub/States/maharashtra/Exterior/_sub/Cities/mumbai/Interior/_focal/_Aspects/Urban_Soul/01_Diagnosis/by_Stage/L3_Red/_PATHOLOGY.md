@@ -1,3 +1,0 @@
-# Mumbai — Urban_Soul L3_Red Pathology
-
-*stub*

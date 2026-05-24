@@ -1,3 +1,0 @@
-# Bihar — Economics Evidence
-
-*stub*

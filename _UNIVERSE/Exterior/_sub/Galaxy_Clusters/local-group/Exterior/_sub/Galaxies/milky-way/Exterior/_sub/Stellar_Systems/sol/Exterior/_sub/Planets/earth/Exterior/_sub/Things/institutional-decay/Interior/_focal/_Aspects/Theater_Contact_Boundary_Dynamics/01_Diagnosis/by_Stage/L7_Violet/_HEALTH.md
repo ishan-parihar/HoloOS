@@ -1,3 +1,0 @@
-# Institutional Decay — Theater_Contact_Boundary_Dynamics L7_Violet Health
-
-*stub*

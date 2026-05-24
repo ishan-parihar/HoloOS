@@ -1,3 +1,0 @@
-# Buddhism — Evidence Registry
-
-*stub*

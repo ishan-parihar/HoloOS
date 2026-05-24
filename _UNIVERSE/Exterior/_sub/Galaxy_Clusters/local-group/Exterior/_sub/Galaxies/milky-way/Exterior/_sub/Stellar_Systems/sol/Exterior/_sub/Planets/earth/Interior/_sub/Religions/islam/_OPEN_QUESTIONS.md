@@ -1,3 +1,0 @@
-# Islam — Open Questions
-
-*stub*

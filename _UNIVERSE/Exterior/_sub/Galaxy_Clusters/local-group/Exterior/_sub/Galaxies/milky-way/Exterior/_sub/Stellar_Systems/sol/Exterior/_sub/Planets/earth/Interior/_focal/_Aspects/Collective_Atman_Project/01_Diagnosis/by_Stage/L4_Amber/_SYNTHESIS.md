@@ -1,3 +1,0 @@
-# Earth — Collective_Atman_Project at L4_Amber
-
-*stub*

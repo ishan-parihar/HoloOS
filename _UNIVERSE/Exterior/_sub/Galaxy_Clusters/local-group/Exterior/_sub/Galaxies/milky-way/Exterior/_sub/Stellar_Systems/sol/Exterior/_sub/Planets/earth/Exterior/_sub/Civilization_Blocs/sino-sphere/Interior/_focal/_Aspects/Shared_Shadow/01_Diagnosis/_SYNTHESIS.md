@@ -1,3 +1,0 @@
-# Sino Sphere — Shared_Shadow Diagnosis Synthesis
-
-*stub*

@@ -1,3 +1,0 @@
-# China — Evidence Registry
-
-*stub*

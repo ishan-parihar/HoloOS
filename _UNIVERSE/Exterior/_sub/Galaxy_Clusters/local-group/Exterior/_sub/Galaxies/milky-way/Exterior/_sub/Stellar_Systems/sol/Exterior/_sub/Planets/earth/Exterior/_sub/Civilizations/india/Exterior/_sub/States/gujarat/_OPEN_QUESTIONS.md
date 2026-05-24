@@ -1,3 +1,0 @@
-# Gujarat — Open Questions
-
-*stub*
