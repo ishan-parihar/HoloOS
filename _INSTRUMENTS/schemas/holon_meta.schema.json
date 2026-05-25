@@ -7,8 +7,8 @@
   "properties": {
     "holon_id": {
       "type": "string",
-      "pattern": "^H\\.S\\d{2}[a-z]*\\.(?:(?:UL|UR|LL|LR)|T\\d{2})\\.[a-z0-9-]+$",
-      "description": "Self-derivatory ID: H.{scale}.{dimension}.{slug}"
+      "pattern": "^H\\.S\\d{2}[a-z]*\\.(?:(?:UL|UR|LL|LR|Interior|Exterior)|T\\d{2})\\.[a-z0-9-]+$",
+      "description": "Self-derivatory ID: H.{scale}.{dimension}.{slug} — accepts v3 quadrants (UL/UR/LL/LR), v4 dimensions (Interior/Exterior), or type codes (T##)"
     },
     "slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
     "name": { "type": "string", "minLength": 1 },
