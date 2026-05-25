@@ -1,4 +1,4 @@
-"""Taxonomy loader — reads schemas/taxonomy_v4.yaml as single source of truth."""
+"""Taxonomy loader — reads modular taxonomy/ directory as single source of truth."""
 
 from functools import lru_cache
 from pathlib import Path
@@ -9,14 +9,26 @@ from .paths import schemas_dir
 
 @lru_cache(maxsize=1)
 def load_taxonomy() -> dict:
-    """Load the taxonomy YAML once, cached."""
-    path = schemas_dir() / "taxonomy_v4.yaml"
-    with open(path) as f:
-        return yaml.safe_load(f)
+    """Load all taxonomy YAML files from taxonomy/ directory, merged into one dict."""
+    taxonomy_dir = schemas_dir() / "taxonomy"
+    merged: dict = {}
+    for yaml_file in sorted(taxonomy_dir.glob("*.yaml")):
+        if yaml_file.name == "_index.yaml":
+            continue
+        with open(yaml_file) as f:
+            data = yaml.safe_load(f)
+            if data:
+                merged.update(data)
+    return merged
 
 
 def scale_codes() -> dict:
-    return load_taxonomy()["scale_codes"]
+    """Return all scale codes (organizational S-codes + developmental D-codes)."""
+    data = load_taxonomy()
+    codes = {}
+    codes.update(data.get("organizational", {}))
+    codes.update(data.get("developmental", {}))
+    return codes
 
 
 def type_codes() -> dict:
@@ -51,6 +63,14 @@ def density_thresholds() -> dict:
     return load_taxonomy()["density_thresholds"]
 
 
+def type_to_code(holon_type: str) -> str:
+    tc = type_codes()
+    for code, name in tc.items():
+        if name == holon_type:
+            return code
+    return ""
+
+
 def is_valid_scale(code: str) -> bool:
     return code in scale_codes()
 
@@ -61,6 +81,28 @@ def is_valid_type(code: str) -> bool:
 
 def is_valid_stage(code: str) -> bool:
     return code in stage_codes()
+
+
+def aspect_categories() -> dict:
+    """Return aspect category sets (UL_SHADOW, UL_DARK_SHADOW, etc.) from taxonomy."""
+    return load_taxonomy().get("aspect_categories", {})
+
+
+def evidence_types() -> list:
+    """Return ordered list of evidence type directory names."""
+    return load_taxonomy().get("evidence_types", ["Datasets", "Primary", "Secondary", "AI_Generated", "Images"])
+
+
+def stage_color_palette() -> dict[str, str]:
+    """Return stage → color mapping from taxonomy stage_codes."""
+    stages = stage_codes()
+    return {code: info["color"] for code, info in stages.items() if "color" in info}
+
+
+def scale_color_palette() -> dict[str, str]:
+    """Return scale → color mapping from taxonomy organizational scale_codes."""
+    scales = load_taxonomy().get("organizational", {})
+    return {code: info["color"] for code, info in scales.items() if "color" in info}
 
 
 def density_label(count: int) -> str:
@@ -79,6 +121,78 @@ def stage_dir_name(stage_code: str) -> str:
     info = stage_codes()[stage_code]
     name_parts = info["name"].split("/")[0].replace(" ", "")
     return f"{stage_code}_{name_parts}"
+
+
+def stage_code_map() -> dict:
+    """Canonical stage-to-alias mapping for L-codes (taxonomy canonical).
+
+    Returns:
+        dict keyed by canonical L-code (e.g. 'L5a'), each value a dict with:
+          - aliases: list of alternative codes (historical S-codes, etc.)
+          - spiral: spiral dynamic name
+          - dir_name: directory suffix (e.g. 'Orange_Rational')
+          - name: canonical stage name from taxonomy
+          - order: sort position (0-based)
+    """
+    stages = stage_codes()
+    # Define alias maps for historical S-code → L-code consistency
+    _S_MAP = {
+        "L1":  ["S01"],    "L2":  ["S02"],    "L3":  ["S03"],
+        "L4":  ["S04"],    "L5a": ["S05a"],   "L5ap": ["S05ap"],  "L5b": ["S05b"],
+        "L6a": ["S06a"],   "L6b": ["S06b"],   "L6bp": ["S06bp"],  "L6bpp": ["S06bpp"],
+        "L7":  ["S07"],    "L8":  ["S08"],
+    }
+    canonical_order = list(stages.keys())
+    result = {}
+    for idx, code in enumerate(canonical_order):
+        info = stages.get(code, {})
+        name = info.get("name", code)
+        short = name.split("/")[0].replace(" ", "_")
+        short = short.replace("+", "plus").replace("-", "_").replace("(", "").replace(")", "").replace(" ", "")
+        result[code] = {
+            "order": idx,
+            "name": name,
+            "spiral": info.get("spiral", ""),
+            "tier": info.get("tier", ""),
+            "ray": info.get("ray", ""),
+            "sub_octave": info.get("sub_octave", ""),
+            "dir_name": short,
+            "aliases": _S_MAP.get(code, []),
+            "label": f"{code}_{short}",
+        }
+    return result
+
+
+def canonical_stage_order(sub_stages: bool = False) -> list:
+    """Ordered list of canonical L-codes for diagnostics/iteration.
+
+    Args:
+        sub_stages: If True, include sub-stage variants (L5ap, L6bp, L6bpp).
+                    If False (default), only core codes (L1-L8, L5a, L5b, L6a, L6b).
+    """
+    stages = stage_codes()
+    all_codes = list(stages.keys())
+    if sub_stages:
+        return all_codes
+    return [code for code in all_codes if "p" not in code]
+
+
+def stage_lcode_from_scode(scode: str) -> str | None:
+    """Look up canonical L-code from an S-code alias.
+
+    Args:
+        scode: e.g. 'S01', 'S05ap', 'S06bp'
+
+    Returns:
+        Canonical L-code (e.g. 'L1', 'L5a', 'L6b') or None if not found.
+    """
+    stage_map = stage_code_map()
+    for lcode, info in stage_map.items():
+        if scode in info["aliases"]:
+            return lcode
+        if info["label"].startswith(scode):
+            return lcode
+    return None
 
 
 def general_specific(category: str | None = None, code: str | None = None) -> dict:

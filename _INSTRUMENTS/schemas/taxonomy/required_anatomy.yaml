@@ -1,0 +1,16 @@
+# HoloOS Taxonomy — Required Anatomy
+# Merged from v3 (quadrant-based anatomy) and v4 (dimension-based anatomy).
+required_anatomy:
+  files: [_meta.yaml, _PROFILE.md]
+  optional_root_files:
+    - _NARRATIVE.md
+    - _RELATIONS.md
+    - _OPEN_QUESTIONS.md
+    - _COVERAGE.md
+    - _INDEX.md
+  quadrants: [UL, UR, LL, LR]
+  quadrant_subdirs: [_focal, _sub]
+  dimensions: [Interior, Exterior]
+  dimension_subdirs: [_focal, _sub]
+  special_dirs: [_Evidence, _Synthesis]
+  conditional_dirs: [_Theaters]

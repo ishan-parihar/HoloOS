@@ -11,38 +11,30 @@ import yaml
 
 from .paths import find_repo_root, QUADRANT_NAMES
 from .holon import Holon, discover_holons, find_holon_by_id, write_meta
+from .taxonomy import scale_codes, canonical_stage_order, density_label as tax_density_label
 
 
-def resolve_dimension(dim_or_quadrant: Optional[str]) -> Optional[str]:
-    """Map legacy quadrants (UL/LL/UR/LR) or names to v4 dimensions (Interior/Exterior)."""
-    if not dim_or_quadrant:
-        return dim_or_quadrant
-    dq = dim_or_quadrant.upper()
-    if dq in ("UL", "LL", "INTERIOR"):
-        return "Interior"
-    if dq in ("UR", "LR", "EXTERIOR"):
-        return "Exterior"
-    return dim_or_quadrant
+def resolve_dimension(q: Optional[str]) -> Optional[str]:
+    """Identity — quadrant names are already UL/UR/LL/LR (no dimension conversion)."""
+    return q
 
 
 
 # ─── Scale ordering for holarchic distance —─────────────────────
 
-SCALE_ORDER = [
-    "S00", "S01", "S02", "S03", "S04",
-    "S10", "S11", "S12", "S13",
-    "S20", "S21", "S22", "S23",
-    "S30", "S31", "S32",
-    "S40", "S41",
-    "S50", "S60", "S70", "S80",
-]
+def _build_scale_order() -> list:
+    codes = scale_codes()
+    org_keys = sorted([k for k in codes.keys() if k.startswith("S")],
+                      key=lambda x: (int(x[1:3]) if x[1:3].isdigit() else 99, x))
+    return org_keys
 
 def calculate_holarchic_distance(h1: Holon, h2: Holon) -> int:
     """Return the ordinal distance between two holons by scale code index.
     Returns 99 if either scale code is unknown."""
+    order = _build_scale_order()
     try:
-        idx1 = SCALE_ORDER.index(h1.scale_code)
-        idx2 = SCALE_ORDER.index(h2.scale_code)
+        idx1 = order.index(h1.scale_code)
+        idx2 = order.index(h2.scale_code)
         return abs(idx1 - idx2)
     except (ValueError, AttributeError):
         return 99
@@ -95,10 +87,10 @@ def compute_readiness(holon: Holon) -> dict:
         "overall": "not_ready",
     }
 
-    # ── Stage layer: count non-stub stage files per aspect per dimension ──
+    # ── Stage layer: count non-stub stage files per aspect per quadrant ──
     stage_data = {}
-    for q in ["Interior", "Exterior"]:
-        aspects_path = hp / q / "_focal" / "_Aspects"
+    for q in QUADRANT_NAMES:
+        aspects_path = hp / "_focal" / q / "_Aspects"
         if not aspects_path.exists():
             continue
         for aspect_dir in sorted(aspects_path.iterdir()):
@@ -126,8 +118,8 @@ def compute_readiness(holon: Holon) -> dict:
 
     # ── Aspect layer: count non-stub aspect _OVERVIEW.md ──
     aspect_data = {}
-    for q in ["Interior", "Exterior"]:
-        aspects_path = hp / q / "_focal" / "_Aspects"
+    for q in QUADRANT_NAMES:
+        aspects_path = hp / "_focal" / q / "_Aspects"
         if not aspects_path.exists():
             continue
         for aspect_dir in sorted(aspects_path.iterdir()):
@@ -151,20 +143,21 @@ def compute_readiness(holon: Holon) -> dict:
         "ready": synthesized_aspects > 0,
     }
 
-    # ── Dimension/Quadrant layer: count non-stub dimension _focal/_OVERVIEW.md ──
+    # ── Quadrant layer: count non-stub _focal/{q}/_OVERVIEW.md ──
     quadrant_data = {}
-    for q in ["Interior", "Exterior"]:
-        ov = hp / q / "_focal" / "_OVERVIEW.md"
+    for q in QUADRANT_NAMES:
+        ov = hp / "_focal" / q / "_OVERVIEW.md"
         synthesized = ov.exists() and not is_stub(ov)
         quadrant_data[q] = {
             "has_overview": synthesized,
             "density": content_density(ov),
         }
     synthesized_q = sum(1 for v in quadrant_data.values() if v["has_overview"])
+    total_q = len(QUADRANT_NAMES)
     result["layers"]["quadrant"] = {
         "synthesized": synthesized_q,
-        "total": 2,
-        "pct": round(100 * synthesized_q / 2) if 2 else 0,
+        "total": total_q,
+        "pct": round(100 * synthesized_q / total_q) if total_q else 0,
         "by_quadrant": quadrant_data,
         "ready": synthesized_q > 0,
     }
@@ -191,8 +184,7 @@ def compute_readiness(holon: Holon) -> dict:
 
     # Helper to check aspect overviews
     def _has_aspect_overview(q: str, asp: str) -> bool:
-        q = resolve_dimension(q)
-        ov = hp / q / "_focal" / "_Aspects" / asp / "_OVERVIEW.md"
+        ov = hp / "_focal" / q / "_Aspects" / asp / "_OVERVIEW.md"
         return ov.exists() and not is_stub(ov)
 
     # ── Catalyst layer ──
@@ -237,12 +229,12 @@ def compute_readiness(holon: Holon) -> dict:
     if parent_id:
         p_holon = find_holon_by_id(parent_id)
         if p_holon:
-            p_ll = p_holon.path / "Interior" / "_focal" / "_OVERVIEW.md"
-            p_lr = p_holon.path / "Exterior" / "_focal" / "_OVERVIEW.md"
+            p_ll = p_holon.path / "_focal" / "LL" / "_OVERVIEW.md"
+            p_lr = p_holon.path / "_focal" / "LR" / "_OVERVIEW.md"
             has_ll = p_ll.exists() and not is_stub(p_ll)
             has_lr = p_lr.exists() and not is_stub(p_lr)
             parent_ready = has_ll and has_lr
-            parent_details = f"Parent {parent_id}: Interior={has_ll}, Exterior={has_lr}"
+            parent_details = f"Parent {parent_id}: LL={has_ll}, LR={has_lr}"
         else:
             parent_ready = False
             parent_details = f"Parent {parent_id} not found"
@@ -312,14 +304,13 @@ def resolve_output_paths(holon: Holon, layer: str,
     Return list of {path, description} dicts for what a synthesis layer should write.
     These are injected into the prompt as ## Output Targets.
     """
-    quadrant = resolve_dimension(quadrant)
     hp = holon.path
     repo = find_repo_root()
 
     def rel(p): return str(p.relative_to(repo))
 
     if layer == "stage":
-        stage_path = hp / quadrant / "_focal" / "_Aspects" / aspect / "01_Diagnosis" / "by_Stage"
+        stage_path = hp / "_focal" / quadrant / "_Aspects" / aspect / "01_Diagnosis" / "by_Stage"
         stage_dir = next((d for d in stage_path.iterdir()
                          if d.is_dir() and d.name.startswith(stage)), None) if stage_path.exists() else None
         if not stage_dir:
@@ -334,7 +325,7 @@ def resolve_output_paths(holon: Holon, layer: str,
         ]
 
     elif layer == "aspect":
-        aspect_path = hp / quadrant / "_focal" / "_Aspects" / aspect
+        aspect_path = hp / "_focal" / quadrant / "_Aspects" / aspect
         return [
             {"path": rel(aspect_path / "_OVERVIEW.md"),
              "description": f"Aspect overview — developmental profile of {aspect} in {quadrant}"},
@@ -344,9 +335,9 @@ def resolve_output_paths(holon: Holon, layer: str,
 
     elif layer == "quadrant":
         return [
-            {"path": rel(hp / quadrant / "_focal" / "_OVERVIEW.md"),
-             "description": f"Dimension focal overview — cross-aspect synthesis for {quadrant}"},
-            {"path": rel(hp / quadrant / "_focal" / "_STAGE_HEATMAP.md"),
+            {"path": rel(hp / "_focal" / quadrant / "_OVERVIEW.md"),
+             "description": f"Quadrant focal overview — cross-aspect synthesis for {quadrant}"},
+            {"path": rel(hp / "_focal" / quadrant / "_STAGE_HEATMAP.md"),
              "description": f"Stage heatmap — which stages are active across {quadrant} aspects (auto-gen table)"},
         ]
 
@@ -380,8 +371,8 @@ def resolve_output_paths(holon: Holon, layer: str,
                  "description": f"Aggregate synthesis — patterns across all specific instances of general holon {holon.name}"},
             ]
         return [
-            {"path": rel(hp / (quadrant or "Exterior") / "_sub" / "_Aggregation_Synthesis.md"),
-             "description": f"Aggregation synthesis — patterns across all sub-holons in {quadrant or 'Exterior'}"},
+            {"path": rel(hp / "_sub" / (quadrant or "LR") / "_Aggregation_Synthesis.md"),
+             "description": f"Aggregation synthesis — patterns across all sub-holons in {quadrant or 'LR'}"},
         ]
 
     elif layer == "theater":
@@ -452,7 +443,6 @@ def collect_content(holon: Holon, layer: str,
     Returns dict of context variables for template substitution.
     Skips stubs — only includes files with real content.
     """
-    quadrant = resolve_dimension(quadrant)
     hp = holon.path
     ctx = {
         "holon_name": holon.name,
@@ -465,7 +455,7 @@ def collect_content(holon: Holon, layer: str,
         ctx["quadrant"] = quadrant
         ctx["aspect"] = aspect
         ctx["stage_code"] = stage
-        stage_path = hp / quadrant / "_focal" / "_Aspects" / aspect / "01_Diagnosis" / "by_Stage"
+        stage_path = hp / "_focal" / quadrant / "_Aspects" / aspect / "01_Diagnosis" / "by_Stage"
         stage_dir = next((d for d in stage_path.iterdir()
                          if d.is_dir() and d.name.startswith(stage)), None) if stage_path.exists() else None
         ctx["stage_name"] = stage_dir.name if stage_dir else stage
@@ -474,7 +464,7 @@ def collect_content(holon: Holon, layer: str,
     elif layer == "aspect":
         ctx["quadrant"] = quadrant
         ctx["aspect"] = aspect
-        aspect_path = hp / quadrant / "_focal" / "_Aspects" / aspect
+        aspect_path = hp / "_focal" / quadrant / "_Aspects" / aspect
         ctx["stage_syntheses"] = _collect_stage_syntheses(aspect_path)
 
     elif layer == "quadrant":
@@ -482,26 +472,16 @@ def collect_content(holon: Holon, layer: str,
         q_info = get_quadrants().get(quadrant, {})
         ctx["quadrant"] = quadrant
         ctx["quadrant_focus"] = q_info.get("focus", "")
-        ctx["aspect_overviews"] = _collect_aspect_overviews(hp / quadrant / "_focal" / "_Aspects")
+        ctx["aspect_overviews"] = _collect_aspect_overviews(hp / "_focal" / quadrant / "_Aspects")
 
     elif layer == "holon":
-        interior_path = hp / "Interior" / "_focal" / "_OVERVIEW.md"
-        exterior_path = hp / "Exterior" / "_focal" / "_OVERVIEW.md"
-        interior_content = (
-            interior_path.read_text(encoding="utf-8") if interior_path.exists() and not is_stub(interior_path)
-            else "(Interior dimension not yet synthesized)"
-        )
-        exterior_content = (
-            exterior_path.read_text(encoding="utf-8") if exterior_path.exists() and not is_stub(exterior_path)
-            else "(Exterior dimension not yet synthesized)"
-        )
-        ctx["interior_overview"] = interior_content
-        ctx["exterior_overview"] = exterior_content
-        # Legacy compatibility keys
-        ctx["ul_overview"] = interior_content
-        ctx["ll_overview"] = interior_content
-        ctx["ur_overview"] = exterior_content
-        ctx["lr_overview"] = exterior_content
+        def _read_q(q: str, label: str) -> str:
+            p = hp / "_focal" / q / "_OVERVIEW.md"
+            return p.read_text(encoding="utf-8") if p.exists() and not is_stub(p) else f"({q} {label} not yet synthesized)"
+        ctx["ul_overview"] = _read_q("UL", "overview")
+        ctx["ur_overview"] = _read_q("UR", "overview")
+        ctx["ll_overview"] = _read_q("LL", "overview")
+        ctx["lr_overview"] = _read_q("LR", "overview")
 
     elif layer == "root":
         ic = hp / "_Synthesis" / "_INTEGRAL_COHERENCE.md"
@@ -556,8 +536,8 @@ def collect_content(holon: Holon, layer: str,
         if parent_id:
             p_holon = find_holon_by_id(parent_id)
             if p_holon:
-                ll_path = p_holon.path / "LL" / "_focal" / "_OVERVIEW.md"
-                lr_path = p_holon.path / "LR" / "_focal" / "_OVERVIEW.md"
+                ll_path = p_holon.path / "_focal" / "LL" / "_OVERVIEW.md"
+                lr_path = p_holon.path / "_focal" / "LR" / "_OVERVIEW.md"
                 if ll_path.exists() and not is_stub(ll_path):
                     parent_ll = ll_path.read_text(encoding="utf-8")
                 if lr_path.exists() and not is_stub(lr_path):
@@ -596,31 +576,21 @@ def collect_content(holon: Holon, layer: str,
                 dp.read_text(encoding="utf-8") if dp.exists() and not is_stub(dp)
                 else f"({doc_name} not yet populated)"
             )
-        # Collect dimension overviews
-        interior_path = holon.path / "Interior" / "_focal" / "_OVERVIEW.md"
-        exterior_path = holon.path / "Exterior" / "_focal" / "_OVERVIEW.md"
-        interior_content = (
-            interior_path.read_text(encoding="utf-8") if interior_path.exists() and not is_stub(interior_path)
-            else "(Interior dimension not yet synthesized)"
-        )
-        exterior_content = (
-            exterior_path.read_text(encoding="utf-8") if exterior_path.exists() and not is_stub(exterior_path)
-            else "(Exterior dimension not yet synthesized)"
-        )
-        ctx["interior_overview"] = interior_content
-        ctx["exterior_overview"] = exterior_content
-        # Legacy compatibility keys
-        ctx["ul_overview"] = interior_content
-        ctx["ll_overview"] = interior_content
-        ctx["ur_overview"] = exterior_content
-        ctx["lr_overview"] = exterior_content
+        # Collect quadrant overviews
+        def _read_q(q: str, label: str) -> str:
+            p = holon.path / "_focal" / q / "_OVERVIEW.md"
+            return p.read_text(encoding="utf-8") if p.exists() and not is_stub(p) else f"({q} {label} not yet synthesized)"
+        ctx["ul_overview"] = _read_q("UL", "overview")
+        ctx["ur_overview"] = _read_q("UR", "overview")
+        ctx["ll_overview"] = _read_q("LL", "overview")
+        ctx["lr_overview"] = _read_q("LR", "overview")
 
     return ctx
 
 
 def _collect_evidence_content(holon_path: Path, quadrant: str, aspect: str) -> str:
     ev_dir = holon_path / "_Evidence"
-    pointer_file = holon_path / quadrant / "_focal" / "_Aspects" / aspect / "_evidence_pointers.md"
+    pointer_file = holon_path / "_focal" / quadrant / "_Aspects" / aspect / "_evidence_pointers.md"
     files = []
     if ev_dir.exists():
         for sub in ev_dir.iterdir():
@@ -682,20 +652,20 @@ def collect_scale_coupled_context(holon: Holon) -> dict:
         "constituent_context": "(No child constituent context resolved)",
     }
 
-    # ── Vertical INHERITANCE: parent Interior/Exterior ambient context ──
+    # ── Vertical INHERITANCE: parent LL/LR ambient context ──
     parent_id = holon.canonical_parent
     if parent_id:
         p_holon = find_holon_by_id(parent_id)
         if p_holon:
-            p_int = p_holon.path / "Interior" / "_focal" / "_OVERVIEW.md"
-            p_ext = p_holon.path / "Exterior" / "_focal" / "_OVERVIEW.md"
+            p_ll = p_holon.path / "_focal" / "LL" / "_OVERVIEW.md"
+            p_lr = p_holon.path / "_focal" / "LR" / "_OVERVIEW.md"
             parent_parts = []
-            if p_int.exists() and not is_stub(p_int):
-                parent_parts.append(f"[Super-Holon Interior — {p_holon.name}]\n{p_int.read_text(encoding='utf-8')}")
-            if p_ext.exists() and not is_stub(p_ext):
-                parent_parts.append(f"[Super-Holon Exterior — {p_holon.name}]\n{p_ext.read_text(encoding='utf-8')}")
+            if p_ll.exists() and not is_stub(p_ll):
+                parent_parts.append(f"[Super-Holon LL — {p_holon.name}]\n{p_ll.read_text(encoding='utf-8')}")
+            if p_lr.exists() and not is_stub(p_lr):
+                parent_parts.append(f"[Super-Holon LR — {p_holon.name}]\n{p_lr.read_text(encoding='utf-8')}")
             ctx["parent_context"] = "\n\n".join(parent_parts) if parent_parts else (
-                f"(Super-holon {p_holon.name} Interior/Exterior overviews not yet synthesized)"
+                f"(Super-holon {p_holon.name} LL/LR overviews not yet synthesized)"
             )
 
     # ── Vertical AGGREGATION: child UL/UR profiles ──
@@ -724,16 +694,15 @@ def collect_scale_coupled_context(holon: Holon) -> dict:
 def collect_compare_content(h1: Holon, h2: Holon,
                              quadrant: str = None, aspect: str = None) -> dict:
     """Collect content for a comparative synthesis between two holons."""
-    quadrant = resolve_dimension(quadrant)
     from .taxonomy import load_taxonomy
     tax = load_taxonomy()
 
     def get_quadrant_overview(h, q):
-        fp = h.path / q / "_focal" / "_OVERVIEW.md"
+        fp = h.path / "_focal" / q / "_OVERVIEW.md"
         return fp.read_text(encoding="utf-8") if fp.exists() and not is_stub(fp) else f"({q} not synthesized)"
 
     def get_aspect_overview(h, q, a):
-        fp = h.path / q / "_focal" / "_Aspects" / a / "_OVERVIEW.md"
+        fp = h.path / "_focal" / q / "_Aspects" / a / "_OVERVIEW.md"
         return fp.read_text(encoding="utf-8") if fp.exists() and not is_stub(fp) else f"({a} not synthesized)"
 
     ctx = {
@@ -765,7 +734,6 @@ def collect_compare_content(h1: Holon, h2: Holon,
 
 def collect_aggregate_content(parent: Holon, quadrant: str) -> dict:
     """Collect sub-holon content for aggregation synthesis."""
-    quadrant = resolve_dimension(quadrant)
     if parent.meta.get("holon_class") == "general":
         # Collect specific holon instances nested under the general holon path
         sub_holons = []
@@ -796,7 +764,7 @@ def collect_aggregate_content(parent: Holon, quadrant: str) -> dict:
             "sub_holon_content": "\n\n".join(sub_holons) if sub_holons else "(no instances found with profile content)",
         }
 
-    sub_dir = parent.path / quadrant / "_sub"
+    sub_dir = parent.path / "_sub" / quadrant
     sub_holons = []
     if sub_dir.exists():
         for type_dir in sub_dir.iterdir():
@@ -808,7 +776,7 @@ def collect_aggregate_content(parent: Holon, quadrant: str) -> dict:
                 meta_path = holon_dir / "_meta.yaml"
                 if not meta_path.exists():
                     continue
-                ov = holon_dir / quadrant / "_focal" / "_OVERVIEW.md"
+                ov = holon_dir / "_focal" / quadrant / "_OVERVIEW.md"
                 profile = holon_dir / "_PROFILE.md"
                 content = ""
                 if not is_stub(ov):
@@ -868,8 +836,8 @@ def collect_stage_slice_content(stage: str, holon_type: str) -> dict:
             continue
         # Collect any stage-specific content across all dimensions
         stage_content = []
-        for q in ["Interior", "Exterior"]:
-            aspects_path = h.path / q / "_focal" / "_Aspects"
+        for q in QUADRANT_NAMES:
+            aspects_path = h.path / "_focal" / q / "_Aspects"
             if not aspects_path.exists():
                 continue
             for aspect_dir in aspects_path.iterdir():
@@ -943,14 +911,14 @@ def run_progressive_contraction_sweeps(target_id: str, loops: int = 3) -> list[d
                 "reason": f"{resolutions[i]}_profile",
             })
             if resolutions[i] in ("meso", "micro"):
-                for q in ["Interior", "Exterior"]:
+                for q in QUADRANT_NAMES:
                     sweep_data["collected_files"].append({
-                        "path": str(h.path / q / "_focal" / "_OVERVIEW.md"),
+                        "path": str(h.path / "_focal" / q / "_OVERVIEW.md"),
                         "reason": f"{resolutions[i]}_{q}_overview",
                     })
             if resolutions[i] == "micro":
-                for q in ["Interior", "Exterior"]:
-                    aspects_dir = h.path / q / "_focal" / "_Aspects"
+                for q in QUADRANT_NAMES:
+                    aspects_dir = h.path / "_focal" / q / "_Aspects"
                     if aspects_dir.exists():
                         for ad in sorted(aspects_dir.iterdir()):
                             if ad.is_dir() and not ad.name.startswith("_"):
@@ -994,10 +962,10 @@ def get_synthesis_state(holon: Holon) -> dict:
 def update_stage_heatmaps(holon: Holon) -> None:
     """Regenerate _STAGE_HEATMAP.md for all dimensions of a holon based on content density."""
     hp = holon.path
-    stages = ["L1", "L2", "L3", "L4", "L5a", "L5b", "L6a", "L6b", "L7", "L8"]
+    stages = canonical_stage_order(sub_stages=False)
     
-    for q in ["Interior", "Exterior"]:
-        focal_dir = hp / q / "_focal"
+    for q in QUADRANT_NAMES:
+        focal_dir = hp / "_focal" / q
         if not focal_dir.exists():
             continue
             
@@ -1033,14 +1001,7 @@ def update_stage_heatmaps(holon: Holon) -> None:
                         covered.append(ad.name)
                         total_lines += content_density(syn_file)
             
-            if not covered:
-                density = "EMPTY"
-            elif total_lines < 10:
-                density = "LOW"
-            elif total_lines < 30:
-                density = "MEDIUM"
-            else:
-                density = "HIGH"
+            density = tax_density_label(total_lines)
                 
             aspects_str = ", ".join(covered) if covered else "—"
             lines.append(f"| {stage} | {aspects_str} | {density} |")

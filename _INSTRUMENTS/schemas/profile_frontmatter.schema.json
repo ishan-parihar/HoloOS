@@ -4,18 +4,24 @@
   "title": "Profile Frontmatter Schema",
   "description": "Schema for YAML frontmatter in _PROFILE.md files",
   "type": "object",
-  "required": ["holon_id", "name", "scale_code", "type_code", "stage_cog"],
+  "required": ["holon_id", "name", "stage_of_complexity", "type_code", "cumulative_consciousness_index"],
   "properties": {
-    "holon_id": {"type": "string", "pattern": "^H\\.[\\w.]+$"},
+    "holon_id": {"type": "string", "pattern": "^H\\.S\\d{2}[a-z]*\\.(?:(?:UL|UR|LL|LR)|T\\d{2})\\.[a-z0-9-]+$"},
     "name": {"type": "string"},
-    "scale_code": {"type": "string", "pattern": "^S\\d{2}$"},
-    "type_code": {"type": "string", "pattern": "^T\\d{2}$"},
-    "stage_cog": {"type": ["string", "null"]},
-    "tier": {"type": ["string", "null"]},
+    "stage_of_complexity": {"type": "string", "pattern": "^S\\d{2}[a-z]*$"},
+    "type_code": {"type": "string", "pattern": "^(UL|UR|LL|LR|T\\d{2})$"},
+    "cumulative_consciousness_index": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+    "holonic_integrity": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+    "balance_multiplier": {"type": "number", "minimum": 0.0, "maximum": 1.0},
     "holon_type": {"type": "string"},
-    "quadrant": {"type": ["string", "null"]},
-    "synthesis_status": {"type": "string", "enum": ["draft", "in-review", "published", "needs-update", "stub"]},
-    "metabolic_ingestion_state": {"type": "string"},
-    "synthesis_version": {"type": "string"}
+    "synthesis_status": {"type": "string", "enum": ["ai-draft", "human-draft", "reviewed", "published", "stub"]},
+    "kb": {
+      "type": "object",
+      "properties": {
+        "schema_version": {"type": "string"},
+        "created": {"type": "string"},
+        "last_modified": {"type": "string"}
+      }
+    }
   }
 }

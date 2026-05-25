@@ -6,7 +6,7 @@ from typing import Optional
 
 from .paths import find_repo_root, SKIP_DIRS, ROOT_SYNTHESIS_DOCS
 from .holon import discover_holons, Holon
-from .taxonomy import density_label, stage_codes
+from .taxonomy import density_label, stage_codes, evidence_types
 from .synthesis import is_stub
 
 
@@ -92,7 +92,7 @@ def audit_holon(holon: Holon) -> dict:
     # Evidence
     ev = base / "_Evidence"
     if ev.exists():
-        for et in ["Datasets", "Primary", "Secondary", "AI_Generated", "Images"]:
+        for et in evidence_types():
             etp = ev / et
             if etp.exists():
                 result["evidence"][et] = sum(1 for x in etp.iterdir() if x.is_file() and not x.name.startswith("."))

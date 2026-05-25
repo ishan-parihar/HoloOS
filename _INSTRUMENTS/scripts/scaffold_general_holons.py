@@ -11,12 +11,13 @@ from pathlib import Path
 
 repo_root = Path(__file__).resolve().parent.parent.parent
 universe_dir = repo_root / "_UNIVERSE"
-taxonomy_path = repo_root / "_INSTRUMENTS/schemas/taxonomy_v4.yaml"
+taxonomy_path = repo_root / "_INSTRUMENTS/schemas/taxonomy"
 
-with open(taxonomy_path) as f:
-    taxonomy = yaml.safe_load(f)
+# Load holon_type_placement.yaml
+with open(taxonomy_path / "holon_type_placement.yaml") as f:
+    placement_data = yaml.safe_load(f)
 
-placement_rules = taxonomy["holon_type_placement"]
+placement_rules = placement_data["holon_type_placement"]
 
 # Build reverse mapping from under_dir to holon_type
 under_dir_to_type = {}

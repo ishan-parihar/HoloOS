@@ -1,0 +1,6 @@
+evidence_types:
+  - Datasets
+  - Primary
+  - Secondary
+  - AI_Generated
+  - Images

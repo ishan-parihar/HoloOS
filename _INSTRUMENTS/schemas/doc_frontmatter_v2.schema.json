@@ -34,14 +34,14 @@
     },
     "quadrant": {
       "type": ["string", "null"],
-      "enum": ["UL_Consciousness", "UR_Behavior", "LL_Culture", "LR_Systems", "cross", null]
+      "enum": ["UL", "UR", "LL", "LR", "cross", null]
     },
     "aspect": {"type": ["string", "null"]},
-    "stage": {"type": ["string", "null"], "pattern": "^(L[1-8][ab]?|null)$"},
+    "stage": {"type": ["string", "null"], "pattern": "^(L([1-4]|5[ab]p?|6[ab]p?p?|[78])|null)$"},
     "sub_holon": {"type": ["string", "null"]},
-    "layer": {"type": "integer", "minimum": 1, "maximum": 5},
+    "layer": {"oneOf": [{"type": "integer", "minimum": 1, "maximum": 5}, {"type": "string", "pattern": "^(L[1-8]|[1-9]|1[0-6])$"}]},
     "synthesis_confidence": {"type": "string", "enum": ["low", "medium", "high"]},
-    "synthesis_status": {"type": "string", "enum": ["draft", "in-review", "published", "needs-update", "stub"]},
+    "synthesis_status": {"type": "string", "enum": ["draft", "in-review", "published", "needs-update", "stub", "ai-draft", "human-draft", "reviewed"]},
     "evidence_basis": {"type": "array", "items": {"type": "string"}},
     "related_docs": {"type": "object"},
     "open_questions_count": {"type": "integer", "minimum": 0},

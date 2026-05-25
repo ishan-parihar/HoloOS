@@ -1,113 +1,9 @@
-# ════════════════════════════════════════════════════════════════
-# CivilizationOS Taxonomy v2.2 — single source of truth
-# ════════════════════════════════════════════════════════════════
+# HoloOS Taxonomy — Default Aspects per Quadrant × Holon Type
 
-scale_codes:
-  S00: { name: Cosmic,               examples: [Universe, Galaxy_Cluster] }
-  S01: { name: Galactic,             examples: [Milky_Way, Andromeda] }
-  S02: { name: Stellar,              examples: [Sol_System, Alpha_Centauri] }
-  S03: { name: Planetary,            examples: [Earth, Mars, Moon] }
-  S04: { name: Biospheric,           examples: [Earth_Biosphere, Biome] }
-  S10: { name: Civilizational_Bloc,  examples: [Sino_Sphere, Anglo_Sphere, Indic_Sphere] }
-  S11: { name: Civilization,         examples: [India, USA, China, Russia] }
-  S12: { name: Trans_National,       examples: [Internet, Global_Capital, Indic_Diaspora] }
-  S13: { name: Inter_Govt_Org,       examples: [UN, WTO, IMF, BRICS] }
-  S20: { name: Sub_Civilizational,   examples: [Maharashtra, California, Bavaria] }
-  S21: { name: Metropolitan,         examples: [NCR, Greater_Tokyo, Bay_Area] }
-  S22: { name: Urban,                examples: [Mumbai, NYC, London] }
-  S23: { name: Communal,             examples: [Neighborhood, Village, Caste_Community] }
-  S30: { name: Organizational,       examples: [Tata, RSS, Goldman_Sachs, Vatican] }
-  S31: { name: Network,              examples: [BlackLivesMatter, MeToo, FOSS_Movement] }
-  S32: { name: Family,               examples: [Household, Royal_Lineage] }
-  S40: { name: Individual,           examples: [Modi, Trump, Xi_Jinping] }
-  S41: { name: Sub_Individual,       examples: [Modi-as-PM, Trump-as-Brand] }
-  S50: { name: Artifactual,          examples: [Constitution_of_India, UPI, Gita] }
-  S60: { name: Phenomenal,           examples: [Climate_Crisis, Theological_Conflict] }
-  S70: { name: Conceptual,           examples: [Hinduism, Marxism, Hindutva] }
-  S80: { name: Linguistic,           examples: [Hindi, Mandarin, English] }
-
-type_codes:
-  T01: { name: Polity,                   description: Governance entity,              valid_scales: [S11, S13, S20, S30] }
-  T02: { name: Economy,                  description: Economic entity,                valid_scales: [S11, S12, S13, S30] }
-  T03: { name: Religion,                 description: Religious/spiritual tradition,  valid_scales: [S30, S70] }
-  T04: { name: Ideology,                 description: Secular worldview/doctrine,     valid_scales: [S30, S70] }
-  T05: { name: Culture_Aesthetic,        description: Cultural-aesthetic formation,   valid_scales: [S10, S70] }
-  T06: { name: Knowledge_Epistemic,      description: Epistemic/scientific entity,    valid_scales: [S30, S50, S70] }
-  T07: { name: Technology,               description: Technical system,               valid_scales: [S30, S50] }
-  T08: { name: Legal_Juridical,          description: Juridical structure,            valid_scales: [S50] }
-  T09: { name: Environmental_Ecological, description: Ecological entity,              valid_scales: [S03, S04] }
-  T10: { name: Demographic,              description: Population grouping,            valid_scales: [S10, S11, S20, S23] }
-  T11: { name: Military_Coercive,        description: Coercive force,                 valid_scales: [S11, S20, S30] }
-  T12: { name: Place_Geographic,         description: Geographic entity,              valid_scales: [S03, S20, S21, S22, S23] }
-  T13: { name: Person,                   description: Individual human,               valid_scales: [S40, S41] }
-  T14: { name: Document,                 description: Textual artifact,               valid_scales: [S50] }
-  T15: { name: Movement,                 description: Social movement,                valid_scales: [S31, S70] }
-  T16: { name: Crisis_Theater,           description: Theater/disruption pattern,     valid_scales: [S60] }
-  T17: { name: Network_Relational,       description: Relational network,             valid_scales: [S31] }
-  T18: { name: Language,                 description: Linguistic system,              valid_scales: [S80] }
-  T19: { name: Identity_Group,           description: Group identity,                 valid_scales: [S10, S23, S70] }
-  T20: { name: Astronomical,             description: Cosmic body/system,             valid_scales: [S00, S01, S02] }
-  T21: { name: Biological_Species,       description: Biological taxon,              valid_scales: [S04] }
-
-stage_codes:
-  L1:  { name: "Infrared/Archaic",                   spiral: Beige,        tier: first,       ray: "Red-Ray",            sub_octave: 1  }
-  L2:  { name: "Magenta/Magic",                       spiral: Purple,       tier: first,       ray: "Orange-Ray",         sub_octave: 2  }
-  L3:  { name: "Red/Power",                           spiral: Red,          tier: first,       ray: "Yellow-Ray",         sub_octave: 3  }
-  L4:  { name: "Amber/Mythic-Membership",             spiral: Blue,         tier: first,       ray: "Green-Ray",          sub_octave: 4  }
-  L5a: { name: "Orange/Rational (Inflowing)",         spiral: Orange,       tier: first,       ray: "Blue-Ray (in)",      sub_octave: 5a }
-  L5b: { name: "Green/Pluralistic (Outflowing)",      spiral: Green,        tier: first,       ray: "Blue-Ray (out)",     sub_octave: 5b }
-  L6a: { name: "Teal/Integral (Gateway Open)",        spiral: Yellow,       tier: second,      ray: "Indigo-Ray (open)",  sub_octave: 6a }
-  L6b: { name: "Turquoise/Super-Integral (Adept)",    spiral: Turquoise,    tier: second,      ray: "Indigo-Ray (adept)", sub_octave: 6b }
-  L7:  { name: "Violet/Harvest",                      spiral: Coral/Clear,  tier: beyond_tier, ray: "Violet-Ray",         sub_octave: 7  }
-  L8:  { name: "4D Unity (Post-Harvest)",             spiral: Post-Harvest, tier: 4th_density, ray: "Green-Ray (density)",sub_octave: 4D }
-
-# ─── Quadrant definitions (short AQAL keys) ───────────────────
-quadrants:
-  UL:
-    name: Individual Interior
-    long_name: UL_Consciousness
-    focus: "The holon's interior consciousness — psyche, worldview, shadow, significator"
-    focal_focus: "This holon's own interior — mindset, thought-patterns, feeling-patterns, shadow"
-    sub_focus: "Individual persons whose consciousness constitutes this holon's interior"
-  UR:
-    name: Individual Exterior
-    long_name: UR_Behavior
-    focus: "The holon's observable behavior — actions, habits, performance, metrics"
-    focal_focus: "This holon's own behavioral patterns — decision cycles, crisis responses, metrics"
-    sub_focus: "Observable behavioral sub-units (roles, personas)"
-  LL:
-    name: Collective Interior
-    long_name: LL_Culture
-    focus: "The holon's relational/cultural field — shared meaning, worldviews, intersubjective space"
-    focal_focus: "This holon's own cultural anatomy — vMeme map, myths, languages, ideologies"
-    sub_focus: "Cultural sub-holons: religions, ideologies, languages, movements, identity groups"
-  LR:
-    name: Collective Exterior
-    long_name: LR_Systems
-    focus: "The holon's systemic position — observable structures, institutions, infrastructure"
-    focal_focus: "This holon's own systems — PESTLE domains, governance, economics, technology"
-    sub_focus: "Structural sub-holons: states, cities, organizations, things, networks"
-
-# ─── Dimension definitions (v4.0 — Interior/Exterior grouping) ───
-dimensions:
-  Interior:
-    long_name: Interior_Dimension
-    quadrants: [UL, LL]
-    focus: "Subjective and intersubjective — consciousness, culture, meaning, shadow"
-  Exterior:
-    long_name: Exterior_Dimension
-    quadrants: [UR, LR]
-    focus: "Objective and interobjective — behavior, systems, structures, metrics"
-
-# ─── Default aspects per (quadrant × holon_type) ──────────────
-# Full 4×N matrix: every holon type has aspects for ALL 4 quadrants.
-# UL = interior consciousness/psyche/worldview
-# UR = observable behavior/performance/metrics
-# LL = cultural/relational/intersubjective
-# LR = structural/systemic/institutional
 default_aspects:
 
   UL:
+    # UL = Interior-Individual: consciousness, shadow architecture, significator, atman project
     # Cosmic/Galactic/Stellar: human interior relationship to these scales
     cosmic:            [Intelligent_Infinity, Logos_Intent, Primordial_Awareness, Cosmological_Consciousness, Noospheric_Projection, Substitute_Transcendence_Mechanisms, Emergent_Potential_Horizon, Submergent_Structural_Fractures, Conscious_Will_Matrix, Latent_Emergent_Potential, Environmental_Inputs, Contact_Boundary_State]
     galactic:          [Galactic_Logos, Sub_Logos_Consciousness, Evolutionary_Intent, Density_Awareness, Conscious_Will_Matrix, Latent_Emergent_Potential, Environmental_Inputs, Contact_Boundary_State]
@@ -345,6 +241,7 @@ default_aspects:
     language:          [Speaker_Count, Acquisition_Rate, Digital_Presence, Publication_Volume]
 
   LL:
+    # LL = Interior-Collective: culture, shared meaning, intersubjective field, projection ecology
     cosmic:            [Cosmological_Mythology, Meaning_Structures, Creation_Narratives, Sacred_Cosmology, Dominant_Memetic_Ecology, Civilizational_Dialogue_Quality, Planetary_Myth_Vacuum]
     galactic:          [Galactic_Mythology, Star_Lore, Astrological_Traditions, Cosmic_Narrative_Traditions]
     stellar_system:    [Solar_Mythology, Planetary_Symbolism, Astrological_Culture, Celestial_Narratives]
@@ -560,75 +457,3 @@ default_aspects:
     identity_group:    [Demographic_Structure, Economic_Position, Political_Representation, Institutional_Access, Power_Distribution_Architecture, Boundary_Maintenance_Systems, Evolutionary_Pressure_Points, Submergent_Structural_Fractures, Emergent_Potential_Horizon]
     family:            [Household_Structure, Economic_Resources, Legal_Status, Property_Holdings, Power_Distribution_Architecture, Resource_Allocation_Mechanisms, Integration_Mechanisms, Submergent_Structural_Fractures]
     language:          [Grammar_System, Writing_System, Institutional_Support, Digital_Infrastructure, Power_Distribution_Architecture, Evolutionary_Pressure_Points]
-
-# ─── Holon type → placement in parent ────────────────────────
-# quadrant: short key (UL/UR/LL/LR)
-# under_dir: subdirectory under quadrant/_sub/
-# special: root | theater
-# has_theaters: whether this holon type gets a _Theaters/ dir
-# theater_manifestation: whether this type manifests as a theater phenomenon
-holon_type_placement:
-  universe:          { special: root,    dimension: null, has_theaters: false, theater_manifestation: false }
-  galaxy_cluster:    { quadrant: LR, dimension: Exterior, under_dir: Galaxy_Clusters,    has_theaters: false, theater_manifestation: false }
-  galaxy:            { quadrant: LR, dimension: Exterior, under_dir: Galaxies,           has_theaters: false, theater_manifestation: false }
-  stellar_system:    { quadrant: LR, dimension: Exterior, under_dir: Stellar_Systems,    has_theaters: false, theater_manifestation: false }
-  planet:            { quadrant: LR, dimension: Exterior, under_dir: Planets,            has_theaters: true,  theater_manifestation: false }
-  biosphere:         { quadrant: LR, dimension: Exterior, under_dir: Biospheric,         has_theaters: false, theater_manifestation: false }
-  biome:             { quadrant: LR, dimension: Exterior, under_dir: Biospheric,         has_theaters: false, theater_manifestation: false }
-  civilization_bloc: { quadrant: LR, dimension: Exterior, under_dir: Civilization_Blocs, has_theaters: true,  theater_manifestation: false }
-  civilization:      { quadrant: LR, dimension: Exterior, under_dir: Civilizations,      has_theaters: true,  theater_manifestation: false }
-  trans_national:    { quadrant: LR, dimension: Exterior, under_dir: Trans_National,     has_theaters: false, theater_manifestation: false }
-  inter_govt_org:    { quadrant: LR, dimension: Exterior, under_dir: Inter_Govt_Orgs,    has_theaters: false, theater_manifestation: false }
-  state:             { quadrant: LR, dimension: Exterior, under_dir: States,             has_theaters: true,  theater_manifestation: false }
-  metropolitan:      { quadrant: LR, dimension: Exterior, under_dir: Metropolitan,       has_theaters: false, theater_manifestation: false }
-  city:              { quadrant: LR, dimension: Exterior, under_dir: Cities,             has_theaters: false, theater_manifestation: false }
-  village:           { quadrant: LR, dimension: Exterior, under_dir: Villages,           has_theaters: false, theater_manifestation: false }
-  neighborhood:      { quadrant: LR, dimension: Exterior, under_dir: Neighborhoods,      has_theaters: false, theater_manifestation: false }
-  organization:      { quadrant: LR, dimension: Exterior, under_dir: Organizations,      has_theaters: false, theater_manifestation: false }
-  network:           { quadrant: LR, dimension: Exterior, under_dir: Networks,           has_theaters: false, theater_manifestation: false }
-  family:            { quadrant: LR, dimension: Exterior, under_dir: Families,           has_theaters: false, theater_manifestation: false }
-  thing:             { quadrant: LR, dimension: Exterior, under_dir: Things,             has_theaters: false, theater_manifestation: false }
-  document:          { quadrant: LR, dimension: Exterior, under_dir: Things,             has_theaters: false, theater_manifestation: false }
-  legal_document:    { quadrant: LR, dimension: Exterior, under_dir: Things,             has_theaters: false, theater_manifestation: false }
-  technology:        { quadrant: LR, dimension: Exterior, under_dir: Things,             has_theaters: false, theater_manifestation: false }
-  building:          { quadrant: LR, dimension: Exterior, under_dir: Things,             has_theaters: false, theater_manifestation: false }
-  species:           { quadrant: LR, dimension: Exterior, under_dir: Things,             has_theaters: false, theater_manifestation: false }
-  astronomical:      { quadrant: LR, dimension: Exterior, under_dir: Things,             has_theaters: false, theater_manifestation: false }
-  religion:          { quadrant: LL, dimension: Interior, under_dir: Religions,          has_theaters: false, theater_manifestation: false }
-  ideology:          { quadrant: LL, dimension: Interior, under_dir: Ideologies,         has_theaters: false, theater_manifestation: false }
-  language:          { quadrant: LL, dimension: Interior, under_dir: Languages,          has_theaters: false, theater_manifestation: false }
-  movement:          { quadrant: LL, dimension: Interior, under_dir: Movements,          has_theaters: false, theater_manifestation: false }
-  identity_group:    { quadrant: LL, dimension: Interior, under_dir: Identity_Groups,    has_theaters: false, theater_manifestation: false }
-  concept:           { quadrant: LL, dimension: Interior, under_dir: Concepts,           has_theaters: false, theater_manifestation: false }
-  person:            { quadrant: UL, dimension: Interior, under_dir: People,             has_theaters: false, theater_manifestation: false }
-  role:              { quadrant: UL, dimension: Interior, under_dir: Roles,              has_theaters: false, theater_manifestation: false }
-  theater:           { special: theater, dimension: null, has_theaters: false, theater_manifestation: true }
-  crisis:            { special: theater, dimension: null, has_theaters: false, theater_manifestation: true }
-
-# ─── Required anatomy ─────────────────────────────────────────
-required_anatomy:
-  files: [_meta.yaml, _PROFILE.md]
-  optional_root_files:
-    - _NARRATIVE.md
-    - _RELATIONS.md
-    - _OPEN_QUESTIONS.md
-    - _COVERAGE.md
-    - _INDEX.md
-  quadrants: [UL, UR, LL, LR]
-  quadrant_subdirs: [_focal, _sub]
-  special_dirs: [_Evidence, _Synthesis]
-  conditional_dirs: [_Theaters]
-
-density_thresholds:
-  EMPTY:    { min: 0,   max: 0    }
-  SPARSE:   { min: 1,   max: 3    }
-  MINIMAL:  { min: 4,   max: 10   }
-  MODERATE: { min: 11,  max: 30   }
-  ACTIVE:   { min: 31,  max: 100  }
-  DENSE:    { min: 101, max: 9999 }
-
-scale_coupling:
-  LL_broadcast: "Collective interior context propagated downward (norms, values, shared meaning from parent to child holons)"
-  LR_receive: "Systems context received upward (structural feedback, resource constraints from children to parent)"
-
-schema_version: "3.0"

@@ -1,0 +1,41 @@
+# HoloOS Taxonomy — Holon Type Placement
+# Maps each holon type to its quadrant (UL/UR/LL/LR), dimension (Interior/Exterior),
+# subdirectory, and structural features (has_theaters, theater_manifestation).
+# Merged from v3 (quadrant-based) and v4 (dimension-based).
+holon_type_placement:
+  universe:          { special: root,    dimension: null,        has_theaters: false, theater_manifestation: false }
+  galaxy_cluster:    { quadrant: LR, dimension: Exterior, under_dir: Galaxy_Clusters,    has_theaters: false, theater_manifestation: false }
+  galaxy:            { quadrant: LR, dimension: Exterior, under_dir: Galaxies,           has_theaters: false, theater_manifestation: false }
+  stellar_system:    { quadrant: LR, dimension: Exterior, under_dir: Stellar_Systems,    has_theaters: false, theater_manifestation: false }
+  planet:            { quadrant: LR, dimension: Exterior, under_dir: Planets,            has_theaters: true,  theater_manifestation: false }
+  biosphere:         { quadrant: LR, dimension: Exterior, under_dir: Biospheric,         has_theaters: false, theater_manifestation: false }
+  biome:             { quadrant: LR, dimension: Exterior, under_dir: Biospheric,         has_theaters: false, theater_manifestation: false }
+  civilization_bloc: { quadrant: LR, dimension: Exterior, under_dir: Civilization_Blocs, has_theaters: true,  theater_manifestation: false }
+  civilization:      { quadrant: LR, dimension: Exterior, under_dir: Civilizations,      has_theaters: true,  theater_manifestation: false }
+  trans_national:    { quadrant: LR, dimension: Exterior, under_dir: Trans_National,     has_theaters: false, theater_manifestation: false }
+  inter_govt_org:    { quadrant: LR, dimension: Exterior, under_dir: Inter_Govt_Orgs,    has_theaters: false, theater_manifestation: false }
+  state:             { quadrant: LR, dimension: Exterior, under_dir: States,             has_theaters: true,  theater_manifestation: false }
+  metropolitan:      { quadrant: LR, dimension: Exterior, under_dir: Metropolitan,       has_theaters: false, theater_manifestation: false }
+  city:              { quadrant: LR, dimension: Exterior, under_dir: Cities,             has_theaters: false, theater_manifestation: false }
+  village:           { quadrant: LR, dimension: Exterior, under_dir: Villages,           has_theaters: false, theater_manifestation: false }
+  neighborhood:      { quadrant: LR, dimension: Exterior, under_dir: Neighborhoods,      has_theaters: false, theater_manifestation: false }
+  organization:      { quadrant: LR, dimension: Exterior, under_dir: Organizations,      has_theaters: false, theater_manifestation: false }
+  network:           { quadrant: LR, dimension: Exterior, under_dir: Networks,           has_theaters: false, theater_manifestation: false }
+  family:            { quadrant: LR, dimension: Exterior, under_dir: Families,           has_theaters: false, theater_manifestation: false }
+  thing:             { quadrant: LR, dimension: Exterior, under_dir: Things,             has_theaters: false, theater_manifestation: false }
+  document:          { quadrant: LR, dimension: Exterior, under_dir: Things,             has_theaters: false, theater_manifestation: false }
+  legal_document:    { quadrant: LR, dimension: Exterior, under_dir: Things,             has_theaters: false, theater_manifestation: false }
+  technology:        { quadrant: LR, dimension: Exterior, under_dir: Things,             has_theaters: false, theater_manifestation: false }
+  building:          { quadrant: LR, dimension: Exterior, under_dir: Things,             has_theaters: false, theater_manifestation: false }
+  species:           { quadrant: LR, dimension: Exterior, under_dir: Things,             has_theaters: false, theater_manifestation: false }
+  astronomical:      { quadrant: LR, dimension: Exterior, under_dir: Things,             has_theaters: false, theater_manifestation: false }
+  religion:          { quadrant: LL, dimension: Interior, under_dir: Religions,          has_theaters: false, theater_manifestation: false }
+  ideology:          { quadrant: LL, dimension: Interior, under_dir: Ideologies,         has_theaters: false, theater_manifestation: false }
+  language:          { quadrant: LL, dimension: Interior, under_dir: Languages,          has_theaters: false, theater_manifestation: false }
+  movement:          { quadrant: LL, dimension: Interior, under_dir: Movements,          has_theaters: false, theater_manifestation: false }
+  identity_group:    { quadrant: LL, dimension: Interior, under_dir: Identity_Groups,    has_theaters: false, theater_manifestation: false }
+  concept:           { quadrant: LL, dimension: Interior, under_dir: Concepts,           has_theaters: false, theater_manifestation: false }
+  person:            { quadrant: UL, dimension: Interior, under_dir: People,             has_theaters: false, theater_manifestation: false }
+  role:              { quadrant: UL, dimension: Interior, under_dir: Roles,              has_theaters: false, theater_manifestation: false }
+  theater:           { special: theater, dimension: null,        has_theaters: false, theater_manifestation: true }
+  crisis:            { special: theater, dimension: null,        has_theaters: false, theater_manifestation: true }

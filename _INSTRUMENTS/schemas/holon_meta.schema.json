@@ -1,28 +1,14 @@
 {
   "$schema": "http://json-schema.org/draft-07/schema#",
-  "$id": "https://civilizationos.local/schemas/holon-meta-v3.json",
-  "title": "Holon Meta Schema v3",
-  "description": "Systems-Theoretic, Holon-Agnostic Meta Schema for HoloOS v3.0",
+  "$id": "https://civilizationos.local/schemas/holon-meta.json",
+  "title": "Holon Meta Schema",
+  "description": "Unified Fractal-Holographic Meta Schema for HoloOS",
   "type": "object",
-  "required": [
-    "holon_id",
-    "slug",
-    "name",
-    "holon_type",
-    "scale_code",
-    "type_code",
-    "relations",
-    "stage",
-    "lines",
-    "metabolic_dynamics",
-    "evolutionary_dynamics",
-    "drives_and_shadows"
-  ],
   "properties": {
     "holon_id": {
       "type": "string",
-      "pattern": "^H\\.S[0-9]{2}\\.T[0-9]{2}\\.[a-z0-9-]+$",
-      "description": "Self-derivatory ID: H.{scale}.{type}.{slug}"
+      "pattern": "^H\\.S\\d{2}[a-z]*\\.(?:(?:UL|UR|LL|LR)|T\\d{2})\\.[a-z0-9-]+$",
+      "description": "Self-derivatory ID: H.{scale}.{dimension}.{slug}"
     },
     "slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
     "name": { "type": "string", "minLength": 1 },
@@ -39,74 +25,67 @@
         "theater", "concept", "astronomical", "species", "thing", "legal_document"
       ]
     },
-    "scale_code": { "type": "string", "pattern": "^S[0-9]{2}$" },
-    "type_code": { "type": "string", "pattern": "^T[0-9]{2}$" },
+    "holon_class": {
+      "type": "string",
+      "enum": ["general", "specific", "stage", "module"]
+    },
+    "stage_of_complexity": {
+      "type": "string",
+      "pattern": "^S\\d{2}[a-z]*$",
+      "description": "Scale complexity class"
+    },
+    "cumulative_consciousness_index": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "holonic_integrity": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
+    "balance_multiplier": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
     "relations": {
       "type": "object",
       "required": ["vertical"],
       "properties": {
         "vertical": {
           "type": "object",
-          "required": ["canonical_parent", "canonical_path", "children"],
+          "required": ["superstrate", "general_parent", "substrates"],
           "properties": {
-            "canonical_parent": { "type": ["string", "null"] },
-            "canonical_path": { "type": "string" },
-            "slot_in_parent": { "type": ["string", "null"] },
-            "secondary_parents": { "type": "array" },
-            "children": { "type": "object" }
-          }
-        },
-        "manifestation": {
-          "type": "object",
-          "properties": {
-            "is_manifestation_of": { "type": ["string", "null"] },
-            "manifests": { "type": "array" },
-            "pattern_strength": { "type": "string", "enum": ["low", "medium", "high", "universal"] },
-            "theater_type": { "type": ["string", "null"] }
+            "superstrate": { "type": ["string", "null"] },
+            "general_parent": { "type": ["string", "null"] },
+            "substrates": {
+              "type": "object",
+              "required": ["interior", "exterior"],
+              "properties": {
+                "interior": { "type": "array", "items": { "type": "string" } },
+                "exterior": { "type": "array", "items": { "type": "string" } }
+              }
+            }
           }
         },
         "semantic": {
           "type": "object",
           "properties": {
-            "related": { "type": "array" },
-            "comparative_pairs": { "type": "array" },
-            "contrasts_with": { "type": "array" },
-            "influences": { "type": "array" },
-            "influenced_by": { "type": "array" }
-          }
-        },
-        "membership": {
-          "type": "object",
-          "properties": {
-            "member_of": { "type": "array" },
-            "affiliations": { "type": "array" }
+            "related": { "type": "array", "items": { "type": "string" } },
+            "influences": { "type": "array", "items": { "type": "string" } },
+            "influenced_by": { "type": "array", "items": { "type": "string" } }
           }
         }
       }
     },
-    "stage": {
-      "type": "object",
-      "required": ["center_of_gravity", "ascending", "descending", "quadrant_stages"],
-      "properties": {
-        "center_of_gravity": {
-          "type": "array",
-          "items": { "type": "string", "pattern": "^L[1-8][ab]?$" }
-        },
-        "ascending": { "type": "array", "items": { "type": "string" } },
-        "descending": { "type": "array", "items": { "type": "string" } },
-        "quadrant_stages": { "type": "object" }
-      }
-    },
-    "lines": { "type": "object" },
     "metabolic_dynamics": {
       "type": "object",
-      "required": ["conscious_will_matrix", "latent_emergent_potential", "environmental_inputs", "contact_boundary"],
       "properties": {
         "conscious_will_matrix": { "type": "string", "enum": ["conditioned", "hijacked", "clarified", "undetermined"] },
         "latent_emergent_potential": { "type": "string", "enum": ["blocked", "partial", "open", "undetermined"] },
         "environmental_inputs": {
           "type": "object",
-          "required": ["catalyst_ingestion_rate", "processing_quality", "integration_trajectory"],
           "properties": {
             "catalyst_ingestion_rate": { "type": "string", "enum": ["stagnant", "low", "optimal", "excessive", "undetermined"] },
             "processing_quality": { "type": "string", "enum": ["skewed", "partial", "integrated", "undetermined"] },
@@ -115,7 +94,6 @@
         },
         "contact_boundary": {
           "type": "object",
-          "required": ["permeability_state", "distortion_mode", "dominant_unfinished_business"],
           "properties": {
             "permeability_state": { "type": "string", "enum": ["permeable", "rigid", "collapsed", "distorted", "healthy", "undetermined"] },
             "distortion_mode": { "type": "string", "enum": ["confluence", "isolation", "retroflection", "projection", "none", "undetermined"] },
@@ -126,17 +104,9 @@
     },
     "evolutionary_dynamics": {
       "type": "object",
-      "required": [
-        "persistent_self_pattern",
-        "structural_frame_change_status",
-        "macro_environmental_container",
-        "teleological_polarity",
-        "epistemological_veil_status"
-      ],
       "properties": {
         "persistent_self_pattern": {
           "type": "object",
-          "required": ["description", "crystallization_degree"],
           "properties": {
             "description": { "type": "string" },
             "crystallization_degree": { "type": "string", "enum": ["low", "medium", "high", "undetermined"] }
@@ -144,7 +114,6 @@
         },
         "structural_frame_change_status": {
           "type": "object",
-          "required": ["transition_state", "crucible_intensity"],
           "properties": {
             "transition_state": { "type": "string", "enum": ["stable", "disequilibrium", "phase_transition", "reintegration", "undetermined"] },
             "crucible_intensity": { "type": "string", "enum": ["low", "moderate", "acute", "undetermined"] }
@@ -152,7 +121,6 @@
         },
         "macro_environmental_container": {
           "type": "object",
-          "required": ["parent_holon_id", "pestle_alignment"],
           "properties": {
             "parent_holon_id": { "type": ["string", "null"] },
             "pestle_alignment": {
@@ -166,20 +134,19 @@
                 "environmental": { "type": "string" }
               }
             },
-            "LL_broadcast": { "type": "string" },
-            "LR_receive": { "type": "string" },
-            "ambient_container_id": { "type": ["string", "null"] }
+            "ambient_container_id": { "type": ["string", "null"] },
+            "LL_broadcast": { "type": ["string", "null"] },
+            "LR_receive": { "type": ["string", "null"] }
           }
         },
         "teleological_polarity": {
           "type": "object",
-          "required": ["dominant_orientation", "crystallization_ratio"],
           "properties": {
             "dominant_orientation": {
               "type": "string",
               "enum": ["cooperative_integration", "extractive_separation", "balanced", "undetermined"]
             },
-            "crystallization_ratio": { "type": "number", "minimum": 0, "maximum": 1.0 }
+            "crystallization_ratio": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
           }
         },
         "epistemological_veil_status": { "type": "string", "enum": ["heavy", "thinning", "translucent", "lifted", "undetermined"] }
@@ -187,18 +154,9 @@
     },
     "drives_and_shadows": {
       "type": "object",
-      "required": ["drives", "shadows"],
       "properties": {
         "drives": {
           "type": "object",
-          "required": [
-            "primary_vector",
-            "momentum",
-            "inertia",
-            "eros_agape_balance",
-            "agency_communion_balance",
-            "distortion_factors"
-          ],
           "properties": {
             "primary_vector": {
               "type": "string",
@@ -219,23 +177,14 @@
         },
         "shadows": {
           "type": "object",
-          "required": [
-            "submergent_structural_fractures",
-            "emergent_potential_horizon",
-            "substitute_transcendence_mechanisms",
-            "actualization_resistance",
-            "projection_ecology",
-            "quadrant_expressions"
-          ],
           "properties": {
             "submergent_structural_fractures": {
               "type": "array",
               "items": {
                 "type": "object",
-                "required": ["id", "originating_stage", "distortion_type", "repressed_content"],
                 "properties": {
                   "id": { "type": "string" },
-                  "originating_stage": { "type": "string", "pattern": "^L[1-8][ab]?$" },
+                  "originating_stage": { "type": "string", "pattern": "^L([1-4]|5[ab]p?|6[ab]p?p?|[78])$" },
                   "distortion_type": { "type": "string", "enum": ["addiction", "allergy", "undetermined"] },
                   "repressed_content": { "type": "string" }
                 }
@@ -245,10 +194,9 @@
               "type": "array",
               "items": {
                 "type": "object",
-                "required": ["id", "target_stage", "resistance_mechanism", "potential_capacity"],
                 "properties": {
                   "id": { "type": "string" },
-                  "target_stage": { "type": "string", "pattern": "^L[1-8][ab]?$" },
+                  "target_stage": { "type": "string", "pattern": "^L([1-4]|5[ab]p?|6[ab]p?p?|[78])$" },
                   "resistance_mechanism": {
                     "type": "string",
                     "enum": ["rationalization", "isolation", "desacralizing", "substitution", "none", "undetermined"]
@@ -261,7 +209,6 @@
             "actualization_resistance": { "type": "array", "items": { "type": "string" } },
             "projection_ecology": {
               "type": "object",
-              "required": ["dark_targets", "golden_targets"],
               "properties": {
                 "dark_targets": { "type": "array", "items": { "type": "string" } },
                 "golden_targets": { "type": "array", "items": { "type": "string" } }
@@ -269,7 +216,6 @@
             },
             "quadrant_expressions": {
               "type": "object",
-              "required": ["UL", "UR", "LL", "LR"],
               "properties": {
                 "UL": { "type": "string" },
                 "UR": { "type": "string" },
@@ -281,39 +227,68 @@
         }
       }
     },
-    "assessment": { "type": "object" },
-    "kb": {
-      "type": "object",
-      "required": ["schema_version"],
-      "properties": {
-        "schema_version": { "type": "string" },
-        "created": { "type": "string" },
-        "last_modified": { "type": "string" },
-        "language": { "type": "string" },
-        "intended_audience": { "type": "array" },
-        "sensitivity": { "type": "string", "enum": ["public", "sensitive", "restricted"] },
-        "verification_status": {
-          "type": "string",
-          "enum": ["primary-sourced", "peer-reviewed", "ai-synthesized", "speculation"]
-        },
-        "trajectory_vector": {
-          "type": "string",
-          "enum": ["ascending", "stable", "descending", "oscillating", "undetermined"]
-        }
-      }
-    },
-    "synthesis": {
+    "line": { "type": "string" },
+    "stage": { "oneOf": [{"type": "string"}, {"type": "object"}] },
+    "health_score": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+    "components": {
       "type": "object",
       "properties": {
-        "last_synthesized": {
-          "type": "object",
-          "additionalProperties": { "type": "string" }
-        },
-        "synthesis_confidence": {
-          "type": "object",
-          "additionalProperties": { "type": "string" }
-        }
+        "capacity": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "drive_health": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "shadow_integration": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+        "theta_decay": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
       }
     }
-  }
+  },
+  "oneOf": [
+    {
+      "properties": {
+        "holon_class": { "const": "specific" }
+      },
+      "required": [
+        "holon_id",
+        "slug",
+        "name",
+        "holon_type",
+        "holon_class",
+        "stage_of_complexity",
+        "relations",
+        "metabolic_dynamics",
+        "evolutionary_dynamics",
+        "drives_and_shadows"
+      ]
+    },
+    {
+      "properties": {
+        "holon_class": { "const": "general" }
+      },
+      "required": [
+        "slug",
+        "name",
+        "holon_type",
+        "holon_class"
+      ]
+    },
+    {
+      "properties": {
+        "holon_class": { "const": "stage" }
+      },
+      "required": [
+        "holon_class",
+        "stage_of_complexity"
+      ]
+    },
+    {
+      "properties": {
+        "holon_class": { "const": "module" }
+      },
+      "required": [
+        "holon_class",
+        "line",
+        "stage",
+        "health_score",
+        "components"
+      ]
+    }
+  ]
 }

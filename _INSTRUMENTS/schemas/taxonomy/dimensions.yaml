@@ -1,0 +1,41 @@
+# ════════════════════════════════════════════════════════════════
+# Dimensions — Quadrant (UL/UR/LL/LR) & Dimension (Interior/Exterior)
+# ════════════════════════════════════════════════════════════════
+# Quadrants are the AQAL four-quadrant model (v3).
+# Dimensions are the v4 grouping: Interior (UL+LL) and Exterior (UR+LR).
+
+quadrants:
+  UL:
+    name: Individual Interior
+    long_name: UL_Consciousness
+    focus: "The holon's interior consciousness — psyche, worldview, shadow, significator"
+    focal_focus: "This holon's own interior — mindset, thought-patterns, feeling-patterns, shadow"
+    sub_focus: "Individual persons whose consciousness constitutes this holon's interior"
+  UR:
+    name: Individual Exterior
+    long_name: UR_Behavior
+    focus: "The holon's observable behavior — actions, habits, performance, metrics"
+    focal_focus: "This holon's own behavioral patterns — decision cycles, crisis responses, metrics"
+    sub_focus: "Observable behavioral sub-units (roles, personas)"
+  LL:
+    name: Collective Interior
+    long_name: LL_Culture
+    focus: "The holon's relational/cultural field — shared meaning, worldviews, intersubjective space"
+    focal_focus: "This holon's own cultural anatomy — vMeme map, myths, languages, ideologies"
+    sub_focus: "Cultural sub-holons: religions, ideologies, languages, movements, identity groups"
+  LR:
+    name: Collective Exterior
+    long_name: LR_Systems
+    focus: "The holon's systemic position — observable structures, institutions, infrastructure"
+    focal_focus: "This holon's own systems — PESTLE domains, governance, economics, technology"
+    sub_focus: "Structural sub-holons: states, cities, organizations, things, networks"
+
+dimensions:
+  Interior:
+    long_name: Interior_Dimension
+    quadrants: [UL, LL]
+    focus: "Subjective and intersubjective — consciousness, culture, meaning, shadow"
+  Exterior:
+    long_name: Exterior_Dimension
+    quadrants: [UR, LR]
+    focus: "Objective and interobjective — behavior, systems, structures, metrics"

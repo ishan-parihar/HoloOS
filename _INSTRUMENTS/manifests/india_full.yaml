@@ -10,7 +10,7 @@ holons:
     type: T12
     scale: S20
     type_name: state
-    parent: H.S11.T01.india
+    parent: H.S11.LR.india
     stage:
       center_of_gravity: [L5a]
 
@@ -19,7 +19,7 @@ holons:
     type: T12
     scale: S20
     type_name: state
-    parent: H.S11.T01.india
+    parent: H.S11.LR.india
     stage:
       center_of_gravity: [L2, L4]
 
@@ -28,21 +28,21 @@ holons:
     type: T12
     scale: S20
     type_name: state
-    parent: H.S11.T01.india
+    parent: H.S11.LR.india
 
   - slug: tamil-nadu
     name: Tamil Nadu
     type: T12
     scale: S20
     type_name: state
-    parent: H.S11.T01.india
+    parent: H.S11.LR.india
 
   - slug: kerala
     name: Kerala
     type: T12
     scale: S20
     type_name: state
-    parent: H.S11.T01.india
+    parent: H.S11.LR.india
     stage:
       center_of_gravity: [L5b]
 
@@ -51,7 +51,7 @@ holons:
     type: T12
     scale: S20
     type_name: state
-    parent: H.S11.T01.india
+    parent: H.S11.LR.india
     stage:
       center_of_gravity: [L4, L5a]
 
@@ -60,21 +60,21 @@ holons:
     type: T12
     scale: S20
     type_name: state
-    parent: H.S11.T01.india
+    parent: H.S11.LR.india
 
   - slug: delhi
     name: Delhi
     type: T12
     scale: S20
     type_name: state
-    parent: H.S11.T01.india
+    parent: H.S11.LR.india
 
   - slug: bihar
     name: Bihar
     type: T12
     scale: S20
     type_name: state
-    parent: H.S11.T01.india
+    parent: H.S11.LR.india
     stage:
       center_of_gravity: [L2, L3]
 
@@ -83,7 +83,7 @@ holons:
     type: T12
     scale: S20
     type_name: state
-    parent: H.S11.T01.india
+    parent: H.S11.LR.india
 
   # ─── Cities ───────────────────────────────────────────────
   - slug: mumbai
@@ -91,21 +91,21 @@ holons:
     type: T12
     scale: S22
     type_name: city
-    parent: H.S20.T12.maharashtra
+    parent: H.S20.LR.maharashtra
 
   - slug: bangalore
     name: Bangalore
     type: T12
     scale: S22
     type_name: city
-    parent: H.S20.T12.karnataka
+    parent: H.S20.LR.karnataka
 
   - slug: new-delhi
     name: New Delhi
     type: T12
     scale: S22
     type_name: city
-    parent: H.S20.T12.delhi
+    parent: H.S20.LR.delhi
 
   # ─── Organizations ────────────────────────────────────────
   - slug: rss
@@ -113,7 +113,7 @@ holons:
     type: T03
     scale: S30
     type_name: organization
-    parent: H.S11.T01.india
+    parent: H.S11.LR.india
     stage:
       center_of_gravity: [L4]
       shadow:
@@ -128,21 +128,21 @@ holons:
     type: T01
     scale: S30
     type_name: organization
-    parent: H.S11.T01.india
+    parent: H.S11.LR.india
 
   - slug: inc
     name: Indian National Congress
     type: T01
     scale: S30
     type_name: organization
-    parent: H.S11.T01.india
+    parent: H.S11.LR.india
 
   - slug: tata-group
     name: Tata Group
     type: T02
     scale: S30
     type_name: organization
-    parent: H.S11.T01.india
+    parent: H.S11.LR.india
 
   # ─── People ───────────────────────────────────────────────
   - slug: modi
@@ -150,7 +150,7 @@ holons:
     type: T13
     scale: S40
     type_name: person
-    parent: H.S11.T01.india
+    parent: H.S11.LR.india
     stage:
       center_of_gravity: [L4, L5a]
       shadow:
@@ -169,7 +169,7 @@ holons:
     type: T13
     scale: S40
     type_name: person
-    parent: H.S11.T01.india
+    parent: H.S11.LR.india
     stage:
       center_of_gravity: [L6a, L6b]
       tier: second
@@ -183,7 +183,7 @@ holons:
     type: T13
     scale: S40
     type_name: person
-    parent: H.S11.T01.india
+    parent: H.S11.LR.india
     stage:
       center_of_gravity: [L5b, L5a]
 
@@ -193,7 +193,7 @@ holons:
     type: T08
     scale: S50
     type_name: legal_document
-    parent: H.S11.T01.india
+    parent: H.S11.LR.india
     stage:
       center_of_gravity: [L6a]
 
@@ -202,14 +202,14 @@ holons:
     type: T07
     scale: S50
     type_name: technology
-    parent: H.S11.T01.india
+    parent: H.S11.LR.india
 
   - slug: aadhaar
     name: Aadhaar
     type: T07
     scale: S50
     type_name: technology
-    parent: H.S11.T01.india
+    parent: H.S11.LR.india
 
   # ─── India-specific Ideologies (LL_Culture) ───────────────
   - slug: hindutva
@@ -217,7 +217,7 @@ holons:
     type: T04
     scale: S70
     type_name: ideology
-    parent: H.S11.T01.india
+    parent: H.S11.LR.india
     stage:
       center_of_gravity: [L4, L3]
 
@@ -227,7 +227,7 @@ holons:
     type: T13
     scale: S40
     type_name: person
-    parent: H.S11.T01.usa
+    parent: H.S11.LR.usa
     stage:
       center_of_gravity: [L3, L5a]
       shadow:
@@ -240,7 +240,7 @@ holons:
     type: T17
     scale: S30
     type_name: network
-    parent: H.S11.T01.usa
+    parent: H.S11.LR.usa
 
   # ─── China sub-holons ─────────────────────────────────────
   - slug: xi-jinping
@@ -248,7 +248,7 @@ holons:
     type: T13
     scale: S40
     type_name: person
-    parent: H.S11.T01.china
+    parent: H.S11.LR.china
     stage:
       center_of_gravity: [L4, L5a]
       archetypal_mind:
@@ -260,7 +260,7 @@ holons:
     type: T01
     scale: S30
     type_name: organization
-    parent: H.S11.T01.china
+    parent: H.S11.LR.china
 
   # ─── Russia sub-holons ────────────────────────────────────
   - slug: putin
@@ -268,7 +268,7 @@ holons:
     type: T13
     scale: S40
     type_name: person
-    parent: H.S11.T01.russia
+    parent: H.S11.LR.russia
     stage:
       center_of_gravity: [L3, L4]
       archetypal_mind:

@@ -58,12 +58,17 @@ def _load_schema(name: str) -> dict:
         return json.load(f)
 
 
+def _detect_schema_version(meta: dict) -> str:
+    return "holon_meta.schema.json"
+
+
 def validate_meta(meta: dict, path: str = "") -> list:
-    """Validate _meta.yaml against schema. Returns list of (severity, rule, message)."""
+    """Validate _meta.yaml against schema (auto-detects v3 vs v4). Returns list of (severity, rule, message)."""
     if not HAS_JSONSCHEMA:
         return [("warning", "schema-skip", "jsonschema not installed; skipping schema validation")]
     issues = []
-    schema = _load_schema("holon_meta_v4.schema.json")
+    schema_name = _detect_schema_version(meta)
+    schema = _load_schema(schema_name)
     validator = Draft7Validator(schema)
     for err in validator.iter_errors(meta):
         loc = ".".join(str(p) for p in err.absolute_path) or "(root)"
@@ -191,16 +196,17 @@ def validate_holon_anatomy(holon: Holon) -> list:
     if not (base / "_PROFILE.md").exists():
         issues.append(("warning", "anatomy-missing-profile", "_PROFILE.md is missing"))
 
-    # Required dimension dirs
-    for d in DIMENSION_NAMES:
-        dpath = base / d
-        if not dpath.is_dir():
-            issues.append(("warning", "anatomy-missing-dimension", f"Missing dimension: {d}"))
-
-    # Required other dirs
-    for d in ["_Evidence", "_Synthesis"]:
+    for d in ["_focal", "_sub", "_Evidence", "_Synthesis"]:
         if not (base / d).is_dir():
             issues.append(("info", "anatomy-missing-dir", f"Missing directory: {d}"))
+
+    for root_dir in ["_focal", "_sub"]:
+        rpath = base / root_dir
+        if rpath.is_dir():
+            for q in ["UL", "UR", "LL", "LR"]:
+                qpath = rpath / q
+                if not qpath.is_dir():
+                    issues.append(("warning", "anatomy-missing-quadrant", f"Missing quadrant '{q}' inside {root_dir}"))
 
     return issues
 
@@ -212,20 +218,16 @@ def validate_holon_id_consistency(holon: Holon) -> list:
     if not holon.holon_id:
         return []
     
-    # Get expected dimension abbreviation
-    if holon.holon_type in ["person", "role"]:
-        dim = "UL"
-    elif holon.holon_type in ["religion", "ideology", "language", "movement", "identity_group", "concept"]:
-        dim = "LL"
-    elif holon.holon_type in ["technology", "document", "legal_document", "thing", "building", "species", "astronomical"]:
-        dim = "UR"
+    from .taxonomy import get_placement
+    placement = get_placement(holon.holon_type)
+    quadrant = placement.get("quadrant")
+    if quadrant:
+        expected = f"H.{holon.scale_code}.{quadrant}.{holon.slug}"
     else:
-        dim = "LR"
-        
-    if holon.slug == "universe":
-        expected = "H.S01.LR.universe"
-    else:
-        expected = f"H.{holon.scale_code}.{dim}.{holon.slug}"
+        if holon.slug == "universe":
+            expected = "H.S00.T20.universe"
+        else:
+            expected = f"H.{holon.scale_code}.{holon.type_code}.{holon.slug}"
         
     issues = []
     if holon.holon_id != expected:

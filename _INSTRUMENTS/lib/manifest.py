@@ -70,7 +70,9 @@ def apply_manifest(manifest_path: Path, dry_run: bool = False) -> list:
             continue
 
         target = parent_path / slug
-        holon_id = derive_holon_id(scale_code, type_code, slug)
+        placement = get_placement(type_name)
+        quadrant = placement.get("quadrant")
+        holon_id = derive_holon_id(scale_code, type_code, slug, quadrant)
 
         # Register expected path immediately (for chained resolution)
         created_paths[holon_id] = target

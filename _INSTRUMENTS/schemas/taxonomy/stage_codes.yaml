@@ -1,0 +1,92 @@
+# HoloOS Taxonomy — Stage Codes, Stage-Scale Mapping, Lines of Development
+# color: systems-theory standard hex colors for visualization
+stage_codes:
+  L1:    { name: "Infrared/Archaic",                         spiral: Beige,        tier: first,       ray: "Red-Ray",            sub_octave: 1,    color: "#8B4513"    }
+  L2:    { name: "Magenta/Magic",                             spiral: Purple,       tier: first,       ray: "Orange-Ray",         sub_octave: 2,    color: "#800080"    }
+  L3:    { name: "Red/Power",                                 spiral: Red,          tier: first,       ray: "Yellow-Ray",         sub_octave: 3,    color: "#FF0000"    }
+  L4:    { name: "Amber/Mythic-Membership",                   spiral: Blue,         tier: first,       ray: "Green-Ray",          sub_octave: 4,    color: "#0000FF"    }
+  L5a:   { name: "Orange/Rational (Inflowing)",               spiral: Orange,       tier: first,       ray: "Blue-Ray (in)",      sub_octave: 5a,   color: "#FF8C00"    }
+  L5ap:  { name: "Orange+/Early Rational (Rule-Role)",        spiral: "Orange-Blue",tier: first,       ray: "Blue-Ray (in)",      sub_octave: "5a+", color: "#FFA500"    }
+  L5b:   { name: "Green/Pluralistic (Outflowing)",            spiral: Green,        tier: first,       ray: "Blue-Ray (out)",     sub_octave: 5b,   color: "#228B22"    }
+  L6a:   { name: "Teal/Integral (Gateway Open)",              spiral: Yellow,       tier: second,      ray: "Indigo-Ray (open)",  sub_octave: 6a,   color: "#008080"    }
+  L6b:   { name: "Turquoise/Super-Integral (Adept)",          spiral: Turquoise,    tier: second,      ray: "Indigo-Ray (adept)", sub_octave: 6b,   color: "#40E0D0"    }
+  L6bp:  { name: "Turquoise+/Second Tier+ (Gateway Extended)",spiral: "Turquoise-Indigo", tier: second, ray: "Indigo-Ray (ext)", sub_octave: "6b+", color: "#48D1CC"    }
+  L6bpp: { name: "Turquoise++/Vision-Logic (Gateway Master)", spiral: "Turquoise-Indigo", tier: second, ray: "Indigo-Ray (master)", sub_octave: "6b++",color: "#00CED1"    }
+  L7:    { name: "Violet/Harvest",                            spiral: Coral/Clear,  tier: beyond_tier, ray: "Violet-Ray",         sub_octave: 7,    color: "#8B00FF"    }
+  L8:    { name: "4D Unity (Post-Harvest)",                   spiral: Post-Harvest, tier: 4th_density, ray: "Green-Ray (density)",sub_octave: 4D,   color: "#FFD700"    }
+
+stage_scale:
+  L1:  { typology: "Pre-personal / archaic",                 scales: [S10, S20, S30, S40] }
+  L2:  { typology: "Magical / animistic",                    scales: [S11, S20, S21, S23, S32] }
+  L3:  { typology: "Power / egocentric-warrior",              scales: [S11, S20, S21, S30, S40] }
+  L4:  { typology: "Mythic / conformist-authoritarian",       scales: [S10, S11, S12, S13, S20, S21, S22, S23, S30, S31, S32] }
+  L5a: { typology: "Rational / achievement-individualist",    scales: [S10, S11, S12, S13, S20, S21, S22, S30, S40, S50, S70] }
+  L5b: { typology: "Pluralistic / relativistic",             scales: [S10, S11, S12, S13, S31, S70] }
+  L6a: { typology: "Integral / systemic",                     scales: [S11, S12, S30, S40] }
+  L6b: { typology: "Super-integral / meta-systemic",          scales: [S10, S11, S12, S30, S40] }
+  L7:  { typology: "Meta-systemic / harvest-phase",          scales: [S00, S10, S11, S40] }
+  L8:  { typology: "4th-density / post-harvest",             scales: [S00, S10, S11, S12] }
+
+stage_scale_crosswalk:
+  - stage: L1
+    scale_range: { min: S10, max: S40 }
+    constraints: ["Pre-personal; typically at sub-civilizational or individual scales"]
+  - stage: L2
+    scale_range: { min: S11, max: S32 }
+    constraints: ["Magical; tribal/clan scales, family/organizational"]
+  - stage: L3
+    scale_range: { min: S11, max: S40 }
+    constraints: ["Power gods; civilizational leaders, strong organizations"]
+  - stage: L4
+    scale_range: { min: S10, max: S32 }
+    constraints: ["Typically requires collective/organizational context for full expression", "Most common stage at civilization scale"]
+  - stage: L5a
+    scale_range: { min: S10, max: S70 }
+    constraints: ["Can manifest at most scales", "Typically individual (S40) or civilizational (S11)"]
+  - stage: L5b
+    scale_range: { min: S10, max: S70 }
+    constraints: ["Typically social/cultural scales", "Less common at organizational scales", "Often trans-national (S12) or movement (S31)"]
+  - stage: L6a
+    scale_range: { min: S11, max: S40 }
+    constraints: ["Rare at scale", "Mostly individuals + edges of civilization", "Emergent at organizational edges"]
+  - stage: L6b
+    scale_range: { min: S10, max: S40 }
+    constraints: ["Very rare", "Primarily individuals", "Some civilizational (S10/S11) edge expression"]
+  - stage: L7
+    scale_range: { min: S00, max: S40 }
+    constraints: ["Transcends scale", "Harvest phase — meta-systemic integration"]
+  - stage: L8
+    scale_range: { min: S00, max: S12 }
+    constraints: ["Post-harvest", "4th density — trans-scalar"]
+
+lines_of_development:
+  universal:
+    - Cognitive
+    - Moral
+    - Relational
+    - Technological
+  typology_specific:
+    civilization:
+      - Economic
+      - Governance
+      - Infrastructural
+      - Moral_Cultural
+    religion:
+      - Theological
+      - Liturgical
+      - Devotional
+    ideology:
+      - Philosophical
+      - Propagational
+    person:
+      - Action_Logic
+      - Somatic
+      - Emotional
+    organization:
+      - Strategic
+      - Operational
+      - Cultural
+    state:
+      - Governance
+      - Economic
+      - Social

@@ -11,29 +11,30 @@ from pathlib import Path
 
 repo_root = Path(__file__).resolve().parent.parent.parent
 universe_dir = repo_root / "_UNIVERSE"
-taxonomy_path = repo_root / "_INSTRUMENTS/schemas/taxonomy_v4.yaml"
+taxonomy_path = repo_root / "_INSTRUMENTS/schemas/taxonomy"
 
-with open(taxonomy_path) as f:
-    taxonomy = yaml.safe_load(f)
+# Load stage_codes.yaml for lines_of_development
+with open(taxonomy_path / "stage_codes.yaml") as f:
+    stage_codes_data = yaml.safe_load(f)
 
-lines_config = taxonomy["lines_of_development"]
+lines_config = stage_codes_data["lines_of_development"]
 universal_lines = lines_config["universal"]
 typology_specific_lines = lines_config["typology_specific"]
 
 STAGES_LIST = [
-    "S01_Physical",
-    "S02_Protoplasmic",
-    "S03_Instinctive",
-    "S04_Emotional",
-    "S05a_Symbolic",
-    "S05ap_EarlyRational",
-    "S05b_Pluralistic",
-    "S06a_Teal",
-    "S06b_Turquoise",
-    "S06bp_Extended",
-    "S06bpp_Master",
-    "S07_Harvest",
-    "S08_Planetary"
+    "D01_Physical",
+    "D02_Protoplasmic",
+    "D03_Instinctive",
+    "D04_Emotional",
+    "D05a_Symbolic",
+    "D05ap_EarlyRational",
+    "D05b_Pluralistic",
+    "D06a_Teal",
+    "D06b_Turquoise",
+    "D06bp_Extended",
+    "D06bpp_Master",
+    "D07_Harvest",
+    "D08_Planetary"
 ]
 
 def discover_specific_holons() -> list[Path]:

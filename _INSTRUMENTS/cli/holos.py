@@ -54,6 +54,7 @@ def cmd_create_holon(args):
     repo = find_repo_root()
     type_name = args.type_name
     placement = get_placement(type_name)
+    quadrant = placement.get("quadrant")
 
     # ── Scale-type validation ──
     tc = type_codes()
@@ -78,9 +79,9 @@ def cmd_create_holon(args):
         if placement.get("special") == "theater":
             parent_path = ph.path / "_Theaters"
         else:
-            q = args.in_quadrant or placement.get("dimension")
-            ud = args.under_dir or placement.get("under_dir")
-            parent_path = ph.path / q / "_sub" / ud
+            q = args.in_quadrant or placement.get("quadrant", "LR")
+            ud = args.under_dir or placement.get("under_dir", "Things")
+            parent_path = ph.path / "_sub" / q / ud
     else:
         print(red(f"❌ --parent required for type '{type_name}'")); sys.exit(1)
 
@@ -94,7 +95,7 @@ def cmd_create_holon(args):
         holon_type=type_name, scale_code=args.scale, type_code=args.type,
         dry_run=args.dry_run,
     )
-    holon_id = derive_holon_id(args.scale, args.type, args.slug)
+    holon_id = derive_holon_id(args.scale, args.type, args.slug, quadrant)
 
     if args.dry_run:
         _print_dry_run(ops, repo, args.json)
@@ -155,8 +156,9 @@ def cmd_move(args):
     if placement.get("special") == "theater":
         dest_parent = new_parent.path / "_Theaters"
     else:
-        q, ud = placement.get("dimension", "Exterior"), placement["under_dir"]
-        dest_parent = new_parent.path / q / "_sub" / ud
+        q = placement.get("quadrant", "LR")
+        ud = placement.get("under_dir", "Things")
+        dest_parent = new_parent.path / "_sub" / q / ud
     dest_parent.mkdir(parents=True, exist_ok=True)
     dest = dest_parent / holon.path.name
 
@@ -434,7 +436,9 @@ def cmd_refresh(args):
             if "relations" in m and "vertical" in m["relations"]:
                 m["relations"]["vertical"]["canonical_path"] = compute_canonical_path(h.path)
             if m.get("scale_code") and m.get("type_code") and m.get("slug"):
-                m["holon_id"] = derive_holon_id(m["scale_code"], m["type_code"], m["slug"])
+                from .taxonomy import get_placement
+                p = get_placement(m.get("holon_type", ""))
+                m["holon_id"] = derive_holon_id(m["scale_code"], m["type_code"], m["slug"], p.get("quadrant"))
             write_meta(h.path, m)
             update_stage_heatmaps(h)
             content_parts = []
@@ -466,13 +470,23 @@ def cmd_upgrade(args):
     if not holon:
         print(red(f"❌ Not found: {args.holon_id}")); sys.exit(1)
 
+    fallback_tc = holon.type_code
+    if not fallback_tc and holon.holon_id:
+        parts = holon.holon_id.split(".")
+        if len(parts) >= 3:
+            fallback_tc = parts[2]
+    sc_code = holon.scale_code
+    if not sc_code and holon.holon_id:
+        parts = holon.holon_id.split(".")
+        if len(parts) >= 3:
+            sc_code = parts[1]
     _, ops = sc.scaffold_holon(
         parent_path=holon.path.parent,
         slug=holon.path.name,
         name=holon.name,
         holon_type=holon.holon_type,
-        scale_code=holon.scale_code,
-        type_code=holon.type_code,
+        scale_code=sc_code,
+        type_code=fallback_tc,
         dry_run=True,
     )
     # Only apply ops for paths that don't exist
@@ -492,10 +506,17 @@ def cmd_upgrade(args):
 def cmd_upgrade_all(args):
     total_dirs = total_files = 0
     for h in discover_holons():
+        if h.meta.get("holon_class") == "module":
+            continue
+        tc = h.type_code
+        if not tc and h.holon_id:
+            parts = h.holon_id.split(".")
+            if len(parts) >= 3:
+                tc = parts[2]
         _, ops = sc.scaffold_holon(
             parent_path=h.path.parent, slug=h.path.name, name=h.name,
             holon_type=h.holon_type, scale_code=h.scale_code,
-            type_code=h.type_code, dry_run=True,
+            type_code=tc, dry_run=True,
         )
         missing = [(k, p, c) for k, p, c in ops if not p.exists()]
         if missing and not args.dry_run:

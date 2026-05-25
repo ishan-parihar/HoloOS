@@ -18,7 +18,11 @@ from .paths import (
 from .taxonomy import is_valid_scale, is_valid_type
 
 
-HOLON_ID_PATTERN = re.compile(r"^H\.(S0[1-4]|S05a|S05ap|S05b|S06a|S06b|S06bp|S06bpp|S07|S08)\.(UL|UR|LL|LR)\.[a-z0-9-]+$")
+# S-codes (S00 to S80) for organizational scale classifications
+_S_CODES = r"S\d{2}[a-z]*"
+HOLON_ID_PATTERN = re.compile(
+    rf"^H\.({_S_CODES})\.((UL|UR|LL|LR)|T\d{{2}})\.[a-z0-9-]+$"
+)
 
 
 @dataclass
@@ -49,14 +53,9 @@ class Holon:
         if "type_code" in self.meta:
             return self.meta["type_code"]
         htype = self.holon_type
-        if htype in ["person", "role"]:
-            return "UL"
-        elif htype in ["religion", "ideology", "language", "movement", "identity_group", "concept"]:
-            return "LL"
-        elif htype in ["technology", "document", "legal_document", "thing", "building", "species", "astronomical"]:
-            return "UR"
-        elif htype:
-            return "LR"
+        if htype:
+            from .taxonomy import type_to_code
+            return type_to_code(htype)
         return ""
 
     @property
@@ -100,7 +99,11 @@ def discover_holons(root: Optional[Path] = None) -> Iterator[Holon]:
     for meta_file in root.rglob("_meta.yaml"):
         if any(part in SKIP_DIRS for part in meta_file.parts):
             continue
-        yield Holon(path=meta_file.parent, meta=load_meta(meta_file.parent))
+        meta = load_meta(meta_file.parent)
+        holon_class = meta.get("holon_class", "")
+        if holon_class in ("module", "stage"):
+            continue
+        yield Holon(path=meta_file.parent, meta=meta)
 
 
 def find_holon_by_id(holon_id: str) -> Optional[Holon]:
@@ -110,15 +113,16 @@ def find_holon_by_id(holon_id: str) -> Optional[Holon]:
     return None
 
 
-def derive_holon_id(scale_code: str, type_code: str, slug: str) -> str:
+def derive_holon_id(scale_code: str, type_code: str, slug: str, quadrant: Optional[str] = None) -> str:
     if not is_valid_scale(scale_code):
         raise ValueError(f"Invalid scale_code: {scale_code}")
-    if not is_valid_type(type_code) and type_code not in ["UL", "UR", "LL", "LR"]:
-        raise ValueError(f"Invalid type_code: {type_code}")
+    id_part = quadrant if quadrant else type_code
+    if not is_valid_type(type_code) and id_part not in ["UL", "UR", "LL", "LR"] and not re.match(r"^T\d{2}$", id_part):
+        raise ValueError(f"Invalid type_code/quadrant: {id_part}")
     slug_clean = slug.lower().replace("_", "-").replace(" ", "-")
     if not re.match(r"^[a-z0-9-]+$", slug_clean):
         raise ValueError(f"Invalid slug: {slug}")
-    return f"H.{scale_code}.{type_code}.{slug_clean}"
+    return f"H.{scale_code}.{id_part}.{slug_clean}"
 
 
 def parse_holon_id(holon_id: str) -> dict:

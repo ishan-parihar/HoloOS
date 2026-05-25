@@ -1,0 +1,34 @@
+# ════════════════════════════════════════════════════════════════
+# Scale Codes — Organizational (S00-S80) & Developmental (D01-D08)
+# ════════════════════════════════════════════════════════════════
+# S-codes = organizational/scope scale (v3, used in holon IDs like H.S11.T01.india)
+# D-codes = developmental/depth scale (v4, renamed from S01-S08 to avoid namespace collision)
+#
+# Usage:
+#   - Holon IDs use S-codes: H.{Sxx}.Tyy.{slug}
+#   - Developmental profiling uses D-codes: D01 (Physical) → D08 (Planetary/Transcendent)
+# ════════════════════════════════════════════════════════════════
+
+organizational:
+  S00: { name: Cosmic,               examples: [Universe, Galaxy_Cluster],              color: "#1a1a2e" }
+  S01: { name: Galactic,             examples: [Milky_Way, Andromeda],                  color: "#16213e" }
+  S02: { name: Stellar,              examples: [Sol_System, Alpha_Centauri],             color: "#0f3460" }
+  S03: { name: Planetary,            examples: [Earth, Mars, Moon],                      color: "#533483" }
+  S04: { name: Biospheric,           examples: [Earth_Biosphere, Biome],                 color: "#2d6a4f" }
+  S10: { name: Civilizational_Bloc,  examples: [Sino_Sphere, Anglo_Sphere, Indic_Sphere], color: "#e94560" }
+  S11: { name: Civilization,         examples: [India, USA, China, Russia],               color: "#f5a623" }
+  S12: { name: Trans_National,       examples: [Internet, Global_Capital, Indic_Diaspora], color: "#f5d623" }
+  S13: { name: Inter_Govt_Org,       examples: [UN, WTO, IMF, BRICS],                     color: "#7ed321" }
+  S20: { name: Sub_Civilizational,   examples: [Maharashtra, California, Bavaria],        color: "#417505" }
+  S21: { name: Metropolitan,         examples: [NCR, Greater_Tokyo, Bay_Area],             color: "#50e3c2" }
+  S22: { name: Urban,                examples: [Mumbai, NYC, London],                      color: "#4a90d9" }
+  S23: { name: Communal,             examples: [Neighborhood, Village, Caste_Community],   color: "#8ecae6" }
+  S30: { name: Organizational,       examples: [Tata, RSS, Goldman_Sachs, Vatican],        color: "#9013fe" }
+  S31: { name: Network,              examples: [BlackLivesMatter, MeToo, FOSS_Movement],   color: "#bd10e0" }
+  S32: { name: Family,               examples: [Household, Royal_Lineage],                 color: "#d4145a" }
+  S40: { name: Individual,           examples: [Modi, Trump, Xi_Jinping],                  color: "#d0021b" }
+  S41: { name: Sub_Individual,       examples: [Modi-as-PM, Trump-as-Brand],               color: "#f8e71c" }
+  S50: { name: Artifactual,          examples: [Constitution_of_India, UPI, Gita],         color: "#8b572a" }
+  S60: { name: Phenomenal,           examples: [Climate_Crisis, Theological_Conflict],     color: "#9b9b9b" }
+  S70: { name: Conceptual,           examples: [Hinduism, Marxism, Hindutva],               color: "#4a4a4a" }
+  S80: { name: Linguistic,           examples: [Hindi, Mandarin, English],                  color: "#000000" }

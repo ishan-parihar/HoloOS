@@ -1,0 +1,21 @@
+# ════════════════════════════════════════════════════════════════
+# HoloOS Taxonomy v3.0+v4.0 — Modular Taxonomy Directory
+# ════════════════════════════════════════════════════════════════
+# This directory replaces the monolithic taxonomy.yaml and taxonomy_v4.yaml.
+# Each aspect of the taxonomy lives in its own file for maintainability.
+#
+# ── File Inventory ─────────────────────────────────────────────
+# _index.yaml                This file — meta, purpose, usage
+# scale_codes.yaml           S00-S80 (organizational) + D01-D08 (developmental)
+# type_codes.yaml            T01-T21 holon type taxonomy + valid scales
+# stage_codes.yaml           L1-L8 developmental stages + stage_scale + stage_scale_crosswalk
+# dimensions.yaml            Quadrant definitions (UL/UR/LL/LR) + Interior/Exterior
+# holon_type_placement.yaml  Which quadrant/dimension each type goes in
+# required_anatomy.yaml      Minimum anatomy per holon type
+# default_aspects.yaml       Full quadrant × holon type aspect mapping
+# tetra_scalar.yaml          Quadrant-aware evaluative metrics
+# scale_coupling.yaml        Scale coupling paths + density thresholds
+# ───────────────────────────────────────────────────────────────
+purpose: "Single source of truth for holon classification, placement, and analysis dimensions."
+schema_version: "4.0"
+compatibility: "Merges v3 organizational scale codes (S00-S80) with v4 developmental scale codes (D01-D08)."

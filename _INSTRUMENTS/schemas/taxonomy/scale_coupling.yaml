@@ -1,0 +1,13 @@
+# HoloOS Taxonomy — Scale Coupling & Density Thresholds
+scale_coupling:
+  LL_broadcast: "Collective interior context propagated downward (norms, values, shared meaning from parent to child holons)"
+  LR_receive: "Systems context received upward (structural feedback, resource constraints from children to parent)"
+  ambident_container_id: "Optional reference to the broader container holon that provides the ambient field for this holon's evolutionary trajectory"
+
+density_thresholds:
+  EMPTY:    { min: 0,   max: 0    }
+  SPARSE:   { min: 1,   max: 3    }
+  MINIMAL:  { min: 4,   max: 10   }
+  MODERATE: { min: 11,  max: 30   }
+  ACTIVE:   { min: 31,  max: 100  }
+  DENSE:    { min: 101, max: 9999 }

@@ -10,42 +10,42 @@ holons:
     type: T05
     scale: S10
     type_name: civilization_bloc
-    parent: H.S03.T12.earth
+    parent: H.S03.LR.earth
 
   - slug: sino-sphere
     name: Sino Sphere
     type: T05
     scale: S10
     type_name: civilization_bloc
-    parent: H.S03.T12.earth
+    parent: H.S03.LR.earth
 
   - slug: anglo-sphere
     name: Anglo Sphere
     type: T05
     scale: S10
     type_name: civilization_bloc
-    parent: H.S03.T12.earth
+    parent: H.S03.LR.earth
 
   - slug: islamic-world
     name: Islamic World
     type: T05
     scale: S10
     type_name: civilization_bloc
-    parent: H.S03.T12.earth
+    parent: H.S03.LR.earth
 
   - slug: latin-world
     name: Latin World
     type: T05
     scale: S10
     type_name: civilization_bloc
-    parent: H.S03.T12.earth
+    parent: H.S03.LR.earth
 
   - slug: african-civilizations
     name: African Civilizations
     type: T05
     scale: S10
     type_name: civilization_bloc
-    parent: H.S03.T12.earth
+    parent: H.S03.LR.earth
 
   # ─── Civilizations ────────────────────────────────────────
   - slug: india
@@ -53,7 +53,7 @@ holons:
     type: T01
     scale: S11
     type_name: civilization
-    parent: H.S03.T12.earth
+    parent: H.S03.LR.earth
     stage:
       center_of_gravity: [L5a, L4]
       ascending: [L5b]
@@ -76,7 +76,7 @@ holons:
     type: T01
     scale: S11
     type_name: civilization
-    parent: H.S03.T12.earth
+    parent: H.S03.LR.earth
     stage:
       center_of_gravity: [L5a, L5b]
       ascending: [L6a]
@@ -92,7 +92,7 @@ holons:
     type: T01
     scale: S11
     type_name: civilization
-    parent: H.S03.T12.earth
+    parent: H.S03.LR.earth
     stage:
       center_of_gravity: [L4, L5a]
       shadow:
@@ -105,7 +105,7 @@ holons:
     type: T01
     scale: S11
     type_name: civilization
-    parent: H.S03.T12.earth
+    parent: H.S03.LR.earth
     stage:
       center_of_gravity: [L3, L4]
       shadow:
@@ -118,7 +118,7 @@ holons:
     type: T01
     scale: S11
     type_name: civilization
-    parent: H.S03.T12.earth
+    parent: H.S03.LR.earth
     stage:
       center_of_gravity: [L5b, L6a]
       ascending: [L6a]
@@ -129,28 +129,28 @@ holons:
     type: T01
     scale: S13
     type_name: inter_govt_org
-    parent: H.S03.T12.earth
+    parent: H.S03.LR.earth
 
   - slug: brics
     name: BRICS+
     type: T01
     scale: S13
     type_name: inter_govt_org
-    parent: H.S03.T12.earth
+    parent: H.S03.LR.earth
 
   - slug: wto
     name: World Trade Organization
     type: T01
     scale: S13
     type_name: inter_govt_org
-    parent: H.S03.T12.earth
+    parent: H.S03.LR.earth
 
   - slug: imf
     name: International Monetary Fund
     type: T02
     scale: S13
     type_name: inter_govt_org
-    parent: H.S03.T12.earth
+    parent: H.S03.LR.earth
 
   # ─── Trans-National ───────────────────────────────────────
   - slug: internet
@@ -158,14 +158,14 @@ holons:
     type: T07
     scale: S12
     type_name: trans_national
-    parent: H.S03.T12.earth
+    parent: H.S03.LR.earth
 
   - slug: global-capital
     name: Global Capital
     type: T02
     scale: S12
     type_name: trans_national
-    parent: H.S03.T12.earth
+    parent: H.S03.LR.earth
 
   # ─── World Religions (LL_Culture of Earth) ────────────────
   - slug: hinduism
@@ -173,7 +173,7 @@ holons:
     type: T03
     scale: S70
     type_name: religion
-    parent: H.S03.T12.earth
+    parent: H.S03.LR.earth
     stage:
       center_of_gravity: [L2, L4]
 
@@ -182,7 +182,7 @@ holons:
     type: T03
     scale: S70
     type_name: religion
-    parent: H.S03.T12.earth
+    parent: H.S03.LR.earth
     stage:
       center_of_gravity: [L4]
 
@@ -191,7 +191,7 @@ holons:
     type: T03
     scale: S70
     type_name: religion
-    parent: H.S03.T12.earth
+    parent: H.S03.LR.earth
     stage:
       center_of_gravity: [L4, L5b]
 
@@ -200,7 +200,7 @@ holons:
     type: T03
     scale: S70
     type_name: religion
-    parent: H.S03.T12.earth
+    parent: H.S03.LR.earth
     stage:
       center_of_gravity: [L4, L6b]
 
@@ -209,21 +209,21 @@ holons:
     type: T03
     scale: S70
     type_name: religion
-    parent: H.S03.T12.earth
+    parent: H.S03.LR.earth
 
   - slug: sikhism
     name: Sikhism
     type: T03
     scale: S70
     type_name: religion
-    parent: H.S03.T12.earth
+    parent: H.S03.LR.earth
 
   - slug: confucianism
     name: Confucianism
     type: T03
     scale: S70
     type_name: religion
-    parent: H.S03.T12.earth
+    parent: H.S03.LR.earth
 
   # ─── Global Ideologies ────────────────────────────────────
   - slug: liberalism
@@ -231,21 +231,21 @@ holons:
     type: T04
     scale: S70
     type_name: ideology
-    parent: H.S03.T12.earth
+    parent: H.S03.LR.earth
 
   - slug: marxism
     name: Marxism
     type: T04
     scale: S70
     type_name: ideology
-    parent: H.S03.T12.earth
+    parent: H.S03.LR.earth
 
   - slug: neoliberalism
     name: Neoliberalism
     type: T04
     scale: S70
     type_name: ideology
-    parent: H.S03.T12.earth
+    parent: H.S03.LR.earth
 
   # ─── Earth-Level Theaters ─────────────────────────────────
   - slug: climate-crisis
@@ -253,39 +253,39 @@ holons:
     type: T16
     scale: S60
     type_name: theater
-    parent: H.S03.T12.earth
+    parent: H.S03.LR.earth
 
   - slug: ai-disruption
     name: AI Disruption
     type: T16
     scale: S60
     type_name: theater
-    parent: H.S03.T12.earth
+    parent: H.S03.LR.earth
 
   - slug: demographic-transition
     name: Demographic Transition
     type: T16
     scale: S60
     type_name: theater
-    parent: H.S03.T12.earth
+    parent: H.S03.LR.earth
 
   - slug: gender-dynamics
     name: Gender Dynamics
     type: T16
     scale: S60
     type_name: theater
-    parent: H.S03.T12.earth
+    parent: H.S03.LR.earth
 
   - slug: theological-conflict
     name: Theological Conflict
     type: T16
     scale: S60
     type_name: theater
-    parent: H.S03.T12.earth
+    parent: H.S03.LR.earth
 
   - slug: institutional-decay
     name: Institutional Decay
     type: T16
     scale: S60
     type_name: theater
-    parent: H.S03.T12.earth
+    parent: H.S03.LR.earth

@@ -17,21 +17,8 @@ QUADRANT_NAMES = ["UL", "UR", "LL", "LR"]
 # ─── Dimension names (v4.0 — Interior/Exterior grouping) ──────
 DIMENSION_NAMES = ["Interior", "Exterior"]
 
-# Map each quadrant to its dimension
-# UL + LL = Interior (subjective + intersubjective)
-# UR + LR = Exterior (objective + interobjective)
-QUADRANT_TO_DIMENSION = {
-    "UL": "Interior",
-    "LL": "Interior",
-    "UR": "Exterior",
-    "LR": "Exterior",
-}
-
-# Reverse: which quadrants belong to each dimension
-DIMENSION_QUADRANTS = {
-    "Interior": ["UL", "LL"],
-    "Exterior": ["UR", "LR"],
-}
+QUADRANT_TO_DIMENSION = {"UL": "Interior", "LL": "Interior", "UR": "Exterior", "LR": "Exterior"}
+DIMENSION_QUADRANTS = {"Interior": ["UL", "LL"], "Exterior": ["UR", "LR"]}
 
 # Quadrant relational subdirs (no _super — parent IS ..)
 QUADRANT_SUBDIRS = ["_focal", "_sub"]
@@ -62,6 +49,7 @@ SKIP_DIRS = {
     ".git", ".mempalace-venv", ".memsearch", ".sisyphus", ".contexty",
     ".hive", "graphify-out", "99_ARCHIVE", "hooks", "__pycache__",
     "node_modules", ".cache", "_MIGRATION_STAGING", "_DRY_RUN_AUDIT",
+    "_Lines", "_Stages",
 }
 
 

@@ -19,48 +19,10 @@ import networkx as nx
 
 from .holon import discover_holons
 from .paths import find_repo_root
+from .taxonomy import stage_color_palette, scale_color_palette
 
-# ── Stage color palette (systems-theory standard) ──────────────
-# Maps developmental stages L1-L8 to standard systems-theory colors.
-STAGE_COLORS: dict[str, str] = {
-    "L1": "#8B4513",    # Beige / Archaic
-    "L2": "#800080",    # Purple / Magenta — Magic
-    "L3": "#FF0000",    # Red — Power
-    "L4": "#0000FF",    # Blue — Amber / Mythic-Membership
-    "L5a": "#FF8C00",   # Orange — Rational (Inflowing)
-    "L5b": "#228B22",   # Green — Pluralistic (Outflowing)
-    "L6a": "#008080",   # Teal — Integral (Gateway Open)
-    "L6b": "#40E0D0",   # Turquoise — Super-Integral (Adept)
-    "L7": "#8B00FF",    # Violet — Harvest
-    "L8": "#FFD700",    # Gold — 4D Unity (Post-Harvest)
-}
-
-# ── Scale color palette (fallback when stage is unavailable) ───
-SCALE_COLORS: dict[str, str] = {
-    "S00": "#1a1a2e",
-    "S01": "#16213e",
-    "S02": "#0f3460",
-    "S03": "#533483",
-    "S04": "#2d6a4f",
-    "S10": "#e94560",
-    "S11": "#f5a623",
-    "S12": "#f5d623",
-    "S13": "#7ed321",
-    "S20": "#417505",
-    "S21": "#50e3c2",
-    "S22": "#4a90d9",
-    "S23": "#8ecae6",
-    "S30": "#9013fe",
-    "S31": "#bd10e0",
-    "S32": "#d4145a",
-    "S40": "#d0021b",
-    "S41": "#f8e71c",
-    "S50": "#8b572a",
-    "S60": "#9b9b9b",
-    "S70": "#4a4a4a",
-    "S80": "#000000",
-}
-
+STAGE_COLORS: dict[str, str] = stage_color_palette()
+SCALE_COLORS: dict[str, str] = scale_color_palette()
 DEFAULT_NODE_COLOR: str = "#999999"
 
 

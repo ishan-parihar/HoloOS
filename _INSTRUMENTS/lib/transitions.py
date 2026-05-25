@@ -12,13 +12,15 @@ from typing import Any, Dict, List, Tuple
 # ─── Known dotted keys that the engine can handle ──────────────
 TRANSITIONABLE_KEYS = frozenset([
     "contact_boundary.distortion_mode",
+    "shadows.submergent_structural_fractures",
+    "shadows.emergent_potential_horizon",
 ])
 
 
 def execute_state_transition(
     meta: dict,
     key: str,
-    value: str,
+    value: Any,
 ) -> Tuple[Dict[str, Any], List[str]]:
     """Transition a metadata field and cascade co-dependent corrections.
 
@@ -66,6 +68,10 @@ def execute_state_transition(
 
     if key == "contact_boundary.distortion_mode":
         _transition_distortion_mode(updated, value, logs)
+    elif key == "shadows.submergent_structural_fractures":
+        _transition_submergent_structural_fractures(updated, value, logs)
+    elif key == "shadows.emergent_potential_horizon":
+        _transition_emergent_potential_horizon(updated, value, logs)
 
     return updated, logs
 
@@ -133,4 +139,67 @@ def _apply_dissolution_correction(
         logs.append(
             "Auto-corrected drives.primary_vector → 'erratic' "
             "(Dissolution Rule: boundary confluence)."
+        )
+
+
+def _transition_submergent_structural_fractures(
+    updated: Dict[str, Any],
+    value: Any,
+    logs: List[str],
+) -> None:
+    shadows = updated.setdefault("drives_and_shadows", {}).setdefault("shadows", {})
+    old_value = shadows.get("submergent_structural_fractures", [])
+    shadows["submergent_structural_fractures"] = value
+    logs.append(
+        f"shadows.submergent_structural_fractures: {old_value!r} → {value!r}"
+    )
+    if isinstance(value, list) and len(value) > 0:
+        _apply_drainage_correction(updated, logs)
+
+
+def _transition_emergent_potential_horizon(
+    updated: Dict[str, Any],
+    value: Any,
+    logs: List[str],
+) -> None:
+    shadows = updated.setdefault("drives_and_shadows", {}).setdefault("shadows", {})
+    old_value = shadows.get("emergent_potential_horizon", [])
+    shadows["emergent_potential_horizon"] = value
+    logs.append(
+        f"shadows.emergent_potential_horizon: {old_value!r} → {value!r}"
+    )
+    if isinstance(value, list):
+        active_mechanisms = ["rationalization", "isolation", "desacralizing", "substitution"]
+        has_active_resistance = any(
+            isinstance(item, dict) and item.get("resistance_mechanism") in active_mechanisms
+            for item in value
+        )
+        if has_active_resistance:
+            _apply_stalling_correction(updated, logs)
+
+
+def _apply_drainage_correction(updated: Dict[str, Any], logs: List[str]) -> None:
+    drives = updated.setdefault("drives_and_shadows", {}).setdefault("drives", {})
+    momentum = drives.get("momentum")
+    if momentum not in ["low", "stagnant"]:
+        drives["momentum"] = "low"
+        logs.append(
+            "Auto-corrected drives.momentum → 'low' "
+            "(Drainage Rule: submergent fractures present)."
+        )
+
+
+def _apply_stalling_correction(updated: Dict[str, Any], logs: List[str]) -> None:
+    drives = updated.setdefault("drives_and_shadows", {}).setdefault("drives", {})
+    if drives.get("eros_agape_balance") == "ascending_dominant":
+        drives["eros_agape_balance"] = "balanced"
+        logs.append(
+            "Auto-corrected drives.eros_agape_balance → 'balanced' "
+            "(Stalling Rule: active emergent resistance)."
+        )
+    if drives.get("primary_vector") == "eros":
+        drives["primary_vector"] = "balanced"
+        logs.append(
+            "Auto-corrected drives.primary_vector → 'balanced' "
+            "(Stalling Rule: active emergent resistance)."
         )

@@ -1,0 +1,27 @@
+# ════════════════════════════════════════════════════════════════
+# Type Codes — T01-T21 Holon Type Taxonomy (v3 + v4 merged)
+# ════════════════════════════════════════════════════════════════
+# T-codes identify the kind of holon. Used in holon IDs: H.{Sxx}.Tyy.{slug}
+# valid_scales from v3 define which organizational scales each type may occupy.
+type_codes:
+  T01: { name: Polity,                   description: Governance entity,              valid_scales: [S11, S13, S20, S30] }
+  T02: { name: Economy,                  description: Economic entity,                valid_scales: [S11, S12, S13, S30] }
+  T03: { name: Religion,                 description: Religious/spiritual tradition,  valid_scales: [S30, S70] }
+  T04: { name: Ideology,                 description: Secular worldview/doctrine,     valid_scales: [S30, S70] }
+  T05: { name: Culture_Aesthetic,        description: Cultural-aesthetic formation,   valid_scales: [S10, S70] }
+  T06: { name: Knowledge_Epistemic,      description: Epistemic/scientific entity,    valid_scales: [S30, S50, S70] }
+  T07: { name: Technology,               description: Technical system,               valid_scales: [S30, S50] }
+  T08: { name: Legal_Juridical,          description: Juridical structure,            valid_scales: [S50] }
+  T09: { name: Environmental_Ecological, description: Ecological entity,              valid_scales: [S03, S04] }
+  T10: { name: Demographic,              description: Population grouping,            valid_scales: [S10, S11, S20, S23] }
+  T11: { name: Military_Coercive,        description: Coercive force,                 valid_scales: [S11, S20, S30] }
+  T12: { name: Place_Geographic,         description: Geographic entity,              valid_scales: [S03, S20, S21, S22, S23] }
+  T13: { name: Person,                   description: Individual human,               valid_scales: [S40, S41] }
+  T14: { name: Document,                 description: Textual artifact,               valid_scales: [S50] }
+  T15: { name: Movement,                 description: Social movement,                valid_scales: [S31, S70] }
+  T16: { name: Crisis_Theater,           description: Theater/disruption pattern,     valid_scales: [S60] }
+  T17: { name: Network_Relational,       description: Relational network,             valid_scales: [S31] }
+  T18: { name: Language,                 description: Linguistic system,              valid_scales: [S80] }
+  T19: { name: Identity_Group,           description: Group identity,                 valid_scales: [S10, S23, S70] }
+  T20: { name: Astronomical,             description: Cosmic body/system,             valid_scales: [S00, S01, S02] }
+  T21: { name: Biological_Species,       description: Biological taxon,              valid_scales: [S04] }
