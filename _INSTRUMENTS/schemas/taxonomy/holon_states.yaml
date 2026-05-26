@@ -1,0 +1,66 @@
+# Holon States — HoloOS v5 (Pillar 2)
+# Two cycle axes: lesser_cycle (metabolic) + greater_cycle (evolutionary).
+# Phase IDs and transition rules — authoritative for lib/state_machine.py.
+
+holon_states:
+
+  lesser_cycle:
+    label: "Lesser Cycle (Metabolic / Daily)"
+    description: "The micro-rhythm of a holon's contact-boundary metabolism."
+    phases:
+      - id: dormant
+        label: "Dormant — between cycles, no active processing"
+      - id: ingesting
+        label: "Ingesting — taking in new catalyst"
+      - id: processing-skewed
+        label: "Processing-Skewed — distortion-mode active, integration partial"
+      - id: processing-integrated
+        label: "Processing-Integrated — catalyst integrated coherently"
+      - id: integrating
+        label: "Integrating — synthesizing the cycle's lesson"
+      - id: quiescent
+        label: "Quiescent — held lesson, awaiting next stimulus"
+    transitions:
+      dormant: [ingesting]
+      ingesting: [processing-skewed, processing-integrated]
+      processing-skewed: [processing-integrated, integrating, dormant]
+      processing-integrated: [integrating]
+      integrating: [quiescent, dormant]
+      quiescent: [dormant, ingesting]
+
+  greater_cycle:
+    label: "Greater Cycle (Evolutionary / Developmental)"
+    description: "The macro-arc of a holon's development through significance, transformation, and choice."
+    phases:
+      - id: significator-forming
+        label: "Significator-Forming — the identity-frame is taking shape"
+      - id: significator-stable
+        label: "Significator-Stable — identity coherent and acting from itself"
+      - id: transformation-pre-crucible
+        label: "Pre-Crucible — pressure mounting, transformation imminent"
+      - id: transformation-crucible
+        label: "Crucible — active deconstruction/reconstruction in progress"
+        preconditions:
+          crucible_intensity: [moderate, acute]
+      - id: transformation-reintegration
+        label: "Reintegration — emerging from crucible with new structure"
+      - id: great-way-aligned
+        label: "Great Way Aligned — momentum coherent with telos"
+      - id: great-way-friction
+        label: "Great Way Friction — momentum diverges from telos"
+      - id: choice-polarizing
+        label: "Choice Polarizing — crystallization toward orientation"
+      - id: choice-locked
+        label: "Choice Locked — polarity stabilized"
+        preconditions:
+          crystallization_ratio_min: 0.7
+    transitions:
+      significator-forming: [significator-stable, significator-forming]
+      significator-stable: [transformation-pre-crucible, great-way-aligned]
+      transformation-pre-crucible: [transformation-crucible, significator-stable]
+      transformation-crucible: [transformation-reintegration]
+      transformation-reintegration: [significator-stable, great-way-aligned]
+      great-way-aligned: [great-way-friction, choice-polarizing]
+      great-way-friction: [transformation-pre-crucible, great-way-aligned]
+      choice-polarizing: [choice-locked, great-way-friction]
+      choice-locked: [great-way-aligned]

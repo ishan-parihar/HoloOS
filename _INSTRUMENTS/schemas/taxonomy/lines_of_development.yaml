@@ -1,0 +1,143 @@
+# Lines of Development — HoloOS v5
+# Expanded registry separating universal, domain, and custom lines.
+# The "axis" each line uses for stage-mapping comes from developmental_axes.yaml.
+
+lines_of_development:
+
+  # ── Universal (applies to every holon class) ──────────────────────────────
+  universal:
+    - name: Cognitive
+      label: "Cognitive / Intelligence"
+      axis: spiral_dynamics
+      description: "How the holon processes and integrates information."
+
+    - name: Moral
+      label: "Moral / Ethical"
+      axis: spiral_dynamics
+      description: "How the holon relates to value and harm."
+
+    - name: Relational
+      label: "Relational / Interpersonal"
+      axis: spiral_dynamics
+      description: "How the holon forms, maintains, and dissolves bonds."
+
+    - name: Technological
+      label: "Technological / Instrumental"
+      axis: evolutionary_complexity
+      description: "How the holon transforms material reality through tools."
+
+  # ── Civilization / State ──────────────────────────────────────────────────
+  civilization:
+    - name: Economic
+      label: "Economic / Material Production"
+      axis: spiral_dynamics
+      description: "How wealth is generated, distributed, and structured."
+
+    - name: Governance
+      label: "Governance / Political Order"
+      axis: spiral_dynamics
+      description: "How collective decisions are made and enforced."
+
+    - name: Infrastructural
+      label: "Infrastructural / Built Environment"
+      axis: evolutionary_complexity
+      description: "Physical and digital substrates the holon runs on."
+
+    - name: Moral_Cultural
+      label: "Moral-Cultural / Collective Values"
+      axis: spiral_dynamics
+      description: "The shared value system broadcast by this holon."
+
+  # ── Religion / Spiritual Tradition ───────────────────────────────────────
+  religion:
+    - name: Theological
+      label: "Theological / Doctrinal"
+      axis: spiral_dynamics
+      description: "The explicit belief system and its inner coherence."
+
+    - name: Liturgical
+      label: "Liturgical / Ritual"
+      axis: contemplative_depth
+      description: "The ritual enactment of the sacred."
+
+    - name: Devotional
+      label: "Devotional / Experiential"
+      axis: contemplative_depth
+      description: "The direct subjective encounter with the sacred."
+
+  # ── Ideology / Movement ──────────────────────────────────────────────────
+  ideology:
+    - name: Philosophical
+      label: "Philosophical / Theoretical"
+      axis: spiral_dynamics
+      description: "The conceptual architecture of the ideology."
+
+    - name: Propagational
+      label: "Propagational / Memetic"
+      axis: spiral_dynamics
+      description: "How the ideology spreads and reproduces itself."
+
+  # ── Person ────────────────────────────────────────────────────────────────
+  person:
+    - name: Action_Logic
+      label: "Action Logic / Leadership"
+      axis: spiral_dynamics
+      description: "Loevinger-Torbert developmental action-logics."
+
+    - name: Somatic
+      label: "Somatic / Body Intelligence"
+      axis: spiral_dynamics
+      description: "Embodied awareness and nervous-system integration."
+
+    - name: Emotional
+      label: "Emotional / Affective"
+      axis: spiral_dynamics
+      description: "Emotional granularity, regulation, and expression."
+
+  # ── Organization ─────────────────────────────────────────────────────────
+  organization:
+    - name: Strategic
+      label: "Strategic / Mission"
+      axis: institutional_maturity
+      description: "How the organization senses and adapts to its environment."
+
+    - name: Operational
+      label: "Operational / Execution"
+      axis: institutional_maturity
+      description: "How effectively the organization converts intention to output."
+
+    - name: Cultural
+      label: "Cultural / Internal Values"
+      axis: spiral_dynamics
+      description: "The shared meaning-making structures inside the org."
+
+  # ── Science / Discipline ─────────────────────────────────────────────────
+  discipline:
+    - name: Paradigmatic
+      label: "Paradigmatic / Knowledge Structure"
+      axis: scientific_paradigm
+      description: "Where the field sits in Kuhn's paradigm cycle."
+
+    - name: Methodological
+      label: "Methodological / Research Practice"
+      axis: scientific_paradigm
+      description: "Formalization of inquiry methods."
+
+  # ── Mathematics ──────────────────────────────────────────────────────────
+  mathematics:
+    - name: Formalization
+      label: "Formalization Depth"
+      axis: mathematical_paradigm
+      description: "How deeply a mathematical domain has been axiomatized/formalized."
+
+  # ── Arts ─────────────────────────────────────────────────────────────────
+  arts:
+    - name: Stylistic
+      label: "Stylistic / Movement Lifecycle"
+      axis: artistic_movement
+      description: "Where a work, genre, or medium sits in its lifecycle."
+
+    - name: Cultural_Resonance
+      label: "Cultural Resonance"
+      axis: spiral_dynamics
+      description: "Which altitude of consciousness the work primarily addresses."

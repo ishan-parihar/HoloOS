@@ -1,0 +1,128 @@
+# Motif Seed Library — HoloOS v5
+# 11 trans-domain archetypal patterns to seed _UNIVERSE/_Motifs/
+# Each motif becomes a first-class holon with its own UL/UR/LL/LR analysis
+# plus a _Instances/ directory aggregating bridging holons.
+
+motif_seed_library:
+
+  emptiness-as-generative-ground:
+    label: "Emptiness as Generative Ground"
+    description: "The paradox that absence/void is the source of form."
+    domains: [philosophy, physics, mathematics, art, mysticism]
+    exemplars:
+      - "śūnyatā (Buddhist emptiness)"
+      - "quantum vacuum"
+      - "the empty set ∅"
+      - "the blank canvas"
+      - "apophatic via negativa"
+    holon_type_target: cross_domain_pattern
+
+  autocatalytic-loop:
+    label: "Autocatalytic Loop"
+    description: "A process whose products catalyze its own perpetuation."
+    domains: [biology, economics, mythology, linguistics, AI]
+    exemplars:
+      - "Krebs cycle"
+      - "market self-reinforcement / network effects"
+      - "mythopoeic feedback"
+      - "language acquisition bootstrapping"
+    holon_type_target: cross_domain_pattern
+
+  dialectical-synthesis:
+    label: "Dialectical Synthesis"
+    description: "Two opposed forces resolved by a third that includes and transcends both."
+    domains: [philosophy, sociology, psychology, chemistry]
+    exemplars:
+      - "Hegelian thesis–antithesis–synthesis"
+      - "Marxist materialist dialectic"
+      - "Jungian individuation"
+      - "organic chemistry reaction pathways"
+    holon_type_target: cross_domain_pattern
+
+  complementarity-pair:
+    label: "Complementarity Pair"
+    description: "Two mutually constitutive aspects neither reducible to the other."
+    domains: [physics, philosophy, psychology, theology]
+    exemplars:
+      - "wave–particle duality"
+      - "yin–yang"
+      - "eros–agape"
+      - "agency–communion"
+      - "individuation–communion"
+    holon_type_target: cross_domain_pattern
+
+  fractal-recursion:
+    label: "Fractal Recursion"
+    description: "Same structural pattern at every scale."
+    domains: [mathematics, biology, ecology, AQAL]
+    exemplars:
+      - "Mandelbrot set"
+      - "lung bronchial branching"
+      - "ecological trophic hierarchies"
+      - "AQAL nested quadrants"
+    holon_type_target: cross_domain_pattern
+
+  attractor-basin:
+    label: "Attractor Basin"
+    description: "A stable region in state-space that 'pulls' trajectories toward it."
+    domains: [dynamical_systems, ecology, psychology, history]
+    exemplars:
+      - "Lorenz attractor"
+      - "ecological stable states"
+      - "character formation / personality"
+      - "civilizational trajectories"
+    holon_type_target: cross_domain_pattern
+
+  heros-journey:
+    label: "Hero's Journey"
+    description: "Departure → trials → transformation → return-with-boon."
+    domains: [mythology, science, business, religion, psychology]
+    exemplars:
+      - "Campbell monomyth"
+      - "scientific discovery arc"
+      - "R&D project lifecycle"
+      - "conversion narratives"
+    holon_type_target: cross_domain_pattern
+
+  edge-of-chaos-emergence:
+    label: "Edge-of-Chaos Emergence"
+    description: "Novelty arises at the boundary between order and chaos."
+    domains: [cellular_automata, evolution, neuroscience, creativity]
+    exemplars:
+      - "Wolfram class-IV automata"
+      - "Cambrian explosion"
+      - "critical brain dynamics"
+      - "creative breakthroughs"
+    holon_type_target: cross_domain_pattern
+
+  figure-ground-dynamics:
+    label: "Figure–Ground Dynamics"
+    description: "What is foregrounded and what recedes shapes meaning."
+    domains: [perception, attention, science, politics]
+    exemplars:
+      - "Gestalt figure–ground reversal"
+      - "selective attention"
+      - "paradigm choice (Kuhn)"
+      - "political framing"
+    holon_type_target: cross_domain_pattern
+
+  transcend-and-include:
+    label: "Transcend and Include"
+    description: "Higher-order structures embed lower-order ones without negating them."
+    domains: [evolution, mathematics, development, AQAL]
+    exemplars:
+      - "Wilberian holarchic emergence"
+      - "organic evolution (cells include molecules)"
+      - "mathematical generalization (groups include semigroups)"
+    holon_type_target: cross_domain_pattern
+
+  veil-and-revelation:
+    label: "Veil and Revelation"
+    description: "Truth concealed/revealed through structured disclosure."
+    domains: [mysticism, science, narrative, cryptography]
+    exemplars:
+      - "kataphatic/apophatic theology"
+      - "scientific paradigm reveal"
+      - "narrative climax and recognition"
+      - "encryption/decryption"
+    holon_type_target: cross_domain_pattern
