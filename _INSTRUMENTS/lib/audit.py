@@ -18,9 +18,14 @@ def _count_content_files(directory: Path) -> int:
     for p in directory.rglob("*"):
         if not p.is_file():
             continue
-        parts = p.parts
+        # Use path relative to scan root so parent routing dirs (e.g. LR/_sub/)
+        # don't cause every file in the tree to be skipped by the _sub check.
+        try:
+            rel_parts = p.relative_to(directory).parts
+        except ValueError:
+            rel_parts = p.parts
         # Skip sub-holons, evidence, theaters, and prompts
-        if any(part in SKIP_DIRS or part in ["_sub", "_Evidence", "_Theaters", "_synthesis_prompts"] for part in parts):
+        if any(part in SKIP_DIRS or part in ["_sub", "_Evidence", "_Theaters", "_synthesis_prompts"] for part in rel_parts):
             continue
         if p.name.startswith("."):
             continue
@@ -62,14 +67,28 @@ def audit_holon(holon: Holon) -> dict:
     is_specific = holon.meta.get("holon_class") == "specific"
 
     if is_specific:
-        # Dimension counts — Interior and Exterior
-        for d in ["Interior", "Exterior"]:
-            dpath = holon.path / d
-            count = _count_content_files(dpath) if dpath.exists() else 0
+        # Dimension counts — Interior (UL+LL) and Exterior (UR+LR)
+        # v4 layout: _focal/<Q>/  (canonical)
+        # v3 layout: <Q>/ at holon root (legacy, still present on un-migrated holons)
+        dimension_quadrants = {
+            "Interior": ["UL", "LL"],
+            "Exterior": ["UR", "LR"],
+        }
+        for d, quadrants in dimension_quadrants.items():
+            count = 0
             sub_count = 0
-            sub_dir = dpath / "_sub"
-            if sub_dir.exists():
-                sub_count = sum(1 for x in sub_dir.iterdir() if x.is_dir())
+            for q in quadrants:
+                # Prefer v4 _focal/<Q>; fall back to v3 bare <Q>/
+                v4_path = holon.path / "_focal" / q
+                v3_path = holon.path / q
+                qpath = v4_path if v4_path.exists() else v3_path
+                count += _count_content_files(qpath)
+                # Count sub-holons from _sub/<Q>/ (v4) or <Q>/_sub/ (v3)
+                v4_sub = holon.path / "_sub" / q
+                v3_sub = qpath / "_sub"
+                for sub_dir in [v4_sub, v3_sub]:
+                    if sub_dir.exists():
+                        sub_count += sum(1 for x in sub_dir.iterdir() if x.is_dir())
             result["dimensions"][d] = {
                 "files": count,
                 "sub_holons": sub_count,
