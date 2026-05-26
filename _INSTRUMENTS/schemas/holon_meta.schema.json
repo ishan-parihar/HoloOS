@@ -8,26 +8,70 @@
     "holon_id": {
       "type": "string",
       "pattern": "^H\\.S\\d{2}[a-z]*\\.(?:(?:UL|UR|LL|LR|Interior|Exterior)|T\\d{2})\\.[a-z0-9-]+$",
-      "description": "Self-derivatory ID: H.{scale}.{dimension}.{slug} — accepts v3 quadrants (UL/UR/LL/LR), v4 dimensions (Interior/Exterior), or type codes (T##)"
+      "description": "Self-derivatory ID: H.{scale}.{dimension}.{slug} \u2014 accepts v3 quadrants (UL/UR/LL/LR), v4 dimensions (Interior/Exterior), or type codes (T##)"
     },
-    "slug": { "type": "string", "pattern": "^[a-z0-9-]+$" },
-    "name": { "type": "string", "minLength": 1 },
-    "aliases": { "type": "array", "items": { "type": "string" } },
+    "slug": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 1
+    },
+    "aliases": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      }
+    },
     "holon_type": {
       "type": "string",
       "enum": [
-        "universe", "galaxy_cluster", "galaxy", "stellar_system", "planet",
-        "biosphere", "biome", "civilization_bloc", "civilization",
-        "trans_national", "inter_govt_org", "state", "metropolitan",
-        "city", "village", "neighborhood", "organization", "network",
-        "family", "person", "role", "document", "technology", "building",
-        "religion", "ideology", "language", "movement", "identity_group",
-        "theater", "concept", "astronomical", "species", "thing", "legal_document"
+        "universe",
+        "galaxy_cluster",
+        "galaxy",
+        "stellar_system",
+        "planet",
+        "biosphere",
+        "biome",
+        "civilization_bloc",
+        "civilization",
+        "trans_national",
+        "inter_govt_org",
+        "state",
+        "metropolitan",
+        "city",
+        "village",
+        "neighborhood",
+        "organization",
+        "network",
+        "family",
+        "person",
+        "role",
+        "document",
+        "technology",
+        "building",
+        "religion",
+        "ideology",
+        "language",
+        "movement",
+        "identity_group",
+        "theater",
+        "concept",
+        "astronomical",
+        "species",
+        "thing",
+        "legal_document"
       ]
     },
     "holon_class": {
       "type": "string",
-      "enum": ["general", "specific", "stage", "module"]
+      "enum": [
+        "general",
+        "specific",
+        "stage",
+        "module"
+      ]
     },
     "stage_of_complexity": {
       "type": "string",
@@ -51,20 +95,49 @@
     },
     "relations": {
       "type": "object",
-      "required": ["vertical"],
+      "required": [
+        "vertical"
+      ],
       "properties": {
         "vertical": {
           "type": "object",
-          "required": ["superstrate", "general_parent", "substrates"],
+          "required": [
+            "superstrate",
+            "general_parent",
+            "substrates"
+          ],
           "properties": {
-            "superstrate": { "type": ["string", "null"] },
-            "general_parent": { "type": ["string", "null"] },
+            "superstrate": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "general_parent": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
             "substrates": {
               "type": "object",
-              "required": ["interior", "exterior"],
+              "required": [
+                "interior",
+                "exterior"
+              ],
               "properties": {
-                "interior": { "type": "array", "items": { "type": "string" } },
-                "exterior": { "type": "array", "items": { "type": "string" } }
+                "interior": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "exterior": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
               }
             }
           }
@@ -72,9 +145,24 @@
         "semantic": {
           "type": "object",
           "properties": {
-            "related": { "type": "array", "items": { "type": "string" } },
-            "influences": { "type": "array", "items": { "type": "string" } },
-            "influenced_by": { "type": "array", "items": { "type": "string" } }
+            "related": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "influences": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "influenced_by": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
           }
         }
       }
@@ -82,22 +170,86 @@
     "metabolic_dynamics": {
       "type": "object",
       "properties": {
-        "conscious_will_matrix": { "type": "string", "enum": ["conditioned", "hijacked", "clarified", "undetermined"] },
-        "latent_emergent_potential": { "type": "string", "enum": ["blocked", "partial", "open", "undetermined"] },
+        "conscious_will_matrix": {
+          "type": "string",
+          "enum": [
+            "conditioned",
+            "hijacked",
+            "clarified",
+            "undetermined"
+          ]
+        },
+        "latent_emergent_potential": {
+          "type": "string",
+          "enum": [
+            "blocked",
+            "partial",
+            "open",
+            "undetermined"
+          ]
+        },
         "environmental_inputs": {
           "type": "object",
           "properties": {
-            "catalyst_ingestion_rate": { "type": "string", "enum": ["stagnant", "low", "optimal", "excessive", "undetermined"] },
-            "processing_quality": { "type": "string", "enum": ["skewed", "partial", "integrated", "undetermined"] },
-            "integration_trajectory": { "type": "string", "enum": ["heal_evolve", "evolve_heal", "arrested", "regressing", "undetermined"] }
+            "catalyst_ingestion_rate": {
+              "type": "string",
+              "enum": [
+                "stagnant",
+                "low",
+                "optimal",
+                "excessive",
+                "undetermined"
+              ]
+            },
+            "processing_quality": {
+              "type": "string",
+              "enum": [
+                "skewed",
+                "partial",
+                "integrated",
+                "undetermined"
+              ]
+            },
+            "integration_trajectory": {
+              "type": "string",
+              "enum": [
+                "heal_evolve",
+                "evolve_heal",
+                "arrested",
+                "regressing",
+                "undetermined"
+              ]
+            }
           }
         },
         "contact_boundary": {
           "type": "object",
           "properties": {
-            "permeability_state": { "type": "string", "enum": ["permeable", "rigid", "collapsed", "distorted", "healthy", "undetermined"] },
-            "distortion_mode": { "type": "string", "enum": ["confluence", "isolation", "retroflection", "projection", "none", "undetermined"] },
-            "dominant_unfinished_business": { "type": "string" }
+            "permeability_state": {
+              "type": "string",
+              "enum": [
+                "permeable",
+                "rigid",
+                "collapsed",
+                "distorted",
+                "healthy",
+                "undetermined"
+              ]
+            },
+            "distortion_mode": {
+              "type": "string",
+              "enum": [
+                "confluence",
+                "isolation",
+                "retroflection",
+                "projection",
+                "none",
+                "undetermined"
+              ]
+            },
+            "dominant_unfinished_business": {
+              "type": "string"
+            }
           }
         }
       }
@@ -108,35 +260,94 @@
         "persistent_self_pattern": {
           "type": "object",
           "properties": {
-            "description": { "type": "string" },
-            "crystallization_degree": { "type": "string", "enum": ["low", "medium", "high", "undetermined"] }
+            "description": {
+              "type": "string"
+            },
+            "crystallization_degree": {
+              "type": "string",
+              "enum": [
+                "low",
+                "medium",
+                "high",
+                "undetermined"
+              ]
+            }
           }
         },
         "structural_frame_change_status": {
           "type": "object",
           "properties": {
-            "transition_state": { "type": "string", "enum": ["stable", "disequilibrium", "phase_transition", "reintegration", "undetermined"] },
-            "crucible_intensity": { "type": "string", "enum": ["low", "moderate", "acute", "undetermined"] }
+            "transition_state": {
+              "type": "string",
+              "enum": [
+                "stable",
+                "disequilibrium",
+                "phase_transition",
+                "reintegration",
+                "undetermined"
+              ]
+            },
+            "crucible_intensity": {
+              "type": "string",
+              "enum": [
+                "low",
+                "moderate",
+                "acute",
+                "undetermined"
+              ]
+            }
           }
         },
         "macro_environmental_container": {
           "type": "object",
           "properties": {
-            "parent_holon_id": { "type": ["string", "null"] },
+            "parent_holon_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
             "pestle_alignment": {
               "type": "object",
               "properties": {
-                "political": { "type": "string" },
-                "economic": { "type": "string" },
-                "social": { "type": "string" },
-                "technological": { "type": "string" },
-                "legal": { "type": "string" },
-                "environmental": { "type": "string" }
+                "political": {
+                  "type": "string"
+                },
+                "economic": {
+                  "type": "string"
+                },
+                "social": {
+                  "type": "string"
+                },
+                "technological": {
+                  "type": "string"
+                },
+                "legal": {
+                  "type": "string"
+                },
+                "environmental": {
+                  "type": "string"
+                }
               }
             },
-            "ambient_container_id": { "type": ["string", "null"] },
-            "LL_broadcast": { "type": ["string", "null"] },
-            "LR_receive": { "type": ["string", "null"] }
+            "ambient_container_id": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "LL_broadcast": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "LR_receive": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
           }
         },
         "teleological_polarity": {
@@ -144,12 +355,30 @@
           "properties": {
             "dominant_orientation": {
               "type": "string",
-              "enum": ["cooperative_integration", "extractive_separation", "balanced", "undetermined"]
+              "enum": [
+                "cooperative_integration",
+                "extractive_separation",
+                "balanced",
+                "undetermined"
+              ]
             },
-            "crystallization_ratio": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+            "crystallization_ratio": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0
+            }
           }
         },
-        "epistemological_veil_status": { "type": "string", "enum": ["heavy", "thinning", "translucent", "lifted", "undetermined"] }
+        "epistemological_veil_status": {
+          "type": "string",
+          "enum": [
+            "heavy",
+            "thinning",
+            "translucent",
+            "lifted",
+            "undetermined"
+          ]
+        }
       }
     },
     "drives_and_shadows": {
@@ -160,19 +389,59 @@
           "properties": {
             "primary_vector": {
               "type": "string",
-              "enum": ["eros", "agape", "agency", "communion", "balanced", "undetermined"]
+              "enum": [
+                "eros",
+                "agape",
+                "agency",
+                "communion",
+                "balanced",
+                "undetermined"
+              ]
             },
-            "momentum": { "type": "string", "enum": ["stagnant", "low", "moderate", "high", "undetermined"] },
-            "inertia": { "type": "string", "enum": ["low", "moderate", "high", "extreme", "undetermined"] },
+            "momentum": {
+              "type": "string",
+              "enum": [
+                "stagnant",
+                "low",
+                "moderate",
+                "high",
+                "undetermined"
+              ]
+            },
+            "inertia": {
+              "type": "string",
+              "enum": [
+                "low",
+                "moderate",
+                "high",
+                "extreme",
+                "undetermined"
+              ]
+            },
             "eros_agape_balance": {
               "type": "string",
-              "enum": ["ascending_dominant", "descending_dominant", "balanced", "undetermined"]
+              "enum": [
+                "ascending_dominant",
+                "descending_dominant",
+                "balanced",
+                "undetermined"
+              ]
             },
             "agency_communion_balance": {
               "type": "string",
-              "enum": ["agency_dominant", "communion_dominant", "balanced", "undetermined"]
+              "enum": [
+                "agency_dominant",
+                "communion_dominant",
+                "balanced",
+                "undetermined"
+              ]
             },
-            "distortion_factors": { "type": "array", "items": { "type": "string" } }
+            "distortion_factors": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            }
           }
         },
         "shadows": {
@@ -183,10 +452,24 @@
               "items": {
                 "type": "object",
                 "properties": {
-                  "id": { "type": "string" },
-                  "originating_stage": { "type": "string", "pattern": "^L([1-4]|5[ab]p?|6[ab]p?p?|[78])$" },
-                  "distortion_type": { "type": "string", "enum": ["addiction", "allergy", "undetermined"] },
-                  "repressed_content": { "type": "string" }
+                  "id": {
+                    "type": "string"
+                  },
+                  "originating_stage": {
+                    "type": "string",
+                    "pattern": "^L([1-4]|5[ab]p?|6[ab]p?p?|[78])$"
+                  },
+                  "distortion_type": {
+                    "type": "string",
+                    "enum": [
+                      "addiction",
+                      "allergy",
+                      "undetermined"
+                    ]
+                  },
+                  "repressed_content": {
+                    "type": "string"
+                  }
                 }
               }
             },
@@ -195,55 +478,819 @@
               "items": {
                 "type": "object",
                 "properties": {
-                  "id": { "type": "string" },
-                  "target_stage": { "type": "string", "pattern": "^L([1-4]|5[ab]p?|6[ab]p?p?|[78])$" },
+                  "id": {
+                    "type": "string"
+                  },
+                  "target_stage": {
+                    "type": "string",
+                    "pattern": "^L([1-4]|5[ab]p?|6[ab]p?p?|[78])$"
+                  },
                   "resistance_mechanism": {
                     "type": "string",
-                    "enum": ["rationalization", "isolation", "desacralizing", "substitution", "none", "undetermined"]
+                    "enum": [
+                      "rationalization",
+                      "isolation",
+                      "desacralizing",
+                      "substitution",
+                      "none",
+                      "undetermined"
+                    ]
                   },
-                  "potential_capacity": { "type": "string" }
+                  "potential_capacity": {
+                    "type": "string"
+                  }
                 }
               }
             },
-            "substitute_transcendence_mechanisms": { "type": "array", "items": { "type": "string" } },
-            "actualization_resistance": { "type": "array", "items": { "type": "string" } },
+            "substitute_transcendence_mechanisms": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "actualization_resistance": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
             "projection_ecology": {
               "type": "object",
               "properties": {
-                "dark_targets": { "type": "array", "items": { "type": "string" } },
-                "golden_targets": { "type": "array", "items": { "type": "string" } }
+                "dark_targets": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "golden_targets": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                }
               }
             },
             "quadrant_expressions": {
               "type": "object",
               "properties": {
-                "UL": { "type": "string" },
-                "UR": { "type": "string" },
-                "LL": { "type": "string" },
-                "LR": { "type": "string" }
+                "UL": {
+                  "type": "string"
+                },
+                "UR": {
+                  "type": "string"
+                },
+                "LL": {
+                  "type": "string"
+                },
+                "LR": {
+                  "type": "string"
+                }
               }
             }
           }
         }
       }
     },
-    "line": { "type": "string" },
-    "stage": { "oneOf": [{"type": "string"}, {"type": "object"}] },
-    "health_score": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
+    "line": {
+      "type": "string"
+    },
+    "stage": {
+      "oneOf": [
+        {
+          "type": "string"
+        },
+        {
+          "type": "object"
+        }
+      ]
+    },
+    "health_score": {
+      "type": "number",
+      "minimum": 0.0,
+      "maximum": 1.0
+    },
     "components": {
       "type": "object",
       "properties": {
-        "capacity": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
-        "drive_health": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
-        "shadow_integration": { "type": "number", "minimum": 0.0, "maximum": 1.0 },
-        "theta_decay": { "type": "number", "minimum": 0.0, "maximum": 1.0 }
+        "capacity": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "drive_health": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "shadow_integration": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        },
+        "theta_decay": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0
+        }
       }
+    },
+    "archetypal_mind": {
+      "type": "object",
+      "description": "Unified cycle topology block \u2014 consolidates metabolic/evolutionary/drives into Lesser+Greater cycle architecture",
+      "properties": {
+        "ground": {
+          "type": "object",
+          "properties": {
+            "veil_status": {
+              "type": "string",
+              "enum": [
+                "heavy",
+                "thinning",
+                "translucent",
+                "lifted",
+                "undetermined"
+              ]
+            },
+            "veil_penetration_events": {
+              "type": "array",
+              "items": {
+                "type": "object"
+              }
+            },
+            "intelligent_infinity_orientation": {
+              "type": "object",
+              "properties": {
+                "description": {
+                  "type": "string"
+                },
+                "access_quality": {
+                  "type": "string",
+                  "enum": [
+                    "blocked",
+                    "partial",
+                    "open",
+                    "undetermined"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "lesser_cycle": {
+          "type": "object",
+          "properties": {
+            "matrix": {
+              "type": "object",
+              "properties": {
+                "state": {
+                  "type": "string",
+                  "enum": [
+                    "conditioned",
+                    "hijacked",
+                    "clarified",
+                    "undetermined"
+                  ]
+                },
+                "dominant_knot_active": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "clarification_history": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              }
+            },
+            "potentiator": {
+              "type": "object",
+              "properties": {
+                "access_level": {
+                  "type": "string",
+                  "enum": [
+                    "blocked",
+                    "partial",
+                    "open",
+                    "undetermined"
+                  ]
+                },
+                "blocked_horizons": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "gateway_events": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                }
+              }
+            },
+            "catalyst": {
+              "type": "object",
+              "properties": {
+                "active_catalysts": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "ingestion_rate": {
+                  "type": "string",
+                  "enum": [
+                    "stagnant",
+                    "low",
+                    "optimal",
+                    "excessive",
+                    "undetermined"
+                  ]
+                },
+                "dominant_unfinished_business": {
+                  "type": "string"
+                },
+                "catalyst_log_ref": {
+                  "type": "string"
+                }
+              }
+            },
+            "experience": {
+              "type": "object",
+              "properties": {
+                "processing_quality": {
+                  "type": "string",
+                  "enum": [
+                    "skewed",
+                    "partial",
+                    "integrated",
+                    "undetermined"
+                  ]
+                },
+                "deviation_events": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                },
+                "integration_trajectory": {
+                  "type": "string",
+                  "enum": [
+                    "heal_evolve",
+                    "evolve_heal",
+                    "arrested",
+                    "regressing",
+                    "undetermined"
+                  ]
+                },
+                "experience_log_ref": {
+                  "type": "string"
+                }
+              }
+            },
+            "contact_boundary": {
+              "type": "object",
+              "properties": {
+                "permeability_state": {
+                  "type": "string",
+                  "enum": [
+                    "permeable",
+                    "rigid",
+                    "collapsed",
+                    "distorted",
+                    "healthy",
+                    "undetermined"
+                  ]
+                },
+                "distortion_mode": {
+                  "type": "string",
+                  "enum": [
+                    "confluence",
+                    "isolation",
+                    "retroflection",
+                    "projection",
+                    "none",
+                    "undetermined"
+                  ]
+                },
+                "dominant_unfinished_business": {
+                  "type": "string"
+                }
+              }
+            },
+            "shadows": {
+              "type": "object",
+              "properties": {
+                "dark": {
+                  "type": "object",
+                  "properties": {
+                    "structural_fractures": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "originating_stage": {
+                            "type": "string"
+                          },
+                          "distortion_type": {
+                            "type": "string",
+                            "enum": [
+                              "addiction",
+                              "allergy",
+                              "undetermined"
+                            ]
+                          },
+                          "repressed_content": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "addiction_concentrations": {
+                      "type": "object"
+                    },
+                    "allergy_concentrations": {
+                      "type": "object"
+                    }
+                  }
+                },
+                "golden": {
+                  "type": "object",
+                  "properties": {
+                    "potential_horizon": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "target_stage": {
+                            "type": "string"
+                          },
+                          "resistance_mechanism": {
+                            "type": "string",
+                            "enum": [
+                              "rationalization",
+                              "isolation",
+                              "desacralizing",
+                              "substitution",
+                              "none",
+                              "undetermined"
+                            ]
+                          },
+                          "potential_capacity": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "type": "string",
+                            "enum": [
+                              "accessible",
+                              "blocked",
+                              "emerging",
+                              "undetermined"
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    "addiction_concentrations": {
+                      "type": "object"
+                    },
+                    "allergy_concentrations": {
+                      "type": "object"
+                    }
+                  }
+                },
+                "projection_ecology": {
+                  "type": "object",
+                  "properties": {
+                    "dark_targets": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "golden_targets": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    }
+                  }
+                },
+                "atman_project": {
+                  "type": "object",
+                  "properties": {
+                    "rationalization": {
+                      "type": "object",
+                      "properties": {
+                        "active": {
+                          "type": "boolean"
+                        },
+                        "intensity": {
+                          "type": "number",
+                          "minimum": 0.0,
+                          "maximum": 1.0
+                        },
+                        "signature": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "isolation": {
+                      "type": "object",
+                      "properties": {
+                        "active": {
+                          "type": "boolean"
+                        },
+                        "intensity": {
+                          "type": "number",
+                          "minimum": 0.0,
+                          "maximum": 1.0
+                        },
+                        "signature": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "desacralizing": {
+                      "type": "object",
+                      "properties": {
+                        "active": {
+                          "type": "boolean"
+                        },
+                        "intensity": {
+                          "type": "number",
+                          "minimum": 0.0,
+                          "maximum": 1.0
+                        },
+                        "signature": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "substitution": {
+                      "type": "object",
+                      "properties": {
+                        "active": {
+                          "type": "boolean"
+                        },
+                        "intensity": {
+                          "type": "number",
+                          "minimum": 0.0,
+                          "maximum": 1.0
+                        },
+                        "signature": {
+                          "type": "string"
+                        }
+                      }
+                    }
+                  }
+                },
+                "jonah_complex": {
+                  "type": "object",
+                  "properties": {
+                    "active": {
+                      "type": "boolean"
+                    },
+                    "specific_greatness_refused": {
+                      "type": "string"
+                    }
+                  }
+                }
+              }
+            }
+          }
+        },
+        "greater_cycle": {
+          "type": "object",
+          "properties": {
+            "significator": {
+              "type": "object",
+              "properties": {
+                "description": {
+                  "type": "string"
+                },
+                "crystallization_degree": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "medium",
+                    "high",
+                    "undetermined"
+                  ]
+                },
+                "hierophant_phase": {
+                  "type": "string",
+                  "enum": [
+                    "forming",
+                    "stable",
+                    "dissolving",
+                    "reforming",
+                    "undetermined"
+                  ]
+                },
+                "persistent_pattern_history": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                },
+                "covenant_with_spirit": {
+                  "type": "string"
+                }
+              }
+            },
+            "transformation": {
+              "type": "object",
+              "properties": {
+                "current_phase": {
+                  "type": "string",
+                  "enum": [
+                    "stable",
+                    "pre_crucible",
+                    "crucible",
+                    "reintegration",
+                    "post",
+                    "undetermined"
+                  ]
+                },
+                "crucible_intensity": {
+                  "type": "string",
+                  "enum": [
+                    "low",
+                    "moderate",
+                    "acute",
+                    "undetermined"
+                  ]
+                },
+                "transformation_history": {
+                  "type": "array",
+                  "items": {
+                    "type": "object"
+                  }
+                },
+                "active_crucible_ref": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              }
+            },
+            "great_way": {
+              "type": "object",
+              "properties": {
+                "container_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "ambient_container_id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                },
+                "pestle": {
+                  "type": "object",
+                  "properties": {
+                    "political": {
+                      "type": "object",
+                      "properties": {
+                        "alignment": {
+                          "type": "string"
+                        },
+                        "catalyst_intensity": {
+                          "type": "number",
+                          "minimum": 0.0,
+                          "maximum": 1.0
+                        }
+                      }
+                    },
+                    "economic": {
+                      "type": "object",
+                      "properties": {
+                        "alignment": {
+                          "type": "string"
+                        },
+                        "catalyst_intensity": {
+                          "type": "number",
+                          "minimum": 0.0,
+                          "maximum": 1.0
+                        }
+                      }
+                    },
+                    "social": {
+                      "type": "object",
+                      "properties": {
+                        "alignment": {
+                          "type": "string"
+                        },
+                        "catalyst_intensity": {
+                          "type": "number",
+                          "minimum": 0.0,
+                          "maximum": 1.0
+                        }
+                      }
+                    },
+                    "technological": {
+                      "type": "object",
+                      "properties": {
+                        "alignment": {
+                          "type": "string"
+                        },
+                        "catalyst_intensity": {
+                          "type": "number",
+                          "minimum": 0.0,
+                          "maximum": 1.0
+                        }
+                      }
+                    },
+                    "legal": {
+                      "type": "object",
+                      "properties": {
+                        "alignment": {
+                          "type": "string"
+                        },
+                        "catalyst_intensity": {
+                          "type": "number",
+                          "minimum": 0.0,
+                          "maximum": 1.0
+                        }
+                      }
+                    },
+                    "environmental": {
+                      "type": "object",
+                      "properties": {
+                        "alignment": {
+                          "type": "string"
+                        },
+                        "catalyst_intensity": {
+                          "type": "number",
+                          "minimum": 0.0,
+                          "maximum": 1.0
+                        }
+                      }
+                    }
+                  }
+                },
+                "co_creation_partners": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "chariot_orientation": {
+                  "type": "string",
+                  "enum": [
+                    "cooperative",
+                    "extractive",
+                    "balanced",
+                    "undetermined"
+                  ]
+                }
+              }
+            },
+            "choice": {
+              "type": "object",
+              "properties": {
+                "dominant_orientation": {
+                  "type": "string",
+                  "enum": [
+                    "cooperative_integration",
+                    "extractive_separation",
+                    "balanced",
+                    "undetermined"
+                  ]
+                },
+                "crystallization_ratio": {
+                  "type": "number",
+                  "minimum": 0.0,
+                  "maximum": 1.0
+                },
+                "micro_choice_log_ref": {
+                  "type": "string"
+                },
+                "polarity_lock_status": {
+                  "type": "string",
+                  "enum": [
+                    "open",
+                    "polarizing",
+                    "locked",
+                    "undetermined"
+                  ]
+                }
+              }
+            }
+          }
+        },
+        "drives": {
+          "type": "object",
+          "properties": {
+            "primary_vector": {
+              "type": "string",
+              "enum": [
+                "eros",
+                "agape",
+                "agency",
+                "communion",
+                "balanced",
+                "undetermined",
+                "erratic"
+              ]
+            },
+            "momentum": {
+              "type": "string",
+              "enum": [
+                "stagnant",
+                "low",
+                "moderate",
+                "high",
+                "undetermined"
+              ]
+            },
+            "inertia": {
+              "type": "string",
+              "enum": [
+                "low",
+                "moderate",
+                "high",
+                "extreme",
+                "undetermined"
+              ]
+            },
+            "eros_agape_balance": {
+              "type": "string",
+              "enum": [
+                "ascending_dominant",
+                "descending_dominant",
+                "balanced",
+                "undetermined"
+              ]
+            },
+            "agency_communion_balance": {
+              "type": "string",
+              "enum": [
+                "agency_dominant",
+                "communion_dominant",
+                "balanced",
+                "undetermined"
+              ]
+            },
+            "distortion_factors": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "quadrant_expressions": {
+              "type": "object",
+              "properties": {
+                "UL": {
+                  "type": "string"
+                },
+                "UR": {
+                  "type": "string"
+                },
+                "LL": {
+                  "type": "string"
+                },
+                "LR": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "type_code": {
+      "type": "string",
+      "pattern": "^T\\d{2}$",
+      "description": "Explicit holon type code (T01-T21). Derived from holon_type if not set."
+    },
+    "center_of_gravity_stage": {
+      "type": "string",
+      "pattern": "^L([1-4]|5[ab]p?|6[ab]p?p?|[78])$",
+      "description": "Developmental center of gravity (L-code). Distinct from stage_of_complexity scale code."
     }
   },
   "oneOf": [
     {
       "properties": {
-        "holon_class": { "const": "specific" }
+        "holon_class": {
+          "const": "specific"
+        }
       },
       "required": [
         "holon_id",
@@ -252,15 +1299,14 @@
         "holon_type",
         "holon_class",
         "stage_of_complexity",
-        "relations",
-        "metabolic_dynamics",
-        "evolutionary_dynamics",
-        "drives_and_shadows"
+        "relations"
       ]
     },
     {
       "properties": {
-        "holon_class": { "const": "general" }
+        "holon_class": {
+          "const": "general"
+        }
       },
       "required": [
         "slug",
@@ -271,7 +1317,9 @@
     },
     {
       "properties": {
-        "holon_class": { "const": "stage" }
+        "holon_class": {
+          "const": "stage"
+        }
       },
       "required": [
         "holon_class",
@@ -280,7 +1328,9 @@
     },
     {
       "properties": {
-        "holon_class": { "const": "module" }
+        "holon_class": {
+          "const": "module"
+        }
       },
       "required": [
         "holon_class",

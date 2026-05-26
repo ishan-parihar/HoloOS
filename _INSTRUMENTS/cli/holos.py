@@ -233,6 +233,7 @@ def cmd_relate(args):
 # ─── query ────────────────────────────────────────────────────
 def cmd_query(args):
     from lib import query as qmod
+    from lib.state_machine import find_by_phase
     results = qmod.query(
         scale=args.scale, type_code=args.type, holon_type=args.holon_type,
         stage_cog=args.stage, dark_addiction=args.dark_addiction,
@@ -244,6 +245,35 @@ def cmd_query(args):
         teleological_polarity=getattr(args, "teleological_polarity", None),
         drives_momentum=getattr(args, "drives_momentum", None),
     )
+    lesser_phase = getattr(args, "lesser_phase", None)
+    greater_phase = getattr(args, "greater_phase", None)
+    if lesser_phase:
+        results = find_by_phase(results, "lesser", lesser_phase)
+    if greater_phase:
+        results = find_by_phase(results, "greater", greater_phase)
+
+    aspect = getattr(args, "aspect", None)
+    if aspect:
+        from lib import kb as kbmod
+        filtered = []
+        query = aspect.lower()
+        for h in results:
+            kb = kbmod.load_kb(h.path)
+            if not kb:
+                continue
+            # Search values only (not YAML keys or structure) to avoid false positives
+            def _search_values(obj, q):
+                if isinstance(obj, str):
+                    return q in obj.lower()
+                if isinstance(obj, dict):
+                    return any(_search_values(v, q) for v in obj.values())
+                if isinstance(obj, list):
+                    return any(_search_values(v, q) for v in obj)
+                return False
+            if _search_values(kb, query):
+                filtered.append(h)
+        results = filtered
+
     if args.json:
         out([{"holon_id": h.holon_id, "name": h.name, "path": str(h.relative_path)}
              for h in results], as_json=True)
@@ -436,7 +466,6 @@ def cmd_refresh(args):
             if "relations" in m and "vertical" in m["relations"]:
                 m["relations"]["vertical"]["canonical_path"] = compute_canonical_path(h.path)
             if m.get("scale_code") and m.get("type_code") and m.get("slug"):
-                from .taxonomy import get_placement
                 p = get_placement(m.get("holon_type", ""))
                 m["holon_id"] = derive_holon_id(m["scale_code"], m["type_code"], m["slug"], p.get("quadrant"))
             write_meta(h.path, m)
@@ -463,7 +492,450 @@ def cmd_check(args):
     cmd_audit(args)
     return rc
 
-# ─── upgrade ──────────────────────────────────────────────────
+
+# ─── state ────────────────────────────────────────────────────────────────────
+
+def cmd_state(args):
+    """Show current lesser and greater cycle phase for a holon."""
+    from lib.state_machine import get_current_state, LESSER_PHASES, GREATER_PHASES
+    holon = find_holon_by_id(args.holon_id)
+    if not holon:
+        print(red(f"❌ Not found: {args.holon_id}")); sys.exit(1)
+
+    if args.collapsed:
+        from lib.placement import resolve_placement
+        placement = resolve_placement(holon)
+        print()
+        print(placement.detailed())
+        print()
+        return 0
+
+    state = get_current_state(holon.path)
+    lesser = state.get("lesser_phase", "dormant")
+    greater = state.get("greater_phase", "significator-forming")
+    updated = state.get("updated_at", "—")
+
+    li = LESSER_PHASES.index(lesser) if lesser in LESSER_PHASES else -1
+    gi = GREATER_PHASES.index(greater) if greater in GREATER_PHASES else -1
+
+    print(f"\n{bold(holon.name)} ({holon.holon_id})")
+    print(f"  Lesser cycle ({li+1}/{len(LESSER_PHASES)}): {cyan(lesser)}")
+    print(f"  Greater cycle ({gi+1}/{len(GREATER_PHASES)}): {cyan(greater)}")
+    print(f"  Updated: {dim(updated)}")
+
+    if args.json:
+        out(state, as_json=True)
+    return 0
+
+
+def cmd_transition(args):
+    """Execute a cycle phase transition for a holon."""
+    from lib.state_machine import transition_phase
+    from lib.holon import load_meta
+    holon = find_holon_by_id(args.holon_id)
+    if not holon:
+        print(red(f"❌ Not found: {args.holon_id}")); sys.exit(1)
+
+    meta = load_meta(holon.path)
+    ok, logs = transition_phase(
+        holon.path, meta,
+        cycle=args.cycle,
+        to_phase=args.to,
+        reason=getattr(args, "reason", ""),
+        dry_run=getattr(args, "dry_run", False),
+    )
+    for line in logs:
+        print(line)
+    if not ok:
+        sys.exit(1)
+    if not getattr(args, "dry_run", False):
+        print(green(f"✅ Transition applied."))
+    return 0
+
+
+def cmd_timeline(args):
+    """Show phase-change history for a holon."""
+    from lib.state_machine import read_history
+    holon = find_holon_by_id(args.holon_id)
+    if not holon:
+        print(red(f"❌ Not found: {args.holon_id}")); sys.exit(1)
+
+    cycle = getattr(args, "cycle", "lesser")
+    events = read_history(holon.path, cycle)
+    if not events:
+        print(f"No {cycle}-cycle history recorded for {holon.holon_id}.")
+        return 0
+
+    print(f"\n{bold(holon.name)} — {cycle} cycle history ({len(events)} events)\n")
+    for ev in events:
+        ts = ev.get("ts", "")[:19].replace("T", " ")
+        print(f"  {dim(ts)}  {ev.get('from','?')} → {cyan(ev.get('to','?'))}")
+        if ev.get("reason"):
+            print(f"    {dim(ev['reason'])}")
+
+    if args.json:
+        out(events, as_json=True)
+    return 0
+
+
+# ─── bridge / motif (Pillar 4) ─────────────────────────────────
+def cmd_bridge(args):
+    """Add a typed bridge edge between two holons."""
+    from lib import bridges as br
+    ok, msg = br.add_bridge(
+        source_id=args.source,
+        target_id=args.target,
+        bridge_type=args.type,
+        motif_ref=getattr(args, "motif", None),
+        isomorphism_strength=getattr(args, "strength", "medium"),
+        what_is_preserved=getattr(args, "preserved", "") or "",
+        what_is_transformed=getattr(args, "transformed", "") or "",
+        confidence=getattr(args, "confidence", 0.5),
+        established_by=getattr(args, "established_by", "ai-draft"),
+    )
+    if args.json:
+        out({"ok": ok, "message": msg}, as_json=True)
+    else:
+        print(green(msg) if ok else red(msg))
+    return 0 if ok else 1
+
+
+def cmd_bridge_list(args):
+    """List bridges (optionally filtered by holon and/or type)."""
+    from lib import bridges as br
+    rows = br.list_bridges(getattr(args, "holon_id", None), bridge_type=getattr(args, "type", None))
+    if args.json:
+        out(rows, as_json=True)
+        return 0
+    if not rows:
+        print(dim("No bridges found."))
+        return 0
+    for r in rows:
+        print(f"  {r['source']} --[{cyan(r['type'])}]--> {r['target']}  "
+              f"({r.get('directionality','?')}, conf={r.get('confidence')})")
+    return 0
+
+
+def cmd_motif_list(args):
+    """List all motif holons."""
+    from lib import bridges as br
+    motifs = br.discover_motifs()
+    if args.json:
+        out([{"id": m.holon_id, "slug": m.slug, "name": m.name} for m in motifs], as_json=True)
+        return 0
+    if not motifs:
+        print(dim("No motifs scaffolded yet. Run: holos motif seed"))
+        return 0
+    for m in motifs:
+        print(f"  {cyan(m.holon_id)}  {m.name}")
+    return 0
+
+
+def cmd_motif_show(args):
+    """Show a motif and all its instances."""
+    from lib import bridges as br
+    motif = br.find_motif(args.motif_id)
+    if not motif:
+        print(red(f"Motif not found: {args.motif_id}"))
+        return 1
+    instances = br.list_motif_instances(args.motif_id)
+    payload = {
+        "id": motif.holon_id,
+        "name": motif.name,
+        "description": motif.meta.get("description", ""),
+        "domains": motif.meta.get("domains", []),
+        "exemplars": motif.meta.get("exemplars", []),
+        "instance_count": len(instances),
+        "instances": instances,
+    }
+    if args.json:
+        out(payload, as_json=True)
+        return 0
+    print(bold(f"Motif: {motif.name}  ({motif.holon_id})"))
+    print(f"  Description: {motif.meta.get('description','')}")
+    if motif.meta.get("domains"):
+        print(f"  Domains: {', '.join(motif.meta['domains'])}")
+    if motif.meta.get("exemplars"):
+        print("  Exemplars:")
+        for ex in motif.meta["exemplars"]:
+            print(f"    - {ex}")
+    print(f"  Instances ({len(instances)}):")
+    for inst in instances:
+        print(f"    - {inst}")
+    return 0
+
+
+def cmd_motif_instantiate(args):
+    """Mark a holon as an instance of a motif."""
+    from lib import bridges as br
+    ok, msg = br.instantiate_motif(
+        args.motif_id,
+        args.holon_id,
+        confidence=getattr(args, "confidence", 0.5),
+        what_is_preserved=getattr(args, "preserved", "") or "",
+        what_is_transformed=getattr(args, "transformed", "") or "",
+    )
+    if args.json:
+        out({"ok": ok, "message": msg}, as_json=True)
+    else:
+        print(green(msg) if ok else red(msg))
+    return 0 if ok else 1
+
+
+def cmd_motif_seed(args):
+    """Scaffold all 11 seed motifs from motif_seed_library.yaml."""
+    from lib import bridges as br
+    results = br.seed_motifs()
+    created = sum(1 for ok, _ in results if ok)
+    skipped = sum(1 for ok, _ in results if not ok)
+    if args.json:
+        out({"created": created, "skipped": skipped, "details": [{"ok": ok, "msg": msg} for ok, msg in results]}, as_json=True)
+        return 0
+    for ok, msg in results:
+        print(green(msg) if ok else yellow(msg))
+    print(bold(f"Done: {created} created, {skipped} skipped."))
+    return 0
+
+
+def cmd_motif_emerging(args):
+    """List motifs/bridges flagged as ai-draft and not yet reviewed."""
+    from lib.holon import discover_holons
+    emerging = []
+    for h in discover_holons():
+        for b in h.meta.get("relations", {}).get("semantic", {}).get("bridges", []) or []:
+            if b.get("established_by") == "ai-draft":
+                emerging.append({
+                    "source": h.holon_id,
+                    "target": b.get("target"),
+                    "type": b.get("type"),
+                    "confidence": b.get("confidence"),
+                })
+    if args.json:
+        out(emerging, as_json=True)
+        return 0
+    if not emerging:
+        print(dim("No emerging (ai-draft) bridges awaiting review."))
+        return 0
+    for r in emerging:
+        print(f"  [{yellow('draft')}] {r['source']} --[{r['type']}]--> {r['target']}  conf={r['confidence']}")
+    return 0
+
+
+# ─── kb / provenance (Pillar 5) ───────────────────────────────
+def cmd_kb_show(args):
+    """Show the research-state KB for a holon."""
+    from lib import kb as kbmod
+    h = find_holon_by_id(args.holon_id)
+    if not h:
+        print(red(f"Holon not found: {args.holon_id}"))
+        return 1
+    kb = kbmod.load_kb(h.path)
+    if not kb:
+        print(dim(f"No _kb.yaml for {h.holon_id}. Run: holos kb init {h.holon_id}"))
+        return 0
+    if args.json:
+        out(kb, as_json=True)
+    else:
+        print(yaml.safe_dump(kb, sort_keys=False, default_flow_style=False))
+    return 0
+
+
+def cmd_kb_init(args):
+    """Create _kb.yaml with sane defaults for a holon."""
+    from lib import kb as kbmod
+    h = find_holon_by_id(args.holon_id)
+    if not h:
+        print(red(f"Holon not found: {args.holon_id}"))
+        return 1
+    if kbmod.kb_path(h.path).exists() and not args.force:
+        print(yellow(f"_kb.yaml already exists for {h.holon_id} (use --force to overwrite)"))
+        return 1
+    kb = kbmod.default_kb()
+    kbmod.write_kb(h.path, kb)
+    kbmod.append_event(h.path, agent=args.agent, action="initialized", target="_kb.yaml")
+    print(green(f"Initialized _kb.yaml for {h.holon_id}"))
+    return 0
+
+
+def cmd_kb_split(args):
+    """Split legacy _meta.yaml into intrinsic _meta + research _kb."""
+    from lib import kb as kbmod
+    from lib.holon import write_meta, load_meta, discover_holons
+    targets = []
+    if args.holon_id:
+        h = find_holon_by_id(args.holon_id)
+        if not h:
+            print(red(f"Holon not found: {args.holon_id}"))
+            return 1
+        targets = [h]
+    else:
+        targets = list(discover_holons())
+
+    split_count = 0
+    for h in targets:
+        if kbmod.kb_path(h.path).exists() and not args.force:
+            continue
+        intrinsic, kb = kbmod.split_meta_into_kb(h.meta)
+        if args.dry_run:
+            print(dim(f"DRY: would split {h.holon_id}  →  {len(kb['kb'])} kb keys"))
+            split_count += 1
+            continue
+        write_meta(h.path, intrinsic)
+        kbmod.write_kb(h.path, kb)
+        kbmod.append_event(h.path, agent=args.agent, action="kb-split", target="_kb.yaml",
+                           source="_meta.yaml")
+        split_count += 1
+        print(green(f"Split: {h.holon_id}"))
+    print(bold(f"Done: {split_count} holons split."))
+    return 0
+
+
+def cmd_kb_event(args):
+    """Append a provenance event to a holon's _kb_events.jsonl."""
+    from lib import kb as kbmod
+    h = find_holon_by_id(args.holon_id)
+    if not h:
+        print(red(f"Holon not found: {args.holon_id}"))
+        return 1
+    extra = {}
+    if args.based_on:
+        extra["based_on"] = args.based_on.split(",")
+    if args.layer:
+        extra["layer"] = args.layer
+    ev = kbmod.append_event(
+        h.path,
+        agent=args.agent,
+        action=args.action,
+        target=args.target,
+        status=args.status,
+        **extra,
+    )
+    if args.json:
+        out(ev, as_json=True)
+    else:
+        print(green(f"Logged: {ev['ts']}  {ev['agent']} {ev['action']} → {ev['target']}"))
+    return 0
+
+
+def cmd_provenance(args):
+    """Filter the provenance event log for a holon."""
+    from lib import kb as kbmod
+    h = find_holon_by_id(args.holon_id)
+    if not h:
+        print(red(f"Holon not found: {args.holon_id}"))
+        return 1
+    events = kbmod.provenance(
+        h.path,
+        since=getattr(args, "since", None),
+        evidence_path=getattr(args, "evidence", None),
+        agent=getattr(args, "agent_filter", None),
+        action=getattr(args, "action", None),
+    )
+    if args.json:
+        out(events, as_json=True)
+        return 0
+    if not events:
+        print(dim("No matching provenance events."))
+        return 0
+    for ev in events:
+        line = f"  {ev['ts']}  {cyan(ev.get('agent','?'))}  {ev.get('action','?')}  → {ev.get('target','?')}"
+        if ev.get("status"):
+            line += f"  [{ev['status']}]"
+        print(line)
+        if ev.get("based_on"):
+            for b in ev["based_on"]:
+                print(f"      based_on: {dim(b)}")
+    return 0
+
+
+def cmd_kb_reconcile(args):
+    """Reconcile two divergent KB files (e.g. from parallel agent forks)."""
+    from lib import kb as kbmod
+    with open(args.kb_a) as f:
+        a = yaml.safe_load(f) or {}
+    with open(args.kb_b) as f:
+        b = yaml.safe_load(f) or {}
+    merged = kbmod.reconcile(a, b)
+    if args.output:
+        with open(args.output, "w") as f:
+            yaml.safe_dump(merged, f, sort_keys=False, default_flow_style=False, allow_unicode=True)
+        print(green(f"Wrote merged KB → {args.output}"))
+    else:
+        print(yaml.safe_dump(merged, sort_keys=False, default_flow_style=False))
+    return 0
+
+
+
+def cmd_migrate(args):
+    """Migrate layout and schema: v3→v4 (dir layout) or v4→v5 (archetypal_mind schema)."""
+    subcommand = getattr(args, "migration_target", "v3-to-v4")
+
+    if subcommand == "v4-to-v5":
+        from lib.migration_v5 import run_migration_v4_to_v5
+        from lib.paths import universe_dir
+        universe = universe_dir()
+        dry = getattr(args, "dry_run", False)
+        remove_old = getattr(args, "remove_old_blocks", False)
+
+        if dry:
+            print(yellow("── DRY RUN — no files will be written ──"))
+        print(f"Migrating _meta.yaml files to v5 archetypal_mind schema under {universe}...")
+        results = run_migration_v4_to_v5(universe, dry_run=dry, remove_old_blocks=remove_old)
+
+        if not results:
+            print(green("✅ No v4 flat blocks found — all holons already v5 or no specific holons."))
+            return 0
+
+        migrated = sum(1 for logs in results.values() if any("MIGRATE" in l for l in logs))
+        skipped = len(results) - migrated
+        for path, logs in results.items():
+            for line in logs:
+                print(line)
+
+        if dry:
+            print(f"\nDry run: {migrated} holons would be migrated, {skipped} skipped.")
+            print("Run without --dry-run to apply.")
+        else:
+            print(green(f"\n✅ v4→v5 schema migration complete: {migrated} holons updated."))
+            if remove_old:
+                print("Old flat blocks removed.")
+            else:
+                print("Old flat blocks retained for read compatibility. Use --remove-old-blocks to strip them.")
+        return 0
+
+    # default: v3→v4 directory layout migration
+    from lib.migration import run_migration_v3_to_v4
+    from lib.paths import universe_dir
+    repo = find_repo_root()
+    universe = universe_dir()
+    dry = getattr(args, "dry_run", False)
+
+    if dry:
+        print(yellow("── DRY RUN — no files will be moved ──"))
+
+    print(f"Scanning {universe} for v3 quadrant routing dirs...")
+    results = run_migration_v3_to_v4(universe, repo, dry_run=dry)
+
+    if not results:
+        print(green("✅ No v3 layout dirs found — tree is already v4 canonical."))
+        return 0
+
+    total_actions = 0
+    for holon_rel, logs in results.items():
+        print(f"\n{holon_rel}:")
+        for line in logs:
+            print(line)
+        total_actions += len(logs)
+
+    if dry:
+        print(f"\nDry run complete: {len(results)} holons would be migrated ({total_actions} actions).")
+        print("Run without --dry-run to apply.")
+    else:
+        print(green(f"\n✅ Migration complete: {len(results)} holons migrated ({total_actions} actions)."))
+        print("Run 'holos refresh' to rebuild the search index and canonical paths.")
+    return 0
+
+
 def cmd_upgrade(args):
     """Re-apply current template to a holon (adds missing files/dirs, never overwrites)."""
     holon = find_holon_by_id(args.holon_id)
@@ -879,7 +1351,8 @@ def cmd_synthesize(args):
 
     INTRA_LAYERS = {"stage", "aspect", "quadrant", "holon", "root",
                     "catalyst", "shadow", "drives", "great-way", "transformation", "polarity",
-                    "unified-understanding"}
+                    "unified-understanding",
+                    "cross-domain", "state-transition", "archetypal-coherence"}
     INTER_TYPES  = {"compare", "aggregate", "theater", "stage-slice"}
     layer = args.layer
 
@@ -901,6 +1374,9 @@ def cmd_synthesize(args):
         "transformation": "14_transformation.md",
         "polarity":       "15_polarity.md",
         "unified-understanding": "16_unified_understanding.md",
+        "cross-domain":        "17_cross_domain.md",
+        "state-transition":    "18_state_transition.md",
+        "archetypal-coherence": "19_archetypal_coherence.md",
     }
     template_path = templates_dir / template_map[layer]
     if not template_path.exists():
@@ -1943,6 +2419,256 @@ def cmd_stage_promote(args):
     return 0
 
 
+# ─── axis / line / resonate (Developmental Axes) ───────────────
+def cmd_axis(args):
+    """List all developmental axes with stage counts and applicability."""
+    from lib.taxonomy import developmental_axes
+    axes = developmental_axes()
+    if not axes:
+        print(dim("No developmental axes defined in taxonomy."))
+        return 0
+    if args.json:
+        out(axes, as_json=True)
+        return 0
+    print(bold(f"Developmental Axes ({len(axes)})\n"))
+    for aid, ainfo in sorted(axes.items()):
+        stages = ainfo.get("stages", [])
+        applies = ainfo.get("applies_to_default", [])
+        label = ainfo.get("label", "")
+        desc = ainfo.get("description", "")
+        print(f"  {cyan(aid):42s} {len(stages):2d} stages  {len(applies):2d} types")
+        if label:
+            print(f"  {'':42s} {dim(label)}")
+    return 0
+
+
+def cmd_line(args):
+    """Show detailed lineage for a developmental axis."""
+    from lib.taxonomy import developmental_axes
+    from lib.holon import discover_holons
+    axes = developmental_axes()
+    if args.axis not in axes:
+        print(red(f"Axis not found: {args.axis}"))
+        print(yellow(f"Available: {', '.join(sorted(axes.keys()))}"))
+        return 1
+    axis = axes[args.axis]
+    stages = axis.get("stages", [])
+    stage_labels = axis.get("stage_labels", {})
+    if args.json:
+        out(axis, as_json=True)
+        return 0
+    print(bold(f"Axis: {axis.get('label', args.axis)}"))
+    if axis.get("description"):
+        print(f"  {dim(axis['description'])}")
+    print(bold(f"\nStage Lineage ({len(stages)} stages):"))
+    for i, s in enumerate(stages):
+        label = stage_labels.get(s, s)
+        arrow = " → " if i > 0 else "   "
+        print(f"  {arrow}{cyan(s):30s} {label}")
+    holons = list(discover_holons())
+    print(bold(f"\nHolons by Stage (top 5 each):"))
+    for s in stages:
+        at_stage = [h for h in holons if s in h.center_of_gravity]
+        if at_stage:
+            names = ", ".join(h.holon_id for h in at_stage[:5])
+            tail = f" (+{len(at_stage)-5} more)" if len(at_stage) > 5 else ""
+            print(f"  {cyan(s):30s} {names}{dim(tail)}")
+    return 0
+
+
+def cmd_resonate(args):
+    """Show cross-axis resonance — holons appearing on multiple axes."""
+    from lib.taxonomy import developmental_axes
+    from lib.holon import discover_holons
+    axes = developmental_axes()
+    if not axes:
+        print(dim("No developmental axes found."))
+        return 0
+    # Build holon-to-axes mapping
+    holon_axes: dict[str, list[str]] = {}
+    holons = {h.holon_id: h for h in discover_holons()}
+    for aid, ainfo in axes.items():
+        stages = set(ainfo.get("stages", []))
+        for hid, h in holons.items():
+            h_stages = set(h.center_of_gravity)
+            if h_stages & stages:
+                holon_axes.setdefault(hid, []).append(aid)
+    multi = {hid: alist for hid, alist in holon_axes.items() if len(alist) > 1}
+    if args.json:
+        out(multi, as_json=True)
+        return 0
+    if not multi:
+        print(dim("No cross-axis resonance found."))
+        return 0
+    print(bold(f"Cross-Axis Resonance ({len(multi)} holons on 2+ axes)\n"))
+    for hid in sorted(multi, key=lambda k: len(multi[k]), reverse=True):
+        axes_str = ", ".join(cyan(a) for a in multi[hid])
+        h = holons.get(hid)
+        name = f" ({h.name})" if h else ""
+        print(f"  {hid}{dim(name)}  →  {axes_str}")
+    return 0
+
+
+# ─── motif create (CLI-guided) ─────────────────────────────────
+def cmd_motif_create(args):
+    """Create a new motif via guided CLI prompts."""
+    import inquirer
+    from lib import bridges as br
+    questions = [
+        inquirer.Text("slug", message="Motif slug (e.g. 'rise-and-fall')"),
+        inquirer.Text("label", message="Display label"),
+        inquirer.Text("description", message="Description"),
+        inquirer.Text("domains", message="Domains (comma-separated)"),
+        inquirer.Text("exemplars", message="Exemplars (comma-separated)"),
+    ]
+    answers = inquirer.prompt(questions)
+    if not answers:
+        return 1
+    domains = [d.strip() for d in answers["domains"].split(",") if d.strip()]
+    exemplars = [e.strip() for e in answers["exemplars"].split(",") if e.strip()]
+    ok, msg = br.scaffold_motif(
+        answers["slug"],
+        label=answers["label"],
+        description=answers["description"],
+        domains=domains,
+        exemplars=exemplars,
+    )
+    if args.json:
+        out({"ok": ok, "message": msg}, as_json=True)
+        return 0
+    print(green(msg) if ok else red(msg))
+    return 0 if ok else 1
+
+
+# ─── kb elevate ─────────────────────────────────────────────────
+def cmd_kb_elevate(args):
+    """Promote a holon's KB verification_status from ai-synthesized to reviewed."""
+    from lib import kb as kbmod
+    holon = find_holon_by_id(args.holon_id)
+    if not holon:
+        print(red(f"Not found: {args.holon_id}"))
+        return 1
+    kb = kbmod.load_kb(holon.path)
+    if not kb:
+        # Create one with defaults and promote
+        kb = kbmod.default_kb()
+        kbmod.write_kb(holon.path, kb)
+    kb_meta = kb.get("kb", {})
+    current = kb_meta.get("verification_status", "unknown")
+    if current == "reviewed":
+        print(yellow(f"Already reviewed: {holon.holon_id}"))
+        return 0
+    if "kb" not in kb:
+        kb["kb"] = {}
+    kb["kb"]["verification_status"] = "reviewed"
+    kbmod.write_kb(holon.path, kb)
+    kbmod.append_event(holon.path, agent=getattr(args, "agent", "cli:user"),
+                       action="kb-elevate", target="_kb.yaml", status="reviewed")
+    print(green(f"✅ {holon.holon_id}: {current} → reviewed"))
+    return 0
+
+
+# ─── investigation (scaffold, list, show) ─────────────────────
+def cmd_investigation(args):
+    """Manage research investigations (create/list/show)."""
+    from datetime import datetime
+    sub = args.investigation_cmd
+    repo = find_repo_root()
+    inv_dir = repo / "_RESEARCH" / "investigations"
+    if sub == "list":
+        files = sorted(inv_dir.glob("*.md"))
+        if args.json:
+            out([f.name for f in files], as_json=True)
+            return 0
+        if not files:
+            print(dim("No investigations yet."))
+            return 0
+        print(bold(f"Investigations ({len(files)}):\n"))
+        for f in files:
+            print(f"  {cyan(f.stem)}")
+        return 0
+    elif sub == "create":
+        import inquirer
+        questions = [
+            inquirer.Text("slug", message="Investigation slug (e.g. 'deep-state-india')"),
+            inquirer.Text("title", message="Title"),
+            inquirer.Text("focus", message="Research focus/question"),
+        ]
+        answers = inquirer.prompt(questions)
+        if not answers:
+            return 1
+        filepath = inv_dir / f"{answers['slug']}.md"
+        if filepath.exists() and not getattr(args, "force", False):
+            print(yellow(f"Investigation exists: {filepath.name}. Use --force to overwrite."))
+            return 1
+        content = f"""---
+title: "{answers['title']}"
+slug: {answers['slug']}
+focus: "{answers['focus']}"
+created: {datetime.now().strftime('%Y-%m-%d')}
+status: draft
+---
+
+# {answers['title']}
+
+**Focus:** {answers['focus']}
+
+## Preliminary
+
+_What do we already know?_
+
+## Analysis
+
+## Staging
+
+## Open Questions
+
+## Next Steps
+"""
+        filepath.write_text(content)
+        print(green(f"Created investigation: {filepath.relative_to(repo)}"))
+        return 0
+    elif sub == "show":
+        filepath = inv_dir / f"{args.slug}.md"
+        if not filepath.exists():
+            print(red(f"Investigation not found: {args.slug}"))
+            return 1
+        text = filepath.read_text()
+        if args.json:
+            out({"slug": args.slug, "content": text}, as_json=True)
+            return 0
+        print(text)
+        return 0
+    else:
+        print(red(f"Unknown investigation subcommand: {sub}"))
+        return 1
+
+
+# ─── research center gateway ───────────────────────────────────
+def cmd_research(args):
+    """Research center gateway — overview of briefings, investigations, slices."""
+    from lib.holon import discover_holons
+    repo = find_repo_root()
+    briefings = list((repo / "_RESEARCH" / "briefings").glob("*.md"))
+    investigations = list((repo / "_RESEARCH" / "investigations").glob("*.md"))
+    slices = list((repo / "_RESEARCH" / "stage_slices").glob("*.md"))
+    if args.json:
+        out({
+            "briefing_count": len(briefings),
+            "investigation_count": len(investigations),
+            "stage_slice_count": len(slices),
+        }, as_json=True)
+        return 0
+    print(bold("\n🧪 Research Center"))
+    print(f"  {cyan('Briefings:')}       {len(briefings)} files")
+    print(f"  {cyan('Investigations:')}   {len(investigations)} files")
+    print(f"  {cyan('Stage Slices:')}     {len(slices)} files")
+    print(f"\n  {dim('holos investigation list')}  — list investigations")
+    print(f"  {dim('holos brief <holon_id>')}     — generate a brief")
+    print()
+    return 0
+
+
 def main():
     p = argparse.ArgumentParser(description="holos — HoloOS CLI")
     p.add_argument("--json", action="store_true", help="Machine-readable JSON output")
@@ -2015,6 +2741,9 @@ def main():
     q.add_argument("--transition-state", dest="transition_state")
     q.add_argument("--teleological-polarity", dest="teleological_polarity")
     q.add_argument("--drives-momentum", dest="drives_momentum")
+    q.add_argument("--aspect", help="Filter by KB aspect (text search in _kb.yaml)")
+    q.add_argument("--lesser-phase", dest="lesser_phase", help="Filter by lesser-cycle phase")
+    q.add_argument("--greater-phase", dest="greater_phase", help="Filter by greater-cycle phase")
     q.set_defaults(func=cmd_query)
 
     # search (full-text across all content)
@@ -2168,6 +2897,39 @@ def main():
     tl.add_argument("--name")
     tl.set_defaults(func=cmd_theater_link)
 
+    # migrate
+    mg = sub.add_parser("migrate", help="Migrate layout (v3→v4) or schema (v4→v5 archetypal_mind)")
+    mg.add_argument("migration_target", nargs="?", default="v3-to-v4",
+                    choices=["v3-to-v4", "v4-to-v5"],
+                    help="Migration target: 'v3-to-v4' (dir layout) or 'v4-to-v5' (schema)")
+    mg.add_argument("--dry-run", action="store_true", help="Preview changes without writing")
+    mg.add_argument("--remove-old-blocks", action="store_true",
+                    help="(v4-to-v5 only) Remove old flat blocks after migration")
+    mg.set_defaults(func=cmd_migrate)
+
+    # state
+    st = sub.add_parser("state", help="Show current lesser/greater cycle phase for a holon")
+    st.add_argument("holon_id")
+    st.add_argument("--json", action="store_true")
+    st.add_argument("--collapsed", action="store_true", help="Show collapsed quadrant placement view")
+    st.set_defaults(func=cmd_state)
+
+    # transition
+    tr = sub.add_parser("transition", help="Execute a cycle phase transition")
+    tr.add_argument("holon_id")
+    tr.add_argument("--cycle", required=True, choices=["lesser", "greater"])
+    tr.add_argument("--to", required=True, dest="to", metavar="PHASE")
+    tr.add_argument("--reason", default="", help="Human-readable reason for this transition")
+    tr.add_argument("--dry-run", action="store_true")
+    tr.set_defaults(func=cmd_transition)
+
+    # timeline
+    tl2 = sub.add_parser("timeline", help="Show phase-change history for a holon")
+    tl2.add_argument("holon_id")
+    tl2.add_argument("--cycle", default="lesser", choices=["lesser", "greater"])
+    tl2.add_argument("--json", action="store_true")
+    tl2.set_defaults(func=cmd_timeline)
+
     # synthesize
     sy = sub.add_parser("synthesize", help="Generate synthesis prompt for AI agent execution")
     sy.add_argument("--holon-id", dest="holon_id", help="Holon ID (required for most layers)")
@@ -2175,7 +2937,8 @@ def main():
                     choices=["stage", "aspect", "quadrant", "holon", "root",
                              "compare", "aggregate", "theater", "stage-slice",
                              "catalyst", "shadow", "drives", "great-way", "transformation", "polarity",
-                             "unified-understanding"])
+                             "unified-understanding",
+                             "cross-domain", "state-transition", "archetypal-coherence"])
     sy.add_argument("--quadrant", choices=QUADRANT_NAMES)
     sy.add_argument("--aspect")
     sy.add_argument("--stage", help="Stage code e.g. L4")
@@ -2200,6 +2963,122 @@ def main():
     pr = sub.add_parser("prompts", help="List pending *.prompt.md synthesis prompts")
     pr.add_argument("holon_id", nargs="?", help="Filter by holon ID or path fragment")
     pr.set_defaults(func=cmd_prompts)
+
+    # ── Pillar 4: bridges / motifs ─────────────────────────────
+    bd = sub.add_parser("bridge", help="Add typed bridge between holons")
+    bd.add_argument("source", help="Source holon ID")
+    bd.add_argument("target", help="Target holon ID (or motif slug)")
+    bd.add_argument("--type", required=True, help="Bridge type (run 'holos bridge-types' to list)")
+    bd.add_argument("--motif", help="Motif holon ID (for archetypal_motif bridges)")
+    bd.add_argument("--strength", default="medium", choices=["low", "medium", "high"], help="Isomorphism strength")
+    bd.add_argument("--preserved", help="What is preserved across the bridge")
+    bd.add_argument("--transformed", help="What is transformed across the bridge")
+    bd.add_argument("--confidence", type=float, default=0.5, help="Confidence 0.0-1.0")
+    bd.add_argument("--established-by", default="ai-draft", choices=["ai-draft", "reviewed", "cross-validated", "published"])
+    bd.set_defaults(func=cmd_bridge)
+
+    bdl = sub.add_parser("bridge-list", help="List bridges (optionally filtered)")
+    bdl.add_argument("holon_id", nargs="?", help="Filter by source holon")
+    bdl.add_argument("--type", help="Filter by bridge type")
+    bdl.set_defaults(func=cmd_bridge_list)
+
+    mt = sub.add_parser("motif", help="Manage cross-domain motifs (T36)")
+    mtsub = mt.add_subparsers(dest="motif_cmd", required=True)
+    mtsub.add_parser("list", help="List all motifs").set_defaults(func=cmd_motif_list)
+    ms = mtsub.add_parser("show", help="Show motif details + instances")
+    ms.add_argument("motif_id")
+    ms.set_defaults(func=cmd_motif_show)
+    mi = mtsub.add_parser("instantiate", help="Mark a holon as an instance of a motif")
+    mi.add_argument("motif_id")
+    mi.add_argument("holon_id")
+    mi.add_argument("--confidence", type=float, default=0.5)
+    mi.add_argument("--preserved")
+    mi.add_argument("--transformed")
+    mi.set_defaults(func=cmd_motif_instantiate)
+    mtsub.add_parser("seed", help="Scaffold all 11 seed motifs into _UNIVERSE/_Motifs/").set_defaults(func=cmd_motif_seed)
+    mtsub.add_parser("emerging", help="List ai-draft bridges awaiting review").set_defaults(func=cmd_motif_emerging)
+
+    # ── Pillar 5: kb / provenance ──────────────────────────────
+    kb = sub.add_parser("kb", help="Research-state (_kb.yaml) operations")
+    kbsub = kb.add_subparsers(dest="kb_cmd", required=True)
+    ks = kbsub.add_parser("show", help="Show _kb.yaml for a holon")
+    ks.add_argument("holon_id")
+    ks.set_defaults(func=cmd_kb_show)
+    ki = kbsub.add_parser("init", help="Create empty _kb.yaml")
+    ki.add_argument("holon_id")
+    ki.add_argument("--agent", default="cli:user")
+    ki.add_argument("--force", action="store_true")
+    ki.set_defaults(func=cmd_kb_init)
+    ksp = kbsub.add_parser("split", help="Split legacy _meta.yaml into intrinsic + _kb")
+    ksp.add_argument("holon_id", nargs="?", help="Holon to split (omit for all)")
+    ksp.add_argument("--agent", default="cli:user")
+    ksp.add_argument("--force", action="store_true")
+    ksp.set_defaults(func=cmd_kb_split)
+    ke = kbsub.add_parser("event", help="Append a provenance event")
+    ke.add_argument("holon_id")
+    ke.add_argument("--agent", required=True)
+    ke.add_argument("--action", required=True)
+    ke.add_argument("--target", required=True)
+    ke.add_argument("--status")
+    ke.add_argument("--based-on", help="Comma-separated list of evidence paths")
+    ke.add_argument("--layer")
+    ke.set_defaults(func=cmd_kb_event)
+    kr = kbsub.add_parser("reconcile", help="Merge two divergent _kb.yaml files")
+    kr.add_argument("kb_a")
+    kr.add_argument("kb_b")
+    kr.add_argument("--output", "-o")
+    kr.set_defaults(func=cmd_kb_reconcile)
+
+    pv = sub.add_parser("provenance", help="Filter _kb_events.jsonl for a holon")
+    pv.add_argument("holon_id")
+    pv.add_argument("--since", help="ISO date filter (e.g. 2026-05-01)")
+    pv.add_argument("--evidence", help="Filter to events touching this evidence path")
+    pv.add_argument("--agent-filter", help="Filter by agent name")
+    pv.add_argument("--action", help="Filter by action verb")
+    pv.set_defaults(func=cmd_provenance)
+
+    # ── Developmental Axes ──────────────────────────────────────
+    ax = sub.add_parser("axis", help="List developmental axes")
+    ax.add_argument("--json", action="store_true")
+    ax.set_defaults(func=cmd_axis)
+
+    ln = sub.add_parser("line", help="Show axis stage lineage")
+    ln.add_argument("axis", help="Axis ID (e.g. 'values' or 'cognitive')")
+    ln.add_argument("--json", action="store_true")
+    ln.set_defaults(func=cmd_line)
+
+    rs = sub.add_parser("resonate", help="Show cross-axis resonance table")
+    rs.add_argument("--json", action="store_true")
+    rs.set_defaults(func=cmd_resonate)
+
+    # ── Motif create ────────────────────────────────────────────
+    mc = mtsub.add_parser("create", help="CLI-guided motif creation")
+    mc.add_argument("--json", action="store_true")
+    mc.set_defaults(func=cmd_motif_create)
+
+    # ── KB elevate ──────────────────────────────────────────────
+    kelev = kbsub.add_parser("elevate", help="Promote ai-synthesized KB to reviewed")
+    kelev.add_argument("holon_id")
+    kelev.add_argument("--json", action="store_true")
+    kelev.add_argument("--agent", default="cli:user")
+    kelev.set_defaults(func=cmd_kb_elevate)
+
+    # ── Investigation ───────────────────────────────────────────
+    inv = sub.add_parser("investigation", help="Manage research investigations")
+    invsub = inv.add_subparsers(dest="investigation_cmd", required=True)
+    invsub.add_parser("list", help="List investigations").set_defaults(func=cmd_investigation)
+    ic = invsub.add_parser("create", help="Create a new investigation")
+    ic.add_argument("--force", action="store_true")
+    ic.set_defaults(func=cmd_investigation)
+    ish = invsub.add_parser("show", help="Show an investigation")
+    ish.add_argument("slug")
+    ish.add_argument("--json", action="store_true")
+    ish.set_defaults(func=cmd_investigation)
+
+    # ── Research Center ─────────────────────────────────────────
+    rsc = sub.add_parser("research", help="Research center gateway")
+    rsc.add_argument("--json", action="store_true")
+    rsc.set_defaults(func=cmd_research)
 
     args = p.parse_args()
     # Propagate global flags to args namespace for subcommands
