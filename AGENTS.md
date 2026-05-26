@@ -115,6 +115,7 @@ Every command you need. Grouped by function.
 ./holos check                           # Full validation (refresh + validate + audit) — target: 0 errors
 ./holos query --scale S11               # List all civilization-scale holons
 ./holos query --type civilization --stage L5a  # Filter by type + stage
+./holos query --aspect shadow           # Full-text search in _kb.yaml content
 ./holos info H.S11.T01.india            # Full holon details: CoG, tier, metabolic state
 ./holos tree                            # Hierarchical tree view
 ```
@@ -219,12 +220,93 @@ The pipeline progresses bottom-up (data → insight) then top-down (insight → 
 ./holos lint                                # Markdown frontmatter lint
 ```
 
-### 3.7 Research Export
+### 3.7 State, Timeline & Quadrant Placement
 
 ```bash
+./holos state H.S11.T01.india              # Show current lesser/greater cycle phase
+./holos state H.S03.LR.earth --collapsed   # Collapsed quadrant placement view (UL/UR local, LL/LR derived)
+./holos state H.S03.LR.earth --collapsed --json  # Machine-readable
+./holos timeline H.S11.T01.india           # Show phase-change history
+```
+
+The `--collapsed` flag uses `lib/placement.py` to resolve quadrant placement:
+
+| Quadrant | Origin Rule |
+|---|---|
+| UL (Interior-Individual) | **LOCAL** — substrate directory within the holon |
+| UR (Exterior-Individual) | **LOCAL** — substrate directory within the holon |
+| LL (Interior-Collective) | **DERIVED** from superstrate for UL/UR/LR holons; LOCAL for LL holons |
+| LR (Exterior-Collective) | **DERIVED** from superstrate for UL/UR/LL holons; LOCAL for LR holons |
+
+Derivation walks the canonical parent chain to find the nearest ancestor that naturally owns the collective quadrant.
+
+### 3.8 Developmental Analysis (Axis System)
+
+```bash
+./holos axis                                # List all 8 developmental axes
+./holos axis --json                         # Machine-readable with stage counts + types
+./holos line spiral_dynamics                # Show full stage lineage for an axis
+./holos line spiral_dynamics --json         # Machine-readable with holons mapped to each stage
+./holos resonate                            # Cross-axis resonance table
+./holos resonate --json                     # Machine-readable with resonance counts
+```
+
+Axes draw from `taxonomy.yaml` — each defines a developmental dimension (e.g., `spiral_dynamics`, `scientific_paradigm`, `institutional_maturity`) with a stage sequence and applicable holon types.
+
+### 3.9 Motifs & Cross-Domain Patterns
+
+```bash
+./holos motif list                          # List all motifs
+./holos motif show <slug>                   # Show motif details + instances
+./holos motif create                        # CLI-guided motif creation (interactive prompts)
+./holos motif instantiate <slug> <holon_id> # Mark a holon as motif instance
+./holos motif seed                          # Scaffold all 11 seed motifs
+./holos motif emerging                      # List ai-draft bridges awaiting review
+```
+
+Motifs (taxonomy T36) capture cross-domain patterns — recurring developmental structures that appear across disparate holon types.
+
+### 3.10 Knowledge Base & Provenance
+
+```bash
+./holos kb show <holon_id>                  # Show _kb.yaml for a holon
+./holos kb init <holon_id>                  # Create empty _kb.yaml
+./holos kb event <holon_id> --what <action> # Append a provenance event to _kb_events.jsonl
+./holos kb elevate <holon_id>               # Promote ai-synthesized KB to reviewed status
+./holos kb elevate <holon_id> --agent "AgentName"  # Tag the reviewer agent
+./holos kb reconcile <holon_id>             # Merge two divergent _kb.yaml files
+./holos provenance <holon_id>               # Filter _kb_events.jsonl for a holon
+```
+
+Knowledge base (`_kb.yaml`) and events (`_kb_events.jsonl`) track research state per holon. The `elevate` subcommand moves `verification_status` from `ai-synthesized` → `reviewed`, creating a default KB if none exists.
+
+### 3.11 Research & Investigations
+
+```bash
+./holos research                            # Research center gateway — counts briefings, investigations, stage-slices
+./holos investigation list                  # List all investigations
+./holos investigation list --json           # Machine-readable
+./holos investigation create                # Create new investigation (interactive — guided prompts)
+./holos investigation show <slug>           # Show investigation details
+./holos investigation show <slug> --json    # Machine-readable
 ./holos brief H.S11.T01.india              # Export full synthesis chain as a brief
 ./holos search "shadow projection"          # Full-text search across all content
 ```
+
+Investigations are structured `.md` files with YAML frontmatter under `_RESEARCH/investigations/`. The `create` subcommand scaffolds them via interactive prompts (title, description, methodology, status, tags).
+
+### 3.12 Expanded Query Filters
+
+```bash
+./holos query --scale S11 --type civilization                    # Standard filter
+./holos query --scale S70 --aspect Submergent_Structural_Fractures # Full-text KB aspect search
+./holos query --aspect shadow --json                              # Machine-readable + case-insensitive
+./holos query --drives-momentum stagnant                          # Filter by drive state
+./holos query --teleological-polarity STO                         # Filter by polarity
+./holos query --stage L5a                                         # Filter by center-of-gravity stage
+```
+
+The `--aspect` flag performs case-insensitive substring search in YAML-dumped `_kb.yaml` content across all filtered results. Other query filters (`--drives-momentum`, `--teleological-polarity`, `--stage`, etc.) match against `_meta.yaml` fields.
 
 ---
 
@@ -468,6 +550,34 @@ Each `./holos synthesize` call generates a `*.prompt.md` file in the holon's `_S
 ./holos validate-meta <path/_meta.yaml>
 ./holos diff <holon_id>
 ./holos lint
+
+# ── State, Timeline & Quadrant Placement ───────────────────────
+./holos state <holon_id>                   # Show cycle phase
+./holos state <holon_id> --collapsed       # Collapsed quadrant views
+./holos timeline <holon_id>                # Phase-change history
+
+# ── Developmental Analysis ─────────────────────────────────────
+./holos axis                               # List all axes
+./holos line <axis>                        # Show stage lineage
+./holos resonate                           # Cross-axis resonance
+
+# ── Motifs ─────────────────────────────────────────────────────
+./holos motif list                         # List motifs
+./holos motif create                       # Create new motif
+./holos motif show <slug>                  # Show motif details
+
+# ── Knowledge Base ─────────────────────────────────────────────
+./holos kb show <holon_id>                 # Show _kb.yaml
+./holos kb init <holon_id>                 # Create empty KB
+./holos kb elevate <holon_id>              # Promote to reviewed
+./holos kb event <holon_id> --what <act>   # Log event
+./holos provenance <holon_id>              # Filter event log
+
+# ── Research & Investigations ──────────────────────────────────
+./holos research                           # Research center gateway
+./holos investigation list                 # List investigations
+./holos investigation create               # Create new investigation
+./holos investigation show <slug>          # Show investigation
 
 # ── Research Export ────────────────────────────────────────────
 ./holos brief <holon_id>

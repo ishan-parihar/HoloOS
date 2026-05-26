@@ -85,6 +85,7 @@ docs/              ← Architecture docs, specs, audit reports
 # ── Discovery ──────────────────────────────────────────────────
 ./holos status                              # System overview: holon count, last audit
 ./holos query --scale S11 --type civilization
+./holos query --scale S11 --aspect Significator  # Full-text search within _kb.yaml on query results
 ./holos info H.S11.T01.india               # Full holon details: CoG, tier, metabolic state
 ./holos tree                                # Hierarchical tree view
 
@@ -117,14 +118,41 @@ docs/              ← Architecture docs, specs, audit reports
 ./holos synthesize --layer compare --holon-id H.S11.T01.india --compare-with H.S11.T01.china
 ./holos synthesize --layer stage-slice --stage L4 --holon-type civilization
 
+# ── State & History ────────────────────────────────────────────
+./holos state H.S11.T01.india              # Show lesser/greater cycle phases
+./holos state H.S03.LR.earth --collapsed   # Show collapsed quadrant placement (UL/UR local, LL/LR derived)
+./holos timeline H.S11.T01.india           # Show phase-change history
+
 # ── Validation ─────────────────────────────────────────────────
 ./holos check                               # Full validation (refresh + validate + audit)
 ./holos validate-meta <path/_meta.yaml>     # Schema + coupling rule checks
 ./holos diff H.S11.T01.india               # Compare vs git HEAD
 ./holos lint                                # Markdown frontmatter lint
 
-# ── Research Export ────────────────────────────────────────────
-./holos brief H.S11.T01.india              # Export research brief
+# ── Developmental Analysis ─────────────────────────────────────
+./holos axis                                # List 8 developmental axes with stage counts
+./holos line spiral_dynamics                # Show full stage lineage for an axis
+./holos resonate                            # Cross-axis resonance table (holons on 2+ axes)
+
+# ── Motifs (Cross-Domain Patterns) ────────────────────────────
+./holos motif list                          # List all motifs
+./holos motif show <slug>                   # Show motif details + instances
+./holos motif create                        # CLI-guided motif creation (interactive)
+./holos motif instantiate <slug> <holon_id> # Mark holon as motif instance
+
+# ── Knowledge Base & Provenance ───────────────────────────────
+./holos kb show <holon_id>                  # Show _kb.yaml for a holon
+./holos kb init <holon_id>                  # Create empty _kb.yaml
+./holos kb event <holon_id> --what <action> # Append a provenance event
+./holos kb elevate <holon_id>               # Promote ai-synthesized KB to reviewed
+./holos provenance <holon_id>               # Filter _kb_events.jsonl for a holon
+
+# ── Research & Investigations ──────────────────────────────────
+./holos research                            # Research center gateway (counts briefings, investigations, stage-slices)
+./holos investigation list                  # List all investigations
+./holos investigation create                # Create new investigation (interactive)
+./holos investigation show <slug>           # Show investigation details
+./holos brief H.S11.T01.india              # Export full synthesis chain as a brief
 ./holos search "collective shadow projection"  # Full-text search
 ```
 
