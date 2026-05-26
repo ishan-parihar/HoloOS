@@ -25,3 +25,24 @@ type_codes:
   T19: { name: Identity_Group,           description: Group identity,                 valid_scales: [S10, S23, S70] }
   T20: { name: Astronomical,             description: Cosmic body/system,             valid_scales: [S00, S01, S02] }
   T21: { name: Biological_Species,       description: Biological taxon,              valid_scales: [S04] }
+
+  # ── v5 trans-domain expansion (Pillar 4) ────────────────────────────────
+  T22: { name: Discipline,               description: Scientific discipline (parent of theories),   valid_scales: [S30, S50, S70] }
+  T23: { name: Scientific_Theory,        description: Specific scientific theory,                   valid_scales: [S50, S70] }
+  T24: { name: Paradigm,                 description: Kuhnian paradigm (research frame),            valid_scales: [S50, S70] }
+  T25: { name: Formal_System,            description: Mathematical/logical formal system,            valid_scales: [S50, S70] }
+  T26: { name: Mathematical_Object,      description: Specific mathematical entity,                 valid_scales: [S50, S70] }
+  T27: { name: Proof,                    description: Mathematical proof,                           valid_scales: [S50] }
+  T28: { name: Artwork,                  description: Individual artwork,                           valid_scales: [S50, S70] }
+  T29: { name: Aesthetic_Movement,       description: Art-historical movement,                      valid_scales: [S30, S70] }
+  T30: { name: Genre,                    description: Artistic genre/medium,                        valid_scales: [S30, S70] }
+  T31: { name: Contemplative_Practice,   description: Spiritual/contemplative practice,             valid_scales: [S30, S40, S70] }
+  T32: { name: Ontological_Category,     description: Philosophical category-of-being,              valid_scales: [S50, S70] }
+  T33: { name: Metaphysical_Position,    description: Specific metaphysical stance,                 valid_scales: [S50, S70] }
+  T34: { name: Epistemic_Practice,       description: Philosophical method of knowing,              valid_scales: [S50, S70] }
+  T35: { name: Phenomenal_State,         description: Specific phenomenal/experiential state,        valid_scales: [S40, S41] }
+  T36: { name: Cross_Domain_Pattern,     description: Trans-domain motif (archetypal pattern),       valid_scales: [S00, S70, S80] }
+  T37: { name: Research_Investigation,   description: R&D process / investigation as holon,         valid_scales: [S30, S40, S50] }
+  T38: { name: Argument,                 description: Logical/discursive argument,                  valid_scales: [S50, S70] }
+  T39: { name: Biological_Structure,     description: Gene, organ, biological substructure,         valid_scales: [S04] }
+  T40: { name: Ecosystem,                description: Ecological community/biome,                   valid_scales: [S03, S04] }

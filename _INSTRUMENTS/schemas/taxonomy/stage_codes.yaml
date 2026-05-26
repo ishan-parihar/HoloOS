@@ -59,34 +59,3 @@ stage_scale_crosswalk:
     scale_range: { min: S00, max: S12 }
     constraints: ["Post-harvest", "4th density — trans-scalar"]
 
-lines_of_development:
-  universal:
-    - Cognitive
-    - Moral
-    - Relational
-    - Technological
-  typology_specific:
-    civilization:
-      - Economic
-      - Governance
-      - Infrastructural
-      - Moral_Cultural
-    religion:
-      - Theological
-      - Liturgical
-      - Devotional
-    ideology:
-      - Philosophical
-      - Propagational
-    person:
-      - Action_Logic
-      - Somatic
-      - Emotional
-    organization:
-      - Strategic
-      - Operational
-      - Cultural
-    state:
-      - Governance
-      - Economic
-      - Social

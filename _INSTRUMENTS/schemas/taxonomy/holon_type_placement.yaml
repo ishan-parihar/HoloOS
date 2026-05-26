@@ -39,3 +39,24 @@ holon_type_placement:
   role:              { quadrant: UL, dimension: Interior, under_dir: Roles,              has_theaters: false, theater_manifestation: false }
   theater:           { special: theater, dimension: null,        has_theaters: false, theater_manifestation: true }
   crisis:            { special: theater, dimension: null,        has_theaters: false, theater_manifestation: true }
+
+  # ── v5 trans-domain expansion (Pillar 4) ──────────────────────────────
+  discipline:              { quadrant: LL, dimension: Interior, under_dir: Disciplines,          has_theaters: false, theater_manifestation: false }
+  scientific_theory:       { quadrant: LL, dimension: Interior, under_dir: Theories,             has_theaters: false, theater_manifestation: false }
+  paradigm:                { quadrant: LL, dimension: Interior, under_dir: Paradigms,            has_theaters: false, theater_manifestation: false }
+  formal_system:           { quadrant: LL, dimension: Interior, under_dir: Formal_Systems,       has_theaters: false, theater_manifestation: false }
+  mathematical_object:     { quadrant: LL, dimension: Interior, under_dir: Mathematical_Objects, has_theaters: false, theater_manifestation: false }
+  proof:                   { quadrant: LL, dimension: Interior, under_dir: Proofs,               has_theaters: false, theater_manifestation: false }
+  artwork:                 { quadrant: LL, dimension: Interior, under_dir: Artworks,             has_theaters: false, theater_manifestation: false }
+  aesthetic_movement:      { quadrant: LL, dimension: Interior, under_dir: Aesthetic_Movements,  has_theaters: false, theater_manifestation: false }
+  genre:                   { quadrant: LL, dimension: Interior, under_dir: Genres,               has_theaters: false, theater_manifestation: false }
+  contemplative_practice:  { quadrant: LL, dimension: Interior, under_dir: Contemplative,        has_theaters: false, theater_manifestation: false }
+  ontological_category:    { quadrant: LL, dimension: Interior, under_dir: Ontological,          has_theaters: false, theater_manifestation: false }
+  metaphysical_position:   { quadrant: LL, dimension: Interior, under_dir: Metaphysical,         has_theaters: false, theater_manifestation: false }
+  epistemic_practice:      { quadrant: LL, dimension: Interior, under_dir: Epistemic,            has_theaters: false, theater_manifestation: false }
+  phenomenal_state:        { quadrant: UL, dimension: Interior, under_dir: Phenomenal,           has_theaters: false, theater_manifestation: false }
+  cross_domain_pattern:    { special: motif,  dimension: null,    under_dir: _Motifs,             has_theaters: false, theater_manifestation: false }
+  research_investigation:  { quadrant: UR, dimension: Exterior, under_dir: Investigations,       has_theaters: false, theater_manifestation: false }
+  argument:                { quadrant: LL, dimension: Interior, under_dir: Arguments,            has_theaters: false, theater_manifestation: false }
+  biological_structure:    { quadrant: LR, dimension: Exterior, under_dir: Things,               has_theaters: false, theater_manifestation: false }
+  ecosystem:               { quadrant: LR, dimension: Exterior, under_dir: Biospheric,           has_theaters: false, theater_manifestation: false }
