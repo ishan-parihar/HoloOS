@@ -1,0 +1,83 @@
+# Bridge Types — HoloOS v5
+# Typed edges for trans-domain semantic relations between holons.
+# Used by relations.semantic.bridges in _meta.yaml.
+
+bridge_types:
+
+  structural_isomorphism:
+    label: "Structural Isomorphism"
+    description: "Same underlying form across different substrates."
+    directionality: bidirectional
+    examples:
+      - "śūnyatā ↔ quantum vacuum (both = generative ground)"
+      - "Krebs cycle ↔ market self-reinforcement (autocatalysis)"
+
+  phenomenological_resonance:
+    label: "Phenomenological Resonance"
+    description: "Different forms producing the same lived/observed pattern."
+    directionality: bidirectional
+    examples:
+      - "mystical union ↔ jhāna absorption (different traditions, similar phenomenology)"
+
+  formal_dual:
+    label: "Formal Dual"
+    description: "Mathematically/logically dual structures."
+    directionality: bidirectional
+    examples:
+      - "category ↔ opposite category"
+      - "particle representation ↔ wave representation (Fourier dual)"
+
+  epistemic_substrate:
+    label: "Epistemic Substrate"
+    description: "One holon provides the knowledge-ground for another."
+    directionality: directed
+    examples:
+      - "set theory → modern algebra"
+      - "thermodynamics → statistical mechanics"
+
+  historical_descent:
+    label: "Historical Descent"
+    description: "Genealogical/intellectual descent across domains."
+    directionality: directed
+    examples:
+      - "Newtonian mechanics → relativistic mechanics"
+      - "Greek atomism → modern atomic theory"
+
+  archetypal_motif:
+    label: "Archetypal Motif Instance"
+    description: "Instance-of a registered cross-domain pattern (motif)."
+    directionality: directed   # holon → motif
+    requires: motif_ref
+    examples:
+      - "shunyata --[archetypal_motif]--> emptiness-as-generative-ground"
+
+  complementarity:
+    label: "Complementarity Pair"
+    description: "Mutually constitutive pair (figure/ground, wave/particle)."
+    directionality: bidirectional
+    examples:
+      - "eros ↔ agape"
+      - "agency ↔ communion"
+      - "wave ↔ particle"
+
+  recursive_self_similarity:
+    label: "Recursive Self-Similarity"
+    description: "Same pattern recurring across scales within the same domain."
+    directionality: bidirectional
+    examples:
+      - "AQAL quadrants at individual ↔ AQAL quadrants at civilizational"
+      - "Mandelbrot zoom levels"
+
+# Confidence levels for bridge claims
+confidence_levels:
+  speculative: { min: 0.0, max: 0.3, label: "Speculative / ai-drafted" }
+  plausible:   { min: 0.3, max: 0.6, label: "Plausible / reviewer-flagged" }
+  strong:      { min: 0.6, max: 0.85, label: "Strong / cross-validated" }
+  established: { min: 0.85, max: 1.0, label: "Established / published" }
+
+# Workflow states for a bridge claim
+established_by:
+  - ai-draft
+  - reviewed
+  - cross-validated
+  - published

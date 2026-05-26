@@ -1,0 +1,71 @@
+# Atman Defenses — HoloOS v5 (Pillar 1)
+# The 4+ psychic-defense mechanisms a holon's archetypal_mind deploys
+# to preserve its current Significator against transformation pressure.
+# Used in archetypal_mind.lesser_cycle.shadows.atman_project and
+# the Layer 19 archetypal-coherence synthesis.
+
+atman_defenses:
+
+  denial:
+    label: "Denial"
+    description: "Refusing to acknowledge a structural fracture or anomalous evidence."
+    structural_signature: "Submergent_Knot_Inventory shows persistent unfilled stubs."
+    archetypal_register: ["Catalyst (distortion)", "Experience (fracture)"]
+    healthy_use: "Brief stabilization during crisis"
+    pathological_use: "Long-term avoidance preventing transformation"
+
+  projection:
+    label: "Projection"
+    description: "Attributing one's unintegrated material to an external other."
+    structural_signature: "Repeated framing of internal fractures as externally-caused."
+    archetypal_register: ["Experience (fracture)", "Significator (boundary defense)"]
+    healthy_use: "Temporary externalization for examination"
+    pathological_use: "Persistent scapegoating, immobile identity"
+
+  splitting:
+    label: "Splitting"
+    description: "All-good vs all-bad partitioning that cannot tolerate ambiguity."
+    structural_signature: "Crystallization toward extreme polarity without integration."
+    archetypal_register: ["Choice (premature lock)", "Catalyst (binary distortion)"]
+    healthy_use: "Early developmental scaffolding"
+    pathological_use: "Inability to hold paradox or complexity"
+
+  reaction-formation:
+    label: "Reaction Formation"
+    description: "Acting in the exact opposite of an unintegrated drive."
+    structural_signature: "Stated values mismatch observed behavior in specific domains."
+    archetypal_register: ["Drives (inversion)", "Significator (overcompensation)"]
+    healthy_use: "Building counter-habits during recovery"
+    pathological_use: "Sclerotic moralism, hidden shadow"
+
+  sublimation:
+    label: "Sublimation"
+    description: "Redirecting drive energy into culturally valued activity."
+    structural_signature: "High productive output coincident with under-integrated fracture."
+    archetypal_register: ["Drives", "Great Way"]
+    healthy_use: "Mature defense — channels drive coherently"
+    pathological_use: "Workaholism masking unmet needs"
+
+  dissociation:
+    label: "Dissociation"
+    description: "Splitting awareness from experience to escape unbearable affect."
+    structural_signature: "Gaps in narrative continuity; depersonalization markers."
+    archetypal_register: ["Catalyst", "Experience", "Matrix (de-coherence)"]
+    healthy_use: "Acute trauma protection"
+    pathological_use: "Chronic loss of agency, fragmented self"
+
+  idealization:
+    label: "Idealization"
+    description: "Investing another with one's projected wholeness."
+    structural_signature: "Disproportionate weight given to a single Significator-source."
+    archetypal_register: ["Significator (outsourced)", "Potentiator (inflated)"]
+    healthy_use: "Apprenticeship and admiration"
+    pathological_use: "Loss of self in figure-of-authority"
+
+  devaluation:
+    label: "Devaluation"
+    description: "Denigrating another to preserve one's own Significator."
+    structural_signature: "Reactive dismissal of disconfirming evidence or peers."
+    archetypal_register: ["Significator (brittle)", "Choice (premature)"]
+    healthy_use: "Discernment of misalignment"
+    pathological_use: "Cynicism, isolation, refusal of feedback"

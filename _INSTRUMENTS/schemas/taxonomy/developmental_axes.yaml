@@ -1,0 +1,174 @@
+# Developmental Axes — HoloOS v5
+# Maps axis IDs to stage sequences and default holon applicability.
+# User-defined axes can be appended at the bottom.
+
+developmental_axes:
+
+  spiral_dynamics:
+    label: "Spiral Dynamics / Wilber Integral"
+    stages: [L1, L2, L3, L4, L5a, L5ap, L5b, L6a, L6b, L6bp, L6bpp, L7, L8]
+    stage_labels:
+      L1: "Infrared — Archaic/Instinctive"
+      L2: "Magenta — Magical/Animistic"
+      L3: "Red — Power/Egocentric"
+      L4: "Amber — Order/Mythic"
+      L5a: "Orange — Achievement/Rational"
+      L5ap: "Orange+ — Achievement-plus"
+      L5b: "Green — Pluralistic/Relativistic"
+      L6a: "Teal — Systemic/Integral-early"
+      L6b: "Turquoise — Holonic/Integral"
+      L6bp: "Turquoise+ — Integral-plus"
+      L6bpp: "Turquoise++ — Integral-advanced"
+      L7: "Violet — Transpersonal"
+      L8: "4D Unity / Post-Harvest"
+    applies_to_default:
+      - person
+      - civilization
+      - civilization_bloc
+      - organization
+      - religion
+      - ideology
+      - identity_group
+      - movement
+      - network
+      - family
+      - theater
+      - state
+      - city
+
+  scientific_paradigm:
+    label: "Scientific Paradigm Cycle (Kuhn)"
+    stages:
+      - pre-paradigmatic
+      - normal-science
+      - anomaly-accumulation
+      - crisis
+      - revolution
+      - post-revolution-consolidation
+    stage_labels:
+      pre-paradigmatic: "Pre-Paradigmatic — competing schools"
+      normal-science: "Normal Science — puzzle solving within paradigm"
+      anomaly-accumulation: "Anomaly Accumulation — cracks widening"
+      crisis: "Crisis — paradigm breakdown"
+      revolution: "Revolution — Gestalt switch"
+      post-revolution-consolidation: "Post-Revolution Consolidation"
+    applies_to_default:
+      - discipline
+      - scientific_theory
+      - paradigm
+
+  mathematical_paradigm:
+    label: "Mathematical Formalization Depth"
+    stages:
+      - informal
+      - axiomatic
+      - formal
+      - categorical
+      - foundational
+      - meta-foundational
+    stage_labels:
+      informal: "Informal — intuitive, pre-axiomatic"
+      axiomatic: "Axiomatic — Euclid-style"
+      formal: "Formal — logic/set-theoretic"
+      categorical: "Categorical — arrows and functors"
+      foundational: "Foundational — HoTT / topos-theoretic"
+      meta-foundational: "Meta-Foundational — self-referential foundations"
+    applies_to_default:
+      - formal_system
+      - mathematical_object
+      - proof_system
+
+  artistic_movement:
+    label: "Aesthetic Movement Lifecycle"
+    stages:
+      - proto
+      - emerging
+      - canonical
+      - mature
+      - mannerist
+      - post
+      - revival
+    stage_labels:
+      proto: "Proto — incubating"
+      emerging: "Emerging — first exemplars"
+      canonical: "Canonical — defining works"
+      mature: "Mature — full expression"
+      mannerist: "Mannerist — self-conscious repetition"
+      post: "Post — reaction and dissolution"
+      revival: "Revival — conscious return"
+    applies_to_default:
+      - aesthetic_movement
+      - genre
+      - artwork
+
+  biological_organization:
+    label: "Biological Hierarchical Complexity"
+    stages:
+      - molecular
+      - sub-cellular
+      - cellular
+      - tissue
+      - organ
+      - organism
+      - population
+      - species
+      - biome
+      - biosphere
+    applies_to_default:
+      - species
+      - biome
+      - biosphere
+      - organism
+
+  evolutionary_complexity:
+    label: "Pan-Evolutionary Complexity (Universal)"
+    stages:
+      - physical
+      - chemical
+      - biological
+      - neurological
+      - mental
+      - social
+      - cultural
+      - spiritual
+      - integral
+    applies_to_default:
+      - universe
+      - galaxy_cluster
+      - galaxy
+      - stellar_system
+      - planet
+      - biosphere
+
+  contemplative_depth:
+    label: "Contemplative Realization Depth"
+    stages:
+      - intentional
+      - concentrative
+      - insight
+      - formless
+      - non-dual
+      - integral
+    applies_to_default:
+      - religion
+      - spiritual_lineage
+      - concept
+
+  institutional_maturity:
+    label: "Institutional Maturity (Organizational)"
+    stages:
+      - nascent
+      - forming
+      - norming
+      - performing
+      - institutionalized
+      - sclerotic
+      - reforming
+      - dissolved
+    applies_to_default:
+      - organization
+      - inter_govt_org
+      - legal_document
+      - network
+
+  # ── User-defined axes can be appended below this line ──────────
