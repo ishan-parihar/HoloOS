@@ -430,6 +430,27 @@ def resolve_output_paths(holon: Holon, layer: str,
              "description": "Layer 16: Integrative Unified Understanding — tetra-quadrantic scale-coupling summary"}
         ]
 
+    elif layer == "cross-domain":
+        # Layer 17 — trans-domain motif synthesis (Pillar 4)
+        return [
+            {"path": rel(hp / "_Synthesis" / "_CROSS_DOMAIN_MOTIFS.md"),
+             "description": "Layer 17: Cross-Domain Motifs — identify trans-domain archetypal patterns this holon instantiates"}
+        ]
+
+    elif layer == "state-transition":
+        # Layer 18 — analyze lesser/greater cycle history (Pillar 2)
+        return [
+            {"path": rel(hp / "_Synthesis" / "_CYCLE_DYNAMICS.md"),
+             "description": "Layer 18: Cycle Dynamics — analyze lesser/greater cycle phase history and predict next transitions"}
+        ]
+
+    elif layer == "archetypal-coherence":
+        # Layer 19 — how all 8 archetypes align/misalign (Pillar 1)
+        return [
+            {"path": rel(hp / "_Synthesis" / "_ARCHETYPAL_COHERENCE.md"),
+             "description": "Layer 19: Archetypal Coherence — unified report on alignment/misalignment of all 8 archetypal-mind structures"}
+        ]
+
     return []
 
 
@@ -584,6 +605,62 @@ def collect_content(holon: Holon, layer: str,
         ctx["ur_overview"] = _read_q("UR", "overview")
         ctx["ll_overview"] = _read_q("LL", "overview")
         ctx["lr_overview"] = _read_q("LR", "overview")
+
+    elif layer == "cross-domain":
+        from . import bridges as br
+        # Existing bridges and motif instances
+        existing = holon.meta.get("relations", {}).get("semantic", {}).get("bridges", []) or []
+        ctx["existing_bridges"] = "\n".join(
+            f"- {b.get('target')} via {b.get('type')} (conf={b.get('confidence')})"
+            for b in existing
+        ) or "(no existing bridges)"
+        motifs = br.discover_motifs()
+        ctx["available_motifs"] = "\n".join(
+            f"- {m.holon_id}: {m.name} — {m.meta.get('description', '')}"
+            for m in motifs
+        ) or "(no motifs scaffolded; run holos motif seed)"
+        ctx["holon_summary"] = str(holon.meta.get("description", "")) or holon.name
+
+    elif layer == "state-transition":
+        from . import state_machine as sm
+        try:
+            current = sm.get_current_state(holon.path)
+            lesser_hist = list(sm.read_history(holon.path, "lesser"))
+            greater_hist = list(sm.read_history(holon.path, "greater"))
+            ctx["current_lesser_phase"] = current.get("lesser_phase", "unknown")
+            ctx["current_greater_phase"] = current.get("greater_phase", "unknown")
+            ctx["lesser_history_count"] = len(lesser_hist)
+            ctx["greater_history_count"] = len(greater_hist)
+            ctx["lesser_history"] = "\n".join(
+                f"- {e.get('ts')}: {e.get('from')} → {e.get('to')} ({e.get('reason', '')})"
+                for e in lesser_hist[-10:]
+            ) or "(no lesser-cycle transitions logged)"
+            ctx["greater_history"] = "\n".join(
+                f"- {e.get('ts')}: {e.get('from')} → {e.get('to')} ({e.get('reason', '')})"
+                for e in greater_hist[-10:]
+            ) or "(no greater-cycle transitions logged)"
+        except Exception as exc:
+            ctx["state_machine_error"] = str(exc)
+            ctx["current_lesser_phase"] = "unknown"
+            ctx["current_greater_phase"] = "unknown"
+            ctx["lesser_history"] = ctx["greater_history"] = "(state machine not initialized)"
+
+    elif layer == "archetypal-coherence":
+        from . import meta_compat as mc
+        m = holon.meta
+        ctx["matrix_state"] = mc.matrix_state(m) or "(undetermined)"
+        ctx["potentiator_access"] = mc.potentiator_access(m) or "(undetermined)"
+        ctx["distortion_mode"] = mc.distortion_mode(m) or "(undetermined)"
+        ctx["dark_fractures"] = str(mc.dark_fractures(m)) or "(none)"
+        ctx["golden_horizon"] = str(mc.golden_horizon(m)) or "(none)"
+        ctx["atman_project"] = mc.atman_project(m) or "(undetermined)"
+        ctx["drives"] = str(mc.drives(m)) or "(undetermined)"
+        ctx["momentum"] = mc.momentum(m) or "(undetermined)"
+        ctx["primary_vector"] = mc.primary_vector(m) or "(undetermined)"
+        ctx["significator"] = str(mc.significator(m)) or "(undetermined)"
+        ctx["transformation"] = str(mc.transformation(m)) or "(undetermined)"
+        ctx["choice_polarity"] = str(mc.choice_polarity(m)) or "(undetermined)"
+        ctx["eros_agape"] = mc.eros_agape_balance(m) or "(undetermined)"
 
     return ctx
 

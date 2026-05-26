@@ -37,17 +37,15 @@ def _matches_shadow(holon: Holon, kind: str, stage: str) -> bool:
     elif kind == "golden_addictions":
         horizon = shadows.get("emergent_potential_horizon", []) or []
         return any(
-            isinstance(h, dict) and h.get("target_stage") == stage and (
-                h.get("resistance_mechanism") == "substitution" or "addiction" in h.get("id", "").lower()
-            )
+            isinstance(h, dict) and h.get("target_stage") == stage and
+            h.get("resistance_mechanism") == "substitution"
             for h in horizon
         )
     elif kind == "golden_allergies":
         horizon = shadows.get("emergent_potential_horizon", []) or []
         return any(
-            isinstance(h, dict) and h.get("target_stage") == stage and (
-                h.get("resistance_mechanism") in ("isolation", "desacralizing", "rationalization") or "allergy" in h.get("id", "").lower()
-            )
+            isinstance(h, dict) and h.get("target_stage") == stage and
+            h.get("resistance_mechanism") in ("isolation", "desacralizing", "rationalization")
             for h in horizon
         )
     return False
