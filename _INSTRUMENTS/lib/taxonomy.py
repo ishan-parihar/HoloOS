@@ -123,6 +123,55 @@ def stage_dir_name(stage_code: str) -> str:
     return f"{stage_code}_{name_parts}"
 
 
+# ── Developmental Axes API ────────────────────────────────────────────────────
+
+def developmental_axes() -> dict:
+    """Return the developmental_axes registry from taxonomy."""
+    return load_taxonomy().get("developmental_axes", {})
+
+
+def stages_for_axis(axis_id: str) -> list[str]:
+    """Return ordered stage list for a given axis (e.g. 'scientific_paradigm')."""
+    ax = developmental_axes().get(axis_id, {})
+    return ax.get("stages", [])
+
+
+def axis_for(holon_type: str) -> str:
+    """Return the default primary axis for a holon type.
+
+    Falls back to 'spiral_dynamics' if the type has no more specific match.
+    """
+    axes = developmental_axes()
+    for axis_id, ax_data in axes.items():
+        if holon_type in ax_data.get("applies_to_default", []):
+            return axis_id
+    return "spiral_dynamics"
+
+
+def is_valid_stage_for_axis(stage_code: str, axis_id: str) -> bool:
+    """Check whether stage_code is valid within the given axis."""
+    stages = stages_for_axis(axis_id)
+    if stages:
+        return stage_code in stages
+    # Fallback: check against the universal spiral_dynamics stage codes
+    return stage_code in stage_codes()
+
+
+def lines_of_development() -> dict:
+    """Return the lines_of_development registry from taxonomy."""
+    return load_taxonomy().get("lines_of_development", {})
+
+
+def lines_for_holon_type(holon_type: str) -> list[dict]:
+    """Return the combined list of universal + type-specific lines for a holon type."""
+    lod = lines_of_development()
+    result = list(lod.get("universal", []))
+    # Add domain-specific lines if present
+    type_lines = lod.get(holon_type, [])
+    result.extend(type_lines)
+    return result
+
+
 def stage_code_map() -> dict:
     """Canonical stage-to-alias mapping for L-codes (taxonomy canonical).
 

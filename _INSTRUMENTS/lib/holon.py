@@ -46,7 +46,43 @@ class Holon:
 
     @property
     def scale_code(self) -> str:
+        """Organizational scale (S-code, e.g. S11). Reads stage_of_complexity field."""
         return self.meta.get("stage_of_complexity", self.meta.get("scale_code", ""))
+
+    @property
+    def cog_stage(self) -> str:
+        """Developmental center-of-gravity (L-code, e.g. L4). Distinct from scale_code."""
+        return self.meta.get("center_of_gravity_stage", "")
+
+    @property
+    def primary_axis(self) -> str:
+        """Primary developmental axis for this holon.
+
+        Reads from stage.primary_axis (v5 multi-axis format) if present,
+        otherwise infers from holon_type via taxonomy.
+        """
+        stage_field = self.meta.get("stage")
+        if isinstance(stage_field, dict):
+            return stage_field.get("primary_axis") or self._infer_axis()
+        return self._infer_axis()
+
+    def _infer_axis(self) -> str:
+        from .taxonomy import axis_for
+        return axis_for(self.holon_type)
+
+    @property
+    def center_of_gravity(self) -> list[str]:
+        """Center-of-gravity stage codes (single or multi-peak) from v5 stage field."""
+        stage_field = self.meta.get("stage")
+        if isinstance(stage_field, dict):
+            cog = stage_field.get("center_of_gravity", [])
+            if isinstance(cog, list):
+                return cog
+            if isinstance(cog, str):
+                return [cog]
+        # Fallback: old-style string or cog_stage property
+        cog_old = self.cog_stage
+        return [cog_old] if cog_old else []
 
     @property
     def type_code(self) -> str:
@@ -116,9 +152,10 @@ def find_holon_by_id(holon_id: str) -> Optional[Holon]:
 def derive_holon_id(scale_code: str, type_code: str, slug: str, quadrant: Optional[str] = None) -> str:
     if not is_valid_scale(scale_code):
         raise ValueError(f"Invalid scale_code: {scale_code}")
-    id_part = quadrant if quadrant else type_code
-    if not is_valid_type(type_code) and id_part not in ["UL", "UR", "LL", "LR"] and not re.match(r"^T\d{2}$", id_part):
-        raise ValueError(f"Invalid type_code/quadrant: {id_part}")
+    # Canonical grammar: H.{S##}.{T##}.{slug} — quadrant arg kept for compatibility but not used
+    id_part = type_code
+    if not is_valid_type(type_code) and not re.match(r"^T\d{2}$", id_part):
+        raise ValueError(f"Invalid type_code: {id_part}")
     slug_clean = slug.lower().replace("_", "-").replace(" ", "-")
     if not re.match(r"^[a-z0-9-]+$", slug_clean):
         raise ValueError(f"Invalid slug: {slug}")
