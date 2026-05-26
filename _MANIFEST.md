@@ -1,6 +1,6 @@
 # CivilizationOS — Holon Manifest
 
-*Auto-generated registry. 68 holons.*
+*Auto-generated registry. 79 holons.*
 
 ## All Holons (by Holon ID)
 
@@ -74,3 +74,14 @@
 | `H.S70.LL.marxism` | Marxism | ideology | S70 | `_UNIVERSE/universe/LR/_sub/Galaxy_Clusters/local-group/LR/_sub/Galaxies/milky-way/LR/_sub/Stellar_Systems/sol/LR/_sub/Planets/earth/LL/_sub/Ideologies/marxism` |
 | `H.S70.LL.neoliberalism` | Neoliberalism | ideology | S70 | `_UNIVERSE/universe/LR/_sub/Galaxy_Clusters/local-group/LR/_sub/Galaxies/milky-way/LR/_sub/Stellar_Systems/sol/LR/_sub/Planets/earth/LL/_sub/Ideologies/neoliberalism` |
 | `H.S70.LL.sikhism` | Sikhism | religion | S70 | `_UNIVERSE/universe/LR/_sub/Galaxy_Clusters/local-group/LR/_sub/Galaxies/milky-way/LR/_sub/Stellar_Systems/sol/LR/_sub/Planets/earth/LL/_sub/Religions/sikhism` |
+| `H.S70.T36.attractor-basin` | Attractor Basin | cross_domain_pattern | S70 | `_UNIVERSE/_Motifs/attractor-basin` |
+| `H.S70.T36.autocatalytic-loop` | Autocatalytic Loop | cross_domain_pattern | S70 | `_UNIVERSE/_Motifs/autocatalytic-loop` |
+| `H.S70.T36.complementarity-pair` | Complementarity Pair | cross_domain_pattern | S70 | `_UNIVERSE/_Motifs/complementarity-pair` |
+| `H.S70.T36.dialectical-synthesis` | Dialectical Synthesis | cross_domain_pattern | S70 | `_UNIVERSE/_Motifs/dialectical-synthesis` |
+| `H.S70.T36.edge-of-chaos-emergence` | Edge-of-Chaos Emergence | cross_domain_pattern | S70 | `_UNIVERSE/_Motifs/edge-of-chaos-emergence` |
+| `H.S70.T36.emptiness-as-generative-ground` | Emptiness as Generative Ground | cross_domain_pattern | S70 | `_UNIVERSE/_Motifs/emptiness-as-generative-ground` |
+| `H.S70.T36.figure-ground-dynamics` | Figure–Ground Dynamics | cross_domain_pattern | S70 | `_UNIVERSE/_Motifs/figure-ground-dynamics` |
+| `H.S70.T36.fractal-recursion` | Fractal Recursion | cross_domain_pattern | S70 | `_UNIVERSE/_Motifs/fractal-recursion` |
+| `H.S70.T36.heros-journey` | Hero's Journey | cross_domain_pattern | S70 | `_UNIVERSE/_Motifs/heros-journey` |
+| `H.S70.T36.transcend-and-include` | Transcend and Include | cross_domain_pattern | S70 | `_UNIVERSE/_Motifs/transcend-and-include` |
+| `H.S70.T36.veil-and-revelation` | Veil and Revelation | cross_domain_pattern | S70 | `_UNIVERSE/_Motifs/veil-and-revelation` |
