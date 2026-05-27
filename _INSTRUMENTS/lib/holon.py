@@ -107,7 +107,47 @@ class Holon:
 
     @property
     def canonical_parent(self) -> Optional[str]:
+        """Return the canonical parent from the new ``edges.parent`` field (preferred)
+        or fall back to the old ``relations.vertical.canonical_parent``."""
+        edges = self.meta.get("edges", {}) or {}
+        if edges.get("parent"):
+            return edges["parent"]
         return self.meta.get("relations", {}).get("vertical", {}).get("canonical_parent")
+
+    @property
+    def edges_data(self) -> dict:
+        """Return the full ``edges`` block, or empty dict if absent."""
+        return self.meta.get("edges", {}) or {}
+
+    @property
+    def temporal_data(self) -> dict:
+        """Return the full ``temporal`` block, or empty dict if absent."""
+        return self.meta.get("temporal", {}) or {}
+
+    @property
+    def edge_parent(self) -> Optional[str]:
+        """Convenience: the single parent from edges block."""
+        return self.edges_data.get("parent") or None
+
+    @property
+    def edge_children(self) -> dict[str, list[str]]:
+        """Convenience: children grouped by type (interior, exterior, collective)."""
+        return self.edges_data.get("children", {}) or {}
+
+    @property
+    def edge_subjects(self) -> list[str]:
+        """Precomputed list of all related holon_ids (for O(1) graph queries)."""
+        return self.edges_data.get("subjects", []) or []
+
+    @property
+    def timeline_present(self) -> bool:
+        """Whether a _TIMELINE.yaml exists for this holon."""
+        return bool(self.temporal_data.get("timeline_present", False))
+
+    @property
+    def current_era(self) -> Optional[str]:
+        """Current era/epoch label (from temporal block)."""
+        return self.temporal_data.get("current_era") or None
 
     @property
     def relative_path(self) -> Path:
@@ -193,3 +233,55 @@ def compute_canonical_path(holon_path: Path) -> str:
         return str(holon_path.relative_to(find_repo_root()))
     except ValueError:
         return str(holon_path)
+
+
+# ─── ID normalization ───────────────────────────────────────────
+
+LEGACY_QUADRANTS = {"UL", "UR", "LL", "LR"}
+
+
+def normalize_holon_id(holon: Holon, dry_run: bool = False) -> tuple[bool, str]:
+    """Check if holon_id uses legacy quadrant format and migrate to T-code format.
+
+    Returns (changed, message) where message is the new ID if changed,
+    or a reason if unchanged.
+    """
+    if not holon.holon_id:
+        return False, "no holon_id"
+    parts = holon.holon_id.split(".")
+    if len(parts) != 4 or parts[2] not in LEGACY_QUADRANTS:
+        return False, "already canonical"
+
+    tcode = holon.type_code
+    if not tcode:
+        return False, f"cannot determine type_code for holon_type={holon.holon_type!r}"
+
+    new_id = f"H.{parts[1]}.{tcode}.{parts[3]}"
+    if not dry_run:
+        meta = load_meta(holon.path)
+        meta["holon_id"] = new_id
+        write_meta(holon.path, meta)
+    return True, new_id
+
+
+def normalize_all_holon_ids(dry_run: bool = False) -> list[dict]:
+    """Iterate all holons and normalize any legacy quadrant-format IDs.
+
+    Args:
+        dry_run: If True, return what *would* change without writing.
+
+    Returns:
+        List of change records: {old_id, new_id, path, status}
+    """
+    changes: list[dict] = []
+    for holon in discover_holons():
+        old_id = holon.holon_id
+        changed, message = normalize_holon_id(holon, dry_run=dry_run)
+        if changed:
+            changes.append({
+                "old_id": old_id,
+                "new_id": message,
+                "path": str(holon.relative_path),
+                "status": "would_change" if dry_run else "changed",
+            })
+    return changes

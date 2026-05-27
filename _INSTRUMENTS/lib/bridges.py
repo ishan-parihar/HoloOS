@@ -228,7 +228,11 @@ def scaffold_motif(motif_slug: str, *, label: str = "", description: str = "",
         "exemplars": exemplars or [],
         "schema_version": "v5",
         "relations": {
-            "vertical": {"canonical_parent": None},
+            "vertical": {
+                "superstrate": None,
+                "general_parent": None,
+                "substrates": {"interior": [], "exterior": []},
+            },
             "horizontal": [],
             "semantic": {"bridges": []},
         },

@@ -12,7 +12,7 @@ import inquirer
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from lib.paths import find_repo_root, TOP_LEVEL_DIRS, QUADRANT_NAMES, DIMENSION_NAMES, QUADRANT_TO_DIMENSION, DIMENSION_QUADRANTS
-from lib.holon import discover_holons, find_holon_by_id, derive_holon_id
+from lib.holon import discover_holons, find_holon_by_id, derive_holon_id, normalize_all_holon_ids
 from lib.taxonomy import scale_codes, type_codes, stage_codes, get_placement, load_taxonomy
 from lib import scaffold as sc
 from lib import manifest as mf
@@ -554,12 +554,41 @@ def cmd_transition(args):
 
 
 def cmd_timeline(args):
-    """Show phase-change history for a holon."""
-    from lib.state_machine import read_history
+    """Show _TIMELINE.yaml events and/or phase-change history for a holon."""
     holon = find_holon_by_id(args.holon_id)
     if not holon:
         print(red(f"❌ Not found: {args.holon_id}")); sys.exit(1)
 
+    # ── Show _TIMELINE.yaml events ──────────────────────────────
+    if getattr(args, "events", False):
+        from lib.timeline import read_timeline, get_eras
+        events = read_timeline(holon.path)
+        if not events:
+            print(f"No _TIMELINE.yaml events for {holon.holon_id}.")
+            return 0
+
+        eras = get_eras(events)
+        print(f"\n{bold(holon.name)} — Timeline ({len(events)} events)\n")
+        if eras:
+            era_line = ", ".join(f"{e['era']} ({e['start']}–{e['end']})" for e in eras)
+            print(f"  Eras: {cyan(era_line)}")
+            print()
+
+        for ev in events:
+            sig = "●" * int(ev.significance * 5) + "○" * (5 - int(ev.significance * 5))
+            print(f"  {dim(ev.date)}  {bold(ev.title)}")
+            if ev.description:
+                print(f"       {ev.description}")
+            if ev.era:
+                print(f"       Era: {ev.era} | Type: {ev.event_type} | {sig}")
+            print()
+
+        if args.json:
+            out([e.to_dict() for e in events], as_json=True)
+        return 0
+
+    # ── Show phase-change history (existing behavior) ────────────
+    from lib.state_machine import read_history
     cycle = getattr(args, "cycle", "lesser")
     events = read_history(holon.path, cycle)
     if not events:
@@ -576,6 +605,40 @@ def cmd_timeline(args):
     if args.json:
         out(events, as_json=True)
     return 0
+
+
+def cmd_compile_timeline(args):
+    """Sync _TIMELINE.yaml data into _meta.yaml temporal block."""
+    from lib.timeline import compile_timeline_sync
+    holon_id = getattr(args, "holon_id", None)
+
+    if holon_id:
+        holon = find_holon_by_id(holon_id)
+        if not holon:
+            print(red(f"❌ Not found: {holon_id}")); sys.exit(1)
+        result = compile_timeline_sync(holon.path, dry_run=args.dry_run)
+        if result["changed"]:
+            print(f"  {cyan(holon.holon_id)}: temporal block updated")
+            if args.dry_run:
+                print(f"    {result['changes']}")
+        else:
+            print(f"  {holon.holon_id}: already in sync")
+    else:
+        changed_count = 0
+        for holon in discover_holons():
+            result = compile_timeline_sync(holon.path, dry_run=args.dry_run)
+            if result["changed"]:
+                changed_count += 1
+                print(f"  {cyan(holon.holon_id)}: temporal block updated")
+                if args.dry_run:
+                    print(f"    {result['changes']}")
+        if changed_count == 0:
+            print("All holons already in sync.")
+        else:
+            print(green(f"\n✅ {changed_count} holon(s) updated."))
+
+    if not args.dry_run:
+        print(green("✅ _meta.yaml temporal blocks synced."))
 
 
 # ─── bridge / motif (Pillar 4) ─────────────────────────────────
@@ -869,6 +932,29 @@ def cmd_kb_reconcile(args):
 def cmd_migrate(args):
     """Migrate layout and schema: v3→v4 (dir layout) or v4→v5 (archetypal_mind schema)."""
     subcommand = getattr(args, "migration_target", "v3-to-v4")
+
+    if subcommand == "v3-1":
+        from lib.migration_v3_1 import run_migration_v3_1
+        from lib.paths import universe_dir
+        universe = universe_dir()
+        dry = getattr(args, "dry_run", False)
+        if dry:
+            print(yellow("── DRY RUN — no files will be written ──"))
+        print(f"Migrating _meta.yaml files to v3.1 edges schema under {universe}...")
+        results = run_migration_v3_1(universe, dry_run=dry, skip_existing=True)
+        if not results:
+            print(green("No holons needed parent migration."))
+            return 0
+        migrated = sum(1 for logs in results.values() if any("OK" in l for l in logs))
+        skipped = len(results) - migrated
+        for path, logs in results.items():
+            for line in logs:
+                print(line)
+        if dry:
+            print(f"\nDry run: {migrated} holons would be updated, {skipped} skipped.")
+        else:
+            print(green(f"\nMigration v3.1 complete: {migrated} holons had edges.parent set."))
+        return 0
 
     if subcommand == "v4-to-v5":
         from lib.migration_v5 import run_migration_v4_to_v5
@@ -1905,6 +1991,7 @@ def _build_agenda(holon, readiness: dict) -> list:
 def cmd_brief(args):
     """Export a research brief from a holon's synthesis chain."""
     from lib.synthesis import is_stub
+    from lib.timeline import read_timeline
     repo = find_repo_root()
     holon = find_holon_by_id(args.holon_id)
     if not holon:
@@ -1942,6 +2029,23 @@ def cmd_brief(args):
     sa = hp / "_Synthesis" / "_SHADOW_ANALYSIS.md"
     if not is_stub(sa):
         sections.append(f"\n---\n\n{sa.read_text(encoding='utf-8')}")
+
+    # Timeline section
+    tl = read_timeline(hp)
+    if tl:
+        eras = sorted(set(e.era for e in tl if e.era))
+        sig_count = sum(1 for e in tl if e.significance and e.significance >= 7)
+        tl_lines = [f"\n## Timeline\n"]
+        tl_lines.append(f"**Total events**: {len(tl)}  \n**Eras**: {', '.join(eras) if eras else 'none'}  \n**Significant events** (≥7): {sig_count}\n")
+        recent = sorted(tl, key=lambda e: e.date or "", reverse=True)[:5]
+        if recent:
+            tl_lines.append("\n### Recent Events\n")
+            for e in recent:
+                sig = f" [{e.significance}/10]" if e.significance else ""
+                tl_lines.append(f"- **{e.date or '???'}**{sig}: {e.title}")
+                if e.description:
+                    tl_lines.append(f"  _{e.description[:200]}_")
+        sections.append("\n".join(tl_lines))
 
     brief_text = "\n".join(sections)
 
@@ -2669,6 +2773,57 @@ def cmd_research(args):
     return 0
 
 
+# ─── normalize-ids ────────────────────────────────────────────
+def cmd_normalize_ids(args):
+    """Migrate legacy quadrant-format holon IDs to canonical T-code format."""
+    from lib.holon import normalize_all_holon_ids, discover_holons
+    changes = normalize_all_holon_ids(dry_run=args.dry_run)
+    if not changes:
+        print(green("✅ All holon IDs already canonical."))
+        return 0
+    print(bold(f"\n{'─── ID Normalization Report ───':^60}"))
+    for c in changes:
+        icon = "🔶" if args.dry_run else "✅"
+        print(f"  {icon} {c['old_id']}  →  {c['new_id']}")
+    print(green(f"\n  {len(changes)} holon(s) affected."))
+    if args.dry_run:
+        print(yellow("  Run without --dry-run to apply."))
+    return 0
+
+
+# ─── state-init ───────────────────────────────────────────────
+def cmd_state_init(args):
+    """Initialize _State_History/ for all holons (idempotent)."""
+    from lib import state_machine as sm
+    from lib.holon import discover_holons
+    holons = list(discover_holons())
+    count = 0
+    for holon in holons:
+        sm.init_state_history(holon.path)
+        count += 1
+    print(green(f"✅ State history initialized for {count} holons."))
+    return 0
+
+
+# ─── kb-ensure-all ────────────────────────────────────────────
+def cmd_kb_ensure_all(args):
+    """Ensure every holon has a _kb.yaml (idempotent)."""
+    from lib import kb
+    from lib.holon import discover_holons
+    holons = list(discover_holons())
+    created = 0
+    existing = 0
+    for holon in holons:
+        kbf = kb.kb_path(holon.path)
+        if kbf.exists():
+            existing += 1
+        else:
+            kb.ensure_kb(holon.path)
+            created += 1
+    print(green(f"✅ KB files: {existing} existing, {created} created ({existing + created} total holons)."))
+    return 0
+
+
 def main():
     p = argparse.ArgumentParser(description="holos — HoloOS CLI")
     p.add_argument("--json", action="store_true", help="Machine-readable JSON output")
@@ -2788,6 +2943,7 @@ def main():
     br = sub.add_parser("brief", help="Export research brief from synthesis chain")
     br.add_argument("holon_id")
     br.add_argument("--output", "-o", help="Output file path")
+    br.add_argument("--dry-run", action="store_true", help="Preview without writing")
     br.set_defaults(func=cmd_brief)
 
     # find
@@ -2900,8 +3056,8 @@ def main():
     # migrate
     mg = sub.add_parser("migrate", help="Migrate layout (v3→v4) or schema (v4→v5 archetypal_mind)")
     mg.add_argument("migration_target", nargs="?", default="v3-to-v4",
-                    choices=["v3-to-v4", "v4-to-v5"],
-                    help="Migration target: 'v3-to-v4' (dir layout) or 'v4-to-v5' (schema)")
+                    choices=["v3-to-v4", "v4-to-v5", "v3-1"],
+                    help="Migration target: 'v3-to-v4' (dir layout), 'v4-to-v5' (schema), or 'v3-1' (edges)")
     mg.add_argument("--dry-run", action="store_true", help="Preview changes without writing")
     mg.add_argument("--remove-old-blocks", action="store_true",
                     help="(v4-to-v5 only) Remove old flat blocks after migration")
@@ -2924,11 +3080,21 @@ def main():
     tr.set_defaults(func=cmd_transition)
 
     # timeline
-    tl2 = sub.add_parser("timeline", help="Show phase-change history for a holon")
+    tl2 = sub.add_parser("timeline", help="Show _TIMELINE.yaml events and phase-change history for a holon")
     tl2.add_argument("holon_id")
-    tl2.add_argument("--cycle", default="lesser", choices=["lesser", "greater"])
+    tl2.add_argument("--cycle", default="lesser", choices=["lesser", "greater"],
+                     help="Show phase-change history for this cycle (default: lesser)")
+    tl2.add_argument("--events", action="store_true",
+                     help="Show _TIMELINE.yaml chronological events instead of phase history")
     tl2.add_argument("--json", action="store_true")
     tl2.set_defaults(func=cmd_timeline)
+
+    # compile-timeline
+    ctl = sub.add_parser("compile-timeline",
+                         help="Sync _TIMELINE.yaml into _meta.yaml temporal block")
+    ctl.add_argument("holon_id", nargs="?", help="Specific holon (omit for all)")
+    ctl.add_argument("--dry-run", action="store_true", help="Preview changes without writing")
+    ctl.set_defaults(func=cmd_compile_timeline)
 
     # synthesize
     sy = sub.add_parser("synthesize", help="Generate synthesis prompt for AI agent execution")
@@ -3079,6 +3245,19 @@ def main():
     rsc = sub.add_parser("research", help="Research center gateway")
     rsc.add_argument("--json", action="store_true")
     rsc.set_defaults(func=cmd_research)
+
+    # ── normalize-ids ───────────────────────────────────────────
+    ni = sub.add_parser("normalize-ids", help="Migrate legacy quadrant-format IDs to canonical T-code format")
+    ni.add_argument("--dry-run", action="store_true", help="Preview changes without writing")
+    ni.set_defaults(func=cmd_normalize_ids)
+
+    # ── state-init ──────────────────────────────────────────────
+    si = sub.add_parser("state-init", help="Initialize _State_History/ for all holons")
+    si.set_defaults(func=cmd_state_init)
+
+    # ── kb-ensure-all ───────────────────────────────────────────
+    ke = sub.add_parser("kb-ensure-all", help="Ensure every holon has a _kb.yaml")
+    ke.set_defaults(func=cmd_kb_ensure_all)
 
     args = p.parse_args()
     # Propagate global flags to args namespace for subcommands

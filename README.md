@@ -16,11 +16,11 @@
 
 **Core claim:** Most civilizational analysis is blind in two quadrants (UL/LL). HoloOS makes the interior legible.
 
-This repository is a structured research environment — not a library, not an app. It organizes knowledge about civilizations, people, organizations, and movements into a consistent holarchical tree, each node populated across four quadrants (UL/UR/LL/LR) at every scale (Universe → Person).
+This repository is a structured research environment — not a library, not an app. It organizes knowledge about 79 holons (civilizations, people, organizations, movements) into a consistent holarchical tree, each node populated across four quadrants (UL/UR/LL/LR) at every scale (Universe → Person).
 
-### Schema Version: 3.0
+### Schema Version: 3.1
 
-The v3.0 schema introduces systems-theoretic framing: every holon has **Lesser Cycle** (intra-holonic catalyst processing), **Greater Cycle** (inter-holarchic evolutionary trajectory), and **tetra-holonic drives & shadows**.
+The v3.1 schema extends the v3.0 systems-theoretic framing with **explicit edge typing** (parent, children, semantic relations, bridges between domains) and a **temporal layer** for tracking holon development over time. Every holon now has a structured `edges` block alongside the existing Lesser Cycle, Greater Cycle, and tetra-holonic drives & shadows.
 
 ---
 
@@ -47,7 +47,7 @@ No build step. The CLI (`./holos`) is a single-file Python script.
 ## Architecture
 
 ```
-_UNIVERSE/         ← Holarchical tree (68+ holons, Universe → Person)
+_UNIVERSE/         ← Holarchical tree (79 holons, Universe → Person)
 _THEORY/           ← AQAL, Spiral Dynamics, Shadow Architecture, Archetypal Mind
 _RESEARCH/         ← Active investigations, briefings, stage-slices, comparisons
 _INSTRUMENTS/      ← CLI (./holos), lib/, schemas/, manifests/, templates/
@@ -59,7 +59,8 @@ docs/              ← Architecture docs, specs, audit reports
 
 ```
 [Holon]/
-├── _meta.yaml              # v3.0: metabolic_dynamics, evolutionary_dynamics, drives_and_shadows
+├── _meta.yaml              # v3.1: edges, temporal, metabolic_dynamics, evolutionary_dynamics, drives_and_shadows
+├── _TIMELINE.yaml          # v3.1: dated events, eras, significance (optional)
 ├── _PROFILE.md, _NARRATIVE.md, _RELATIONS.md, _OPEN_QUESTIONS.md
 ├── UL/  UL_Consciousness/  ← interior-experiential quadrant
 ├── UR/  UR_Behavior/       ← exterior-behavioral quadrant
@@ -118,10 +119,13 @@ docs/              ← Architecture docs, specs, audit reports
 ./holos synthesize --layer compare --holon-id H.S11.T01.india --compare-with H.S11.T01.china
 ./holos synthesize --layer stage-slice --stage L4 --holon-type civilization
 
-# ── State & History ────────────────────────────────────────────
-./holos state H.S11.T01.india              # Show lesser/greater cycle phases
-./holos state H.S03.LR.earth --collapsed   # Show collapsed quadrant placement (UL/UR local, LL/LR derived)
+# ── Edges & Timeline ───────────────────────────────────────────
+./holos compile-timeline H.S11.T01.india   # Compile _TIMELINE.yaml from synthesis events
 ./holos timeline H.S11.T01.india           # Show phase-change history
+./holos timeline H.S11.T01.india --events  # Show dated events
+
+# ── Migration ──────────────────────────────────────────────────
+./holos migrate v3-1                       # Populate edges.parent from directory hierarchy
 
 # ── Validation ─────────────────────────────────────────────────
 ./holos check                               # Full validation (refresh + validate + audit)

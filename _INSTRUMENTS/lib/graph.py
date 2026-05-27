@@ -128,31 +128,84 @@ def build_holonic_graph() -> nx.DiGraph:
             continue
 
         meta = h.meta or {}
+        # Prefer the new ``edges`` block (v3.1+), fall back to ``relations`` (legacy)
+        edges_block = meta.get("edges", {}) or {}
         relations = meta.get("relations", {}) or {}
 
-        # Vertical: canonical parent
-        parent_id = h.canonical_parent
+        # Vertical: canonical parent (new edges.parent, fallback old relations)
+        parent_id = None
+        if edges_block.get("parent"):
+            parent_id = edges_block["parent"]
+        else:
+            parent_id = h.canonical_parent
         if parent_id and parent_id in holon_by_id:
             G.add_edge(parent_id, hid, relation="canonical_parent")
 
-        # Vertical: children (reverse edges for completeness)
-        children = relations.get("vertical", {}).get("children", {}) or {}
-        for child_id in children:
-            if child_id in holon_by_id and not G.has_edge(hid, child_id):
-                G.add_edge(hid, child_id, relation="canonical_parent")
+        # Vertical: children from edges block
+        children_block = edges_block.get("children", {}) or {}
+        for child_list in children_block.values():
+            if isinstance(child_list, list):
+                for child_id in child_list:
+                    if child_id in holon_by_id and not G.has_edge(hid, child_id):
+                        G.add_edge(hid, child_id, relation="canonical_parent")
 
-        # Semantic: related-to (undirected reference)
-        semantic = relations.get("semantic", {}) or {}
-        for related_id in semantic.get("related", []):
-            if related_id in holon_by_id:
-                if not G.has_edge(hid, related_id):
-                    G.add_edge(hid, related_id, relation="semantic")
+        # Vertical: children (legacy fallback)
+        children_legacy = relations.get("vertical", {}).get("children", {}) or {}
+        if isinstance(children_legacy, dict):
+            for child_id in children_legacy:
+                if child_id in holon_by_id and not G.has_edge(hid, child_id):
+                    G.add_edge(hid, child_id, relation="canonical_parent")
+        elif isinstance(children_legacy, list):
+            for child_id in children_legacy:
+                if child_id in holon_by_id and not G.has_edge(hid, child_id):
+                    G.add_edge(hid, child_id, relation="canonical_parent")
 
-        # Semantic: influenced_by (directed)
-        for infl_id in semantic.get("influenced_by", []):
-            if infl_id in holon_by_id:
-                if not G.has_edge(infl_id, hid):
-                    G.add_edge(infl_id, hid, relation="influenced_by")
+        # Semantic: from edges block
+        semantic_block = edges_block.get("semantic", {}) or {}
+        for rel_entry in semantic_block.get("related", []):
+            if isinstance(rel_entry, dict):
+                ref_id = rel_entry.get("id")
+            elif isinstance(rel_entry, str):
+                ref_id = rel_entry
+            else:
+                continue
+            if ref_id in holon_by_id and not G.has_edge(hid, ref_id):
+                G.add_edge(hid, ref_id, relation="semantic")
+
+        for infl_entry in semantic_block.get("influences", []):
+            ref_id = infl_entry if isinstance(infl_entry, str) else infl_entry.get("id", "")
+            if ref_id in holon_by_id and not G.has_edge(hid, ref_id):
+                G.add_edge(hid, ref_id, relation="influences")
+            hide_inv = hid
+            if isinstance(infl_entry, dict):
+                ref_dir = infl_entry.get("direction", "directed")
+                # If bidirectional, add reverse
+                if ref_dir == "bidirectional" and ref_id in holon_by_id:
+                    G.add_edge(ref_id, hide_inv, relation="influenced_by")
+
+        for infl_entry in semantic_block.get("influenced_by", []):
+            ref_id = infl_entry if isinstance(infl_entry, str) else infl_entry.get("id", "")
+            if ref_id in holon_by_id and not G.has_edge(ref_id, hid):
+                G.add_edge(ref_id, hid, relation="influenced_by")
+
+        # Semantic: legacy fallback (old relations.semantic format)
+        semantic_legacy = relations.get("semantic", {}) or {}
+        if isinstance(semantic_legacy, dict):
+            for related_id in semantic_legacy.get("related", []):
+                if isinstance(related_id, str) and related_id in holon_by_id:
+                    if not G.has_edge(hid, related_id):
+                        G.add_edge(hid, related_id, relation="semantic")
+            for infl_id in semantic_legacy.get("influenced_by", []):
+                if isinstance(infl_id, str) and infl_id in holon_by_id:
+                    if not G.has_edge(infl_id, hid):
+                        G.add_edge(infl_id, hid, relation="influenced_by")
+
+        # Bridges → edges (add as semantic links)
+        for bridge in edges_block.get("bridges", []):
+            if isinstance(bridge, dict):
+                ref_id = bridge.get("id", "")
+                if ref_id in holon_by_id and not G.has_edge(hid, ref_id):
+                    G.add_edge(hid, ref_id, relation=f"bridge:{bridge.get('type', 'unknown')}")
 
     return G
 

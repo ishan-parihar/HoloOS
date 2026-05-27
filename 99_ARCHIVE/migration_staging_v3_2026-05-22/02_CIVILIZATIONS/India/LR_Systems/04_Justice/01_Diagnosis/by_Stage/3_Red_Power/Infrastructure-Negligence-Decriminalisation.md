@@ -1,1 +1,0 @@
-/home/ishanp/Documents/CivilizationOS/02_CIVILIZATIONS/India/LR_Systems/04_Justice/01_Diagnosis/Infrastructure-Negligence-Decriminalisation.md

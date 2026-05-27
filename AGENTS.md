@@ -12,11 +12,11 @@
 
 | Property | Value |
 |---|---|
-| Project | HoloOS (v3.0 schema — systems-theoretic, tetra-holonic drives & shadows) |
+| Project | HoloOS (v3.1 schema — edges, temporal, tetra-holonic drives & shadows) |
 | Core claim | Most civilizational analysis is blind in UL/LL. HoloOS makes the interior legible. |
-| Repository | 68+ holons in `_UNIVERSE/`, organized Universe → Person |
-| Schema | `_INSTRUMENTS/schemas/holon_meta_v3.schema.json` (v3.0) |
-| Taxonomy | `_INSTRUMENTS/schemas/taxonomy.yaml` (v2.3) |
+| Repository | 79 holons in `_UNIVERSE/`, organized Universe → Person |
+| Schema | `_INSTRUMENTS/schemas/holon_meta.schema.json` (v3.1) |
+| Taxonomy | `_INSTRUMENTS/schemas/taxonomy/` (modular v4.0) |
 | Your role | Autonomous R&D agent — discover, ingest, synthesize, validate |
 
 ### What you are NOT
@@ -30,11 +30,8 @@
 ## 2. Repository Structure
 
 ```
-_UNIVERSE/         ← Holarchical tree (68+ holons, Universe → Person)
-  H.S01.T01.universe/
-  H.S03.T12.earth/
-  H.S11.T01.india/
-  H.S20.T01.modi/
+_UNIVERSE/         ← Holarchical tree (79 holons, Universe → Person)
+  universe/
   ...
 
 _THEORY/           ← AQAL, Spiral Dynamics, Shadow Architecture, Archetypal Mind
@@ -46,8 +43,8 @@ _RESEARCH/         ← Active investigations, briefings, stage-slices, compariso
 
 _INSTRUMENTS/      ← Your toolkit
   cli/holos.py     ← The CLI (your primary interface)
-  lib/             ← Python libraries (paths, scaffold, manifest, taxonomy, holon, audit, synthesis, validate)
-  schemas/         ← taxonomy.yaml, holon_meta_v3.schema.json, frontmatter schemas
+  lib/             ← Python libraries (paths, scaffold, manifest, taxonomy, holon, audit, synthesis, validate, edges, timeline)
+  schemas/         ← taxonomy/, holon_meta.schema.json, frontmatter schemas
   manifests/       ← Declarative holon manifests for ./holos apply
   templates/       ← Jinja2 templates (holon scaffolding, quadrant structure)
 
@@ -59,7 +56,8 @@ docs/              ← Architecture docs, specs, audit reports
 
 ```
 [Holon]/
-├── _meta.yaml              # v3.0: metabolic_dynamics, evolutionary_dynamics, drives_and_shadows
+├── _meta.yaml              # v3.1: edges, temporal, metabolic_dynamics, evolutionary_dynamics, drives_and_shadows
+├── _TIMELINE.yaml          # v3.1: dated events, eras, significance (optional)
 ├── _PROFILE.md             ← High-level identity description
 ├── _NARRATIVE.md           ← Temporal story of this holon
 ├── _RELATIONS.md           ← Key relationships to other holons
@@ -218,15 +216,18 @@ The pipeline progresses bottom-up (data → insight) then top-down (insight → 
 ./holos validate-meta <path/_meta.yaml>     # Schema + coupling rule checks
 ./holos diff H.S11.T01.india               # Compare current _meta.yaml vs git HEAD
 ./holos lint                                # Markdown frontmatter lint
+./holos migrate v3-1                        # Populate edges.parent from directory hierarchy
 ```
 
-### 3.7 State, Timeline & Quadrant Placement
+### 3.7 Edges, Timeline & Quadrant Placement
 
 ```bash
 ./holos state H.S11.T01.india              # Show current lesser/greater cycle phase
 ./holos state H.S03.LR.earth --collapsed   # Collapsed quadrant placement view (UL/UR local, LL/LR derived)
 ./holos state H.S03.LR.earth --collapsed --json  # Machine-readable
 ./holos timeline H.S11.T01.india           # Show phase-change history
+./holos timeline H.S11.T01.india --events  # Show dated events
+./holos compile-timeline H.S11.T01.india   # Compile _TIMELINE.yaml from synthesis events
 ```
 
 The `--collapsed` flag uses `lib/placement.py` to resolve quadrant placement:
@@ -310,9 +311,40 @@ The `--aspect` flag performs case-insensitive substring search in YAML-dumped `_
 
 ---
 
-## 4. The v3.0 Meta Schema
+## 4. The v3.1 Meta Schema
 
-Every `_meta.yaml` has three root blocks. These contain the metadata you need to read (and sometimes write) during synthesis.
+Every `_meta.yaml` has five root blocks. These contain the metadata you need to read (and sometimes write) during synthesis.
+
+### `edges` (Structural & Semantic Connections — v3.1)
+
+```yaml
+edges:
+  parent: <holon_id>                       # Canonical parent in the holarchy
+  children:
+    interior: [<holon_id>, ...]            # Sub-holons occupying UL/UR
+    exterior: [<holon_id>, ...]            # Sub-holons occupying LL/LR
+    collective: [<holon_id>, ...]          # Sub-holons spanning collective
+  semantic:
+    related: [<holon_id>, ...]            # Peer relations
+    influences: [<holon_id>, ...]          # Active influence directed outward
+    influenced_by: [<holon_id>, ...]       # Receiving influence from others
+  bridges:                                 # Cross-domain edge claims
+    - type: <bridge_type>
+      target: <holon_id>
+      weight: 0.0                          # Confidence 0.0–1.0
+      notes: ""
+      directionality: bidirectional|directed
+  subjects: [<holon_id>, ...]             # All referenced IDs (auto-compiled)
+```
+
+### `temporal` (Timeline Presence — v3.1, optional)
+
+```yaml
+temporal:
+  timeline_present: true                   # Has _TIMELINE.yaml
+  last_event_date: <ISO date>              # Most recent dated event
+  current_era: <era_label>                 # Qualitative era label
+```
 
 ### `metabolic_dynamics` (Lesser Cycle — intra-holonic catalyst processing)
 
@@ -555,6 +587,8 @@ Each `./holos synthesize` call generates a `*.prompt.md` file in the holon's `_S
 ./holos state <holon_id>                   # Show cycle phase
 ./holos state <holon_id> --collapsed       # Collapsed quadrant views
 ./holos timeline <holon_id>                # Phase-change history
+./holos compile-timeline <holon_id>        # Compile _TIMELINE.yaml
+./holos migrate v3-1                       # Populate edges.parent
 
 # ── Developmental Analysis ─────────────────────────────────────
 ./holos axis                               # List all axes

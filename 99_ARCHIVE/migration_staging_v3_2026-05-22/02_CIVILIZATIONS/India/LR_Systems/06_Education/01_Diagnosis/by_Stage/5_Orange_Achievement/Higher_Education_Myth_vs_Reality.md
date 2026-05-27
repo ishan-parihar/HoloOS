@@ -1,1 +1,0 @@
-/home/ishanp/Documents/CivilizationOS/02_CIVILIZATIONS/India/LR_Systems/06_Education/01_Diagnosis/Higher_Education_Myth_vs_Reality.md

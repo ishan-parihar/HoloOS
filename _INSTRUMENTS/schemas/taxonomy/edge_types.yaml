@@ -1,0 +1,100 @@
+# ════════════════════════════════════════════════════════════════
+# HoloOS Taxonomy — Edge Types (v3.1)
+# ════════════════════════════════════════════════════════════════
+# Defines controlled vocabulary for holon edges (relational links).
+# Edges are recorded in _meta.yaml under the `edges` block.
+# ════════════════════════════════════════════════════════════════
+
+purpose: "Controlled vocabulary for holon edge types — parent/child, semantic, influence, and bridge relations."
+
+# ─── Structural Edge Types (schema-enforced, not free-text) ──────
+structural:
+  parent:
+    description: "Single canonical parent holon in the holarchy"
+    cardinality: 0..1
+    direction: directed  # parent → child
+  children_interior:
+    description: "UL/LL child holons (interior-individual/collective)"
+    cardinality: 0..N
+    direction: directed
+  children_exterior:
+    description: "UR/LR child holons (exterior-individual/collective)"
+    cardinality: 0..N
+    direction: directed
+  children_collective:
+    description: "Child holons where quadrant is collective (LL/LR)"
+    cardinality: 0..N
+    direction: directed
+
+# ─── Semantic Edge Types (edges.semantic.*) ──────────────────────
+semantic:
+  related:
+    description: "Bidirectional reference — two holons are conceptually related at the same level"
+    direction: bidirectional
+    strength_values: [weak, medium, strong]
+  influences:
+    description: "Directed influence — this holon actively influences another"
+    direction: directed
+    strength_values: [weak, medium, strong]
+  influenced_by:
+    description: "Directed influence — this holon is influenced by another (inverse of influences)"
+    direction: directed
+    strength_values: [weak, medium, strong]
+
+# ─── Bridge Edge Types (edges.bridges[].type) ────────────────────
+bridge_types:
+
+  - id: historical_continuity
+    description: "Historical continuity or lineage between holons"
+    directionality: bidirectional
+    notes: "Use for dynasties, successor states, institutional lineages"
+
+  - id: ideological_influence
+    description: "Shared or inherited ideological framework"
+    directionality: directed
+    notes: "Use when one holon's ideology shaped another's"
+
+  - id: economic_integration
+    description: "Economic relationship — trade, dependency, partnership"
+    directionality: bidirectional
+    notes: "Use for trade routes, economic unions, resource dependencies"
+
+  - id: cultural_exchange
+    description: "Cultural interaction — art, language, values"
+    directionality: bidirectional
+    notes: "Use for cultural spheres, linguistic influence, religious diffusion"
+
+  - id: geopolitical
+    description: "Geopolitical relationship — alliance, rivalry, conflict"
+    directionality: bidirectional
+    notes: "Use for treaties, conflicts, diplomatic relations"
+
+  - id: structural_analogy
+    description: "Structural similarity across different scales or domains"
+    directionality: bidirectional
+    notes: "Use for fractal patterns, isomorphic structures"
+
+  - id: teleological_alignment
+    description: "Shared or opposing teleological orientation (STO/STS)"
+    directionality: bidirectional
+    notes: "Use for polarity alignment, value homophily"
+
+  - id: developmental_catalyst
+    description: "One holon serves as a developmental catalyst for another"
+    directionality: directed
+    notes: "Use for mentor-mentee, teacher-student, awakening-trigger relations"
+
+  - id: shadow_projection
+    description: "One holon projects shadow content onto another"
+    directionality: directed
+    notes: "Use for scapegoating, idealization, demonization patterns"
+
+  - id: evidential
+    description: "Evidence-based link — one holon provides data about another"
+    directionality: directed
+    notes: "Use for biographical sources, research subjects, case studies"
+
+  - id: other
+    description: "Custom edge type not covered by the controlled vocabulary"
+    directionality: unspecified
+    notes: "Add explanatory text in the bridge's notes field"

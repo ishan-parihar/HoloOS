@@ -12,6 +12,7 @@ import yaml
 from .paths import find_repo_root, QUADRANT_NAMES
 from .holon import Holon, discover_holons, find_holon_by_id, write_meta
 from .taxonomy import scale_codes, canonical_stage_order, density_label as tax_density_label
+from .timeline import read_timeline
 
 
 def resolve_dimension(q: Optional[str]) -> Optional[str]:
@@ -454,6 +455,44 @@ def resolve_output_paths(holon: Holon, layer: str,
     return []
 
 
+# ─── Timeline context (Phase 3) ──────────────────────────────
+
+def _collect_timeline_context(holon_path: Path) -> dict:
+    """Build timeline context dict for synthesis prompts.
+
+    Reads _TIMELINE.yaml via timeline.read_timeline() and returns:
+      - event_count: total number of events
+      - eras: list of distinct era labels
+      - significant_events: up to 5 highest-significance events (with date, title, era)
+      - last_event_date: ISO date of the most recent event (if any)
+
+    Returns empty dict if no timeline file exists.
+    """
+    try:
+        from .timeline import read_timeline
+    except ImportError:
+        return {"timeline_available": False, "error": "timeline module not available"}
+
+    events = read_timeline(holon_path)
+    if not events:
+        return {"timeline_available": False}
+
+    eras = sorted({e.era for e in events if e.era})
+    by_sig = sorted(events, key=lambda e: {"low": 1, "medium": 2, "high": 3, "transformative": 4}.get(e.significance, 0), reverse=True)
+    last_date = max((e.date for e in events if e.date), default=None)
+
+    return {
+        "timeline_available": True,
+        "event_count": len(events),
+        "eras": eras,
+        "significant_events": [
+            {"date": e.date, "title": e.title, "era": e.era, "significance": e.significance}
+            for e in by_sig[:5]
+        ],
+        "last_event_date": last_date,
+    }
+
+
 # ─── Content collectors (upgraded from cli helpers) ───────────
 
 def collect_content(holon: Holon, layer: str,
@@ -518,7 +557,13 @@ def collect_content(holon: Holon, layer: str,
         )
         ctx["trajectory_scenarios"] = _collect_dir_texts(ts_dir)
 
-    elif layer == "catalyst":
+    # Timeline context — inject for any layer that benefits from temporal awareness
+    if layer in ("catalyst", "transformation", "holon", "state-transition"):
+        tl = _collect_timeline_context(hp)
+        if tl:
+            ctx.update(tl)
+
+    if layer == "catalyst":
         metabolic = holon.meta.get("metabolic_dynamics", {}) or {}
         boundary = metabolic.get("contact_boundary", {}) or {}
         env_inputs = metabolic.get("environmental_inputs", {}) or {}

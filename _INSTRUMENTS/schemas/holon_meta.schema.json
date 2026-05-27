@@ -61,7 +61,8 @@
         "astronomical",
         "species",
         "thing",
-        "legal_document"
+        "legal_document",
+        "cross_domain_pattern"
       ]
     },
     "holon_class": {
@@ -92,6 +93,114 @@
       "type": "number",
       "minimum": 0.0,
       "maximum": 1.0
+    },
+    "edges": {
+      "type": "object",
+      "description": "Unified relational index: single parent, typed children, semantic links, bridges, precomputed subjects",
+      "properties": {
+        "parent": {
+          "type": ["string", "null"],
+          "description": "Single canonical parent holon_id (replaces superstrate + general_parent + canonical_parent + parent_holon_id)"
+        },
+        "children": {
+          "type": "object",
+          "properties": {
+            "interior": {
+              "type": "array",
+              "items": {"type": "string"},
+              "description": "UL/LL child holon_ids (interior-individual/collective)"
+            },
+            "exterior": {
+              "type": "array",
+              "items": {"type": "string"},
+              "description": "UR/LR child holon_ids (exterior-individual/collective)"
+            },
+            "collective": {
+              "type": "array",
+              "items": {"type": "string"},
+              "description": "Child holon_ids where quadrant is collective (LL/LR), alternative to interior/exterior split"
+            }
+          }
+        },
+        "semantic": {
+          "type": "object",
+          "properties": {
+            "related": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {"type": "string"},
+                  "strength": {"type": "string", "enum": ["weak", "medium", "strong"]},
+                  "type": {"type": "string"},
+                  "direction": {"type": "string", "enum": ["bidirectional", "directed"]}
+                },
+                "required": ["id"]
+              }
+            },
+            "influences": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {"type": "string"},
+                  "strength": {"type": "string", "enum": ["weak", "medium", "strong"]}
+                },
+                "required": ["id"]
+              }
+            },
+            "influenced_by": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "id": {"type": "string"},
+                  "strength": {"type": "string", "enum": ["weak", "medium", "strong"]}
+                },
+                "required": ["id"]
+              }
+            }
+          }
+        },
+        "bridges": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {"type": "string"},
+              "type": {"type": "string"},
+              "weight": {"type": "number", "minimum": 0.0, "maximum": 1.0},
+              "notes": {"type": "string"},
+              "directionality": {"type": "string", "enum": ["bidirectional", "directed"]}
+            },
+            "required": ["id", "type"]
+          }
+        },
+        "subjects": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "Precomputed list of ALL related holon_ids (parent + children + semantic + bridges) for O(1) graph queries"
+        }
+      },
+      "required": ["parent"]
+    },
+    "temporal": {
+      "type": "object",
+      "description": "Temporal index block — lightweight pointer to _TIMELINE.yaml data",
+      "properties": {
+        "timeline_present": {
+          "type": "boolean",
+          "description": "Whether a _TIMELINE.yaml exists for this holon"
+        },
+        "last_event_date": {
+          "type": ["string", "null"],
+          "description": "ISO date of the most recent timeline event"
+        },
+        "current_era": {
+          "type": ["string", "null"],
+          "description": "Current era/epoch label for this holon"
+        }
+      }
     },
     "relations": {
       "type": "object",

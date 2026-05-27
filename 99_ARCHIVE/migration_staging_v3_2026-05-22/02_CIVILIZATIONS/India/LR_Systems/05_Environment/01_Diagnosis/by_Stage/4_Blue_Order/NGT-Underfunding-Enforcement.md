@@ -1,1 +1,0 @@
-/home/ishanp/Documents/CivilizationOS/02_CIVILIZATIONS/India/LR_Systems/05_Environment/01_Diagnosis/NGT-Underfunding-Enforcement.md

@@ -1,6 +1,8 @@
 # Bridge Types — HoloOS v5
-# Typed edges for trans-domain semantic relations between holons.
-# Used by relations.semantic.bridges in _meta.yaml.
+# DEPRECATED: Use edge_types.yaml for all new edges definitions.
+# Retained only for confidence_levels and established_by workflow metadata
+# that have not yet been migrated to edge_types.yaml.
+# Used by relations.semantic.bridges in _meta.yaml (legacy).
 
 bridge_types:
 

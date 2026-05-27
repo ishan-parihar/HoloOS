@@ -281,6 +281,11 @@ def validate_repo() -> ValidationReport:
             else:
                 seen_ids[holon.holon_id] = rel
 
+        # Validate _TIMELINE.yaml if present
+        from .timeline import validate_timeline as validate_tl
+        for sev, rule, msg in validate_tl(holon.path):
+            report.add(sev, rel, rule, msg)
+
         # Validate markdown doc frontmatter within this holon's directory
         for md_file in holon.path.rglob("*.md"):
             # Skip sub-holons nested inside (they'll be validated when reached in the outer loop)
@@ -301,6 +306,15 @@ def validate_repo() -> ValidationReport:
                 else:
                     for sev, rule, msg in validate_doc_frontmatter(meta_fm, rel_md):
                         report.add(sev, rel_md, rule, msg)
+
+    # ── Edge cross-reference validation ──────────────────────────
+    from .edges import validate_edges_refs, validate_parent_chain
+    for holon in all_holons:
+        rel = str(holon.relative_path)
+        for sev, rule, msg in validate_edges_refs(holon):
+            report.add(sev, rel, rule, msg)
+        for sev, rule, msg in validate_parent_chain(holon):
+            report.add(sev, rel, rule, msg)
 
     return report
 

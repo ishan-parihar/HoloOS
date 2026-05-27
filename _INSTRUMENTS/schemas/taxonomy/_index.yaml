@@ -15,6 +15,8 @@
 # default_aspects.yaml       Full quadrant × holon type aspect mapping
 # tetra_scalar.yaml          Quadrant-aware evaluative metrics
 # scale_coupling.yaml        Scale coupling paths + density thresholds
+# edge_types.yaml            Edge type definitions (parent, semantic, influence, bridge)
+# bridge_types.yaml          [DEPRECATED] Legacy bridge types — use edge_types.yaml
 # ───────────────────────────────────────────────────────────────
 purpose: "Single source of truth for holon classification, placement, and analysis dimensions."
 schema_version: "4.0"
