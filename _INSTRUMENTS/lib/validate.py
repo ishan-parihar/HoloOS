@@ -15,7 +15,7 @@ except ImportError:
     HAS_JSONSCHEMA = False
 
 from .paths import schemas_dir, find_repo_root, ROOT_SYNTHESIS_DOCS, QUADRANT_NAMES, DIMENSION_NAMES, QUADRANT_TO_DIMENSION
-from .holon import discover_holons, Holon, load_meta
+from .holon import discover_holons, Holon, load_meta, find_holon_by_id
 
 
 FRONTMATTER_RE = re.compile(r"^---\n(.*?)\n---\n", re.DOTALL)
@@ -182,6 +182,56 @@ def validate_synthesis_frontmatter(meta: dict, path: str = "") -> list:
     return issues
 
 
+def validate_timeline_file(holon_path: Path) -> list[tuple[str, str, str]]:
+    """Validate _TIMELINE.yaml: schema + event-level + v2 consistency."""
+    issues: list[tuple[str, str, str]] = []
+    tpath = holon_path / "_TIMELINE.yaml"
+
+    if not tpath.exists():
+        return issues
+
+    if HAS_JSONSCHEMA:
+        try:
+            with open(tpath) as f:
+                data = yaml.safe_load(f) or {}
+        except (yaml.YAMLError, Exception):
+            issues.append(("error", "timeline-parse-error", "Failed to parse _TIMELINE.yaml"))
+            return issues
+
+        if "_timeline_meta" in data:
+            schema = _load_schema("timeline.schema.json")
+            validator = Draft7Validator(schema)
+            for err in validator.iter_errors(data):
+                loc = ".".join(str(p) for p in err.absolute_path) or "(root)"
+                issues.append(("error", "timeline-schema", f"{loc}: {err.message}"))
+
+    from .timeline import validate_timeline as _v1
+    for sev, rule, msg in _v1(holon_path):
+        issues.append((sev, rule, msg))
+
+    from .timeline import validate_timeline_v2 as _v2
+    for sev, rule, msg in _v2(holon_path):
+        issues.append((sev, rule, msg))
+
+    try:
+        with open(tpath) as f:
+            data = yaml.safe_load(f) or {}
+        meta_block = data.get("_timeline_meta", {}) if isinstance(data, dict) else {}
+        if meta_block and isinstance(meta_block, dict):
+            fm_id = meta_block.get("holon_id")
+            if fm_id:
+                from .holon import load_meta
+                parent_meta = load_meta(holon_path)
+                parent_id = parent_meta.get("holon_id")
+                if parent_id and fm_id != parent_id:
+                    issues.append(("error", "timeline-holon-id-mismatch",
+                                   f"_timeline_meta.holon_id {fm_id!r} != _meta.yaml.holon_id {parent_id!r}"))
+    except Exception:
+        pass
+
+    return issues
+
+
 def validate_holon_anatomy(holon: Holon) -> list:
     """Check that a holon has required directories and files."""
     issues = []
@@ -247,11 +297,16 @@ def validate_holon_id_consistency(holon: Holon) -> list:
 
 def validate_repo() -> ValidationReport:
     """Full repository validation — single-pass walk."""
+    import time
+    _vt_start = time.time()
     from .diagnostics import compile_holon_cci
     report = ValidationReport()
     seen_ids = {}
 
+    _vt0 = time.time()
     all_holons = list(discover_holons())
+    _vt1 = time.time()
+    print(f"  [vt] discover_holons: {_vt1-_vt0:.1f}s ({len(all_holons)} holons)")
 
     # Pre-pass: compile CCI bottom-up (deepest holons first)
     try:
@@ -282,38 +337,49 @@ def validate_repo() -> ValidationReport:
                 seen_ids[holon.holon_id] = rel
 
         # Validate _TIMELINE.yaml if present
-        from .timeline import validate_timeline as validate_tl
-        for sev, rule, msg in validate_tl(holon.path):
+        for sev, rule, msg in validate_timeline_file(holon.path):
             report.add(sev, rel, rule, msg)
 
         # Validate markdown doc frontmatter within this holon's directory
-        for md_file in holon.path.rglob("*.md"):
-            # Skip sub-holons nested inside (they'll be validated when reached in the outer loop)
-            rel_parts = md_file.parts
-            if any(p in {"_Lines", "_Stages", "_Evidence", "_sub"} for p in rel_parts):
+        # Use targeted file lookups instead of rglob (avoids walking 755k files in _Evidence/)
+        _root_md = {"_PROFILE.md", "_NARRATIVE.md", "_RELATIONS.md",
+                     "_OPEN_QUESTIONS.md", "_INDEX.md", "_COVERAGE.md"}
+        for fname in _root_md:
+            md_file = holon.path / fname
+            if not md_file.exists() or not md_file.is_file():
                 continue
-            if md_file.name.startswith("_") or md_file.name.startswith("."):
+            meta_fm, _ = parse_frontmatter(md_file)
+            if not meta_fm:
+                continue
+            rel_md = str(md_file.relative_to(find_repo_root()))
+            if md_file.name == "_PROFILE.md":
+                for sev, rule, msg in validate_profile_frontmatter(meta_fm, rel_md):
+                    report.add(sev, rel_md, rule, msg)
+            else:
+                for sev, rule, msg in validate_doc_frontmatter(meta_fm, rel_md):
+                    report.add(sev, rel_md, rule, msg)
+        # Validate _Synthesis/ files (rglob is safe here — small directory, no evidence nesting)
+        _synth_dir = holon.path / "_Synthesis"
+        if _synth_dir.exists():
+            for md_file in _synth_dir.rglob("*.md"):
                 meta_fm, _ = parse_frontmatter(md_file)
                 if not meta_fm:
                     continue
                 rel_md = str(md_file.relative_to(find_repo_root()))
-                if md_file.parent == holon.path / "_Synthesis" or "_Synthesis" in md_file.parts:
-                    for sev, rule, msg in validate_synthesis_frontmatter(meta_fm, rel_md):
-                        report.add(sev, rel_md, rule, msg)
-                elif md_file.name == "_PROFILE.md":
-                    for sev, rule, msg in validate_profile_frontmatter(meta_fm, rel_md):
-                        report.add(sev, rel_md, rule, msg)
-                else:
-                    for sev, rule, msg in validate_doc_frontmatter(meta_fm, rel_md):
-                        report.add(sev, rel_md, rule, msg)
+                for sev, rule, msg in validate_synthesis_frontmatter(meta_fm, rel_md):
+                    report.add(sev, rel_md, rule, msg)
 
     # ── Edge cross-reference validation ──────────────────────────
+    # Build a lookup dict ONCE to avoid O(n²) filesystem scans from
+    # repeated find_holon_by_id() calls inside each validator.
+    holon_lookup: dict[str, Holon] = {h.holon_id: h for h in all_holons if h.holon_id}
+
     from .edges import validate_edges_refs, validate_parent_chain
     for holon in all_holons:
         rel = str(holon.relative_path)
-        for sev, rule, msg in validate_edges_refs(holon):
+        for sev, rule, msg in validate_edges_refs(holon, holon_lookup):
             report.add(sev, rel, rule, msg)
-        for sev, rule, msg in validate_parent_chain(holon):
+        for sev, rule, msg in validate_parent_chain(holon, holon_lookup):
             report.add(sev, rel, rule, msg)
 
     return report
@@ -400,3 +466,133 @@ def validate_file_content(content: str) -> tuple[bool, list[str]]:
 
     except Exception as e:
         return False, [str(e)]
+
+
+# ─── Structural cross-holon validation ──────────────────────────
+
+
+def _is_undetermined(val) -> bool:
+    if val is None:
+        return True
+    if isinstance(val, str) and val.strip() in ("undetermined", "", "—"):
+        return True
+    return False
+
+
+def _walk_meta_fields(meta: dict, prefix: str = "") -> list[tuple[str, object]]:
+    """Walk a meta dict recursively, yielding (path, value) for leaf values."""
+    results: list[tuple[str, object]] = []
+    skipped = {"kb", "_load_error", "synthesis", "archetypal_mind", "relations", "aliases"}
+    for key, val in meta.items():
+        if key in skipped:
+            continue
+        path = f"{prefix}.{key}" if prefix else key
+        if isinstance(val, dict):
+            has_sub = any(isinstance(v, dict) for v in val.values())
+            if has_sub:
+                results.extend(_walk_meta_fields(val, path))
+            else:
+                results.append((path, val))
+        else:
+            results.append((path, val))
+    return results
+
+
+def check_global_undetermined() -> list[ValidationIssue]:
+    """Check for structural fields that are 'undetermined' across ALL holons."""
+    issues: list[ValidationIssue] = []
+    from .compare import find_global_gaps
+    gaps = find_global_gaps()
+    for path, holons in sorted(gaps.items()):
+        issues.append(ValidationIssue(
+            severity="warning",
+            path="(global)",
+            rule="global-undetermined",
+            message=f"Field '{path}' is undetermined across ALL {len(holons)} holons",
+        ))
+    return issues
+
+
+def check_missing_edges_for_children() -> list[ValidationIssue]:
+    """Holons listed in any edges.children.* must have their OWN edges block."""
+    issues: list[ValidationIssue] = []
+    from .edges import read_edges
+
+    # Build O(1) lookup dict to avoid O(n²) find_holon_by_id calls
+    all_holons = list(discover_holons())
+    holon_lookup: dict[str, Holon] = {h.holon_id: h for h in all_holons if h.holon_id}
+
+    for holon in all_holons:
+        hid = holon.holon_id
+        if not hid:
+            continue
+        parent_path = str(holon.relative_path)
+        edges = read_edges(holon)
+        for category in ("interior", "exterior", "collective"):
+            for child_id in edges.children.get(category, []):
+                child_holon = holon_lookup.get(child_id)
+                if child_holon is None:
+                    issues.append(ValidationIssue(
+                        severity="error",
+                        path=parent_path,
+                        rule="child-not-found",
+                        message=f"Child '{child_id}' (in children.{category}) does not exist",
+                    ))
+                    continue
+                child_meta = load_meta(child_holon.path)
+                if "edges" not in child_meta or not child_meta.get("edges"):
+                    issues.append(ValidationIssue(
+                        severity="warning",
+                        path=str(child_holon.relative_path),
+                        rule="child-missing-edges",
+                        message=f"Child '{child_id}' (referenced by '{hid}') has no edges block",
+                    ))
+    return issues
+
+
+def check_inconsistent_types() -> list[ValidationIssue]:
+    """Check that holons at same type_code have consistent field presence."""
+    issues: list[ValidationIssue] = []
+    by_type: dict[str, list[tuple[str, set[str]]]] = {}
+
+    for holon in discover_holons():
+        hid = holon.holon_id
+        if not hid:
+            continue
+        tcode = holon.type_code
+        if not tcode:
+            continue
+        fields = {p for p, v in _walk_meta_fields(holon.meta) if not _is_undetermined(v)}
+        by_type.setdefault(tcode, []).append((hid, fields))
+
+    for tcode, holons_list in by_type.items():
+        if len(holons_list) < 2:
+            continue
+        # Find fields present in some but not all
+        all_fields: set[str] = set()
+        for _, fields in holons_list:
+            all_fields |= fields
+        for field in sorted(all_fields):
+            present = [hid for hid, fields in holons_list if field in fields]
+            if len(present) == 0:
+                continue
+            if len(present) < len(holons_list):
+                missing = [hid for hid, fields in holons_list if field not in fields]
+                issues.append(ValidationIssue(
+                    severity="info",
+                    path="(global)",
+                    rule="type-inconsistency",
+                    message=f"Field '{field}' is populated in {len(present)}/{len(holons_list)} "
+                            f"holons of type '{tcode}': missing in {', '.join(missing)}",
+                ))
+
+    return issues
+
+
+def run_structural_validation() -> list[ValidationIssue]:
+    """Run all structural cross-holon checks. Returns combined list."""
+    issues: list[ValidationIssue] = []
+    issues.extend(check_global_undetermined())
+    issues.extend(check_missing_edges_for_children())
+    issues.extend(check_inconsistent_types())
+    return issues

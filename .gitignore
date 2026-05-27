@@ -16,6 +16,10 @@ graphify-out/.graphify_*
 
 # Agent working directories
 .agents/
+.sisyphus/
+
+# Runtime cache
+_INSTRUMENTS/.holon_tree_cache.json
 
 # Generated synthesis output (graph.html, graph.svg — regenerated via ./holos graph)
 _Synthesis/

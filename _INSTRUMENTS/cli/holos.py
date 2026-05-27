@@ -16,6 +16,10 @@ from lib.holon import discover_holons, find_holon_by_id, derive_holon_id, normal
 from lib.taxonomy import scale_codes, type_codes, stage_codes, get_placement, load_taxonomy
 from lib import scaffold as sc
 from lib import manifest as mf
+from lib.infer_state import infer_holon_state, infer_all_holons
+from lib.cache import TreeCache, cached_holon_map
+from lib.compare import compare_holons, compare_to_stage_baseline, find_global_gaps, HolonDiff
+from lib.cascade import cascade_reparent, cascade_delete, cascade_propagate_state
 
 # ─── Output helpers ───────────────────────────────────────────
 def green(s):  return f"\033[32m{s}\033[0m"
@@ -490,6 +494,18 @@ def cmd_check(args):
     cmd_refresh(args)
     rc = cmd_validate(args)
     cmd_audit(args)
+
+    from lib.validate import run_structural_validation
+    structural_issues = run_structural_validation()
+    structural_errors = [i for i in structural_issues if i.severity == "error"]
+    if structural_issues:
+        print(bold("\n── Structural validation ──"))
+        for i in structural_issues:
+            sym = {"error": "❌", "warning": "⚠️ ", "info": "ℹ️ "}.get(i.severity, "•")
+            print(f"  {sym}[{i.rule}] {i.path}: {i.message}")
+        if structural_errors:
+            rc = 1
+
     return rc
 
 
@@ -559,6 +575,96 @@ def cmd_timeline(args):
     if not holon:
         print(red(f"❌ Not found: {args.holon_id}")); sys.exit(1)
 
+    # ── Timeline snapshot at a specific date ─────────────────────
+    if getattr(args, "at", None):
+        from lib.temporal_query import at_time
+        result = at_time(holon.path, args.at)
+        if result.get("event_count", 0) == 0:
+            print(f"No events recorded at {args.at} for {holon.holon_id}.")
+            return 0
+        print(f"\n{bold(holon.name)} — Snapshot at {cyan(args.at)}\n")
+        print(f"  Events to date: {result['event_count']}")
+        if result.get("current_era"):
+            print(f"  Current era: {cyan(result['current_era'])}")
+        print()
+        for ev in result.get("events", []):
+            sig = "●" * int(ev.get("significance", 0) * 5) + "○" * (5 - int(ev.get("significance", 0) * 5))
+            print(f"  {dim(ev.get('date', ''))}  {bold(ev.get('title', ''))}")
+            if ev.get("description"):
+                print(f"       {ev['description']}")
+            if ev.get("era"):
+                print(f"       Era: {ev['era']} | Type: {ev.get('event_type', '')} | {sig}")
+            print()
+        if args.json:
+            out(result, as_json=True)
+        return 0
+
+    # ── Timeline events in a date range ──────────────────────────
+    if getattr(args, "range", None):
+        from lib.temporal_query import during_range
+        start, end = args.range
+        events = during_range(holon.path, start, end)
+        if not events:
+            print(f"No events in range {start} to {end} for {holon.holon_id}.")
+            return 0
+        print(f"\n{bold(holon.name)} — Events {start} to {end} ({len(events)} events)\n")
+        for ev in events:
+            sig = "●" * int(ev.get("significance", 0) * 5) + "○" * (5 - int(ev.get("significance", 0) * 5))
+            print(f"  {dim(ev.get('date', ''))}  {bold(ev.get('title', ''))}")
+            if ev.get("description"):
+                print(f"       {ev['description']}")
+            if ev.get("era"):
+                print(f"       Era: {ev['era']} | Type: {ev.get('event_type', '')} | {sig}")
+            print()
+        if args.json:
+            out(events, as_json=True)
+        return 0
+
+    # ── Merged sub-holon sources ─────────────────────────────────
+    if getattr(args, "sub_holons", False):
+        from lib.timeline import read_timeline_v2
+        frontmatter, events = read_timeline_v2(holon.path)
+        sources = frontmatter.get("sub_holon_sources", [])
+        merged = frontmatter.get("total_sub_holon_events_merged", 0)
+        depth = frontmatter.get("compilation_depth", 0)
+        print(f"\n{bold(holon.name)} — Sub-holon sources\n")
+        print(f"  Compilation depth: {cyan(str(depth))}")
+        print(f"  Sub-holon sources: {cyan(str(len(sources)))}")
+        print(f"  Total events merged: {cyan(str(merged))}")
+        if sources:
+            print()
+            for s in sources:
+                hid = s.get("holon_id", s.get("id", "?"))
+                ev_count = s.get("events_merged", 0)
+                print(f"    {cyan(hid)}: {ev_count} events")
+        if args.json:
+            out({"frontmatter": frontmatter, "event_count": len(events)}, as_json=True)
+        return 0
+
+    # ── Evolution trend analysis ────────────────────────────────
+    if getattr(args, "evolve", None):
+        from lib.temporal_query import evolution_vector
+        start, end = args.evolve
+        result = evolution_vector(holon.path, start, end)
+        if result.get("total_events", 0) == 0:
+            print(f"No evolution data in range {start} to {end} for {holon.holon_id}.")
+            return 0
+        print(f"\n{bold(holon.name)} — Evolution {result.get('period_start', start)} to {result.get('period_end', end)}\n")
+        phase_count = len(result.get("phase_transitions", []))
+        shift_count = len(result.get("shifts", []))
+        print(f"  Phase transitions: {cyan(str(phase_count))}")
+        print(f"  Shifts: {cyan(str(shift_count))}")
+        print(f"  Total events: {result.get('total_events', 0)}")
+        if result.get("trend_summary"):
+            print(f"\n  Trend: {result['trend_summary']}")
+        if result.get("phase_transitions"):
+            print(f"\n  Phase transitions:")
+            for pt in result["phase_transitions"]:
+                print(f"    {dim(pt.get('date', ''))}  {pt.get('from', '?')} {cyan(pt.get('to', '?'))}")
+        if args.json:
+            out(result, as_json=True)
+        return 0
+
     # ── Show _TIMELINE.yaml events ──────────────────────────────
     if getattr(args, "events", False):
         from lib.timeline import read_timeline, get_eras
@@ -609,13 +715,32 @@ def cmd_timeline(args):
 
 def cmd_compile_timeline(args):
     """Sync _TIMELINE.yaml data into _meta.yaml temporal block."""
-    from lib.timeline import compile_timeline_sync
+    from lib.timeline import compile_timeline_sync, compile_timeline_recursive
     holon_id = getattr(args, "holon_id", None)
 
     if holon_id:
         holon = find_holon_by_id(holon_id)
         if not holon:
             print(red(f"❌ Not found: {holon_id}")); sys.exit(1)
+
+        depth = getattr(args, "depth", 0)
+        if depth > 0:
+            result = compile_timeline_recursive(holon.path, depth=depth, dry_run=args.dry_run)
+            children_raw = result.get("children_compiled", 0)
+            children_count = len(children_raw) if isinstance(children_raw, list) else children_raw
+            merged_count = result.get("sub_holon_events_merged", 0)
+            child_sources = result.get("child_sources", [])
+            print(f"\n{bold(holon.name)} — Recursive compilation (depth={depth})")
+            print(f"  Children compiled: {cyan(str(children_count))}")
+            print(f"  Sub-holon events merged: {cyan(str(merged_count))}")
+            if child_sources:
+                print(f"  Child sources:")
+                for cs in child_sources:
+                    name = cs.get("name", cs.get("id", "?"))
+                    ev_count = cs.get("events_merged", 0)
+                    print(f"    {dim(name)}: {ev_count} events")
+            print()
+
         result = compile_timeline_sync(holon.path, dry_run=args.dry_run)
         if result["changed"]:
             print(f"  {cyan(holon.holon_id)}: temporal block updated")
@@ -625,7 +750,16 @@ def cmd_compile_timeline(args):
             print(f"  {holon.holon_id}: already in sync")
     else:
         changed_count = 0
+        depth = getattr(args, "depth", 0)
         for holon in discover_holons():
+            if depth > 0:
+                r_result = compile_timeline_recursive(holon.path, depth=depth, dry_run=args.dry_run)
+                r_children_raw = r_result.get("children_compiled", 0)
+                r_children = len(r_children_raw) if isinstance(r_children_raw, list) else r_children_raw
+                r_merged = r_result.get("sub_holon_events_merged", 0)
+                if r_children > 0 or r_merged > 0:
+                    print(f"  {cyan(holon.holon_id)}: depth={depth}, children={r_children}, merged={r_merged}")
+
             result = compile_timeline_sync(holon.path, dry_run=args.dry_run)
             if result["changed"]:
                 changed_count += 1
@@ -954,6 +1088,29 @@ def cmd_migrate(args):
             print(f"\nDry run: {migrated} holons would be updated, {skipped} skipped.")
         else:
             print(green(f"\nMigration v3.1 complete: {migrated} holons had edges.parent set."))
+        return 0
+
+    if subcommand == "v3-1-full":
+        from lib.migration_v3_1 import run_migration_v3_1
+        from lib.paths import universe_dir
+        universe = universe_dir()
+        dry = getattr(args, "dry_run", False)
+        if dry:
+            print(yellow("── DRY RUN — no files will be written ──"))
+        print(f"Full v3.1 edges migration: relations → edges (children, semantic, subjects) under {universe}...")
+        results = run_migration_v3_1(universe, dry_run=dry, skip_existing=False, full=True)
+        if not results:
+            print(green("No holons needed full edges migration."))
+            return 0
+        for path, logs in results.items():
+            for line in logs:
+                print(line)
+        if dry:
+            would_change = sum(1 for logs in results.values() if any("DRY" in l for l in logs))
+            print(f"\nDry run: {would_change} holons would be modified, {len(results) - would_change} unchanged.")
+        else:
+            migrated = sum(1 for logs in results.values() if any("OK" in l for l in logs))
+            print(green(f"\nMigration v3.1-full complete: {migrated} holons had edges fully populated."))
         return 0
 
     if subcommand == "v4-to-v5":
@@ -1317,13 +1474,137 @@ def cmd_validate_meta(args):
             print(f"  {sym} [{rule}] {msg}")
         return 1
 
+# ─── infer-state ─────────────────────────────────────────────
+def cmd_infer_state(args):
+    """Infer holon state (lesser/greater cycle) from _meta.yaml field heuristics."""
+    from lib.infer_state import infer_holon_state, infer_all_holons
+
+    if args.all:
+        results = infer_all_holons(dry_run=args.dry_run)
+        if args.json:
+            out(results, as_json=True)
+            return 0
+        for hid, state in sorted(results.items()):
+            print(f"\n{bold(hid)}:")
+            for key, (old, new) in sorted(state.items()):
+                dot = green("✅") if old != new else yellow("—")
+                print(f"  {dot} {key}: {old} → {new}")
+        total = sum(1 for s in results.values() if s)
+        print(f"\n{green(f'{total} holons with inferred fields') if total else 'No changes needed'}")
+        return 0
+
+    holon = find_holon_by_id(args.holon_id)
+    if not holon:
+        print(red(f"❌ Not found: {args.holon_id}")); sys.exit(1)
+    state = infer_holon_state(holon, dry_run=args.dry_run)
+    if args.json:
+        out(state, as_json=True)
+        return 0
+    print(f"\n{bold(holon.name)} ({holon.holon_id}) state inference:")
+    for key, (old, new) in sorted(state.items()):
+        dot = green("✅") if old != new else yellow("—")
+        print(f"  {dot} {key}: {old} → {new}")
+    if state:
+        print(f"\n  {green(f'{len(state)} field(s) inferred')}")
+    if args.dry_run:
+        print(f"  {yellow('Dry-run: no changes written')}")
+    return 0
+
+
+# ─── cache ──────────────────────────────────────────────────
+def cmd_cache(args):
+    """Manage the persistent holon tree cache (fast discovery)."""
+    if args.status:
+        cache = TreeCache()
+        st = cache.stats()
+        print(f"Status: {'stale' if st['stale'] else 'fresh'}")
+        print(f"Cache path: {st.get('cache_path', '—')}")
+        print(f"Holons: {st.get('holon_count', 0)}")
+        print(f"File size: {st.get('file_size_bytes', 0)} bytes")
+        return 0
+    if args.clear:
+        cache = TreeCache()
+        cache.clear()
+        print(green("✅ Cache cleared"))
+        return 0
+    cache = TreeCache()
+    cache.rebuild()
+    st = cache.stats()
+    print(green(f"✅ Cache rebuilt ({st.get('holon_count', 0)} holons)"))
+
+
 # ─── diff ─────────────────────────────────────────────────────
 def cmd_diff(args):
-    """Compares current _meta.yaml against the git HEAD/last-committed version."""
+    """Compare holon _meta.yaml across versions or cross-holon."""
     import subprocess
     import difflib
     from lib.paths import find_repo_root
 
+    # ── Cross-holon comparison ─────────────────────────────────
+    if args.cross:
+        from lib.compare import compare_holons
+        ids = args.cross if isinstance(args.cross, list) else args.cross.split()
+        if len(ids) != 2:
+            print(red("❌ --cross requires exactly two holon IDs (space-separated)")); sys.exit(1)
+        ha = find_holon_by_id(ids[0])
+        hb = find_holon_by_id(ids[1])
+        if not ha: print(red(f"❌ Not found: {ids[0]}")); sys.exit(1)
+        if not hb: print(red(f"❌ Not found: {ids[1]}")); sys.exit(1)
+        diff = compare_holons(ha, hb)
+        if args.json:
+            out({"field_diffs": diff.field_diffs, "structure_diffs": diff.structure_diffs, "stage_diffs": diff.stage_diffs}, as_json=True)
+            return 0
+        print(f"\n{bold('Cross-holon comparison')}: {cyan(ids[0])} vs {cyan(ids[1])}\n")
+        if diff.field_diffs:
+            print(bold("Field differences:"))
+            for d in diff.field_diffs:
+                print(f"  {d['path']}: populated in {yellow(d['populated_in'])}, undetermined in {yellow(d['undetermined_in'])}")
+        if diff.structure_diffs:
+            print(bold("Structural differences:"))
+            for d in diff.structure_diffs:
+                print(f"  block '{d['block']}': present in {cyan(d['present_in'])}, absent in {cyan(d['absent_in'])}")
+        if diff.stage_diffs:
+            print(bold("Stage differences:"))
+            for d in diff.stage_diffs:
+                print(f"  {d['path']}: {cyan(str(d.get('holon_value','')))} (baseline: {d.get('peer_population_pct','?')}% peers populated)")
+        if not any([diff.field_diffs, diff.structure_diffs, diff.stage_diffs]):
+            print(green("  No differences found"))
+        return 0
+
+    # ── Global gaps ────────────────────────────────────────────
+    if args.global_gaps:
+        from lib.compare import find_global_gaps
+        gaps = find_global_gaps()
+        if args.json:
+            out(gaps, as_json=True)
+            return 0
+        if not gaps:
+            print(green("\n✅ No global gaps found"))
+            return 0
+        print(bold(f"\nFields undetermined across ALL holons ({len(gaps)}):\n"))
+        for path, holon_ids in sorted(gaps.items()):
+            print(f"  {yellow(path)} ({len(holon_ids)} holons)")
+        return 0
+
+    # ── Stage baseline ─────────────────────────────────────────
+    if args.baseline:
+        holon = find_holon_by_id(args.holon_id)
+        if not holon:
+            print(red(f"❌ Not found: {args.holon_id}")); sys.exit(1)
+        from lib.compare import compare_to_stage_baseline
+        diff = compare_to_stage_baseline(holon)
+        if args.json:
+            out({"stage_diffs": diff.stage_diffs, "field_diffs": diff.field_diffs, "structure_diffs": diff.structure_diffs}, as_json=True)
+            return 0
+        print(f"\n{bold(holon.name)} vs stage baseline ({holon.cog_stage}):\n")
+        if diff.stage_diffs:
+            for d in diff.stage_diffs:
+                print(f"  {d['path']}: baseline {d.get('peer_population_pct','?')}% peers — holon has {yellow(str(d.get('holon_value','')))}")
+        if not diff.field_diffs and not diff.structure_diffs and not diff.stage_diffs:
+            print(green("  Holon matches its stage baseline"))
+        return 0
+
+    # ── vcs diff (original behavior) ───────────────────────────
     holon = find_holon_by_id(args.holon_id)
     if not holon:
         print(red(f"❌ Not found: {args.holon_id}")); sys.exit(1)
@@ -1335,26 +1616,22 @@ def cmd_diff(args):
     repo_root = find_repo_root()
     rel_path = meta_path.relative_to(repo_root)
 
-    # Get HEAD content of the same file
     git_cmd = ["git", "show", f"HEAD:{rel_path}"]
     res = subprocess.run(git_cmd, cwd=str(repo_root), capture_output=True, text=True)
     if res.returncode != 0:
-        print(yellow(f"⚠️ Could not fetch git HEAD version of {rel_path} (is it a new untracked file?)"))
+        print(yellow(f"⚠️ Could not fetch git HEAD version of {rel_path}"))
         head_lines = []
     else:
         head_lines = res.stdout.splitlines(keepends=True)
 
-    # Get current content
     current_content = meta_path.read_text(encoding="utf-8")
     curr_lines = current_content.splitlines(keepends=True)
 
-    diff = difflib.unified_diff(
+    diff_text = "".join(difflib.unified_diff(
         head_lines, curr_lines,
         fromfile=f"HEAD:{rel_path}",
         tofile=f"Current:{rel_path}"
-    )
-
-    diff_text = "".join(diff)
+    ))
     if not diff_text:
         print(green(f"✅ No differences found between current _meta.yaml and git HEAD for {args.holon_id}"))
         return 0
@@ -1371,6 +1648,91 @@ def cmd_diff(args):
             print(line)
     print()
     return 0
+
+
+# ─── cascade ─────────────────────────────────────────────────
+def cmd_cascade(args):
+    """Cascade operations: reparent, delete, propagate."""
+    from lib.cascade import cascade_reparent, cascade_delete, cascade_propagate_state
+
+    if args.cascade_cmd == "reparent":
+        result = cascade_reparent(args.holon_id, args.new_parent, dry_run=args.dry_run)
+        if args.json:
+            out(result, as_json=True); return 0
+        print(bold(f"\nReparent {args.holon_id} → {args.new_parent}:\n"))
+        for key, val in result.items():
+            if isinstance(val, list):
+                print(f"  {key}: {', '.join(val)}")
+            else:
+                print(f"  {key}: {val}")
+        if args.dry_run:
+            print(yellow("\n  Dry-run: no changes written"))
+        return 0
+
+    if args.cascade_cmd == "delete":
+        result = cascade_delete(args.holon_id, dry_run=args.dry_run)
+        if args.json:
+            out(result, as_json=True); return 0
+        print(bold(f"\nDelete {args.holon_id}:\n"))
+        for key, val in result.items():
+            if isinstance(val, list):
+                print(f"  {key}: {', '.join(val)}")
+            else:
+                print(f"  {key}: {val}")
+        if args.dry_run:
+            print(yellow("\n  Dry-run: no changes written"))
+        return 0
+
+    if args.cascade_cmd == "propagate":
+        result = cascade_propagate_state(args.holon_id, args.field, args.value, dry_run=args.dry_run)
+        if args.json:
+            out(result, as_json=True); return 0
+        print(bold(f"\nPropagate {args.field}={args.value} from {args.holon_id}:\n"))
+        for key, val in result.items():
+            if isinstance(val, list):
+                print(f"  {key}: {', '.join(val)}")
+            else:
+                print(f"  {key}: {val}")
+        if args.dry_run:
+            print(yellow("\n  Dry-run: no changes written"))
+        return 0
+
+
+# ─── check-structural ────────────────────────────────────────
+def cmd_check_structural(args):
+    """Run cross-holon structural validation checks."""
+    from lib.validate import run_structural_validation, ValidationIssue
+
+    issues = run_structural_validation()
+
+    if args.json:
+        out([{"severity": i.severity, "path": i.path, "rule": i.rule, "message": i.message}
+             for i in issues], as_json=True)
+        return 0
+
+    if not issues:
+        print(green("✅ No structural issues found"))
+        return 0
+
+    errors = [i for i in issues if i.severity == "error"]
+    warnings = [i for i in issues if i.severity == "warning"]
+
+    if errors:
+        print(bold(f"\nErrors ({len(errors)}):"))
+        for i in errors:
+            print(f"  ❌ [{i.rule}] {i.path}: {i.message}")
+    if warnings:
+        print(bold(f"\nWarnings ({len(warnings)}):"))
+        for i in warnings:
+            print(f"  ⚠️  [{i.rule}] {i.path}: {i.message}")
+    infos = [i for i in issues if i.severity not in ("error", "warning")]
+    if infos:
+        print(bold(f"\nInfo ({len(infos)}):"))
+        for i in infos:
+            print(f"  ℹ️  [{i.rule}] {i.path}: {i.message}")
+
+    print(f"\n{'❌ FAIL' if errors else '⚠️  WARNINGS'} — {len(errors)} errors, {len(warnings)} warnings")
+    return 1 if errors else 0
 
 # ─── theater-link ─────────────────────────────────────────────
 def cmd_theater_link(args):
@@ -2034,14 +2396,14 @@ def cmd_brief(args):
     tl = read_timeline(hp)
     if tl:
         eras = sorted(set(e.era for e in tl if e.era))
-        sig_count = sum(1 for e in tl if e.significance and e.significance >= 7)
+        sig_count = sum(1 for e in tl if e.significance and e.significance >= 0.7)
         tl_lines = [f"\n## Timeline\n"]
-        tl_lines.append(f"**Total events**: {len(tl)}  \n**Eras**: {', '.join(eras) if eras else 'none'}  \n**Significant events** (≥7): {sig_count}\n")
+        tl_lines.append(f"**Total events**: {len(tl)}  \n**Eras**: {', '.join(eras) if eras else 'none'}  \n**Significant events** (≥0.7): {sig_count}\n")
         recent = sorted(tl, key=lambda e: e.date or "", reverse=True)[:5]
         if recent:
             tl_lines.append("\n### Recent Events\n")
             for e in recent:
-                sig = f" [{e.significance}/10]" if e.significance else ""
+                sig = f" [{e.significance:.1f}/1.0]" if e.significance else ""
                 tl_lines.append(f"- **{e.date or '???'}**{sig}: {e.title}")
                 if e.description:
                     tl_lines.append(f"  _{e.description[:200]}_")
@@ -3040,10 +3402,57 @@ def main():
     vm.set_defaults(func=cmd_validate_meta)
 
     # diff
-    df = sub.add_parser("diff", help="Compare current _meta.yaml against the git HEAD version")
-    df.add_argument("holon_id")
+    df = sub.add_parser("diff", help="Compare holon _meta.yaml (VCS, cross-holon, or baseline)")
+    df.add_argument("holon_id", nargs="?", help="Holon ID for VCS/baseline diff")
+    df.add_argument("--cross", nargs=2, metavar=("ID1", "ID2"), help="Compare two holons cross-holon")
+    df.add_argument("--global-gaps", action="store_true", dest="global_gaps", help="Show fields undetermined across ALL holons")
+    df.add_argument("--baseline", action="store_true", help="Compare against stage peer baseline")
+    df.add_argument("--json", action="store_true")
     df.set_defaults(func=cmd_diff)
 
+
+    # infer-state
+    ist = sub.add_parser("infer-state", help="Infer cycle state from _meta.yaml field heuristics")
+    ist.add_argument("holon_id", nargs="?", help="Holon ID (omit with --all)")
+    ist.add_argument("--all", action="store_true", help="Run inference on all holons")
+    ist.add_argument("--dry-run", action="store_true", help="Preview changes without writing")
+    ist.add_argument("--json", action="store_true")
+    ist.set_defaults(func=cmd_infer_state)
+
+    # cache
+    ca = sub.add_parser("cache", help="Manage persistent holon tree cache")
+    ca.add_argument("--status", action="store_true", help="Show cache status")
+    ca.add_argument("--clear", action="store_true", help="Clear the cache")
+    ca.add_argument("--rebuild", action="store_true", help="Rebuild the cache from disk")
+    ca.set_defaults(func=cmd_cache)
+
+    # check-structural
+    cs = sub.add_parser("check-structural",
+                        help="Run cross-holon structural validation checks")
+    cs.add_argument("--json", action="store_true")
+    cs.set_defaults(func=cmd_check_structural)
+
+    # cascade
+    cascade = sub.add_parser("cascade", help="Cascade operations (reparent, delete, propagate)")
+    cascsub = cascade.add_subparsers(dest="cascade_cmd", required=True)
+    cr = cascsub.add_parser("reparent", help="Reparent a holon to a new parent")
+    cr.add_argument("holon_id", help="Holon to reparent")
+    cr.add_argument("new_parent", help="New parent holon ID")
+    cr.add_argument("--dry-run", action="store_true")
+    cr.add_argument("--json", action="store_true")
+    cr.set_defaults(func=cmd_cascade)
+    cd = cascsub.add_parser("delete", help="Delete (archive) a holon")
+    cd.add_argument("holon_id", help="Holon to delete")
+    cd.add_argument("--dry-run", action="store_true")
+    cd.add_argument("--json", action="store_true")
+    cd.set_defaults(func=cmd_cascade)
+    cp = cascsub.add_parser("propagate", help="Propagate a field value to a holon and its descendants")
+    cp.add_argument("holon_id", help="Root holon ID")
+    cp.add_argument("--field", required=True, help="Dotted field path (e.g. drives_and_shadows.drives.momentum)")
+    cp.add_argument("--value", required=True, help="Value to set on undetermined fields")
+    cp.add_argument("--dry-run", action="store_true")
+    cp.add_argument("--json", action="store_true")
+    cp.set_defaults(func=cmd_cascade)
 
     # theater-link
     tl = sub.add_parser("theater-link", help="Create theater manifestation under a parent holon")
@@ -3056,8 +3465,8 @@ def main():
     # migrate
     mg = sub.add_parser("migrate", help="Migrate layout (v3→v4) or schema (v4→v5 archetypal_mind)")
     mg.add_argument("migration_target", nargs="?", default="v3-to-v4",
-                    choices=["v3-to-v4", "v4-to-v5", "v3-1"],
-                    help="Migration target: 'v3-to-v4' (dir layout), 'v4-to-v5' (schema), or 'v3-1' (edges)")
+                    choices=["v3-to-v4", "v4-to-v5", "v3-1", "v3-1-full"],
+                    help="Migration target: 'v3-to-v4' (dir layout), 'v4-to-v5' (schema), 'v3-1' (edges parent), or 'v3-1-full' (full edges from relations)")
     mg.add_argument("--dry-run", action="store_true", help="Preview changes without writing")
     mg.add_argument("--remove-old-blocks", action="store_true",
                     help="(v4-to-v5 only) Remove old flat blocks after migration")
@@ -3087,6 +3496,14 @@ def main():
     tl2.add_argument("--events", action="store_true",
                      help="Show _TIMELINE.yaml chronological events instead of phase history")
     tl2.add_argument("--json", action="store_true")
+    tl2.add_argument("--at", type=str, metavar="DATE",
+                     help="Show timeline snapshot at a specific date (YYYY-MM-DD)")
+    tl2.add_argument("--range", nargs=2, metavar=("START", "END"),
+                     help="Show events in a date range (2 args: YYYY-MM-DD YYYY-MM-DD)")
+    tl2.add_argument("--sub-holons", action="store_true", dest="sub_holons",
+                     help="Show merged sub-holon sources from recursive compilation")
+    tl2.add_argument("--evolve", nargs=2, metavar=("START", "END"),
+                     help="Show evolution trend analysis for a date range")
     tl2.set_defaults(func=cmd_timeline)
 
     # compile-timeline
@@ -3094,6 +3511,10 @@ def main():
                          help="Sync _TIMELINE.yaml into _meta.yaml temporal block")
     ctl.add_argument("holon_id", nargs="?", help="Specific holon (omit for all)")
     ctl.add_argument("--dry-run", action="store_true", help="Preview changes without writing")
+    ctl.add_argument("--depth", type=int, default=0,
+                     help="Recursive compilation depth (0 = off)")
+    ctl.add_argument("--force", action="store_true",
+                     help="Force recompilation even if up-to-date")
     ctl.set_defaults(func=cmd_compile_timeline)
 
     # synthesize

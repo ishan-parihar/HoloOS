@@ -45,12 +45,20 @@ class TemplateRenderer:
             "holon/base/_INTEGRAL_COHERENCE.md.j2",
             "holon/base/_OPEN_QUESTIONS.md.j2",
             "holon/base/_INDEX.md.j2",
+            "holon/base/_TIMELINE.yaml.j2",
         ]:
             tpl = self.env.get_template(tpl_name)
             content = tpl.render(**ctx)
             outname = Path(tpl_name).name.replace(".j2", "")
             files[outname] = content
         return files
+
+    def render_timeline(self, ctx: dict) -> dict:
+        """Render _TIMELINE.yaml for a holon. Returns {'_TIMELINE.yaml': content}."""
+        ctx = self._enrich_ctx(ctx)
+        tpl = self.env.get_template("holon/base/_TIMELINE.yaml.j2")
+        content = tpl.render(**ctx)
+        return {"_TIMELINE.yaml": content}
 
     def render_quadrant_docs(self, quadrant: str, ctx: dict) -> dict:
         """Render quadrant overview docs."""

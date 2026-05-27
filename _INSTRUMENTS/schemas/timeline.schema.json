@@ -1,0 +1,305 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://holoos.dev/schemas/timeline.schema.json",
+  "title": "Timeline",
+  "description": "Schema for HoloOS _TIMELINE.yaml v2 format with frontmatter metadata and enriched events",
+  "type": "object",
+  "properties": {
+    "_timeline_meta": {
+      "type": "object",
+      "required": [
+        "holon_id",
+        "schema_version",
+        "last_compiled_at",
+        "compilation_depth",
+        "event_count",
+        "sub_holon_sources",
+        "analytics",
+        "state_machine_bridge"
+      ],
+      "properties": {
+        "holon_id": {
+          "type": "string",
+          "pattern": "^H\\..+",
+          "description": "Holon ID this timeline belongs to"
+        },
+        "schema_version": {
+          "type": "integer",
+          "minimum": 2,
+          "description": "Schema version of this file"
+        },
+        "last_compiled_at": {
+          "type": ["string", "null"],
+          "format": "date",
+          "description": "ISO date of last recursive compilation"
+        },
+        "compilation_depth": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "N-depth used during last compilation (0 = local only)"
+        },
+        "event_count": {
+          "type": "integer",
+          "description": "Total event entries in this file"
+        },
+        "sub_holon_sources": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Holon IDs whose events were merged in"
+        },
+        "total_sub_holon_events_merged": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Cumulative sub-holon events merged during compilation"
+        },
+        "analytics": {
+          "type": "object",
+          "required": [
+            "event_density",
+            "coverage_years",
+            "crisis_periods",
+            "transformation_events",
+            "era_distribution"
+          ],
+          "properties": {
+            "event_density": {
+              "type": "number",
+              "description": "Events per year (total_events / coverage_years)"
+            },
+            "coverage_years": {
+              "type": "number",
+              "description": "Total year span of timeline data"
+            },
+            "crisis_periods": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "label": {
+                    "type": "string"
+                  },
+                  "start": {
+                    "type": "string"
+                  },
+                  "end": {
+                    "type": "string"
+                  },
+                  "event_ids": {
+                    "type": "array",
+                    "items": {
+                      "type": "integer"
+                    }
+                  }
+                }
+              },
+              "description": "Detected high-density event clusters"
+            },
+            "transformation_events": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "event_id": {
+                    "type": "integer"
+                  },
+                  "title": {
+                    "type": "string"
+                  },
+                  "phase_shift_type": {
+                    "type": "string"
+                  }
+                }
+              },
+              "description": "Events marked as phase transitions"
+            },
+            "era_distribution": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "era": {
+                    "type": "string"
+                  },
+                  "count": {
+                    "type": "integer"
+                  },
+                  "start_date": {
+                    "type": "string"
+                  },
+                  "end_date": {
+                    "type": "string"
+                  }
+                }
+              },
+              "description": "Event count per era with date ranges"
+            }
+          },
+          "additionalProperties": false
+        },
+        "state_machine_bridge": {
+          "type": "object",
+          "required": [
+            "last_sync_at",
+            "lesser_cycle_phases_synced",
+            "greater_cycle_phases_synced"
+          ],
+          "properties": {
+            "last_sync_at": {
+              "type": ["string", "null"],
+              "format": "date-time"
+            },
+            "lesser_cycle_phases_synced": {
+              "type": "integer"
+            },
+            "greater_cycle_phases_synced": {
+              "type": "integer"
+            }
+          },
+          "additionalProperties": false
+        }
+      },
+      "additionalProperties": false
+    },
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": [
+          "id",
+          "date",
+          "title",
+          "event_type",
+          "significance"
+        ],
+        "properties": {
+          "id": {
+            "type": "integer",
+            "description": "Sequential event ID (1-based)"
+          },
+          "date": {
+            "type": ["string", "null"],
+            "description": "ISO date (YYYY-MM-DD) or null if unknown"
+          },
+          "title": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string"
+          },
+          "era": {
+            "type": ["string", "null"]
+          },
+          "event_type": {
+            "type": "string",
+            "enum": [
+              "political_transformation",
+              "economic_shift",
+              "social_movement",
+              "cultural_milestone",
+              "technological_breakthrough",
+              "conflict",
+              "environmental_event",
+              "founding",
+              "collapse",
+              "reform",
+              "intellectual_development",
+              "legal_change",
+              "demographic_shift",
+              "phase_transition",
+              "catalyst_activation",
+              "shadow_eruption",
+              "drive_reorientation"
+            ]
+          },
+          "significance": {
+            "type": "number",
+            "minimum": 0,
+            "maximum": 1,
+            "description": "Importance 0.0–1.0"
+          },
+          "catalysts": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Catalyst labels that triggered this event"
+          },
+          "shadow_links": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "shadow_aspect": {
+                  "type": "string"
+                },
+                "description": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Shadow aspects activated by this event"
+          },
+          "phase_transition": {
+            "type": "object",
+            "properties": {
+              "from_stage": {
+                "type": "string"
+              },
+              "to_stage": {
+                "type": "string"
+              },
+              "cycle": {
+                "type": "string",
+                "enum": ["lesser", "greater"]
+              }
+            },
+            "description": "Phase transition metadata if event marks a stage shift"
+          },
+          "sub_holon_events": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "holon_id": {
+                  "type": "string"
+                },
+                "event_id": {
+                  "type": "integer"
+                },
+                "title": {
+                  "type": "string"
+                }
+              }
+            },
+            "description": "Source sub-holon event references"
+          },
+          "affected_quadrants": {
+            "type": "array",
+            "items": {
+              "type": "string",
+              "enum": ["UL", "UR", "LL", "LR"]
+            }
+          },
+          "sources": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Source references"
+          },
+          "notes": {
+            "type": "string"
+          }
+        },
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "_timeline_meta",
+    "events"
+  ],
+  "additionalProperties": false
+}

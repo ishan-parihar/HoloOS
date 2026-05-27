@@ -186,7 +186,7 @@
     },
     "temporal": {
       "type": "object",
-      "description": "Temporal index block — lightweight pointer to _TIMELINE.yaml data",
+      "description": "Temporal index block — v2 schema with timeline frontmatter metadata",
       "properties": {
         "timeline_present": {
           "type": "boolean",
@@ -198,7 +198,27 @@
         },
         "current_era": {
           "type": ["string", "null"],
-          "description": "Current era/epoch label for this holon"
+          "description": "Current era/epoch label for this holon (pre-computed from timeline)"
+        },
+        "schema_version": {
+          "type": "integer",
+          "description": "Schema version for the _TIMELINE.yaml format (current: 2)"
+        },
+        "compilation_depth": {
+          "type": "integer",
+          "description": "N-depth used during the last recursive timeline compilation"
+        },
+        "event_count": {
+          "type": "integer",
+          "description": "Total number of events in the _TIMELINE.yaml file"
+        },
+        "total_sub_holon_events_merged": {
+          "type": "integer",
+          "description": "Running total of sub-holon events merged into this holon's timeline"
+        },
+        "state_machine_sync": {
+          "type": "boolean",
+          "description": "Whether the state machine phase data has been synced into _TIMELINE.yaml"
         }
       }
     },

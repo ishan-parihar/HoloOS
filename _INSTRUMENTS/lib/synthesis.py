@@ -458,27 +458,75 @@ def resolve_output_paths(holon: Holon, layer: str,
 # ─── Timeline context (Phase 3) ──────────────────────────────
 
 def _collect_timeline_context(holon_path: Path) -> dict:
-    """Build timeline context dict for synthesis prompts.
+    """Build timeline context dict for synthesis prompts using v2 enriched data.
 
-    Reads _TIMELINE.yaml via timeline.read_timeline() and returns:
+    Tries read_timeline_v2() first for enriched frontmatter + events,
+    falls back to v1 read_timeline() for backward compatibility.
+
+    Returns dict with:
+      - timeline_available: bool
       - event_count: total number of events
       - eras: list of distinct era labels
-      - significant_events: up to 5 highest-significance events (with date, title, era)
-      - last_event_date: ISO date of the most recent event (if any)
+      - significant_events: up to 5 highest-significance events
+      - last_event_date: ISO date of the most recent event
+      - sub_holon_sources: list of merged sub-holon IDs (v2)
+      - compilation_depth: depth of recursive compilation (v2)
+      - analytics: analytics dict (event_density, coverage_years, crisis_periods,
+                   transformation_events, era_distribution)
+      - state_machine_last_sync: ISO timestamp of last state machine sync
+      - all_events: full list of event dicts (not just top 5)
 
-    Returns empty dict if no timeline file exists.
+    Returns minimal dict with timeline_available=False if no timeline file exists.
     """
     try:
-        from .timeline import read_timeline
+        from .timeline import read_timeline_v2, read_timeline, compute_frontmatter_analytics
     except ImportError:
         return {"timeline_available": False, "error": "timeline module not available"}
 
+    # Try v2 format first — returns (frontmatter_dict, events_list_of_dicts)
+    frontmatter, events_dicts = read_timeline_v2(holon_path)
+
+    if events_dicts:
+        eras = sorted({e.get("era", "") for e in events_dicts if e.get("era")})
+        by_sig = sorted(events_dicts,
+                        key=lambda e: e.get("significance", 0), reverse=True)
+        last_date = max((e.get("date", "") for e in events_dicts if e.get("date")),
+                        default=None)
+
+        # Use stored analytics or compute fresh
+        analytics = frontmatter.get("analytics", {}) or {}
+        if not analytics or all(
+            v in (None, [], 0, 0.0) for v in analytics.values()
+        ):
+            analytics = compute_frontmatter_analytics(events_dicts)
+
+        state_machine = frontmatter.get("state_machine_bridge", {}) or {}
+
+        return {
+            "timeline_available": True,
+            "event_count": frontmatter.get("event_count", len(events_dicts)),
+            "eras": eras,
+            "significant_events": [
+                {"date": e.get("date", ""), "title": e.get("title", ""),
+                 "era": e.get("era", ""), "significance": e.get("significance", 0)}
+                for e in by_sig[:5]
+            ],
+            "last_event_date": last_date,
+            "sub_holon_sources": frontmatter.get("sub_holon_sources", []),
+            "compilation_depth": frontmatter.get("compilation_depth", 0),
+            "analytics": analytics,
+            "state_machine_last_sync": state_machine.get("last_sync_at"),
+            "all_events": events_dicts,
+        }
+
+    # Fall back to v1 read_timeline() (returns list[TimelineEvent])
     events = read_timeline(holon_path)
     if not events:
         return {"timeline_available": False}
 
     eras = sorted({e.era for e in events if e.era})
-    by_sig = sorted(events, key=lambda e: {"low": 1, "medium": 2, "high": 3, "transformative": 4}.get(e.significance, 0), reverse=True)
+    sig_map = {"low": 1, "medium": 2, "high": 3, "transformative": 4}
+    by_sig = sorted(events, key=lambda e: sig_map.get(e.significance, 0), reverse=True)
     last_date = max((e.date for e in events if e.date), default=None)
 
     return {
@@ -490,6 +538,16 @@ def _collect_timeline_context(holon_path: Path) -> dict:
             for e in by_sig[:5]
         ],
         "last_event_date": last_date,
+        "sub_holon_sources": [],
+        "compilation_depth": 0,
+        "analytics": compute_frontmatter_analytics(events),
+        "state_machine_last_sync": None,
+        "all_events": [
+            {"date": e.date, "title": e.title, "era": e.era,
+             "significance": e.significance, "event_type": e.event_type,
+             "description": e.description}
+            for e in events
+        ],
     }
 
 
@@ -557,11 +615,10 @@ def collect_content(holon: Holon, layer: str,
         )
         ctx["trajectory_scenarios"] = _collect_dir_texts(ts_dir)
 
-    # Timeline context — inject for any layer that benefits from temporal awareness
-    if layer in ("catalyst", "transformation", "holon", "state-transition"):
-        tl = _collect_timeline_context(hp)
-        if tl:
-            ctx.update(tl)
+    # Timeline context — inject for all synthesis layers
+    tl = _collect_timeline_context(hp)
+    if tl:
+        ctx.update(tl)
 
     if layer == "catalyst":
         metabolic = holon.meta.get("metabolic_dynamics", {}) or {}
@@ -836,6 +893,11 @@ def collect_compare_content(h1: Holon, h2: Holon,
         "holon2_stage_cog": str(h2.meta.get("stage", {}).get("center_of_gravity", [])),
     }
 
+    # Timeline context for primary comparison holon
+    tl = _collect_timeline_context(h1.path)
+    if tl:
+        ctx["h1_timeline_context"] = str(tl)
+
     if aspect and quadrant:
         ctx["comparison_scope"] = f"{quadrant}/{aspect}"
         ctx["holon1_content"] = get_aspect_overview(h1, quadrant, aspect)
@@ -877,7 +939,7 @@ def collect_aggregate_content(parent: Holon, quadrant: str) -> dict:
                     content = profile.read_text(encoding="utf-8")
                 if content:
                     sub_holons.append(f"### {holon_dir.name}\n{content}")
-        return {
+        ctx = {
             "holon_name": parent.name,
             "holon_id": parent.holon_id,
             "holon_type": parent.holon_type,
@@ -885,6 +947,11 @@ def collect_aggregate_content(parent: Holon, quadrant: str) -> dict:
             "sub_holon_count": len(sub_holons),
             "sub_holon_content": "\n\n".join(sub_holons) if sub_holons else "(no instances found with profile content)",
         }
+        # Timeline context
+        tl = _collect_timeline_context(parent.path)
+        if tl:
+            ctx.update(tl)
+        return ctx
 
     sub_dir = parent.path / "_sub" / quadrant
     sub_holons = []
@@ -908,7 +975,7 @@ def collect_aggregate_content(parent: Holon, quadrant: str) -> dict:
                 if content:
                     sub_holons.append(f"### {holon_dir.name}\n{content}")
 
-    return {
+    ctx = {
         "holon_name": parent.name,
         "holon_id": parent.holon_id,
         "holon_type": parent.holon_type,
@@ -916,6 +983,11 @@ def collect_aggregate_content(parent: Holon, quadrant: str) -> dict:
         "sub_holon_count": len(sub_holons),
         "sub_holon_content": "\n\n".join(sub_holons) if sub_holons else "(no sub-holons synthesized yet)",
     }
+    # Timeline context
+    tl = _collect_timeline_context(parent.path)
+    if tl:
+        ctx.update(tl)
+    return ctx
 
 
 def collect_theater_content(canonical: Holon) -> dict:
@@ -933,7 +1005,7 @@ def collect_theater_content(canonical: Holon) -> dict:
                 "content": content,
             })
 
-    return {
+    ctx = {
         "theater_name": canonical.name,
         "theater_id": canonical.holon_id,
         "canonical_profile": (canonical.path / "_PROFILE.md").read_text(encoding="utf-8")
@@ -944,6 +1016,11 @@ def collect_theater_content(canonical: Holon) -> dict:
             for m in manifestations
         ) if manifestations else "(no manifestations linked yet — use: holos theater-link)",
     }
+    # Timeline context
+    tl = _collect_timeline_context(canonical.path)
+    if tl:
+        ctx.update(tl)
+    return ctx
 
 
 def collect_stage_slice_content(stage: str, holon_type: str) -> dict:

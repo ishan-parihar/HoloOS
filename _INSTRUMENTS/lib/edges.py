@@ -76,8 +76,8 @@ class EdgeBlock:
     def to_dict(self) -> dict:
         """Serialize back to a plain dict (suitable for YAML dump)."""
         result: dict[str, Any] = {}
-        if self.parent is not None:
-            result["parent"] = self.parent
+        # Always include parent (schema requires it; null for root holons)
+        result["parent"] = self.parent
         # Always include children when non-empty
         children_compact = {k: v for k, v in self.children.items() if v}
         if children_compact:
@@ -167,11 +167,14 @@ def compile_edges() -> dict[str, dict]:
 # ─── Validation ───────────────────────────────────────────────────
 
 
-def validate_edges_refs(holon: Holon) -> list[tuple[str, str, str]]:
+def validate_edges_refs(holon: Holon, holon_lookup: dict[str, "Holon"] | None = None) -> list[tuple[str, str, str]]:
     """Check that every holon_id referenced in the edges block actually exists.
 
     Returns a list of (severity, rule, message) tuples, compatible with
     the validate.py reporting format.
+
+    When ``holon_lookup`` is provided (dict of holon_id → Holon), it is used
+    instead of calling ``find_holon_by_id()`` — avoids O(n²) filesystem scans.
     """
     issues: list[tuple[str, str, str]] = []
     hid = holon.holon_id
@@ -179,7 +182,7 @@ def validate_edges_refs(holon: Holon) -> list[tuple[str, str, str]]:
         return issues
     edges = read_edges(holon)
     for ref_id in edges.all_referenced_ids():
-        target = find_holon_by_id(ref_id)
+        target = (holon_lookup or {}).get(ref_id) if holon_lookup is not None else find_holon_by_id(ref_id)
         if target is None:
             issues.append((
                 "error",
@@ -190,10 +193,11 @@ def validate_edges_refs(holon: Holon) -> list[tuple[str, str, str]]:
     return issues
 
 
-def validate_parent_chain(holon: Holon) -> list[tuple[str, str, str]]:
+def validate_parent_chain(holon: Holon, holon_lookup: dict[str, "Holon"] | None = None) -> list[tuple[str, str, str]]:
     """Walk the parent chain to detect cycles and root breaks.
 
     Returns a list of (severity, rule, message) tuples.
+    When ``holon_lookup`` is provided, it replaces ``find_holon_by_id()`` calls.
     """
     issues: list[tuple[str, str, str]] = []
     hid = holon.holon_id
@@ -218,7 +222,7 @@ def validate_parent_chain(holon: Holon) -> list[tuple[str, str, str]]:
             ))
             return issues
         visited.add(current)
-        parent_holon = find_holon_by_id(current)
+        parent_holon = (holon_lookup or {}).get(current) if holon_lookup is not None else find_holon_by_id(current)
         if parent_holon is None:
             issues.append((
                 "error",
