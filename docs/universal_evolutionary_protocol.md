@@ -460,119 +460,313 @@ Where:
 
 ### 13.1 The Core Principle
 
-The 4 drives (Agency, Communion, Eros, Agape) are the mechanism of evolution. When all drives are harmonious, the evolutionary protocol unfolds naturally at the ideal rate of change. When drives are pathologized, the holon's structural integrity decomposes through disintegrative negative feedback loops or stagnation.
+The 4 drives (Agency, Communion, Eros, Agape) are the mechanism by which catalyst is processed into experience. When all drives are harmonious, the evolutionary protocol unfolds naturally at the ideal rate of change. When drives are pathologized, the holon's structural integrity decomposes through two interconnected dynamics: the disintegrative negative feedback loop and the stagnation path.
+
+These two dynamics are NOT separate — they are two faces of the same pathology. The disintegrative loop is the ACTIVE decomposition (the holon is doing something pathological). The stagnation path is the PASSIVE decomposition (the holon is failing to do something necessary). Both degrade structural integrity, and they often co-occur: a holon can be actively pathological in one drive while passively blocked in another.
 
 ### 13.2 The Healthy State: Harmonious Drives
 
 When all 4 drives are healthy:
-- **Agency** provides sovereignty — the holon can distinguish itself
-- **Communion** provides connection — the holon can join with others
-- **Eros** provides ascent — the holon can reach toward the next stage
-- **Agape** provides descent — the holon can embrace what's below
+- **Agency** provides sovereignty — the holon can distinguish itself from its environment and act from its own centre
+- **Communion** provides connection — the holon can join with others without losing itself
+- **Eros** provides ascent — the holon can reach toward the next stage without bypassing integration
+- **Agape** provides descent — the holon can embrace what's below without regressing
 
-The evolutionary protocol unfolds at the **ideal rate of change** based on the complexity of the holon. The holon processes catalyst into experience cleanly, and the contact boundary is properly calibrated.
+The evolutionary protocol unfolds at the **ideal rate of change** based on the complexity of the holon. The holon processes catalyst into experience cleanly, and the contact boundary is properly calibrated — permeable enough to admit nourishing catalyst, firm enough to screen out toxins.
 
 ### 13.3 The 4x4 Shadow Matrix
 
 The shadow matrix emerges from the 4 drives × 4 shadow quadrants:
 
-| Drive | Dark-Addiction | Dark-Allergy | Golden-Addiction | Golden-Allergy |
-|-------|---------------|--------------|------------------|----------------|
-| **Agency** | Domination; rigid autonomy | Cannot access sovereignty | Hyper-individualism | Terror of standing alone |
-| **Communion** | Fusion; herd-mind | Isolation | Premature merging | Terror of joining |
-| **Eros** | Compulsive growth; Phobos | Refuses to grow | Spiritual bypassing | Jonah Complex |
-| **Agape** | Regression; Thanatos | Cannot return | Smothering | Refuses to embody |
-
-Each pathological expression decomposes the holon's structural integrity in a specific way.
+| Drive | Dark-Addiction (Submergent Fixation) | Dark-Allergy (Submergent Aversion) | Golden-Addiction (Emergent Fixation) | Golden-Allergy (Emergent Aversion) |
+|-------|--------------------------------------|-------------------------------------|--------------------------------------|-------------------------------------|
+| **Agency** | Domination; rigid autonomy at current stage; refuses help even when failing; controls others | Cannot access sovereignty; freezes without guidance; dissolves into others; codependent | Hyper-individualism at emergent edge; refuses vulnerability in growth; isolates in development | Terror of standing alone at next stage; needs constant validation to grow; cannot individuate at new level |
+| **Communion** | Fusion; herd-mind at current stage; loses self in helping; cannot perform alone | Isolation; ignores partners; cannot coordinate; rejects belonging; rejects connection | Premature "oneness"; merges with emergent without differentiation; spiritual bypassing through "we are all one" | Cannot join others at new stage; grows alone; refuses relational demands of next level |
+| **Eros** | Compulsive growth; Phobos (fear of stillness); rushes past mastery; impatient; cannot rest | Refuses to grow; developmental arrest; clings to comfort; avoids harder challenges | Addicted to transcendence; bypasses embodiment; uses "higher" to avoid "here"; spiritual bypassing | Jonah Complex; terror of ascending; actively blocks emergence; desacralizes the next stage |
+| **Agape** | Regression disguised as "embrace"; Thanatos; stays below; uses returning as avoidance | Cannot return to lower stages; spiritual elitism; "I'm beyond that"; dismisses earlier capacities | Smothers the emergent with premature inclusion; tries to "hold" what needs freedom; cannot let go | Cannot embody the new capacity in lived reality; stays abstract; refuses to incarnate the higher |
 
 ### 13.4 The Disintegrative Negative Feedback Loop
 
-When drives are pathologized, the holon enters a disintegrative negative feedback loop:
+When drives are pathologized through ADDICTION (fixation), the holon enters an active decomposition cycle. The loop operates across all 4 axes simultaneously:
 
-1. **Drive Pathology:** One or more drives become pathologized (addiction or allergy)
-2. **Contact Boundary Distortion:** The pathological drive distorts the contact boundary
-3. **Pathological Catalyst Ingestion:** The distorted boundary ingests pathological catalyst
-4. **Skewed Experience Generation:** The pathological catalyst generates skewed experience
-5. **Drive Reinforcement:** The skewed experience reinforces the drive pathology
-6. **Shadow Deepening:** The reinforced drive pathology deepens the shadow
-7. **Structural Integrity Loss:** The holon's structural integrity degrades
-8. **Return to Step 1:** The cycle repeats, accelerating decomposition
+#### The Loop Mechanics
+
+**Step 1 — Drive Pathology Emerges:**
+One or more drives become fixated on a particular stage or expression. The drive locks into a rigid pattern.
+
+**Step 2 — Contact Boundary Distorts:**
+The fixation distorts the contact boundary between the Matrix (UL) and the Potentiator (LL):
+- **Agency fixation** → Isolation (boundary becomes rigid and impermeable)
+- **Communion fixation** → Confluence (boundary collapses, self-other distinction dissolves)
+- **Eros fixation** → Boundary becomes hyper-permeable upward (admits only "higher" catalyst)
+- **Agape fixation** → Boundary becomes hyper-permeable downward (admits only "lower" catalyst)
+
+**Step 3 — Catalyst Selection Becomes Pathological:**
+The distorted boundary selectively ingests only catalyst that reinforces the fixation:
+- **Agency fixation** ingests catalyst that confirms "I must do everything alone"
+- **Communion fixation** ingests catalyst that confirms "I cannot exist without others"
+- **Eros fixation** ingests catalyst that confirms "I must always grow higher"
+- **Agape fixation** ingests catalyst that confirms "I must always descend and embrace"
+
+**Step 4 — Experience Generation Becomes Skewed:**
+The pathological catalyst is processed through the distorted drives, generating experience that reinforces the pathology:
+- The Matrix (UL) is modified in a way that deepens the fixation
+- The Potentiator (LL) is blocked from informing the Matrix
+- The Infrastructure (UR) develops in a one-sided way
+- The Catalyst Field (LR) is filtered to only deliver pathological catalyst
+
+**Step 5 — Shadow Deepens:**
+The skewed experience deepens the shadow in the corresponding quadrant:
+- **Dark-addiction deepens:** The holon clings more tightly to the fixation
+- The submergent knot grows denser
+- The energetic bandwidth consumed by repression increases
+- The holon's capacity to process healthy catalyst decreases
+
+**Step 6 — Structural Integrity Degrades:**
+The holon's internal structure begins to fragment:
+- **UL (Matrix):** The conscious mind becomes increasingly dominated by the fixation
+- **UR (Infrastructure):** The body/brain/technology develops one-sidedly
+- **LL (Potentiator):** The emergent unconscious is increasingly blocked
+- **LR (Catalyst Field):** The collective systems the holon participates in become distorted
+
+**Step 7 — Cross-Axis Contamination:**
+The pathology spreads across axes:
+- A pathology in UL (Matrix) distorts UR (Infrastructure) — the body reflects the mind's fixation
+- A pathology in UR (Infrastructure) distorts LL (Potentiator) — the physical blocks the subtle
+- A pathology in LL (Potentiator) distorts LR (Catalyst Field) — the subtle distorts the collective
+- A pathology in LR (Catalyst Field) distorts UL (Matrix) — the collective conditions the individual
+
+**Step 8 — Return to Step 1:**
+The cycle repeats with increased intensity. Each iteration:
+- Deepens the fixation
+- Distorts the boundary further
+- Narrows the catalyst selection
+- Skews the experience more
+- Degrades structural integrity further
+- Accelerates decomposition
+
+#### The Loop Across the 4 Axes
+
+| Axis | How It Degrades | What Happens |
+|------|----------------|--------------|
+| **UL (Matrix)** | The conscious mind becomes dominated by the fixation | Agency fixation → rigid ego; Communion fixation → dissolved ego; Eros fixation → inflated ego; Agape fixation → deflated ego |
+| **UR (Infrastructure)** | The body/brain/technology develops one-sidedly | Agency fixation → armoured body; Communion fixation → weak body; Eros fixation → ascended body (disembodied); Agape fixation → grounded body (stagnant) |
+| **LL (Potentiator)** | The emergent unconscious is blocked or distorted | Agency fixation → cannot receive from Potentiator; Communion fixation → fused with Potentiator; Eros fixation → only receives "higher" from Potentiator; Agape fixation → only receives "lower" from Potentiator |
+| **LR (Catalyst Field)** | The collective systems become distorted | Agency fixation → dominates collective; Communion fixation → absorbed by collective; Eros fixation → transcends collective; Agape fixation → regresses into collective |
+
+#### The Loop Across the 8 Steps
+
+At each step of the evolutionary protocol, the disintegrative loop manifests differently:
+
+| Step | Ray | Agency Fixation | Communion Fixation | Eros Fixation | Agape Fixation |
+|------|-----|-----------------|-------------------|---------------|----------------|
+| 1 | Red | Cannot survive alone; refuses all help | Cannot survive without group; fusion | Rushes past survival to growth | Stays in survival; cannot grow |
+| 2 | Orange | Cannot grow with others; isolation | Cannot grow alone; codependence | Rushes past growth to cognition | Stays in growth; cannot think |
+| 3 | Yellow | Cannot think with others; intellectual arrogance | Cannot think alone; groupthink | Rushes past cognition to order | Stays in cognition; cannot organize |
+| 4 | Green | Cannot govern with others; tyranny | Cannot govern alone; anarchy | Rushes past order to formal systems | Stays in order; cannot formalize |
+| 5 | Blue | Cannot systematize with others; rigidity | Cannot systematize alone; chaos | Rushes past systems to integration | Stays in systems; cannot integrate |
+| 6 | Indigo | Cannot integrate with others; elitism | Cannot integrate alone; dissolution | Rushes past integration to convergence | Stays in integration; cannot converge |
+| 7 | Violet | Cannot converge with others; cosmic isolation | Cannot converge alone; cosmic dissolution | Rushes past convergence to return | Stays in convergence; cannot return |
+| 8 | Return | Cannot return with others; solitary dissolution | Cannot return alone; collective dissolution | Rushes past return to next octave | Stays in return; cannot transcend |
 
 ### 13.5 The Stagnation Path
 
-When drives are pathologized in the allergy direction, the holon enters a stagnation path:
+When drives are pathologized through ALLERGY (aversion), the holon enters a passive decomposition cycle. The stagnation path operates across all 4 axes simultaneously:
 
-1. **Drive Pathology:** One or more drives become pathologized (allergy)
-2. **Contact Boundary Blockage:** The pathological drive blocks the contact boundary
-3. **Catalyst Starvation:** The blocked boundary cannot ingest catalyst
-4. **Experience Starvation:** Without catalyst, no experience is generated
-5. **Evolution Stop:** Without experience, no evolution occurs
-6. **Structural Integrity Degradation:** The holon's structural integrity degrades from lack of use
-7. **Regression:** The holon regresses to a lower stage
+#### The Stagnation Mechanics
 
-### 13.6 The Healing Dynamics
+**Step 1 — Drive Aversion Emerges:**
+One or more drives become averse to a particular stage or expression. The drive refuses to engage with what it needs.
 
-The healing requires 4 operations:
+**Step 2 — Contact Boundary Becomes Blocked:**
+The aversion blocks the contact boundary in a specific direction:
+- **Agency aversion** → Boundary cannot individuate (cannot separate self from environment)
+- **Communion aversion** → Boundary cannot connect (cannot join with others)
+- **Eros aversion** → Boundary cannot ascend (cannot reach toward higher)
+- **Agape aversion** → Boundary cannot descend (cannot embrace lower)
 
-| Operation | What It Does | When It's Needed |
-|-----------|--------------|------------------|
-| **Balance** | Brings over-expressed drives back toward centre | When one drive dominates |
-| **Strengthen** | Develops under-expressed drives | When a drive is weak or absent |
-| **Heal** | Integrates pathological drive expression in dark domain | When a drive is distorted at submergent level |
-| **Evolve** | Dissolves pathological drive expression in golden domain | When a drive is blocked at emergent level |
+**Step 3 — Catalyst Starvation Begins:**
+The blocked boundary cannot ingest the catalyst it needs:
+- **Agency aversion** cannot ingest catalyst that requires sovereign action
+- **Communion aversion** cannot ingest catalyst that requires connection
+- **Eros aversion** cannot ingest catalyst that requires growth
+- **Agape aversion** cannot ingest catalyst that requires return
 
-### 13.7 The Two Transformation Vectors
+**Step 4 — Experience Starvation Follows:**
+Without catalyst, no experience is generated in the blocked domain:
+- The Matrix (UL) receives no input in the blocked direction
+- The Potentiator (LL) cannot inform the Matrix
+- The Infrastructure (UR) atrophies from disuse
+- The Catalyst Field (LR) becomes irrelevant
+
+**Step 5 — Evolution Stops:**
+Without experience, the holon cannot evolve in the blocked direction:
+- The holon's developmental trajectory stalls
+- The attractor field for the next step becomes invisible
+- The holon's resonance with the backdrop pattern weakens
+
+**Step 6 — Structural Integrity Degrades from Disuse:**
+The holon's internal structure atrophies in the blocked domain:
+- **UL (Matrix):** The conscious mind loses capacity in the blocked direction
+- **UR (Infrastructure):** The body/brain/technology atrophies from disuse
+- **LL (Potentiator):** The emergent unconscious becomes inaccessible
+- **LR (Catalyst Field):** The collective systems become irrelevant
+
+**Step 7 — Regression Begins:**
+The holon regresses to a lower stage where the blocked drive was not needed:
+- The holon's effective altitude drops
+- Lower-stage patterns re-emerge
+- The holon's complexity decreases
+- The holon's capacity to process catalyst diminishes
+
+**Step 8 — Cross-Axis Atrophy:**
+The stagnation spreads across axes:
+- A stagnation in UL (Matrix) causes atrophy in UR (Infrastructure) — the mind's blockage weakens the body
+- A stagnation in UR (Infrastructure) causes atrophy in LL (Potentiator) — the body's weakness blocks the subtle
+- A stagnation in LL (Potentiator) causes atrophy in LR (Catalyst Field) — the subtle blockage distorts the collective
+- A stagnation in LR (Catalyst Field) causes atrophy in UL (Matrix) — the collective irrelevance starves the mind
+
+#### The Stagnation Across the 4 Axes
+
+| Axis | How It Atrophies | What Happens |
+|------|-----------------|--------------|
+| **UL (Matrix)** | The conscious mind loses capacity in the blocked direction | Agency aversion → cannot act; Communion aversion → cannot connect; Eros aversion → cannot grow; Agape aversion → cannot return |
+| **UR (Infrastructure)** | The body/brain/technology atrophies from disuse | Agency aversion → body weakens; Communion aversion → body isolates; Eros aversion → body stagnates; Agape aversion → body rigidifies |
+| **LL (Potentiator)** | The emergent unconscious becomes inaccessible | Agency aversion → cannot individuate from Potentiator; Communion aversion → cannot join with Potentiator; Eros aversion → cannot ascend to Potentiator; Agape aversion → cannot descend from Potentiator |
+| **LR (Catalyst Field)** | The collective systems become irrelevant | Agency aversion → cannot lead collective; Communion aversion → cannot join collective; Eros aversion → cannot evolve collective; Agape aversion → cannot ground collective |
+
+#### The Stagnation Across the 8 Steps
+
+At each step of the evolutionary protocol, the stagnation manifests differently:
+
+| Step | Ray | Agency Aversion | Communion Aversion | Eros Aversion | Agape Aversion |
+|------|-----|-----------------|-------------------|---------------|----------------|
+| 1 | Red | Cannot establish sovereignty; fused with environment | Cannot establish connection; isolated | Cannot reach for growth; stuck in survival | Cannot embrace foundation; unstable |
+| 2 | Orange | Cannot assert autonomy; dependent | Cannot join with others; solitary | Cannot reach for cognition; stuck in growth | Cannot embrace simplicity; overcomplex |
+| 3 | Yellow | Cannot think sovereignly; conformist | Cannot think collectively; isolated | Cannot reach for order; stuck in cognition | Cannot embrace the concrete; abstract |
+| 4 | Green | Cannot govern self; anarchic | Cannot govern together; dictatorial | Cannot reach for formal systems; stuck in order | Cannot embrace tradition; rootless |
+| 5 | Blue | Cannot reason for self; dependent | Cannot reason together; isolated | Cannot reach for integration; stuck in systems | Cannot embrace the specific; overgeneral |
+| 6 | Indigo | Cannot integrate everything; fragmented | Cannot integrate together; solitary | Cannot reach for convergence; stuck in integration | Cannot embrace the parts; overintegrated |
+| 7 | Violet | Cannot encompass everything; limited | Cannot be everything; separate | Cannot reach for source; stuck in convergence | Cannot embrace the cosmos; ungrounded |
+| 8 | Return | Cannot return sovereignly; dissolved | Cannot return collectively; isolated | Cannot transcend; stuck in return | Cannot embody the return; abstract |
+
+### 13.6 The Integration of Disintegration and Stagnation
+
+The disintegrative loop and the stagnation path are NOT separate — they are two faces of the same pathology. They often co-occur:
+
+**Co-Occurrence Pattern 1: Addiction in One Drive, Allergy in Another**
+- Example: Agency dark-addiction (domination) + Eros dark-allergy (refuses to grow)
+- The holon dominates at its current stage but cannot evolve
+- The domination prevents growth, and the lack of growth reinforces the domination
+
+**Co-Occurrence Pattern 2: Addiction and Allergy in the Same Drive**
+- Example: Eros dark-addiction (compulsive growth) + Eros dark-allergy (refuses to rest)
+- The holon rushes past mastery but cannot return to integrate
+- The compulsive growth prevents integration, and the lack of integration drives more compulsive growth
+
+**Co-Occurrence Pattern 3: Dark and Golden Pathology in the Same Drive**
+- Example: Agency dark-addiction (domination) + Agency golden-allergy (terror of standing alone at next stage)
+- The holon dominates at its current stage but is terrified of sovereignty at the next stage
+- The domination is a substitute for the sovereignty it fears
+
+**Co-Occurrence Pattern 4: All Four Quadrants in One Drive**
+- Example: Agency dark-addiction (domination) + Agency dark-allergy (cannot access sovereignty) + Agency golden-addiction (hyper-individualism at edge) + Agency golden-allergy (terror of standing alone)
+- The holon is completely fixated on agency in all four directions
+- The structural integrity is maximally degraded
+
+### 13.7 The Four Contact Boundary Distortions
+
+The contact boundary distortions arise from specific drive pathologies:
+
+| Distortion | Drive Pathology | What Happens | Effect on Catalyst Processing |
+|------------|----------------|--------------|-------------------------------|
+| **Confluence** (Boundary Collapse) | Communion dark-addiction | Self-other separation dissolves; the Matrix fuses with the environment | Cannot distinguish own needs from others' demands; ingests others' catalyst as own |
+| **Isolation** (Boundary Rigidity) | Agency dark-addiction | Boundary becomes heavily armored and completely impermeable | Blocks all external input; cannot receive any catalyst |
+| **Retroflection** (Boundary Turns Inward) | Agency dark-addiction + Communion dark-allergy | The individual splits the self, doing to themselves what they wish to do to others | Processes catalyst against the self instead of through the boundary |
+| **Projection** (Boundary Expels Contents) | Agency dark-addiction + Eros dark-allergy | The Matrix disowns its own submergent knots and projects them onto external actors | Perceives the environment as possessing the traits the ego refuses to acknowledge |
+
+### 13.8 The Healing Dynamics
+
+The healing requires 4 operations applied across all 4 axes:
+
+#### The 4 Operations
+
+| Operation | What It Does | When It's Needed | Drives Involved |
+|-----------|--------------|------------------|-----------------|
+| **Balance** | Brings over-expressed drives back toward centre | When one drive dominates (e.g., Agency without Communion) | The complementary drive is strengthened |
+| **Strengthen** | Develops under-expressed drives | When a drive is weak or absent (e.g., cannot access Eros) | The missing drive is developed through targeted catalyst |
+| **Heal** | Integrates pathological drive expression in the dark domain | When a drive is distorted at the submergent level | Agape + Agency work on dark shadows |
+| **Evolve** | Dissolves pathological drive expression in the golden domain | When a drive is blocked at the emergent level | Eros + Communion work on golden shadows |
+
+#### The Two Transformation Vectors
 
 **Heal/Evolve (Bottom-Up):**
-- Agape descends to the submergent unconscious
-- Agency examines the dark shadows sovereignly
+- **Agape** descends to the submergent unconscious — embracing what was repressed
+- **Agency** examines the dark shadows sovereignly — claiming what was disowned
 - The dark knots are untied through metabolizing unfinished business
 - The Matrix becomes more expansive
+- The holon can now access the Potentiator
+- **Limitation:** If golden-allergies remain unaddressed, produces a "clean but stuck" state
 
 **Evolve/Heal (Top-Down):**
-- Eros reaches toward the Potentiator
-- Communion joins with the emergent patterns
+- **Eros** reaches toward the Potentiator — ascending to the next stage
+- **Communion** joins with the emergent patterns — connecting with what wants to emerge
 - The golden shadow is integrated
 - The Matrix expands to encompass higher holons
+- The dark knots are automatically dissolved (transcend and include)
+- **Limitation:** If dark shadows remain unaddressed, produces spiritual bypassing
 
-**Key:** Both vectors must operate simultaneously. Heal/Evolve alone produces a "clean but stuck" state. Evolve/Heal alone produces spiritual bypassing. Both together produce genuine evolution.
+**The Integration:**
+Both vectors must operate simultaneously for genuine evolution:
+- Heal/Evolve clears the foundation
+- Evolve/Heal opens the horizon
+- Together they produce integrative transcendence — the holon becomes MORE, encompassing everything while retaining individuality
 
-### 13.8 The General-Holonic Application
+#### The Healing Across the 4 Axes
+
+| Axis | What Healing Looks Like | What Stagnation Looks Like |
+|------|------------------------|---------------------------|
+| **UL (Matrix)** | The conscious mind becomes clear, expansive, and responsive | The conscious mind becomes rigid, contracted, or dissolved |
+| **UR (Infrastructure)** | The body/brain/technology becomes balanced and capable | The body/brain/technology becomes one-sided or atrophied |
+| **LL (Potentiator)** | The emergent unconscious becomes accessible and informing | The emergent unconscious becomes blocked or overwhelming |
+| **LR (Catalyst Field)** | The collective systems become supportive and evolving | The collective systems become irrelevant or pathological |
+
+### 13.9 The General-Holonic Application
 
 This dynamics applies to ALL holons at ALL scales:
 
 **At the Atomic Scale (S10):**
-- Agency: sovereignty over electron configuration
-- Communion: ability to bond with other atoms
-- Eros: reaching toward higher energy states
-- Agape: embracing lower energy states
-- Dark-Addiction: clinging to stability (fear of ionization)
-- Dark-Allergy: rejecting bonding (isolation)
+- **Agency:** Sovereignty over electron configuration — maintaining identity
+- **Communion:** Ability to bond with other atoms — forming molecules
+- **Eros:** Reaching toward higher energy states — excitation
+- **Agape:** Embracing lower energy states — de-excitation
+- **Disintegrative loop:** Agency dark-addiction → rigid electron configuration → cannot bond → cannot participate in chemistry → stagnation as noble gas
+- **Stagnation path:** Communion dark-allergy → cannot bond → cannot form molecules → cannot participate in life → regression to isolated atom
 
 **At the Cellular Scale (S08):**
-- Agency: sovereignty over membrane
-- Communion: communication with other cells
-- Eros: differentiation and specialization
-- Agape: returning to undifferentiated state
-- Dark-Addiction: clinging to differentiated state (cancer)
-- Dark-Allergy: rejecting apoptosis (tumor)
+- **Agency:** Sovereignty over membrane — maintaining cellular identity
+- **Communion:** Communication with other cells — forming tissues
+- **Eros:** Differentiation and specialization — becoming more complex
+- **Agape:** Returning to undifferentiated state — dedifferentiation
+- **Disintegrative loop:** Agency dark-addiction → rigid membrane → cannot communicate → cannot coordinate → cancer (uncontrolled growth)
+- **Stagnation path:** Eros dark-allergy → cannot differentiate → stays stem cell → cannot form tissues → organism cannot develop
 
 **At the Population Scale (S06):**
-- Agency: sovereignty over cultural identity
-- Communion: joining with other populations
-- Eros: evolving toward higher complexity
-- Agape: embracing simpler forms
-- Dark-Addiction: clinging to cultural identity (isolationism)
-- Dark-Allergy: rejecting assimilation (fragmentation)
+- **Agency:** Sovereignty over cultural identity — maintaining population identity
+- **Communion:** Joining with other populations — forming alliances
+- **Eros:** Evolving toward higher complexity — civilizational development
+- **Agape:** Embracing simpler forms — returning to roots
+- **Disintegrative loop:** Agency dark-addiction → rigid cultural identity → cannot assimilate → cannot participate in global civilization → isolation and decline
+- **Stagnation path:** Eros dark-allergy → cannot evolve → stays tribal → cannot participate in modern world → regression and marginalization
 
-### 13.9 The Ideal Rate of Change
+### 13.10 The Ideal Rate of Change
 
 When all 4 drives are harmonious, the holon evolves at the **ideal rate of change** determined by its complexity:
 - **Simple holons** (atoms, molecules) evolve slowly — their drives are balanced by physical laws
 - **Complex holons** (organisms, civilizations) evolve faster — their drives are balanced by consciousness
 - The rate is proportional to the holon's capacity to process catalyst into experience
 
-The attractor fields are always existent in the backdrop. The holon evolves by resonating with these patterns and organizing itself more intelligently. The drives are the mechanism of resonance.
+The attractor fields are always existent in the backdrop. The holon evolves by resonating with these patterns and organizing itself more intelligently. The drives are the mechanism of resonance. When drives are harmonious, the resonance is clean. When drives are pathologized, the resonance is distorted — and the holon's structural integrity decomposes accordingly.
 
 ---
 
