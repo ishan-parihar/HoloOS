@@ -457,6 +457,30 @@ def cmd_audit(args):
     print(f"   {man.relative_to(repo)}")
 
 # ─── refresh ──────────────────────────────────────────────────
+_STAGE_MIGRATION = {"physical": "L1", "nascent": "L1", "molecular": "L1", "atomic": "L1",
+                     "cellular": "L2", "organism": "L3", "social": "L4", "rational": "L5a",
+                     "vision-logic": "L5b", "psychic": "L6a", "subtle": "L6b", "causal": "L7",
+                     "non-dual": "L8"}
+
+def _migrate_stage_values(m: dict) -> bool:
+    """Migrate old descriptive stage names to L-code format. Returns True if changed."""
+    changed = False
+    # Top-level center_of_gravity_stage
+    cogs = m.get("center_of_gravity_stage")
+    if cogs and cogs in _STAGE_MIGRATION:
+        m["center_of_gravity_stage"] = _STAGE_MIGRATION[cogs]
+        changed = True
+    # stage.center_of_gravity list
+    stage = m.get("stage", {})
+    cog = stage.get("center_of_gravity", [])
+    if cog:
+        new_cog = [_STAGE_MIGRATION.get(c, c) for c in cog]
+        if new_cog != cog:
+            stage["center_of_gravity"] = new_cog
+            changed = True
+    return changed
+
+
 def cmd_refresh(args):
     from lib.holon import write_meta, compute_canonical_path
     from lib.synthesis import update_stage_heatmaps
@@ -467,6 +491,7 @@ def cmd_refresh(args):
     with SearchIndex(db_path) as index:
         for h in discover_holons():
             m = dict(h.meta)
+            _migrate_stage_values(m)
             if "relations" in m and "vertical" in m["relations"]:
                 m["relations"]["vertical"]["canonical_path"] = compute_canonical_path(h.path)
             if m.get("scale_code") and m.get("type_code") and m.get("slug"):
@@ -1849,10 +1874,14 @@ def cmd_synthesize(args):
                 return
 
         # Collect context
-        ctx = syn.collect_content(holon, layer,
-                                  quadrant=getattr(args, "quadrant", None),
-                                  aspect=getattr(args, "aspect", None),
-                                  stage=getattr(args, "stage", None))
+        try:
+            ctx = syn.collect_content(holon, layer,
+                                      quadrant=getattr(args, "quadrant", None),
+                                      aspect=getattr(args, "aspect", None),
+                                      stage=getattr(args, "stage", None))
+        except ValueError as e:
+            print(red(f"❌ {e}"))
+            sys.exit(1)
 
         # Resolve output paths
         output_paths = syn.resolve_output_paths(

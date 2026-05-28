@@ -50,9 +50,14 @@ def holon_type_placement() -> dict:
 def get_placement(holon_type: str) -> dict:
     """Get placement directive for a holon_type. Returns dict with quadrant/under_dir/special."""
     placements = holon_type_placement()
-    if holon_type not in placements:
-        return {"quadrant": "LR", "under_dir": "Things", "has_theaters": False}
-    return placements[holon_type]
+    # Case-insensitive lookup
+    key = holon_type.lower()
+    if key in placements:
+        return placements[key]
+    # Also try the original key
+    if holon_type in placements:
+        return placements[holon_type]
+    return {"quadrant": "LR", "under_dir": "Things", "has_theaters": False}
 
 
 def required_anatomy() -> dict:
@@ -166,8 +171,9 @@ def lines_for_holon_type(holon_type: str) -> list[dict]:
     """Return the combined list of universal + type-specific lines for a holon type."""
     lod = lines_of_development()
     result = list(lod.get("universal", []))
-    # Add domain-specific lines if present
-    type_lines = lod.get(holon_type, [])
+    # Add domain-specific lines if present (case-insensitive lookup)
+    key = holon_type.lower()
+    type_lines = lod.get(key, lod.get(holon_type, []))
     result.extend(type_lines)
     return result
 

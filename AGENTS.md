@@ -43,7 +43,7 @@ _RESEARCH/         ← Active investigations, briefings, stage-slices, compariso
 
 _INSTRUMENTS/      ← Your toolkit
   cli/holos.py     ← The CLI (your primary interface)
-  lib/             ← Python libraries (paths, scaffold, manifest, taxonomy, holon, audit, synthesis, validate, edges, timeline)
+  lib/             ← Python libraries (paths, scaffold, manifest, taxonomy, holon, audit, synthesis, validate, edges, timeline, cache, cascade, compare, infer_state, temporal_query)
   schemas/         ← taxonomy/, holon_meta.schema.json, frontmatter schemas
   manifests/       ← Declarative holon manifests for ./holos apply
   templates/       ← Jinja2 templates (holon scaffolding, quadrant structure)
@@ -309,6 +309,75 @@ Investigations are structured `.md` files with YAML frontmatter under `_RESEARCH
 
 The `--aspect` flag performs case-insensitive substring search in YAML-dumped `_kb.yaml` content across all filtered results. Other query filters (`--drives-momentum`, `--teleological-polarity`, `--stage`, etc.) match against `_meta.yaml` fields.
 
+### 3.13 Cache Operations (TreeCache)
+
+```bash
+./holos cache                              # Show cache stats (holon count, file size)
+./holos cache --rebuild                    # Rebuild cache from filesystem
+./holos cache --clear                      # Clear cache file
+```
+
+The `TreeCache` (`_INSTRUMENTS/lib/cache.py`, stored at `_INSTRUMENTS/.holon_tree_cache.json`) is a persistent JSON cache of holon metadata. It avoids repeated filesystem scans for fast queries and is automatically used by commands like `status`, `tree`, and `query` when available. Run `cache --rebuild` after any structural change (new holons, renames, moves).
+
+### 3.14 Cross-Holon Comparison
+
+```bash
+./holos compare H.S11.T01.india H.S11.T01.china            # Field-by-field diff
+./holos compare H.S11.T01.india H.S11.T01.china --fields edges  # Compare only edges block
+./holos compare H.S11.T01.india --baseline stage            # Compare vs stage/scale peer baseline
+./holos compare --all --baseline stage --type civilization   # Compare all civs to their peers
+```
+
+`_INSTRUMENTS/lib/compare.py` provides three comparison modes:
+- **Direct diff**: field-by-field comparison of any two holons (skips undetermined == undetermined matches)
+- **Stage baseline**: aggregate all holons at the same stage + scale and compare a target against the mode values
+- **Global gap analysis**: `find_global_gaps()` identifies fields that are `undetermined` across ALL holons (used by validation)
+
+### 3.15 Infer-State Engine
+
+```bash
+./holos infer-state H.S11.T01.india              # Infer fields for a single holon (preview + write)
+./holos infer-state H.S11.T01.india --dry-run    # Preview inferred changes without writing
+./holos infer-state --all                         # Infer fields for all holons
+./holos infer-state --all --dry-run               # Show all inferred fields system-wide
+```
+
+`_INSTRUMENTS/lib/infer_state.py` infers undetermined `_meta.yaml` fields by examining context: parent holon metadata, sibling holons, scale/type defaults, and taxonomic valid values. Returns `{field_path: (old_value, inferred_value)}` tuples. Always run with `--dry-run` first to preview changes.
+
+### 3.16 Cascade Operations
+
+```bash
+./holos cascade reparent H.S11.T01.india --parent H.S03.T12.earth     # Reparent, updating all references
+./holos cascade reparent H.S11.T01.india --parent H.S03.T12.earth --dry-run  # Preview without changes
+./holos cascade delete H.S07.T01.western_civilization                   # Delete holon + all refs
+./holos cascade delete H.S07.T01.western_civilization --dry-run         # Preview deletions
+./holos cascade propagate H.S11.T01.india metabolic_dynamics.contact_boundary.permeability_state open  # Propagate state to descendants
+./holos cascade propagate H.S11.T01.india metabolic_dynamics.contact_boundary.permeability_state open --dry-run
+```
+
+`_INSTRUMENTS/lib/cascade.py` handles structural changes that affect multiple holons:
+- **reparent**: change a holon's `edges.parent`, update `edges.children` on old/new parents and all semantic references
+- **delete**: remove a holon directory and purge all references to it (edges, bridge targets, children lists, influence lines)
+- **propagate**: set a specific dotted-path field across all descendants of a holon (useful for bulk annotation)
+
+Always use `--dry-run` first to preview scope of changes.
+
+### 3.17 Temporal Queries
+
+```bash
+./holos temporal at-time H.S11.T01.india 1965-01-01       # Timeline snapshot at a point
+./holos temporal range H.S11.T01.india 1900-01-01 2000-01-01   # Events in a date range
+./holos temporal vector H.S11.T01.india 1900-01-01 2000-01-01  # Evolution trend analysis
+./holos timeline H.S11.T01.india --json                    # Machine-readable (for scripting)
+```
+
+`_INSTRUMENTS/lib/temporal_query.py` provides read-only timeline queries:
+- **at-time**: snapshot of timeline state at a specific date (event count, current era, event density)
+- **range**: chronologically sorted event list within a date window
+- **vector**: development trend analysis over a period (phase transitions, event-type breakdown, auto-generated summary)
+
+The underlying `_INSTRUMENTS/lib/timeline.py` (v2) supports `_TIMELINE.yaml` with enriched events (catalyst links, shadow links, phase transitions, sub-holon events), analytics computation (event density, crisis periods, transformation events), and backward-compatible v1 reading.
+
 ---
 
 ## 4. The v3.1 Meta Schema
@@ -566,6 +635,9 @@ Each `./holos synthesize` call generates a `*.prompt.md` file in the holon's `_S
 ./holos create-holon --type <type> --scale <scale> --slug <slug> --name "<Name>" --parent <parent_id>
 ./holos apply <manifest.yaml>
 ./holos upgrade-all
+./holos cascade reparent <holon_id> --parent <new_parent>   # Change holon parent
+./holos cascade delete <holon_id>                            # Remove holon + refs
+./holos cascade propagate <holon_id> <field> <value>         # Propagate state
 
 # ── Ingestion ──────────────────────────────────────────────────
 ./holos ingest <file> --holon-id <id> --quadrant <Q> --aspect <name> --ev-type <type>
@@ -582,13 +654,28 @@ Each `./holos synthesize` call generates a `*.prompt.md` file in the holon's `_S
 ./holos validate-meta <path/_meta.yaml>
 ./holos diff <holon_id>
 ./holos lint
+./holos migrate v3-1                       # Populate edges.parent
 
 # ── State, Timeline & Quadrant Placement ───────────────────────
 ./holos state <holon_id>                   # Show cycle phase
 ./holos state <holon_id> --collapsed       # Collapsed quadrant views
 ./holos timeline <holon_id>                # Phase-change history
+./holos timeline <holon_id> --json         # Machine-readable
 ./holos compile-timeline <holon_id>        # Compile _TIMELINE.yaml
-./holos migrate v3-1                       # Populate edges.parent
+./holos temporal at-time <holon_id> <date>  # Snapshot at a point
+./holos temporal range <holon_id> <from> <to>  # Range query
+./holos temporal vector <holon_id> <from> <to>  # Evolution vector
+
+# ── Analysis & Diff ─────────────────────────────────────────────
+./holos compare <holon1> <holon2>          # Field-by-field comparison
+./holos compare <holon_id> --baseline stage  # Stage peer baseline
+./holos infer-state <holon_id>             # Infer undetermined meta fields
+./holos infer-state --all --dry-run        # Preview all inferences
+
+# ── Cache ───────────────────────────────────────────────────────
+./holos cache                              # Show cache stats
+./holos cache --rebuild                    # Rebuild from filesystem
+./holos cache --clear                      # Clear cache
 
 # ── Developmental Analysis ─────────────────────────────────────
 ./holos axis                               # List all axes

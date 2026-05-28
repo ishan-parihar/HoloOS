@@ -1,34 +1,148 @@
 # ════════════════════════════════════════════════════════════════
-# Scale Codes — Organizational (S00-S80) & Developmental (D01-D08)
+# Scale Codes — 4-Axis Architecture (UL, UR, LL, LR) × 19 Levels
 # ════════════════════════════════════════════════════════════════
-# S-codes = organizational/scope scale (v3, used in holon IDs like H.S11.T01.india)
-# D-codes = developmental/depth scale (v4, renamed from S01-S08 to avoid namespace collision)
+# Each axis corresponds to a quadrant:
+#   UL = Interior-Individual (Cognitive)
+#   UR = Exterior-Individual (Biological/Tech)
+#   LL = Interior-Collective (Culture)
+#   LR = Exterior-Collective (Society/Systems)
 #
-# Usage:
-#   - Holon IDs use S-codes: H.{Sxx}.Tyy.{slug}
-#   - Developmental profiling uses D-codes: D01 (Physical) → D08 (Planetary/Transcendent)
+# Each ray has the SAME number of elements on all 4 axes (FULL PARALLEL HIERARCHIES)
+# Holon ID format: H.UL{ul}.UR{ur}.LL{ll}.LR{lr}.{slug}
 # ════════════════════════════════════════════════════════════════
 
-organizational:
-  S00: { name: Cosmic,               examples: [Universe, Galaxy_Cluster],              color: "#1a1a2e" }
-  S01: { name: Galactic,             examples: [Milky_Way, Andromeda],                  color: "#16213e" }
-  S02: { name: Stellar,              examples: [Sol_System, Alpha_Centauri],             color: "#0f3460" }
-  S03: { name: Planetary,            examples: [Earth, Mars, Moon],                      color: "#533483" }
-  S04: { name: Biospheric,           examples: [Earth_Biosphere, Biome],                 color: "#2d6a4f" }
-  S10: { name: Civilizational_Bloc,  examples: [Sino_Sphere, Anglo_Sphere, Indic_Sphere], color: "#e94560" }
-  S11: { name: Civilization,         examples: [India, USA, China, Russia],               color: "#f5a623" }
-  S12: { name: Trans_National,       examples: [Internet, Global_Capital, Indic_Diaspora], color: "#f5d623" }
-  S13: { name: Inter_Govt_Org,       examples: [UN, WTO, IMF, BRICS],                     color: "#7ed321" }
-  S20: { name: Sub_Civilizational,   examples: [Maharashtra, California, Bavaria],        color: "#417505" }
-  S21: { name: Metropolitan,         examples: [NCR, Greater_Tokyo, Bay_Area],             color: "#50e3c2" }
-  S22: { name: Urban,                examples: [Mumbai, NYC, London],                      color: "#4a90d9" }
-  S23: { name: Communal,             examples: [Neighborhood, Village, Caste_Community],   color: "#8ecae6" }
-  S30: { name: Organizational,       examples: [Tata, RSS, Goldman_Sachs, Vatican],        color: "#9013fe" }
-  S31: { name: Network,              examples: [BlackLivesMatter, MeToo, FOSS_Movement],   color: "#bd10e0" }
-  S32: { name: Family,               examples: [Household, Royal_Lineage],                 color: "#d4145a" }
-  S40: { name: Individual,           examples: [Modi, Trump, Xi_Jinping],                  color: "#d0021b" }
-  S41: { name: Sub_Individual,       examples: [Modi-as-PM, Trump-as-Brand],               color: "#f8e71c" }
-  S50: { name: Artifactual,          examples: [Constitution_of_India, UPI, Gita],         color: "#8b572a" }
-  S60: { name: Phenomenal,           examples: [Climate_Crisis, Theological_Conflict],     color: "#9b9b9b" }
-  S70: { name: Conceptual,           examples: [Hinduism, Marxism, Hindutva],               color: "#4a4a4a" }
-  S80: { name: Linguistic,           examples: [Hindi, Mandarin, English],                  color: "#000000" }
+# ──────────────────────────────────────────────────────────────
+# UL Axis: Interior-Individual / Cognitive (19 levels)
+# ──────────────────────────────────────────────────────────────
+ul_axis:
+  # Red-Ray (2)
+  UL01: { name: Prehension,           ray: red,    description: "Basic awareness, pre-reflective cognition" }
+  UL02: { name: Sensation,            ray: red,    description: "Sensory experience, raw qualia" }
+  # Orange-Ray (3)
+  UL03: { name: Irritability,         ray: orange, description: "Reactive response, basic stimulus-response" }
+  UL04: { name: Perception,           ray: orange, description: "Organized sensory experience, pattern recognition" }
+  UL05: { name: Proto-sensation,      ray: orange, description: "The most basic form of sensory experience" }
+  # Yellow-Ray (5)
+  UL06: { name: Basic Impulse,        ray: yellow, description: "Drive/motivation, basic desire" }
+  UL07: { name: Emotion,              ray: yellow, description: "Affective states, feeling tones" }
+  UL08: { name: Complex Impulse,      ray: yellow, description: "Compound drives, mixed motivations" }
+  UL09: { name: Symbols,              ray: yellow, description: "Sign/symbol recognition, representational thinking" }
+  UL10: { name: Concepts,             ray: yellow, description: "Abstract ideas, categorical thinking" }
+  # Green-Ray (3)
+  UL11: { name: Early Rule/Role,      ray: green,  description: "Basic social cognition, role understanding" }
+  UL12: { name: Rule/Role Mind,       ray: green,  description: "Complex social cognition, normative thinking" }
+  UL13: { name: Concrete Operations,  ray: green,  description: "Logical thinking, concrete reasoning" }
+  # Blue-Ray (3)
+  UL14: { name: Formal Operations,    ray: blue,   description: "Abstract thinking, hypothetical reasoning" }
+  UL15: { name: Late Formal Operations, ray: blue, description: "Systematic thinking, meta-cognition" }
+  UL16: { name: Pluralistic Cognition, ray: blue,  description: "Multi-perspective thinking, relativistic" }
+  # Indigo-Ray (2)
+  UL17: { name: Vision-Logic,         ray: indigo, description: "Integral thinking, systems of systems" }
+  UL18: { name: Meta-Systemic,        ray: indigo, description: "Meta-systemic awareness, cross-paradigmatic" }
+  # Violet-Ray (1)
+  UL19: { name: Planetary Consciousness, ray: violet, description: "Global awareness, planetary cognition" }
+
+# ──────────────────────────────────────────────────────────────
+# UR Axis: Exterior-Individual / Biological/Tech (19 levels)
+# ──────────────────────────────────────────────────────────────
+ur_axis:
+  # Red-Ray (2)
+  UR01: { name: Sub-Atomic,           ray: red,    description: "Quarks, leptons, bosons, fundamental particles" }
+  UR02: { name: Atomic,               ray: red,    description: "Atoms, ions, isotopes" }
+  # Orange-Ray (3)
+  UR03: { name: Molecular,            ray: orange, description: "Molecules, compounds, polymers" }
+  UR04: { name: Prokaryotes,          ray: orange, description: "Simple cells, bacteria, archaea" }
+  UR05: { name: Eukaryotes,           ray: orange, description: "Complex cells, organelles, protists" }
+  # Yellow-Ray (5)
+  UR06: { name: Nervous System,       ray: yellow, description: "Basic neural networks, reflexes" }
+  UR07: { name: Limbic System,        ray: yellow, description: "Emotional brain, amygdala, hippocampus" }
+  UR08: { name: Neocortex,            ray: yellow, description: "Rational brain, cortical structures" }
+  UR09: { name: Complex Neocortex,    ray: yellow, description: "Advanced cortical structures, association areas" }
+  UR10: { name: Symbolic Cognition,   ray: yellow, description: "Symbol processing, language centers" }
+  # Green-Ray (3)
+  UR11: { name: Written Tech & Logistics, ray: green, description: "Writing systems, mathematics, logistics" }
+  UR12: { name: Industrial Machinery,  ray: green,  description: "Mechanical technology, steam engines, factories" }
+  UR13: { name: Advanced Industrial Tech, ray: green, description: "Electronic technology, computers, networks" }
+  # Blue-Ray (3)
+  UR14: { name: Technological Augmentation, ray: blue, description: "Cybernetic enhancement, prosthetics, implants" }
+  UR15: { name: Global Brain Networks, ray: blue,   description: "Internet, AI, global information systems" }
+  UR16: { name: Planetary Tech,       ray: blue,   description: "Planetary-scale technology infrastructure" }
+  # Indigo-Ray (2)
+  UR17: { name: Human-AI Symbiosis,   ray: indigo, description: "Merged human-AI intelligence, neural lace" }
+  UR18: { name: Planetary Tech-Advanced, ray: indigo, description: "Advanced planetary technology, Dyson spheres" }
+  # Violet-Ray (1)
+  UR19: { name: Planetary Intelligence, ray: violet, description: "Global AI, planetary superintelligence" }
+
+# ──────────────────────────────────────────────────────────────
+# LL Axis: Interior-Collective / Culture (19 levels)
+# ──────────────────────────────────────────────────────────────
+ll_axis:
+  # Red-Ray (2)
+  LL01: { name: Physical-pleromatic,  ray: red,    description: "Material culture, physical substrate of collective interiority" }
+  LL02: { name: Proto-consciousness,  ray: red,    description: "The most basic shared awareness, primordial collective" }
+  # Orange-Ray (3)
+  LL03: { name: Vegetative,           ray: orange, description: "Plant-like culture, growth-oriented collective" }
+  LL04: { name: Protoplasmic,         ray: orange, description: "Cell-like culture, basic collective organization" }
+  LL05: { name: Proto-collective,     ray: orange, description: "The most basic form of collective interiority" }
+  # Yellow-Ray (5)
+  LL06: { name: Uroboric,             ray: yellow, description: "Cyclical/mythic culture, serpent eating tail" }
+  LL07: { name: Typhonic,             ray: yellow, description: "Chaotic/dynamic culture, storm-like energy" }
+  LL08: { name: Archaic,              ray: yellow, description: "Early human culture, basic symbolic systems" }
+  LL09: { name: Magic,                ray: yellow, description: "Magical thinking, animistic worldview" }
+  LL10: { name: Mythic-power,         ray: yellow, description: "Power-based myth, heroic narratives" }
+  # Green-Ray (3)
+  LL11: { name: Mythic-order,         ray: green,  description: "Order-based myth, institutional narratives" }
+  LL12: { name: Mythic-law,           ray: green,  description: "Legal/institutional expression of mythic order" }
+  LL13: { name: Proto-rational,       ray: green,  description: "Emergence of rational thinking within mythic frameworks" }
+  # Blue-Ray (3)
+  LL14: { name: Rational,             ray: blue,   description: "Reason-based culture, scientific worldview" }
+  LL15: { name: Late Rational,        ray: blue,   description: "Systematic reason, institutional rationality" }
+  LL16: { name: Pluralistic-Integrative, ray: blue, description: "Multi-perspective and integrative cultural expressions" }
+  # Indigo-Ray (2)
+  LL17: { name: Holistic,             ray: indigo, description: "Wholistic culture, systems thinking" }
+  LL18: { name: Integrative-holistic, ray: indigo, description: "Integration of all perspectives into holistic worldview" }
+  # Violet-Ray (1)
+  LL19: { name: Planetary,            ray: violet, description: "Global culture, planetary collective consciousness" }
+
+# ──────────────────────────────────────────────────────────────
+# LR Axis: Exterior-Collective / Society/Systems (19 levels)
+# ──────────────────────────────────────────────────────────────
+lr_axis:
+  # Red-Ray (2)
+  LR01: { name: Galaxies,             ray: red,    description: "Galactic structures, galaxy clusters" }
+  LR02: { name: Planets,              ray: red,    description: "Planetary structures, moons, asteroids" }
+  # Orange-Ray (3)
+  LR03: { name: Biosphere,            ray: orange, description: "Global ecosystem, Gaia system" }
+  LR04: { name: Ecosystems,           ray: orange, description: "Biome-level ecological communities" }
+  LR05: { name: Biome,                ray: orange, description: "Major ecological community types" }
+  # Yellow-Ray (5)
+  LR06: { name: Animal Groups,        ray: yellow, description: "Animal social structures, packs, herds" }
+  LR07: { name: Foraging Bands,       ray: yellow, description: "Human foraging groups, hunter-gatherers" }
+  LR08: { name: Tribal,               ray: yellow, description: "Tribal structures, kinship-based groups" }
+  LR09: { name: Village,              ray: yellow, description: "Village structures, settled communities" }
+  LR10: { name: Chiefdoms-Agrarian,   ray: yellow, description: "Chiefdom and agrarian societies" }
+  # Green-Ray (3)
+  LR11: { name: Early State,          ray: green,  description: "Early state structures, city-states" }
+  LR12: { name: Empire,               ray: green,  description: "Empire structures, multi-ethnic states" }
+  LR13: { name: Nation State,         ray: green,  description: "Nation state structures, modern states" }
+  # Blue-Ray (3)
+  LR14: { name: Global Industrial,    ray: blue,   description: "Global industrial system, multinational corps" }
+  LR15: { name: Information Society,  ray: blue,   description: "Information-based society, knowledge economy" }
+  LR16: { name: Network Society,      ray: blue,   description: "Network-based society, platform economy" }
+  # Indigo-Ray (2)
+  LR17: { name: AI Civilization,      ray: indigo, description: "AI-integrated civilization, human-AI society" }
+  LR18: { name: Planetary Governance, ray: indigo, description: "Global governance structures, planetary coordination" }
+  # Violet-Ray (1)
+  LR19: { name: Planetary Coordination, ray: violet, description: "Planetary coordination, global unity" }
+
+# ──────────────────────────────────────────────────────────────
+# Vibrational Correlation (for reference)
+# ──────────────────────────────────────────────────────────────
+vibrational_correlation:
+  red_ray:    { ul: [UL01, UL02],     ur: [UR01, UR02],     ll: [LL01, LL02],     lr: [LR01, LR02],     count: 2 }
+  orange_ray: { ul: [UL03, UL04, UL05], ur: [UR03, UR04, UR05], ll: [LL03, LL04, LL05], lr: [LR03, LR04, LR05], count: 3 }
+  yellow_ray: { ul: [UL06-UL10],      ur: [UR06-UR10],      ll: [LL06-LL10],      lr: [LR06-LR10],      count: 5 }
+  green_ray:  { ul: [UL11, UL12, UL13], ur: [UR11, UR12, UR13], ll: [LL11, LL12, LL13], lr: [LR11, LR12, LR13], count: 3 }
+  blue_ray:   { ul: [UL14, UL15, UL16], ur: [UR14, UR15, UR16], ll: [LL14, LL15, LL16], lr: [LR14, LR15, LR16], count: 3 }
+  indigo_ray: { ul: [UL17, UL18],     ur: [UR17, UR18],     ll: [LL17, LL18],     lr: [LR17, LR18],     count: 2 }
+  violet_ray: { ul: [UL19],           ur: [UR19],           ll: [LL19],           lr: [LR19],           count: 1 }

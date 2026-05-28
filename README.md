@@ -28,10 +28,12 @@ The v3.1 schema extends the v3.0 systems-theoretic framing with **explicit edge 
 
 ```bash
 # Prerequisites: Python 3.10+, PyYAML, jsonschema
-./holos check                          # Validate all 68+ holons (target: 0 errors)
+./holos check                          # Full validation (refresh + validate + audit) — ~10s
 ./holos readiness                      # Synthesis dashboard across all holons
 ./holos agenda H.S11.T01.india         # Research agenda for a specific holon
 ./holos synthesize --holon-id H.S11.T01.india --layer quadrant --quadrant UL
+./holos state H.S11.T01.india          # Show holon state and cycle phases
+./holos info H.S11.T01.india           # Show full holon metadata
 ```
 
 ## Installation
@@ -40,6 +42,7 @@ The v3.1 schema extends the v3.0 systems-theoretic framing with **explicit edge 
 git clone <repo-url>
 cd HoloOS
 pip install pyyaml jsonschema
+# On newer Python (Debian 12+, Ubuntu 24+): pip install --break-system-packages pyyaml jsonschema
 ```
 
 No build step. The CLI (`./holos`) is a single-file Python script.
@@ -50,7 +53,7 @@ No build step. The CLI (`./holos`) is a single-file Python script.
 _UNIVERSE/         ← Holarchical tree (79 holons, Universe → Person)
 _THEORY/           ← AQAL, Spiral Dynamics, Shadow Architecture, Archetypal Mind
 _RESEARCH/         ← Active investigations, briefings, stage-slices, comparisons
-_INSTRUMENTS/      ← CLI (./holos), lib/, schemas/, manifests/, templates/
+_INSTRUMENTS/      ← CLI (./holos), lib/ (cache, cascade, compare, edges, holon, infer-state, synthesis, temporal-query, timeline, validate, ...), schemas/, manifests/, templates/
 99_ARCHIVE/        ← Historical snapshots, migration artifacts, dry-run outputs
 docs/              ← Architecture docs, specs, audit reports
 ```
@@ -103,6 +106,9 @@ docs/              ← Architecture docs, specs, audit reports
 ./holos create-holon --type civilization --scale S11 --slug brazil --name "Brazil" --parent H.S03.T12.earth
 ./holos apply _INSTRUMENTS/manifests/india_full.yaml
 ./holos upgrade-all                          # Add missing taxonomy aspects
+./holos cascade reparent <holon_id> --parent <new_parent_id>   # Change holon parent
+./holos cascade delete <holon_id>            # Remove holon and all references
+./holos cascade propagate <holon_id> <field> <value>            # Propagate state to descendants
 
 # ── Evidence Ingestion ─────────────────────────────────────────
 ./holos ingest <source.pdf> --holon-id H.S11.T01.india --quadrant UL --aspect Significator --ev-type Primary
@@ -119,18 +125,31 @@ docs/              ← Architecture docs, specs, audit reports
 ./holos synthesize --layer compare --holon-id H.S11.T01.india --compare-with H.S11.T01.china
 ./holos synthesize --layer stage-slice --stage L4 --holon-type civilization
 
-# ── Edges & Timeline ───────────────────────────────────────────
-./holos compile-timeline H.S11.T01.india   # Compile _TIMELINE.yaml from synthesis events
+# ── State, Edges & Timeline ──────────────────────────────────
+./holos state H.S11.T01.india              # Show current lesser/greater cycle phase
+./holos state H.S03.LR.earth --collapsed   # Collapsed quadrant placement view
+./holos state H.S03.LR.earth --collapsed --json  # Machine-readable
 ./holos timeline H.S11.T01.india           # Show phase-change history
 ./holos timeline H.S11.T01.india --events  # Show dated events
-
-# ── Migration ──────────────────────────────────────────────────
+./holos timeline H.S11.T01.india --json    # Machine-readable timeline
+./holos compile-timeline H.S11.T01.india   # Compile _TIMELINE.yaml from synthesis events
+./holos temporal at-time H.S11.T01.india 1965-01-01   # Snapshot at a point in time
+./holos temporal range H.S11.T01.india 1900-01-01 2000-01-01  # Range query
+./holos temporal vector H.S11.T01.india 1900-01-01 2000-01-01   # Evolution vector
 ./holos migrate v3-1                       # Populate edges.parent from directory hierarchy
+
+# ── Analysis & Diff ─────────────────────────────────────────────
+./holos compare H.S11.T01.india H.S11.T01.china --fields edges  # Field-by-field comparison
+./holos compare H.S11.T01.india --baseline stage                # Compare to stage peer baseline
+./holos infer-state H.S11.T01.india        # Infer undetermined _meta.yaml fields
+./holos infer-state --all --dry-run        # Show all inferred fields without writing
+./holos cache                              # Show tree cache stats
+./holos cache --rebuild                    # Rebuild cache from scratch
+./holos diff H.S11.T01.india               # Compare vs git HEAD
 
 # ── Validation ─────────────────────────────────────────────────
 ./holos check                               # Full validation (refresh + validate + audit)
 ./holos validate-meta <path/_meta.yaml>     # Schema + coupling rule checks
-./holos diff H.S11.T01.india               # Compare vs git HEAD
 ./holos lint                                # Markdown frontmatter lint
 
 # ── Developmental Analysis ─────────────────────────────────────
@@ -152,7 +171,7 @@ docs/              ← Architecture docs, specs, audit reports
 ./holos provenance <holon_id>               # Filter _kb_events.jsonl for a holon
 
 # ── Research & Investigations ──────────────────────────────────
-./holos research                            # Research center gateway (counts briefings, investigations, stage-slices)
+./holos research                            # Research center gateway
 ./holos investigation list                  # List all investigations
 ./holos investigation create                # Create new investigation (interactive)
 ./holos investigation show <slug>           # Show investigation details

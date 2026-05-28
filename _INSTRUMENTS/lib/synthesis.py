@@ -570,6 +570,8 @@ def collect_content(holon: Holon, layer: str,
     }
 
     if layer == "stage":
+        if not quadrant or not aspect:
+            raise ValueError("--quadrant and --aspect are required for stage synthesis")
         ctx["quadrant"] = quadrant
         ctx["aspect"] = aspect
         ctx["stage_code"] = stage
@@ -580,12 +582,16 @@ def collect_content(holon: Holon, layer: str,
         ctx["evidence_files"] = _collect_evidence_content(hp, quadrant, aspect)
 
     elif layer == "aspect":
+        if not quadrant or not aspect:
+            raise ValueError("--quadrant and --aspect are required for aspect synthesis")
         ctx["quadrant"] = quadrant
         ctx["aspect"] = aspect
         aspect_path = hp / "_focal" / quadrant / "_Aspects" / aspect
         ctx["stage_syntheses"] = _collect_stage_syntheses(aspect_path)
 
     elif layer == "quadrant":
+        if not quadrant:
+            raise ValueError("--quadrant is required for quadrant synthesis")
         from .taxonomy import quadrants as get_quadrants
         q_info = get_quadrants().get(quadrant, {})
         ctx["quadrant"] = quadrant

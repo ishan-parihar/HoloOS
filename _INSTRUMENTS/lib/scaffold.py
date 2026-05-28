@@ -7,7 +7,7 @@ from .paths import (
     find_repo_root, QUADRANT_NAMES, DIMENSION_NAMES, QUADRANT_TO_DIMENSION,
     DIMENSION_QUADRANTS, SPECIAL_DIRS, EVIDENCE_TYPES,
 )
-from .taxonomy import get_placement, load_taxonomy, stage_codes, aspect_categories as taxon_aspect_categories
+from .taxonomy import get_placement, load_taxonomy, stage_codes, aspect_categories as taxon_aspect_categories, lines_for_holon_type
 from .holon import derive_holon_id, find_parent_holon, compute_canonical_path, load_meta, write_meta
 from .templates import TemplateRenderer
 
@@ -875,23 +875,22 @@ def scaffold_holon(
         ops.append(("dir", holon_path / "_Theaters", None))
 
     # _Lines/ — universal and typology-specific lines of development
-    lines_config = load_taxonomy().get("lines_of_development", {})
-    universal_lines = lines_config.get("universal", [])
-    typology_specific_lines = lines_config.get("typology_specific", {})
-    
-    lines = list(universal_lines)
-    if holon_type in typology_specific_lines:
-        lines.extend(typology_specific_lines[holon_type])
-        
+    lines = lines_for_holon_type(holon_type)
+
     ops.append(("dir", holon_path / "_Lines", None))
     for line in lines:
-        line_dir = holon_path / "_Lines" / line
+        line_name = line["name"] if isinstance(line, dict) else line
+        line_label = line.get("label", line_name) if isinstance(line, dict) else line_name
+        line_axis = line.get("axis", "spiral_dynamics") if isinstance(line, dict) else "spiral_dynamics"
+        line_dir = holon_path / "_Lines" / line_name
         ops.append(("dir", line_dir, None))
-        
+
         # Layer 2 line _meta.yaml
         lmeta = {
             "holon_class": "module",
-            "line": line,
+            "line": line_name,
+            "label": line_label,
+            "axis": line_axis,
             "stage": "Line",
             "health_score": 0.5,
             "components": {
@@ -902,7 +901,7 @@ def scaffold_holon(
             }
         }
         ops.append(("file", line_dir / "_meta.yaml", yaml.dump(lmeta, sort_keys=False, default_flow_style=False)))
-        ops.append(("file", line_dir / "_SYNTHESIS.md", f"# {name} — {line} Line Synthesis\n\n*stub*\n"))
+        ops.append(("file", line_dir / "_SYNTHESIS.md", f"# {name} — {line_label} Line Synthesis\n\n*stub*\n"))
         
         # Layer 1 stage modules (canonical L-codes with sub-stages)
         ops.append(("dir", line_dir / "_Stages", None))
@@ -915,7 +914,7 @@ def scaffold_holon(
             ops.append(("dir", stage_dir, None))
             smeta = {
                 "holon_class": "module",
-                "line": line,
+                "line": line_name,
                 "stage": stage,
                 "health_score": 0.5,
                 "components": {
