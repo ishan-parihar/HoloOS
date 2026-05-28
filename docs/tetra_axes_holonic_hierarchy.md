@@ -508,96 +508,36 @@ The 4 dimensions (Interior, Exterior, Individual, Collective) have independent s
 
 ---
 
-## The General Typologies: Archetypal Mind Derivation
+## Scaling Curves (Summary)
 
-### The Structural Constant: 7 (+1 = 8)
-
-Just as **8** is the structural constant of atomic existence (octet rule — atoms seek 8 valence electrons), **7 (+1 = 8)** is the structural constant of holonic existence.
-
-The Archetypal Mind has 22 archetypes organized as **3 cycles of 7 + The Choice**:
-- Mind Cycle (1-7): Matrix, Potentiator, Catalyst, Experience, Significator, Transformation, Great Way
-- Body Cycle (8-14): Same 7 for body
-- Spirit Cycle (15-21): Same 7 for spirit
-- Archetype 22: The Choice (the only "fixed and single" archetype)
-
-The **7 archetypes** are the GENERAL TYPOLOGIES — they represent the 7 fundamental functions that every holon performs at every scale. The **8th (The Choice)** is the culmination — the polarity decision.
-
-### The 7 Archetypal Typologies + The Choice
-
-| # | Archetype | Tarot | Function | What It Does at Every Scale |
-|---|-----------|-------|----------|---------------------------|
-| 1 | **Matrix** | The Magician | The Structure | The operating system, the conscious will, the current configuration |
-| 2 | **Potentiator** | The High Priestess | The Potential | The emergent unconscious, the reservoir of infinite potential |
-| 3 | **Catalyst** | The Empress | The Stimulus | Raw data from the environment, the unprocessed input |
-| 4 | **Experience** | The Emperor | The Integration | Processed catalyst, integrated learning, architectural modification |
-| 5 | **Significator** | The Hierophant | The Vessel | The persistent self-pattern, the entity that holds the story |
-| 6 | **Transformation** | The Lovers | The Frame-Change | The phase transition, the violent restructuring of the self |
-| 7 | **Great Way** | The Chariot | The Container | The macro-environment, the world the entity moves through |
-| 8 | **The Choice** | The Fool | The Polarity | The fundamental choice of service-to-others or service-to-self |
-
-### The Typologies Across Scales (The "Valency" Table)
-
-Just as the periodic table shows how atoms at different scales (hydrogen, carbon, oxygen) have different valencies but follow the same structural rules, the archetypal typologies show how holons at different scales have different expressions but follow the same 7+1 structure:
-
-| Scale | Matrix | Potentiator | Catalyst | Experience | Significator | Transformation | Great Way | Choice |
-|-------|--------|-------------|----------|------------|--------------|----------------|-----------|--------|
-| **Sub-Atomic (S11)** | Quantum state | Quantum field | Photon absorption | Energy state change | Particle identity | Decay/transmutation | Quantum vacuum | Spin orientation |
-| **Atomic (S10)** | Electron config | Atomic potential | Chemical stimulus | Energy transition | Atomic identity | Ionization | Chemical environment | Bonding orientation |
-| **Molecular (S09)** | Molecular structure | Molecular potential | Reactant | Product formation | Molecular identity | Decomposition | Solution environment | Reaction pathway |
-| **Cellular (S08)** | Membrane/genome | Genetic potential | Nutrient/signal | Metabolic state | Cell identity | Differentiation/apoptosis | Tissue environment | Specialization |
-| **Organismal (S07)** | Body/brain | Physiological potential | Environmental stimulus | Learned behavior | Organism identity | Metamorphosis | Ecosystem niche | Survival strategy |
-| **Population (S06)** | Institutions | Cultural potential | Historical events | Integrated culture | Population identity | Revolution | Geopolitical environment | Polarity orientation |
-| **Biospheric (S05)** | Ecosystem structure | Ecological potential | Climate/geological | Ecosystem adaptation | Biosphere identity | Mass extinction | Planetary environment | Evolutionary direction |
-| **Planetary (S04)** | Planetary structure | Planetary potential | Solar/cosmic | Planetary evolution | Planetary identity | Planetary transformation | Stellar environment | Planetary destiny |
-| **Stellar (S03)** | Stellar structure | Nuclear potential | Gravitational/accretion | Stellar evolution | Stellar identity | Supernova | Galactic environment | Stellar fate |
-| **Galactic (S02)** | Galactic structure | Galactic potential | Intergalactic | Galactic evolution | Galaxy identity | Galactic merger | Cosmic environment | Galactic destiny |
-| **Cosmic (S01)** | Universal structure | Universal potential | Multiversal | Universal evolution | Universe identity | Big Crunch/Heat Death | Multiverse environment | Universal destiny |
-
-### The Valency Pattern
-
-At lower scales, fewer archetypal functions are active (lower "valency"):
-- **Sub-Atomic:** Matrix + Potentiator + Catalyst (valency 3)
-- **Atomic:** + Experience (valency 4)
-- **Molecular:** + Significator (valency 5)
-- **Cellular:** + Transformation (valency 6)
-- **Organismal:** + Great Way (valency 7)
-- **Population and above:** + The Choice (valency 8)
-
-This mirrors the octet rule in chemistry:
-- Hydrogen (valency 1) → Sub-Atomic (valency 3)
-- Carbon (valency 4) → Molecular (valency 5)
-- Oxygen (valency 2) → Cellular (valency 6)
-- Noble gases (valency 8) → Population+ (valency 8)
-
-The "noble gas" equivalent in holonic existence is the **fully polarized entity** — a holon that has activated all 7 archetypal functions and made The Choice. This is the "harvestable" entity in Law of One terms.
-
-### The Typology Derivation from the Vibrational Spectrum
-
-The 7 typologies map to the 7 rays of the vibrational spectrum:
-
-| Ray | Archetype | Function | Drive |
-|-----|-----------|----------|-------|
-| Red | Matrix | The Structure | Agency (establishing sovereignty) |
-| Orange | Potentiator | The Potential | Communion (establishing connection) |
-| Yellow | Catalyst | The Stimulus | Eros (reaching toward complexity) |
-| Green | Experience | The Integration | Agape (embracing what is) |
-| Blue | Significator | The Vessel | Agency (sovereign self-pattern) |
-| Indigo | Transformation | The Frame-Change | Eros (transcending and including) |
-| Violet | Great Way | The Container | Communion (cosmic connection) |
-| Return | The Choice | The Polarity | All drives integrated |
-
-This is the "valency" of holonic existence — the structural constant that determines how holons function at every scale.
+| Dimension | Red | Orange | Yellow | Green | Blue | Indigo | Violet |
+|-----------|-----|--------|--------|-------|------|--------|--------|
+| **Interior (UL+LL)** | ~0% | ~15% | ~40% | ~60% | ~80% | ~92% | ~100% |
+| **Exterior (UR+LR)** | ~0% | ~15% | ~40% | ~60% | ~80% | ~92% | ~100% |
+| **Individual (UL+UR)** | ~0% | ~15% | ~40% | ~60% | ~80% | ~92% | ~100% |
+| **Collective (LL+LR)** | ~100% | ~85% | ~60% | ~40% | ~20% | ~8% | ~0% |
+| **Agency** | ~0% | ~20% | ~50% | ~70% | ~85% | ~95% | ~100% |
+| **Communion** | ~100% | ~80% | ~50% | ~30% | ~15% | ~5% | ~0% |
+| **Eros** | ~0% | ~20% | ~50% | ~70% | ~85% | ~95% | ~100% |
+| **Agape** | ~100% | ~80% | ~50% | ~30% | ~15% | ~5% | ~0% |
+| **Flow (Autonomous)** | 99% | 85% | 60% | 40% | 20% | 8% | 0% |
+| **Flow (Channeled)** | 1% | 15% | 40% | 60% | 80% | 92% | 100% |
 
 ---
 
 ## Orthogonality
 
-The 4 axes are ORTHOGONAL — any combination is possible. The vibrational spectrum gives the EXPECTED correlation, but is not a hard constraint.
+The 4 axes (UL, UR, LL, LR) are ORTHOGONAL to each other, to the developmental stage, and to the typology. Each dimension is independent.
 
-The 8 typologies (7 archetypes + The Choice) are SEPARATE from scale — they represent the fundamental functions that every holon performs at every scale. The developmental stage and types are defined in the Universal Evolutionary Protocol document.
+- **Scale** = WHERE the holon is in the organizational hierarchy (S01-S11)
+- **Sub-scale** = WHICH quadrant dimension (UL, UR, LL, LR × 19 levels each)
+- **Typology** = WHAT archetypal form the holon takes (see separate document)
+- **Developmental Stage** = WHERE the holon is in its evolutionary trajectory (Red → Violet)
 
 ---
 
 ## Total Scale Codes
 
 19 (UL) × 19 (UR) × 19 (LL) × 19 (LR) = **130,321 scale codes**
+
+Typology codes are separate and orthogonal — see `docs/universal_typology_hypothesis.md`.
