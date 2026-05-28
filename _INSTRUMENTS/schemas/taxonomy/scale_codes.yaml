@@ -1,148 +1,502 @@
 # ════════════════════════════════════════════════════════════════
-# Scale Codes — 4-Axis Architecture (UL, UR, LL, LR) × 19 Levels
+# Scale Codes — 4-Axis Holonic Scalar Hierarchy
 # ════════════════════════════════════════════════════════════════
-# Each axis corresponds to a quadrant:
-#   UL = Interior-Individual (Cognitive)
-#   UR = Exterior-Individual (Biological/Tech)
-#   LL = Interior-Collective (Culture)
-#   LR = Exterior-Collective (Society/Systems)
+# Principle: Intelligent Infinity = Individual (Actualized) + Collective (Potentiated)
 #
-# Each ray has the SAME number of elements on all 4 axes (FULL PARALLEL HIERARCHIES)
+# Red-Ray:  Individual ≈ 0%,  Collective ≈ 100%  (all potential, no actualization)
+# Violet-Ray: Individual ≈ 100%, Collective ≈ 0%  (full actualization)
+#
+# UL = Interior-Individual (Subtle + Causal realm)
+# UR = Exterior-Individual (Gross realm)
+# LL = Interior-Collective (Subtle realm)
+# LR = Exterior-Collective (Gross realm)
+#
 # Holon ID format: H.UL{ul}.UR{ur}.LL{ll}.LR{lr}.{slug}
 # ════════════════════════════════════════════════════════════════
 
 # ──────────────────────────────────────────────────────────────
-# UL Axis: Interior-Individual / Cognitive (19 levels)
+# UL Axis: Interior-Individual (Subtle + Causal)
+# The holon's subtle energy pattern, consciousness, thought-forms
+# Converges from bare awareness to planetary consciousness
 # ──────────────────────────────────────────────────────────────
 ul_axis:
-  # Red-Ray (2)
-  UL01: { name: Prehension,           ray: red,    description: "Basic awareness, pre-reflective cognition" }
-  UL02: { name: Sensation,            ray: red,    description: "Sensory experience, raw qualia" }
-  # Orange-Ray (3)
-  UL03: { name: Irritability,         ray: orange, description: "Reactive response, basic stimulus-response" }
-  UL04: { name: Perception,           ray: orange, description: "Organized sensory experience, pattern recognition" }
-  UL05: { name: Proto-sensation,      ray: orange, description: "The most basic form of sensory experience" }
-  # Yellow-Ray (5)
-  UL06: { name: Basic Impulse,        ray: yellow, description: "Drive/motivation, basic desire" }
-  UL07: { name: Emotion,              ray: yellow, description: "Affective states, feeling tones" }
-  UL08: { name: Complex Impulse,      ray: yellow, description: "Compound drives, mixed motivations" }
-  UL09: { name: Symbols,              ray: yellow, description: "Sign/symbol recognition, representational thinking" }
-  UL10: { name: Concepts,             ray: yellow, description: "Abstract ideas, categorical thinking" }
-  # Green-Ray (3)
-  UL11: { name: Early Rule/Role,      ray: green,  description: "Basic social cognition, role understanding" }
-  UL12: { name: Rule/Role Mind,       ray: green,  description: "Complex social cognition, normative thinking" }
-  UL13: { name: Concrete Operations,  ray: green,  description: "Logical thinking, concrete reasoning" }
-  # Blue-Ray (3)
-  UL14: { name: Formal Operations,    ray: blue,   description: "Abstract thinking, hypothetical reasoning" }
-  UL15: { name: Late Formal Operations, ray: blue, description: "Systematic thinking, meta-cognition" }
-  UL16: { name: Pluralistic Cognition, ray: blue,  description: "Multi-perspective thinking, relativistic" }
-  # Indigo-Ray (2)
-  UL17: { name: Vision-Logic,         ray: indigo, description: "Integral thinking, systems of systems" }
-  UL18: { name: Meta-Systemic,        ray: indigo, description: "Meta-systemic awareness, cross-paradigmatic" }
-  # Violet-Ray (1)
-  UL19: { name: Planetary Consciousness, ray: violet, description: "Global awareness, planetary cognition" }
+  # Red-Ray: Bare Emergence — closest to zero-point, almost no actualization
+  UL01:
+    name: Bare Awareness
+    ray: red
+    description: "The faintest flicker of interiority; quantum fluctuation of consciousness; barely distinguishable from zero-point"
+    intelligent_infinity: { individual: 0.01, collective: 0.99 }
+  UL02:
+    name: Elementary Interiority
+    ray: red
+    description: "Quantum state, wave function; still almost entirely potentiated, not actualized"
+    intelligent_infinity: { individual: 0.02, collective: 0.98 }
+
+  # Orange-Ray: Emerging Life — first stirrings of actualization
+  UL03:
+    name: Reactive Awareness
+    ray: orange
+    description: "Irritability, stimulus-response; the first stirrings of individual consciousness"
+    intelligent_infinity: { individual: 0.10, collective: 0.90 }
+  UL04:
+    name: Perceptual Dawn
+    ray: orange
+    description: "Perception, pattern recognition; consciousness begins to actualize; the cell 'perceives' its environment"
+    intelligent_infinity: { individual: 0.15, collective: 0.85 }
+  UL05:
+    name: Proto-Interiority
+    ray: orange
+    description: "Eukaryotic internal differentiation; consciousness becomes more concentrated"
+    intelligent_infinity: { individual: 0.20, collective: 0.80 }
+
+  # Yellow-Ray: Emerging Cognition — convergence accelerates
+  UL06:
+    name: Drive Awakening
+    ray: yellow
+    description: "Basic impulse, motivation; consciousness actualizes into desire; the first individual 'want'"
+    intelligent_infinity: { individual: 0.30, collective: 0.70 }
+  UL07:
+    name: Affective Resonance
+    ray: yellow
+    description: "Emotion, feeling tones; consciousness deepens into feeling; the first interior richness"
+    intelligent_infinity: { individual: 0.35, collective: 0.65 }
+  UL08:
+    name: Complex Interiority
+    ray: yellow
+    description: "Complex impulse, mixed motivations; consciousness becomes layered"
+    intelligent_infinity: { individual: 0.40, collective: 0.60 }
+  UL09:
+    name: Symbolic Mind
+    ray: yellow
+    description: "Symbols, representational thinking; consciousness actualizes into symbols; the first abstract interiority"
+    intelligent_infinity: { individual: 0.45, collective: 0.55 }
+  UL10:
+    name: Conceptual Mind
+    ray: yellow
+    description: "Abstract ideas, categories; consciousness actualizes into concepts; the first universal interiority"
+    intelligent_infinity: { individual: 0.50, collective: 0.50 }
+
+  # Green-Ray: Institutional Order — balancing point
+  UL11:
+    name: Rule Consciousness
+    ray: green
+    description: "Early rule/role understanding; consciousness actualizes into norms; the first institutional interiority"
+    intelligent_infinity: { individual: 0.55, collective: 0.45 }
+  UL12:
+    name: Institutional Mind
+    ray: green
+    description: "Rule/role mind, complex social cognition; consciousness actualizes into institutions"
+    intelligent_infinity: { individual: 0.60, collective: 0.40 }
+  UL13:
+    name: Rational Mind
+    ray: green
+    description: "Concrete operations, logical thinking; consciousness actualizes into reason"
+    intelligent_infinity: { individual: 0.65, collective: 0.35 }
+
+  # Blue-Ray: Formal Systems — convergence deepens
+  UL14:
+    name: Formal Mind
+    ray: blue
+    description: "Formal operations, abstract thinking; consciousness actualizes into formal systems"
+    intelligent_infinity: { individual: 0.75, collective: 0.25 }
+  UL15:
+    name: Systematic Mind
+    ray: blue
+    description: "Late formal operations, meta-cognition; consciousness actualizes into systems"
+    intelligent_infinity: { individual: 0.80, collective: 0.20 }
+  UL16:
+    name: Pluralistic Mind
+    ray: blue
+    description: "Pluralistic cognition, multi-perspective; consciousness actualizes into pluralism"
+    intelligent_infinity: { individual: 0.85, collective: 0.15 }
+
+  # Indigo-Ray: Meta-Systemic — near convergence
+  UL17:
+    name: Vision-Logic
+    ray: indigo
+    description: "Integral thinking, systems of systems; consciousness actualizes into vision-logic"
+    intelligent_infinity: { individual: 0.90, collective: 0.10 }
+  UL18:
+    name: Meta-Systemic Awareness
+    ray: indigo
+    description: "Cross-paradigmatic awareness; consciousness actualizes into meta-systemic awareness"
+    intelligent_infinity: { individual: 0.95, collective: 0.05 }
+
+  # Violet-Ray: Full Convergence — individual encompasses the universe
+  UL19:
+    name: Planetary Consciousness
+    ray: violet
+    description: "The individual encompasses the entire universe; consciousness IS intelligent infinity; the zero-point energy field is the ground of being"
+    intelligent_infinity: { individual: 1.00, collective: 0.00 }
 
 # ──────────────────────────────────────────────────────────────
-# UR Axis: Exterior-Individual / Biological/Tech (19 levels)
+# UR Axis: Exterior-Individual (Gross)
+# The holon's physical, observable, measurable manifestation
+# Scales from sub-atomic to planetary intelligence
 # ──────────────────────────────────────────────────────────────
 ur_axis:
-  # Red-Ray (2)
-  UR01: { name: Sub-Atomic,           ray: red,    description: "Quarks, leptons, bosons, fundamental particles" }
-  UR02: { name: Atomic,               ray: red,    description: "Atoms, ions, isotopes" }
-  # Orange-Ray (3)
-  UR03: { name: Molecular,            ray: orange, description: "Molecules, compounds, polymers" }
-  UR04: { name: Prokaryotes,          ray: orange, description: "Simple cells, bacteria, archaea" }
-  UR05: { name: Eukaryotes,           ray: orange, description: "Complex cells, organelles, protists" }
-  # Yellow-Ray (5)
-  UR06: { name: Nervous System,       ray: yellow, description: "Basic neural networks, reflexes" }
-  UR07: { name: Limbic System,        ray: yellow, description: "Emotional brain, amygdala, hippocampus" }
-  UR08: { name: Neocortex,            ray: yellow, description: "Rational brain, cortical structures" }
-  UR09: { name: Complex Neocortex,    ray: yellow, description: "Advanced cortical structures, association areas" }
-  UR10: { name: Symbolic Cognition,   ray: yellow, description: "Symbol processing, language centers" }
-  # Green-Ray (3)
-  UR11: { name: Written Tech & Logistics, ray: green, description: "Writing systems, mathematics, logistics" }
-  UR12: { name: Industrial Machinery,  ray: green,  description: "Mechanical technology, steam engines, factories" }
-  UR13: { name: Advanced Industrial Tech, ray: green, description: "Electronic technology, computers, networks" }
-  # Blue-Ray (3)
-  UR14: { name: Technological Augmentation, ray: blue, description: "Cybernetic enhancement, prosthetics, implants" }
-  UR15: { name: Global Brain Networks, ray: blue,   description: "Internet, AI, global information systems" }
-  UR16: { name: Planetary Tech,       ray: blue,   description: "Planetary-scale technology infrastructure" }
-  # Indigo-Ray (2)
-  UR17: { name: Human-AI Symbiosis,   ray: indigo, description: "Merged human-AI intelligence, neural lace" }
-  UR18: { name: Planetary Tech-Advanced, ray: indigo, description: "Advanced planetary technology, Dyson spheres" }
-  # Violet-Ray (1)
-  UR19: { name: Planetary Intelligence, ray: violet, description: "Global AI, planetary superintelligence" }
+  # Red-Ray: Fundamental Physical
+  UR01:
+    name: Sub-Atomic Structure
+    ray: red
+    description: "Quarks, leptons, bosons; the most fundamental gross manifestation"
+    intelligent_infinity: { individual: 0.01, collective: 0.99 }
+  UR02:
+    name: Atomic Structure
+    ray: red
+    description: "Atoms, ions, isotopes; elementary gross organization"
+    intelligent_infinity: { individual: 0.02, collective: 0.98 }
+
+  # Orange-Ray: Emerging Life
+  UR03:
+    name: Molecular Complexity
+    ray: orange
+    description: "Molecules, compounds; the first gross complexity beyond atoms"
+    intelligent_infinity: { individual: 0.10, collective: 0.90 }
+  UR04:
+    name: Prokaryotic Life
+    ray: orange
+    description: "Simple cells, bacteria; the first individual organisms"
+    intelligent_infinity: { individual: 0.15, collective: 0.85 }
+  UR05:
+    name: Eukaryotic Complexity
+    ray: orange
+    description: "Complex cells, organelles; the first individual organisms with internal differentiation"
+    intelligent_infinity: { individual: 0.20, collective: 0.80 }
+
+  # Yellow-Ray: Emerging Cognition
+  UR06:
+    name: Nervous Systems
+    ray: yellow
+    description: "Basic neural networks; the first gross structures dedicated to consciousness"
+    intelligent_infinity: { individual: 0.30, collective: 0.70 }
+  UR07:
+    name: Limbic Architecture
+    ray: yellow
+    description: "Emotional brain; the first gross structures dedicated to affect"
+    intelligent_infinity: { individual: 0.35, collective: 0.65 }
+  UR08:
+    name: Neocortical Emergence
+    ray: yellow
+    description: "Rational brain; the first gross structures dedicated to complex cognition"
+    intelligent_infinity: { individual: 0.40, collective: 0.60 }
+  UR09:
+    name: Complex Neocortex
+    ray: yellow
+    description: "Advanced cortical structures; the first gross structures dedicated to abstraction"
+    intelligent_infinity: { individual: 0.45, collective: 0.55 }
+  UR10:
+    name: Symbolic Processing
+    ray: yellow
+    description: "Language centers; the first gross structures dedicated to symbols"
+    intelligent_infinity: { individual: 0.50, collective: 0.50 }
+
+  # Green-Ray: Institutional Order
+  UR11:
+    name: Written Technology
+    ray: green
+    description: "Writing, mathematics; the first gross structures dedicated to preserving knowledge"
+    intelligent_infinity: { individual: 0.55, collective: 0.45 }
+  UR12:
+    name: Industrial Machinery
+    ray: green
+    description: "Mechanical technology; the first gross structures dedicated to mass production"
+    intelligent_infinity: { individual: 0.60, collective: 0.40 }
+  UR13:
+    name: Advanced Industrial Tech
+    ray: green
+    description: "Electronic technology; the first gross structures dedicated to information"
+    intelligent_infinity: { individual: 0.65, collective: 0.35 }
+
+  # Blue-Ray: Formal Systems
+  UR14:
+    name: Technological Augmentation
+    ray: blue
+    description: "Cybernetic enhancement; the first gross structures that augment consciousness"
+    intelligent_infinity: { individual: 0.75, collective: 0.25 }
+  UR15:
+    name: Global Brain Networks
+    ray: blue
+    description: "Internet, AI; the first gross structures that connect all minds"
+    intelligent_infinity: { individual: 0.80, collective: 0.20 }
+  UR16:
+    name: Planetary Technology
+    ray: blue
+    description: "Planetary-scale infrastructure; the first gross structures that span the planet"
+    intelligent_infinity: { individual: 0.85, collective: 0.15 }
+
+  # Indigo-Ray: Meta-Systemic
+  UR17:
+    name: Human-AI Symbiosis
+    ray: indigo
+    description: "Merged human-AI intelligence; the first gross structures that unify biological and artificial consciousness"
+    intelligent_infinity: { individual: 0.90, collective: 0.10 }
+  UR18:
+    name: Advanced Planetary Tech
+    ray: indigo
+    description: "Dyson spheres, megastructures; the first gross structures that harness planetary energy"
+    intelligent_infinity: { individual: 0.95, collective: 0.05 }
+
+  # Violet-Ray: Full Convergence
+  UR19:
+    name: Planetary Intelligence
+    ray: violet
+    description: "The individual IS the planetary intelligence; the gross manifestation IS the universe"
+    intelligent_infinity: { individual: 1.00, collective: 0.00 }
 
 # ──────────────────────────────────────────────────────────────
-# LL Axis: Interior-Collective / Culture (19 levels)
+# LL Axis: Interior-Collective (Subtle)
+# The holon's shared subtle patterns, collective unconscious
+# Localizes from universal field participation to planetary fields
 # ──────────────────────────────────────────────────────────────
 ll_axis:
-  # Red-Ray (2)
-  LL01: { name: Physical-pleromatic,  ray: red,    description: "Material culture, physical substrate of collective interiority" }
-  LL02: { name: Proto-consciousness,  ray: red,    description: "The most basic shared awareness, primordial collective" }
-  # Orange-Ray (3)
-  LL03: { name: Vegetative,           ray: orange, description: "Plant-like culture, growth-oriented collective" }
-  LL04: { name: Protoplasmic,         ray: orange, description: "Cell-like culture, basic collective organization" }
-  LL05: { name: Proto-collective,     ray: orange, description: "The most basic form of collective interiority" }
-  # Yellow-Ray (5)
-  LL06: { name: Uroboric,             ray: yellow, description: "Cyclical/mythic culture, serpent eating tail" }
-  LL07: { name: Typhonic,             ray: yellow, description: "Chaotic/dynamic culture, storm-like energy" }
-  LL08: { name: Archaic,              ray: yellow, description: "Early human culture, basic symbolic systems" }
-  LL09: { name: Magic,                ray: yellow, description: "Magical thinking, animistic worldview" }
-  LL10: { name: Mythic-power,         ray: yellow, description: "Power-based myth, heroic narratives" }
-  # Green-Ray (3)
-  LL11: { name: Mythic-order,         ray: green,  description: "Order-based myth, institutional narratives" }
-  LL12: { name: Mythic-law,           ray: green,  description: "Legal/institutional expression of mythic order" }
-  LL13: { name: Proto-rational,       ray: green,  description: "Emergence of rational thinking within mythic frameworks" }
-  # Blue-Ray (3)
-  LL14: { name: Rational,             ray: blue,   description: "Reason-based culture, scientific worldview" }
-  LL15: { name: Late Rational,        ray: blue,   description: "Systematic reason, institutional rationality" }
-  LL16: { name: Pluralistic-Integrative, ray: blue, description: "Multi-perspective and integrative cultural expressions" }
-  # Indigo-Ray (2)
-  LL17: { name: Holistic,             ray: indigo, description: "Wholistic culture, systems thinking" }
-  LL18: { name: Integrative-holistic, ray: indigo, description: "Integration of all perspectives into holistic worldview" }
-  # Violet-Ray (1)
-  LL19: { name: Planetary,            ray: violet, description: "Global culture, planetary collective consciousness" }
+  # Red-Ray: Universal Participation
+  LL01:
+    name: Universal Field Participation
+    ray: red
+    description: "The atom participates in the universal quantum field; its patterns are everywhere in the cosmos"
+    intelligent_infinity: { individual: 0.01, collective: 0.99 }
+  LL02:
+    name: Elemental Archetypes
+    ray: red
+    description: "Each element participates in a universal archetype; shared across the cosmos"
+    intelligent_infinity: { individual: 0.02, collective: 0.98 }
+
+  # Orange-Ray: First Localization
+  LL03:
+    name: Chemical Field Patterns
+    ray: orange
+    description: "Molecules participate in shared chemical fields; the first collective patterns that are LOCALIZED"
+    intelligent_infinity: { individual: 0.10, collective: 0.90 }
+  LL04:
+    name: Protoplasmic Fields
+    ray: orange
+    description: "Cells participate in shared protoplasmic fields; quorum sensing, biofilm formation"
+    intelligent_infinity: { individual: 0.15, collective: 0.85 }
+  LL05:
+    name: Collective Emergence
+    ray: orange
+    description: "Eukaryotes participate in collective patterns; the first multicellular coordination"
+    intelligent_infinity: { individual: 0.20, collective: 0.80 }
+
+  # Yellow-Ray: Cultural Emergence
+  LL06:
+    name: Animal Fields
+    ray: yellow
+    description: "Animals participate in shared instinctual fields; pack behavior, migration patterns"
+    intelligent_infinity: { individual: 0.30, collective: 0.70 }
+  LL07:
+    name: Emotional Fields
+    ray: yellow
+    description: "Emotional resonance between beings; the first shared subtle energy"
+    intelligent_infinity: { individual: 0.35, collective: 0.65 }
+  LL08:
+    name: Archaic Fields
+    ray: yellow
+    description: "Early symbolic fields; the first shared cultural patterns"
+    intelligent_infinity: { individual: 0.40, collective: 0.60 }
+  LL09:
+    name: Magical Fields
+    ray: yellow
+    description: "Magical thinking, animistic worldview; the first shared belief systems"
+    intelligent_infinity: { individual: 0.45, collective: 0.55 }
+  LL10:
+    name: Mythic Fields
+    ray: yellow
+    description: "Mythic power, heroic narratives; the first shared mythologies"
+    intelligent_infinity: { individual: 0.50, collective: 0.50 }
+
+  # Green-Ray: Institutional Culture
+  LL11:
+    name: Mythic-Order Fields
+    ray: green
+    description: "Institutional narratives; the first shared institutional cultures"
+    intelligent_infinity: { individual: 0.55, collective: 0.45 }
+  LL12:
+    name: Legal Fields
+    ray: green
+    description: "Mythic-law, legal frameworks; the first shared legal systems"
+    intelligent_infinity: { individual: 0.60, collective: 0.40 }
+  LL13:
+    name: Proto-Rational Fields
+    ray: green
+    description: "Emergence of rational thinking within mythic frameworks; the first shared rational cultures"
+    intelligent_infinity: { individual: 0.65, collective: 0.35 }
+
+  # Blue-Ray: Formal Culture
+  LL14:
+    name: Rational Fields
+    ray: blue
+    description: "Rational culture, scientific worldview; the first shared rational systems"
+    intelligent_infinity: { individual: 0.75, collective: 0.25 }
+  LL15:
+    name: Late-Rational Fields
+    ray: blue
+    description: "Systematic reason, institutional rationality; the first shared systematic cultures"
+    intelligent_infinity: { individual: 0.80, collective: 0.20 }
+  LL16:
+    name: Pluralistic-Integrative Fields
+    ray: blue
+    description: "Multi-perspective culture; the first shared pluralistic cultures"
+    intelligent_infinity: { individual: 0.85, collective: 0.15 }
+
+  # Indigo-Ray: Integral Culture
+  LL17:
+    name: Holistic Fields
+    ray: indigo
+    description: "Holistic culture, systems thinking; the first shared holistic cultures"
+    intelligent_infinity: { individual: 0.90, collective: 0.10 }
+  LL18:
+    name: Integrative-Holistic Fields
+    ray: indigo
+    description: "Integration of all perspectives; the first shared truly integral cultures"
+    intelligent_infinity: { individual: 0.95, collective: 0.05 }
+
+  # Violet-Ray: Full Convergence
+  LL19:
+    name: Planetary Fields
+    ray: violet
+    description: "The collective has been fully actualized; there is no potentiated energy left; the individual IS the collective"
+    intelligent_infinity: { individual: 1.00, collective: 0.00 }
 
 # ──────────────────────────────────────────────────────────────
-# LR Axis: Exterior-Collective / Society/Systems (19 levels)
+# LR Axis: Exterior-Collective (Gross)
+# The holon's position in collective gross systems
+# Scales from cosmic substrate to planetary coordination
 # ──────────────────────────────────────────────────────────────
 lr_axis:
-  # Red-Ray (2)
-  LR01: { name: Galaxies,             ray: red,    description: "Galactic structures, galaxy clusters" }
-  LR02: { name: Planets,              ray: red,    description: "Planetary structures, moons, asteroids" }
-  # Orange-Ray (3)
-  LR03: { name: Biosphere,            ray: orange, description: "Global ecosystem, Gaia system" }
-  LR04: { name: Ecosystems,           ray: orange, description: "Biome-level ecological communities" }
-  LR05: { name: Biome,                ray: orange, description: "Major ecological community types" }
-  # Yellow-Ray (5)
-  LR06: { name: Animal Groups,        ray: yellow, description: "Animal social structures, packs, herds" }
-  LR07: { name: Foraging Bands,       ray: yellow, description: "Human foraging groups, hunter-gatherers" }
-  LR08: { name: Tribal,               ray: yellow, description: "Tribal structures, kinship-based groups" }
-  LR09: { name: Village,              ray: yellow, description: "Village structures, settled communities" }
-  LR10: { name: Chiefdoms-Agrarian,   ray: yellow, description: "Chiefdom and agrarian societies" }
-  # Green-Ray (3)
-  LR11: { name: Early State,          ray: green,  description: "Early state structures, city-states" }
-  LR12: { name: Empire,               ray: green,  description: "Empire structures, multi-ethnic states" }
-  LR13: { name: Nation State,         ray: green,  description: "Nation state structures, modern states" }
-  # Blue-Ray (3)
-  LR14: { name: Global Industrial,    ray: blue,   description: "Global industrial system, multinational corps" }
-  LR15: { name: Information Society,  ray: blue,   description: "Information-based society, knowledge economy" }
-  LR16: { name: Network Society,      ray: blue,   description: "Network-based society, platform economy" }
-  # Indigo-Ray (2)
-  LR17: { name: AI Civilization,      ray: indigo, description: "AI-integrated civilization, human-AI society" }
-  LR18: { name: Planetary Governance, ray: indigo, description: "Global governance structures, planetary coordination" }
-  # Violet-Ray (1)
-  LR19: { name: Planetary Coordination, ray: violet, description: "Planetary coordination, global unity" }
+  # Red-Ray: Cosmic Substrate
+  LR01:
+    name: Cosmic Substrate
+    ray: red
+    description: "The atom exists as the building block of galaxies, stars, planets; its expanse is the entire universe"
+    intelligent_infinity: { individual: 0.01, collective: 0.99 }
+  LR02:
+    name: Planetary Integration
+    ray: red
+    description: "Atoms integrate into planets, moons; the atom's collective position is planetary"
+    intelligent_infinity: { individual: 0.02, collective: 0.98 }
+
+  # Orange-Ray: Ecological Emergence
+  LR03:
+    name: Biospheric Emergence
+    ray: orange
+    description: "Molecules integrate into biospheres; the first collective structures that support life"
+    intelligent_infinity: { individual: 0.10, collective: 0.90 }
+  LR04:
+    name: Ecosystem Dynamics
+    ray: orange
+    description: "Cells integrate into ecosystems; the first collective structures with emergent properties"
+    intelligent_infinity: { individual: 0.15, collective: 0.85 }
+  LR05:
+    name: Biome Integration
+    ray: orange
+    description: "Eukaryotes integrate into biomes; the first collective structures with complex dynamics"
+    intelligent_infinity: { individual: 0.20, collective: 0.80 }
+
+  # Yellow-Ray: Social Emergence
+  LR06:
+    name: Animal Groups
+    ray: yellow
+    description: "Animals form groups; the first collective structures with social dynamics"
+    intelligent_infinity: { individual: 0.30, collective: 0.70 }
+  LR07:
+    name: Foraging Bands
+    ray: yellow
+    description: "Humans form bands; the first collective structures with emotional bonds"
+    intelligent_infinity: { individual: 0.35, collective: 0.65 }
+  LR08:
+    name: Tribal Formation
+    ray: yellow
+    description: "Humans form tribes; the first collective structures with symbolic culture"
+    intelligent_infinity: { individual: 0.40, collective: 0.60 }
+  LR09:
+    name: Village Settlement
+    ray: yellow
+    description: "Humans settle; the first collective structures with permanent culture"
+    intelligent_infinity: { individual: 0.45, collective: 0.55 }
+  LR10:
+    name: Chiefdoms-Agrarian
+    ray: yellow
+    description: "Chiefdoms form; the first collective structures with hierarchical governance"
+    intelligent_infinity: { individual: 0.50, collective: 0.50 }
+
+  # Green-Ray: Institutional Systems
+  LR11:
+    name: Early States
+    ray: green
+    description: "City-states; the first collective structures with formal governance"
+    intelligent_infinity: { individual: 0.55, collective: 0.45 }
+  LR12:
+    name: Empires
+    ray: green
+    description: "Multi-ethnic states; the first collective structures with imperial governance"
+    intelligent_infinity: { individual: 0.60, collective: 0.40 }
+  LR13:
+    name: Nation States
+    ray: green
+    description: "Modern states; the first collective structures with rational governance"
+    intelligent_infinity: { individual: 0.65, collective: 0.35 }
+
+  # Blue-Ray: Global Systems
+  LR14:
+    name: Global Industrial
+    ray: blue
+    description: "Multinational corporations; the first collective structures with global reach"
+    intelligent_infinity: { individual: 0.75, collective: 0.25 }
+  LR15:
+    name: Information Society
+    ray: blue
+    description: "Knowledge economy; the first collective structures based on information"
+    intelligent_infinity: { individual: 0.80, collective: 0.20 }
+  LR16:
+    name: Network Society
+    ray: blue
+    description: "Platform economy; the first collective structures based on networks"
+    intelligent_infinity: { individual: 0.85, collective: 0.15 }
+
+  # Indigo-Ray: Integral Systems
+  LR17:
+    name: AI Civilization
+    ray: indigo
+    description: "AI-integrated society; the first collective structures with AI participation"
+    intelligent_infinity: { individual: 0.90, collective: 0.10 }
+  LR18:
+    name: Planetary Governance
+    ray: indigo
+    description: "Global governance; the first collective structures with planetary coordination"
+    intelligent_infinity: { individual: 0.95, collective: 0.05 }
+
+  # Violet-Ray: Full Convergence
+  LR19:
+    name: Planetary Coordination
+    ray: violet
+    description: "The collective has been fully integrated; there is no separate collective; the individual IS the coordination"
+    intelligent_infinity: { individual: 1.00, collective: 0.00 }
 
 # ──────────────────────────────────────────────────────────────
-# Vibrational Correlation (for reference)
+# Vibrational Correlation (parallel hierarchies)
 # ──────────────────────────────────────────────────────────────
 vibrational_correlation:
-  red_ray:    { ul: [UL01, UL02],     ur: [UR01, UR02],     ll: [LL01, LL02],     lr: [LR01, LR02],     count: 2 }
-  orange_ray: { ul: [UL03, UL04, UL05], ur: [UR03, UR04, UR05], ll: [LL03, LL04, LL05], lr: [LR03, LR04, LR05], count: 3 }
-  yellow_ray: { ul: [UL06-UL10],      ur: [UR06-UR10],      ll: [LL06-LL10],      lr: [LR06-LR10],      count: 5 }
-  green_ray:  { ul: [UL11, UL12, UL13], ur: [UR11, UR12, UR13], ll: [LL11, LL12, LL13], lr: [LR11, LR12, LR13], count: 3 }
-  blue_ray:   { ul: [UL14, UL15, UL16], ur: [UR14, UR15, UR16], ll: [LL14, LL15, LL16], lr: [LR14, LR15, LR16], count: 3 }
-  indigo_ray: { ul: [UL17, UL18],     ur: [UR17, UR18],     ll: [LL17, LL18],     lr: [LR17, LR18],     count: 2 }
-  violet_ray: { ul: [UL19],           ur: [UR19],           ll: [LL19],           lr: [LR19],           count: 1 }
+  red_ray:    { ul: [UL01, UL02],           ur: [UR01, UR02],           ll: [LL01, LL02],           lr: [LR01, LR02],           count: 2 }
+  orange_ray: { ul: [UL03, UL04, UL05],     ur: [UR03, UR04, UR05],     ll: [LL03, LL04, LL05],     lr: [LR03, LR04, LR05],     count: 3 }
+  yellow_ray: { ul: [UL06-UL10],            ur: [UR06-UR10],            ll: [LL06-LL10],            lr: [LR06-LR10],            count: 5 }
+  green_ray:  { ul: [UL11, UL12, UL13],     ur: [UR11, UR12, UR13],     ll: [LL11, LL12, LL13],     lr: [LR11, LR12, LR13],     count: 3 }
+  blue_ray:   { ul: [UL14, UL15, UL16],     ur: [UR14, UR15, UR16],     ll: [LL14, LL15, LL16],     lr: [LR14, LR15, LR16],     count: 3 }
+  indigo_ray: { ul: [UL17, UL18],           ur: [UR17, UR18],           ll: [LL17, LL18],           lr: [LR17, LR18],           count: 2 }
+  violet_ray: { ul: [UL19],                 ur: [UR19],                 ll: [LL19],                 lr: [LR19],                 count: 1 }
+
+# ──────────────────────────────────────────────────────────────
+# Intelligent Infinity Convergence Curve
+# ──────────────────────────────────────────────────────────────
+convergence:
+  description: "Intelligent Infinity = Individual (Actualized) + Collective (Potentiated)"
+  principle: "As the individual evolves, it encompasses more of the universe until at Violet-Ray the individual IS the universe"
+  curve:
+    red:    { individual: 0.015, collective: 0.985 }
+    orange: { individual: 0.15,  collective: 0.85 }
+    yellow: { individual: 0.40,  collective: 0.60 }
+    green:  { individual: 0.60,  collective: 0.40 }
+    blue:   { individual: 0.80,  collective: 0.20 }
+    indigo: { individual: 0.925, collective: 0.075 }
+    violet: { individual: 1.00,  collective: 0.00 }

@@ -1,192 +1,180 @@
-# HoloOS Architectural Audit: Scale × Type Cross-Compilation
+# HoloOS Architectural Audit: 4-Axis Holonic Scalar Hierarchy
 
 **Date:** 2026-05-28
-**Scope:** How scales and types compose into unique scalar holons, and whether the current architecture supports the full reality-mapping R&D pipeline.
+**Scope:** The complete scale architecture for mapping reality across all dimensions, depth, breadth, span, and type.
 
 ---
 
-## 1. The Cross-Compilation Problem
+## 1. The Fundamental Principle
 
-HoloOS holons are identified by a composite key: `H.{Sxx}.Tyy.{slug}`
+**Intelligent Infinity = Individual (Actualized) + Collective (Potentiated)**
 
-This encodes two independent dimensions:
-- **Scale (S-code)**: WHERE in the holarchy — organizational scope (S00 cosmic → S80 linguistic)
-- **Type (T-code)**: WHAT kind of holon — ontological kind (T01 polity → T40 ecosystem)
+The total intelligent infinity is constant. It gets distributed differently across the scale:
 
-The question: should these be orthogonal, or should one derive from the other?
+- **Red-Ray (Sub-Atomic)**: Individual ≈ 0%, Collective ≈ 100% — all potential, no actualization, closest to zero-point energy field
+- **Yellow-Ray (Emerging Cognition)**: Individual ≈ 40%, Collective ≈ 60% — convergence accelerating
+- **Green-Ray (Institutional Order)**: Individual ≈ 60%, Collective ≈ 40% — balancing point
+- **Violet-Ray (Planetary Consciousness)**: Individual ≈ 100%, Collective ≈ 0% — full actualization, individual encompasses the universe
 
----
+The **sum** of Individual + Collective = Intelligent Infinity (constant).
 
-## 2. Three Architectural Options Evaluated
-
-### Option A: Orthogonal with Constraints (Current Design)
-- Scale and Type are independent axes
-- `valid_scales` in type_codes.yaml constrains which scales a type can occupy
-- Lines keyed by Type, Aspects keyed by Scale Category
-- **Verdict: CORRECT** — preserves the fractal property of holons
-
-### Option B: Scale-Derived Types
-- Types defined per scale (e.g., S11 has {civilization, polity}, S40 has {person})
-- **Verdict: REJECTED** — creates massive duplication. "Polity" at S11 (India) and S20 (Maharashtra-as-govt) and S30 (BJP) would be different types, losing trans-scale identity.
-
-### Option C: Type-Derived Scales
-- Each type defines which scales it operates at
-- **Verdict: REJECTED** — prevents the same scale from hosting different types (e.g., S70 with T03 religion AND T04 ideology AND T36 cross-domain pattern).
+As the individual evolves, it encompasses more of the universe until at Violet-Ray, the individual IS the universe, and the collective has been fully actualized into the individual's consciousness matrix.
 
 ---
 
-## 3. Why Orthogonal is Correct: The Fractal Property
+## 2. The 4 Axes
 
-The same type manifests at multiple scales — this is the fractal property of holons:
+| Axis | Realm | What It Captures |
+|------|-------|------------------|
+| **UL** (Interior-Individual) | Subtle + Causal | The holon's subtle energy pattern, consciousness, thought-forms, chi/prana, wave function |
+| **UR** (Exterior-Individual) | Gross | The holon's physical, observable, measurable properties |
+| **LL** (Interior-Collective) | Subtle | The holon's participation in shared subtle patterns, collective unconscious, archetypes |
+| **LR** (Exterior-Collective) | Gross | The holon's position in collective gross systems, institutions, structures |
 
-| Type | At S11 | At S20 | At S30 | At S70 |
-|------|--------|--------|--------|--------|
-| T01 Polity | India | Maharashtra (govt) | BJP | — |
-| T03 Religion | — | — | RSS | Hinduism |
-| T04 Ideology | — | — | — | Marxism |
-| T12 Place | — | Maharashtra | — | — |
-| T13 Person | — | — | — | — |
-| T16 Theater | — | — | — | — |
+### The Spectrum:
 
-If types were scale-derived, "Polity" at S11 and "Polity" at S20 would be different types. This breaks the analytical continuity — you can't compare governance patterns across scales.
-
----
-
-## 4. The 4 Coupling Dimensions
-
-The ideal architecture composes 4 independent dimensions at resolution time:
-
-### Dimension 1: Scale (S-code) — WHERE
-- S00-S80: organizational scope
-- Determines: parent-child hierarchy position
-
-### Dimension 2: Type (T-code) — WHAT
-- T01-T40: ontological kind
-- Determines: quadrant placement, valid aspects, lines of development
-- Constrains: which scales are valid (via `valid_scales`)
-
-### Dimension 3: Lines of Development — HOW
-- Keyed by: Type (or type family)
-- Each line references an axis (spiral_dynamics, scientific_paradigm, etc.)
-- Lines are the DEVELOPMENTAL DIMENSIONS of a holon
-
-### Dimension 4: Aspects — WHAT WE EXAMINE
-- Keyed by: Scale Category × Quadrant
-- Aspects are the ANALYTICAL DIMENSIONS of a holon
-
-### Resolution Chain:
 ```
-holon_type → type_registry → {valid_scales, quadrant, under_dir, lines}
-holon_type + scale → scale_category → aspects
-lines → axis → stages
+Pure Intelligent Infinity (Zero-Point / Source)
+    ↕
+Causal Consciousness (where subtle energy takes place)
+    ↕
+Subtle Energy (chi, prana, thought-forms, memory-constructs)
+    ↕
+Quantum Field (where particles/energy merge into the field)
+    ↕
+Gross Physical (observable, measurable, 3rd-person verifiable)
 ```
 
+The interior (UL, LL) covers **Subtle + Causal** — the subtle energy fields, thought-forms, consciousness, prana, chi, the dream body, archetypes, the "I Am-ness."
+
+The exterior (UR, LR) covers **Gross** — the physical, observable, measurable reality.
+
 ---
 
-## 5. Current Duplication Analysis
+## 3. The 19-Level Scale (Full Parallel Hierarchies)
 
-### Duplication Found: Type Properties Split Across Files
+Each ray has the SAME number of elements on all 4 axes.
 
-| Property | In type_codes.yaml | In holon_type_placement.yaml |
-|----------|-------------------|------------------------------|
-| Type name | ✅ | ❌ (uses holon_type key) |
-| Description | ✅ | ❌ |
-| Valid scales | ✅ | ❌ |
-| Quadrant | ❌ | ✅ |
-| Dimension | ❌ | ✅ |
-| under_dir | ❌ | ✅ |
-| has_theaters | ❌ | ✅ |
+### Red-Ray (2 elements): Pure Potential — Closest to Zero-Point
 
-**Fix:** Merge holon_type_placement.yaml fields INTO type_codes.yaml. Remove holon_type_placement.yaml.
+| Level | UL (Subtle/Individual) | UR (Gross/Individual) | LL (Subtle/Collective) | LR (Gross/Collective) |
+|-------|----------------------|---------------------|---------------------|---------------------|
+| 01 | Bare Awareness | Sub-Atomic Structure | Universal Field Participation | Cosmic Substrate |
+| 02 | Elementary Interiority | Atomic Structure | Elemental Archetypes | Planetary Integration |
 
-### No Duplication: Lines → Axes → Stages
+**Intelligent Infinity**: Individual ≈ 1%, Collective ≈ 99%. The atom has almost no consciousness of its own, but its patterns pervade the entire universe.
 
-Lines reference axes correctly. The chain is:
+### Orange-Ray (3 elements): Emerging Life — First Stirrings of Actualization
+
+| Level | UL (Subtle/Individual) | UR (Gross/Individual) | LL (Subtle/Collective) | LR (Gross/Collective) |
+|-------|----------------------|---------------------|---------------------|---------------------|
+| 03 | Reactive Awareness | Molecular Complexity | Chemical Field Patterns | Biospheric Emergence |
+| 04 | Perceptual Dawn | Prokaryotic Life | Protoplasmic Fields | Ecosystem Dynamics |
+| 05 | Proto-Interiority | Eukaryotic Complexity | Collective Emergence | Biome Integration |
+
+**Intelligent Infinity**: Individual ≈ 15%, Collective ≈ 85%. Life begins to actualize consciousness.
+
+### Yellow-Ray (5 elements): Emerging Cognition — Convergence Accelerates
+
+| Level | UL (Subtle/Individual) | UR (Gross/Individual) | LL (Subtle/Collective) | LR (Gross/Collective) |
+|-------|----------------------|---------------------|---------------------|---------------------|
+| 06 | Drive Awakening | Nervous Systems | Animal Fields | Animal Groups |
+| 07 | Affective Resonance | Limbic Architecture | Emotional Fields | Foraging Bands |
+| 08 | Complex Interiority | Neocortical Emergence | Archaic Fields | Tribal Formation |
+| 09 | Symbolic Mind | Complex Neocortex | Magical Fields | Village Settlement |
+| 10 | Conceptual Mind | Symbolic Processing | Mythic Fields | Chiefdoms-Agrarian |
+
+**Intelligent Infinity**: Individual ≈ 40%, Collective ≈ 60%. Consciousness converges rapidly. Emotions, symbols, concepts actualize.
+
+### Green-Ray (3 elements): Institutional Order — Balancing Point
+
+| Level | UL (Subtle/Individual) | UR (Gross/Individual) | LL (Subtle/Collective) | LR (Gross/Collective) |
+|-------|----------------------|---------------------|---------------------|---------------------|
+| 11 | Rule Consciousness | Written Technology | Mythic-Order Fields | Early States |
+| 12 | Institutional Mind | Industrial Machinery | Legal Fields | Empires |
+| 13 | Rational Mind | Advanced Industrial Tech | Proto-Rational Fields | Nation States |
+
+**Intelligent Infinity**: Individual ≈ 60%, Collective ≈ 40%. The balance point. Consciousness has actualized into rules, institutions, rationality.
+
+### Blue-Ray (3 elements): Formal Systems — Convergence Deepens
+
+| Level | UL (Subtle/Individual) | UR (Gross/Individual) | LL (Subtle/Collective) | LR (Gross/Collective) |
+|-------|----------------------|---------------------|---------------------|---------------------|
+| 14 | Formal Mind | Technological Augmentation | Rational Fields | Global Industrial |
+| 15 | Systematic Mind | Global Brain Networks | Late-Rational Fields | Information Society |
+| 16 | Pluralistic Mind | Planetary Technology | Pluralistic-Integrative Fields | Network Society |
+
+**Intelligent Infinity**: Individual ≈ 80%, Collective ≈ 20%. Formal systems, pluralism, integration actualize.
+
+### Indigo-Ray (2 elements): Meta-Systemic — Near Convergence
+
+| Level | UL (Subtle/Individual) | UR (Gross/Individual) | LL (Subtle/Collective) | LR (Gross/Collective) |
+|-------|----------------------|---------------------|---------------------|---------------------|
+| 17 | Vision-Logic | Human-AI Symbiosis | Holistic Fields | AI Civilization |
+| 18 | Meta-Systemic Awareness | Advanced Planetary Tech | Integrative-Holistic Fields | Planetary Governance |
+
+**Intelligent Infinity**: Individual ≈ 92.5%, Collective ≈ 7.5%. Near convergence.
+
+### Violet-Ray (1 element): Full Convergence — Individual Encompasses the Universe
+
+| Level | UL (Subtle/Individual) | UR (Gross/Individual) | LL (Subtle/Collective) | LR (Gross/Collective) |
+|-------|----------------------|---------------------|---------------------|---------------------|
+| 19 | Planetary Consciousness | Planetary Intelligence | Planetary Fields | Planetary Coordination |
+
+**Intelligent Infinity**: Individual ≈ 100%, Collective ≈ 0%. Full convergence. The individual IS the universe.
+
+---
+
+## 4. The Convergence Curve
+
 ```
-lines_of_development.civilization[0].axis = spiral_dynamics
-developmental_axes.spiral_dynamics.stages = [L1, L2, ..., L8]
+Individual Actualization:  ▁▂▃▄▅▆▇█  (1% → 100%)
+Collective Potentiation:   █▇▆▅▄▃▂▁  (99% → 0%)
+                           ─────────────────────
+                           Red → Orange → Yellow → Green → Blue → Indigo → Violet
 ```
 
-This is correct — no duplication.
-
-### Partial Overlap: Aspects
-
-`default_aspects.yaml` and `aspect_categories.yaml` both list aspect names but organize differently:
-- default_aspects: by scale_category × quadrant (what to scaffold)
-- aspect_categories: by analytical category (UL_SHADOW, UL_DARK_SHADOW, etc.)
-
-This is acceptable — different views on the same data.
+The **sum** of Individual + Collective = Intelligent Infinity (constant).
 
 ---
 
-## 6. Bugs Caused by Architectural Misalignment
+## 5. Holon ID Format
 
-### Bug 1: scaffold.py:888 — Lines as Dicts
-**Root cause:** `lines_for_holon_type()` returns `list[dict]` but scaffold treats them as strings.
-**Fix:** Extract `name` from each line dict: `line_dir = holon_path / "_Lines" / line["name"]`
+**Format:** `H.UL{ul}.UR{ur}.LL{ll}.LR{lr}.{slug}`
 
-### Bug 2: scaffold.py:880 — Wrong Key Lookup
-**Root cause:** Code looks for `typology_specific` key which doesn't exist. The actual keys are `civilization`, `person`, etc.
-**Fix:** Use `lines_for_holon_type()` directly instead of manual key lookup.
+### Examples:
 
-### Bug 3: synthesis.py:576 — NoneType Path
-**Root cause:** `quadrant` parameter is None when `--layer stage` is called without `--quadrant`.
-**Fix:** Validate quadrant is not None before path construction.
+**Hydrogen Atom (Red-Ray):**
+`H.UL01.UR02.LL01.LR01.hydrogen` — Bare Awareness, Atomic, Universal Field, Cosmic Substrate
 
-### Bug 4: Earth Meta — Orphan References
-**Root cause:** Earth's `children.exterior` uses old LR-format IDs (e.g., `H.S10.LR.islamic-world`) instead of T-code IDs (e.g., `H.S10.T05.islamic-world`).
-**Fix:** Update all references to use correct T-code format.
+**E. coli (Orange-Ray):**
+`H.UL03.UR04.LL03.LR03.ecoli` — Reactive Awareness, Prokaryotic, Chemical Fields, Biospheric
 
----
+**A Human (Yellow-Ray):**
+`H.UL07.UR08.LL08.LR07.modi` — Affective Resonance, Neocortical, Archaic Fields, Foraging Bands
 
-## 7. Scale Category Resolution
+**A Civilization (Green-Ray):**
+`H.UL13.UR13.LL13.LR13.india` — Rational Mind, Advanced Industrial, Proto-Rational, Nation State
 
-The `default_aspects.yaml` uses scale categories (cosmic, galactic, civilization, person, etc.) but there's no function to resolve a scale code to its category. This is needed for:
-- Aspect resolution during scaffold
-- Aspect resolution during synthesis
+**An Integral Thinker (Blue-Ray):**
+`H.UL16.UR16.LL16.LR16.ken-wilber` — Pluralistic Mind, Planetary Tech, Pluralistic-Integrative, Network Society
 
-### Proposed Scale Categories:
+**A Vision-Logic Sage (Indigo-Ray):**
+`H.UL17.UR17.LL17.LR17.aurobindo` — Vision-Logic, Human-AI Symbiosis, Holistic, AI Civilization
 
-| Category | Scales | Description |
-|----------|--------|-------------|
-| cosmic | S00, S01, S02 | Cosmic/Galactic/Stellar |
-| planetary | S03, S04 | Planetary/Biospheric |
-| societal | S10, S11, S12, S13, S20, S21, S22, S23, S30, S31, S32 | Civilizational/Organizational |
-| individual | S40, S41 | Person/Sub-Individual |
-| artifactual | S50 | Documents/Technology |
-| phenomenal | S60 | Crises/Theaters |
-| conceptual | S70, S80 | Ideas/Languages |
+**Pure Consciousness (Violet-Ray):**
+`H.UL19.UR19.LL19.LR19.pure-consciousness` — Planetary Consciousness, Planetary Intelligence, Planetary, Planetary Coordination
 
 ---
 
-## 8. Implementation Plan
+## 6. Orthogonality
 
-### Phase 1: Fix Critical Bugs (Immediate)
-1. Fix scaffold.py — extract `name` from line dicts
-2. Fix synthesis.py — validate quadrant before path
-3. Fix Earth meta — update orphan references
+The 4 axes are ORTHOGONAL — any combination is possible. The vibrational spectrum gives the EXPECTED correlation, but is not a hard constraint.
 
-### Phase 2: Merge Type Registries
-1. Add placement fields to type_codes.yaml
-2. Update taxonomy.py type_codes() to include placement
-3. Remove holon_type_placement.yaml
-4. Update all consumers
-
-### Phase 3: Add Scale Category Resolution
-1. Add `scale_category()` function to taxonomy.py
-2. Update default_aspects.yaml to use consistent categories
-3. Update scaffold.py to resolve aspects via scale_category
-
-### Phase 4: Validate Cross-Compilation
-1. Test create-holon for all v5 types (T22-T40)
-2. Test scaffold generates correct _Lines/ for each type
-3. Test synthesis pipeline for stage/aspect/quadrant layers
-4. Validate no duplication in the (scale × type) matrix
+Developmental stage and types are SEPARATE from the scale — to be finalized after scale architecture.
 
 ---
 
-## 9. Verdict
+## 7. Total Scale Codes
 
-**Orthogonal with constraints (Option A) is the correct architecture.** Types are trans-scale — they represent ontological kinds that can manifest at multiple organizational levels. This is the fractal property of holons.
-
-The fix is to properly compose the 4 independent dimensions at resolution time, not to merge them. The current bugs are implementation errors, not architectural flaws.
+19 (UL) × 19 (UR) × 19 (LL) × 19 (LR) = **130,321 scale codes**
