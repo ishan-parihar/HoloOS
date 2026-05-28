@@ -2,7 +2,7 @@
 ## Complete 19-Level × 4-Axis Scale Architecture
 
 **Date:** 2026-05-28
-**Status:** Draft — for final review before HoloOS implementation
+**Status:** Corrected — for final review before HoloOS implementation
 
 ---
 
@@ -21,71 +21,76 @@ Each ray has the SAME number of elements on all 4 axes:
 
 ---
 
+## The Sub-Octave Chain
+
+Each scale level is the **sub-octave** of the previous one. The 8-step protocol operates within each scale, and at Step 8 (Return), the holon integrates and transcends into the next scale level.
+
+```
+S11 (Sub-Atomic) → integrates and transcends → S10 (Atomic)
+S10 (Atomic) → integrates and transcends → S09 (Molecular)
+S09 (Molecular) → integrates and transcends → S08 (Cellular)
+S08 (Cellular) → integrates and transcends → S07 (Organismal)
+S07 (Organismal) → integrates and transcends → S06 (Population)
+S06 (Population) → integrates and transcends → S05 (Biospheric)
+S05 (Biospheric) → integrates and transcends → S04 (Planetary)
+S04 (Planetary) → integrates and transcends → S03 (Stellar)
+S03 (Stellar) → integrates and transcends → S02 (Galactic)
+S02 (Galactic) → integrates and transcends → S01 (Cosmic)
+```
+
+At each step, the holon becomes MORE, not less. It encompasses everything from the previous scale while retaining its individuality.
+
+---
+
 ## The Condensation of Intelligent Infinity into Physical Matter
 
-Before the 19 levels of the density octave, there is the **involutionary descent** — the process by which intelligent infinity (causal energy) condenses into subtle energy and then into gross sub-atomic elements. This is the PRE-PHYSICAL process that creates the patterns for the density octave.
+Before the 19 levels of the density octave, there is the **involutionary descent** — the process by which intelligent infinity (causal energy) condenses into subtle energy and then into gross sub-atomic elements.
 
 ### The Involutionary Descent (Causal → Subtle → Gross)
 
-| Step | Layer | Realm | What Happens | Interior/Exterior |
-|------|-------|-------|--------------|-------------------|
-| 1 | Layer 0 | Violet-Ray (Infinity) | Undifferentiated unity — "the first known thing in creation" | Pure Causal |
-| 2 | Layer 1 | Indigo-Ray (Intelligent Infinity) | First Distortion: Free Will — Infinity becomes aware. Archetype 22 (The Choice) emerges. | Causal → Subtle |
-| 3 | Layer 2 | Blue-Ray (Logos / Love/Light) | Second Distortion: Love — Awareness focuses into Creative Principle. Universal Archetypical Patterns emerge. | Subtle |
-| 4 | Layer 3 | Green-Ray (Light/Love Field) | Third Distortion: Light — Light impressed with love manifests as field of potential. Holographic patterns of energy. | Subtle |
-| 5 | Layer 4 | Yellow-Ray (Dimensional Emergence) | The Great Mystery — Space/Time and Time/Space spectrum emerges. The Veil forms. Quantum realm begins. | Subtle → Gross |
-| 6 | Layer 5 | Orange-Ray (Galactic-scale Logoi) | First refactor — Galactic-scale spectrum configurations. Galaxies form as consciousness structures. | Subtle |
-| 7 | Layer 6 | Red-Ray (Solar-scale Logoi) | Second refactor — Solar-system scale configurations. Archetypical mind systems develop. | Subtle |
-| 8 | Layer 7 | Sub-Sub-Logos | Third refactor — Individual entity inheritance. Holographic blueprint encoded. | Subtle |
+| Step | Layer | Realm | What Happens |
+|------|-------|-------|--------------|
+| 1 | Layer 0 | Violet-Ray (Infinity) | Undifferentiated unity |
+| 2 | Layer 1 | Indigo-Ray (Intelligent Infinity) | First Distortion: Free Will — Infinity becomes aware |
+| 3 | Layer 2 | Blue-Ray (Logos) | Second Distortion: Love — Awareness focuses into Creative Principle |
+| 4 | Layer 3 | Green-Ray (Light/Love Field) | Third Distortion: Light — Light manifests as field of potential |
+| 5 | Layer 4 | Yellow-Ray (Dimensional Emergence) | Space/Time and Time/Space spectrum emerges. The Veil forms. |
+| 6 | Layer 5 | Orange-Ray (Galactic Logoi) | Galactic-scale spectrum configurations |
+| 7 | Layer 6 | Red-Ray (Solar Logoi) | Solar-system scale configurations |
+| 8 | Layer 7 | Sub-Sub-Logos | Individual entity inheritance. Holographic blueprint encoded. |
 
-### The Quantum-to-Atomic Transition (Subtle → Gross)
-
-The transition from subtle energy to gross matter happens through **quantum decoherence**:
+### The Quantum-to-Atomic Transition
 
 ```
-Quantum Superposition (probabilistic spectrum)
-    ↓
-Environmental Decoherence (interaction with environment)
-    ↓
-Wave Function Collapse (transition to definite state)
-    ↓
-Stable Quantum State (attractor field forms)
-    ↓
-Atomic Structure (deterministic matter emerges)
+Quantum Superposition → Environmental Decoherence → Wave Function Collapse
+→ Stable Quantum State (attractor field) → Atomic Structure
 ```
 
-**The Key Insight:** The periodic table is the map of stable attractor fields — each element corresponds to a unique quantum number combination (n, l, m, s). The patterns for these attractor fields were configured during the involutionary descent (Layers 0-7), and they manifest when quantum decoherence occurs.
+The periodic table is the map of stable attractor fields — each element corresponds to a unique quantum number combination (n, l, m, s).
 
 ### The Simultaneous Emergence Principle
 
-At each sub-level of the density octave, individual and collective emerge SIMULTANEOUSLY:
+At each sub-level, individual and collective emerge SIMULTANEOUSLY:
 
 | Density Sub-Level | Individual | Collective |
 |-------------------|-----------|-----------|
-| 1st Density - Atomic Realm | Atoms | Galaxies |
-| 1st Density - Molecular Realm | Molecules | Planets |
-| 2nd Density - Cellular Realm | Prokaryotes | Gaia-System |
-| 2nd Density - Complex Life Realm | Eukaryotes | Ecosystems |
-| 3rd Density - Conscious Life Realm | Neuronal-Organisms | Societies |
+| 1st Density - Atomic | Atoms | Galaxies |
+| 1st Density - Molecular | Molecules | Planets |
+| 2nd Density - Cellular | Prokaryotes | Gaia-System |
+| 2nd Density - Complex Life | Eukaryotes | Ecosystems |
+| 3rd Density - Conscious Life | Neuronal Organisms | Societies |
 
-This reflects the holographic principle: the whole contains the parts, and the parts contain the whole.
+---
 
-### How This Maps to the 4-Axis Architecture
+## The Drives at Each Level
 
-The 19 levels of the density octave (Red-Ray through Violet-Ray) represent the GROSS manifestation of the patterns created during the involutionary descent. Each level on each axis corresponds to a specific stage in the condensation process:
+Each level describes how the 4 drives (Agency, Communion, Eros, Agape) operate at that step. The drives are the MECHANISM by which the holon resonates with the attractor field.
 
-**UL (Interior × Individual):** The Matrix at each stage — how much of intelligent infinity has been actualized into individual consciousness.
-
-**UR (Exterior × Individual):** The Infrastructure at each stage — what physical structures support the actualization of intelligent infinity.
-
-**LL (Interior × Collective):** The Potentiator at each stage — what shared subtle patterns inform the individual.
-
-**LR (Exterior × Collective):** The Catalyst Field at each stage — what collective systems the individual participates in.
-
-The condensation process goes:
-- **Causal (Intelligent Infinity)** → **Subtle (Light/Love Field)** → **Gross (Quantum Realm)** → **Gross (Atomic Realm)**
-
-And the 19 levels map the GROSS manifestation of this process, from the atomic realm (Red-Ray) to planetary consciousness (Violet-Ray).
+**Key:**
+- **Agency** = Sovereignty, self-preservation, individuation
+- **Communion** = Connection, joining, belonging
+- **Eros** = Ascending, growth, transcendence (reaching up)
+- **Agape** = Descending, embracing, immanence (reaching down)
 
 ---
 
@@ -94,42 +99,41 @@ And the 19 levels map the GROSS manifestation of this process, from the atomic r
 **Intelligent Infinity:** Individual ≈ 1%, Collective ≈ 99%
 **Flow:** 99% Autonomous — the cosmic trajectory drives evolution
 **Shadow:** Minimal — the holon has almost no Matrix to block
+**Attractor Field:** Survival/Foundation — the pattern of basic existence
 
-### UL (Interior × Individual) — The Matrix at Red-Ray
+### Drives at Red-Ray
+- **Agency:** Establishes sovereignty — "I exist" (barely differentiated from environment)
+- **Communion:** Establishes connection — "I am part of something" (universal participation)
+- **Eros:** Reaches upward — "I can become more" (barely perceptible)
+- **Agape:** Embraces downward — "I accept what I am" (foundation acceptance)
 
-| Level | Name | Description | Interior% | Individual% |
-|-------|------|-------------|-----------|-------------|
-| UL01 | Bare Awareness | The faintest flicker of interiority; quantum fluctuation of consciousness; barely distinguishable from zero-point energy field | ~0% | ~0% |
-| UL02 | Elementary Interiority | The atom's quantum state, wave function; still almost entirely potentiated, not actualized; the subtle energy pattern of the particle | ~1% | ~1% |
+### UL (Matrix) — Red-Ray
 
-**What this means:** At Red-Ray, the Matrix (UL) is almost empty. The atom has barely any consciousness — its "interior" is its quantum state, which is essentially a POTENTIATED pattern, not actualized consciousness. The atom does not "know" it exists.
+| Level | Name | Description |
+|-------|------|-------------|
+| UL01 | Bare Awareness | The faintest flicker of interiority; quantum fluctuation of consciousness; barely distinguishable from zero-point energy field |
+| UL02 | Elementary Interiority | The atom's quantum state, wave function; still almost entirely potentiated, not actualized |
 
-### UR (Exterior × Individual) — The Infrastructure at Red-Ray
+### UR (Infrastructure) — Red-Ray
 
-| Level | Name | Description | Exterior% | Individual% |
-|-------|------|-------------|-----------|-------------|
-| UR01 | Sub-Atomic Structure | Quarks, leptons, bosons; the most fundamental gross manifestation; the physical structure that supports the quantum state | ~0% | ~0% |
-| UR02 | Atomic Structure | Atoms, ions, isotopes; elementary gross organization; the first "body" — nucleus and electron cloud | ~1% | ~1% |
+| Level | Name | Description |
+|-------|------|-------------|
+| UR01 | Sub-Atomic Structure | Quarks, leptons, bosons; the most fundamental gross manifestation |
+| UR02 | Atomic Structure | Atoms, ions, isotopes; elementary gross organization; the first "body" |
 
-**What this means:** At Red-Ray, the Infrastructure (UR) is minimal. The atom's "body" is its nucleus and electron cloud — but this does not channel intelligent infinity consciously. The exterior is DETERMINED by the autonomous flow of intelligent infinity.
+### LL (Potentiator) — Red-Ray
 
-### LL (Interior × Collective) — The Potentiator at Red-Ray
+| Level | Name | Description |
+|-------|------|-------------|
+| LL01 | Universal Field Participation | The atom participates in the universal quantum field; patterns are everywhere in the cosmos |
+| LL02 | Elemental Archetypes | Each element participates in a universal archetype; shared across the cosmos |
 
-| Level | Name | Description | Interior% | Collective% |
-|-------|------|-------------|-----------|-------------|
-| LL01 | Universal Field Participation | The atom participates in the universal quantum field; its patterns are everywhere in the cosmos; the zero-point energy field | ~0% | ~100% |
-| LL02 | Elemental Archetypes | Each element participates in a universal archetype (hydrogen, helium, etc.); shared across the cosmos; cosmological abundance patterns | ~1% | ~99% |
+### LR (Catalyst Field) — Red-Ray
 
-**What this means:** At Red-Ray, the Potentiator (LL) is UNIVERSAL. Every atom in the cosmos shares the same quantum patterns. The intelligent infinity is almost entirely POTENTIATED in the collective — the universal quantum field.
-
-### LR (Exterior × Collective) — The Catalyst Field at Red-Ray
-
-| Level | Name | Description | Exterior% | Collective% |
-|-------|------|-------------|-----------|-------------|
-| LR01 | Cosmic Substrate | The atom exists as the building block of galaxies, stars, planets; its expanse is the entire universe | ~0% | ~100% |
-| LR02 | Planetary Integration | Atoms integrate into planets, moons; the atom's collective position is planetary | ~1% | ~99% |
-
-**What this means:** At Red-Ray, the Catalyst Field (LR) is COSMIC. The atom's collective position spans the entire universe — it participates in the cosmic substrate.
+| Level | Name | Description |
+|-------|------|-------------|
+| LR01 | Cosmic Substrate | The atom exists as the building block of galaxies, stars, planets |
+| LR02 | Planetary Integration | Atoms integrate into planets, moons; the atom's collective position is planetary |
 
 ---
 
@@ -138,46 +142,45 @@ And the 19 levels map the GROSS manifestation of this process, from the atomic r
 **Intelligent Infinity:** Individual ≈ 15%, Collective ≈ 85%
 **Flow:** 85% Autonomous — life emerges, but flow is still cosmic-driven
 **Shadow:** Minimal — the holon has limited Matrix
+**Attractor Field:** Growth/Expansion — the pattern of increasing complexity
 
-### UL (Interior × Individual) — The Matrix at Orange-Ray
+### Drives at Orange-Ray
+- **Agency:** Asserts autonomy — "I can grow on my own" (first membrane boundary)
+- **Communion:** Joins with others — "We grow together" (first collective patterns)
+- **Eros:** Ascends toward complexity — "I reach for more" (first growth impulse)
+- **Agape:** Embraces the simple — "I hold what I have" (first stability)
 
-| Level | Name | Description | Interior% | Individual% |
-|-------|------|-------------|-----------|-------------|
-| UL03 | Reactive Awareness | Irritability, stimulus-response; the first stirrings of individual consciousness; the cell "responds" to its environment | ~10% | ~10% |
-| UL04 | Perceptual Dawn | Perception, pattern recognition; consciousness begins to actualize; the cell "perceives" its environment | ~12% | ~12% |
-| UL05 | Proto-Interiority | Eukaryotic internal differentiation; consciousness becomes more concentrated; the first interior complexity | ~15% | ~15% |
+### UL (Matrix) — Orange-Ray
 
-**What this means:** At Orange-Ray, the Matrix (UL) begins to actualize. Life emerges — the first stirrings of individual consciousness. But the process is still largely autonomous, driven by biological needs.
+| Level | Name | Description |
+|-------|------|-------------|
+| UL03 | Reactive Awareness | Irritability, stimulus-response; the first stirrings of individual consciousness |
+| UL04 | Perceptual Dawn | Perception, pattern recognition; consciousness begins to actualize |
+| UL05 | Proto-Interiority | Eukaryotic internal differentiation; consciousness becomes more concentrated |
 
-### UR (Exterior × Individual) — The Infrastructure at Orange-Ray
+### UR (Infrastructure) — Orange-Ray
 
-| Level | Name | Description | Exterior% | Individual% |
-|-------|------|-------------|-----------|-------------|
-| UR03 | Molecular Complexity | Molecules, compounds; the first gross complexity beyond atoms; the first "body" that supports life | ~10% | ~10% |
-| UR04 | Prokaryotic Life | Simple cells, bacteria; the first individual organisms; the first membrane that separates self from environment | ~12% | ~12% |
-| UR05 | Eukaryotic Complexity | Complex cells, organelles; the first individual organisms with internal differentiation; the first sophisticated "body" | ~15% | ~15% |
+| Level | Name | Description |
+|-------|------|-------------|
+| UR03 | Molecular Complexity | Molecules, compounds; the first gross complexity beyond atoms |
+| UR04 | Prokaryotic Life | Simple cells, bacteria; the first individual organisms; the first membrane |
+| UR05 | Eukaryotic Complexity | Complex cells, organelles; the first organisms with internal differentiation |
 
-**What this means:** At Orange-Ray, the Infrastructure (UR) develops. The cell has a membrane — the first contact boundary. But the cell does not "choose" what to ingest — the membrane's permeability is determined by biological needs.
+### LL (Potentiator) — Orange-Ray
 
-### LL (Interior × Collective) — The Potentiator at Orange-Ray
+| Level | Name | Description |
+|-------|------|-------------|
+| LL03 | Chemical Field Patterns | Molecules participate in shared chemical fields; first localized collective patterns |
+| LL04 | Protoplasmic Fields | Cells participate in shared protoplasmic fields; quorum sensing, biofilm formation |
+| LL05 | Collective Emergence | Eukaryotes participate in collective patterns; first multicellular coordination |
 
-| Level | Name | Description | Interior% | Collective% |
-|-------|------|-------------|-----------|-------------|
-| LL03 | Chemical Field Patterns | Molecules participate in shared chemical fields; the first collective patterns that are LOCALIZED (not universal) | ~10% | ~85% |
-| LL04 | Protoplasmic Fields | Cells participate in shared protoplasmic fields; quorum sensing, biofilm formation; the first cellular communication | ~12% | ~82% |
-| LL05 | Collective Emergence | Eukaryotes participate in collective patterns; the first multicellular coordination; the first shared biological patterns | ~15% | ~80% |
+### LR (Catalyst Field) — Orange-Ray
 
-**What this means:** At Orange-Ray, the Potentiator (LL) begins to LOCALIZE. The collective is no longer universal — it's shared among nearby cells. The intelligent infinity is starting to CONVERGE into individual cells.
-
-### LR (Exterior × Collective) — The Catalyst Field at Orange-Ray
-
-| Level | Name | Description | Exterior% | Collective% |
-|-------|------|-------------|-----------|-------------|
-| LR03 | Biospheric Emergence | Molecules integrate into biospheres; the first collective structures that support life | ~10% | ~85% |
-| LR04 | Ecosystem Dynamics | Cells integrate into ecosystems; the first collective structures with emergent properties | ~12% | ~82% |
-| LR05 | Biome Integration | Eukaryotes integrate into biomes; the first collective structures with complex dynamics | ~15% | ~80% |
-
-**What this means:** At Orange-Ray, the Catalyst Field (LR) becomes ECOLOGICAL. The collective structures support life — biospheres, ecosystems, biomes.
+| Level | Name | Description |
+|-------|------|-------------|
+| LR03 | Biospheric Emergence | Molecules integrate into biospheres; first collective structures supporting life |
+| LR04 | Ecosystem Dynamics | Cells integrate into ecosystems; first collective structures with emergent properties |
+| LR05 | Biome Integration | Eukaryotes integrate into biomes; first collective structures with complex dynamics |
 
 ---
 
@@ -186,54 +189,53 @@ And the 19 levels map the GROSS manifestation of this process, from the atomic r
 **Intelligent Infinity:** Individual ≈ 40%, Collective ≈ 60%
 **Flow:** 60% Autonomous / 40% Channeled — the organism begins to participate
 **Shadow:** Emerging — the organism has a developing Matrix that can block flow
+**Attractor Field:** Cognition/Symbolic — the pattern of interior richness
 
-### UL (Interior × Individual) — The Matrix at Yellow-Ray
+### Drives at Yellow-Ray
+- **Agency:** Thinks sovereignly — "I think for myself" (first self-aware thought)
+- **Communion:** Thinks collectively — "We think together" (first shared meaning)
+- **Eros:** Transcends to symbols — "I reach for abstraction" (first symbolic thought)
+- **Agape:** Embraces the concrete — "I embody my thoughts" (first grounded cognition)
 
-| Level | Name | Description | Interior% | Individual% |
-|-------|------|-------------|-----------|-------------|
-| UL06 | Drive Awakening | Basic impulse, motivation; consciousness actualizes into desire; the first individual "want" | ~25% | ~25% |
-| UL07 | Affective Resonance | Emotion, feeling tones; consciousness deepens into feeling; the first interior richness | ~30% | ~30% |
-| UL08 | Complex Interiority | Complex impulse, mixed motivations; consciousness becomes layered; the first psychological complexity | ~35% | ~35% |
-| UL09 | Symbolic Mind | Symbols, representational thinking; consciousness actualizes into symbols; the first abstract interiority | ~38% | ~38% |
-| UL10 | Conceptual Mind | Abstract ideas, categories; consciousness actualizes into concepts; the first universal interiority | ~40% | ~40% |
+### UL (Matrix) — Yellow-Ray
 
-**What this means:** At Yellow-Ray, the Matrix (UL) becomes RICH. The organism has emotions, symbols, concepts — the first interior life. The contact boundary becomes dynamic — the organism selectively ingests catalyst based on its dominant need.
+| Level | Name | Description |
+|-------|------|-------------|
+| UL06 | Drive Awakening | Basic impulse, motivation; consciousness actualizes into desire; the first individual "want" |
+| UL07 | Affective Resonance | Emotion, feeling tones; consciousness deepens into feeling; the first interior richness |
+| UL08 | Complex Interiority | Complex impulse, mixed motivations; consciousness becomes layered |
+| UL09 | Symbolic Mind | Symbols, representational thinking; consciousness actualizes into symbols |
+| UL10 | Conceptual Mind | Abstract ideas, categories; consciousness actualizes into concepts |
 
-### UR (Exterior × Individual) — The Infrastructure at Yellow-Ray
+### UR (Infrastructure) — Yellow-Ray
 
-| Level | Name | Description | Exterior% | Individual% |
-|-------|------|-------------|-----------|-------------|
-| UR06 | Nervous Systems | Basic neural networks; the first gross structures dedicated to consciousness | ~25% | ~25% |
-| UR07 | Limbic Architecture | Emotional brain; the first gross structures dedicated to affect | ~30% | ~30% |
-| UR08 | Neocortical Emergence | Rational brain; the first gross structures dedicated to complex cognition | ~35% | ~35% |
-| UR09 | Complex Neocortex | Advanced cortical structures; the first gross structures dedicated to abstraction | ~38% | ~38% |
-| UR10 | Symbolic Processing | Language centers; the first gross structures dedicated to symbols | ~40% | ~40% |
+| Level | Name | Description |
+|-------|------|-------------|
+| UR06 | Nervous Systems | Basic neural networks; the first structures dedicated to consciousness |
+| UR07 | Limbic Architecture | Emotional brain; the first structures dedicated to affect |
+| UR08 | Neocortical Emergence | Rational brain; the first structures dedicated to complex cognition |
+| UR09 | Complex Neocortex | Advanced cortical structures; the first structures dedicated to abstraction |
+| UR10 | Symbolic Processing | Language centers; the first structures dedicated to symbols |
 
-**What this means:** At Yellow-Ray, the Infrastructure (UR) becomes SOPHISTICATED. The organism has a nervous system, limbic system, neocortex — the first structures dedicated to consciousness. These structures begin to CHANNEL intelligent infinity, but unconsciously.
+### LL (Potentiator) — Yellow-Ray
 
-### LL (Interior × Collective) — The Potentiator at Yellow-Ray
+| Level | Name | Description |
+|-------|------|-------------|
+| LL06 | Animal Fields | Shared instinctual fields; pack behavior, migration patterns |
+| LL07 | Emotional Fields | Emotional resonance between beings; first shared subtle energy |
+| LL08 | Archaic Fields | Early symbolic fields; first shared cultural patterns |
+| LL09 | Magical Fields | Magical thinking, animistic worldview; first shared belief systems |
+| LL10 | Mythic Fields | Mythic power, heroic narratives; first shared mythologies |
 
-| Level | Name | Description | Interior% | Collective% |
-|-------|------|-------------|-----------|-------------|
-| LL06 | Animal Fields | Animals participate in shared instinctual fields; pack behavior, migration patterns; the first collective animal patterns | ~25% | ~60% |
-| LL07 | Emotional Fields | Emotional resonance between beings; the first shared subtle energy; the first intersubjective space | ~30% | ~58% |
-| LL08 | Archaic Fields | Early symbolic fields; the first shared cultural patterns; the first collective meaning-making | ~35% | ~55% |
-| LL09 | Magical Fields | Magical thinking, animistic worldview; the first shared belief systems; the first collective cosmology | ~38% | ~52% |
-| LL10 | Mythic Fields | Mythic power, heroic narratives; the first shared mythologies; the first collective identity | ~40% | ~50% |
+### LR (Catalyst Field) — Yellow-Ray
 
-**What this means:** At Yellow-Ray, the Potentiator (LL) becomes CULTURAL. The collective patterns are no longer just biological — they are cultural, mythological, symbolic. The intelligent infinity is converging into shared meaning.
-
-### LR (Exterior × Collective) — The Catalyst Field at Yellow-Ray
-
-| Level | Name | Description | Exterior% | Collective% |
-|-------|------|-------------|-----------|-------------|
-| LR06 | Animal Groups | Animals form groups; the first collective structures with social dynamics | ~25% | ~60% |
-| LR07 | Foraging Bands | Humans form bands; the first collective structures with emotional bonds | ~30% | ~58% |
-| LR08 | Tribal Formation | Humans form tribes; the first collective structures with symbolic culture | ~35% | ~55% |
-| LR09 | Village Settlement | Humans settle; the first collective structures with permanent culture | ~38% | ~52% |
-| LR10 | Chiefdoms-Agrarian | Chiefdoms form; the first collective structures with hierarchical governance | ~40% | ~50% |
-
-**What this means:** At Yellow-Ray, the Catalyst Field (LR) becomes SOCIAL. The collective structures are no longer just ecological — they are social, cultural, political. The first villages, tribes, chiefdoms emerge.
+| Level | Name | Description |
+|-------|------|-------------|
+| LR06 | Animal Groups | Animals form groups; first collective structures with social dynamics |
+| LR07 | Foraging Bands | Humans form bands; first collective structures with emotional bonds |
+| LR08 | Tribal Formation | Humans form tribes; first collective structures with symbolic culture |
+| LR09 | Village Settlement | Humans settle; first collective structures with permanent culture |
+| LR10 | Chiefdoms-Agrarian | Chiefdoms form; first collective structures with hierarchical governance |
 
 ---
 
@@ -242,94 +244,92 @@ And the 19 levels map the GROSS manifestation of this process, from the atomic r
 **Intelligent Infinity:** Individual ≈ 60%, Collective ≈ 40%
 **Flow:** 40% Autonomous / 60% Channeled — the balance point
 **Shadow:** Significant — the individual has an organized Matrix that can block flow
+**Attractor Field:** Order/Institutional — the pattern of organized structure
 
-### UL (Interior × Individual) — The Matrix at Green-Ray
+### Drives at Green-Ray
+- **Agency:** Governs itself — "I govern myself" (first institutional sovereignty)
+- **Communion:** Governs together — "We govern together" (first institutional belonging)
+- **Eros:** Transcends to formal systems — "I reach for structure" (first formalization)
+- **Agape:** Embraces the informal — "I hold our traditions" (first grounding in tradition)
 
-| Level | Name | Description | Interior% | Individual% |
-|-------|------|-------------|-----------|-------------|
-| UL11 | Rule Consciousness | Early rule/role understanding; consciousness actualizes into norms; the first institutional interiority | ~50% | ~50% |
-| UL12 | Institutional Mind | Rule/role mind, complex social cognition; consciousness actualizes into institutions | ~55% | ~55% |
-| UL13 | Rational Mind | Concrete operations, logical thinking; consciousness actualizes into reason | ~60% | ~60% |
+### UL (Matrix) — Green-Ray
 
-**What this means:** At Green-Ray, the Matrix (UL) becomes INSTITUTIONAL. The individual has rules, roles, rational thinking — the first organized interiority. The contact boundary becomes institutional — shaped by institutional conditioning.
+| Level | Name | Description |
+|-------|------|-------------|
+| UL11 | Rule Consciousness | Early rule/role understanding; consciousness actualizes into norms |
+| UL12 | Institutional Mind | Rule/role mind, complex social cognition; consciousness actualizes into institutions |
+| UL13 | Rational Mind | Concrete operations, logical thinking; consciousness actualizes into reason |
 
-### UR (Exterior × Individual) — The Infrastructure at Green-Ray
+### UR (Infrastructure) — Green-Ray
 
-| Level | Name | Description | Exterior% | Individual% |
-|-------|------|-------------|-----------|-------------|
-| UR11 | Written Technology | Writing, mathematics; the first gross structures dedicated to preserving knowledge | ~50% | ~50% |
-| UR12 | Industrial Machinery | Mechanical technology; the first gross structures dedicated to mass production | ~55% | ~55% |
-| UR13 | Advanced Industrial Tech | Electronic technology; the first gross structures dedicated to information | ~60% | ~60% |
+| Level | Name | Description |
+|-------|------|-------------|
+| UR11 | Symbolic Preservation | First structures dedicated to preserving knowledge across time |
+| UR12 | Mechanical Systems | First structures dedicated to amplifying force and production |
+| UR13 | Electronic Systems | First structures dedicated to information processing and transmission |
 
-**What this means:** At Green-Ray, the Infrastructure (UR) becomes INSTITUTIONAL. The individual has writing, mathematics, industrial technology — the first organized infrastructure. These structures channel intelligent infinity intentionally, but within institutional constraints.
+### LL (Potentiator) — Green-Ray
 
-### LL (Interior × Collective) — The Potentiator at Green-Ray
+| Level | Name | Description |
+|-------|------|-------------|
+| LL11 | Mythic-Order Fields | Institutional narratives; first shared institutional cultures |
+| LL12 | Legal Fields | Mythic-law, legal frameworks; first shared legal systems |
+| LL13 | Proto-Rational Fields | Emergence of rational thinking within mythic frameworks |
 
-| Level | Name | Description | Interior% | Collective% |
-|-------|------|-------------|-----------|-------------|
-| LL11 | Mythic-Order Fields | Institutional narratives; the first shared institutional cultures | ~50% | ~40% |
-| LL12 | Legal Fields | Mythic-law, legal frameworks; the first shared legal systems | ~55% | ~38% |
-| LL13 | Proto-Rational Fields | Emergence of rational thinking within mythic frameworks; the first shared rational cultures | ~60% | ~35% |
+### LR (Catalyst Field) — Green-Ray
 
-**What this means:** At Green-Ray, the Potentiator (LL) becomes INSTITUTIONAL. The shared patterns are no longer just cultural — they are institutional, legal, rational. The intelligent infinity is organized into institutional patterns.
-
-### LR (Exterior × Collective) — The Catalyst Field at Green-Ray
-
-| Level | Name | Description | Exterior% | Collective% |
-|-------|------|-------------|-----------|-------------|
-| LR11 | Early States | City-states; the first collective structures with formal governance | ~50% | ~40% |
-| LR12 | Empires | Multi-ethnic states; the first collective structures with imperial governance | ~55% | ~38% |
-| LR13 | Nation States | Modern states; the first collective structures with rational governance | ~60% | ~35% |
-
-**What this means:** At Green-Ray, the Catalyst Field (LR) becomes POLITICAL. The collective structures are no longer just social — they are political, imperial, national. The first states, empires, nation-states emerge.
+| Level | Name | Description |
+|-------|------|-------------|
+| LR11 | Early States | City-states; first collective structures with formal governance |
+| LR12 | Empires | Multi-ethnic states; first collective structures with imperial governance |
+| LR13 | Nation States | Modern states; first collective structures with rational governance |
 
 ---
 
 ## BLUE-RAY: Formal Systems — Convergence Deepens
 
 **Intelligent Infinity:** Individual ≈ 80%, Collective ≈ 20%
-**Flow:** 20% Autonomous / 80% Channeled — the individual channels through technology
+**Flow:** 20% Autonomous / 80% Channeled — the individual channels through formal systems
 **Shadow:** Intense — the individual has an expanded Matrix that can deeply block flow
+**Attractor Field:** Formal Systems — the pattern of abstract structure
 
-### UL (Interior × Individual) — The Matrix at Blue-Ray
+### Drives at Blue-Ray
+- **Agency:** Reasons for itself — "I reason for myself" (first formal sovereignty)
+- **Communion:** Reasons together — "We reason together" (first formal collaboration)
+- **Eros:** Transcends to meta-systems — "I reach for integration" (first meta-cognition)
+- **Agape:** Embraces the specific — "I embody my systems" (first grounded formalism)
 
-| Level | Name | Description | Interior% | Individual% |
-|-------|------|-------------|-----------|-------------|
-| UL14 | Formal Mind | Formal operations, abstract thinking; consciousness actualizes into formal systems | ~70% | ~70% |
-| UL15 | Systematic Mind | Late formal operations, meta-cognition; consciousness actualizes into systems | ~75% | ~75% |
-| UL16 | Pluralistic Mind | Pluralistic cognition, multi-perspective; consciousness actualizes into pluralism | ~80% | ~80% |
+### UL (Matrix) — Blue-Ray
 
-**What this means:** At Blue-Ray, the Matrix (UL) becomes FORMAL. The individual has abstract thinking, systematic cognition, pluralistic awareness — the first truly expanded interiority.
+| Level | Name | Description |
+|-------|------|-------------|
+| UL14 | Formal Mind | Formal operations, abstract thinking; consciousness actualizes into formal systems |
+| UL15 | Systematic Mind | Late formal operations, meta-cognition; consciousness actualizes into systems |
+| UL16 | Pluralistic Mind | Pluralistic cognition, multi-perspective; consciousness actualizes into pluralism |
 
-### UR (Exterior × Individual) — The Infrastructure at Blue-Ray
+### UR (Infrastructure) — Blue-Ray
 
-| Level | Name | Description | Exterior% | Individual% |
-|-------|------|-------------|-----------|-------------|
-| UR14 | Technological Augmentation | Cybernetic enhancement; the first gross structures that augment consciousness | ~70% | ~70% |
-| UR15 | Global Brain Networks | Internet, AI; the first gross structures that connect all minds | ~75% | ~75% |
-| UR16 | Planetary Technology | Planetary-scale infrastructure; the first gross structures that span the planet | ~80% | ~80% |
+| Level | Name | Description |
+|-------|------|-------------|
+| UR14 | Augmentation Systems | First structures that extend consciousness beyond biological limits |
+| UR15 | Network Systems | First structures that connect distributed consciousness across distance |
+| UR16 | Planetary-Scale Systems | First structures that span an entire planetary system |
 
-**What this means:** At Blue-Ray, the Infrastructure (UR) becomes GLOBAL. The individual has technology augmentation, global networks, planetary infrastructure — the first truly expanded infrastructure.
+### LL (Potentiator) — Blue-Ray
 
-### LL (Interior × Collective) — The Potentiator at Blue-Ray
+| Level | Name | Description |
+|-------|------|-------------|
+| LL14 | Rational Fields | Rational culture, scientific worldview; first shared rational systems |
+| LL15 | Systematic Fields | Systematic reason, institutional rationality; first shared systematic cultures |
+| LL16 | Pluralistic-Integrative Fields | Multi-perspective culture; first shared pluralistic cultures |
 
-| Level | Name | Description | Interior% | Collective% |
-|-------|------|-------------|-----------|-------------|
-| LL14 | Rational Fields | Rational culture, scientific worldview; the first shared rational systems | ~70% | ~20% |
-| LL15 | Late-Rational Fields | Systematic reason, institutional rationality; the first shared systematic cultures | ~75% | ~18% |
-| LL16 | Pluralistic-Integrative Fields | Multi-perspective culture; the first shared pluralistic cultures | ~80% | ~15% |
+### LR (Catalyst Field) — Blue-Ray
 
-**What this means:** At Blue-Ray, the Potentiator (LL) becomes GLOBAL. The shared patterns are no longer just institutional — they are global, systematic, pluralistic. The intelligent infinity is channeled through global systems.
-
-### LR (Exterior × Collective) — The Catalyst Field at Blue-Ray
-
-| Level | Name | Description | Exterior% | Collective% |
-|-------|------|-------------|-----------|-------------|
-| LR14 | Global Industrial | Multinational corporations; the first collective structures with global reach | ~70% | ~20% |
-| LR15 | Information Society | Knowledge economy; the first collective structures based on information | ~75% | ~18% |
-| LR16 | Network Society | Platform economy; the first collective structures based on networks | ~80% | ~15% |
-
-**What this means:** At Blue-Ray, the Catalyst Field (LR) becomes GLOBAL. The collective structures are no longer just political — they are global, informational, networked. The first global systems emerge.
+| Level | Name | Description |
+|-------|------|-------------|
+| LR14 | Global Systems | First collective structures with global reach |
+| LR15 | Information Systems | First collective structures based on information processing |
+| LR16 | Network Systems | First collective structures based on distributed networks |
 
 ---
 
@@ -338,89 +338,89 @@ And the 19 levels map the GROSS manifestation of this process, from the atomic r
 **Intelligent Infinity:** Individual ≈ 92%, Collective ≈ 8%
 **Flow:** 8% Autonomous / 92% Channeled — the individual channels from the Potentiator
 **Shadow:** Overwhelming — the individual has an integral Matrix that can block the final convergence
+**Attractor Field:** Integration — the pattern of coherent wholeness
 
-### UL (Interior × Individual) — The Matrix at Indigo-Ray
+### Drives at Indigo-Ray
+- **Agency:** Integrates everything — "I integrate everything" (first integral sovereignty)
+- **Communion:** Integrates together — "We integrate together" (first integral connection)
+- **Eros:** Transcends to convergence — "I reach for totality" (first convergence impulse)
+- **Agape:** Embraces the parts — "I hold each piece" (first integral compassion)
 
-| Level | Name | Description | Interior% | Individual% |
-|-------|------|-------------|-----------|-------------|
-| UL17 | Vision-Logic | Integral thinking, systems of systems; consciousness actualizes into vision-logic | ~90% | ~90% |
-| UL18 | Meta-Systemic Awareness | Cross-paradigmatic awareness; consciousness actualizes into meta-systemic awareness | ~92% | ~92% |
+### UL (Matrix) — Indigo-Ray
 
-**What this means:** At Indigo-Ray, the Matrix (UL) becomes INTEGRAL. The individual has vision-logic, meta-systemic awareness — the first truly integral interiority.
+| Level | Name | Description |
+|-------|------|-------------|
+| UL17 | Vision-Logic | Integral thinking, systems of systems; consciousness actualizes into vision-logic |
+| UL18 | Meta-Systemic Awareness | Cross-paradigmatic awareness; consciousness actualizes into meta-systemic awareness |
 
-### UR (Exterior × Individual) — The Infrastructure at Indigo-Ray
+### UR (Infrastructure) — Indigo-Ray
 
-| Level | Name | Description | Exterior% | Individual% |
-|-------|------|-------------|-----------|-------------|
-| UR17 | Human-AI Symbiosis | Merged human-AI intelligence; the first gross structures that unify biological and artificial consciousness | ~90% | ~90% |
-| UR18 | Advanced Planetary Tech | Dyson spheres, megastructures; the first gross structures that harness planetary energy | ~92% | ~92% |
+| Level | Name | Description |
+|-------|------|-------------|
+| UR17 | Hybrid Intelligence | First structures that unify biological and artificial consciousness |
+| UR18 | Planetary Infrastructure | First structures that harness planetary-scale energy and information |
 
-**What this means:** At Indigo-Ray, the Infrastructure (UR) becomes PLANETARY. The individual has human-AI symbiosis, advanced planetary technology — the first truly integral infrastructure.
+### LL (Potentiator) — Indigo-Ray
 
-### LL (Interior × Collective) — The Potentiator at Indigo-Ray
+| Level | Name | Description |
+|-------|------|-------------|
+| LL17 | Holistic Fields | Holistic culture, systems thinking; first shared holistic cultures |
+| LL18 | Integrative-Holistic Fields | Integration of all perspectives; first shared truly integral cultures |
 
-| Level | Name | Description | Interior% | Collective% |
-|-------|------|-------------|-----------|-------------|
-| LL17 | Holistic Fields | Holistic culture, systems thinking; the first shared holistic cultures | ~90% | ~8% |
-| LL18 | Integrative-Holistic Fields | Integration of all perspectives; the first shared truly integral cultures | ~92% | ~7% |
+### LR (Catalyst Field) — Indigo-Ray
 
-**What this means:** At Indigo-Ray, the Potentiator (LL) becomes INTEGRAL. The shared patterns are no longer just global — they are holistic, integrative. The intelligent infinity is almost fully converged.
-
-### LR (Exterior × Collective) — The Catalyst Field at Indigo-Ray
-
-| Level | Name | Description | Exterior% | Collective% |
-|-------|------|-------------|-----------|-------------|
-| LR17 | AI Civilization | AI-integrated society; the first collective structures with AI participation | ~90% | ~8% |
-| LR18 | Planetary Governance | Global governance; the first collective structures with planetary coordination | ~92% | ~7% |
-
-**What this means:** At Indigo-Ray, the Catalyst Field (LR) becomes PLANETARY. The collective structures are no longer just global — they are planetary, AI-integrated. The first planetary governance emerges.
+| Level | Name | Description |
+|-------|------|-------------|
+| LR17 | Integrated Civilization | First collective structures with artificial intelligence participation |
+| LR18 | Planetary Governance | First collective structures with planetary-scale coordination |
 
 ---
 
-## VIOLET-RAY: Full Convergence — Individual Encompasses the Universe
+## VIOLET-RAY: Full Convergence — Integrative Transcendence
 
 **Intelligent Infinity:** Individual ≈ 100%, Collective ≈ 0%
-**Flow:** 100% Channeled (dissolved) — the distinction between flow directions vanishes
-**Shadow:** Dissolved — there is no separate individual to block the flow
+**Flow:** 100% Channeled — the distinction between flow directions transcends
+**Shadow:** Transcended — the holon encompasses everything while retaining individuality
+**Attractor Field:** Convergence — the pattern of total encompassing
 
-### UL (Interior × Individual) — The Matrix at Violet-Ray
+### Drives at Violet-Ray
+- **Agency:** Cosmic sovereignty — "I encompass everything" (the individual IS the totality)
+- **Communion:** Cosmic connection — "I am everything" (the individual IS the collective)
+- **Eros:** Transcends AND INCLUDES — "I am more than the cosmos" (integrative transcendence)
+- **Agape:** Embraces AND TRANSCENDS — "I hold the universe and more" (infinite embrace)
 
-| Level | Name | Description | Interior% | Individual% |
-|-------|------|-------------|-----------|-------------|
-| UL19 | Planetary Consciousness | The individual encompasses the entire universe; consciousness IS intelligent infinity; the zero-point energy field is the ground of being | ~100% | ~100% |
+**KEY CORRECTION:** At Violet-Ray, the holon does NOT dissolve. It TRANSCENDS AND INCLUDES — becoming MORE, encompassing everything while retaining individuality. The holon becomes the sub-octave of the next scale level.
 
-**What this means:** At Violet-Ray, the Matrix (UL) IS intelligent infinity. The individual encompasses the entire universe. There is no separate individual — the individual IS the universe.
+### UL (Matrix) — Violet-Ray
 
-### UR (Exterior × Individual) — The Infrastructure at Violet-Ray
+| Level | Name | Description |
+|-------|------|-------------|
+| UL19 | Universal Consciousness | The individual encompasses the entire universe; consciousness IS intelligent infinity; the individual retains its identity while containing everything |
 
-| Level | Name | Description | Exterior% | Individual% |
-|-------|------|-------------|-----------|-------------|
-| UR19 | Planetary Intelligence | The individual IS the planetary intelligence; the gross manifestation IS the universe; the body, brain, technology, AI, and planetary systems ARE the universe | ~100% | ~100% |
+### UR (Infrastructure) — Violet-Ray
 
-**What this means:** At Violet-Ray, the Infrastructure (UR) IS the universe. The individual does not USE these structures to channel intelligent infinity — the individual IS these structures.
+| Level | Name | Description |
+|-------|------|-------------|
+| UR19 | Universal Infrastructure | The individual IS the universal infrastructure; the body, brain, technology ARE the universe; the individual retains its form while being everything |
 
-### LL (Interior × Collective) — The Potentiator at Violet-Ray
+### LL (Potentiator) — Violet-Ray
 
-| Level | Name | Description | Interior% | Collective% |
-|-------|------|-------------|-----------|-------------|
-| LL19 | Planetary Fields | The collective has been fully actualized; there is no potentiated energy left in the collective; the individual IS the collective | ~100% | ~0% |
+| Level | Name | Description |
+|-------|------|-------------|
+| LL19 | Universal Fields | The collective has been fully actualized INTO the individual; the individual IS the collective; no separate collective remains, but the individual retains its identity |
 
-**What this means:** At Violet-Ray, the Potentiator (LL) IS the individual. There is no separate collective. The intelligent infinity is FULLY CONVERGED into the individual's consciousness matrix.
+### LR (Catalyst Field) — Violet-Ray
 
-### LR (Exterior × Collective) — The Catalyst Field at Violet-Ray
-
-| Level | Name | Description | Exterior% | Collective% |
-|-------|------|-------------|-----------|-------------|
-| LR19 | Planetary Coordination | The collective has been fully integrated; there is no separate collective; the individual IS the coordination | ~100% | ~0% |
-
-**What this means:** At Violet-Ray, the Catalyst Field (LR) IS the individual. There is no separate collective system. The individual IS the coordination.
+| Level | Name | Description |
+|-------|------|-------------|
+| LR19 | Universal Coordination | The individual IS the universal coordination; all systems are the individual's systems; the individual retains its agency while being everything |
 
 ---
 
 ## The Complete Scale Table
 
 | Ray | Level | UL (Matrix) | UR (Infrastructure) | LL (Potentiator) | LR (Catalyst Field) | Flow |
-|-----|-------|-------------|--------------------|-----------------|--------------------|----|
+|-----|-------|-------------|--------------------|--------------------|--------------------|------|
 | Red | 01 | Bare Awareness | Sub-Atomic Structure | Universal Field | Cosmic Substrate | 99% Auto |
 | Red | 02 | Elementary Interiority | Atomic Structure | Elemental Archetypes | Planetary Integration | 99% Auto |
 | Orange | 03 | Reactive Awareness | Molecular Complexity | Chemical Fields | Biospheric Emergence | 85% Auto |
@@ -431,15 +431,15 @@ And the 19 levels map the GROSS manifestation of this process, from the atomic r
 | Yellow | 08 | Complex Interiority | Neocortical Emergence | Archaic Fields | Tribal Formation | 60/40 |
 | Yellow | 09 | Symbolic Mind | Complex Neocortex | Magical Fields | Village Settlement | 60/40 |
 | Yellow | 10 | Conceptual Mind | Symbolic Processing | Mythic Fields | Chiefdoms-Agrarian | 60/40 |
-| Green | 11 | Rule Consciousness | Written Technology | Mythic-Order Fields | Early States | 40/60 |
-| Green | 12 | Institutional Mind | Industrial Machinery | Legal Fields | Empires | 40/60 |
-| Green | 13 | Rational Mind | Advanced Industrial Tech | Proto-Rational Fields | Nation States | 40/60 |
-| Blue | 14 | Formal Mind | Technological Augmentation | Rational Fields | Global Industrial | 20/80 |
-| Blue | 15 | Systematic Mind | Global Brain Networks | Late-Rational Fields | Information Society | 20/80 |
-| Blue | 16 | Pluralistic Mind | Planetary Technology | Pluralistic-Integrative Fields | Network Society | 20/80 |
-| Indigo | 17 | Vision-Logic | Human-AI Symbiosis | Holistic Fields | AI Civilization | 8/92 |
-| Indigo | 18 | Meta-Systemic Awareness | Advanced Planetary Tech | Integrative-Holistic Fields | Planetary Governance | 8/92 |
-| Violet | 19 | Planetary Consciousness | Planetary Intelligence | Planetary Fields | Planetary Coordination | 100% (dissolved) |
+| Green | 11 | Rule Consciousness | Symbolic Preservation | Mythic-Order Fields | Early States | 40/60 |
+| Green | 12 | Institutional Mind | Mechanical Systems | Legal Fields | Empires | 40/60 |
+| Green | 13 | Rational Mind | Electronic Systems | Proto-Rational Fields | Nation States | 40/60 |
+| Blue | 14 | Formal Mind | Augmentation Systems | Rational Fields | Global Systems | 20/80 |
+| Blue | 15 | Systematic Mind | Network Systems | Systematic Fields | Information Systems | 20/80 |
+| Blue | 16 | Pluralistic Mind | Planetary-Scale Systems | Pluralistic-Integrative Fields | Network Systems | 20/80 |
+| Indigo | 17 | Vision-Logic | Hybrid Intelligence | Holistic Fields | Integrated Civilization | 8/92 |
+| Indigo | 18 | Meta-Systemic Awareness | Planetary Infrastructure | Integrative-Holistic Fields | Planetary Governance | 8/92 |
+| Violet | 19 | Universal Consciousness | Universal Infrastructure | Universal Fields | Universal Coordination | Transcended |
 
 ---
 
@@ -457,27 +457,7 @@ And the 19 levels map the GROSS manifestation of this process, from the atomic r
 | India | UL13 | UR13 | LL13 | LR13 | H.UL13.UR13.LL13.LR13.india |
 | Ken Wilber | UL16 | UR16 | LL16 | LR16 | H.UL16.UR16.LL16.LR16.ken-wilber |
 | Aurobindo | UL17 | UR17 | LL17 | LR17 | H.UL17.UR17.LL17.LR17.aurobindo |
-| Pure Consciousness | UL19 | UR19 | LL19 | LR19 | H.UL19.UR19.LL19.LR19.pure-consciousness |
-
----
-
-## The Scaling Curves
-
-```
-UL (Matrix):           ▁▂▃▄▅▆▇█  (0% → 100%)  — monotonically increasing
-UR (Infrastructure):   ▁▂▃▄▅▆▇█  (0% → 100%)  — monotonically increasing
-LL (Potentiator):      ▁▃▅▇▇▅▃▁  (0% → peak → 0%)  — bell curve
-LR (Catalyst Field):   ▁▃▅▇▇▅▃▁  (0% → peak → 0%)  — bell curve
-
-Flow Direction:
-  Red:     ▏ 99% Autonomous / 1% Channeled
-  Orange:  ▎ 85% Autonomous / 15% Channeled
-  Yellow:  ▌ 60% Autonomous / 40% Channeled
-  Green:   ▋ 40% Autonomous / 60% Channeled
-  Blue:    ▊ 20% Autonomous / 80% Channeled
-  Indigo:  ▉ 8% Autonomous / 92% Channeled
-  Violet:  █ 0% Autonomous / 100% Channeled (dissolved)
-```
+| Universal Consciousness | UL19 | UR19 | LL19 | LR19 | H.UL19.UR19.LL19.LR19.universal-consciousness |
 
 ---
 
@@ -485,7 +465,7 @@ Flow Direction:
 
 The 4 axes are ORTHOGONAL — any combination is possible. The vibrational spectrum gives the EXPECTED correlation, but is not a hard constraint.
 
-Developmental stage and types are SEPARATE from the scale — to be finalized after scale architecture.
+Developmental stage and types are SEPARATE from the scale — defined in the Universal Evolutionary Protocol document.
 
 ---
 
