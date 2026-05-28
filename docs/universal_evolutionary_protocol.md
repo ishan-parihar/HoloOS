@@ -456,7 +456,127 @@ Where:
 
 ---
 
-## 13. Summary of Corrections
+## 13. Intra-Holonic Structural Integrity Dynamics
+
+### 13.1 The Core Principle
+
+The 4 drives (Agency, Communion, Eros, Agape) are the mechanism of evolution. When all drives are harmonious, the evolutionary protocol unfolds naturally at the ideal rate of change. When drives are pathologized, the holon's structural integrity decomposes through disintegrative negative feedback loops or stagnation.
+
+### 13.2 The Healthy State: Harmonious Drives
+
+When all 4 drives are healthy:
+- **Agency** provides sovereignty — the holon can distinguish itself
+- **Communion** provides connection — the holon can join with others
+- **Eros** provides ascent — the holon can reach toward the next stage
+- **Agape** provides descent — the holon can embrace what's below
+
+The evolutionary protocol unfolds at the **ideal rate of change** based on the complexity of the holon. The holon processes catalyst into experience cleanly, and the contact boundary is properly calibrated.
+
+### 13.3 The 4x4 Shadow Matrix
+
+The shadow matrix emerges from the 4 drives × 4 shadow quadrants:
+
+| Drive | Dark-Addiction | Dark-Allergy | Golden-Addiction | Golden-Allergy |
+|-------|---------------|--------------|------------------|----------------|
+| **Agency** | Domination; rigid autonomy | Cannot access sovereignty | Hyper-individualism | Terror of standing alone |
+| **Communion** | Fusion; herd-mind | Isolation | Premature merging | Terror of joining |
+| **Eros** | Compulsive growth; Phobos | Refuses to grow | Spiritual bypassing | Jonah Complex |
+| **Agape** | Regression; Thanatos | Cannot return | Smothering | Refuses to embody |
+
+Each pathological expression decomposes the holon's structural integrity in a specific way.
+
+### 13.4 The Disintegrative Negative Feedback Loop
+
+When drives are pathologized, the holon enters a disintegrative negative feedback loop:
+
+1. **Drive Pathology:** One or more drives become pathologized (addiction or allergy)
+2. **Contact Boundary Distortion:** The pathological drive distorts the contact boundary
+3. **Pathological Catalyst Ingestion:** The distorted boundary ingests pathological catalyst
+4. **Skewed Experience Generation:** The pathological catalyst generates skewed experience
+5. **Drive Reinforcement:** The skewed experience reinforces the drive pathology
+6. **Shadow Deepening:** The reinforced drive pathology deepens the shadow
+7. **Structural Integrity Loss:** The holon's structural integrity degrades
+8. **Return to Step 1:** The cycle repeats, accelerating decomposition
+
+### 13.5 The Stagnation Path
+
+When drives are pathologized in the allergy direction, the holon enters a stagnation path:
+
+1. **Drive Pathology:** One or more drives become pathologized (allergy)
+2. **Contact Boundary Blockage:** The pathological drive blocks the contact boundary
+3. **Catalyst Starvation:** The blocked boundary cannot ingest catalyst
+4. **Experience Starvation:** Without catalyst, no experience is generated
+5. **Evolution Stop:** Without experience, no evolution occurs
+6. **Structural Integrity Degradation:** The holon's structural integrity degrades from lack of use
+7. **Regression:** The holon regresses to a lower stage
+
+### 13.6 The Healing Dynamics
+
+The healing requires 4 operations:
+
+| Operation | What It Does | When It's Needed |
+|-----------|--------------|------------------|
+| **Balance** | Brings over-expressed drives back toward centre | When one drive dominates |
+| **Strengthen** | Develops under-expressed drives | When a drive is weak or absent |
+| **Heal** | Integrates pathological drive expression in dark domain | When a drive is distorted at submergent level |
+| **Evolve** | Dissolves pathological drive expression in golden domain | When a drive is blocked at emergent level |
+
+### 13.7 The Two Transformation Vectors
+
+**Heal/Evolve (Bottom-Up):**
+- Agape descends to the submergent unconscious
+- Agency examines the dark shadows sovereignly
+- The dark knots are untied through metabolizing unfinished business
+- The Matrix becomes more expansive
+
+**Evolve/Heal (Top-Down):**
+- Eros reaches toward the Potentiator
+- Communion joins with the emergent patterns
+- The golden shadow is integrated
+- The Matrix expands to encompass higher holons
+
+**Key:** Both vectors must operate simultaneously. Heal/Evolve alone produces a "clean but stuck" state. Evolve/Heal alone produces spiritual bypassing. Both together produce genuine evolution.
+
+### 13.8 The General-Holonic Application
+
+This dynamics applies to ALL holons at ALL scales:
+
+**At the Atomic Scale (S10):**
+- Agency: sovereignty over electron configuration
+- Communion: ability to bond with other atoms
+- Eros: reaching toward higher energy states
+- Agape: embracing lower energy states
+- Dark-Addiction: clinging to stability (fear of ionization)
+- Dark-Allergy: rejecting bonding (isolation)
+
+**At the Cellular Scale (S08):**
+- Agency: sovereignty over membrane
+- Communion: communication with other cells
+- Eros: differentiation and specialization
+- Agape: returning to undifferentiated state
+- Dark-Addiction: clinging to differentiated state (cancer)
+- Dark-Allergy: rejecting apoptosis (tumor)
+
+**At the Population Scale (S06):**
+- Agency: sovereignty over cultural identity
+- Communion: joining with other populations
+- Eros: evolving toward higher complexity
+- Agape: embracing simpler forms
+- Dark-Addiction: clinging to cultural identity (isolationism)
+- Dark-Allergy: rejecting assimilation (fragmentation)
+
+### 13.9 The Ideal Rate of Change
+
+When all 4 drives are harmonious, the holon evolves at the **ideal rate of change** determined by its complexity:
+- **Simple holons** (atoms, molecules) evolve slowly — their drives are balanced by physical laws
+- **Complex holons** (organisms, civilizations) evolve faster — their drives are balanced by consciousness
+- The rate is proportional to the holon's capacity to process catalyst into experience
+
+The attractor fields are always existent in the backdrop. The holon evolves by resonating with these patterns and organizing itself more intelligently. The drives are the mechanism of resonance.
+
+---
+
+## 14. Summary of Corrections
 
 1. **Drives are the mechanism** — Agency, Communion, Eros, Agape process catalyst into experience
 2. **Attractor fields are backdrop patterns** — always existent, not pulling forces
@@ -466,3 +586,5 @@ Where:
 6. **The contact boundary dynamics** — confluence, isolation, retroflection, projection
 7. **The catalyst-experience transmutation** — drives process catalyst into experience through the contact boundary
 8. **The transformation vectors** — heal/evolve (Agape + Agency) and evolve/heal (Eros + Communion)
+9. **The disintegrative dynamics** — negative feedback loops and stagnation paths
+10. **The ideal rate of change** — determined by holon complexity when drives are harmonious
