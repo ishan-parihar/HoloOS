@@ -1,54 +1,79 @@
 # The Universal Evolutionary Protocol
-## The Primary Hypothesis for HoloOS
+## The Primary Hypothesis for HoloOS (Corrected)
 
 **Date:** 2026-05-28
-**Status:** Primary Hypothesis — for final review
+**Status:** Primary Hypothesis — corrected based on foundational documents
 
 ---
 
-## 1. The Core Insight
+## 1. The Core Principle
 
-The 19 scales are NOT just organizational levels — they are **sub-octaves of each other**. Each scale level is the result of the 8-step protocol applied to the previous scale level.
+The 19 scales are **sub-octaves of each other**. Each scale level is the result of the 8-step protocol applied to the previous scale level through **integrative transcendence** — not dissolution.
 
 **The Sub-Octave Chain:**
 ```
-S11 (Sub-Atomic) → evolves through 8 steps → S10 (Atomic) emerges
-S10 (Atomic) → evolves through 8 steps → S09 (Molecular) emerges
-S09 (Molecular) → evolves through 8 steps → S08 (Cellular) emerges
-S08 (Cellular) → evolves through 8 steps → S07 (Organismal) emerges
-S07 (Organismal) → evolves through 8 steps → S06 (Population) emerges
-S06 (Population) → evolves through 8 steps → S05 (Biospheric) emerges
-S05 (Biospheric) → evolves through 8 steps → S04 (Planetary) emerges
-S04 (Planetary) → evolves through 8 steps → S03 (Stellar) emerges
-S03 (Stellar) → evolves through 8 steps → S02 (Galactic) emerges
-S02 (Galactic) → evolves through 8 steps → S01 (Cosmic) emerges
+S12 (Pre-Sub-Atomic) → integrates and transcends → S11 (Sub-Atomic) emerges
+S11 (Sub-Atomic) → integrates and transcends → S10 (Atomic) emerges
+S10 (Atomic) → integrates and transcends → S09 (Molecular) emerges
+S09 (Molecular) → integrates and transcends → S08 (Cellular) emerges
+S08 (Cellular) → integrates and transcends → S07 (Organismal) emerges
+S07 (Organismal) → integrates and transcends → S06 (Population) emerges
+S06 (Population) → integrates and transcends → S05 (Biospheric) emerges
+S05 (Biospheric) → integrates and transcends → S04 (Planetary) emerges
+S04 (Planetary) → integrates and transcends → S03 (Stellar) emerges
+S03 (Stellar) → integrates and transcends → S02 (Galactic) emerges
+S02 (Galactic) → integrates and transcends → S01 (Cosmic) emerges
+S01 (Cosmic) → integrates and transcends → S00 (Trans-Cosmic) emerges
 ```
 
-The 8-step protocol is NOT separate from the scale — it OPERATES WITHIN each scale, driving the evolution from that scale to the next.
+At Step 8 (Return), the holon does NOT dissolve. It **transcends and includes** — becoming MORE, encompassing everything while retaining individuality. The holon becomes the sub-octave of the next scale level.
 
 ---
 
-## 2. The Mechanism: Drives and Shadow Dynamics
+## 2. The 4 Drives: The Mechanism of Evolution
 
-The 8-step protocol operates on the **primary dynamics of drives and shadow-dynamics** from the lesser-cycle intra-holonic architecture (the Architecture of Consciousness).
+The 4 drives are the **primary mechanism** by which catalyst is processed into experience. They operate on the contact boundary between UL (Matrix) and LL (Potentiator).
 
-### The Intra-Holonic Cycle
+### The 4 Drives
 
-At each scale level, the holon has:
-- **UL (Matrix):** The conscious, unfed mind — the operating system
-- **UR (Infrastructure):** The body, brain, technology — the physical manifestation
-- **LL (Potentiator):** The emergent unconscious — the reservoir of infinite potential
-- **LR (Catalyst Field):** The external environment — the source of catalyst
+| Drive | Direction | Healthy Expression | Pathology |
+|-------|-----------|-------------------|-----------|
+| **Agency** | Self-preservation; sovereignty; autonomy | Boundaries, sovereignty, solitude | Domination, alienation, hyper-individualism |
+| **Communion** | Joining; connection; belonging | Community, partnership, mutual support | Codependency, herd-mind, loss of self |
+| **Eros** | Ascending; growth; transcendence | Aspiration, creativity, evolution | Escapism, narcissistic spirituality, fear of embodiment |
+| **Agape** | Descending; embracing; immanence | Embodied compassion, holding, incarnation | Regression, smothering, self-sacrifice |
 
-The holon processes catalyst through the cycle:
-```
-LR → UR → UL → UR → LR → LL → UL
-(Catalyst → Infrastructure → Matrix → Infrastructure → Catalyst Field → Potentiator → Matrix)
-```
+### The 2 Drive-Pairs
 
-### The Shadow Dynamics
+**Horizontal Axis (Agency ↔ Communion):**
+- Operates ACROSS holons at a given stage — between self and environment
+- Agency individuates (Catalyst is processed through sovereign will)
+- Communion joins (Experience is shared, relational, co-created)
 
-The 4 shadow quadrants block the flow of intelligent infinity:
+**Vertical Axis (Eros ↔ Agape):**
+- Operates WITHIN the holon, between stages
+- Eros reaches from Matrix toward Potentiator (ascending to next stage)
+- Agape reaches from Potentiator back to Matrix (descending to embrace)
+
+### Drives × Stages
+
+| Stage | Healthy Drive Expression | Common Pathology |
+|-------|-------------------------|------------------|
+| Red | Survival agency; biological communion | Survival terror; failure of bonding |
+| Orange | Growth agency; expanding communion | Compulsive growth; fusion with complexity |
+| Yellow | Cognitive agency; symbolic communion | Intellectual pride; herd-mind |
+| Green | Institutional agency; ordered communion | Rigid agency-suppression; us-vs-them |
+| Blue | Formal agency; systematic communion | Workaholism; treating others as means |
+| Indigo | Integral agency; holistic communion | Integral elitism; subtle agency-pride |
+| Violet | Cosmic agency; cosmic communion | Cosmic dissolution fear; loss of individuality |
+
+---
+
+## 3. The Shadow Dynamics: 4 Quadrants × 4 Drives
+
+Every drive can be pathological in BOTH the submergent (dark) and emergent (golden) domains.
+
+### The 4 Shadow Quadrants
 
 | Quadrant | Domain | What It Does |
 |----------|--------|--------------|
@@ -57,379 +82,363 @@ The 4 shadow quadrants block the flow of intelligent infinity:
 | **Golden-Addiction** | Emergent | Fixation on a higher stage — spiritual bypassing |
 | **Golden-Allergy** | Emergent | Aversion to a higher stage — fear of transcendence |
 
-### The Drives
+### Drives × Shadow Quadrants
 
-The drives operate on the contact boundary between UL (Matrix) and LL (Potentiator):
-- **Confluence:** Boundary collapse — self-other separation dissolves
-- **Isolation:** Boundary rigidity — blocks all external input
-- **Retroflection:** Boundary turns inward — self-harm as retroflected rage
-- **Projection:** Boundary expels contents — disowns submergent knots
+| Drive | Dark-Addiction | Dark-Allergy | Golden-Addiction | Golden-Allergy |
+|-------|---------------|--------------|------------------|----------------|
+| **Agency** | Domination; rigid autonomy at lower stage | Cannot access sovereignty; codependent | Hyper-individualism at emergent edge | Terror of standing alone at next stage |
+| **Communion** | Fusion; herd-mind at lower stage | Isolation; cannot connect | Premature merging with emergent ("we are all one" as bypassing) | Terror of joining at next stage |
+| **Eros** | Compulsive growth; Phobos (fear of stillness) | Refuses to grow; developmental arrest | Addicted to transcendence; spiritual bypassing | Jonah Complex; terror of ascending |
+| **Agape** | Regression disguised as "embrace"; Thanatos | Cannot return to lower stages; spiritual elitism | Smothering emergent with premature inclusion | Refuses to descend and embody |
 
-### The Transformation Vectors
+### The Contact Boundary Distortions
 
-Two vectors drive the evolution:
-- **Heal/Evolve (Bottom-Up):** Clear submergent knots first, then evolve
-- **Evolve/Heal (Top-Down):** Channel intelligent infinity, which dissolves knots automatically
+| Distortion | Mechanism | Drive Involved |
+|------------|-----------|----------------|
+| **Confluence** | Boundary collapse — self-other separation dissolves | Communion dark-addiction |
+| **Isolation** | Boundary rigidity — blocks all external input | Agency dark-addiction |
+| **Retroflection** | Boundary turns inward — self-harm | Agency dark-addiction + Communion dark-allergy |
+| **Projection** | Boundary expels contents — disowns submergent knots | Agency dark-addiction + Eros dark-allergy |
 
 ---
 
-## 3. The 8-Step Protocol at Each Scale
+## 4. The Catalyst-Experience Transmutation Cycle
 
-The 8-step protocol operates at EACH scale level, using the drives and shadow dynamics as the mechanism.
+The drives operate on the contact boundary to process catalyst into experience.
+
+### The Cycle
+
+1. **Catalyst enters** from LR (Catalyst Field) through UR (Infrastructure)
+2. **The contact boundary** (between UL and LL) selectively ingests the catalyst
+3. **The 4 drives process the catalyst:**
+   - Agency individuates — "What is this to ME?"
+   - Communion joins — "What is this to US?"
+   - Eros ascends — "What does this CALL me to become?"
+   - Agape descends — "What does this ASK me to embrace?"
+4. **Shadow dynamics can block the processing:**
+   - Dark-addiction: Clinging to how the catalyst was processed before
+   - Dark-allergy: Avoiding how the catalyst needs to be processed
+   - Golden-addiction: Bypassing the catalyst with premature transcendence
+   - Golden-allergy: Refusing the catalyst that would trigger growth
+5. **Experience is generated** — a permanent modification of the Matrix (UL)
+6. **The contact boundary is altered** — the membrane's permeability changes
+7. **The altered boundary changes what future catalyst is ingested**
+
+### The Vector Physics of Consciousness
+
+When catalyst is fully processed into experience, it **deviates the evolutionary trajectory** of the consciousness. The modified Matrix changes the contact boundary, which changes what catalyst is ingested, which changes what experience is generated — creating a feedback loop of evolution.
+
+---
+
+## 5. The Attractor Fields: Backdrop Patterns
+
+The attractor fields are **always existent** in the backdrop of existence. They are not something that "pulls" the holon — they are the PATTERNS that the holon follows as it evolves through intelligent organization/complexification toward coherence, harmony, wholeness, and complexity.
+
+### The Attractor Fields at Each Step
+
+| Step | Ray | Attractor Field | What It Represents |
+|------|-----|-----------------|-------------------|
+| 1 | Red | Survival/Foundation | The pattern of basic existence |
+| 2 | Orange | Growth/Expansion | The pattern of increasing complexity |
+| 3 | Yellow | Cognition/Symbolic | The pattern of interior richness |
+| 4 | Green | Order/Institutional | The pattern of organized structure |
+| 5 | Blue | Formal Systems | The pattern of abstract structure |
+| 6 | Indigo | Integration | The pattern of coherent wholeness |
+| 7 | Violet | Convergence | The pattern of total encompassing |
+| 8 | Return | Source | The pattern of the absolute |
+
+### How the Holon Resonates with Attractor Fields
+
+The holon evolves by **resonating** with the attractor fields and organizing itself more intelligently. The drives are the mechanism by which the holon resonates:
+
+- **Agency** individuates — the holon distinguishes itself from the pattern
+- **Communion** joins — the holon connects with the pattern
+- **Eros** ascends — the holon reaches toward the pattern
+- **Agape** descends — the holon embraces the pattern
+
+The shadow dynamics are the pathologies that block the holon from resonating with the attractor fields.
+
+---
+
+## 6. The 8-Step Protocol at Each Scale
+
+At each scale level, the holon evolves through 8 steps using the drives and shadow dynamics.
 
 ### Step 1: Bare Emergence (Red-Ray)
 
-**What happens:** The holon first manifests at this scale. The Matrix (UL) is almost empty. The Potentiator (LL) is universal but empty. The infrastructure (UR) is minimal. The catalyst field (LR) is cosmic.
+**Drives:**
+- Agency establishes sovereignty — "I exist"
+- Communion establishes connection — "I am part of something"
+- Eros reaches upward — "I can become more"
+- Agape embraces downward — "I accept what I am"
 
-**Drives:** The dominant drive is SURVIVAL — the holon must establish its existence at this scale.
+**Shadow:** Dark-addiction to survival — clinging to the foundation, fear of annihilation
 
-**Shadow:** Dark-addiction to survival — clinging to the foundation, fear of annihilation.
-
-**Catalyst:** Basic survival challenges — the raw material for existence.
-
-**Example at S11 (Sub-Atomic):** A quark first manifests — bare emergence of sub-atomic structure.
+**Catalyst:** Basic survival challenges — the raw material for existence
 
 ### Step 2: Growth (Orange-Ray)
 
-**What happens:** The holon begins to grow and expand. The Matrix (UL) develops reactive awareness. The Potentiator (LL) begins to localize. The infrastructure (UR) develops complexity. The catalyst field (LR) becomes ecological.
+**Drives:**
+- Agency asserts autonomy — "I can grow on my own"
+- Communion joins with others — "We grow together"
+- Eros ascends toward complexity — "I reach for more"
+- Agape embraces the simple — "I hold what I have"
 
-**Drives:** The dominant drive is GROWTH — the holon must expand and complexify.
+**Shadow:** Dark-addiction to growth — attachment to complexity, fear of stagnation
 
-**Shadow:** Dark-addiction to growth — attachment to complexity, fear of stagnation.
-
-**Catalyst:** Growth opportunities — the raw material for expansion.
-
-**Example at S11 (Sub-Atomic):** Quarks combine into protons and neutrons — growth of sub-atomic structure.
+**Catalyst:** Growth opportunities — the raw material for expansion
 
 ### Step 3: Cognition (Yellow-Ray)
 
-**What happens:** The holon develops interior richness. The Matrix (UL) develops emotions, symbols, concepts. The Potentiator (LL) becomes cultural. The infrastructure (UR) develops nervous system, brain. The catalyst field (LR) becomes social.
+**Drives:**
+- Agency thinks sovereignly — "I think for myself"
+- Communion thinks collectively — "We think together"
+- Eros transcends to symbols — "I reach for abstraction"
+- Agape embraces the concrete — "I embody my thoughts"
 
-**Drives:** The dominant drive is COGNITION — the holon must develop interior depth.
+**Shadow:** Dark-addiction to cognition — intellectual pride, fear of simplicity
 
-**Shadow:** Dark-addiction to cognition — intellectual pride, fear of simplicity.
-
-**Catalyst:** Intellectual challenges — the raw material for interior development.
-
-**Example at S11 (Sub-Atomic):** Atoms develop electron configurations — the first "interior" of matter.
+**Catalyst:** Intellectual challenges — the raw material for interior development
 
 ### Step 4: Order (Green-Ray)
 
-**What happens:** The holon develops institutional order. The Matrix (UL) develops rule consciousness, rationality. The Potentiator (LL) becomes institutional. The infrastructure (UR) develops written technology, industry. The catalyst field (LR) becomes political.
+**Drives:**
+- Agency governs itself — "I govern myself"
+- Communion governs together — "We govern together"
+- Eros transcends to formal systems — "I reach for structure"
+- Agape embraces the informal — "I hold our traditions"
 
-**Drives:** The dominant drive is ORDER — the holon must organize and structure.
+**Shadow:** Dark-addiction to order — institutional rigidity, fear of change
 
-**Shadow:** Dark-addiction to order — institutional rigidity, fear of change.
-
-**Catalyst:** Institutional conflicts — the raw material for structural development.
-
-**Example at S11 (Sub-Atomic):** Atoms form crystal lattices — institutional order at the atomic level.
+**Catalyst:** Institutional conflicts — the raw material for structural development
 
 ### Step 5: Formal Systems (Blue-Ray)
 
-**What happens:** The holon develops formal systems. The Matrix (UL) develops formal thinking, systematic cognition. The Potentiator (LL) becomes rational. The infrastructure (UR) develops technological augmentation, global networks. The catalyst field (LR) becomes global.
+**Drives:**
+- Agency reasons for itself — "I reason for myself"
+- Communion reasons together — "We reason together"
+- Eros transcends to meta-systems — "I reach for integration"
+- Agape embraces the specific — "I embody my systems"
 
-**Drives:** The dominant drive is FORMAL SYSTEMS — the holon must develop abstract structures.
+**Shadow:** Dark-addiction to formal systems — systematic arrogance, fear of chaos
 
-**Shadow:** Dark-addiction to formal systems — systematic arrogance, fear of chaos.
-
-**Catalyst:** Systemic failures — the raw material for formal development.
-
-**Example at S11 (Sub-Atomic):** Atoms undergo nuclear reactions — formal systems at the atomic level.
+**Catalyst:** Systemic failures — the raw material for formal development
 
 ### Step 6: Meta-Systemic (Indigo-Ray)
 
-**What happens:** The holon develops meta-systemic awareness. The Matrix (UL) develops vision-logic, integration. The Potentiator (LL) becomes holistic. The infrastructure (UR) develops human-AI symbiosis, advanced planetary tech. The catalyst field (LR) becomes planetary.
+**Drives:**
+- Agency integrates everything — "I integrate everything"
+- Communion integrates together — "We integrate together"
+- Eros transcends to convergence — "I reach for totality"
+- Agape embraces the parts — "I hold each piece"
 
-**Drives:** The dominant drive is INTEGRATION — the holon must integrate all systems.
+**Shadow:** Golden-addiction to integration — spiritual bypassing, fear of engagement
 
-**Shadow:** Golden-addiction to integration — spiritual bypassing, fear of engagement.
-
-**Catalyst:** Paradigm shifts — the raw material for integrative development.
-
-**Example at S11 (Sub-Atomic):** Atoms participate in nuclear fusion — meta-systemic integration at the atomic level.
+**Catalyst:** Paradigm shifts — the raw material for integrative development
 
 ### Step 7: Full Convergence (Violet-Ray)
 
-**What happens:** The holon encompasses the totality. The Matrix (UL) becomes planetary consciousness. The Potentiator (LL) becomes planetary fields. The infrastructure (UR) becomes planetary intelligence. The catalyst field (LR) becomes planetary coordination.
+**Drives:**
+- Agency encompasses everything — "I encompass everything"
+- Communion is everything — "I am everything"
+- Eros transcends to source — "I reach for the absolute"
+- Agape embraces the cosmos — "I hold the universe"
 
-**Drives:** The dominant drive is CONVERGENCE — the holon must encompass everything.
+**Shadow:** Golden-allergy to convergence — fear of dissolution, attachment to individuality
 
-**Shadow:** Golden-allergy to convergence — fear of dissolution, attachment to individuality.
+**Catalyst:** Cosmic events — the raw material for convergence
 
-**Catalyst:** Cosmic events — the raw material for convergence.
+### Step 8: Return (Integrative Transcendence)
 
-**Example at S11 (Sub-Atomic):** Atoms participate in stellar fusion — full convergence at the atomic level.
+**Drives:**
+- Agency: Source sovereignty — "I am the source"
+- Communion: Source connection — "I am the source"
+- Eros: Transcends AND INCLUDES — "I am more than the cosmos"
+- Agape: Embraces AND TRANSCENDS — "I hold everything and more"
 
-### Step 8: Return to Source
+**Shadow:** Fear of return — attachment to form, fear of transcendence
 
-**What happens:** The holon dissolves into the next scale level. The Matrix (UL) dissolves. The Potentiator (LL) dissolves. The infrastructure (UR) dissolves. The catalyst field (LR) dissolves.
+**Catalyst:** The call of the source — the raw material for transcendence
 
-**Drives:** The dominant drive is RETURN — the holon must dissolve into the source.
-
-**Shadow:** Fear of return — attachment to form, fear of dissolution.
-
-**Catalyst:** The call of the source — the raw material for dissolution.
-
-**Example at S11 (Sub-Atomic):** Sub-atomic particles dissolve into atomic structure — the sub-octave emerges.
+**KEY CORRECTION:** At Step 8, the holon does NOT dissolve. It TRANSCENDS AND INCLUDES — becoming MORE, encompassing everything while retaining individuality. The holon becomes the sub-octave of the next scale level.
 
 ---
 
-## 4. The Sub-Octave Chain
+## 7. The Transformation Vectors
 
-When the holon completes the 8-step protocol at one scale, it becomes the **sub-octave** of the next scale.
+Two vectors drive the evolution:
+
+### Heal/Evolve (Bottom-Up)
+
+**Drives:** Agape (descend to heal) + Agency (sovereign self-examination)
+
+**Mechanism:**
+1. Agape descends to the submergent unconscious
+2. Agency examines the dark shadows sovereignly
+3. The dark knots are untied through metabolizing unfinished business
+4. The Matrix becomes more expansive
+5. The holon can now access the Potentiator
+
+### Evolve/Heal (Top-Down)
+
+**Drives:** Eros (ascend to grow) + Communion (join with the emergent)
+
+**Mechanism:**
+1. Eros reaches toward the Potentiator
+2. Communion joins with the emergent patterns
+3. The golden shadow is integrated
+4. The Matrix expands to encompass higher holons
+5. The dark knots are automatically dissolved (transcend and include)
+
+### The Integration
+
+Both vectors operate simultaneously:
+- **Heal/evolve:** Agape + Agency — clear submergent knots first
+- **Evolve/heal:** Eros + Communion — channel intelligent infinity, which dissolves knots
+
+The healthy drives pull the consciousness forward:
+- **Eros** pulls upward (ascending toward the next stage)
+- **Agape** pulls downward (embracing what's below)
+- **Agency** pulls inward (sovereign self-examination)
+- **Communion** pulls outward (joining with others)
+
+---
+
+## 8. The Sub-Octave Chain: Integrative Transcendence
+
+When the holon completes the 8-step protocol at one scale, it **integrates and transcends** into the next scale level.
+
+### The Mechanism
+
+At Step 8 (Return):
+- The holon does NOT dissolve — it becomes MORE
+- It encompasses everything while retaining individuality
+- It is the "transcend and include" principle at the highest level
+- The holon becomes the SUB-OCTAVE of the next scale level
 
 ### The Chain
 
 ```
-S11 (Sub-Atomic) completes 8 steps → S10 (Atomic) emerges as sub-octave
-S10 (Atomic) completes 8 steps → S09 (Molecular) emerges as sub-octave
-S09 (Molecular) completes 8 steps → S08 (Cellular) emerges as sub-octave
-S08 (Cellular) completes 8 steps → S07 (Organismal) emerges as sub-octave
-S07 (Organismal) completes 8 steps → S06 (Population) emerges as sub-octave
-S06 (Population) completes 8 steps → S05 (Biospheric) emerges as sub-octave
-S05 (Biospheric) completes 8 steps → S04 (Planetary) emerges as sub-octave
-S04 (Planetary) completes 8 steps → S03 (Stellar) emerges as sub-octave
-S03 (Stellar) completes 8 steps → S02 (Galactic) emerges as sub-octave
-S02 (Galactic) completes 8 steps → S01 (Cosmic) emerges as sub-octave
+S12 (Pre-Sub-Atomic) → integrates and transcends → S11 (Sub-Atomic) emerges
+S11 (Sub-Atomic) → integrates and transcends → S10 (Atomic) emerges
+S10 (Atomic) → integrates and transcends → S09 (Molecular) emerges
+S09 (Molecular) → integrates and transcends → S08 (Cellular) emerges
+S08 (Cellular) → integrates and transcends → S07 (Organismal) emerges
+S07 (Organismal) → integrates and transcends → S06 (Population) emerges
+S06 (Population) → integrates and transcends → S05 (Biospheric) emerges
+S05 (Biospheric) → integrates and transcends → S04 (Planetary) emerges
+S04 (Planetary) → integrates and transcends → S03 (Stellar) emerges
+S03 (Stellar) → integrates and transcends → S02 (Galactic) emerges
+S02 (Galactic) → integrates and transcends → S01 (Cosmic) emerges
+S01 (Cosmic) → integrates and transcends → S00 (Trans-Cosmic) emerges
 ```
-
-### The Mechanism
-
-At Step 8 (Return), the holon dissolves into the next scale level. This is the **sub-octave transition** — the holon's 8-step journey at one scale becomes the foundation for the next scale.
-
-**Example:**
-- A sub-atomic particle (S11) evolves through 8 steps
-- At Step 8, it dissolves into atomic structure (S10)
-- The atom (S10) is the SUB-OCTAVE of the sub-atomic particle
-- The atom now begins its own 8-step journey
 
 ### The Fractal Structure
 
-This creates the fractal structure of octaves, sub-octaves, and sub-sub-octaves:
+Each scale level contains the WHOLE protocol within it:
+- **Octave:** The full journey from S12 to S00
+- **Sub-Octave:** The journey within one scale level (8 steps)
+- **Sub-Sub-Octave:** The journey within one step (8 sub-steps)
 
-**Octave:** The full journey from S11 (Sub-Atomic) to S01 (Cosmic)
-**Sub-Octave:** The journey within one scale level (8 steps)
-**Sub-Sub-Octave:** The journey within one step of one scale level (8 sub-steps)
-
-Each level contains the WHOLE protocol. Each level is a HOLOGRAPHIC IMAGE of the whole.
-
----
-
-## 5. Overlaying the Protocol on the 19-Scale Tetra-Axes
-
-The 8-step protocol operates on EACH of the 4 axes at EACH of the 19 scale levels.
-
-### The 4 Axes at Each Scale
-
-| Axis | What It Represents | How It Evolves |
-|------|-------------------|----------------|
-| **UL (Matrix)** | The conscious, unfed mind | Evolves through 8 steps from bare awareness to planetary consciousness |
-| **UR (Infrastructure)** | The body, brain, technology | Evolves through 8 steps from sub-atomic structure to planetary intelligence |
-| **LL (Potentiator)** | The emergent unconscious | Evolves through 8 steps from universal field to planetary fields |
-| **LR (Catalyst Field)** | The external environment | Evolves through 8 steps from cosmic substrate to planetary coordination |
-
-### The Protocol at Each Scale
-
-At EACH of the 19 scales, the holon evolves through 8 steps:
-1. Bare Emergence (Red)
-2. Growth (Orange)
-3. Cognition (Yellow)
-4. Order (Green)
-5. Formal Systems (Blue)
-6. Meta-Systemic (Indigo)
-7. Full Convergence (Violet)
-8. Return (dissolves into next scale)
-
-### The Sub-Octave Transition
-
-When the holon completes Step 8 at one scale, it dissolves into the next scale. The 4 axes transform:
-
-**At S11 (Sub-Atomic) → S10 (Atomic):**
-- UL: Bare awareness → Elementary interiority (quantum state)
-- UR: Sub-atomic structure → Atomic structure (nucleus, electron cloud)
-- LL: Universal field → Elemental archetypes (periodic table)
-- LR: Cosmic substrate → Planetary integration
-
-**At S10 (Atomic) → S09 (Molecular):**
-- UL: Elementary interiority → Reactive awareness (chemical bonds)
-- UR: Atomic structure → Molecular complexity (chemical bonds)
-- LL: Elemental archetypes → Chemical field patterns
-- LR: Planetary integration → Biospheric emergence
-
-**At S09 (Molecular) → S08 (Cellular):**
-- UL: Reactive awareness → Perceptual dawn (cell membrane)
-- UR: Molecular complexity → Prokaryotic life (simple cells)
-- LL: Chemical field patterns → Protoplasmic fields
-- LR: Biospheric emergence → Ecosystem dynamics
-
-And so on for all 19 scales.
+Each level is a HOLOGRAPHIC IMAGE of the whole. This is the "progression of octaves, sub-octaves and sub-sub-octaves" from the Law of One.
 
 ---
 
-## 6. The Drives and Shadow Dynamics at Each Scale
+## 9. The Protocol Across the 4 Axes
 
-The drives and shadow dynamics operate at EACH scale level, using the 4 shadow quadrants.
+The 8-step protocol operates on EACH of the 4 axes at EACH scale level.
 
-### The Shadow Quadrants at Each Scale
+### UL (Matrix — Interior × Individual)
 
-| Scale | Dark-Addiction | Dark-Allergy | Golden-Addiction | Golden-Allergy |
-|-------|---------------|--------------|------------------|----------------|
-| S11 (Sub-Atomic) | Clinging to sub-atomic stability | Rejecting nuclear instability | Spiritual bypassing of atomic structure | Fear of atomic dissolution |
-| S10 (Atomic) | Clinging to atomic stability | Rejecting chemical reactivity | Spiritual bypassing of molecular bonds | Fear of molecular dissolution |
-| S09 (Molecular) | Clinging to molecular stability | Rejecting cellular complexity | Spiritual bypassing of cellular life | Fear of cellular death |
-| S08 (Cellular) | Clinging to cellular life | Rejecting organismal complexity | Spiritual bypassing of organismal consciousness | Fear of organismal death |
-| S07 (Organismal) | Clinging to individual identity | Rejecting social complexity | Spiritual bypassing of collective consciousness | Fear of social dissolution |
-| S06 (Population) | Clinging to cultural identity | Rejecting institutional order | Spiritual bypassing of planetary consciousness | Fear of planetary convergence |
-| S05 (Biospheric) | Clinging to ecological stability | Rejecting planetary scale | Spiritual bypassing of cosmic consciousness | Fear of cosmic dissolution |
-| S04 (Planetary) | Clinging to planetary identity | Rejecting stellar scale | Spiritual bypassing of stellar consciousness | Fear of stellar dissolution |
-| S03 (Stellar) | Clinging to stellar identity | Rejecting galactic scale | Spiritual bypassing of galactic consciousness | Fear of galactic dissolution |
-| S02 (Galactic) | Clinging to galactic identity | Rejecting cosmic scale | Spiritual bypassing of cosmic consciousness | Fear of cosmic dissolution |
-| S01 (Cosmic) | Clinging to cosmic identity | Rejecting source | Spiritual bypassing of source consciousness | Fear of return to source |
+The individual's consciousness evolves through the 8 steps:
+1. Bare awareness → Reactive awareness → Emotions → Rule consciousness → Formal thinking → Vision-logic → Planetary consciousness → Integrative transcendence
 
-### The Drives at Each Scale
+### UR (Infrastructure — Exterior × Individual)
 
-| Scale | Primary Drive | Secondary Drive | Shadow Drive |
-|-------|--------------|-----------------|--------------|
-| S11 (Sub-Atomic) | Survival | Growth | Fear of decay |
-| S10 (Atomic) | Stability | Reactivity | Fear of ionization |
-| S09 (Molecular) | Bonding | Complexity | Fear of decomposition |
-| S08 (Cellular) | Life | Differentiation | Fear of death |
-| S07 (Organismal) | Consciousness | Integration | Fear of unconsciousness |
-| S06 (Population) | Culture | Institution | Fear of cultural death |
-| S05 (Biospheric) | Ecology | Sustainability | Fear of ecological collapse |
-| S04 (Planetary) | Stability | Evolution | Fear of planetary death |
-| S03 (Stellar) | Fusion | Radiation | Fear of stellar death |
-| S02 (Galactic) | Structure | Dynamics | Fear of galactic collision |
-| S01 (Cosmic) | Existence | Evolution | Fear of heat death |
+The individual's physical manifestation evolves through the 8 steps:
+1. Sub-atomic structure → Molecular complexity → Nervous system → Written tech → Tech augmentation → Human-AI symbiosis → Planetary intelligence → Integrative transcendence
+
+### LL (Potentiator — Interior × Collective)
+
+The shared subtle patterns evolve through the 8 steps:
+1. Universal field → Chemical fields → Culture → Institutional cultures → Rational cultures → Holistic cultures → Planetary fields → Integrative transcendence
+
+### LR (Catalyst Field — Exterior × Collective)
+
+The collective systems evolve through the 8 steps:
+1. Cosmic substrate → Biospheric emergence → Animal groups → States → Global industrial → AI civilization → Planetary coordination → Integrative transcendence
 
 ---
 
-## 7. The Protocol for State Predictions
+## 10. The Protocol for State Predictions
 
 Given a holon at a specific scale and step, the protocol enables:
 
-### Prediction Model
-
-1. **Current Scale:** What scale is the holon at? (S01-S11)
-2. **Current Step:** What step of the 8-step protocol is it at? (Red → Violet)
-3. **Current Axis Configuration:** What is the state of UL, UR, LL, LR?
+1. **Current Scale:** What scale is the holon at? (S01-S12)
+2. **Current Step:** What step of the 8-step protocol is it at? (Red → Return)
+3. **Current Drive Profile:** What is the state of Agency, Communion, Eros, Agape?
 4. **Shadow Dynamics:** What shadow quadrants are active?
-5. **Drives:** What drives are dominant?
+5. **Attractor Field:** What backdrop pattern is the holon resonating with?
 6. **Next Step:** What comes next in the protocol?
-7. **Sub-Octave Transition:** When will the holon dissolve into the next scale?
+7. **Sub-Octave Transition:** When will the holon integrate and transcend into the next scale?
 
 ### The Prediction Formula
 
 Given a holon at scale S and step N:
 - **Next Step:** N+1 in the protocol (or Return if N=7)
-- **Sub-Octave Transition:** When N=8, the holon dissolves into scale S-1
+- **Sub-Octave Transition:** When N=8, the holon integrates and transcends into scale S-1
 - **Shadow at Step N:** The shadow quadrant specific to scale S and step N
 - **Drive at Step N:** The drive specific to scale S and step N
 - **Catalyst Needed:** The catalyst specific to scale S and step N
-
-### Example Predictions
-
-**Hydrogen Atom (S10, Step 1 - Red):**
-- Next Step: Growth (Orange) — the atom will develop more complex electron configurations
-- Shadow: Dark-addiction to stability — fear of ionization
-- Drive: Stability — the atom seeks to maintain its electron configuration
-- Catalyst: Energy input — photons that can excite electrons
-
-**India (S06, Step 4 - Green):**
-- Next Step: Formal Systems (Blue) — India will develop formal systems, technology
-- Shadow: Dark-addiction to institutional order — fear of change
-- Drive: Institution — India seeks to maintain its institutional structures
-- Catalyst: Institutional conflicts — challenges to the existing order
-
-**A Person (S07, Step 3 - Yellow):**
-- Next Step: Order (Green) — the person will develop institutional thinking
-- Shadow: Dark-addiction to cognition — intellectual pride
-- Drive: Cognition — the person seeks to develop interior depth
-- Catalyst: Intellectual challenges — situations that require deeper thinking
+- **Attractor Field:** The backdrop pattern specific to step N
 
 ---
 
-## 8. The Previous and Next Octaves
+## 11. The Previous and Next Octaves
 
 The protocol can be used to HYPOTHESIZE about octaves beyond the current one.
 
-### The Previous Octave (Before S11 Sub-Atomic)
+### The Previous Octave (Before S12 Pre-Sub-Atomic)
 
-If S11 (Sub-Atomic) is the first scale in the current octave, what came BEFORE?
+If S12 (Pre-Sub-Atomic) is the first scale in the current octave, what came BEFORE?
 
-The protocol suggests that S11 is the SUB-OCTAVE of a previous scale level. This previous scale level would be:
+The protocol suggests that S12 is the SUB-OCTAVE of a previous scale level. This previous scale level would be:
 
-**S12 (Pre-Sub-Atomic):** The scale before sub-atomic particles — the quantum field, the zero-point energy field, the subtle energy realm.
+**S13 (Pre-Pre-Sub-Atomic):** The scale before the quantum field — the subtle energy realm, the causal consciousness realm.
 
-The 8-step protocol at S12 would produce S11 as its sub-octave:
-1. Bare Emergence of the quantum field
-2. Growth of quantum fluctuations
-3. Cognition of quantum patterns
-4. Order of quantum structures
-5. Formal Systems of quantum mechanics
-6. Meta-Systemic integration of quantum fields
-7. Full Convergence of quantum consciousness
-8. Return → S11 (Sub-Atomic) emerges
+The 8-step protocol at S13 would produce S12 as its sub-octave through integrative transcendence.
 
-### The Next Octave (After S01 Cosmic)
+### The Next Octave (After S00 Trans-Cosmic)
 
-If S01 (Cosmic) is the last scale in the current octave, what comes AFTER?
+If S00 (Trans-Cosmic) is the last scale in the current octave, what comes AFTER?
 
-The protocol suggests that S01 will complete its 8-step journey and dissolve into:
+The protocol suggests that S00 will complete its 8-step journey and integrate and transcend into:
 
-**S00 (Trans-Cosmic):** The scale beyond the cosmos — the return to intelligent infinity, the source.
+**S-1 (Trans-Trans-Cosmic):** The scale beyond the cosmos — the return to intelligent infinity at a deeper level.
 
-The 8-step protocol at S01 would produce S00 as its sub-octave:
-1. Bare Emergence of cosmic consciousness
-2. Growth of cosmic structure
-3. Cognition of cosmic patterns
-4. Order of cosmic systems
-5. Formal Systems of cosmic mechanics
-6. Meta-Systemic integration of cosmic consciousness
-7. Full Convergence of cosmic intelligence
-8. Return → S00 (Trans-Cosmic) emerges
+The 8-step protocol at S00 would produce S-1 as its sub-octave through integrative transcendence.
 
 ### The Infinite Regression and Progression
 
 The protocol suggests an INFINITE chain of sub-octaves:
-- ... → S12 → S11 → S10 → S09 → ... → S01 → S00 → ...
+- ... → S13 → S12 → S11 → S10 → ... → S01 → S00 → S-1 → ...
 
-Each scale is the sub-octave of the previous one, and each scale produces the next one through the 8-step protocol.
-
-This is the "progression of octaves, sub-octaves and sub-sub-octaves" from the Law of One — an infinite fractal of evolutionary progression.
+Each scale is the sub-octave of the previous one, and each scale produces the next one through integrative transcendence.
 
 ---
 
-## 9. The Complete Map
+## 12. The Complete Map
 
-### The 19 Scales × 4 Axes × 8 Steps
+### The 12 Scales × 4 Axes × 8 Steps
 
 The complete map has:
-- **19 scales** (S01-S11, plus S12 pre-sub-atomic and S00 trans-cosmic)
+- **12 scales** (S00-S12)
 - **4 axes** (UL, UR, LL, LR)
-- **8 steps** (Red → Violet → Return)
+- **8 steps** (Red → Return)
 
-Total: 19 × 4 × 8 = **608 scale-axis-step codes**
+Total: 12 × 4 × 8 = **384 scale-axis-step codes**
 
-### The Sub-Octave Chain
-
-```
-S12 (Pre-Sub-Atomic) → 8 steps → S11 (Sub-Atomic) emerges
-S11 (Sub-Atomic) → 8 steps → S10 (Atomic) emerges
-S10 (Atomic) → 8 steps → S09 (Molecular) emerges
-S09 (Molecular) → 8 steps → S08 (Cellular) emerges
-S08 (Cellular) → 8 steps → S07 (Organismal) emerges
-S07 (Organismal) → 8 steps → S06 (Population) emerges
-S06 (Population) → 8 steps → S05 (Biospheric) emerges
-S05 (Biospheric) → 8 steps → S04 (Planetary) emerges
-S04 (Planetary) → 8 steps → S03 (Stellar) emerges
-S03 (Stellar) → 8 steps → S02 (Galactic) emerges
-S02 (Galactic) → 8 steps → S01 (Cosmic) emerges
-S01 (Cosmic) → 8 steps → S00 (Trans-Cosmic) emerges
-```
-
-### The Holon ID (Revised)
+### The Holon ID
 
 **Format:** `H.S{scale}.{step}.T{type}.{slug}`
 
@@ -443,21 +452,17 @@ Where:
 
 `H.S10.Red.T57.hydrogen` — An atom at Red-Ray step (bare emergence)
 `H.S10.Yellow.T57.carbon` — An atom at Yellow-Ray step (cognition — complex bonding)
-`H.S10.Violet.T57.stellar-fusion` — An atom at Violet-Ray step (full convergence)
+`H.S10.Return.T57.stellar-fusion` — An atom at Return step (integrative transcendence)
 
 ---
 
-## 10. Implications for HoloOS
+## 13. Summary of Corrections
 
-The protocol enables:
-
-1. **State Prediction:** Given a holon's scale and step, predict its next step and sub-octave transition
-2. **Shadow Analysis:** Identify the shadow dynamics at each scale and step
-3. **Catalyst Mapping:** Determine what catalyst is needed for evolution at each scale and step
-4. **Infrastructure Assessment:** Evaluate what infrastructure supports evolution at each scale and step
-5. **Potentiator Analysis:** Identify what shared patterns inform the individual at each scale and step
-6. **Fractal Mapping:** Map the sub-octaves of any holon by applying the protocol recursively
-7. **Cross-Scale Comparison:** Compare holons at different scales by their protocol step
-8. **Previous/Next Octave Hypothesis:** Derive new phenomena from the protocol's infinite chain
-
-This is the primary hypothesis for HoloOS — the universal evolutionary protocol that operates on the drives and shadow dynamics at every scale, producing the sub-octave chain from sub-atomic particles to cosmic consciousness.
+1. **Drives are the mechanism** — Agency, Communion, Eros, Agape process catalyst into experience
+2. **Attractor fields are backdrop patterns** — always existent, not pulling forces
+3. **Indigo-Violet is integrative transcendence** — not dissolution
+4. **The sub-octave chain is transcend and include** — not dissolution
+5. **Every drive has 4 shadow expressions** — dark-addiction, dark-allergy, golden-addiction, golden-allergy
+6. **The contact boundary dynamics** — confluence, isolation, retroflection, projection
+7. **The catalyst-experience transmutation** — drives process catalyst into experience through the contact boundary
+8. **The transformation vectors** — heal/evolve (Agape + Agency) and evolve/heal (Eros + Communion)
