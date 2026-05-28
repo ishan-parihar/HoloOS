@@ -271,7 +271,88 @@ The bell curves of LL and LR peak in the middle rays (Yellow/Green) — this is 
 
 ---
 
-## 7. Next Steps
+## 7. Ray-by-Ray Analysis: The 4 Dimensions at Each Level
+
+### Red-Ray: Bare Emergence — Closest to Zero-Point
+
+| Dimension | Description | Scaling |
+|-----------|-------------|---------|
+| **Interior** | Bare awareness, quantum fluctuation. The atom's "interior" is its quantum state — a wave function that is essentially a POTENTIATED pattern, not actualized consciousness. | ~0% |
+| **Exterior** | Minimal structure (nucleus, electron cloud). The atom's "body" is its physical structure — but this does not channel intelligent infinity consciously. | ~0% |
+| **Individual** | Barely individual. The atom has almost no boundary between self and environment. The atom does not "know" it exists. | ~0% |
+| **Collective** | Universal. Every atom in the cosmos shares the same quantum patterns. The intelligent infinity is almost entirely POTENTIATED in the collective. | ~100% |
+
+**Flow:** 99% autonomous. The atom's quantum state is determined by the cosmic trajectory — the atom does not "choose" its structure.
+
+### Orange-Ray: Emerging Life — First Stirrings of Actualization
+
+| Dimension | Description | Scaling |
+|-----------|-------------|---------|
+| **Interior** | Reactive awareness, metabolic state. The cell has a membrane — the first contact boundary. The subtle energy is chi/prana — the life force. | ~15% |
+| **Exterior** | Developing structure (membrane, organelles, DNA). These structures begin to SUPPORT the emerging consciousness. | ~15% |
+| **Individual** | Emerging individuality. The cell has a membrane that separates self from environment. But the cell does not "choose" what to ingest. | ~15% |
+| **Collective** | Localizing. The cell participates in shared chemical fields (quorum sensing, biofilm). The collective is starting to LOCALIZE. | ~85% |
+
+**Flow:** 85% autonomous. Life emerges, but the flow is still cosmic-driven.
+
+### Yellow-Ray: Emerging Cognition — Convergence Accelerates
+
+| Dimension | Description | Scaling |
+|-----------|-------------|---------|
+| **Interior** | Emotions, symbols, concepts. The organism has a nervous system — the first structure dedicated to consciousness. The subtle energy is the emotional field. | ~40% |
+| **Exterior** | Sophisticated structure (nervous system, brain). These structures begin to CHANNEL intelligent infinity, but unconsciously. | ~40% |
+| **Individual** | Psychological individuality. The organism has emotions, desires, basic self-awareness. The individuality is PSYCHOLOGICAL. | ~40% |
+| **Collective** | Cultural. The organism participates in shared emotional fields — culture, mythology, shared meaning. The collective is CULTURAL. | ~60% |
+
+**Flow:** 60% autonomous / 40% channeled. The organism begins to participate in the process.
+
+### Green-Ray: Institutional Order — Balancing Point
+
+| Dimension | Description | Scaling |
+|-----------|-------------|---------|
+| **Interior** | Rule consciousness, rationality. The individual develops rule/role understanding, concrete rationality. The subtle energy is the institutional field. | ~60% |
+| **Exterior** | Organized structure (institutions, states, empires). These structures CHANNEL intelligent infinity intentionally — but within institutional constraints. | ~60% |
+| **Individual** | Institutional individuality. The individual has rules, roles, rational thinking. The individuality is INSTITUTIONAL. | ~60% |
+| **Collective** | Institutional. The individual participates in shared institutional cultures — legal frameworks, rational systems. | ~40% |
+
+**Flow:** 40% autonomous / 60% channeled. The balance point.
+
+### Blue-Ray: Formal Systems — Convergence Deepens
+
+| Dimension | Description | Scaling |
+|-----------|-------------|---------|
+| **Interior** | Formal thinking, systematic cognition. The individual develops formal operational thinking, meta-cognition. The subtle energy is the formal field. | ~80% |
+| **Exterior** | Global structure (technology, global networks). These structures CHANNEL intelligent infinity intentionally — through technology, computation, augmentation. | ~80% |
+| **Individual** | Formal individuality. The individual has abstract thinking, systematic cognition. The individuality is FORMAL. | ~80% |
+| **Collective** | Global. The individual participates in global information networks — knowledge economies, platform societies. | ~20% |
+
+**Flow:** 20% autonomous / 80% channeled. The individual channels intelligent infinity through technology.
+
+### Indigo-Ray: Meta-Systemic — Near Convergence
+
+| Dimension | Description | Scaling |
+|-----------|-------------|---------|
+| **Interior** | Vision-logic, meta-systemic awareness. The individual develops integral thinking, cross-paradigmatic cognition. The subtle energy is the integral field. | ~92% |
+| **Exterior** | Planetary structure (human-AI symbiosis, advanced planetary tech). These structures CHANNEL intelligent infinity for magical workings, healing. | ~92% |
+| **Individual** | Integral individuality. The individual has vision-logic, meta-systemic awareness. The individuality is INTEGRAL. | ~92% |
+| **Collective** | Planetary. The individual participates in AI-integrated civilizations, planetary governance systems. | ~8% |
+
+**Flow:** 8% autonomous / 92% channeled. The individual channels intelligent infinity from the Potentiator.
+
+### Violet-Ray: Full Convergence — Individual Encompasses the Universe
+
+| Dimension | Description | Scaling |
+|-----------|-------------|---------|
+| **Interior** | Planetary consciousness. The individual encompasses the entire universe. Consciousness IS intelligent infinity. | ~100% |
+| **Exterior** | Universal structure. The individual's "exterior" IS the universe. The body, brain, technology, AI, and planetary systems ARE the universe. | ~100% |
+| **Individual** | Universal individuality. The individual IS the universe. There is no separate individual. | ~100% |
+| **Collective** | Fully actualized. There is no separate collective. The intelligent infinity is FULLY CONVERGED into the individual. | ~0% |
+
+**Flow:** 100% channeled (dissolved). The distinction between flow directions dissolves. The individual IS intelligent infinity.
+
+---
+
+## 8. Next Steps
 
 1. **Test** against specific holon types (atoms, galaxies, theories, persons, civilizations)
 2. **Refine** the scaling curves based on test results
