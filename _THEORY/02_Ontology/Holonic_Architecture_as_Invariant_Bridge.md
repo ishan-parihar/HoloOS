@@ -5,11 +5,11 @@ generated_at: 2026-05-29
 realm: ontological_architecture
 ontology_levels: [causal_octave, subtle_octave, gross_octave]
 related_documents:
-  - _THEORY/09_Ontological_Architecture/Tetra_Axes_as_Ontological_Coordinate_System.md
-  - _THEORY/09_Ontological_Architecture/The_Primordial_Logos.md
-  - _THEORY/09_Ontological_Architecture/Causal_Realm_Octave.md
-  - _THEORY/09_Ontological_Architecture/Subtle_Realm_Octave.md
-  - _THEORY/09_Ontological_Architecture/Involution_Sequence_Full_Quadrant.md
+  - _THEORY/02_Ontology/Tetra_Axes_as_Ontological_Coordinate_System.md
+  - _THEORY/02_Ontology/The_Primordial_Logos.md
+  - _THEORY/02_Ontology/Causal_Realm_Octave.md
+  - _THEORY/02_Ontology/Subtle_Realm_Octave.md
+  - _THEORY/02_Ontology/Involution_Sequence_Full_Quadrant.md
 ---
 
 # The Holonic Architecture as Invariant Bridge: Subtle Realm to Subatomic Realm

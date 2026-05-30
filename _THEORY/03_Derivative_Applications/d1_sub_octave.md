@@ -33,10 +33,10 @@ Each stage of the D1 sub-octave has the **19-level VIBGYOR fractal depth** descr
 
 ### The ⟨M,P,C,E,S,T,G,Ch⟩ Architecture in D1
 
-The 8-element architecture tuple ⟨M,P,C,E,S,T,G,Ch⟩ from `_THEORY/09_Ontological_Architecture/QIM_Architecture_Coupling_Matrix.md` describes the invariant differentiation cascade that every holon undergoes. In the D1 gross substrate, these elements instantiate as:
+The 8-element architecture tuple ⟨M,P,C,E,S,T,G,Ch⟩ from `../02_Ontology/QIM_Architecture_Coupling_Matrix.md` describes the invariant differentiation cascade that every holon undergoes. In the D1 gross substrate, these elements instantiate as:
 
-| Element | D1 Instantiation | Stage First Active |
-|---------|-----------------|--------------------|
+| Element | D1 Instantiation | QIM Coupling Context |
+|---------|-----------------|---------------------|
 | **M (Matrix)** | The quantum vacuum / spacetime / field of pure potential — the ground from which all material existence arises | Stage 1 |
 | **P (Potentiator)** | The field of possible forces and particles — what CAN manifest within physical law | Stage 2 |
 | **C (Catalyst)** | Force interactions, particle collisions, nuclear reactions, stellar fusion — the events that drive material change | Stage 3 |
@@ -46,7 +46,7 @@ The 8-element architecture tuple ⟨M,P,C,E,S,T,G,Ch⟩ from `_THEORY/09_Ontolog
 | **T (Transformation)** | Phase transitions (symmetry breaking, nucleosynthesis, chemical evolution), catalytic cycles, autocatalysis | Stage 7 |
 | **G (Great Way)** | The arc from quantum vacuum to pre-biotic threshold — the holon's entire developmental trajectory | Stage 8 |
 
-The differentiation follows the **QIM subshell progression**. At D1, elements activate from M→Ch in the invariant order, each new element representing a finer articulation of interiority. The coupling topology evolves from **monadic (1s)** at Stage 1 through **triadic (2p)** by Stage 6, reflecting the gradual complexification of matter's self-organization.
+The differentiation follows the **QIM subshell progression**. At D1, elements differentiate in the invariant order M→P→C→E→S→T→G→Ch, each new distinction representing a finer articulation of interiority. The coupling topology evolves from **monadic (1s)** at Stage 1 through **triadic (2p)** by Stage 6, reflecting the gradual complexification of matter's self-organization.
 
 ---
 
@@ -201,7 +201,7 @@ Stage 8: Gate   — D1→D2 Transition (Threshold of Life)
 - **Flow:** 95% Autonomous
 - **Drives:** Agency = bond identity (each molecule has a specific structure); Communion = electron sharing between atoms; Eros = forming larger structures; Agape = maintaining stable configurations
 - **QIM Shells:** 2p
-- **Architecture Elements ⟨M,P,C,E,S,Ch,T,G,Ch⟩**: ⟨M,P,C,E,S,Ch,—,—⟩ — Ch activates as the "choice" of orbital occupancy and bond formation; the atom now genuinely selects which valence configuration to actualize
+- **Architecture Elements ⟨M,P,C,E,S,T,G,Ch⟩**: ⟨M,P,C,E,S,—,—,Ch⟩ — Ch activates as the "choice" of orbital occupancy and bond formation; the atom now genuinely selects which valence configuration to actualize
 - **Coupling Topology**: **2p Triadic** — 2p subshell coupling: Ch (choice) interacts with E (orbital energy) and S (element identity) in a triadic feedback loop: E provides the energy landscape, S provides the identity constraints, Ch selects the specific orbital or bond. This is the first genuinely **triadic** coupling in the D1 sub-octave.
 - **Shadow Profile**: **BONDING SHADOW** — every bond creates a shadow of what is not bonded. Dark-addiction: covalent stability — the bond that refuses to break (diamond's permanence). Dark-allergy: ionic incompatibility — atoms that repel so strongly they cannot bond. Golden-addiction: metallic bonding — electron sharing without limit (the "Borg" of bonding patterns). Golden-allergy: van der Waals exclusion — surfaces that cannot touch (superhydrophobic surfaces as molecular "personal space").
 - **Contact Boundary**: **RETROFLECTION→PROJECTION** — atoms PROJECT valence needs outward: "I need one electron to fill my shell." This projection drives bonding. The boundary is permeable in a controlled way — selective interaction at the valence surface.
@@ -225,7 +225,7 @@ Stage 8: Gate   — D1→D2 Transition (Threshold of Life)
 - **Flow:** 90% Autonomous
 - **Drives:** Agency = molecular individuality (each complex molecule has a unique shape and reactivity); Communion = participation in chemical cycles; Eros = building toward autocatalysis; Agape = maintaining equilibrium
 - **QIM Shells:** 2p
-- **Architecture Elements ⟨M,P,C,E,S,Ch,T,G,Ch⟩**: ⟨M,P,C,E,S,Ch,T,—⟩ — T activates as catalytic processes; the emergence of autocatalysis (chemical systems that catalyze their own production) is T's first genuine expression in D1
+- **Architecture Elements ⟨M,P,C,E,S,T,G,Ch⟩**: ⟨M,P,C,E,S,T,—,Ch⟩ — T activates as catalytic processes; the emergence of autocatalysis (chemical systems that catalyze their own production) is T's first genuine expression in D1
 - **Coupling Topology**: **2p→2d Triadic→Pentadic (pressure)** — T's activation creates pressure toward pentadic (2d) coupling. The existing 5 active elements must now accommodate T, which introduces feedback loops (autocatalysis). The 2p shell is stretched toward 2d as chemical evolution accelerates. T cannot remain a passive element — it feeds back on M, P, C, E, S, and Ch, reshaping the entire coupling topology.
 - **Shadow Profile**: **PRE-BIOTIC SHADOW** — the shadow of the coming life. Dark-addiction: racemic stasis — the refusal of homochirality (amino acids that won't pick a handedness). Dark-allergy: hydrolysis — water's tendency to break down complex organics; the environment resists complexity. Golden-addiction: RNA-world fantasy — the "spiritual bypass" of pre-biotic chemistry (assuming life emerges easily without solving concentration problems). Golden-allergy: the concentration gap — organic molecules are too dilute in the primordial soup; "thermodynamic resistance" to order.
 - **Contact Boundary**: **PROJECTION** — complex molecules project catalytic influence into their environment. An enzyme-like molecule doesn't just react — it shapes the reactions of others. The boundary now extends beyond the molecule to its catalytic influence field.
@@ -248,7 +248,7 @@ Stage 8: Gate   — D1→D2 Transition (Threshold of Life)
 - **II:** 10% Individual / 90% Collective
 - **Flow:** 85% Autonomous
 - **Significance:** This is the **octave gate**. Stage 8 of D1 IS Stage 1 of D2 — the threshold crossed is the transition from non-living to living matter. The membrane that separates inside from outside is the first genuine boundary between individual and environment.
-- **Architecture Elements ⟨M,P,C,E,S,Ch,T,G⟩**: ⟨M,P,C,E,S,Ch,T,G⟩ — G begins to reveal itself as the arc completing; all 7 channel elements active with meta-axial Ch as the gate operator. The 7+1 architecture fully crystallizes at this threshold.
+- **Architecture Elements ⟨M,P,C,E,S,T,G,Ch⟩**: ⟨M,P,C,E,S,T,G,Ch⟩ — G begins to reveal itself as the arc completing; all 7 channel elements active with meta-axial Ch as the gate operator. The 7+1 architecture fully crystallizes at this threshold.
 - **Coupling Topology**: **2p→3s (Gate transition)** — the coupling topology shifts from the D1 subshell (2p) to the D2 subshell (3s). This is a shell transition: M reconfigures from "quantum vacuum" to "cellular interiority." The 7 active elements + Ch as gate-keeper form the **7+1 architecture** — Ch as the Fool's zero, the choice to pass through the gate or remain.
 - **Shadow Profile**: **THE LIFE THRESHOLD SHADOW** — the gap between non-living and living. Dark-addiction: equilibrium — the thermodynamics of non-living systems resisting the far-from-equilibrium state of life. Dark-allergy: the lipid bilayer's fragility — membranes are delicate; "repulsion from incarnation." Golden-addiction: vitalism — the false belief that "life force" solves emergence without mechanism. Golden-allergy: the RNA-first/metabolism-first divide — each camp's resistance to the other's partial truth.
 - **Contact Boundary**: **DISTINCT BOUNDARY FORMATION** — the phospholipid membrane creates the first genuine inside/outside distinction. This is the birth of the individual in the biological sense. The boundary is selective (semi-permeable) — the most advanced contact boundary state in D1.
@@ -286,7 +286,7 @@ This fractal depth applies identically to every stage of every sub-octave in eve
 
 ## Derived Dynamics: Drives, Lines, and Shadows
 
-The architecture elements ⟨M,P,C,E,S,T,G,Ch⟩ are the **primary structure**. The following are **derived dynamics** — emergent from specific coupling patterns among the eight elements (per `_THEORY/09_Ontological_Architecture/QIM_Architecture_Coupling_Matrix.md` §7):
+The architecture elements ⟨M,P,C,E,S,T,G,Ch⟩ are the **primary structure**. The following are **derived dynamics** — emergent from specific coupling patterns among the eight elements (per `../02_Ontology/QIM_Architecture_Coupling_Matrix.md` §7):
 
 | Derived Dynamic | Origin | D1 Manifestation |
 |----------------|--------|-----------------|
@@ -315,9 +315,9 @@ The **Goldilocks zone** for D1 is the narrow band where all four drives are in s
 | `../02_Ontology/scalar_metric.md` | Defines the invariant template T(λ) and the scalar function S(Ω,δ,λ) |
 | `../02_Ontology/tetra_axes_holonic_hierarchy.md` | 19-level × 4-quadrant positional architecture — D1 maps to L01–L02 (Red-Ray) |
 | `../02_Ontology/gross_realm_octave.md` | The gross octave's macro-expression of D1 (the overall 1st-density pattern in the manifest universe) |
-| `_THEORY/09_Ontological_Architecture/QIM_Architecture_Coupling_Matrix.md` | The 8-element tuple ⟨M,P,C,E,S,T,G,Ch⟩, QIM subshell coupling topologies, drives as derived dynamics, 7+1 architecture |
+| `../02_Ontology/QIM_Architecture_Coupling_Matrix.md` | The 8-element tuple ⟨M,P,C,E,S,T,G,Ch⟩, QIM subshell coupling topologies, drives as derived dynamics, 7+1 architecture |
 | `../02_Ontology/universal_evolutionary_protocol.md` | The 4 drives (Agency, Communion, Eros, Agape), 4×4 shadow matrix, contact boundary distortions, disintegrative loop, Goldilocks zone |
-| `_THEORY/09_Ontological_Architecture/Holonic_Architecture_as_Invariant_Bridge.md` | Cross-octave mapping showing holonic architecture is INVARIANT across Causal→Subtle→Gross depths |
+| `../02_Ontology/Holonic_Architecture_as_Invariant_Bridge.md` | Cross-octave mapping showing holonic architecture is INVARIANT across Causal→Subtle→Gross depths |
 | `d2_sub_octave.md` | The next sub-octave — D2: Bio-Organic Emergence |
 | `d3_sub_octave.md` | D3: Self-Conscious Civilization |
 | `../02_Ontology/intelligent_infinity_distribution_hypothesis.md` | II curves — UL/UR monotonic, LL/LR bell curve — that govern the individual-collective balance at every stage |

@@ -6,10 +6,10 @@ realm: ontological_architecture
 ontology_levels: [subtle_octave]
 subtitle: "Corrected to Primordial Architecture v2.0"
 related_documents:
-  - _THEORY/09_Ontological_Architecture/Primordial_Architecture.md
-  - _THEORY/09_Ontological_Architecture/Subtle_Realm_Octave.md
-  - _THEORY/09_Ontological_Architecture/Holonic_Architecture_as_Invariant_Bridge.md
-  - _THEORY/09_Ontological_Architecture/Tetra_Axes_as_Ontological_Coordinate_System.md
+  - _THEORY/02_Ontology/Primordial_Architecture.md
+  - _THEORY/02_Ontology/Subtle_Realm_Octave.md
+  - _THEORY/02_Ontology/Holonic_Architecture_as_Invariant_Bridge.md
+  - _THEORY/02_Ontology/Tetra_Axes_as_Ontological_Coordinate_System.md
   - _INSTRUMENTS/schemas/taxonomy/04_qim/qim_subshells.yaml
   - _INSTRUMENTS/schemas/taxonomy/03_tetra/tetra_axes_levels.yaml
   - _INSTRUMENTS/schemas/taxonomy/02_scalar/scale_codes.yaml

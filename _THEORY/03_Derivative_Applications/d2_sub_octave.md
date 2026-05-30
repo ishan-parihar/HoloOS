@@ -33,8 +33,8 @@ The D2 sub-octave traces biology's trajectory from **simple self-maintenance** (
 
 In the D2 biological substrate, the 8-element architecture tuple from `QIM_Architecture_Coupling_Matrix.md` differentiates further:
 
-| Element | D2 Instantiation | Stage First Active |
-|---------|-----------------|--------------------|
+| Element | D2 Instantiation | QIM Coupling Context |
+|---------|-----------------|---------------------|
 | **M (Matrix)** | The living cell / organism as ground of interiority — the "I am" of biological being | Stage 1 |
 | **P (Potentiator)** | The field of biological possibilities — nutrient gradients, developmental potential, evolutionary horizon | Stage 1 |
 | **C (Catalyst)** | Environmental challenges (predation, competition, resource scarcity), injury, symbiosis events | Stage 1 |
@@ -44,7 +44,7 @@ In the D2 biological substrate, the 8-element architecture tuple from `QIM_Archi
 | **T (Transformation)** | Evolutionary adaptation, metamorphosis, neural plasticity, speciation, life-cycle transitions | Stage 4 |
 | **G (Great Way)** | The arc from first cell to self-consciousness threshold — the species' entire evolutionary trajectory | Stage 7 |
 
-At D2, 4 elements (M,P,C,E) are active from Stage 1 — a significant increase from D1 where only M was initially active. Life's richer interiority means more structure is present from the start.
+At D2, the coupling topology begins with 4 elements (M,P,C,E) distinguishable from Stage 1 — a significant increase from D1 where only M was initially distinguishable. Life's richer interiority means more structure is present from the start.
 
 ---
 
@@ -129,7 +129,7 @@ Stage 8: Gate   — D2→D3 Transition (Threshold of Self-Consciousness)
 - **Flow:** 85% Autonomous
 - **Drives:** Agency = organism-level identity (the multi-cellular self); Communion = inter-cellular signaling; Eros = growth and complexity; Agape = immune tolerance (not attacking self-cells)
 - **QIM Shells:** 3s
-- **Architecture Elements ⟨M,P,C,E,S,Ch,T,G,Ch⟩**: ⟨M,P,C,E,S,Ch,—,—⟩ — Ch (Choice) activates as cell differentiation "decisions": a stem cell chooses to become a neuron or a muscle cell. This is the first genuine biological choice — not just stimulus-response, but developmental commitment.
+- **Architecture Elements ⟨M,P,C,E,S,T,G,Ch⟩**: ⟨M,P,C,E,S,—,—,Ch⟩ — Ch (Choice) activates as cell differentiation "decisions": a stem cell chooses to become a neuron or a muscle cell. This is the first genuine biological choice — not just stimulus-response, but developmental commitment.
 - **Coupling Topology**: **3s Monadic→Triadic** — 3s shell: Ch emerges within the existing M,P,C,E,S coupling. Ch's relationship with S is key: S is "who I am as a cell" (identity), Ch is "who I will become" (differentiation choice). Ch-Ch relationships between cells (signaling that influences neighboring cells' choices) create a distributed network of choice — a triadic of intercellular decision-making.
 - **Shadow Profile**: **CELL DEATH SHADOW** — apoptosis is the shadow of cooperation: cells must die for the organism to live. Dark-addiction: immortality programs — cells that refuse apoptosis (the seed of cancer). Dark-allergy: anolkis — the programmed death that happens when cells detach; "repulsion from independence." Golden-addiction: transdifferentiation — the fantasy that any cell can become any other (the "spiritual bypass" of developmental biology). Golden-allergy: the germline/soma distinction — the refusal of somatic cells to reproduce (Weismann barrier).
 - **Contact Boundary**: **ISOLATION with INTERCELLULAR CONTACT** — cells maintain individual integrity while forming specialized junctions (gap junctions, tight junctions, desmosomes). The boundary is semi-permeable in highly structured ways — information and resources flow through controlled channels.
@@ -153,7 +153,7 @@ Stage 8: Gate   — D2→D3 Transition (Threshold of Self-Consciousness)
 - **Flow:** 80% Autonomous
 - **Drives:** Agency = the organism as sensor (self-location in sensory space); Communion = sensory bonding (parent-offspring recognition); Eros = exploring the sensed environment; Agape = retreat to safety (sensory avoidance)
 - **QIM Shells:** 3s–3p transition
-- **Architecture Elements ⟨M,P,C,E,S,Ch,T,G,Ch⟩**: ⟨M,P,C,E,S,Ch,T,—⟩ — T (Transformation) activates as neural development and learning. The nervous system's plasticity — the fact that experience changes structure — is T's first major D2 expression.
+- **Architecture Elements ⟨M,P,C,E,S,T,G,Ch⟩**: ⟨M,P,C,E,S,T,—,Ch⟩ — T (Transformation) activates as neural development and learning. The nervous system's plasticity — the fact that experience changes structure — is T's first major D2 expression.
 - **Coupling Topology**: **3s→3p Triadic deepening** — the transition from 3s to 3p is driven by T's activation: C (environmental challenge) → E (sensory experience) → T (neural learning/plasticity) forms a new triadic. E no longer just passes through the organism — it transforms it. The 3p shell is marked by this feedback loop (experience → structural change → more capable experience).
 - **Shadow Profile**: **SENSATION SHADOW** — the capacity to feel IS the capacity to suffer. Dark-addiction: sensitization — the nervous system's tendency to become hyper-responsive (chronic pain, PTSD). Dark-allergy: habituation — the refusal to notice constant stimuli (the shadow of adaptation). Golden-addiction: synesthesia — the "merger" of sensory channels as transcendence of normal perception. Golden-allergy: sensory gating — the brain's resistance to integrating all available sensory information.
 - **Contact Boundary**: **PROJECTION (SENSORY)** — the organism now senses the environment at a distance (sight, hearing, smell). The contact boundary extends beyond the physical body into the sensory field. This is a fundamental shift: the organism's world is no longer limited to what it touches.
@@ -177,7 +177,7 @@ Stage 8: Gate   — D2→D3 Transition (Threshold of Self-Consciousness)
 - **Flow:** 78% Autonomous
 - **Drives:** Agency = brain-mediated self-regulation; Communion = species-bond (the flock, the pod, the herd); Eros = learning and skill acquisition; Agape = instinct-driven care for offspring
 - **QIM Shells:** 3p
-- **Architecture Elements ⟨M,P,C,E,S,Ch,T⟩**: All 7 channel elements active: ⟨M,P,C,E,S,Ch,T⟩ — the full pentadic coupling has crystallized. S (Significator) is now the brain's integrated self-model; Ch (Choice) is behavioral decision-making; T (Transformation) is learning and adaptation.
+- **Architecture Elements ⟨M,P,C,E,S,T,G,Ch⟩**: ⟨M,P,C,E,S,T,Ch,◐⟩ — T, Ch, and G approaching active differentiation; pentadic coupling crystallizes. S (Significator) is now the brain's integrated self-model; Ch (Choice) is behavioral decision-making; T (Transformation) is learning and adaptation.
 - **Coupling Topology**: **3p Triadic→Pentadic** — with all 7 elements active, the coupling is fully triadic-pentadic. The dominant triadic is S-Ch-T: S provides the self-model, Ch selects actions, T updates the model based on outcomes. This is the first time the organism can **learn from experience in a structured way** — the feedback loop that defines complex cognition.
 - **Shadow Profile**: **INSTINCT SHADOW** — species-level patterns that limit individual response. Dark-addiction: fixed action patterns — behavioral sequences so rigid they continue even when inappropriate (the moth flying into the flame). Dark-allergy: imprinting — the organism's aversion to novel stimuli (neophobia, the refusal of the unfamiliar). Golden-addiction: REM sleep — the "substitute transcendence" of dreaming; the brain's fantasy of alternate realities as bypass. Golden-allergy: the critical period — the brain's resistance to learning outside of sensitive windows (the "used plastic" of the adult brain).
 - **Contact Boundary**: **PROJECTION (COGNITIVE)** — the brain projects an internal model of the world onto reality. The organism now lives in a "world-for-itself" — a representation of the environment that is not identical to the environment. The contact boundary has become **virtual** as well as physical.
@@ -201,7 +201,7 @@ Stage 8: Gate   — D2→D3 Transition (Threshold of Self-Consciousness)
 - **Flow:** 76% Autonomous
 - **Drives:** Agency = individual personality (temperament, behavioral idiosyncrasy); Communion = deep attachment bonds; Eros = exploration and play; Agape = nurturance of young
 - **QIM Shells:** 3p–4s transition
-- **Architecture Elements ⟨M,P,C,E,S,Ch,T⟩**: All 7 channel elements fully differentiated. G (Great Way) is approaching activation as the organism begins to sense its own life trajectory (aging, seasonal cycles, the arc of development from infant to adult).
+- **Architecture Elements ⟨M,P,C,E,S,T,G,Ch⟩**: ⟨M,P,C,E,S,T,Ch,◐⟩ — 7 elements fully differentiated; G approaching differentiation. The organism begins to sense its own life trajectory (aging, seasonal cycles, the arc of development from infant to adult).
 - **Coupling Topology**: **3p→4s Transition** — the 4s shell opens as G begins to activate. The coupling shift is from learning-based adaptation (3p: S-Ch-T feedback) to **life-history-based integration** (4s: inclusion of the temporal arc). The organism now relates to its entire lifespan, not just moment-to-moment experience.
 - **Shadow Profile**: **EMOTIONAL SHADOW** — the capacity for deep attachment IS the capacity for deep grief, jealousy, possessiveness. Dark-addiction: the attachment bond's resistance to dissolution (mourning that prevents new bonding). Dark-allergy: social rejection sensitivity — the "repulsion" felt from the group (ostracism as biological death). Golden-addiction: play as the "spiritual bypass" of adulthood — staying in juvenile mode without taking on mature responsibilities. Golden-allergy: the dominance hierarchy — the refusal to accept one's position (chronic challenge behavior that destabilizes the group).
 - **Contact Boundary**: **PROJECTION (AFFECTIVE)** — the organism projects emotional states onto others: "that individual is friend" / "that individual is threat." The contact boundary is now substantially **emotional** — mediated by the valence of interaction.
@@ -226,7 +226,7 @@ Stage 8: Gate   — D2→D3 Transition (Threshold of Self-Consciousness)
 - **Drives:** Agency = individual strategy within the group; Communion = group cohesion and cooperation; Eros = innovation and exploration; Agape = altruism and care for non-descendants (proto-morality)
 - **Significance:** At the upper edge of D2, the organism is maximally D2-sophisticated — complex brain, rich emotional life, sophisticated social cognition, proto-cultural transmission — yet still **not self-conscious** in the human sense. The interior exists but is not yet a "self" reflecting on itself.
 - **QIM Shells:** 4s
-- **Architecture Elements ⟨M,P,C,E,S,Ch,T,G⟩**: ⟨M,P,C,E,S,Ch,T,G⟩ — G (Great Way) now active as the species' evolutionary trajectory sensed through culture. The organism participates in a collective arc (the lineage, the tradition, the migration route) that extends beyond its individual lifespan.
+- **Architecture Elements ⟨M,P,C,E,S,T,G,Ch⟩**: ⟨M,P,C,E,S,T,G,Ch⟩ — G (Great Way) now active as the species' evolutionary trajectory sensed through culture. The organism participates in a collective arc (the lineage, the tradition, the migration route) that extends beyond its individual lifespan.
 - **Coupling Topology**: **4s Triadic→Pentadic (social)** — the 4s shell enables social triadic coupling: S (individual identity) ↔ Ch (social choice) ↔ G (collective arc). The individual's choices affect not just itself but the group's trajectory. This is the first time **choice has consequences beyond the individual** — the seed of ethics.
 - **Shadow Profile**: **PROTO-CULTURAL SHADOW** — the shadow of culture is its exclusionary logic: what the group enables, it also forbids. Dark-addiction: tradition — the group's resistance to innovation ("we have always done it this way"). Dark-allergy: xenophobia — the repulsion from out-groups (stranger danger at the species level). Golden-addiction: the fantasy of unlimited cooperation — as if culture could resolve all conflict (the myth of the noble savage). Golden-allergy: individual deviance — the group's intolerance of genuine novelty (the outlier who might save the species is rejected).
 - **Contact Boundary**: **PROJECTION (SOCIAL)** — the organism projects social roles, intentions, and status onto others. Theory of mind is emerging: "I know that you know that I know." The contact boundary now includes **the internal world of others** as a meaningful field.
@@ -249,7 +249,7 @@ Stage 8: Gate   — D2→D3 Transition (Threshold of Self-Consciousness)
 - **II:** 25% Individual / 75% Collective
 - **Flow:** 70% Autonomous / 30% Channeled
 - **Significance:** This is the **Great Transition** of the biological realm. Stage 8 of D2 IS Stage 1 of D3. Self-consciousness transforms everything — from this point forward, evolution is no longer purely biological but **socio-cultural and symbolic**. The organism becomes a person.
-- **Architecture Elements ⟨M,P,C,E,S,Ch,T,G⟩**: ⟨M,P,C,E,S,Ch,T,G⟩ — all 7 channel elements active with G revealed as the arc from first cell to self-consciousness. Ch (Choice) ascends to the meta-axial role: the choice to become self-aware, to cross the threshold. The 7+1 architecture crystallizes as S is reborn from "organismic self" to "reflexive self."
+- **Architecture Elements ⟨M,P,C,E,S,T,G,Ch⟩**: ⟨M,P,C,E,S,T,G,Ch⟩ — all 7 channel elements active with G revealed as the arc from first cell to self-consciousness. Ch (Choice) ascends to the meta-axial role: the choice to become self-aware, to cross the threshold. The 7+1 architecture crystallizes as S is reborn from "organismic self" to "reflexive self."
 - **Coupling Topology**: **4s→5s (Gate transition)** — the coupling topology shifts from D2's 4s subshell to D3's 5s. M reconfigures from "biological interiority" to "self-conscious subjectivity." The shell shift is the most profound in the Great Octave because it marks the transition from non-reflexive to reflexive being. Ch as the Fool's zero chooses the gate: to remain a sophisticated D2 organism or to awaken as a self-conscious D3 subject.
 - **Shadow Profile**: **THE SELF-CONSCIOUSNESS SHADOW** — the very capacity that enables D3 (reflexive self-awareness) is simultaneously the source of D3's deepest shadows. Dark-addiction: the comfort of unconsciousness — the organism's attachment to instinct, to not-knowing, to the pre-reflective state. Dark-allergy: the shock of self-awareness — the sudden knowledge of one's own mortality, finitude, separateness. Golden-addiction: the fantasy of complete self-transparency — as if self-consciousness could know everything about itself (the myth of total self-knowledge). Golden-allergy: the refusal of reflexivity — individuals or groups that resist becoming self-aware, staying in the "sleep" of instinct (the shadow of D3's own opportunity).
 - **Contact Boundary**: **PROJECTION (SYMBOLIC)** — the organism now projects meaning onto reality, not just sensory qualities or social roles. The world is a field of symbols, signs, stories. The contact boundary has become **virtual-symbolic** — mediated by language, ritual, and shared meaning.
@@ -283,9 +283,9 @@ This depth applies identically to every stage of the sub-octave.
 | `../02_Ontology/scalar_metric.md` | Defines the invariant template T(λ) and scalar function S(Ω,δ,λ) |
 | `../02_Ontology/tetra_axes_holonic_hierarchy.md` | 19-level × 4-quadrant positional architecture — D2 maps to L03–L05 (Orange-Ray) |
 | `../02_Ontology/gross_realm_octave.md` | The gross octave's macro-expression of D2 (overall 2nd-density pattern in the manifest universe) |
-| `_THEORY/09_Ontological_Architecture/QIM_Architecture_Coupling_Matrix.md` | The 8-element tuple ⟨M,P,C,E,S,T,G,Ch⟩, QIM subshell coupling topologies, drives as derived dynamics |
+| `../02_Ontology/QIM_Architecture_Coupling_Matrix.md` | The 8-element tuple ⟨M,P,C,E,S,T,G,Ch⟩, QIM subshell coupling topologies, drives as derived dynamics |
 | `../02_Ontology/universal_evolutionary_protocol.md` | The 4 drives, 4×4 shadow matrix, contact boundary distortions, disintegrative loop, Goldilocks zone |
-| `_THEORY/09_Ontological_Architecture/Holonic_Architecture_as_Invariant_Bridge.md` | Cross-octave mapping showing architecture invariance across Causal→Subtle→Gross depths |
+| `../02_Ontology/Holonic_Architecture_as_Invariant_Bridge.md` | Cross-octave mapping showing architecture invariance across Causal→Subtle→Gross depths |
 | `d1_sub_octave.md` | The preceding sub-octave — D1: Material Foundation |
 | `d3_sub_octave.md` | The next sub-octave — D3: Self-Conscious Civilization |
 | `../02_Ontology/intelligent_infinity_distribution_hypothesis.md` | II curves governing individual-collective balance at every stage |
