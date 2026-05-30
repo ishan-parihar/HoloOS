@@ -1,0 +1,42 @@
+# Goldilocks Zone Default Parameters (v4.0+)
+# Applied to all holons unless overridden
+
+defaults:
+  gamma_scaling_constant: 1.0
+  coupling_threshold_min: 0.2
+  coupling_threshold_max: 0.8
+  resonance_intensity_default: 0.5
+  environmental_catalyst_default: 0.5
+  pathology_state_default: "undetermined"
+  scale_transition_status_default: "stable"
+
+# Pathology thresholds
+pathologies:
+  isolation:
+    condition: "Cc < coupling_threshold_min"
+    description: "Holonic withdrawal and disconnection"
+    risk_level: "high"
+  confluence:
+    condition: "Cc > coupling_threshold_max"
+    description: "Loss of individual boundary integrity"
+    risk_level: "high"
+  retroflection:
+    condition: "Cc in range but distortion_mode == retroflection"
+    description: "Energy turned inward against self"
+    risk_level: "medium"
+  projection:
+    condition: "Cc in range but distortion_mode == projection"
+    description: "Shadow projected onto other holons"
+    risk_level: "medium"
+
+# Scale transition thresholds
+scale_transitions:
+  valence_sharing:
+    trigger: "Cc approaches Cmax from below"
+    description: "Holons begin sharing valence electrons"
+  orbital_hybridization:
+    trigger: "Cc sustains near Cmax"
+    description: "Orbitals merge into hybrid states"
+  shell_promotion:
+    trigger: "Cc exceeds Cmax with stable resonance"
+    description: "Holons promoted to next shell level"

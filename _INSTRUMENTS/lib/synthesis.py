@@ -551,6 +551,302 @@ def _collect_timeline_context(holon_path: Path) -> dict:
     }
 
 
+# ─── V4.0+ QIM, Goldilocks Zone, and Bonding Context ─────────
+
+def collect_qim_context(meta: dict) -> dict:
+    """Extract QIM, Goldilocks Zone, and bonding context from holon meta.
+
+    Quantum Isomorphism Model (QIM) parameters map holon identity to
+    quantum-like state variables (n, l, ml, ms):
+      - boundary_depth_n (1-19): scale / principal quantum number
+      - symmetry_geometry_l (s/p/d/f): subshell archetype
+      - relational_alignment_ml (int): alignment orientation
+      - polarity_ms (STO/STS): teleological spin
+      - holonic_charge_z (int): net bonding charge (like atomic number)
+      - valence (int, 0-8): available bonding slots
+      - bonding_type (str): primary bonding strategy
+      - active_bonds (list): current bonding relationships
+
+    Goldilocks Zone parameters model contact-boundary health:
+      - contact_boundary_coupling_cc (0.0-1.0): coupling coefficient
+      - pathology_state: current boundary pathology
+      - scale_transition_status: transition phase
+      - coupling thresholds, catalyst delta, resonance, gamma
+
+    Returns dict with all parsed values, defaulting to "undetermined"
+    or sensible defaults when fields are missing.
+    """
+    qim = meta.get("quantum_isomorphism", {}) or {}
+    gz = meta.get("goldilocks_zone", {}) or {}
+
+    return {
+        # QIM primary quantum numbers
+        "boundary_depth_n": qim.get("boundary_depth_n", "undetermined"),
+        "symmetry_geometry_l": qim.get("symmetry_geometry_l", "undetermined"),
+        "relational_alignment_ml": qim.get("relational_alignment_ml", "undetermined"),
+        "polarity_ms": qim.get("polarity_ms", "undetermined"),
+        # QIM charge / valence / bonding
+        "holonic_charge_z": qim.get("holonic_charge_z", 0),
+        "valence": qim.get("valence", 0),
+        "bonding_type": qim.get("bonding_type", "undetermined"),
+        "active_bonds": qim.get("active_bonds", []),
+        # Goldilocks Zone parameters
+        "cc_coefficient": gz.get("contact_boundary_coupling_cc", 0.5),
+        "pathology_state": gz.get("pathology_state", "undetermined"),
+        "scale_transition_status": gz.get("scale_transition_status", "stable"),
+        "environmental_catalyst_delta_phi": gz.get("environmental_catalyst_delta_phi", "undetermined"),
+        "resonance_intensity_i_res": gz.get("resonance_intensity_i_res", "undetermined"),
+        "gamma_scaling_constant": gz.get("gamma_scaling_constant", "undetermined"),
+        "coupling_threshold_min": gz.get("coupling_threshold_min", "undetermined"),
+        "coupling_threshold_max": gz.get("coupling_threshold_max", "undetermined"),
+    }
+
+
+def _build_qim_context_block(qim_ctx: dict) -> str:
+    """Build formatted Goldilocks Zone + QIM context block for synthesis prompts.
+
+    Returns a markdown string with section headers and analysis notes.
+    Suitable for injecting into ``collect_content()`` output under a key
+    like ``v4_qim_context``.
+    """
+    n = qim_ctx["boundary_depth_n"]
+    l_val = qim_ctx["symmetry_geometry_l"]
+    ml = qim_ctx["relational_alignment_ml"]
+    ms = qim_ctx["polarity_ms"]
+    z = qim_ctx["holonic_charge_z"]
+    valence = qim_ctx["valence"]
+    bonding_type = qim_ctx["bonding_type"]
+    bonds = qim_ctx["active_bonds"]
+    cc = qim_ctx["cc_coefficient"]
+    pathology = qim_ctx["pathology_state"]
+    transition = qim_ctx["scale_transition_status"]
+
+    lines = [
+        "## V4.0+ Goldilocks Zone & QIM Context",
+        "",
+        "### Goldilocks Zone Analysis",
+        "",
+        f"**Contact Boundary Coupling (Cc):** {cc}",
+    ]
+
+    # Cc health assessment based on thresholds
+    c_min = qim_ctx["coupling_threshold_min"]
+    c_max = qim_ctx["coupling_threshold_max"]
+    if isinstance(cc, (int, float)) and isinstance(c_min, (int, float)) and isinstance(c_max, (int, float)):
+        if cc < c_min:
+            lines.append("- Cc below minimum threshold — isolation risk: the holon may be under-connected, rejecting catalyst.")
+        elif cc > c_max:
+            lines.append("- Cc above maximum threshold — confluence risk: the holon may be over-merged, losing boundary integrity.")
+        else:
+            lines.append("- Cc within Goldilocks Zone — healthy coupling balance: catalyst exchange is optimal.")
+    else:
+        lines.append("- Cc thresholds not determined — cannot assess coupling health.")
+
+    lines.append("")
+    lines.append(f"**Pathology State:** {pathology}")
+    if pathology not in ("undetermined", "none"):
+        lines.append(f"- Active pathology detected: {pathology}. This affects how the holon processes catalyst at its contact boundary.")
+    else:
+        lines.append("- No active pathology detected.")
+
+    lines.append("")
+    lines.append(f"**Scale Transition Status:** {transition}")
+    transition_descriptions = {
+        "stable": "Holon is in a stable configuration — no active scale transition.",
+        "valence_sharing": "Holon is sharing valence capacity with neighbouring holons — incipient bonding.",
+        "orbital_hybridization": "Holon is reconfiguring its relational alignment — active structural change.",
+        "shell_promotion": "Holon is preparing to transition to a higher boundary depth — imminent scale shift.",
+    }
+    desc = transition_descriptions.get(transition, "")
+    if desc:
+        lines.append(f"- {desc}")
+
+    lines.append("")
+    lines.append("### QIM Configuration & Subshell Archetype")
+    lines.append("")
+    lines.append(f"**n (boundary depth):** {n}")
+    lines.append(f"**l (symmetry geometry):** {l_val}")
+    lines.append(f"**ml (relational alignment):** {ml}")
+    lines.append(f"**ms (polarity):** {ms}")
+
+    # Look up subshell archetype from taxonomy if n is an integer
+    subshell_archetype = ""
+    if isinstance(n, int) and n >= 1 and n <= 19:
+        try:
+            from .taxonomy import get_subshell_for_depth
+            subshell_info = get_subshell_for_depth(n)
+            if subshell_info:
+                subshell_archetype = (
+                    f"- Subshell archetype: **{subshell_info.get('subshell', '?')}** "
+                    f"({subshell_info.get('name', '')}) — {subshell_info.get('description', '')} "
+                    f"in Shell {subshell_info.get('shell', '?')}. "
+                    f"Bonding capacity: {subshell_info.get('bonding_capacity', '?')}."
+                )
+        except Exception:
+            subshell_archetype = "- (subshell archetype lookup unavailable)"
+    else:
+        subshell_archetype = "- (boundary depth not yet determined — subshell archetype cannot be resolved)"
+
+    if subshell_archetype:
+        lines.append(subshell_archetype)
+
+    lines.append("")
+    lines.append("### Charge, Valence & Bonding Configuration")
+    lines.append("")
+    lines.append(f"**Holonic Charge Z:** {z}")
+    lines.append(f"**Valence:** {valence}")
+    lines.append(f"**Bonding Type:** {bonding_type}")
+
+    # Bonding type description from taxonomy
+    if bonding_type != "undetermined":
+        bonding_descriptions = {
+            "ionic": "Ionic bonding — electrostatic attraction between opposing-polarity holons (STO↔STS pairing). High stability when Cc is in range.",
+            "covalent": "Covalent bonding — shared relational dynamics between similar-depth holons. Moderate to high stability.",
+            "coordinate": "Coordinate bonding — donor-acceptor relationship between different-depth holons. Stability is context-dependent.",
+            "metallic": "Metallic bonding — delocalized collective bonding across many holons. High stability when resonance is maintained.",
+        }
+        bd = bonding_descriptions.get(bonding_type, "")
+        if bd:
+            lines.append(f"- {bd}")
+
+    lines.append("")
+    if isinstance(bonds, list) and bonds:
+        lines.append(f"**Active Bonds ({len(bonds)}):**")
+        for bond in bonds:
+            target = bond.get("target_holon_id", "unknown")
+            btype = bond.get("bond_type", "undetermined")
+            strength = bond.get("strength", "?")
+            lines.append(f"  - **{target}** ({btype}, strength={strength})")
+    else:
+        lines.append("**Active Bonds:** (none)")
+
+    return "\n".join(lines)
+
+
+def _build_shadow_qim_integration_block(qim_ctx: dict) -> str:
+    """Build formatted Shadow-QIM Integration context block for shadow synthesis prompts.
+
+    Cross-references shadow dynamics (drives, projection ecology) with
+    QIM parameters (polarity ms, charge Z, valence) to reveal how the
+    holon's quantum configuration relates to its shadow architecture.
+    """
+    ms = qim_ctx["polarity_ms"]
+    z = qim_ctx["holonic_charge_z"]
+    valence = qim_ctx["valence"]
+    l_val = qim_ctx["symmetry_geometry_l"]
+    n = qim_ctx["boundary_depth_n"]
+    bonding_type = qim_ctx["bonding_type"]
+    pathology = qim_ctx["pathology_state"]
+
+    lines = [
+        "## V4.0+ Shadow-QIM Integration",
+        "",
+        "Cross-reference the holon's Quantum Isomorphism parameters with its shadow architecture:",
+        "",
+        "### Polarity Alignment & Shadow Projection Ecology",
+        "",
+        f"**Spin Polarity ms:** {ms}",
+    ]
+
+    if ms == "STO":
+        lines.append("- STO polarity suggests service-to-others orientation — projections may manifest as over-giving, self-sacrifice,")
+        lines.append("  or failure to hold healthy boundaries. Golden shadow likely involves blocked self-assertion.")
+    elif ms == "STS":
+        lines.append("- STS polarity suggests service-to-self orientation — projections may manifest as exploitation, control-seeking,")
+        lines.append("  or paranoia about others' intentions. Dark shadow likely involves unacknowledged power drives.")
+    else:
+        lines.append("- Polarity not yet determined — analyse available shadow data to infer teleological orientation.")
+
+    lines.append("")
+    lines.append("### Charge Dynamics & Drive Balance")
+    lines.append("")
+    lines.append(f"**Holonic Charge Z:** {z}")
+    lines.append(f"**Valence:** {valence}")
+
+    if isinstance(z, int) and isinstance(valence, int) and valence > 0:
+        utilization = z / valence if valence else 0
+        if utilization < 0.3:
+            lines.append("- Low charge-to-valence ratio — the holon has significant untapped bonding capacity.")
+            lines.append("  Drives may be under-utilized, manifesting as stagnation or unrealized potential.")
+        elif utilization < 0.7:
+            lines.append("- Moderate charge-to-valence ratio — reasonable utilization of bonding capacity.")
+            lines.append("  Drive dynamics likely balanced but with room for additional engagement.")
+        else:
+            lines.append("- High charge-to-valence ratio — bonding capacity is nearly saturated.")
+            lines.append("  Drives may be over-extended, manifesting as inertia or burnout risk.")
+
+    lines.append("")
+    lines.append("### Boundary Configuration & Pathology Shadow Link")
+    lines.append("")
+
+    if pathology not in ("undetermined", "none", "balanced"):
+        lines.append(f"- Current pathology ({pathology}) creates a systemic distortion in how the holon")
+        lines.append("  encounters and processes catalyst. This pathology directly feeds the shadow projection")
+        lines.append("  ecology — what is refused at the boundary is projected outward.")
+    else:
+        lines.append("- No active boundary pathology. Shadow dynamics arise from drives and historical fractures,")
+        lines.append("  not from contact boundary distortion.")
+
+    lines.append("")
+    if bonding_type != "undetermined":
+        lines.append(f"### Bonding Strategy: {bonding_type}")
+        lines.append("")
+        lines.append(f"- The holon's primary bonding strategy ({bonding_type}) shapes how it relates to others and")
+        lines.append("  how shadow content is distributed across its relational field. This bonding pattern")
+        lines.append("  should be considered when mapping projection targets.")
+
+    return "\n".join(lines)
+
+
+def _build_bonding_analysis_block(qim_ctx: dict) -> str:
+    """Build formatted Bonding Analysis context for root/profile synthesis prompts.
+
+    Returns markdown describing active bonds between this holon and others.
+    """
+    bonds = qim_ctx["active_bonds"]
+    valence = qim_ctx["valence"]
+    bonding_type = qim_ctx["bonding_type"]
+
+    lines = [
+        "## V4.0+ Active Bonds (Relational Bonding Analysis)",
+        "",
+    ]
+
+    if bonding_type != "undetermined":
+        lines.append(f"**Primary Bonding Strategy:** {bonding_type}")
+        lines.append("")
+
+    if isinstance(valence, int):
+        lines.append(f"**Bonding Capacity (Valence):** {valence}")
+        lines.append("")
+
+    if isinstance(bonds, list) and bonds:
+        lines.append(f"**Active Bonds ({len(bonds)}):**")
+        lines.append("")
+        for bond in bonds:
+            target = bond.get("target_holon_id", "unknown")
+            btype = bond.get("bond_type", "undetermined")
+            strength = bond.get("strength", 0.5)
+            lines.append(f"### {target}")
+            lines.append(f"")
+            lines.append(f"- **Type:** {btype}")
+            lines.append(f"- **Strength:** {strength}")
+            lines.append(f"- **Description:** Active bond between this holon and {target}.")
+            lines.append("  Bonding pattern reflects the relational topology of the holon's developmental niche.")
+            lines.append("")
+
+        # Warn if bonds exceed valence
+        if isinstance(valence, int) and valence > 0 and len(bonds) > valence:
+            lines.append(f"> ⚠️ **Note:** Active bonds ({len(bonds)}) exceed valence capacity ({valence}).")
+            lines.append("> The holon has more relational commitments than its current bonding capacity supports.")
+            lines.append("> This may indicate over-extension or an impending reconfiguration.")
+    else:
+        lines.append("No active bonds recorded. The holon may be in an isolated configuration")
+        lines.append("or bonds have not yet been mapped.")
+
+    return "\n".join(lines)
+
+
 # ─── Content collectors (upgraded from cli helpers) ───────────
 
 def collect_content(holon: Holon, layer: str,
@@ -568,6 +864,9 @@ def collect_content(holon: Holon, layer: str,
         "holon_type": holon.holon_type,
         "stage_cog": str(holon.meta.get("stage", {}).get("center_of_gravity", []) or []),
     }
+
+    # V4.0+ QIM context — hoisted here so layer blocks can reference it
+    qim_ctx = collect_qim_context(holon.meta)
 
     if layer == "stage":
         if not quadrant or not aspect:
@@ -606,6 +905,7 @@ def collect_content(holon: Holon, layer: str,
         ctx["ur_overview"] = _read_q("UR", "overview")
         ctx["ll_overview"] = _read_q("LL", "overview")
         ctx["lr_overview"] = _read_q("LR", "overview")
+        ctx["v4_qim_context"] = _build_qim_context_block(qim_ctx)
 
     elif layer == "root":
         ic = hp / "_Synthesis" / "_INTEGRAL_COHERENCE.md"
@@ -620,11 +920,30 @@ def collect_content(holon: Holon, layer: str,
             else "(shadow analysis not yet synthesized)"
         )
         ctx["trajectory_scenarios"] = _collect_dir_texts(ts_dir)
+        ctx["v4_bonding_analysis"] = _build_bonding_analysis_block(qim_ctx)
 
     # Timeline context — inject for all synthesis layers
     tl = _collect_timeline_context(hp)
     if tl:
         ctx.update(tl)
+
+    # V4.0+ QIM, Goldilocks Zone & Bonding context — inject for all synthesis layers
+    ctx["qim_boundary_depth_n"] = qim_ctx["boundary_depth_n"]
+    ctx["qim_symmetry_geometry_l"] = qim_ctx["symmetry_geometry_l"]
+    ctx["qim_relational_alignment_ml"] = qim_ctx["relational_alignment_ml"]
+    ctx["qim_polarity_ms"] = qim_ctx["polarity_ms"]
+    ctx["qim_holonic_charge_z"] = qim_ctx["holonic_charge_z"]
+    ctx["qim_valence"] = qim_ctx["valence"]
+    ctx["qim_bonding_type"] = qim_ctx["bonding_type"]
+    ctx["qim_active_bonds"] = str(qim_ctx["active_bonds"])
+    ctx["gz_contact_boundary_coupling_cc"] = qim_ctx["cc_coefficient"]
+    ctx["gz_environmental_catalyst_delta_phi"] = qim_ctx["environmental_catalyst_delta_phi"]
+    ctx["gz_resonance_intensity_i_res"] = qim_ctx["resonance_intensity_i_res"]
+    ctx["gz_gamma_scaling_constant"] = qim_ctx["gamma_scaling_constant"]
+    ctx["gz_coupling_threshold_min"] = qim_ctx["coupling_threshold_min"]
+    ctx["gz_coupling_threshold_max"] = qim_ctx["coupling_threshold_max"]
+    ctx["gz_pathology_state"] = qim_ctx["pathology_state"]
+    ctx["gz_scale_transition_status"] = qim_ctx["scale_transition_status"]
 
     if layer == "catalyst":
         metabolic = holon.meta.get("metabolic_dynamics", {}) or {}
@@ -652,6 +971,7 @@ def collect_content(holon: Holon, layer: str,
         ctx["drives_momentum"] = drives.get("momentum", "undetermined")
         ctx["drives_inertia"] = drives.get("inertia", "undetermined")
         ctx["drives_primary_vector"] = drives.get("primary_vector", "undetermined")
+        ctx["v4_shadow_qim_integration"] = _build_shadow_qim_integration_block(qim_ctx)
 
     elif layer == "drives":
         ds = holon.meta.get("drives_and_shadows", {}) or {}

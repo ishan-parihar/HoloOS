@@ -782,3 +782,19 @@ The attractor fields are always existent in the backdrop. The holon evolves by r
 8. **The transformation vectors** — heal/evolve (Agape + Agency) and evolve/heal (Eros + Communion)
 9. **The disintegrative dynamics** — negative feedback loops and stagnation paths
 10. **The ideal rate of change** — determined by holon complexity when drives are harmonious
+
+---
+
+## 15. Goldilocks Stabilization and Boundary Integrity
+
+While Section 13 describes how internal drive pathologies (addictions and allergies) degrade a holon's structural integrity, the holon's capacity to maintain drive balance is heavily determined by its ambient relational medium. 
+
+This environmental stabilizer is formalized as the **Universal Goldilocks Zone** (fully documented in `./goldilocks_zone_architecture.md`). 
+
+### 15.1 Preventing Disintegrative Cascades
+The Goldilocks Zone acts as the external homeostatic buffer that protects the holon from falling into active disintegrative loops and passive stagnation paths:
+*   **Preventing the Active Loop (Confluence):** By maintaining the coupling coefficient below the threshold of collapse ($C_c < C_{\text{max}}$), the environment preserves the individual's core stabilizing units (Holonic Charge $Z$) from dissolving into collective herd-mind or thermal chaos.
+*   **Preventing the Passive Atrophy (Isolation):** By providing sufficient catalyst flux above the starvation threshold ($C_c > C_{\text{min}}$), the environment prevents the contact boundary from hardening into an impermeable barrier, preserving the momentum of the drives.
+
+### 15.2 Securing the Ideal Rate of Change
+When the holon is held within this ambient Goldilocks Zone, the horizontal (Agency ↔ Communion) and vertical (Eros ↔ Agape) drives are kept in harmonious resonance. This direct energetic stabilization maintains the **Ideal Rate of Change** and provides the necessary evolutionary conditions for stable, multi-scale orbital hybridization and permanent S-code scale-ups ($n \to n+1$).

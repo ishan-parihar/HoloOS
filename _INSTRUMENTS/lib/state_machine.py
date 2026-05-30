@@ -234,6 +234,46 @@ def init_state_history(holon_path: Path) -> None:
 
 # ── Query helpers ─────────────────────────────────────────────────────────────
 
+# ── Scale-transition inference (dynamic, v4.0+) ──────────────
+
+def infer_scale_transition_status(holon_meta: dict) -> str:
+    """Dynamically infer scale transition status from Goldilocks Zone parameters.
+
+    Uses Cc (contact_boundary_coupling_cc) relative to coupling thresholds:
+      - Cc < threshold_min           → 'in_isolation'
+      - Cc within 0.05 of threshold_min → 'approaching_isolation'
+      - Cc within 0.05 of threshold_max → 'approaching_confluence'
+      - Cc > threshold_max           → 'in_confluence'
+      - Otherwise                    → 'stable'
+
+    Returns a string status (not stored in _meta.yaml — computed on query).
+    """
+    gz = holon_meta.get("goldilocks_zone", {}) or {}
+    cc = gz.get("contact_boundary_coupling_cc")
+    if cc is None:
+        return "undetermined"
+    cc_min = gz.get("coupling_threshold_min", 0.2)
+    cc_max = gz.get("coupling_threshold_max", 0.8)
+    try:
+        cc = float(cc)
+        cc_min = float(cc_min)
+        cc_max = float(cc_max)
+    except (TypeError, ValueError):
+        return "undetermined"
+
+    margin = 0.05
+
+    if cc < cc_min:
+        if cc >= cc_min - margin:
+            return "approaching_isolation"
+        return "in_isolation"
+    if cc > cc_max:
+        if cc <= cc_max + margin:
+            return "approaching_confluence"
+        return "in_confluence"
+    return "stable"
+
+
 def find_by_phase(
     holons,
     cycle: str,

@@ -55,6 +55,21 @@ def _matches_holon_type(holon: Holon, ht: str) -> bool:
     return holon.holon_type == ht
 
 
+def _matches_qim_s(holon: Holon, val: str) -> bool:
+    qim = holon.meta.get("quantum_isomorphism", {}) or {}
+    return qim.get("symmetry_geometry_l") == val
+
+
+def _matches_pathology(holon: Holon, val: str) -> bool:
+    gz = holon.meta.get("goldilocks_zone", {}) or {}
+    return gz.get("pathology_state") == val
+
+
+def _matches_scale_transition(holon: Holon, val: str) -> bool:
+    gz = holon.meta.get("goldilocks_zone", {}) or {}
+    return gz.get("scale_transition_status") == val
+
+
 def query(scale: str = None,
           type_code: str = None,
           holon_type: str = None,
@@ -69,7 +84,10 @@ def query(scale: str = None,
           distortion_mode: str = None,
           transition_state: str = None,
           teleological_polarity: str = None,
-          drives_momentum: str = None) -> list:
+          drives_momentum: str = None,
+          qim_s: str = None,
+          pathology: str = None,
+          scale_transition: str = None) -> list:
     """Filter holons by criteria. Returns list of matching Holon objects."""
     results = []
     for holon in discover_holons():
@@ -102,6 +120,12 @@ def query(scale: str = None,
         if teleological_polarity and holon.meta.get("evolutionary_dynamics", {}).get("teleological_polarity", {}).get("dominant_orientation") != teleological_polarity:
             continue
         if drives_momentum and holon.meta.get("drives_and_shadows", {}).get("drives", {}).get("momentum") != drives_momentum:
+            continue
+        if qim_s and not _matches_qim_s(holon, qim_s):
+            continue
+        if pathology and not _matches_pathology(holon, pathology):
+            continue
+        if scale_transition and not _matches_scale_transition(holon, scale_transition):
             continue
         results.append(holon)
     return results

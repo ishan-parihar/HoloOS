@@ -1,0 +1,71 @@
+# HoloOS Plugin Registry
+# Defines available framework plugins that extend core holon functionality.
+# Each plugin provides schema fragments, synthesis layers, and field definitions.
+# Plugins are opt-in per holon via the `framework_plugins` field in _meta.yaml.
+
+plugins:
+  integral:
+    name: "Integral Framework"
+    version: "5.0"
+    description: >
+      AQAL quadrants, holarchical development, Spiral Dynamics vMeme stages,
+      Shadow Architecture, tetra-axes scalar system, Archetypal Mind (lesser/greater
+      cycles), Quantum Isomorphism Model, and Goldilocks Zone contact-boundary dynamics.
+    author: "Ken Wilber / HoloOS Foundation"
+    requires_core: ">=1.0.0"
+    provides:
+      meta_fields:
+        - metabolic_dynamics
+        - evolutionary_dynamics
+        - drives_and_shadows
+        - archetypal_mind
+        - goldilocks_zone
+        - quantum_isomorphism
+        - center_of_gravity_stage
+        - cumulative_consciousness_index
+        - holonic_integrity
+        - balance_multiplier
+        - health_score
+        - components
+      synthesis_layers:
+        - stage
+        - aspect
+        - quadrant
+        - aggregate
+        - holon
+        - root
+        - catalyst
+        - shadow
+        - drives
+        - great-way
+        - transformation
+        - polarity
+        - compare
+        - stage-slice
+        - briefing
+      taxonomy_categories:
+        - spiral_dynamics
+        - stage_structure
+        - line_development
+        - quadrants
+        - shadow_aspects
+    meta_schema: "integral_v5.schema.json"
+
+  primordial:
+    name: "Primordial Ontology"
+    version: "1.0"
+    description: >
+      Pre-universe ontological structure: the Logos as first modelable entity,
+      Causal Realm (formless consciousness), Subtle Realm (archetypal forms),
+      Involution Sequence dynamics (descent of Spirit through the Great Chain),
+      and tetra-axes coordinate system for pre-physical existence.
+    author: "HoloOS R&D"
+    requires_core: ">=1.0.0"
+    provides:
+      meta_fields:
+        - tetra_coordinates
+        - involution_dynamics
+        - logos_configuration
+      synthesis_layers: []
+      taxonomy_categories: []
+    meta_schema: "primordial_v1.schema.json"

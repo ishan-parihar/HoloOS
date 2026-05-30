@@ -49,7 +49,11 @@ _INSTRUMENTS/      ← Your toolkit
   templates/       ← Jinja2 templates (holon scaffolding, quadrant structure)
 
 99_ARCHIVE/        ← Historical snapshots. Don't modify.
-docs/              ← Architecture docs, specs, audit reports
+_THEORY/           ← Unified theoretical foundation (was fragmented across legacy docs/)
+                     ├── 01_Epistemology/       ← How we know: protocols, typologies, frameworks
+                     ├── 02_Ontology/           ← What is: architecture of reality
+                     ├── 03_Derivative/         ← Applied ontology: sub-octaves, mappings
+                     └── 04–12/                ← Domain-specific theory lenses
 ```
 
 ### Holon Anatomy (identical at every scale)

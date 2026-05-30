@@ -1,6 +1,7 @@
 """Validation: JSON Schema for YAML, frontmatter parsing, structural checks."""
 
 import json
+import math
 import re
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -62,6 +63,283 @@ def _detect_schema_version(meta: dict) -> str:
     return "holon_meta.schema.json"
 
 
+# ── Goldilocks Zone per-scale Cc thresholds ──────────────────────────────
+
+def get_cc_thresholds(scale_code: str) -> tuple[float, float]:
+    """Return (Cmin, Cmax) for the given scale code.
+
+    Larger scales (higher S-numbers) require tighter coupling ranges.
+    Falls back to (0.2, 0.8) for unrecognized scale codes.
+    """
+    m = re.search(r'\d+', str(scale_code))
+    n = int(m.group()) if m else 0
+
+    if n >= 30:       # Universe / galactic scales (S30+)
+        return (0.30, 0.70)
+    elif n >= 11:     # Civilization / planetary (S11-S29)
+        return (0.25, 0.75)
+    elif n >= 7:      # Nation / large orgs (S07-S10)
+        return (0.20, 0.80)
+    elif n >= 4:      # Communities / cities (S04-S06)
+        return (0.15, 0.85)
+    else:             # Persons / small groups (S00-S03)
+        return (0.10, 0.90)
+
+
+def calculate_cc_coefficient(meta: dict, scale_code: str | None = None) -> dict:
+    """Calculate the Goldilocks Zone coupling coefficient Cc.
+
+    Cc = e^(-Delta_Phi) * tanh(gamma * I_res)
+
+    Extracts ``environmental_catalyst_delta_phi`` and ``resonance_intensity_i_res``
+    from the ``goldilocks_zone`` block. Uses ``gamma_scaling_constant`` (default 1.0).
+
+    Thresholds (per-scale via get_cc_thresholds or global defaults):
+      - Cc < Cmin  → ``isolation`` pathology, ``blocked`` transition
+      - Cc > Cmax  → ``confluence`` pathology, ``risky`` transition
+      - otherwise  → ``none`` pathology, ``ready`` transition
+
+    The ``scale_code`` parameter enables per-scale threshold defaults.
+    Explicit ``cc_min_threshold`` / ``cc_max_threshold`` in the meta always take precedence.
+
+    Returns dict with keys ``cc_value``, ``pathology_state``, ``scale_transition_status``.
+    """
+    gz = meta.get("goldilocks_zone", {})
+    if not isinstance(gz, dict):
+        gz = {}
+
+    # Determine thresholds: explicit meta values > per-scale defaults > global defaults
+    if gz.get("cc_min_threshold") is not None:
+        c_min = float(gz["cc_min_threshold"])
+    elif scale_code:
+        c_min, _ = get_cc_thresholds(scale_code)
+    else:
+        c_min = 0.2
+
+    if gz.get("cc_max_threshold") is not None:
+        c_max = float(gz["cc_max_threshold"])
+    elif scale_code:
+        _, c_max = get_cc_thresholds(scale_code)
+    else:
+        c_max = 0.8
+
+    delta_phi = gz.get("environmental_catalyst_delta_phi", 0.5)
+    i_res = gz.get("resonance_intensity_i_res", 0.5)
+    gamma = gz.get("gamma_scaling_constant", 1.0)
+
+    # Coerce undetermined string values to sensible defaults
+    for varname in ("delta_phi", "i_res", "gamma"):
+        val = locals()[varname]
+        if isinstance(val, str) and val.strip() in ("undetermined", ""):
+            defaults = {"delta_phi": 0.5, "i_res": 0.5, "gamma": 1.0}
+            if varname == "delta_phi":
+                delta_phi = defaults[varname]
+            elif varname == "i_res":
+                i_res = defaults[varname]
+            else:
+                gamma = defaults[varname]
+
+    try:
+        delta_phi = float(delta_phi)
+        i_res = float(i_res)
+        gamma = float(gamma)
+    except (TypeError, ValueError):
+        return {
+            "cc_value": None,
+            "pathology_state": "undetermined",
+            "scale_transition_status": "undetermined",
+        }
+
+    cc = math.exp(-delta_phi) * math.tanh(gamma * i_res)
+
+    if cc < c_min:
+        pathology_state = "isolation"
+        scale_transition_status = "blocked"
+    elif cc > c_max:
+        pathology_state = "confluence"
+        scale_transition_status = "risky"
+    else:
+        pathology_state = "none"
+        scale_transition_status = "ready"
+
+    return {
+        "cc_value": round(cc, 6),
+        "pathology_state": pathology_state,
+        "scale_transition_status": scale_transition_status,
+    }
+
+
+def validate_qim_parameters(meta: dict) -> list:
+    """Validate Quantum Isomorphism Model (QIM) parameters.
+
+    Checks:
+      - ``quantum_isomorphism.boundary_depth_n`` is an integer 1–19
+      - ``quantum_isomorphism.symmetry_geometry_l`` is one of ``s``, ``p``, ``d``, ``f``
+      - ``quantum_isomorphism.polarity_ms`` is one of ``STO``, ``STS``, ``undetermined``
+      - ``boundary_depth_n`` matches the expected subshell
+        (1–3=s, 4–6=p, 7–11=d, 12–19=f)
+
+    Returns a list of error-message strings (empty if valid).
+    """
+    errors: list = []
+
+    qim = meta.get("quantum_isomorphism", {})
+    if not isinstance(qim, dict):
+        return errors
+
+    n = qim.get("boundary_depth_n")
+    if n is not None:
+        if isinstance(n, bool) or not isinstance(n, int):
+            errors.append(
+                "quantum_isomorphism.boundary_depth_n must be an integer, "
+                f"got {type(n).__name__}"
+            )
+        elif n < 1 or n > 19:
+            errors.append(
+                f"quantum_isomorphism.boundary_depth_n must be 1-19, got {n}"
+            )
+        else:
+            # Subshell mapping
+            if 1 <= n <= 3:
+                expected_l = "s"
+            elif 4 <= n <= 6:
+                expected_l = "p"
+            elif 7 <= n <= 11:
+                expected_l = "d"
+            else:
+                expected_l = "f"
+
+            actual_l = qim.get("symmetry_geometry_l")
+            if (
+                actual_l is not None
+                and isinstance(actual_l, str)
+                and actual_l not in ("undetermined", "")
+                and actual_l != expected_l
+            ):
+                errors.append(
+                    f"quantum_isomorphism: boundary_depth_n={n} expects "
+                    f"subshell '{expected_l}', but symmetry_geometry_l is "
+                    f"'{actual_l}'"
+                )
+
+    l_val = qim.get("symmetry_geometry_l")
+    valid_l = {"s", "p", "d", "f"}
+    if l_val is not None and isinstance(l_val, str) and l_val not in ("undetermined", ""):
+        if l_val not in valid_l:
+            errors.append(
+                f"quantum_isomorphism.symmetry_geometry_l must be one of "
+                f"{sorted(valid_l)}, got '{l_val}'"
+            )
+
+    ms = qim.get("polarity_ms")
+    valid_ms = {"STO", "STS", "undetermined"}
+    if ms is not None and ms not in valid_ms:
+        errors.append(
+            f"quantum_isomorphism.polarity_ms must be one of "
+            f"{sorted(valid_ms)}, got '{ms}'"
+        )
+
+    return errors
+
+
+def validate_bonding_coherence(meta: dict) -> list:
+    """Validate Holonic Charge Z, Valence, and Bonding coherence.
+
+    Checks:
+      - If ``bonding_type`` is not ``undetermined``, the holon must have
+        at least one edge (parent, child, or semantic relation).
+      - If ``active_bonds`` is non-empty, each ``target_holon_id`` must
+        exist as a known holon in the repository.
+      - If ``valence`` is 0, warn that the holon has no bonding capacity.
+      - If ``valence`` > 0 and ``active_bonds`` length exceeds ``valence``,
+        warn that active bonds exceed valence capacity.
+
+    Returns a list of (severity, rule, message) tuples (empty if valid).
+    """
+    issues: list = []
+
+    qim = meta.get("quantum_isomorphism", {})
+    if not isinstance(qim, dict):
+        return issues
+
+    bonding_type = qim.get("bonding_type", "undetermined")
+    valence = qim.get("valence", 4)
+    active_bonds = qim.get("active_bonds", [])
+
+    # Check 1: Bonding type coherence — non-undetermined bonding_type needs edges
+    if bonding_type != "undetermined":
+        edges = meta.get("edges", {})
+        has_parent = bool(edges.get("parent"))
+        has_children = bool(edges.get("children"))
+        has_semantic = bool(edges.get("semantic", {}).get("related") or
+                            edges.get("semantic", {}).get("influences") or
+                            edges.get("semantic", {}).get("influenced_by"))
+        if not has_parent and not has_children and not has_semantic:
+            issues.append((
+                "warning", "bonding-type-no-edges",
+                f"bonding_type is '{bonding_type}' but holon has no edges — "
+                f"holons with defined bonding types should have at least one "
+                f"edge relationship (parent, child, or semantic)"
+            ))
+
+    # Check 2: Active bonds target existence
+    if isinstance(active_bonds, list) and len(active_bonds) > 0:
+        from .holon import find_holon_by_id
+        for i, bond in enumerate(active_bonds):
+            if not isinstance(bond, dict):
+                continue
+            target_id = bond.get("target_holon_id")
+            if target_id and not find_holon_by_id(target_id):
+                issues.append((
+                    "warning", "bond-target-not-found",
+                    f"active_bonds[{i}].target_holon_id '{target_id}' "
+                    f"does not match any known holon in the repository"
+                ))
+
+    # Check 3: Valence zero warning
+    if isinstance(valence, int) and valence == 0:
+        issues.append((
+            "info", "valence-zero",
+            f"valence is 0 — holon has no bonding capacity and cannot "
+            f"form active bonds with other holons"
+        ))
+
+    # Check 4: Active bonds exceed valence capacity
+    if (isinstance(valence, int) and valence > 0
+            and isinstance(active_bonds, list)
+            and len(active_bonds) > valence):
+        issues.append((
+            "warning", "bonds-exceed-valence",
+            f"active_bonds count ({len(active_bonds)}) exceeds valence "
+            f"capacity ({valence}) — holon has more active bonds than its "
+            f"bonding capacity allows"
+        ))
+
+    return issues
+
+
+def _detect_tetra_axes_id(meta: dict) -> bool:
+    """Return True if *meta* uses the tetra-axes ID format.
+
+    Tetra-axes format::
+        H.{UL|UR|LL|LR}{scale}.{UL|UR|LL|LR}{scale}...{slug}
+
+    where the ID body contains two or more quadrant-prefixed scale codes.
+    """
+    hid = meta.get("holon_id", "")
+    if not isinstance(hid, str):
+        return False
+    # Pattern matches 2+ quadrant-prefixed scale segments followed by a slug
+    return bool(
+        re.match(
+            r"^H\.(?:(?:UL|UR|LL|LR|Interior|Exterior)\d{2}[a-z]*\.)"
+            r"{2,}"
+            r"[a-z0-9-]+$",
+            hid,
+        )
+    )
+
+
 def validate_meta(meta: dict, path: str = "") -> list:
     """Validate _meta.yaml against schema. Returns list of (severity, rule, message)."""
     if not HAS_JSONSCHEMA:
@@ -73,6 +351,10 @@ def validate_meta(meta: dict, path: str = "") -> list:
     for err in validator.iter_errors(meta):
         loc = ".".join(str(p) for p in err.absolute_path) or "(root)"
         issues.append(("error", "meta-schema", f"{loc}: {err.message}"))
+
+    from .plugin import validate_framework_plugins
+    for sev, rule, msg in validate_framework_plugins(meta):
+        issues.append((sev, rule, msg))
 
     # Warn about old-location flat blocks — direct user toward v5 migration
     from .migration_v5 import has_old_blocks
@@ -88,6 +370,7 @@ def validate_meta(meta: dict, path: str = "") -> list:
     iner = mc.inertia(meta)
     prim_vector = mc.primary_vector(meta)
     eros_agape = mc.eros_agape_balance(meta)
+    agency_communion = mc.drives(meta).get("agency_communion_balance", "undetermined")
     fractures = mc.dark_fractures(meta)
     horizon = mc.golden_horizon(meta)
 
@@ -126,6 +409,81 @@ def validate_meta(meta: dict, path: str = "") -> list:
                                f"Stalling: active resistance mechanism in golden potential_horizon, "
                                f"so vertical ascending drive (eros) is stalled "
                                f"(eros_agape_balance: '{eros_agape}', primary_vector: '{prim_vector}')"))
+
+    # Rule 8: Retroflection (Agency dark-addiction + Communion dark-allergy)
+    if dist_mode == "retroflection":
+        if agency_communion not in ("agency_dominant", "undetermined"):
+            issues.append(("error", "coupling-retroflection",
+                           f"Retroflection: contact_boundary distortion_mode is 'retroflection' "
+                           f"(Agency dark-addiction + Communion dark-allergy), "
+                           f"so agency_communion_balance should be 'agency_dominant', "
+                           f"got '{agency_communion}'"))
+
+    # Rule 9: Projection (Agency dark-addiction + Eros dark-allergy)
+    if dist_mode == "projection":
+        if agency_communion not in ("agency_dominant", "undetermined"):
+            issues.append(("error", "coupling-projection-agency",
+                           f"Projection: contact_boundary distortion_mode is 'projection' "
+                           f"(Agency dark-addiction + Eros dark-allergy), "
+                           f"so agency_communion_balance should be 'agency_dominant', "
+                           f"got '{agency_communion}'"))
+        if eros_agape not in ("descending_dominant", "undetermined"):
+            issues.append(("error", "coupling-projection-eros",
+                           f"Projection: contact_boundary distortion_mode is 'projection' "
+                           f"(Eros dark-allergy), "
+                           f"so eros_agape_balance should be 'descending_dominant' (agape), "
+                           f"got '{eros_agape}'"))
+
+    # ── v4.0+ Quantum Isomorphism Model (QIM) parameter validation ──────
+    qim_errors = validate_qim_parameters(meta)
+    for err in qim_errors:
+        issues.append(("error", "qim-validation", err))
+
+    # ── v4.0+ Goldilocks Zone Cc + drives coupling ──────────────────
+    if "goldilocks_zone" in meta and isinstance(meta["goldilocks_zone"], dict):
+        gz = meta["goldilocks_zone"]
+        scale_code = meta.get("stage_of_complexity")
+        cc_result = calculate_cc_coefficient(meta, scale_code)
+        gz_pathology = gz.get("pathology_state", "undetermined")
+        if gz_pathology in ("undetermined", "") and cc_result["cc_value"] is not None:
+            gz_pathology = cc_result["pathology_state"]
+
+        if cc_result["cc_value"] is not None:
+            issues.append(("info", "goldilocks-cc",
+                           f"Cc = {cc_result['cc_value']} "
+                           f"(pathology: {cc_result['pathology_state']}, "
+                           f"transition: {cc_result['scale_transition_status']})"))
+
+            stored_pathology = gz.get("pathology_state")
+            if stored_pathology and stored_pathology not in ("undetermined", ""):
+                if stored_pathology != cc_result["pathology_state"]:
+                    issues.append(("warning", "goldilocks-pathology-mismatch",
+                                   f"goldilocks_zone.pathology_state is '{stored_pathology}' "
+                                   f"but calculated Cc={cc_result['cc_value']:.4f} suggests "
+                                   f"'{cc_result['pathology_state']}'"))
+
+        mom = mc.momentum(meta)
+        if mom == "stagnant" and gz_pathology == "none":
+            issues.append(("warning", "coupling-stagnant-cc-healthy",
+                           "Stagnant drives momentum with healthy goldilocks_zone "
+                           "pathology_state='none' is unusual — expected isolation "
+                           "if truly stagnant"))
+
+        if mom == "erratic" and gz_pathology == "confluence":
+            issues.append(("warning", "coupling-erratic-confluence",
+                           "Erratic drives momentum with confluence pathology in "
+                           "goldilocks_zone indicates dissolution risk"))
+
+    # ── v4.0+ tetra-axes ID format detection ────────────────────────────
+    if _detect_tetra_axes_id(meta):
+        issues.append(("info", "tetra-axes-id",
+                       "Holon uses tetra-axes ID format (H.{UL|UR|LL|LR}{scale}...)"))
+
+    # ── Rule 7: Holonic Charge Z, Valence, and Bonding coherence ─────
+    bond_issues = validate_bonding_coherence(meta)
+    for sev, rule, msg in bond_issues:
+        issues.append((sev, rule, msg))
+
     return issues
 
 

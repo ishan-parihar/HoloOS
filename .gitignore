@@ -61,3 +61,6 @@ _INSTRUMENTS/tests/*.tmp
 
 # Logs
 *.log
+
+# Local research vault (large binary data, not source code)
+vault/

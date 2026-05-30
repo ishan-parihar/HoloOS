@@ -1,0 +1,255 @@
+# ════════════════════════════════════════════════════════════════
+# Octave-Density Map — 19-Level ↔ 8-Density ↔ VIBGYOR Ray Mapping
+# ════════════════════════════════════════════════════════════════
+# Principle: Each octave has 19 scalar levels organized into 7 or 8
+# densities. The 8th density of any octave = the 1st density of the
+# next octave (continuous transition boundary).
+#
+# Each density maps to one VIBGYOR ray of the 19-level scalar:
+#   Ray     Levels  Density  Individual II  Collective II
+#   Red     1-2     1st      0%             100%
+#   Orange  3-5     2nd      ~8%            ~92%
+#   Yellow  6-10    3rd      ~20%           ~80%
+#   Green   11-13   4th      ~40%           ~60%
+#   Blue    14-16   5th      ~65%           ~35%
+#   Indigo  17-18   6th      ~85%           ~15%
+#   Violet  19      7th      ~100%          ~0%
+#   (8th)   (-->)   (8th)    transitions to next octave
+#
+# The same 19-level VIBGYOR template applies at ANY ontological
+# depth (Causal Octave, Subtle Octave, Gross Octave, etc.).
+# ════════════════════════════════════════════════════════════════
+
+# ─── Octave definitions ─────────────────────────────────────────
+# Each octave represents a complete 19-level × 4-quadrant instantiation
+# of the invariant VIBGYOR template at a specific ontological depth.
+
+octave_density_map:
+  # ── Gross (Manifest) Octave: our familiar universe ──────────
+  # Levels 01-19, tetra coordinates UL01-19 : UR01-19 : LL01-19 : LR01-19
+  gross:
+    description: "The manifest universe octave — quantum/subatomic through intergalactic"
+    tetra_coordinates:
+      UL: {start: "01", end: "19"}
+      UR: {start: "01", end: "19"}
+      LL: {start: "01", end: "19"}
+      LR: {start: "01", end: "19"}
+    densities:
+      1:
+        name: "Awareness / Being"
+        levels: [1, 2]
+        ray: "red"
+        description: "Primordial elements, fire/air/water/earth, quantum foam, subatomic birth of matter"
+        ii_individual: 0.0
+        ii_collective: 1.0
+      2:
+        name: "Growth / Life Formation"
+        levels: [3, 4, 5]
+        ray: "orange"
+        description: "Molecular bonding, self-replication, cellular life, simple organisms"
+        ii_individual: 0.08
+        ii_collective: 0.92
+      3:
+        name: "Self-Consciousness / Choice"
+        levels: [6, 7, 8, 9, 10]
+        ray: "yellow"
+        description: "Complex biological life, nervous systems, self-reflective consciousness, individual identity"
+        ii_individual: 0.20
+        ii_collective: 0.80
+      4:
+        name: "Love / Compassion"
+        levels: [11, 12, 13]
+        ray: "green"
+        description: "Social integration, empathy, mutual understanding, cross-boundary harmony"
+        ii_individual: 0.40
+        ii_collective: 0.60
+      5:
+        name: "Wisdom / Light"
+        levels: [14, 15, 16]
+        ray: "blue"
+        description: "Archetypal synthesis, pattern recognition, wisdom transmission, systemic insight"
+        ii_individual: 0.65
+        ii_collective: 0.35
+      6:
+        name: "Unity / Cosmic Awareness"
+        levels: [17, 18]
+        ray: "indigo"
+        description: "Transpersonal integration, cosmic identity, energetic unity with all-that-is"
+        ii_individual: 0.85
+        ii_collective: 0.15
+      7:
+        name: "Gateway / Completion"
+        levels: [19]
+        ray: "violet"
+        description: "Octave completion, gateway to next octave, full actualization of this density's potential"
+        ii_individual: 1.0
+        ii_collective: 0.0
+      8:
+        name: "Next Octave Ingress"
+        levels: []
+        ray: "transition"
+        description: "8th density = 1st density of next octave. Continuous boundary, not a separate shell."
+
+  # ── Subtle Realm Octave: archetypal/imaginal forms ──────────
+  # Levels 01-19, tetra coordinates UL03-03 : UR03-03 : LL03-03 : LR03-03
+  subtle:
+    description: "The subtle realm octave — archetypal forms, Mundus Imaginalis, subtle energy"
+    tetra_coordinates:
+      UL: {start: "03", end: "03"}
+      UR: {start: "03", end: "03"}
+      LL: {start: "03", end: "03"}
+      LR: {start: "03", end: "03"}
+    densities:
+      1:
+        name: "Archetypal Self-Awareness"
+        levels: [1, 2]
+        ray: "red"
+        description: "First self-awareness of archetypal identity, elementary prototype emergence"
+        ii_individual: 0.0
+        ii_collective: 1.0
+      2:
+        name: "Archetypal Polarity Formation"
+        levels: [3, 4, 5]
+        ray: "orange"
+        description: "Polarization into distinct archetypal functions, relational differentiation"
+        ii_individual: 0.08
+        ii_collective: 0.92
+      3:
+        name: "Archetypal Structure / Order"
+        levels: [6, 7, 8, 9, 10]
+        ray: "yellow"
+        description: "Archetypal rank, hierarchy, story-structures, complex inter-archetypal relations"
+        ii_individual: 0.20
+        ii_collective: 0.80
+      4:
+        name: "Archetypal Law / Harmony"
+        levels: [11, 12, 13]
+        ray: "green"
+        description: "Graded reality structures, descent/ascension dynamics, archetypal law"
+        ii_individual: 0.40
+        ii_collective: 0.60
+      5:
+        name: "Crystalline Archetypal Form"
+        levels: [14, 15, 16]
+        ray: "blue"
+        description: "Crystallized patterns, archetypal syntax, number-forms, stable blueprint templates"
+        ii_individual: 0.65
+        ii_collective: 0.35
+      6:
+        name: "Archetypal Unity"
+        levels: [17, 18]
+        ray: "indigo"
+        description: "Integration beyond individual archetypes, trans-archetypal unity awareness"
+        ii_individual: 0.85
+        ii_collective: 0.15
+      7:
+        name: "Perfect Archetypal Self-Knowledge"
+        levels: [19]
+        ray: "violet"
+        description: "Complete archetypal completion, gateway to gross octave instantiation"
+        ii_individual: 1.0
+        ii_collective: 0.0
+      8:
+        name: "Gross Octave Ingress"
+        levels: []
+        ray: "transition"
+        description: "Completion of subtle = readiness for gross octave. Transitions to Gross 1st density."
+
+  # ── Causal Realm Octave: formless potentiality ──────────────
+  # Levels 01-19, tetra coordinates UL01-01 : UR01-01 : LL01-01 : LR01-01
+  causal:
+    description: "The causal realm octave — formless potentiality, consciousness-qualities, first differentiation from Logos"
+    tetra_coordinates:
+      UL: {start: "01", end: "01"}
+      UR: {start: "01", end: "01"}
+      LL: {start: "01", end: "01"}
+      LR: {start: "01", end: "01"}
+    densities:
+      1:
+        name: "Nascent Awareness"
+        levels: [1, 2]
+        ray: "red"
+        description: "First movement from Logos stillness, nascent quality-awareness, latent impulse"
+        ii_individual: 0.0
+        ii_collective: 1.0
+      2:
+        name: "Differential Polarity"
+        levels: [3, 4, 5]
+        ray: "orange"
+        description: "Primordial polarity, responsive motion-intent, dual-quality awareness"
+        ii_individual: 0.08
+        ii_collective: 0.92
+      3:
+        name: "Causal Field Emergence"
+        levels: [6, 7, 8, 9, 10]
+        ray: "yellow"
+        description: "Triune polarity, unified field, drive-quality emergence, affective tones"
+        ii_individual: 0.20
+        ii_collective: 0.80
+      4:
+        name: "Causal Light / Quality-Form"
+        levels: [11, 12, 13]
+        ray: "green"
+        description: "Quality norm-formation, stable quality-structures, proto-logical quality relations"
+        ii_individual: 0.40
+        ii_collective: 0.60
+      5:
+        name: "Causal System / Wisdom"
+        levels: [14, 15, 16]
+        ray: "blue"
+        description: "Formal quality-systems, meta-quality structures, crystallized quality-forms"
+        ii_individual: 0.65
+        ii_collective: 0.35
+      6:
+        name: "Integrative Causal Awareness"
+        levels: [17, 18]
+        ray: "indigo"
+        description: "Meta-causal integration, trans-quality awareness nearing completion"
+        ii_individual: 0.85
+        ii_collective: 0.15
+      7:
+        name: "Complete Causal Consciousness"
+        levels: [19]
+        ray: "violet"
+        description: "Causal octave completion, gateway to subtle realm instantiation"
+        ii_individual: 1.0
+        ii_collective: 0.0
+      8:
+        name: "Subtle Octave Ingress"
+        levels: []
+        ray: "transition"
+        description: "Completion of causal = readiness for subtle octave. Transitions to Subtle 1st density."
+
+# ─── Cross-octave relationships ────────────────────────────────
+# Fractal nesting: Each lower octave is contained within the 1st
+# density of the next higher octave.
+#   Causal 7th → Subtle 1st: Causal completion gates Subtle ingress
+#   Subtle 7th → Gross 1st: Subtle completion gates Gross ingress
+#   Gross 7th → Next Octave 1st: Gross completion gates trans-gross ingress
+#
+# The 19-level scalar is the UNIVERSAL METRIC applied at each depth.
+# Level N of any octave has the same VIBGYOR ray, QIM shell structure,
+# and II distribution ratio as level N of any other octave.
+
+# ─── Density-level crosswalk (for validation) ──────────────────
+# Quick lookup: which density does a given level belong to?
+level_to_density:
+  1: 1
+  2: 1
+  3: 2
+  4: 2
+  5: 2
+  6: 3
+  7: 3
+  8: 3
+  9: 3
+  10: 3
+  11: 4
+  12: 4
+  13: 4
+  14: 5
+  15: 5
+  16: 5
+  17: 6
+  18: 6
+  19: 7

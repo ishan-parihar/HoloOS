@@ -2,13 +2,57 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://civilizationos.local/schemas/holon-meta.json",
   "title": "Holon Meta Schema",
-  "description": "Unified Fractal-Holographic Meta Schema for HoloOS",
+  "description": "Unified Fractal-Holographic Meta Schema for HoloOS — v4.0+ adds Quantum Isomorphism Model (QIM) parameters (n, l, ml, ms), Goldilocks Zone contact-boundary dynamics (Cc coupling coefficient), and tetra-axes holon ID format supporting quadrant-prefixed scale codes (UL##/UR##/LL##/LR##). All v3.1 fields remain fully supported for backward compatibility.",
   "type": "object",
   "properties": {
     "holon_id": {
       "type": "string",
-      "pattern": "^H\\.S\\d{2}[a-z]*\\.(?:(?:UL|UR|LL|LR|Interior|Exterior)|T\\d{2})\\.[a-z0-9-]+$",
-      "description": "Self-derivatory ID: H.{scale}.{dimension}.{slug} \u2014 accepts v3 quadrants (UL/UR/LL/LR), v4 dimensions (Interior/Exterior), or type codes (T##)"
+      "pattern": "^H\\.(?:S\\d{2}[a-z]*|UL\\d{2}|UR\\d{2}|LL\\d{2}|LR\\d{2})\\.(?:S\\d{2}[a-z]*|UL\\d{2}|UR\\d{2}|LL\\d{2}|LR\\d{2}|T\\d{2}|UL|UR|LL|LR|Interior|Exterior)\\.[a-z0-9-]+$",
+      "description": "Self-derivatory ID: H.{axis1}.{axis2}.{slug} — v4.0 tetra-axes format accepts scale (S##), quadrant-prefixed scale (UL##/UR##/LL##/LR##), or type (T##). Backward-compatible with v3.1 (UL/UR/LL/LR/Interior/Exterior/T## second axis)."
+    },
+    "framework_plugins": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Opt-in framework plugin IDs that extend this holon's schema. If absent, defaults to ['integral'] for backward compatibility. Each referenced plugin must exist in _INSTRUMENTS/plugins/registry.yaml.",
+      "uniqueItems": true
+    },
+    "tetra_coordinates": {
+      "type": "object",
+      "description": "Ontological coordinate system: the tetra-axes scalar index (00-19) for each of the four quadrants. Each index represents an ontological level across all axes of existence. UL00 is the pre-physical ground of being; higher indices correspond to increasing complexity/depth. Dual-purpose: positions the holon in inter-holonic hierarchy AND maps its intra-holonic fractal structure.",
+      "properties": {
+        "UL": {
+          "type": "string",
+          "pattern": "^-?\\d{2}$",
+          "description": "Interior-Individual scalar index (-01 to 19). Negative values indicate pre-physical ontological depth."
+        },
+        "UR": {
+          "type": "string",
+          "pattern": "^-?\\d{2}$",
+          "description": "Exterior-Individual scalar index (-01 to 19). Negative values indicate pre-physical ontological depth."
+        },
+        "LL": {
+          "type": "string",
+          "pattern": "^-?\\d{2}$",
+          "description": "Interior-Collective scalar index (-01 to 19). Negative values indicate pre-physical ontological depth."
+        },
+        "LR": {
+          "type": "string",
+          "pattern": "^-?\\d{2}$",
+          "description": "Exterior-Collective scalar index (-01 to 19). Negative values indicate pre-physical ontological depth."
+        }
+      }
+    },
+    "octave_id": {
+      "type": "string",
+      "description": "Identifies which octave this holon belongs to (gross, subtle, causal, trans-gross). When absent, defaults to 'gross' for backward compatibility. Used with octave_level for multi-octave fractal nesting."
+    },
+    "octave_level": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 19,
+      "description": "Fractal sub-level within an octave (1-19). When combined with tetra_coordinates, enables multi-octave nesting: e.g., tetra_coordinates 01:01:01 with octave_level=5 positions the holon at causal depth, causal octave level 5."
     },
     "slug": {
       "type": "string",
@@ -27,42 +71,60 @@
     "holon_type": {
       "type": "string",
       "enum": [
-        "universe",
-        "galaxy_cluster",
-        "galaxy",
-        "stellar_system",
-        "planet",
-        "biosphere",
-        "biome",
-        "civilization_bloc",
-        "civilization",
-        "trans_national",
-        "inter_govt_org",
-        "state",
-        "metropolitan",
-        "city",
-        "village",
-        "neighborhood",
-        "organization",
-        "network",
-        "family",
-        "person",
-        "role",
-        "document",
-        "technology",
-        "building",
-        "religion",
-        "ideology",
-        "language",
-        "movement",
-        "identity_group",
-        "theater",
-        "concept",
         "astronomical",
-        "species",
-        "thing",
+        "atom",
+        "biome",
+        "biosphere",
+        "building",
+        "city",
+        "civilization",
+        "civilization_bloc",
+        "concept",
+        "cross_domain_pattern",
+        "culture_aesthetic",
+        "demographic",
+        "document",
+        "economy",
+        "ecosystem",
+        "eukaryotic_cell",
+        "family",
+        "galaxy",
+        "galaxy_cluster",
+        "ideology",
+        "identity_group",
+        "inter_govt_org",
+        "knowledge_epistemic",
+        "language",
         "legal_document",
-        "cross_domain_pattern"
+        "metropolitan",
+        "military_coercive",
+        "molecule",
+        "movement",
+        "multicellular_organism",
+        "neighborhood",
+        "network",
+        "organic_chemistry",
+        "organization",
+        "person",
+        "place_geographic",
+        "planet",
+        "planetary_system",
+        "polity",
+        "population",
+        "prokaryotic_cell",
+        "religion",
+        "role",
+        "species",
+        "state",
+        "stellar_structure",
+        "stellar_system",
+        "sub_atomic_particle",
+        "technology",
+        "theater",
+        "thing",
+        "trans_national",
+        "universe",
+        "village"
       ]
     },
     "holon_class": {
@@ -1410,8 +1472,118 @@
     },
     "center_of_gravity_stage": {
       "type": "string",
-      "pattern": "^L([1-4]|5[ab]p?|6[ab]p?p?|[78])$",
-      "description": "Developmental center of gravity (L-code). Distinct from stage_of_complexity scale code."
+      "description": "Developmental center of gravity stage name (e.g., L-code, spiral_dynamics vMeme, contemplative_depth stage). Distinct from stage_of_complexity scale code."
+    },
+    "quantum_isomorphism": {
+      "type": "object",
+      "description": "Quantum Isomorphism Model (QIM) parameters — maps holon identity to quantum-like state variables (n, l, ml, ms). Boundary depth n maps to scale level, symmetry geometry l to subshell type, relational alignment ml to magnetic quantum number, polarity ms to STO/STS spin polarity.",
+      "properties": {
+        "boundary_depth_n": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 19,
+          "description": "Principal quantum number n — maps to holon scale level (1=subatomic through 19=Universe)"
+        },
+        "symmetry_geometry_l": {
+          "type": "string",
+          "enum": ["s", "p", "d", "f"],
+          "description": "Azimuthal quantum number l — subshell symmetry type (s=spherical, p=axial, d=planar, f=complex)"
+        },
+        "relational_alignment_ml": {
+          "type": "integer",
+          "description": "Magnetic quantum number ml — relational alignment orientation within the subshell"
+        },
+        "polarity_ms": {
+          "type": "string",
+          "enum": ["STO", "STS", "undetermined"],
+          "description": "Spin polarity ms — teleological spin orientation (STO=service-to-others, STS=service-to-self)"
+        },
+        "holonic_charge_z": {
+          "type": "integer",
+          "description": "Net holonic charge Z (sum of valence contributions) — determines bonding affinity and attractor strength. Analogous to atomic number in chemistry."
+        },
+        "valence": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 8,
+          "description": "Bonding capacity — number of available contact boundary slots for active bonds. Analogous to valence electrons in chemistry. Default 4 (half-filled, per Goldilocks Zone principle)."
+        },
+        "bonding_type": {
+          "type": "string",
+          "enum": ["ionic", "covalent", "coordinate", "metallic", "undetermined"],
+          "description": "Primary bonding strategy — governs how this holon forms relationships with other holons. Ionic=donor/acceptor transfer, covalent=shared catalyst exchange, coordinate=asymmetric contribution, metallic=delocalized collective bonding."
+        },
+        "active_bonds": {
+          "type": "array",
+          "description": "Active bonding relationships with other holons — analogous to chemical bonds in molecular structures.",
+          "items": {
+            "type": "object",
+            "properties": {
+              "target_holon_id": {
+                "type": "string",
+                "description": "Holon ID of the bonded partner holon"
+              },
+              "bond_type": {
+                "type": "string",
+                "enum": ["ionic", "covalent", "coordinate", "metallic", "undetermined"],
+                "description": "Type of bond with this partner"
+              },
+              "strength": {
+                "type": "number",
+                "minimum": 0.0,
+                "maximum": 1.0,
+                "description": "Bond strength from 0.0 (weak/incipient) to 1.0 (fully established)"
+              }
+            },
+            "required": ["target_holon_id", "bond_type", "strength"]
+          }
+        }
+      },
+      "required": ["boundary_depth_n", "symmetry_geometry_l", "polarity_ms"]
+    },
+    "goldilocks_zone": {
+      "type": "object",
+      "description": "Goldilocks Zone contact-boundary dynamics — models the coupling coefficient Cc = e^(-Delta_Phi) * tanh(gamma * I_res) and its thresholds for pathology. Defines the healthy range where catalyst exchange avoids isolation (< Cmin) or confluence (> Cmax).",
+      "properties": {
+        "contact_boundary_coupling_cc": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Coupling coefficient Cc — computed as e^(-Delta_Phi) * tanh(gamma * I_res), ranges 0.0 (fully isolated) to 1.0 (fully confluent)"
+        },
+        "environmental_catalyst_delta_phi": {
+          "type": "number",
+          "description": "Environmental catalyst potential difference Delta_Phi — drives the exponential decay term in Cc calculation"
+        },
+        "resonance_intensity_i_res": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Resonance intensity I_res — strength of resonance between holon and environmental catalysts"
+        },
+        "gamma_scaling_constant": {
+          "type": "number",
+          "description": "Scaling constant gamma — modulates the influence of resonance intensity in the tanh term of Cc"
+        },
+        "coupling_threshold_min": {
+          "type": "number",
+          "description": "Minimum coupling threshold Cc_min — Cc below this value indicates isolation pathology"
+        },
+        "coupling_threshold_max": {
+          "type": "number",
+          "description": "Maximum coupling threshold Cc_max — Cc above this value indicates confluence pathology"
+        },
+        "pathology_state": {
+          "type": "string",
+          "enum": ["none", "isolation", "confluence", "retroflection", "projection", "undetermined"],
+          "description": "Current contact boundary pathology state — determined by Cc relative to Cc_min and Cc_max thresholds"
+        },
+        "scale_transition_status": {
+          "type": "string",
+          "enum": ["stable", "valence_sharing", "orbital_hybridization", "shell_promotion", "undetermined"],
+          "description": "Scale transition status — describes the current phase of holonic scale transformation (analogous to electron orbital transitions)"
+        }
+      }
     }
   },
   "oneOf": [

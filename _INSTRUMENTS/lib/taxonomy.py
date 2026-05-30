@@ -250,6 +250,51 @@ def stage_lcode_from_scode(scode: str) -> str | None:
     return None
 
 
+# ── QIM Subshell API (v4.0+) ────────────────────────────────────────────────
+
+def get_qim_subshells() -> dict:
+    """Return subshell archetypes (s/p/d/f) from qim_subshells.yaml."""
+    return load_taxonomy().get("subshells", {})
+
+
+def get_subshell_for_depth(n: int) -> dict:
+    """Look up subshell info for a given boundary depth n (1-19).
+
+    Returns a dict with subshell type, shell number, and archetype details.
+    Example: get_subshell_for_depth(5) → {"subshell": "p", "shell": 2}
+    """
+    depth_map = load_taxonomy().get("boundary_depth_map", {})
+    entry = depth_map.get(n, {})
+    if entry:
+        subshell_key = entry.get("subshell")
+        subshells = get_qim_subshells()
+        archetype_info = subshells.get(subshell_key, {})
+        return {
+            "subshell": subshell_key,
+            "shell": entry.get("shell"),
+            "name": archetype_info.get("name", ""),
+            "archetypes": archetype_info.get("archetypes", 0),
+            "description": archetype_info.get("description", ""),
+            "bonding_capacity": archetype_info.get("bonding_capacity", 0),
+        }
+    return {}
+
+
+def get_bonding_types() -> dict:
+    """Return bonding type definitions (ionic, covalent, coordinate, metallic)."""
+    return load_taxonomy().get("bonding_types", {})
+
+
+def get_goldilocks_defaults() -> dict:
+    """Return Goldilocks Zone default parameters from goldilocks_defaults.yaml."""
+    return load_taxonomy().get("defaults", {})
+
+
+def get_goldilocks_pathologies() -> dict:
+    """Return goldilocks pathology thresholds from goldilocks_defaults.yaml."""
+    return load_taxonomy().get("pathologies", {})
+
+
 def general_specific(category: str | None = None, code: str | None = None) -> dict:
     """Unified taxonomy accessor — fetch a full section or a specific code within it.
 

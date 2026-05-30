@@ -107,38 +107,23 @@ Within a single holon, the 4 quadrants interact through several mechanisms drawn
 
 **At higher rays:** The feeding is INTENTIONAL — the holon uses its exterior structures (UR) to channel intelligent infinity from the Potentiator into the Matrix. The sage intentionally processes catalyst into experience.
 
-### 3.2 The Contact Boundary
+### 3.2 The Contact Boundary and Distortions
 
 The contact boundary is the MEMBRANE between UL (Matrix) and LL (Potentiator). It selectively ingests catalyst based on the "dominant need" of the organism.
 
-**At lower rays:** The contact boundary is minimal and largely impermeable. The atom's "boundary" is its electron cloud — but this does not selectively ingest catalyst. The atom's quantum state is determined by the autonomous flow of intelligent infinity.
+*   **At lower rays:** The contact boundary is minimal and largely impermeable. The atom's "boundary" is its electron cloud—but this does not selectively ingest catalyst. The atom's quantum state is determined by the autonomous flow of intelligent infinity.
+*   **At higher rays:** The contact boundary becomes dynamic and selectively permeable. The organism's membrane selectively ingests catalyst based on its dominant need. The sage's consciousness selectively channels intelligent infinity based on its conscious intention.
 
-**At higher rays:** The contact boundary becomes dynamic and selectively permeable. The organism's membrane selectively ingests catalyst based on its dominant need. The sage's consciousness selectively channels intelligent infinity based on its conscious intention.
-
-**The four boundary distortions (from the Architecture of Consciousness):**
-
-1. **Confluence (Boundary Collapse):** The separation between Matrix and Potentiator dissolves. The Matrix fuses with the environment. Hallmark of dark-addictions to primitive fusion stages.
-
-2. **Isolation (Boundary Rigidity):** The boundary becomes heavily armored and completely impermeable. The Matrix blocks out all Potentiator input to protect the fragile ego.
-
-3. **Retroflection:** The boundary is turned inward. The individual splits the self, doing to themselves what they wish to do to others.
-
-4. **Projection:** The Matrix disowns its own contents and projects them onto the Potentiator or the external environment.
+For the definitive, mathematically modeled QIM boundary distortions (including **Confluence, Isolation, Retroflection, and Projection** wave-function mechanics), see **`./universal_typology_hypothesis.md` Section 7**.
 
 ### 3.3 The Catalyst Processing Cycle
 
 Catalyst flows from LR (Exterior × Collective) through UR (Exterior × Individual) into the contact boundary, where it is processed by the Matrix (UL) into Experience.
 
-**The cycle:**
-1. **Catalyst enters** from LR (the collective systems) through UR (the individual's infrastructure)
-2. **The contact boundary** (between UL and LL) selectively ingests the catalyst
-3. **The Matrix (UL)** processes the catalyst — either through distorted submergent programming or by drawing on the Potentiator (LL)
-4. **Experience is generated** — a permanent architectural modification of the Matrix (UL)
-5. **The contact boundary is altered** — the membrane's permeability changes based on the processed experience
+The detailed step-by-step processing dynamics and feedback mechanics are decoupled from this scalar metrics document. For the complete, 7-step **Catalyst-Experience Transmutation Cycle**, refer to **`./universal_evolutionary_protocol.md` Section 4**.
 
-**At lower rays:** Catalyst is processed AUTONOMOUSLY — the cosmic trajectory drives the processing. The atom's quantum state is determined by the autonomous flow of intelligent infinity.
-
-**At higher rays:** Catalyst is processed INTENTIONALLY — the holon uses its exterior structures (UR) to channel intelligent infinity into the processing. The sage intentionally processes catalyst into experience.
+*   **At lower rays:** Catalyst is processed AUTONOMOUSLY—the cosmic trajectory drives the processing. The atom's quantum state is determined by the autonomous flow of intelligent infinity.
+*   **At higher rays:** Catalyst is processed INTENTIONALLY—the holon uses its exterior structures (UR) to channel intelligent infinity into the processing. The sage intentionally processes catalyst into experience.
 
 ### 3.4 The Shadow Dynamics
 

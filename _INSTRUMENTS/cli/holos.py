@@ -20,6 +20,11 @@ from lib.infer_state import infer_holon_state, infer_all_holons
 from lib.cache import TreeCache, cached_holon_map
 from lib.compare import compare_holons, compare_to_stage_baseline, find_global_gaps, HolonDiff
 from lib.cascade import cascade_reparent, cascade_delete, cascade_propagate_state
+from lib.plugin import get_registry
+from lib import octave_scaffold as osf
+from lib import vault as va
+from lib import ontology as onto
+from lib import harness as hr
 
 # ─── Output helpers ───────────────────────────────────────────
 def green(s):  return f"\033[32m{s}\033[0m"
@@ -248,6 +253,9 @@ def cmd_query(args):
         transition_state=getattr(args, "transition_state", None),
         teleological_polarity=getattr(args, "teleological_polarity", None),
         drives_momentum=getattr(args, "drives_momentum", None),
+        qim_s=getattr(args, "qim_s", None),
+        pathology=getattr(args, "pathology", None),
+        scale_transition=getattr(args, "scale_transition", None),
     )
     lesser_phase = getattr(args, "lesser_phase", None)
     greater_phase = getattr(args, "greater_phase", None)
@@ -566,6 +574,105 @@ def cmd_state(args):
 
     if args.json:
         out(state, as_json=True)
+    return 0
+
+
+# ─── goldilocks (v4.0+ QIM + Goldilocks Zone inspection) ─────
+
+def cmd_goldilocks(args):
+    """Show v4.0+ QIM and Goldilocks Zone state for a holon."""
+    from lib.state_machine import infer_scale_transition_status
+    holon = find_holon_by_id(args.holon_id)
+    if not holon:
+        print(red(f"❌ Not found: {args.holon_id}")); sys.exit(1)
+
+    meta = holon.meta
+    qim = meta.get("quantum_isomorphism", {}) or {}
+    gz = meta.get("goldilocks_zone", {}) or {}
+
+    n  = qim.get("boundary_depth_n", "—")
+    l  = qim.get("symmetry_geometry_l", "—")
+    ml = qim.get("relational_alignment_ml", "—")
+    ms = qim.get("polarity_ms", "—")
+
+    cc   = gz.get("contact_boundary_coupling_cc", "—")
+    dphi = gz.get("environmental_catalyst_delta_phi", "—")
+    ires = gz.get("resonance_intensity_i_res", "—")
+    gam  = gz.get("gamma_scaling_constant", "—")
+    cc_min = gz.get("coupling_threshold_min", 0.2)
+    cc_max = gz.get("coupling_threshold_max", 0.8)
+    patho = gz.get("pathology_state", "undetermined")
+
+    inf_status = infer_scale_transition_status(meta)
+
+    subshell_info = {}
+    taxonomy_dir = find_repo_root() / "_INSTRUMENTS" / "schemas" / "taxonomy"
+    qim_file = taxonomy_dir / "qim_subshells.yaml"
+    if qim_file.exists():
+        import yaml as _yaml
+        raw = _yaml.safe_load(qim_file.read_text(encoding="utf-8")) or {}
+        subshells = raw.get("subshells", {}) or {}
+        subshell_info = subshells.get(l, {})
+
+    cc_interp = ""
+    if isinstance(cc, (int, float)):
+        try:
+            cc_f = float(cc)
+            cc_min_f = float(cc_min)
+            cc_max_f = float(cc_max)
+            if cc_f < cc_min_f:
+                cc_interp = f"BELOW threshold ({cc_min_f}) — isolation risk"
+            elif cc_f > cc_max_f:
+                cc_interp = f"ABOVE threshold ({cc_max_f}) — confluence risk"
+            else:
+                mid = (cc_min_f + cc_max_f) / 2
+                if cc_f < mid:
+                    cc_interp = f"balanced (slightly below midpoint {mid:.2f})"
+                elif cc_f > mid:
+                    cc_interp = f"balanced (slightly above midpoint {mid:.2f})"
+                else:
+                    cc_interp = "at midpoint — ideal coupling"
+            cc_interp = f"Cc={cc_f:.3f} → {cc_interp}"
+        except (TypeError, ValueError):
+            cc_interp = f"Cc={cc}"
+    else:
+        cc_interp = f"Cc={cc}"
+
+    if args.json:
+        out({
+            "holon_id": holon.holon_id,
+            "name": holon.name,
+            "quantum_isomorphism": qim,
+            "goldilocks_zone": {
+                **gz,
+                "inferred_scale_transition_status": inf_status,
+                "cc_interpretation": cc_interp,
+            },
+            "subshell_archetype": subshell_info,
+        }, as_json=True)
+        return 0
+
+    print(bold(f"\n{holon.name} ({holon.holon_id})"))
+    print(bold("── Quantum Isomorphism Model (QIM) ──"))
+    print(f"  boundary_depth_n (n):           {n}")
+    print(f"  symmetry_geometry_l (l):         {l}")
+    if subshell_info:
+        sname = subshell_info.get("name", "—")
+        sdesc = subshell_info.get("description", "—")
+        print(f"    └─ Subshell archetype:        {sname} — {sdesc}")
+    print(f"  relational_alignment_ml (ml):    {ml}")
+    print(f"  polarity_ms (ms):                {ms}")
+
+    print(bold("\n── Goldilocks Zone ──"))
+    print(f"  {cc_interp}")
+    print(f"  delta_phi (\u0394\u03a6):                  {dphi}")
+    print(f"  i_res (I_res):                   {ires}")
+    print(f"  gamma (\u03b3):                       {gam}")
+    print(f"  coupling_threshold_min (Cc_min):  {cc_min}")
+    print(f"  coupling_threshold_max (Cc_max):  {cc_max}")
+    print(f"  pathology_state:                  {patho}")
+    print(f"  scale_transition_status:           {inf_status}  (inferred)")
+
     return 0
 
 
@@ -3215,6 +3322,208 @@ def cmd_kb_ensure_all(args):
     return 0
 
 
+# ─── Plugin commands ──────────────────────────────────────────
+def cmd_plugin_list(args):
+    """List all registered framework plugins."""
+    registry = get_registry()
+    plugins = registry.list_plugins()
+    if not plugins:
+        print(yellow("No plugins registered."))
+        return 0
+    print(f"\n{bold('Available Framework Plugins')}")
+    print("=" * 60)
+    for pid, info in sorted(plugins.items()):
+        ver = info.get("version", "?")
+        desc = info.get("description", "").strip()
+        fields = info.get("provides", {}).get("meta_fields", [])
+        layers = info.get("provides", {}).get("synthesis_layers", [])
+        print(f"\n  {bold(pid)} (v{ver})")
+        if desc:
+            print(f"    {desc[:120]}")
+        print(f"    Fields: {len(fields)}  |  Synthesis layers: {len(layers)}")
+    print()
+    return 0
+
+
+def cmd_plugin_info(args):
+    """Show detailed info about a specific plugin."""
+    registry = get_registry()
+    info = registry.get_plugin(args.plugin_id)
+    if not info:
+        print(red(f"Plugin '{args.plugin_id}' not found in registry."))
+        return 1
+    print(f"\n{bold(f'Plugin: {args.plugin_id}')}  (v{info.get('version', '?')})")
+    print(f"  Name: {info.get('name', '?')}")
+    desc = info.get("description", "").strip()
+    if desc:
+        print(f"  Description: {desc}")
+    print(f"  Requires Core: {info.get('requires_core', '>=1.0.0')}")
+    provides = info.get("provides") or {}
+    fields = provides.get("meta_fields", [])
+    if fields:
+        print(f"\n  {bold('Meta Fields Provided:')}")
+        for f in fields:
+            print(f"    - {f}")
+    layers = provides.get("synthesis_layers", [])
+    if layers:
+        print(f"\n  {bold('Synthesis Layers Provided:')}")
+        for l in layers:
+            print(f"    - {l}")
+    schema_name = provides.get("meta_schema")
+    if schema_name:
+        print(f"\n  Schema file: {schema_name}")
+    print()
+    return 0
+
+
+def cmd_plugin_enable(args):
+    """Enable a plugin on a holon."""
+    from lib.holon import find_holon_by_id, load_meta, write_meta
+    holon = find_holon_by_id(args.holon_id)
+    if not holon:
+        print(red(f"Holon '{args.holon_id}' not found."))
+        return 1
+    registry = get_registry()
+    if not registry.plugin_exists(args.plugin_id):
+        print(red(f"Plugin '{args.plugin_id}' is not registered. Run 'holos plugin list'."))
+        return 1
+    meta = load_meta(holon.path)
+    enabled: list = meta.get("framework_plugins") or ["integral"]
+    if enabled == ["integral"] and args.plugin_id != "integral":
+        enabled = ["integral"]
+    if args.plugin_id in enabled:
+        print(yellow(f"Plugin '{args.plugin_id}' already enabled on {args.holon_id}."))
+        return 0
+    enabled.append(args.plugin_id)
+    meta["framework_plugins"] = enabled
+    write_meta(holon.path, meta)
+    print(green(f"✅ Plugin '{args.plugin_id}' enabled on {args.holon_id}."))
+    return 0
+
+
+def cmd_plugin_disable(args):
+    """Disable a plugin on a holon."""
+    from lib.holon import find_holon_by_id, load_meta, write_meta
+    holon = find_holon_by_id(args.holon_id)
+    if not holon:
+        print(red(f"Holon '{args.holon_id}' not found."))
+        return 1
+    meta = load_meta(holon.path)
+    enabled: list = meta.get("framework_plugins") or ["integral"]
+    if args.plugin_id not in enabled:
+        print(yellow(f"Plugin '{args.plugin_id}' not enabled on {args.holon_id}."))
+        return 0
+    enabled = [p for p in enabled if p != args.plugin_id]
+    if not enabled:
+        enabled = ["integral"]
+    meta["framework_plugins"] = enabled
+    write_meta(holon.path, meta)
+    print(green(f"✅ Plugin '{args.plugin_id}' disabled on {args.holon_id}."))
+    return 0
+
+
+# ─── vault command ─────────────────────────────────────────────
+def cmd_vault_init(args):
+    """Initialize a clean vault with the full primordial ontological chain."""
+    dry_run = args.dry_run or False
+    label = "DRY-RUN" if dry_run else "CREATED"
+    
+    results = va.init_full_vault(dry_run=dry_run)
+    
+    for section_name, section_results in results.items():
+        errors = [r for r in section_results if r.get("status") == "error"]
+        created = [r for r in section_results if r.get("status") not in ("error", "skipped")]
+        skipped = [r for r in section_results if r.get("status") == "skipped"]
+        
+        if created:
+            print(green(f"✅ {label} — {len(created)} {section_name} holons:"))
+            for r in created:
+                hid = r.get("holon_id", "?")
+                print(f"   {bold(r['slug'])}: {r['name']} ({hid})")
+        if skipped:
+            print(yellow(f"⏭️  Skipped {len(skipped)} existing {section_name} holons"))
+        if errors:
+            print(red(f"❌ {len(errors)} errors in {section_name}:"))
+            for r in errors:
+                print(f"   {bold(r['slug'])}: {r.get('error', 'unknown error')}")
+    
+    total_errors = sum(len([r for r in section if r.get("status") == "error"]) for section in results.values())
+    return 1 if total_errors else 0
+
+
+# ─── scaffold position command ────────────────────────────────
+def cmd_scaffold_position(args):
+    """Scaffold a holon at a specific ontological position."""
+    pos = onto.OntologicalPosition(
+        tetra_coordinates={"UL": args.ul, "UR": args.ur, "LL": args.ll, "LR": args.lr},
+        octave_id=args.octave_id,
+        octave_level=args.octave_level,
+    )
+
+    result = hr.scaffold_at(
+        pos,
+        name=args.name,
+        slug=args.slug,
+        parent_id=args.parent,
+        holon_type=args.holon_type,
+        type_code=args.type_code,
+        dry_run=args.dry_run,
+    )
+
+    label = "DRY-RUN" if args.dry_run else "CREATED"
+    if result["status"] == "error":
+        print(red(f"❌ Error: {result.get('error')}"))
+        return 1
+    print(green(f"✅ {label} {bold(result['slug'])}"))
+    print(f"   Name: {result['name']}")
+    print(f"   ID:   {result.get('holon_id', '?')}")
+    print(f"   Pos:  {pos.as_label()}")
+    print(f"   Path: {result.get('path', '?')}")
+    return 0
+
+
+# ─── scaffold octave command ──────────────────────────────────
+def cmd_scaffold_octave(args):
+    """Scaffold octave sub-levels for a primordial realm."""
+    repo_root = find_repo_root()
+    octave = args.octave
+    dry_run = args.dry_run
+
+    if octave == "list":
+        octaves = osf.list_octaves()
+        print(cyan(f"Registered octaves ({len(octaves)}):"))
+        for o in octaves:
+            coords = f"{o['tetra_coordinates']['UL']}:{o['tetra_coordinates']['UR']}:{o['tetra_coordinates']['LL']}:{o['tetra_coordinates']['LR']}"
+            print(f"  {bold(o['name'])} — {o['levels']} levels, realm={o['realm']}, tetra={coords}")
+        return 0
+
+    available = list(osf.OCTAVE_DEFS.keys())
+    if octave not in available and octave != "both":
+        print(red(f"Unknown octave: '{octave}'. Choose from: {available + ['both']}"))
+        return 1
+
+    if octave == "both":
+        results = osf.scaffold_both_octaves(repo_root, dry_run)
+    else:
+        results = osf.scaffold_octave(octave, repo_root, dry_run)
+
+    label = "DRY-RUN" if dry_run else "CREATED"
+    errors = [r for r in results if r["status"] == "error"]
+    created = [r for r in results if r["status"] != "error"]
+
+    if created:
+        print(green(f"✅ {label} — {len(created)} holons:"))
+        for r in created:
+            print(f"   {bold(r['slug'])}: {r['name']} ({r.get('holon_id', '?')})")
+
+    if errors:
+        print(red(f"❌ {len(errors)} errors:"))
+        for r in errors:
+            print(f"   {bold(r['slug'])}: {r.get('error', 'unknown error')}")
+
+    return 1 if errors else 0
+
+
 def main():
     p = argparse.ArgumentParser(description="holos — HoloOS CLI")
     p.add_argument("--json", action="store_true", help="Machine-readable JSON output")
@@ -3287,6 +3596,9 @@ def main():
     q.add_argument("--transition-state", dest="transition_state")
     q.add_argument("--teleological-polarity", dest="teleological_polarity")
     q.add_argument("--drives-momentum", dest="drives_momentum")
+    q.add_argument("--qim-s", dest="qim_s", help="Filter by QIM subshell type (s/p/d/f)")
+    q.add_argument("--pathology", help="Filter by Goldilocks pathology state (none/isolation/confluence/retroflection/projection)")
+    q.add_argument("--scale-transition", dest="scale_transition", help="Filter by scale transition status (stable/valence_sharing/orbital_hybridization/shell_promotion)")
     q.add_argument("--aspect", help="Filter by KB aspect (text search in _kb.yaml)")
     q.add_argument("--lesser-phase", dest="lesser_phase", help="Filter by lesser-cycle phase")
     q.add_argument("--greater-phase", dest="greater_phase", help="Filter by greater-cycle phase")
@@ -3370,6 +3682,54 @@ def main():
     tpsub.add_parser("list").set_defaults(func=cmd_template_list)
     ts = tpsub.add_parser("show"); ts.add_argument("name"); ts.set_defaults(func=cmd_template_show)
     td = tpsub.add_parser("diff"); td.add_argument("holon_id"); td.set_defaults(func=cmd_template_diff)
+
+    # plugin subcommands
+    pl = sub.add_parser("plugin", help="Manage framework plugins")
+    plsub = pl.add_subparsers(dest="plugin_cmd", required=True)
+    plsub.add_parser("list", help="List registered plugins").set_defaults(func=cmd_plugin_list)
+    pi = plsub.add_parser("info", help="Show plugin details")
+    pi.add_argument("plugin_id")
+    pi.set_defaults(func=cmd_plugin_info)
+    pe = plsub.add_parser("enable", help="Enable a plugin on a holon")
+    pe.add_argument("holon_id")
+    pe.add_argument("plugin_id")
+    pe.set_defaults(func=cmd_plugin_enable)
+    pd = plsub.add_parser("disable", help="Disable a plugin on a holon")
+    pd.add_argument("holon_id")
+    pd.add_argument("plugin_id")
+    pd.set_defaults(func=cmd_plugin_disable)
+
+    # scaffold subcommands (position, octave levels)
+    scf = sub.add_parser("scaffold", help="Scaffold holon structures (position, octaves)")
+    scfsub = scf.add_subparsers(dest="scaffold_cmd", required=True)
+
+    sp = scfsub.add_parser("position", help="Scaffold a holon at a specific ontological position")
+    sp.add_argument("--ul", required=True, help="UL coordinate (e.g. '03', '-01')")
+    sp.add_argument("--ur", required=True, help="UR coordinate")
+    sp.add_argument("--ll", required=True, help="LL coordinate")
+    sp.add_argument("--lr", required=True, help="LR coordinate")
+    sp.add_argument("--name", required=True, help="Human-readable name")
+    sp.add_argument("--slug", required=True, help="URL-safe slug")
+    sp.add_argument("--octave-id", help="Octave identifier (causal, subtle, gross)")
+    sp.add_argument("--octave-level", type=int, help="Octave level (1-19)")
+    sp.add_argument("--parent", help="Parent holon ID (e.g. H.S00.T00.subtle-realm)")
+    sp.add_argument("--holon-type", default="concept", help="Holon type (default: concept)")
+    sp.add_argument("--type-code", default="T00", help="Type code (default: T00)")
+    sp.add_argument("--dry-run", action="store_true", help="Preview without writing")
+    sp.set_defaults(func=cmd_scaffold_position)
+
+    so = scfsub.add_parser("octave", help="Scaffold octave sub-levels within a primordial realm")
+    so.add_argument("octave", nargs="?", default="list",
+                    help="Octave name: causal, subtle, both, or 'list' to show available")
+    so.add_argument("--dry-run", action="store_true", help="Preview without writing")
+    so.set_defaults(func=cmd_scaffold_octave)
+
+    # vault subcommands
+    vt = sub.add_parser("vault", help="Manage vault (HOLOS_VAULT directory)")
+    vtsub = vt.add_subparsers(dest="vault_cmd", required=True)
+    vi = vtsub.add_parser("init", help="Initialize a clean vault with primordial ontological chain")
+    vi.add_argument("--dry-run", action="store_true", help="Preview without writing")
+    vi.set_defaults(func=cmd_vault_init)
 
     # import-content / port-theory
     ic = sub.add_parser("import-content", help="Import files into holon")
@@ -3507,6 +3867,12 @@ def main():
     st.add_argument("--json", action="store_true")
     st.add_argument("--collapsed", action="store_true", help="Show collapsed quadrant placement view")
     st.set_defaults(func=cmd_state)
+
+    # goldilocks (v4.0+)
+    gk = sub.add_parser("goldilocks", help="Show v4.0+ QIM and Goldilocks Zone state for a holon")
+    gk.add_argument("holon_id")
+    gk.add_argument("--json", action="store_true")
+    gk.set_defaults(func=cmd_goldilocks)
 
     # transition
     tr = sub.add_parser("transition", help="Execute a cycle phase transition")

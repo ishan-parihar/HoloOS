@@ -2,7 +2,7 @@
 ## Complete 19-Level × 4-Axis Scale Architecture
 
 **Date:** 2026-05-28
-**Status:** Corrected — for final review before HoloOS implementation
+**Status:** Corrected — typology separated into `universal_typology_hypothesis.md` (intra-scalar only)
 
 ---
 
@@ -18,6 +18,8 @@ Each axis represents an independent dimension:
 
 Each ray has the SAME number of elements on all 4 axes:
 - Red = 2, Orange = 3, Yellow = 5, Green = 3, Blue = 3, Indigo = 2, Violet = 1
+
+**Note:** This document describes the **positional architecture** — WHERE a holon sits in the 4-axis hierarchy. The **typological architecture** — WHAT kind of holon it is (its drive configuration / valence) — is a separate, orthogonal dimension. See `./universal_typology_hypothesis.md`.
 
 ---
 
@@ -461,78 +463,22 @@ Each level describes how the 4 drives (Agency, Communion, Eros, Agape) operate a
 
 ---
 
-## The Scaling Curves
+## The Scaling Curves and Dimensional Metrics
 
-The 4 dimensions (Interior, Exterior, Individual, Collective) have independent scaling curves across the 19 levels:
+The quantitative dimensions of Interior, Exterior, Individual, and Collective scaling (including individual quadrant bell curves and flow coefficients) are decoupled from this positional document to prevent redundancy and metrics desynchronization. 
 
-### Dimension Scaling
-
-| Dimension | Red | Orange | Yellow | Green | Blue | Indigo | Violet |
-|-----------|-----|--------|--------|-------|------|--------|--------|
-| **Interior (UL+LL)** | ~0% | ~15% | ~40% | ~60% | ~80% | ~92% | ~100% |
-| **Exterior (UR+LR)** | ~0% | ~15% | ~40% | ~60% | ~80% | ~92% | ~100% |
-| **Individual (UL+UR)** | ~0% | ~15% | ~40% | ~60% | ~80% | ~92% | ~100% |
-| **Collective (LL+LR)** | ~100% | ~85% | ~60% | ~40% | ~20% | ~8% | ~0% |
-
-### Quadrant Scaling
-
-| Quadrant | Curve | Explanation |
-|----------|-------|-------------|
-| **UL (Interior × Individual)** | 0% → 100% | Both Interior and Individual increase — monotonically increasing |
-| **UR (Exterior × Individual)** | 0% → 100% | Both Exterior and Individual increase — monotonically increasing |
-| **LL (Interior × Collective)** | Bell curve (peak at Yellow/Green) | Interior increases, Collective decreases — product peaks in middle |
-| **LR (Exterior × Collective)** | Bell curve (peak at Yellow/Green) | Exterior increases, Collective decreases — product peaks in middle |
-
-### Drive Scaling
-
-| Drive | Red | Orange | Yellow | Green | Blue | Indigo | Violet |
-|-------|-----|--------|--------|-------|------|--------|--------|
-| **Agency** | ~0% | ~20% | ~50% | ~70% | ~85% | ~95% | ~100% |
-| **Communion** | ~100% | ~80% | ~50% | ~30% | ~15% | ~5% | ~0% |
-| **Eros** | ~0% | ~20% | ~50% | ~70% | ~85% | ~95% | ~100% |
-| **Agape** | ~100% | ~80% | ~50% | ~30% | ~15% | ~5% | ~0% |
-
-**Key insight:** Agency and Eros follow the same curve (ascending impulse). Communion and Agape follow the same curve (descending impulse). The balance point is at Yellow/Green — this is where the holon has equal Agency/Communion and equal Eros/Agape.
-
-### Flow Direction Scaling
-
-| Ray | Autonomous | Channeled |
-|-----|-----------|-----------|
-| Red | 99% | 1% |
-| Orange | 85% | 15% |
-| Yellow | 60% | 40% |
-| Green | 40% | 60% |
-| Blue | 20% | 80% |
-| Indigo | 8% | 92% |
-| Violet | 0% | 100% (transcended) |
-
----
-
-## Scaling Curves (Summary)
-
-| Dimension | Red | Orange | Yellow | Green | Blue | Indigo | Violet |
-|-----------|-----|--------|--------|-------|------|--------|--------|
-| **Interior (UL+LL)** | ~0% | ~15% | ~40% | ~60% | ~80% | ~92% | ~100% |
-| **Exterior (UR+LR)** | ~0% | ~15% | ~40% | ~60% | ~80% | ~92% | ~100% |
-| **Individual (UL+UR)** | ~0% | ~15% | ~40% | ~60% | ~80% | ~92% | ~100% |
-| **Collective (LL+LR)** | ~100% | ~85% | ~60% | ~40% | ~20% | ~8% | ~0% |
-| **Agency** | ~0% | ~20% | ~50% | ~70% | ~85% | ~95% | ~100% |
-| **Communion** | ~100% | ~80% | ~50% | ~30% | ~15% | ~5% | ~0% |
-| **Eros** | ~0% | ~20% | ~50% | ~70% | ~85% | ~95% | ~100% |
-| **Agape** | ~100% | ~80% | ~50% | ~30% | ~15% | ~5% | ~0% |
-| **Flow (Autonomous)** | 99% | 85% | 60% | 40% | 20% | 8% | 0% |
-| **Flow (Channeled)** | 1% | 15% | 40% | 60% | 80% | 92% | 100% |
+For the complete, mathematical scaling metrics and curves across the 19 levels, please refer to the sole source of truth in `./intelligent_infinity_distribution_hypothesis.md`.
 
 ---
 
 ## Orthogonality
 
-The 4 axes (UL, UR, LL, LR) are ORTHOGONAL to each other, to the developmental stage, and to the typology. Each dimension is independent.
+The 4 axes (UL, UR, LL, LR) are ORTHOGONAL to each other and to the developmental stage. Each dimension is independent.
 
 - **Scale** = WHERE the holon is in the organizational hierarchy (S01-S11)
 - **Sub-scale** = WHICH quadrant dimension (UL, UR, LL, LR × 19 levels each)
-- **Typology** = WHAT archetypal form the holon takes (see separate document)
 - **Developmental Stage** = WHERE the holon is in its evolutionary trajectory (Red → Violet)
+- **Typology** = WHAT drive-configuration the holon has within its scale (intra-scalar; see `./universal_typology_hypothesis.md`)
 
 ---
 
@@ -540,4 +486,4 @@ The 4 axes (UL, UR, LL, LR) are ORTHOGONAL to each other, to the developmental s
 
 19 (UL) × 19 (UR) × 19 (LL) × 19 (LR) = **130,321 scale codes**
 
-Typology codes are separate and orthogonal — see `docs/universal_typology_hypothesis.md`.
+Each scale code identifies a holon's POSITION in the 4-axis hierarchy. The holon's TYPE (what kind of holon it is within its scale) is determined by its intra-scalar drive-configuration — see `./universal_typology_hypothesis.md`.

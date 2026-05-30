@@ -51,11 +51,14 @@ No build step. The CLI (`./holos`) is a single-file Python script.
 
 ```
 _UNIVERSE/         ← Holarchical tree (79 holons, Universe → Person)
-_THEORY/           ← AQAL, Spiral Dynamics, Shadow Architecture, Archetypal Mind
+_THEORY/           ← Unified theoretical foundation (waterfall: epistemology → ontology → derivative)
+                     ├── 01_Epistemology/       ← How we know: protocols, typologies, ID taxonomy
+                     ├── 02_Ontology/           ← What is: architecture of reality, octaves, QIM
+                     ├── 03_Derivative/         ← Applied ontology: sub-octaves, mappings
+                     └── 04–12/                ← Domain-specific theory lenses
 _RESEARCH/         ← Active investigations, briefings, stage-slices, comparisons
 _INSTRUMENTS/      ← CLI (./holos), lib/ (cache, cascade, compare, edges, holon, infer-state, synthesis, temporal-query, timeline, validate, ...), schemas/, manifests/, templates/
 99_ARCHIVE/        ← Historical snapshots, migration artifacts, dry-run outputs
-docs/              ← Architecture docs, specs, audit reports
 ```
 
 ### Holon Anatomy (identical at every scale)

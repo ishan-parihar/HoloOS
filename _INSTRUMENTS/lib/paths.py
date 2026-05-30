@@ -1,5 +1,6 @@
 """Path resolution and constants for CivilizationOS."""
 
+import os
 from pathlib import Path
 
 
@@ -67,5 +68,20 @@ def manifests_dir() -> Path:
     d.mkdir(exist_ok=True)
     return d
 
-def universe_dir() -> Path:
+def vault_dir() -> Path:
+    """Return the vault directory (holon storage root).
+    
+    Respects HOLOS_VAULT env var for multi-vault support.
+    Falls back to _UNIVERSE/ for backward compatibility.
+    """
+    override = os.environ.get("HOLOS_VAULT")
+    if override:
+        p = Path(override)
+        if p.is_absolute():
+            return p
+        return find_repo_root() / override
     return find_repo_root() / "_UNIVERSE"
+
+def universe_dir() -> Path:
+    """Alias for vault_dir() — maintained for backward compatibility."""
+    return vault_dir()

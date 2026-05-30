@@ -10,6 +10,32 @@ from .paths import (
 from .taxonomy import get_placement, load_taxonomy, stage_codes, aspect_categories as taxon_aspect_categories, lines_for_holon_type
 from .holon import derive_holon_id, find_parent_holon, compute_canonical_path, load_meta, write_meta
 from .templates import TemplateRenderer
+import re as _re
+
+
+# ─── QIM boundary depth mapping ──────────────────────────────
+def _scale_to_boundary_depth(scale_code: str) -> int:
+    """Map holon scale code (S00-S80) to QIM boundary depth n (1-19)."""
+    m = _re.search(r'\d+', str(scale_code))
+    if m:
+        n = int(m.group())
+        if n == 0:
+            return 1
+        return min(n, 19)
+    return 1
+
+
+def _boundary_depth_to_subshell(n: int) -> str:
+    """Map boundary depth n to subshell geometry l."""
+    if 1 <= n <= 3:
+        return "s"
+    elif 4 <= n <= 6:
+        return "p"
+    elif 7 <= n <= 11:
+        return "d"
+    elif 12 <= n <= 19:
+        return "f"
+    return "s"
 
 
 # ─── Stage directory names ────────────────────────────────────
@@ -706,6 +732,20 @@ def scaffold_holon(
     ev_files = renderer.render_evidence_docs(ctx)
 
     # 1. Construct v4 _meta.yaml
+    _bdn = _scale_to_boundary_depth(scale_code)
+    # Map scale_code to tetra-axes indices (UL/UR/LL/LR) for ontological positioning
+    _tetra = {"UL": "00", "UR": "00", "LL": "00", "LR": "00"}
+    _scale_num = 0
+    import re as _re2
+    _sm = _re2.search(r'\d+', str(scale_code))
+    if _sm:
+        _scale_num = int(_sm.group())
+    # Scale S00 = pre-physical primordial (00), S01-S03 = causal/subtle (01-03), S04+ = gross (scaled)
+    if _scale_num <= 3:
+        _tetra = {"UL": f"{_scale_num:02d}", "UR": f"{_scale_num:02d}", "LL": f"{_scale_num:02d}", "LR": f"{_scale_num:02d}"}
+    elif _scale_num <= 19:
+        _tetra = {"UL": f"{_scale_num:02d}", "UR": f"{_scale_num:02d}", "LL": f"{_scale_num:02d}", "LR": f"{_scale_num:02d}"}
+
     meta_dict = {
         "holon_id": holon_id,
         "slug": slug,
@@ -714,6 +754,8 @@ def scaffold_holon(
         "type_code": type_code,
         "holon_class": "specific",
         "stage_of_complexity": scale_code,
+        "framework_plugins": ["integral"],
+        "tetra_coordinates": _tetra,
         "cumulative_consciousness_index": 0.5,
         "holonic_integrity": 0.5,
         "balance_multiplier": 0.5,
@@ -793,6 +835,26 @@ def scaffold_holon(
                     "LR": "undetermined"
                 }
             }
+        },
+    "quantum_isomorphism": {
+        "boundary_depth_n": _bdn,
+        "symmetry_geometry_l": _boundary_depth_to_subshell(_bdn),
+        "relational_alignment_ml": 0,
+        "polarity_ms": "undetermined",
+        "holonic_charge_z": 0,
+        "valence": min(2 * _bdn * _bdn, 8),
+        "bonding_type": "undetermined",
+        "active_bonds": []
+    },
+        "goldilocks_zone": {
+            "contact_boundary_coupling_cc": 0.5,
+            "environmental_catalyst_delta_phi": 0.5,
+            "resonance_intensity_i_res": 0.5,
+            "gamma_scaling_constant": 1.0,
+            "coupling_threshold_min": 0.2,
+            "coupling_threshold_max": 0.8,
+            "pathology_state": "undetermined",
+            "scale_transition_status": "stable"
         },
         "kb": {
             "schema_version": "4.0",

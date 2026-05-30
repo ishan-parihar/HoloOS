@@ -14,6 +14,41 @@
 # Holon ID format: H.UL{ul}.UR{ur}.LL{ll}.LR{lr}.{slug}
 # ════════════════════════════════════════════════════════════════
 
+organizational:
+  S00: { name: Cosmic,               examples: [Universe, Galaxy_Cluster],              color: "#1a1a2e" }
+  S01: { name: Galactic,             examples: [Milky_Way, Andromeda],                  color: "#16213e" }
+  S02: { name: Stellar,              examples: [Sol_System, Alpha_Centauri],             color: "#0f3460" }
+  S03: { name: Planetary,            examples: [Earth, Mars, Moon],                      color: "#533483" }
+  S04: { name: Biospheric,           examples: [Earth_Biosphere, Biome],                 color: "#2d6a4f" }
+  S05: { name: Proto_Social,         examples: [Mammalian_Group, Primate_Band],          color: "#e9c46a" }
+  S06: { name: Awakening_Individual, examples: [Early_Hominid_Band, Tribal_Group],        color: "#e9a254" }
+  S07: { name: Symbolic_Clan,        examples: [Clan, Band, Extended_Family],             color: "#e07b39" }
+  S08: { name: Ritual_Community,     examples: [Ritual_Group, Shamanic_Collective],       color: "#d66e2c" }
+  S09: { name: Tribal_Nation,        examples: [Tribe, Chiefdom, Agrarian_Settlement],    color: "#cc5f1f" }
+  S10: { name: Civilizational_Bloc,  examples: [Sino_Sphere, Anglo_Sphere, Indic_Sphere], color: "#e94560" }
+  S11: { name: Civilization,         examples: [India, USA, China, Russia],               color: "#f5a623" }
+  S12: { name: Trans_National,       examples: [Internet, Global_Capital, Indic_Diaspora], color: "#f5d623" }
+  S13: { name: Inter_Govt_Org,       examples: [UN, WTO, IMF, BRICS],                     color: "#7ed321" }
+  S14: { name: Global_Systems,       examples: [Global_Market, Internet_Infrastructure],   color: "#4a90d9" }
+  S15: { name: Planetary_Civil,      examples: [Planetary_Society, Global_Culture],        color: "#5a9fef" }
+  S16: { name: Global_Awareness,     examples: [Planetary_Consciousness, Noosphere],       color: "#6bafff" }
+  S17: { name: Integral_Collective,  examples: [Integral_Community, Holonic_Network],      color: "#9013fe" }
+  S18: { name: Meta_Systemic,        examples: [Global_Network, Planetary_Awareness],      color: "#7b2d8e" }
+  S19: { name: Planetary_Universal,  examples: [Earth_System, Universal_Mind],             color: "#6a1b9a" }
+  S20: { name: Sub_Civilizational,   examples: [Maharashtra, California, Bavaria],        color: "#417505" }
+  S21: { name: Metropolitan,         examples: [NCR, Greater_Tokyo, Bay_Area],             color: "#50e3c2" }
+  S22: { name: Urban,                examples: [Mumbai, NYC, London],                      color: "#4a90d9" }
+  S23: { name: Communal,             examples: [Neighborhood, Village, Caste_Community],   color: "#8ecae6" }
+  S30: { name: Organizational,       examples: [Tata, RSS, Goldman_Sachs, Vatican],        color: "#9013fe" }
+  S31: { name: Network,              examples: [BlackLivesMatter, MeToo, FOSS_Movement],   color: "#bd10e0" }
+  S32: { name: Family,               examples: [Household, Royal_Lineage],                 color: "#d4145a" }
+  S40: { name: Individual,           examples: [Modi, Trump, Xi_Jinping],                  color: "#d0021b" }
+  S41: { name: Sub_Individual,       examples: [Modi-as-PM, Trump-as-Brand],               color: "#f8e71c" }
+  S50: { name: Artifactual,          examples: [Constitution_of_India, UPI, Gita],         color: "#8b572a" }
+  S60: { name: Phenomenal,           examples: [Climate_Crisis, Theological_Conflict],     color: "#9b9b9b" }
+  S70: { name: Conceptual,           examples: [Hinduism, Marxism, Hindutva],               color: "#4a4a4a" }
+  S80: { name: Linguistic,           examples: [Hindi, Mandarin, English],                  color: "#000000" }
+
 # ──────────────────────────────────────────────────────────────
 # UL Axis: Interior-Individual (Subtle + Causal)
 # The holon's subtle energy pattern, consciousness, thought-forms
@@ -500,3 +535,28 @@ convergence:
     blue:   { individual: 0.80,  collective: 0.20 }
     indigo: { individual: 0.925, collective: 0.075 }
     violet: { individual: 1.00,  collective: 0.00 }
+
+# ──────────────────────────────────────────────────────────────
+# Tetra-Axes Holonic Hierarchy (v4.0+)
+# Alternative ID format: H.UL{ul}.UR{ur}.LL{ll}.LR{lr}.{slug}
+# ──────────────────────────────────────────────────────────────
+tetra_axes:
+  description: "4-axis coordinate system for holonic identification"
+  format: "H.UL{ul}.UR{ur}.LL{ll}.LR{lr}.{slug}"
+  axes:
+    ul_axis:
+      name: "Interior-Individual"
+      range: [1, 19]
+      description: "Consciousness and interior depth"
+    ur_axis:
+      name: "Exterior-Individual"
+      range: [1, 19]
+      description: "Behavior and exterior expression"
+    ll_axis:
+      name: "Interior-Collective"
+      range: [1, 19]
+      description: "Culture and collective interior"
+    lr_axis:
+      name: "Exterior-Collective"
+      range: [1, 19]
+      description: "Systems and collective exterior"

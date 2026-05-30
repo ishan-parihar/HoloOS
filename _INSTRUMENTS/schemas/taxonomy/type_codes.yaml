@@ -4,18 +4,18 @@
 # T-codes identify the kind of holon. Used in holon IDs: H.{Sxx}.Tyy.{slug}
 # valid_scales from v3 define which organizational scales each type may occupy.
 type_codes:
-  T01: { name: Polity,                   description: Governance entity,              valid_scales: [S11, S13, S20, S30] }
-  T02: { name: Economy,                  description: Economic entity,                valid_scales: [S11, S12, S13, S30] }
-  T03: { name: Religion,                 description: Religious/spiritual tradition,  valid_scales: [S30, S70] }
-  T04: { name: Ideology,                 description: Secular worldview/doctrine,     valid_scales: [S30, S70] }
+  T01: { name: Polity,                   description: Governance entity,              valid_scales: [S10, S11, S13, S20, S30, S40, S70] }
+  T02: { name: Economy,                  description: Economic entity,                valid_scales: [S10, S11, S12, S13, S30, S70] }
+  T03: { name: Religion,                 description: Religious/spiritual tradition,  valid_scales: [S10, S30, S70] }
+  T04: { name: Ideology,                 description: Secular worldview/doctrine,     valid_scales: [S10, S30, S70] }
   T05: { name: Culture_Aesthetic,        description: Cultural-aesthetic formation,   valid_scales: [S10, S70] }
-  T06: { name: Knowledge_Epistemic,      description: Epistemic/scientific entity,    valid_scales: [S30, S50, S70] }
-  T07: { name: Technology,               description: Technical system,               valid_scales: [S30, S50] }
-  T08: { name: Legal_Juridical,          description: Juridical structure,            valid_scales: [S50] }
+  T06: { name: Knowledge_Epistemic,      description: Epistemic/scientific entity,    valid_scales: [S10, S30, S50, S70] }
+  T07: { name: Technology,               description: Technical system,               valid_scales: [S10, S30, S50] }
+  T08: { name: Legal_Juridical,          description: Juridical structure,            valid_scales: [S10, S50] }
   T09: { name: Environmental_Ecological, description: Ecological entity,              valid_scales: [S03, S04] }
-  T10: { name: Demographic,              description: Population grouping,            valid_scales: [S10, S11, S20, S23] }
-  T11: { name: Military_Coercive,        description: Coercive force,                 valid_scales: [S11, S20, S30] }
-  T12: { name: Place_Geographic,         description: Geographic entity,              valid_scales: [S03, S20, S21, S22, S23] }
+  T10: { name: Demographic,              description: Population grouping,            valid_scales: [S10, S11, S20, S23, S40] }
+  T11: { name: Military_Coercive,        description: Coercive force,                 valid_scales: [S11, S20, S30, S40] }
+  T12: { name: Place_Geographic,         description: Geographic entity,              valid_scales: [S03, S20, S21, S22, S23, S40] }
   T13: { name: Person,                   description: Individual human,               valid_scales: [S40, S41] }
   T14: { name: Document,                 description: Textual artifact,               valid_scales: [S50] }
   T15: { name: Movement,                 description: Social movement,                valid_scales: [S31, S70] }
@@ -46,3 +46,16 @@ type_codes:
   T38: { name: Argument,                 description: Logical/discursive argument,                  valid_scales: [S50, S70] }
   T39: { name: Biological_Structure,     description: Gene, organ, biological substructure,         valid_scales: [S04] }
   T40: { name: Ecosystem,                description: Ecological community/biome,                   valid_scales: [S03, S04] }
+
+  # ── v5 cosmic & natural scale expansion ──────────────────────────
+  T41: { name: Sub_Atomic_Particle,      description: Fundamental/sub-atomic particle,              valid_scales: [S00] }
+  T42: { name: Atom,                     description: Chemical element/atom,                        valid_scales: [S01] }
+  T43: { name: Molecule,                 description: Molecular compound,                           valid_scales: [S02] }
+  T44: { name: Organic_Chemistry,        description: Organic chemical system,                      valid_scales: [S02] }
+  T45: { name: Prokaryotic_Cell,         description: Single-celled prokaryotic organism,           valid_scales: [S03, S04] }
+  T46: { name: Eukaryotic_Cell,          description: Single-celled eukaryotic organism,            valid_scales: [S03, S04] }
+  T47: { name: Multicellular_Organism,   description: Multi-cellular life form,                     valid_scales: [S03, S04] }
+  T48: { name: Population,               description: Population group of organisms,                valid_scales: [S03, S04] }
+  T49: { name: Ecosystem_Type,           description: Ecological community/biome type,              valid_scales: [S03, S04] }
+  T50: { name: Stellar_Structure,        description: Star/stellar body system,                     valid_scales: [S00, S01] }
+  T51: { name: Planetary_System,         description: Planetary body system,                        valid_scales: [S01, S02] }

@@ -9,6 +9,7 @@ import yaml
 
 from .paths import (
     find_repo_root,
+    vault_dir,
     SKIP_DIRS,
     QUADRANT_NAMES,
     DIMENSION_NAMES,
@@ -169,7 +170,7 @@ def load_meta(holon_path: Path) -> dict:
 
 
 def discover_holons(root: Optional[Path] = None) -> Iterator[Holon]:
-    root = root or find_repo_root() / "_UNIVERSE"
+    root = root or vault_dir()
     if not root.exists():
         return
     for meta_file in root.rglob("_meta.yaml"):

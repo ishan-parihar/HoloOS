@@ -1,0 +1,193 @@
+# ════════════════════════════════════════════════════════════════
+# Scalar Fractal — Invariant Template + Fractal Nesting Rules
+# ════════════════════════════════════════════════════════════════
+# The 19-level tetra-axes scalar is a UNIVERSAL INVARIANT TEMPLATE
+# that recapitulates at EVERY ontological depth (octave).
+#
+# Each octave is a complete instantiation of this template.
+# Level N of octave O has the same structural properties as
+# level N of any other octave — differing only in substrate.
+# ════════════════════════════════════════════════════════════════
+
+invariant_template:
+  name: "Tetra-Axes Scalar Template (19-level × 4-quadrant)"
+  version: "1.0.0"
+
+  # ─── VIBGYOR Ray Distribution ──────────────────────────────
+  # Fixed across ALL octaves at ALL depths
+  ray_distribution:
+    red:    2   # Levels 1-2:    Emergence / Ground
+    orange: 3   # Levels 3-5:    Polarity / Differentiation
+    yellow: 5   # Levels 6-10:   Structure / Complexification
+    green:  3   # Levels 11-13:  Relation / Formalization
+    blue:   3   # Levels 14-16:  Integration / System
+    indigo: 2   # Levels 17-18:  Transcendence / Unity
+    violet: 1   # Level 19:      Completion / Gateway
+
+    cumulative:
+      1:  {ray: red,    level:  1}
+      2:  {ray: red,    level:  2}
+      3:  {ray: orange, level:  3}
+      4:  {ray: orange, level:  4}
+      5:  {ray: orange, level:  5}
+      6:  {ray: yellow, level:  6}
+      7:  {ray: yellow, level:  7}
+      8:  {ray: yellow, level:  8}
+      9:  {ray: yellow, level:  9}
+      10: {ray: yellow, level: 10}
+      11: {ray: green,  level: 11}
+      12: {ray: green,  level: 12}
+      13: {ray: green,  level: 13}
+      14: {ray: blue,   level: 14}
+      15: {ray: blue,   level: 15}
+      16: {ray: blue,   level: 16}
+      17: {ray: indigo, level: 17}
+      18: {ray: indigo, level: 18}
+      19: {ray: violet, level: 19}
+
+  # ─── QIM Shell Architecture ────────────────────────────────
+  # Fixed shell/subshell progression at EVERY octave depth
+  shell_architecture:
+    1:  {shell: 1, subshell: s, level_count: 2, levels: [1, 2]}
+    2:  {shell: 2, subshell: s, level_count: 1, levels: [3]}
+    3:  {shell: 2, subshell: p, level_count: 2, levels: [4, 5]}
+    4:  {shell: 3, subshell: s, level_count: 2, levels: [6, 7]}
+    5:  {shell: 3, subshell: p, level_count: 3, levels: [8, 9, 10]}
+    6:  {shell: 4, subshell: s, level_count: 1, levels: [11]}
+    7:  {shell: 4, subshell: p, level_count: 2, levels: [12, 13]}
+    8:  {shell: 5, subshell: s, level_count: 1, levels: [14]}
+    9:  {shell: 5, subshell: p, level_count: 2, levels: [15, 16]}
+    10: {shell: 6, subshell: d, level_count: 2, levels: [17, 18]}
+    11: {shell: 7, subshell: f, level_count: 1, levels: [19]}
+
+  # ─── Intelligent Infinity (II) Distribution ────────────────
+  # Individual (actualized) vs Collective (potentiated) per ray
+  # In every octave, Red = 0% individual, Violet = 100% individual
+  ii_distribution:
+    red:
+      individual: 0.00
+      collective: 1.00
+      description: "All potential, zero actualization"
+    orange:
+      individual: 0.08
+      collective: 0.92
+      description: "Nascent individualization"
+    yellow:
+      individual: 0.20
+      collective: 0.80
+      description: "Emergent self-identity"
+    green:
+      individual: 0.40
+      collective: 0.60
+      description: "Balancing individual-collective"
+    blue:
+      individual: 0.65
+      collective: 0.35
+      description: "Individual predominance"
+    indigo:
+      individual: 0.85
+      collective: 0.15
+      description: "Near-complete individualization"
+    violet:
+      individual: 1.00
+      collective: 0.00
+      description: "Full actualization, gateway"
+
+  # ─── Quadrant-Aware Dimensions ─────────────────────────────
+  # Each quadrant expresses the scalar template through its modality
+  quadrant_modalities:
+    UL:
+      name: "Interior-Individual"
+      dimension: "Consciousness Depth"
+      primary_dynamics: ["qualia", "intentionality", "self-awareness", "shadow"]
+      scalar_metrics: ["consciousness_depth", "shadow_density", "choice_crystallization"]
+    UR:
+      name: "Exterior-Individual"
+      dimension: "Behavioral Complexity"
+      primary_dynamics: ["form", "energy", "structure", "observable_patterns"]
+      scalar_metrics: ["behavioral_complexity", "metabolic_rate", "structural_complexity"]
+    LL:
+      name: "Interior-Collective"
+      dimension: "Cultural Differentiation"
+      primary_dynamics: ["shared_meaning", "values", "worldviews", "collective_shadow"]
+      scalar_metrics: ["cultural_differentiation", "collective_shadow_density", "worldview_complexity"]
+    LR:
+      name: "Exterior-Collective"
+      dimension: "Structural Complexity"
+      primary_dynamics: ["systems", "institutions", "infrastructure", "social_organization"]
+      scalar_metrics: ["structural_complexity", "institutional_differentiation", "technological_level"]
+
+  # ─── Density Mapping ───────────────────────────────────────
+  # Invariant 7-density + 8th-transition mapping
+  density_to_ray:
+    1: {ray: red,    levels: [1, 2],     name: "Awareness / Being"}
+    2: {ray: orange, levels: [3, 4, 5],  name: "Growth / Polarity"}
+    3: {ray: yellow, levels: [6, 7, 8, 9, 10], name: "Self-Consciousness / Choice"}
+    4: {ray: green,  levels: [11, 12, 13],      name: "Love / Relation"}
+    5: {ray: blue,   levels: [14, 15, 16],      name: "Wisdom / System"}
+    6: {ray: indigo, levels: [17, 18],          name: "Unity / Transcendence"}
+    7: {ray: violet, levels: [19],              name: "Gateway / Completion"}
+    8: {ray: null,   levels: [],                 name: "Next-Octave Transition"}
+
+# ─── Fractal Nesting Rules ─────────────────────────────────────
+# How the invariant template applies at different ontological depths
+
+fractal_nesting:
+  principle: >
+    The 19-level template is scale-invariant. Every octave instantiates
+    the same VIBGYOR→QIM→II structure at its specific ontological depth.
+  containment: >
+    Octave N (e.g., Causal) completes at level 19/Violet, transitioning
+    to the 1st density of Octave N+1 (e.g., Subtle). The lower octave
+    is ontologically contained within the 1st density of the higher octave.
+  depth_propagation: >
+    When an octave's tetra_coordinates are fixed (e.g., all values = "01"),
+    its fractal sub-levels share the same coordinates but carry an
+    octave_level index (1-19) indicating their position within the octave.
+
+  # ─── Octave hierarchy ──────────────────────────────────────
+  # Ordered from most ground (Logos-originating) to most manifest
+  octave_stack:
+    - id: causal
+      label: "Causal Realm Octave"
+      tetra_fixed: "01:01:01"
+      superset_octave: null  # sourced directly from Logos
+      subset_octave: subtle
+      completion_gates: subtle.1st-density
+
+    - id: subtle
+      label: "Subtle Realm Octave"
+      tetra_fixed: "03:03:03"
+      superset_octave: causal
+      subset_octave: gross
+      completion_gates: gross.1st-density
+
+    - id: gross
+      label: "Gross (Manifest) Octave"
+      tetra_fixed: "01-19:01-19:01-19:01-19"
+      superset_octave: subtle
+      subset_octave: trans-gross
+      completion_gates: trans-gross.1st-density
+
+    - id: trans-gross
+      label: "Trans-Gross / Next Octave"
+      tetra_fixed: null  # not yet derived
+      superset_octave: gross
+      subset_octave: null
+      completion_gates: null
+
+# ─── Validation Rules ──────────────────────────────────────────
+# Cross-check invariants for any octave instantiation
+
+validation_rules:
+  level_count: 19
+  quadrant_count: 4
+  shell_count: 11
+  subshell_types: ["s", "p", "d", "f"]
+  density_count: 8  # 7 + transition
+  ray_count: 7
+  ray_sum_check: 2 + 3 + 5 + 3 + 3 + 2 + 1  # = 19
+
+  # Each octave's level N must have the same QIM subshell as level N
+  # of any other octave. Cross-octave consistency constraint.
+  cross_octave_consistency: true
