@@ -6,16 +6,7 @@
 
 In stable societies, this gravity is "light," allowing for significant individual variance and vertical mobility (up the spiral of consciousness). In societies under stress (war, polarization, collapse), this gravity becomes "heavy" or **"Lower Cultural Gravity,"** exerting a crushing downward pull that forces higher-complexity individuals to regress into lower-complexity survival modes.
 
-## 2. Theoretical Foundations
-
-### 2.1 Integral Theory: The "Dominant Monad" (Ken Wilber)
-Ken Wilber distinguishes between the "Leading Edge" (the highest potential of a culture) and the "Center of Gravity" (where 50%+ of the population resides).
-*   **The Mechanism:** Institutions (Laws, Schools, Media) are built to serve the *Center*, not the Edge.
-*   **The Pull:** When the Center is threatened (e.g., a Level 4- "Amber/Mythic" society facing war), it aggressively polices its boundaries. The "gravity" is the social cost of non-conformity. In a Level 4- society, the cost of Level 5 (Rational) dissent is expulsion or death.
-
-### 2.2 Social Geometry (Donald Black)
-Sociologist Donald Black argues that social life follows "geometric" laws. Conflict is a function of social distance and direction.
-*   **The Vector:** In our framework, Cultural Gravity acts as a vertical vector. In times of crisis, the "Social Geometry" compresses. The distance between "Us" and "Them" becomes infinite (Polarization), but the distance allowed *within* the group becomes zero (Conformity).
+*[Standard theory exposition removed — Wilber's Dominant Monad, Black's Social Geometry. These are AI training data. The HoloOS mechanism below synthesizes these into the Cultural Gravity framework.]*
 
 ## 3. The Engine of Regression: Why Gravity Increases
 

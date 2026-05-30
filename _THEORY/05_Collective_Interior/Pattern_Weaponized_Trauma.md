@@ -6,23 +6,7 @@
 
 Unlike "Mourning," which seeks to integrate the past and move forward, Weaponized Trauma seeks to **"Collapse Time"** (Volkan), making the ancient wound feel as fresh and urgent as a physical injury suffered today.
 
-## 2. Theoretical Foundations
-
-### 2.1 Chosen Trauma (Vamik Volkan)
-Psychoanalyst Vamik Volkan identified "Chosen Trauma" as the shared mental representation of a massive ancestor injury.
-*   **Transgenerational Transmission:** The trauma is not just remembered; it is *deposited* into the developing self-representation of the next generation. The child is tasked with "healing" the humiliation of the father.
-*   **Identity Marker:** The group defines itself not by what it *does*, but by what was *done to it*. "We are the people who suffered X."
-
-### 2.2 Cultural Trauma as Social Construction (Jeffrey Alexander)
-Sociologist Jeffrey Alexander argues that events do not inherently carry "trauma" in the sociological sense. Trauma is socially constructed by **"Carrier Groups"** (intellectuals, politicians, media) who:
-1.  **Claim** an event damaged the collective identity.
-2.  **Define** the nature of the pain and the victim.
-3.  **Assign** responsibility to a specific perpetrator.
-*   **The Weaponization:** The Carrier Groups "edit" the memory, removing ambiguity and shared culpability, to create a perfect moral binary.
-
-### 2.3 The Shift from Triumph to Trauma (Bernhard Giesen)
-Sociologist Bernhard Giesen noted a shift in national myths from "Triumph" (We are great because we conquered) to "Trauma" (We are great because we suffered).
-*   **The Logic:** In a post-religious world, **Suffering** replaces **Sinlessness** as the marker of sanctity. The Victim is automatically the Saint. Therefore, political power requires the successful claim of Victimhood.
+*[Standard theory exposition removed — Volkan's Chosen Trauma, Alexander's Cultural Trauma construction, Giesen's Triumph-to-Trauma shift. These are AI training data. Only the HoloOS-unique synthesis and algorithm retained below.]*
 
 ## 3. The Algorithm of Weaponization
 

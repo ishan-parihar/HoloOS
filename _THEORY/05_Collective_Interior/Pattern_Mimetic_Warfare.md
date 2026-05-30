@@ -6,18 +6,7 @@
 
 In Fifth Generation Warfare (5GW), this mechanism is weaponized to induce a **"Societal Auto-Immune Disorder,"** where a nation destroys itself by attacking its own internal "Mirror Images" (Monstrous Doubles) rather than the external enemy.
 
-## 2. Theoretical Foundations
-
-### 2.1 Mimetic Rivalry (René Girard)
-Girard argued that human desire is not autonomous; it is **mimetic** (imitative). We desire objects *because* others desire them.
-*   **The Model/Rival:** When two groups desire the same scarce object (Land, Status, Truth), they become Rivals.
-*   **The Mirroring:** In the struggle to defeat the Rival, the subject adopts the Rival's methods. "To fight the monster, you become the monster."
-*   **The Monstrous Double:** At the peak of the crisis, the two antagonists become indistinguishable in their violence and rhetoric, differing only in their names.
-
-### 2.2 Schismogenesis (Gregory Bateson)
-Anthropologist Gregory Bateson identified **Schismogenesis** as a feedback loop of social differentiation.
-*   **Symmetrical Schismogenesis:** An arms race. If A shouts, B shouts louder. If A builds a nuke, B builds a nuke. (e.g., The Cold War, The India-Pakistan Nuclear Standoff).
-*   **Complementary Schismogenesis:** A dominance/submission spiral. If A acts dominant, B acts submissive, which encourages A to be more dominant. (e.g., The Master/Slave dialectic).
+*[Standard theory exposition removed — Girard's Mimetic Rivalry, Bateson's Schismogenesis. These are AI training data. Only the HoloOS-unique synthesis and algorithm retained below.]*
 
 ## 3. The Algorithm of Mimetic Warfare
 

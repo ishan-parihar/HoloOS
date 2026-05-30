@@ -9,25 +9,7 @@ This is not a conspiracy; it is a structural inevitability described by the inte
 2.  **Pournelle's Iron Law of Bureaucracy:** The bureaucrats (process-managers) inevitably seize power from the practitioners (mission-executors).
 3.  **Burnham's Managerial Revolution:** Ownership (Capital) has been replaced by Administration (Management) as the locus of power.
 
-## 2. Theoretical Foundations
-
-### 2.1 The Iron Laws of Decay
-*   **Robert Michels (1911):** Democracy is impossible in large organizations. For the sake of efficiency, power must be delegated to a few leaders. These leaders eventually form a cohesive class with interests separate from the rank-and-file.
-*   **Jerry Pournelle:** In any bureaucracy, there are two types of people:
-    *   **Group A:** Devoted to the goals (e.g., Engineers building rockets).
-    *   **Group B:** Devoted to the organization (e.g., HR, Legal, Admin).
-    *   **The Law:** Group B always gains control. Why? Because Group A is busy doing the work, while Group B is busy writing the rules that govern Group A.
-
-### 2.2 The Managerial Revolution (James Burnham)
-Burnham predicted that the conflict of the future would not be Labor vs. Capital, but the **Managerial Class** vs. Everyone Else.
-*   **The Shift:** The "Owner" (Shareholder) is absentee. The "Manager" (CEO, Administrator) holds real power.
-*   **The Incentive:** The Manager does not care about long-term profit (Dividends) as much as the Owner. The Manager cares about *short-term* stock price, social status, and minimizing liability. This aligns them with "Stakeholder Capitalism" (ESG) rather than "Shareholder Capitalism."
-
-### 2.3 The Legal Origins of Woke Capital (Richard Hanania)
-Why is the Managerial Class "Woke"?
-*   **Civil Rights Law:** The expansion of "Discrimination" legal liability (Disparate Impact theory) created a massive financial risk for corporations.
-*   **The Immune Response:** To protect against lawsuits, corporations created massive HR departments.
-*   **The Capture:** These HR departments (The Clerisy) became the de facto rulers of the corporation. "Wokeness" is simply the operating system of the HR department—it justifies their existence and budget.
+*[Standard theory exposition removed — Michels' Iron Law, Pournelle's Iron Law, Burnham's Managerial Revolution, Hanania's Legal Origins. These are AI training data. Only the HoloOS-unique synthesis and algorithm retained below.]*
 
 ## 3. The Algorithm of Capture
 
