@@ -11,11 +11,11 @@ related_documents:
   - _THEORY/02_Ontology/06_Microcosmic_Metabolic_Architecture.md
   - _THEORY/02_Ontology/07_Macrocosmic_Metabolic_Architecture.md
   - _THEORY/02_Ontology/08_Universal_Archetype_Anatomy.md
-  - _THEORY/02_Ontology/09_Mind_Complex_Archetype_Architecture.md
-  - _THEORY/02_Ontology/10_Body_Complex_Archetype_Architecture.md
-  - _THEORY/02_Ontology/11_Spirit_Complex_Archetype_Architecture.md
-  - _THEORY/02_Ontology/14_Significator_Valence_and_Type_Derivation.md
-  - _THEORY/02_Ontology/22_Universal_Evolutionary_Protocol.md
+  - _THEORY/02_Ontology/09a_Mind_Complex_Archetype_Architecture.md
+  - _THEORY/02_Ontology/09b_Body_Complex_Archetype_Architecture.md
+  - _THEORY/02_Ontology/09c_Spirit_Complex_Archetype_Architecture.md
+  - _THEORY/02_Ontology/11_Significator_Valence_and_Type_Derivation.md
+  - _THEORY/02_Ontology/19_Universal_Evolutionary_Protocol.md
 subtitle: "From Goldilocks Throughput to Complexity Differentiation, Stable Scale-Up, and Predictive Holonic Upgrade"
 ---
 
@@ -23,7 +23,7 @@ subtitle: "From Goldilocks Throughput to Complexity Differentiation, Stable Scal
 
 > **Status.** This is an **ai-draft bridge** between the lesser-cycle Goldilocks metric,
 > the greater-cycle polarization metric, and the domain-specific Mind, Body, and Spirit
-> complex drafts. It exists to prevent a false reading of $G_z$ as static homeostasis.
+> complex drafts. It exists to prevent a false reading of $[G_z](./06_Microcosmic_Metabolic_Architecture.md)$ as static homeostasis.
 > $G_z$ is a condition for evolution, not the whole evolutionary trajectory.
 
 ---
@@ -39,9 +39,9 @@ is already canonical.
 
 | Requirement | Current coverage | Gap |
 |---|---|---|
-| Lesser-cycle digestion and $G_z$ | Strongly articulated in doc 06. | Can be misread as balanced homeostasis if isolated from $P_z$ and complexity gradient. |
+| Lesser-cycle digestion and $G_z$ | Strongly articulated in doc 06. | Can be misread as balanced homeostasis if isolated from $[P_z](./07_Macrocosmic_Metabolic_Architecture.md)$ and complexity gradient. |
 | Greater-cycle Transformation and $P_z$ | Strongly articulated in doc 07 and doc 00. | Needs explicit coupling to progressive complexity differentiation. |
-| Universal archetype anatomy | Strongly drafted in doc 08. | Needs an explicit account of why Mind, Body, and Spirit split under increasing complexity. |
+| Universal [archetype anatomy](./08_Universal_Archetype_Anatomy.md) | Strongly drafted in doc 08. | Needs an explicit account of why Mind, Body, and Spirit split under increasing complexity. |
 | Domain-specific complexes | Drafted separately in docs 09a, 09b, and 09c. | Needs a shared origin story and upgrade protocol. |
 | Prediction and intervention | Present in pieces across docs 06, 07, 11, and 19. | Needs a single mapping procedure for next-stage projection and holon upgrade. |
 
@@ -92,14 +92,14 @@ functional differentiation forced by increasing metabolic load.
 
 As a holon increases complexity, it must process more state variables, more boundary
 contacts, more memory, more relationships, and more possible futures. A single
-undifferentiated lesser cycle eventually cannot preserve $G_z$ while handling that load.
+undifferentiated [lesser cycle](./06_Microcosmic_Metabolic_Architecture.md) eventually cannot preserve $G_z$ while handling that load.
 The holon differentiates the loop into three coordinated domains:
 
 | Complexity pressure | Differentiated domain | Why it appears |
 |---|---|---|
-| Gross activity, resource throughput, contact, repair, and operational constraint exceed simple state-maintenance. | **Body complex / operational substrate** | The holon needs a specialized gross activity-pattern to stabilize space/time function. |
-| Interpretation, memory, meaning, self/other distinction, and polarity-pairing exceed simple reactivity. | **Mind complex / interior model** | The holon needs a specialized interior state-space to classify Catalyst and store Experience as usable meaning. |
-| The local holon must coordinate with a superordinate collective field and receive higher-order creative direction. | **Spirit complex / emergent channel** | The holon needs a controlled gateway between local identity and larger holonic order. |
+| Gross activity, resource throughput, contact, repair, and operational constraint exceed simple state-maintenance. | **[Body complex](./09b_Body_Complex_Archetype_Architecture.md) / [operational substrate](./09b_Body_Complex_Archetype_Architecture.md)** | The holon needs a specialized gross activity-pattern to stabilize space/time function. |
+| Interpretation, memory, meaning, self/other distinction, and polarity-pairing exceed simple reactivity. | **[Mind complex](./09a_Mind_Complex_Archetype_Architecture.md) / [interior model](./09a_Mind_Complex_Archetype_Architecture.md)** | The holon needs a specialized interior state-space to classify Catalyst and store Experience as usable meaning. |
+| The local holon must coordinate with a superordinate collective field and receive higher-order creative direction. | **[Spirit complex](./09c_Spirit_Complex_Archetype_Architecture.md) / [emergent channel](./09c_Spirit_Complex_Archetype_Architecture.md)** | The holon needs a controlled gateway between local identity and larger holonic order. |
 
 The split is therefore an **evolutionary solution to increasing Catalyst complexity**.
 Each domain preserves the same archetypal topology, but on a different face of the holon:
@@ -227,7 +227,7 @@ Examples:
 
 | Transition | Mind-complex differentiation |
 |---|---|
-| Atom to molecule | Valence and allowed-state geometry become interaction constraint. |
+| Atom to molecule | [Valence](./11_Significator_Valence_and_Type_Derivation.md) and allowed-state geometry become interaction constraint. |
 | Reaction network to cell | Signaling and gene-expression state-space become regulatory interpretation. |
 | Animal to person | Self/other model, memory, symbol, and intention become explicit. |
 | Organization to civilization | Culture, myth, strategy, and collective memory become shared interior model. |
@@ -264,7 +264,7 @@ The framework should be used as a repeatable mapping procedure:
    environment.
 2. **Map the lesser cycle.** Identify Matrix, Potentiator, Catalyst, Experience, contact
    boundary, drives, and shadows.
-3. **Map the greater cycle.** Identify Significator, Great Way, Transformation pressure,
+3. **Map the [greater cycle](./07_Macrocosmic_Metabolic_Architecture.md).** Identify Significator, Great Way, Transformation pressure,
    Choice, and current $P_z$ condition.
 4. **Map the domain split.** Identify Mind/interior model, Body/operational substrate,
    and Spirit/emergent channel. Mark whether Spirit is unavailable, dormant, random,
@@ -322,7 +322,7 @@ complexity-generating valence, but any substrate capable of boundary, throughput
 repair, regulation, and higher-order participation can be analyzed as life-capable in
 principle.
 
-### 7.3 Subtle realm to quantum/gross physical expression
+### 7.3 [Subtle realm](./13_Subtle_Realm_Octave.md) to quantum/gross physical expression
 
 The subtle realm supplies archetypal form and pattern. The gross quantum/subatomic domain
 appears when pattern becomes operationally constrained as measurable state, boundary,

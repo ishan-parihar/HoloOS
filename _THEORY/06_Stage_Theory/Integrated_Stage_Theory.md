@@ -23,7 +23,7 @@ The core thesis is:
 
 This document establishes the **Unified 13-Stage / 7-Ray / Integral-Stage Matrix** — a triple-helix architecture where each developmental moment simultaneously expresses across biological evolution, energy activation, cognitive advancement, cultural emergence, and social structuration.
 
-This is not a forced overlay of two separate systems. Both systems describe the **same underlying developmental architecture** from different vantage points — energy center activation within the mind/body/spirit complex on one hand, and cognitive-emotional-worldview development within human psychology and culture on the other.
+This is not a forced overlay of two separate systems. Both systems describe the **same underlying developmental architecture** from different vantage points — energy center activation within the mind/body/[spirit complex](../02_Ontology/09c_Spirit_Complex_Archetype_Architecture.md) on one hand, and cognitive-emotional-worldview development within human psychology and culture on the other.
 
 ## 2. Theoretical Foundation
 
@@ -181,7 +181,7 @@ When ~10% reaches Integral/Second Tier, a **cultural singularity** occurs — th
 | Sub-Octave | Law of One Body | Developmental Vehicle | Quadrant Emphasis |
 |------------|-----------------|----------------------|-------------------|
 | **Red-Ray/Infrared** | Chemical Body | Sensorimotor body | UR dominant |
-| **Orange-Ray/Magenta** | Physical Body Complex | Emotional-phantasmic body | UL emerging |
+| **Orange-Ray/Magenta** | Physical [Body Complex](../02_Ontology/09b_Body_Complex_Archetype_Architecture.md) | Emotional-phantasmic body | UL emerging |
 | **Yellow-Ray/Red** | Physical Vehicle | Ego-willful body | UL/UR balanced |
 | **Green-Ray/Amber** | Astral Body | Devotional body | LL dominant |
 | **Blue-Ray/Orange+Green** | Devachanic Body — the light body | Communicative body | All quadrants active |

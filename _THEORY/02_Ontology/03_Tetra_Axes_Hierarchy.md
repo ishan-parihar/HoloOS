@@ -10,11 +10,11 @@ related_documents:
   - _THEORY/02_Ontology/05_Intelligent_Infinity_Distribution.md
 ---
 
-# The Tetra-Axes Holonic Hierarchy
+# The [Tetra-Axes](./02_Tetra_Axes_Coordinate_System.md) Holonic Hierarchy
 ## Complete 19-Level × 4-Axis Scale Architecture
 
 **Date:** 2026-05-28
-**Status:** Corrected — typology separated into `13_Holonic_Typology_Derivator.md` (intra-scalar only)
+**Status:** Corrected — typology separated into `10_Holonic_Typology_Derivator.md` (intra-scalar only)
 
 > **CANONICAL ROLE (2026-06-01): the REFERENCE-ENUMERATION doc of the coordinate-system
 > cluster.** This document is the canonical full table (19 levels × 4 axes, per-level
@@ -22,7 +22,7 @@ related_documents:
 > dimensions, pre-01 extension) see its companion
 > [`02_Tetra_Axes_Coordinate_System.md`](./02_Tetra_Axes_Coordinate_System.md).
 > Typology (WHAT kind of holon) is now derived metabolically in
-> [`13_Holonic_Typology_Derivator.md`](./13_Holonic_Typology_Derivator.md) 
+> [`10_Holonic_Typology_Derivator.md`](./10_Holonic_Typology_Derivator.md) 
 > the earlier numerology-based typology it replaced is retired (see epistemology provenance). Quantitative scaling curves:
 > [`05_Intelligent_Infinity_Distribution.md`](./05_Intelligent_Infinity_Distribution.md).
 
@@ -41,13 +41,13 @@ Each axis represents an independent dimension:
 Each ray has the SAME number of elements on all 4 axes:
 - Red = 2, Orange = 3, Yellow = 5, Green = 3, Blue = 3, Indigo = 2, Violet = 1
 
-**Note:** This document describes the **positional architecture** — WHERE a holon sits in the 4-axis hierarchy. The **typological architecture** — WHAT kind of holon it is (its drive configuration / valence) — is a separate, orthogonal dimension. See `./13_Holonic_Typology_Derivator.md`.
+**Note:** This document describes the **positional architecture** — WHERE a holon sits in the 4-axis hierarchy. The **typological architecture** — WHAT kind of holon it is (its drive configuration / valence) — is a separate, orthogonal dimension. See `./10_Holonic_Typology_Derivator.md`.
 
 ---
 
 ## The Sub-Octave Chain
 
-Each scale level is the **sub-octave** of the previous one. The 8-step protocol operates within each scale, and at Step 8 (Return), the holon integrates and transcends into the next scale level.
+Each scale level is the **sub-octave** of the previous one. The [8-step protocol](./19_Universal_Evolutionary_Protocol.md) operates within each scale, and at Step 8 (Return), the holon integrates and transcends into the next scale level.
 
 ```
 S11 (Sub-Atomic) → integrates and transcends → S10 (Atomic)
@@ -500,7 +500,7 @@ The 4 axes (UL, UR, LL, LR) are ORTHOGONAL to each other and to the developmenta
 - **Scale** = WHERE the holon is in the organizational hierarchy (S01-S11)
 - **Sub-scale** = WHICH quadrant dimension (UL, UR, LL, LR × 19 levels each)
 - **Developmental Stage** = WHERE the holon is in its evolutionary trajectory (Red → Violet)
-- **Typology** = WHAT drive-configuration the holon has within its scale (intra-scalar; see `./13_Holonic_Typology_Derivator.md`)
+- **Typology** = WHAT drive-configuration the holon has within its scale (intra-scalar; see `./10_Holonic_Typology_Derivator.md`)
 
 ---
 
@@ -508,4 +508,4 @@ The 4 axes (UL, UR, LL, LR) are ORTHOGONAL to each other and to the developmenta
 
 19 (UL) × 19 (UR) × 19 (LL) × 19 (LR) = **130,321 scale codes**
 
-Each scale code identifies a holon's POSITION in the 4-axis hierarchy. The holon's TYPE (what kind of holon it is within its scale) is determined by its intra-scalar drive-configuration — see `./13_Holonic_Typology_Derivator.md`.
+Each scale code identifies a holon's POSITION in the 4-axis hierarchy. The holon's TYPE (what kind of holon it is within its scale) is determined by its intra-scalar drive-configuration — see `./10_Holonic_Typology_Derivator.md`.

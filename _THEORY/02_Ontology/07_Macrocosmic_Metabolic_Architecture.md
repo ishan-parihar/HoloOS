@@ -9,11 +9,11 @@ related_documents:
   - _THEORY/07_Archetypal_Mind/Macro-Scale Architecture of the Archetypal Mind.md
   - _THEORY/07_Archetypal_Mind/The Architecture of Consciousness — Mapping the Dynamics of the Emergent and Submergent Shadows.md
   - _THEORY/02_Ontology/08_Universal_Archetype_Anatomy.md
-  - _THEORY/02_Ontology/09_Mind_Complex_Archetype_Architecture.md
-  - _THEORY/02_Ontology/10_Body_Complex_Archetype_Architecture.md
-  - _THEORY/02_Ontology/11_Spirit_Complex_Archetype_Architecture.md
-  - _THEORY/02_Ontology/12_Complexity_Differentiation_and_Evolutionary_Coefficient.md
-  - _THEORY/02_Ontology/13_Holonic_Typology_Derivator.md
+  - _THEORY/02_Ontology/09a_Mind_Complex_Archetype_Architecture.md
+  - _THEORY/02_Ontology/09b_Body_Complex_Archetype_Architecture.md
+  - _THEORY/02_Ontology/09c_Spirit_Complex_Archetype_Architecture.md
+  - _THEORY/02_Ontology/09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md
+  - _THEORY/02_Ontology/10_Holonic_Typology_Derivator.md
 subtitle: "The Greater Cycle as a Metabolism Mirroring the Lesser Cycle — Individual ⇄ Collective Digestion, and the Fractal Recursion of the Microcosm"
 ---
 
@@ -29,9 +29,9 @@ metabolism** of any holon. It draws its greater-cycle archetypes from the publis
 and its shadow dynamics from
 [`The Architecture of Consciousness`](../07_Archetypal_Mind/The%20Architecture%20of%20Consciousness%20—%20Mapping%20the%20Dynamics%20of%20the%20Emergent%20and%20Submergent%20Shadows.md).
 
-The structure below is derived **only** by analogy to the validated lesser cycle. The
+The structure below is derived **only** by analogy to the validated [lesser cycle](./06_Microcosmic_Metabolic_Architecture.md). The
 atomic periodic table is treated as one *witness* of the result, never its source — see
-[`13_Holonic_Typology_Derivator.md`](./13_Holonic_Typology_Derivator.md). (The earlier
+[`10_Holonic_Typology_Derivator.md`](./10_Holonic_Typology_Derivator.md). (The earlier
 numerology-based treatment of the greater cycle was retired; that history is recorded in
 the epistemology provenance, not restated here.)
 
@@ -59,18 +59,18 @@ state-processing. It is fully specified in the canonical
 - **Catalyst ($C$)** — input perturbation.
 - **Experience ($E$)** — integrated state-update.
 - **Axiom:** *What Catalyst is to the Matrix, Experience is to the Potentiator.* The Matrix digests Catalyst → generates Experience; the Potentiator digests Experience → generates Catalyst.
-- **Health:** the Goldilocks metric $G_z = 100\,(\eta_M\,\eta_P\,B_H\,B_V)^{1/4}$, maximized by **balance**.
+- **Health:** the Goldilocks metric $[G_z](./06_Microcosmic_Metabolic_Architecture.md) = 100\,(\eta_M\,\eta_P\,B_H\,B_V)^{1/4}$, maximized by **balance**.
 
 ### 1.2 The lesser cycle can be instantiated per component (R&D boundary)
 
-The lesser cycle is the microcosmic engine. Its universal archetype anatomy is specified
+The lesser cycle is the microcosmic engine. Its universal [archetype anatomy](./08_Universal_Archetype_Anatomy.md) is specified
 in [`08_Universal_Archetype_Anatomy.md`](./08_Universal_Archetype_Anatomy.md). The
 downstream claim that interior-model, operational-substrate, and emergent-channel domains
 each run the identical metabolic topology on distinct substrates remains an R&D
 hypothesis, not settled canon (see
-[`09_Mind_Complex_Archetype_Architecture.md`](./09_Mind_Complex_Archetype_Architecture.md),
-[`10_Body_Complex_Archetype_Architecture.md`](./10_Body_Complex_Archetype_Architecture.md), and
-[`11_Spirit_Complex_Archetype_Architecture.md`](./11_Spirit_Complex_Archetype_Architecture.md)).
+[`09a_Mind_Complex_Archetype_Architecture.md`](./09a_Mind_Complex_Archetype_Architecture.md),
+[`09b_Body_Complex_Archetype_Architecture.md`](./09b_Body_Complex_Archetype_Architecture.md), and
+[`09c_Spirit_Complex_Archetype_Architecture.md`](./09c_Spirit_Complex_Archetype_Architecture.md)).
 The macrocosmic mirror below does not depend on the final component-domain derivation.
 
 ### 1.3 The fractal principle: every archetype contains a full lesser cycle
@@ -228,7 +228,7 @@ boundaries**, and the four Drives resolve into one orthogonal axis governing eac
 > primarily regulates the identity-pattern ⇄ operating-environment flow. Both axes operate
 > at both boundaries to a degree; the claim is one of salience, not exclusivity. Flagged
 > for empirical refinement against the drive treatment in
-> `22_Universal_Evolutionary_Protocol.md`.
+> `19_Universal_Evolutionary_Protocol.md`.
 
 ---
 
@@ -260,8 +260,8 @@ going nowhere.
 > directly from the validated mirror; the exact functional form is a first formalization,
 > offered in the same spirit as $G_z$ and subject to refinement. The qualitative claim —
 > *macro-health = efficient transformation-digestion × commitment magnitude* — is the
-> load-bearing part. The proposed $E_z$ bridge in
-> [`12_Complexity_Differentiation_and_Evolutionary_Coefficient.md`](./12_Complexity_Differentiation_and_Evolutionary_Coefficient.md)
+> load-bearing part. The proposed $[E_z](./09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md)$ bridge in
+> [`09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md`](./09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md)
 > treats $P_z$ as necessary but not sufficient for stable evolutionary complexity.
 
 ---
@@ -323,7 +323,7 @@ the substrate of each role changes.
 | **Sinkhole of indifference** (Great-Way Choice-starvation) | Inert, non-reacting equilibrium | Quiescent, fate-less cell | Directionless, decadent civilization |
 
 The atomic column is one **witness** of the architecture, exactly as the periodic table is
-one printout of the derivator — see [`13_Holonic_Typology_Derivator.md`](./13_Holonic_Typology_Derivator.md).
+one printout of the derivator — see [`10_Holonic_Typology_Derivator.md`](./10_Holonic_Typology_Derivator.md).
 
 ---
 
@@ -336,7 +336,7 @@ one printout of the derivator — see [`13_Holonic_Typology_Derivator.md`](./13_
 5. **Macro-shadows:** the 2×2 of currency-in-reservoir excess/deficit; the **sinkhole of indifference = Great-Way Choice-starvation**.
 6. **Drive geometry:** Eros/Agape governs the lesser (M–P) boundary; Agency/Communion governs the greater (S–G) boundary — the four Drives *are* the two contact boundaries.
 7. **Macro-health = polarization, not balance** ($P_z$): efficient transformation-digestion × commitment magnitude.
-8. **Evolutionary coefficient is proposed separately** ($E_z$): $G_z$ plus $P_z$ plus novelty, domain differentiation, and rewrite capacity (doc 09d).
+8. **[Evolutionary coefficient](./09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md) is proposed separately** ($E_z$): $G_z$ plus $P_z$ plus novelty, domain differentiation, and rewrite capacity (doc 09d).
 9. **Coupling:** Experience accumulates upward into the Significator; Transformation rewrites the lesser cycles downward; the Significator is the bridge; Transformation fires where operating-environment pressure meets latent-state pull.
 10. **Fractal:** every archetype contains a full lesser cycle; its balance is that interior cycle's $G_z$.
 11. **Cosmological & scale-free:** the architecture runs identically for atoms, cells, and civilizations; the atomic periodic table is a witness, not the source.

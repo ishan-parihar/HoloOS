@@ -31,7 +31,7 @@ A physics holon, a psychology holon, and a civilization holon all share the SAME
 
 ### 1.2 The Correction
 
-The tetra-axes coordinate system (Document 3) is the **core ontology** — it answers "what exists?" at the most fundamental level. The Integral framework (quadrants, stages, shadows, drives) is one **interpretive framework** for analyzing that ontology — powerful and comprehensive, but NOT the only valid one.
+The [tetra-axes](../02_Ontology/02_Tetra_Axes_Coordinate_System.md) [coordinate system](../02_Ontology/02_Tetra_Axes_Coordinate_System.md) (Document 3) is the **core ontology** — it answers "what exists?" at the most fundamental level. The Integral framework (quadrants, stages, shadows, drives) is one **interpretive framework** for analyzing that ontology — powerful and comprehensive, but NOT the only valid one.
 
 A general R&D OS needs:
 - **Core**: The minimal holon structure — identity, part/whole relations, temporal existence, location in tetra-axes coordinates

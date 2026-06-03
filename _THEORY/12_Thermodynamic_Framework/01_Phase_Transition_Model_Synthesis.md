@@ -274,7 +274,7 @@ Each transition follows a universal pattern:
 4. **Crystallization**: The new structure stabilizes; entropy export increases to maintain the new ordered state
 5. **Scaling**: The new structure exploits the increased Φ_m to process more information, enabling the next cycle
 
-**This replaces HoloOS's "lesser cycle" (metabolic_dynamics) + "greater cycle" (evolutionary_dynamics) with a single bifurcation cascade**, where each transition is triggered by crossing the four thresholds simultaneously.
+**This replaces HoloOS's "[lesser cycle](../02_Ontology/06_Microcosmic_Metabolic_Architecture.md)" (metabolic_dynamics) + "[greater cycle](../02_Ontology/07_Macrocosmic_Metabolic_Architecture.md)" (evolutionary_dynamics) with a single bifurcation cascade**, where each transition is triggered by crossing the four thresholds simultaneously.
 
 ---
 

@@ -7,7 +7,7 @@ holon_id: H.S00.T00.logos
 
 # Subtle → Subatomic Bridge Hypothesis
 
-## How the General Holonic Architecture Instantiates at the Subtle Realm and Condenses into Quantum Physics
+## How the General Holonic Architecture Instantiates at the [Subtle Realm](./13_Subtle_Realm_Octave.md) and Condenses into Quantum Physics
 
 ---
 
@@ -194,7 +194,7 @@ For the Gross 1st density to exist as we observe it, the Subtle Realm MUST provi
 4. **A choice dynamic that appears as probability** (the Born rule from archetypal indeterminacy)
 5. **Drives that differentiate into four forces** (one Drive at Subtle → four at Gross) — *derived dynamic from M-P-C-E cycling*
 6. **Lines that differentiate into particle families** — *derived dynamic from S's differentiation history*
-7. **A Goldilocks Zone that manifests as fine-tuned physical constants**
+7. **A [Goldilocks Zone](./06_Microcosmic_Metabolic_Architecture.md) that manifests as fine-tuned physical constants**
 
 ---
 
@@ -211,7 +211,7 @@ Define **resolution R** = degrees of freedom per element of the architecture tup
 | Gross (L1-2) | ~6 | Quantum field / particles | Bare awareness |
 | Gross (L3-7) | 6→∞ | Biology → society → cosmos | Increasing individuality |
 
-**The Subtle Realm has the HIGHEST resolution** (R≈19) — each of its 19 levels is a fully articulated archetypal configuration of the entire architecture. The Gross Realm starts at LOWER resolution (R≈6) and must BUILD resolution through evolution.
+**The Subtle Realm has the HIGHEST resolution** (R≈19) — each of its 19 levels is a fully articulated archetypal configuration of the entire architecture. The [Gross Realm](./14_Gross_Realm_Octave.md) starts at LOWER resolution (R≈6) and must BUILD resolution through evolution.
 
 ### 4.2 Subtle Realm Level-by-Level Architecture Configurations
 
@@ -566,7 +566,7 @@ The arrow is NOT one-to-one level-mapped but **fractal-compressed**: the entire 
 
 4. **Quantum foundations**: The measurement problem is not a problem — it's the Significator-Choice dynamic operating at minimum resolution. This reframes the entire foundations-of-quantum-mechanics debate.
 
-5. **Unification**: The four forces ARE the Drives — Strong=Agape, Weak=Eros, EM=Communion, Gravity=Agency. Unification IS Drive re-integration, which happens at the SR17-SR18 Indigo level. The quest for GUT IS the quest to push physics backward through the involution sequence.
+5. **Unification**: The four forces ARE the Drives — Strong=Agape, Weak=Eros, EM=Communion, Gravity=Agency. Unification IS Drive re-integration, which happens at the SR17-SR18 Indigo level. The quest for GUT IS the quest to push physics backward through the [involution sequence](./18_Involution_Sequence.md).
 
 ### For the Architecture Itself
 

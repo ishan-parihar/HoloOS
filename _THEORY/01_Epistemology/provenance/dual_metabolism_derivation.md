@@ -39,9 +39,9 @@ red-team checklist). The QIM hit every one:
 
 ## Phase 2 — The Trusted Anchor
 
-Everything was reduced to the single most undistorted articulation: the **lesser cycle**
+Everything was reduced to the single most undistorted articulation: the **[lesser cycle](../../02_Ontology/06_Microcosmic_Metabolic_Architecture.md)**
 (microcosmic metabolism) — Matrix·Potentiator·Catalyst·Experience, four drives, four
-digestive shadows, the $G_z$ metric. This was the one structure that was internally
+digestive shadows, the $[G_z](../../02_Ontology/06_Microcosmic_Metabolic_Architecture.md)$ metric. This was the one structure that was internally
 consistent, cosmologically universal, and free of borrowed apparatus. **Rule:** derive only
 from this; treat all else as suspect until re-grounded.
 
@@ -50,7 +50,7 @@ from this; treat all else as suspect until re-grounded.
 Several wrong turns were corrected by the human steward; each correction is now a method
 rule:
 
-- **Archetypes are not a flat cascade.** The 8-tuple "differentiation cascade" $M\to P\to\dots\to \mathrm{Ch}$ was a QIM artifact. Archetypes are **hierarchically nested**: lesser cycle ⟨M,P,C,E⟩ → greater cycle ⟨S,T,G⟩ → Choice (wildcard).
+- **Archetypes are not a flat cascade.** The 8-tuple "differentiation cascade" $M\to P\to\dots\to \mathrm{Ch}$ was a QIM artifact. Archetypes are **hierarchically nested**: lesser cycle ⟨M,P,C,E⟩ → [greater cycle](../../02_Ontology/07_Macrocosmic_Metabolic_Architecture.md) ⟨S,T,G⟩ → Choice (wildcard).
 - **No humanistic reduction.** An early articulation collapsed the archetypes into psychotherapy concepts and 2-port transducers. Rejected: the archetypes are cosmological functions that *also* express humanly (Grounding Rule 4).
 - **Fractal recursion.** Each archetype is a holon → contains a *full* lesser cycle, not a port (Derivation Pattern 1).
 - **The lesser cycle is open, not closed.** It is a non-equilibrium engine that accumulates Experience and drives ascent — not a homeostatic loop.
@@ -77,14 +77,14 @@ Unconscious).
 Each structural claim was decomposed into **joints** and validated one at a time
 ("accept / fix / kill"). The reservoir/currency partition was explicitly **validated** by
 the steward; the drive-axis split (Eros/Agape = lesser boundary, Agency/Communion = greater
-boundary) and the $P_z$ metric were admitted as **proposed** (derivable but not yet
+boundary) and the $[P_z](../../02_Ontology/07_Macrocosmic_Metabolic_Architecture.md)$ metric were admitted as **proposed** (derivable but not yet
 confirmed), and are marked as such in canon. This is why the macrocosmic doc carries mixed
 statuses rather than uniform "canonical."
 
 ## Phase 6 — Typology, Re-Grounded
 
 With both cycles specified, typology was re-derived from metabolism, not numerology:
-**Type = the Significator's bonding-disposition toward the Great Way.** Valence = the
+**Type = the Significator's bonding-disposition toward the Great Way.** [Valence](../../02_Ontology/11_Significator_Valence_and_Type_Derivation.md) = the
 lesser-cycle deficits that cannot close internally, projected as bonding demands at the
 Significator⇄Great-Way boundary. The periodic table became a **witness** (a printout of the
 derivator), never the source. The key robustness result: **type-space is bounded by

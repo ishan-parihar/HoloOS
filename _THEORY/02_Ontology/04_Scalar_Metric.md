@@ -50,7 +50,7 @@ The scalar function operates in two regimes depending on the octave:
 | **Simple** | Causal, Subtle | δ is a direct partition of the 19-level octave. No sub-octave structure. |
 | **Fractal** | Gross, Trans-Gross | Each δ contains its own complete 19-level sub-octave. The gross octave is 7 sub-octaves × 19 levels. |
 
-This distinction is not a flaw in the metric — it reflects the increasing "ontological thickness" of lower octaves. The gross realm is dense enough that each density expresses the full VIBGYOR template internally.
+This distinction is not a flaw in the metric — it reflects the increasing "ontological thickness" of lower octaves. The [gross realm](./14_Gross_Realm_Octave.md) is dense enough that each density expresses the full VIBGYOR template internally.
 
 ---
 
@@ -77,7 +77,7 @@ The 19 levels distribute across 7 rays in a fixed pattern:
 Each level occupies a position in the **VIBGYOR octave** (the 2+3+5+3+3+2+1 ray structure
 of §2.1). Octave position — not any atomic-orbital label — is the canonical positional
 descriptor; the closure dynamic (the 8th level = the 1st of the next octave) is specified in
-[`13_Holonic_Typology_Derivator.md`](./13_Holonic_Typology_Derivator.md) §3.1.
+[`10_Holonic_Typology_Derivator.md`](./10_Holonic_Typology_Derivator.md) §3.1.
 
 | Ray | Levels | Count | Octave Position |
 |-----|--------|-------|-----------------|
@@ -318,12 +318,12 @@ IF λ₁ = λ₂ THEN:
 | Causal | Existing document | Fixed-tetra |
 | Subtle | Existing document | Fixed-tetra |
 | Gross (old) | Existing tetra_axes_levels.yaml | Variable-tetra (needs remapping) |
-| Gross (new) | Documented in 17_Gross_Realm_Octave.md | Variable-tetra with density sub-octaves |
+| Gross (new) | Documented in 14_Gross_Realm_Octave.md | Variable-tetra with density sub-octaves |
 | Trans-Gross | Not yet derived | Unknown |
 
 ### 7.2 Backward Compatibility
 
-The legacy S00–S19 scale codes remain valid as shorthand for the gross octave's legacy tetra-axes mapping. They resolve to canonical form via:
+The legacy S00–S19 scale codes remain valid as shorthand for the gross octave's legacy [tetra-axes](./02_Tetra_Axes_Coordinate_System.md) mapping. They resolve to canonical form via:
 
 ```
 S{nn}  ──resolve──>  gross.D{floor((nn-1)/3)+1}.L{nn}

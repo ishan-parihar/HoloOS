@@ -5,10 +5,10 @@ generated_at: 2026-06-01T00:00:00Z
 realm: ontological_architecture
 ontology_levels: [causal_octave, subtle_octave]
 related_documents:
-  - _THEORY/02_Ontology/15_Causal_Realm_Octave.md
-  - _THEORY/02_Ontology/16_Subtle_Realm_Octave.md
-  - _THEORY/02_Ontology/19_Subtle_to_Subatomic_Bridge.md
-  - _THEORY/02_Ontology/20_Invariant_Bridge.md
+  - _THEORY/02_Ontology/12_Causal_Realm_Octave.md
+  - _THEORY/02_Ontology/13_Subtle_Realm_Octave.md
+  - _THEORY/02_Ontology/16_Subtle_to_Subatomic_Bridge.md
+  - _THEORY/02_Ontology/17_Invariant_Bridge.md
   - _THEORY/02_Ontology/01_Primordial_Architecture.md
   - _THEORY/02_Ontology/06_Microcosmic_Metabolic_Architecture.md
 subtitle: "The Inheritance Interface where Formless Causal Qualities are Focused by the Logos into Archetypal Subtle Forms"
@@ -19,7 +19,7 @@ subtitle: "The Inheritance Interface where Formless Causal Qualities are Focused
 ## 0. Status and Place in the Bridge Series
 
 This is the **first** member of the inter-octave bridge series, the companion that precedes
-[`19_Subtle_to_Subatomic_Bridge.md`](./19_Subtle_to_Subatomic_Bridge.md):
+[`16_Subtle_to_Subatomic_Bridge.md`](./16_Subtle_to_Subatomic_Bridge.md):
 
 ```
    Causal Octave ──[THIS BRIDGE]──▶ Subtle Octave ──[subtle→subatomic bridge]──▶ Gross Octave
@@ -27,7 +27,7 @@ This is the **first** member of the inter-octave bridge series, the companion th
 ```
 
 The overarching claim that the *same* architecture recurs at every octave is
-[`20_Invariant_Bridge.md`](./20_Invariant_Bridge.md);
+[`17_Invariant_Bridge.md`](./17_Invariant_Bridge.md);
 the bridges specify the **concrete handoff mechanics** at each octave seam. Earlier
 shell-per-density labels are retired throughout (see the typology canon).
 
@@ -35,7 +35,7 @@ shell-per-density labels are retired throughout (see the typology canon).
 
 ## 1. Executive Thesis
 
-The Causal Realm Octave and the Subtle Realm Octave are two octaves of a single
+The [Causal Realm](./12_Causal_Realm_Octave.md) Octave and the [Subtle Realm](./13_Subtle_Realm_Octave.md) Octave are two octaves of a single
 involutionary cascade. The Causal Realm holds only the **differentiated qualities** of
 consciousness (the gunas, proto-vibration, the universal matrix of potential patterns, the
 laws of emanation) — it is **pre-archetypal and pre-structural**. The Subtle Realm holds the
@@ -100,11 +100,11 @@ The throughline: **Causal "qualities" + Logos "focus" → Subtle "forms."** The 
 
 Through the dual-metabolism canon
 ([`06_Microcosmic_Metabolic_Architecture.md`](./06_Microcosmic_Metabolic_Architecture.md)), the
-seam is where the lesser cycle's components first become **distinct**:
+seam is where the [lesser cycle](./06_Microcosmic_Metabolic_Architecture.md)'s components first become **distinct**:
 
 - **At Causal depth** the Matrix and Potentiator are *nearly identical* — "the tiniest ontological hairline fracture" (per the Invariant Bridge). The metabolism exists only as pure quality-gradient; Catalyst and Experience are nearly fused; there is no differentiated archetypal cycle yet.
 - **The Logos** introduces the first true distinction — M (will) focusing P (potential) through Ch (choice): the **triune creative principle**. This is the first genuine contact boundary.
-- **At Subtle depth** the full archetypal set differentiates: the lesser cycle ⟨M,P,C,E⟩ and the greater cycle ⟨S,T,G⟩ become distinct archetypal forms, and the Choice (Ch) becomes the teleological wildcard. The Subtle Octave is the first octave that runs the *complete* dual metabolism in archetypal form.
+- **At Subtle depth** the full archetypal set differentiates: the lesser cycle ⟨M,P,C,E⟩ and the [greater cycle](./07_Macrocosmic_Metabolic_Architecture.md) ⟨S,T,G⟩ become distinct archetypal forms, and the Choice (Ch) becomes the teleological wildcard. The Subtle Octave is the first octave that runs the *complete* dual metabolism in archetypal form.
 
 So the Causal→Subtle bridge is, metabolically, **the differentiation of the metabolism
 itself** — from an undifferentiated quality-gradient (Causal) into the first fully-formed

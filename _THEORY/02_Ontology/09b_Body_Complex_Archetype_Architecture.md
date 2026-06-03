@@ -11,9 +11,9 @@ related_documents:
   - _THEORY/02_Ontology/06_Microcosmic_Metabolic_Architecture.md
   - _THEORY/02_Ontology/07_Macrocosmic_Metabolic_Architecture.md
   - _THEORY/02_Ontology/08_Universal_Archetype_Anatomy.md
-  - _THEORY/02_Ontology/09_Mind_Complex_Archetype_Architecture.md
-  - _THEORY/02_Ontology/11_Spirit_Complex_Archetype_Architecture.md
-  - _THEORY/02_Ontology/12_Complexity_Differentiation_and_Evolutionary_Coefficient.md
+  - _THEORY/02_Ontology/09a_Mind_Complex_Archetype_Architecture.md
+  - _THEORY/02_Ontology/09c_Spirit_Complex_Archetype_Architecture.md
+  - _THEORY/02_Ontology/09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md
 source_references:
   - /home/ishanp/Documents/Knowledge-Base/0_DOMAINS/1_Source/z.archive/law-of-one/Archetypes/2. Body
   - /home/ishanp/Documents/Knowledge-Base/0_DOMAINS/1_Source/z.archive/law-of-one/Disciplines_of_Body.json
@@ -37,7 +37,7 @@ through which a holon acts, receives contact, transforms resources, records phys
 learning, and manifests the fruits of interior and emergent processes.
 
 In AQAL terms, it is the **UR face**. In realm terms, it is the space/time gross exterior.
-In metabolic terms, it runs a domain-specific lesser cycle:
+In metabolic terms, it runs a domain-specific [lesser cycle](./06_Microcosmic_Metabolic_Architecture.md):
 
 ```
 Substrate Matrix -> Substrate Experience -> Substrate Potentiator -> refined Substrate Catalyst
@@ -96,8 +96,8 @@ Within a whole holon, the Body complex performs six functions:
 The Body complex receives Catalyst from:
 
 1. The operating environment: force, resource, signal, peer contact, constraint.
-2. The Mind complex: interpretation, command, stress, intention, meaning.
-3. The Spirit complex: higher-order direction requiring embodiment.
+2. The [Mind complex](./09a_Mind_Complex_Archetype_Architecture.md): interpretation, command, stress, intention, meaning.
+3. The [Spirit complex](./09c_Spirit_Complex_Archetype_Architecture.md): higher-order direction requiring embodiment.
 4. Its own accumulated substrate state: fatigue, memory, repair, wear, growth.
 
 The Body complex emits:

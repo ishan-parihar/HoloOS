@@ -9,7 +9,7 @@ topic: Causal Realm Octave -- 19-Level Tetra-Axes Ontological Mapping
 
 ## Introduction
 
-The Causal Realm is the **first octave of manifestation** emerging from the Primordial Logos (Level 00). It is the realm of **formless potentiality** -- the first differentiation of the undifferentiated Logos into distinguishable qualities, pre-archetypal and pre-structural. Whereas the Subtle Realm contains archetypal forms (the first actual structures) and the Gross Realm contains physical manifestation, the Causal Realm contains only the differentiated **QUALITIES** of consciousness, the proto-vibrations that will become energy, the universal matrix of potential patterns, and the invariant laws of emanation.
+The Causal Realm is the **first octave of manifestation** emerging from the Primordial Logos (Level 00). It is the realm of **formless potentiality** -- the first differentiation of the undifferentiated Logos into distinguishable qualities, pre-archetypal and pre-structural. Whereas the [Subtle Realm](./13_Subtle_Realm_Octave.md) contains archetypal forms (the first actual structures) and the [Gross Realm](./14_Gross_Realm_Octave.md) contains physical manifestation, the Causal Realm contains only the differentiated **QUALITIES** of consciousness, the proto-vibrations that will become energy, the universal matrix of potential patterns, and the invariant laws of emanation.
 
 Key characteristics:
 - **UL**: Differentiated consciousness qualities (gunas: sattva/rajas/tamas; pure awareness textures)

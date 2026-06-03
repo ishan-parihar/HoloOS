@@ -7,8 +7,8 @@ holon_id: meta-theory-core
 related_documents:
   - _THEORY/02_Ontology/06_Microcosmic_Metabolic_Architecture.md
   - _THEORY/02_Ontology/07_Macrocosmic_Metabolic_Architecture.md
-  - _THEORY/02_Ontology/14_Significator_Valence_and_Type_Derivation.md
-  - _THEORY/02_Ontology/22_Universal_Evolutionary_Protocol.md
+  - _THEORY/02_Ontology/11_Significator_Valence_and_Type_Derivation.md
+  - _THEORY/02_Ontology/19_Universal_Evolutionary_Protocol.md
   - _THEORY/02_Ontology/04_Scalar_Metric.md
   - _THEORY/01_Epistemology/4_Type_Validation_Protocol.md
 subtitle: "Valence as the Significator's Bonding-Disposition toward the Great Way — Deriving the Periodic Table of Holons at Any Scale"
@@ -23,8 +23,8 @@ emits the periodic-table-like attractor field of holon *types* at any scale, gro
 entirely in the dual metabolism
 ([`06_Microcosmic_Metabolic_Architecture.md`](./06_Microcosmic_Metabolic_Architecture.md) +
 [`07_Macrocosmic_Metabolic_Architecture.md`](./07_Macrocosmic_Metabolic_Architecture.md)).
-Its mechanism layer — how valence is produced and how configurations enumerate types — is
-[`14_Significator_Valence_and_Type_Derivation.md`](./14_Significator_Valence_and_Type_Derivation.md).
+Its mechanism layer — how [valence](./11_Significator_Valence_and_Type_Derivation.md) is produced and how configurations enumerate types — is
+[`11_Significator_Valence_and_Type_Derivation.md`](./11_Significator_Valence_and_Type_Derivation.md).
 
 > Typology is derived **from metabolism**, never from atomic numerology. The atomic periodic
 > table is a *witness* of this derivator — a printout, not the source. The account of why
@@ -61,7 +61,7 @@ current state.
 > holons inside a shared Great Way.
 
 The grounding chain (full mechanism in
-[`14_Significator_Valence_and_Type_Derivation.md`](./14_Significator_Valence_and_Type_Derivation.md)):
+[`11_Significator_Valence_and_Type_Derivation.md`](./11_Significator_Valence_and_Type_Derivation.md)):
 
 1. The per-component lesser cycles are **open** — a holon cannot supply its own Catalyst; it must ingest from the environment/other holons.
 2. That openness is a **metabolic deficit** — specific unmet digestion demands.
@@ -96,7 +96,7 @@ Type(holon) = Derivator( d, k, V, π )
   π  = polarity disposition → donor / acceptor / sharer / multivalent / noble
 ```
 
-- **Period (row) = octave-depth $d$.** Simpler holons run fewer cycles; richer holons run a full greater cycle; the spirit complex and Choice activate later — which is why early periods are short.
+- **Period (row) = octave-depth $d$.** Simpler holons run fewer cycles; richer holons run a full [greater cycle](./07_Macrocosmic_Metabolic_Architecture.md); the [spirit complex](./09c_Spirit_Complex_Archetype_Architecture.md) and Choice activate later — which is why early periods are short.
 - **Group (column) = valence configuration $V$.** The invariant pattern of open vs closed archetypal registers — stable across excitation.
 - **Output = a *stable* configuration.** Not every valence vector is a stable type — only the attractor configurations are (stability filter: doc 10 §4). **Those stable vectors are the cells of the periodic table of holons.**
 
@@ -123,7 +123,7 @@ harmonics) and are *not* claimed universal. What is universal: **closure + valen
 ## 4. Bonding Chemistry (Inter-Holonic Coupling)
 
 Bonding occurs at the **greater-cycle (Significator-in-Great-Way) surface** — never at the
-core lesser cycle. Two holons couple when an open register on one's valence shell meets a
+core [lesser cycle](./06_Microcosmic_Metabolic_Architecture.md). Two holons couple when an open register on one's valence shell meets a
 complementary open register on another's, at the same archetypal register:
 
 | Bond | Mechanism | Cross-scale reading |

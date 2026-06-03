@@ -74,27 +74,27 @@ Theory files are **referenced by** but never duplicated into holon directories. 
 | `01_Epistemology/4_Type_Validation_Protocol.md` | **CANON** — validating ontological types at any scale (T1–T3 + bounded type-space) |
 | `01_Epistemology/provenance/dual_metabolism_derivation.md` | **CANON** — worked record of how the dual-metabolism ontology was derived (ingest before editing ontology) |
 | **— 02 Ontology (what is) — read in numbered order; start at 00 —** | |
-| `02_Ontology/00_Complete_Holonic_Architecture.md` | **CANON — READ FIRST** — master map of every component + the $G_z$/$P_z$ health metrics |
+| `02_Ontology/00_Complete_Holonic_Architecture.md` | **CANON — READ FIRST** — master map of every component + the $[G_z](./02_Ontology/06_Microcosmic_Metabolic_Architecture.md)$/$[P_z](./02_Ontology/07_Macrocosmic_Metabolic_Architecture.md)$ health metrics |
 | `02_Ontology/01_Primordial_Architecture.md` | Foundational ontology: Three Distortions, archetypal mind, involution |
 | `02_Ontology/02_Tetra_Axes_Coordinate_System.md` | Coordinate-system **principle** (dual-use, epistemological dimensions, pre-01) |
 | `02_Ontology/03_Tetra_Axes_Hierarchy.md` | Coordinate-system **reference table** (19 levels × 4 axes, per-level content + drives) |
 | `02_Ontology/04_Scalar_Metric.md` | S(Ω,δ,λ) coordinate function |
 | `02_Ontology/05_Intelligent_Infinity_Distribution.md` | Quantitative scaling curves across the 19 levels |
-| `02_Ontology/06_Microcosmic_Metabolic_Architecture.md` | **CANON** — Lesser cycle (microcosm): M-P-C-E metabolism, 4 shadows, 4 drives, $G_z$ (formerly `goldilocks_zone_architecture.md`) |
-| `02_Ontology/07_Macrocosmic_Metabolic_Architecture.md` | **CANON** — Greater cycle (macrocosm): Significator/Great Way reservoirs, Transformation/Choice currencies, mirrored metabolism, $P_z$ |
+| `02_Ontology/06_Microcosmic_Metabolic_Architecture.md` | **CANON** — [Lesser cycle](./02_Ontology/06_Microcosmic_Metabolic_Architecture.md) (microcosm): M-P-C-E metabolism, 4 shadows, 4 drives, $G_z$ (formerly `goldilocks_zone_architecture.md`) |
+| `02_Ontology/07_Macrocosmic_Metabolic_Architecture.md` | **CANON** — [Greater cycle](./02_Ontology/07_Macrocosmic_Metabolic_Architecture.md) (macrocosm): Significator/Great Way reservoirs, Transformation/Choice currencies, mirrored metabolism, $P_z$ |
 | `02_Ontology/08_Universal_Archetype_Anatomy.md` | **AI-DRAFT** — universal processing anatomy: archetypes as digestion roles with role-holon recursion |
-| `02_Ontology/09_Mind_Complex_Archetype_Architecture.md` | **R&D DRAFT** — Mind complex as interior-model domain |
-| `02_Ontology/10_Body_Complex_Archetype_Architecture.md` | **R&D DRAFT** — Body complex as operational-substrate domain |
-| `02_Ontology/11_Spirit_Complex_Archetype_Architecture.md` | **R&D DRAFT** — Spirit complex as individual-collective channel and gateway to intelligent infinity |
-| `02_Ontology/12_Complexity_Differentiation_and_Evolutionary_Coefficient.md` | **R&D DRAFT** — complexity split into Mind/Body/Spirit and proposed $E_z$ stable evolutionary coefficient |
-| `02_Ontology/13_Holonic_Typology_Derivator.md` | **CANON** — Typology derivator: valence as Significator↔Great-Way bonding-disposition; periodic-table-of-holons |
-| `02_Ontology/14_Significator_Valence_and_Type_Derivation.md` | **CANON-HYP** — mechanism: how lesser cycles feed Significator valence → derive types per scale |
-| `02_Ontology/15_Causal_Realm_Octave.md` / `16_Subtle_Realm_Octave.md` / `17_Gross_Realm_Octave.md` | The three manifestation octaves |
-| `02_Ontology/18_Causal_to_Subtle_Bridge.md` | Inter-octave bridge 1: formless qualities → archetypal forms (Logos-mediated) |
-| `02_Ontology/19_Subtle_to_Subatomic_Bridge.md` | Inter-octave bridge 2: archetypal forms → physical structure |
-| `02_Ontology/20_Invariant_Bridge.md` | Cross-octave invariance (the same architecture at every depth) |
-| `02_Ontology/21_Involution_Sequence.md` | Full involutionary descent |
-| `02_Ontology/22_Universal_Evolutionary_Protocol.md` | 4 drives, 4-quadrant shadow matrix, 8-stage protocol |
+| `02_Ontology/09a_Mind_Complex_Archetype_Architecture.md` | **R&D DRAFT** — [Mind complex](./02_Ontology/09a_Mind_Complex_Archetype_Architecture.md) as interior-model domain |
+| `02_Ontology/09b_Body_Complex_Archetype_Architecture.md` | **R&D DRAFT** — [Body complex](./02_Ontology/09b_Body_Complex_Archetype_Architecture.md) as operational-substrate domain |
+| `02_Ontology/09c_Spirit_Complex_Archetype_Architecture.md` | **R&D DRAFT** — [Spirit complex](./02_Ontology/09c_Spirit_Complex_Archetype_Architecture.md) as individual-collective channel and gateway to intelligent infinity |
+| `02_Ontology/09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md` | **R&D DRAFT** — complexity split into Mind/Body/Spirit and proposed $[E_z](./02_Ontology/09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md)$ stable [evolutionary coefficient](./02_Ontology/09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md) |
+| `02_Ontology/10_Holonic_Typology_Derivator.md` | **CANON** — [Typology derivator](./02_Ontology/10_Holonic_Typology_Derivator.md): [valence](./02_Ontology/11_Significator_Valence_and_Type_Derivation.md) as Significator↔Great-Way bonding-disposition; periodic-table-of-holons |
+| `02_Ontology/11_Significator_Valence_and_Type_Derivation.md` | **CANON-HYP** — mechanism: how lesser cycles feed Significator valence → derive types per scale |
+| `02_Ontology/12_Causal_Realm_Octave.md` / `13_Subtle_Realm_Octave.md` / `14_Gross_Realm_Octave.md` | The three manifestation octaves |
+| `02_Ontology/15_Causal_to_Subtle_Bridge.md` | Inter-octave bridge 1: formless qualities → archetypal forms (Logos-mediated) |
+| `02_Ontology/16_Subtle_to_Subatomic_Bridge.md` | Inter-octave bridge 2: archetypal forms → physical structure |
+| `02_Ontology/17_Invariant_Bridge.md` | Cross-octave invariance (the same architecture at every depth) |
+| `02_Ontology/18_Involution_Sequence.md` | Full involutionary descent |
+| `02_Ontology/19_Universal_Evolutionary_Protocol.md` | 4 drives, 4-quadrant shadow matrix, 8-stage protocol |
 | **— 03+ Derivative & Domain —** | |
 | `03_Derivative_Applications/d1_sub_octave.md` / `d2` / `d3` | Sub-octave mappings for densities 1–3 |
 | `03_Derivative_Applications/civilization_assessment/` | Applied assessment instruments (CAT, LSAP, AQAL-applied, Barrett, leadership, research prompts) |
@@ -123,14 +123,14 @@ Each ontology document has one primary responsibility:
 | `02_Ontology/06_Microcosmic_Metabolic_Architecture.md` | Lesser-cycle mechanics: Matrix/Potentiator/Catalyst/Experience, drives, shadows, $G_z$ |
 | `02_Ontology/07_Macrocosmic_Metabolic_Architecture.md` | Greater-cycle mechanics: Significator/Great Way/Transformation/Choice, mirrored metabolism, $P_z$ |
 | `02_Ontology/08_Universal_Archetype_Anatomy.md` | AI-draft universal anatomy: how each archetype functions as a scale-free processing role and role-holon |
-| `02_Ontology/09_Mind_Complex_Archetype_Architecture.md` | R&D draft only: domain-specific Mind complex / interior-model architecture |
-| `02_Ontology/10_Body_Complex_Archetype_Architecture.md` | R&D draft only: domain-specific Body complex / operational-substrate architecture |
-| `02_Ontology/11_Spirit_Complex_Archetype_Architecture.md` | R&D draft only: domain-specific Spirit complex / emergent-channel and gateway architecture |
-| `02_Ontology/12_Complexity_Differentiation_and_Evolutionary_Coefficient.md` | R&D draft only: how Goldilocks throughput becomes progressive complexity via $E_z$ factors |
-| `02_Ontology/13_Holonic_Typology_Derivator.md` | Type derivation from valence; periodic-table-of-holons mechanism |
-| `02_Ontology/14_Significator_Valence_and_Type_Derivation.md` | Mechanism connecting lesser-cycle deficits to Significator valence |
-| `02_Ontology/15_Causal_Realm_Octave.md`–`21_Involution_Sequence.md` | Octaves, bridges, invariance, and involutionary descent |
-| `02_Ontology/22_Universal_Evolutionary_Protocol.md` | Evolutionary protocol and drive/shadow staging, aligned to docs 06–08 |
+| `02_Ontology/09a_Mind_Complex_Archetype_Architecture.md` | R&D draft only: domain-specific Mind complex / interior-model architecture |
+| `02_Ontology/09b_Body_Complex_Archetype_Architecture.md` | R&D draft only: domain-specific Body complex / operational-substrate architecture |
+| `02_Ontology/09c_Spirit_Complex_Archetype_Architecture.md` | R&D draft only: domain-specific Spirit complex / emergent-channel and gateway architecture |
+| `02_Ontology/09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md` | R&D draft only: how Goldilocks throughput becomes progressive complexity via $E_z$ factors |
+| `02_Ontology/10_Holonic_Typology_Derivator.md` | Type derivation from valence; periodic-table-of-holons mechanism |
+| `02_Ontology/11_Significator_Valence_and_Type_Derivation.md` | Mechanism connecting lesser-cycle deficits to Significator valence |
+| `02_Ontology/12_Causal_Realm_Octave.md`–`18_Involution_Sequence.md` | Octaves, bridges, invariance, and involutionary descent |
+| `02_Ontology/19_Universal_Evolutionary_Protocol.md` | Evolutionary protocol and drive/shadow staging, aligned to docs 06–08 |
 
 Do not duplicate a component's full definition in downstream files. Link back to its owner
 document and only add the local derivation, witness, or application.
@@ -150,7 +150,7 @@ Earlier directories moved to `99_ARCHIVE/_THEORY_redundant/` as standard theory 
 
 - `99_ARCHIVE/_THEORY_superseded/The_Primordial_Logos.md` — superseded by `01_Primordial_Architecture.md`
 - `99_ARCHIVE/_THEORY_epistemology_legacy/` — `Perplexity_Research_Notes.md`, `Deep_Research_Framework.md` (ephemeral notes / empty stub)
-- **Fully deleted (QIM legacy):** `universal_typology_hypothesis.md`, `QIM_Architecture_Coupling_Matrix.md`, `qim_metabolic_integration.md`, and the four `typology_{UL,UR,LL,LR}_*.md` quadrant docs — the Quantum Isomorphic Model, replaced by the metabolic typology derivator (`13_Holonic_Typology_Derivator.md`). The QIM is retained only as the red-team case study in `01_Epistemology/` (provenance + protocols).
+- **Fully deleted (QIM legacy):** `universal_typology_hypothesis.md`, `QIM_Architecture_Coupling_Matrix.md`, `qim_metabolic_integration.md`, and the four `typology_{UL,UR,LL,LR}_*.md` quadrant docs — the Quantum Isomorphic Model, replaced by the metabolic typology derivator (`10_Holonic_Typology_Derivator.md`). The QIM is retained only as the red-team case study in `01_Epistemology/` (provenance + protocols).
 
 These remain available for reference but are not maintained as active theory documents.
 

@@ -9,9 +9,9 @@ topic: Subtle Realm Octave — 19-Level Tetra-Axes Ontological Mapping
 
 ## Introduction
 
-The Subtle Realm is the second octave of manifestation in HoloOS's ontological architecture — the first realm of actual STRUCTURE and FORM, emerging directly from the formless potentiality of the Causal Realm (involution Stage 2). Where the Causal Realm is pure undifferentiated consciousness-with-quality, the Subtle Realm is the domain where archetypal patterns crystallize into the first differentiated structures: the imaginal cosmos (mundus imaginalis), the archetypal forms, the first energy architectures that prefigure all subsequent gross manifestation.
+The Subtle Realm is the second octave of manifestation in HoloOS's ontological architecture — the first realm of actual STRUCTURE and FORM, emerging directly from the formless potentiality of the [Causal Realm](./12_Causal_Realm_Octave.md) (involution Stage 2). Where the Causal Realm is pure undifferentiated consciousness-with-quality, the Subtle Realm is the domain where archetypal patterns crystallize into the first differentiated structures: the imaginal cosmos (mundus imaginalis), the archetypal forms, the first energy architectures that prefigure all subsequent gross manifestation.
 
-### Position in the Involution Sequence
+### Position in the [Involution Sequence](./18_Involution_Sequence.md)
 
 ```
 Unfathomable Absolute (not modeled)
@@ -47,7 +47,7 @@ This means the Refactor Steps are NOT sequential in time — they are fractal de
 
 ### Fractal Nesting Principle
 
-The Subtle Realm Octave is itself structured as a 19-level VIBGYOR progression, exactly isomorphic to the tetra-axes scalar system (UL01-19/UR01-19/LL01-19/LR01-19) but operating at the subtle/archetypal depth. This is the **fractal nesting principle**: every octave contains the full 19-level structure within its own plane, and every 19-level structure is itself an octave within a larger cosmic octave.
+The Subtle Realm Octave is itself structured as a 19-level VIBGYOR progression, exactly isomorphic to the [tetra-axes](./02_Tetra_Axes_Coordinate_System.md) scalar system (UL01-19/UR01-19/LL01-19/LR01-19) but operating at the subtle/archetypal depth. This is the **fractal nesting principle**: every octave contains the full 19-level structure within its own plane, and every 19-level structure is itself an octave within a larger cosmic octave.
 
 The VIBGYOR distribution, shell architecture, and Intelligent Infinity convergence curve apply identically at this depth, with the specific content determined by the nature of the subtle realm.
 
@@ -110,7 +110,7 @@ The Subtle Realm Octave's 7 densities operationalize on the Logos-created archit
 
 ### Intelligent Infinity Distribution at Subtle Realm Depth
 
-The II curve follows the universal convergence pattern, with the Subtle Realm's starting point being more collective (less individuated) than the gross realm due to its proximity to the Causal source:
+The II curve follows the universal convergence pattern, with the Subtle Realm's starting point being more collective (less individuated) than the [gross realm](./14_Gross_Realm_Octave.md) due to its proximity to the Causal source:
 
 | Ray | Individual | Collective | Subtle Realm Meaning |
 |-----|:----------:|:----------:|----------------------|

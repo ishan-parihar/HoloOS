@@ -5,13 +5,13 @@ generated_at: 2026-06-01T00:00:00Z
 realm: ontological_architecture
 holon_id: meta-theory-core
 related_documents:
-  - _THEORY/02_Ontology/13_Holonic_Typology_Derivator.md
+  - _THEORY/02_Ontology/10_Holonic_Typology_Derivator.md
   - _THEORY/02_Ontology/06_Microcosmic_Metabolic_Architecture.md
   - _THEORY/02_Ontology/07_Macrocosmic_Metabolic_Architecture.md
-  - _THEORY/02_Ontology/09_Mind_Complex_Archetype_Architecture.md
-  - _THEORY/02_Ontology/10_Body_Complex_Archetype_Architecture.md
-  - _THEORY/02_Ontology/11_Spirit_Complex_Archetype_Architecture.md
-  - _THEORY/02_Ontology/12_Complexity_Differentiation_and_Evolutionary_Coefficient.md
+  - _THEORY/02_Ontology/09a_Mind_Complex_Archetype_Architecture.md
+  - _THEORY/02_Ontology/09b_Body_Complex_Archetype_Architecture.md
+  - _THEORY/02_Ontology/09c_Spirit_Complex_Archetype_Architecture.md
+  - _THEORY/02_Ontology/09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md
   - _THEORY/01_Epistemology/4_Type_Validation_Protocol.md
 subtitle: "How the Lesser Cycles Feed Significator Valence, and How Significator Valence-Configurations Derive Holon Types at Any Scale"
 ---
@@ -21,7 +21,7 @@ subtitle: "How the Lesser Cycles Feed Significator Valence, and How Significator
 ## 0. Status and Relationship to Canon
 
 This document is the **mechanism layer** beneath
-[`13_Holonic_Typology_Derivator.md`](./13_Holonic_Typology_Derivator.md). The derivator states
+[`10_Holonic_Typology_Derivator.md`](./10_Holonic_Typology_Derivator.md). The derivator states
 *that* Type = the Significator's bonding-disposition toward the Great Way. This document
 specifies *how* that disposition arises from the metabolism and *how* its configurations
 enumerate the types of a holon at a given scale — the step that lets the derivator validate
@@ -38,13 +38,13 @@ cycle) and [`07_Macrocosmic_Metabolic_Architecture.md`](./07_Macrocosmic_Metabol
 
 The derivator asserts Type = Significator valence, but leaves two joints unspecified:
 
-1. **Upward:** how do the domain-specific lesser cycles - Mind/interior model,
-   Body/operational substrate, and Spirit/emergent channel - *produce* the
+1. **Upward:** how do the domain-specific lesser cycles - Mind/[interior model](./09a_Mind_Complex_Archetype_Architecture.md),
+   Body/[operational substrate](./09b_Body_Complex_Archetype_Architecture.md), and Spirit/[emergent channel](./09c_Spirit_Complex_Archetype_Architecture.md) - *produce* the
    Significator's valence?
 2. **Outward:** how do different Significator valence-configurations *enumerate* the distinct types of a holon at a scale (the periodic-table cells)?
 
 Both are answered by taking the **fractal principle** seriously: the Significator is itself
-a holon, so it runs its *own* interior lesser cycle — and that interior cycle is **fed by**
+a holon, so it runs its *own* interior [lesser cycle](./06_Microcosmic_Metabolic_Architecture.md) — and that interior cycle is **fed by**
 the component lesser cycles and **read at** the Great-Way boundary.
 
 ---
@@ -94,7 +94,7 @@ Each open port is in a specific **register** — which lesser-cycle role is defi
 | **Matrix-under** (consolidated-structure deficit) | dark-allergy | **acceptor** — needs grounding Catalyst (STS-leaning) |
 | **Potentiator-over** (ungrounded potential surplus) | golden-addiction | **donor** — radiates ungrounded blueprint |
 | **Potentiator-under** (potential deficit) | golden-allergy | **acceptor** — needs evolved Catalyst to emerge |
-| **balanced** | $G_z$ high, ports matched | **sharer** (covalent-capable) |
+| **balanced** | $[G_z](./06_Microcosmic_Metabolic_Architecture.md)$ high, ports matched | **sharer** (covalent-capable) |
 | **closed** | no deficit at this octave | **noble** (graduated or sinkhole) |
 
 This realizes the earlier principle that **the valence slots are the archetypes**: a holon's

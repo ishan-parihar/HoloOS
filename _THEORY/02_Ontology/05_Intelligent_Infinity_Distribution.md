@@ -11,7 +11,7 @@ related_documents:
 ---
 
 # The Intelligent Infinity Distribution Hypothesis (v3)
-## Tetra-Axes Scalar Metric for Mapping Holonic Reality
+## [Tetra-Axes](./02_Tetra_Axes_Coordinate_System.md) [Scalar Metric](./04_Scalar_Metric.md) for Mapping Holonic Reality
 
 **Date:** 2026-05-28
 **Status:** Draft v3 — integrated with Architecture of Consciousness
@@ -24,7 +24,7 @@ The tetra-axes are 4 INDEPENDENT dimensions, each with its own role, scaling cur
 
 ### Dimension 1: Interior (Subtle + Causal Realm)
 
-**Role:** The consciousness, subtle energy, thought-forms, wave function, chi/prana of the holon. It is the "what it is like" aspect — the subjective experience. The interior is the SUBTLE AND CAUSAL REALM — the energy fields, archetypes, thought-forms, dream bodies, and ultimately the pure consciousness that is the ground of being.
+**Role:** The consciousness, subtle energy, thought-forms, wave function, chi/prana of the holon. It is the "what it is like" aspect — the subjective experience. The interior is the SUBTLE AND [CAUSAL REALM](./12_Causal_Realm_Octave.md) — the energy fields, archetypes, thought-forms, dream bodies, and ultimately the pure consciousness that is the ground of being.
 
 **What it is NOT:** The interior is NOT "internal state" in the statistical sense. It is the actual subtle/causal reality — the chi, prana, thought-forms, memory-constructs, the dream body made of light. At the sub-atomic level, it is the quantum wave function — the subtle energy pattern of the particle.
 
@@ -39,7 +39,7 @@ The tetra-axes are 4 INDEPENDENT dimensions, each with its own role, scaling cur
 
 ### Dimension 2: Exterior (Gross Realm)
 
-**Role:** The physical, observable, measurable manifestation of the holon. It is the "what it is" aspect — the objective structure. The exterior is the GROSS REALM — the body, brain, technology, infrastructure that supports the actualization of intelligent infinity.
+**Role:** The physical, observable, measurable manifestation of the holon. It is the "what it is" aspect — the objective structure. The exterior is the [GROSS REALM](./14_Gross_Realm_Octave.md) — the body, brain, technology, infrastructure that supports the actualization of intelligent infinity.
 
 **What it is NOT:** The exterior is NOT merely "physical properties." It is the INFRASTRUCTURE through which intelligent infinity is channeled. At the sub-atomic level, it is the atom's nucleus and electron cloud — the physical structure that supports the quantum state.
 
@@ -132,7 +132,7 @@ For the four contact-boundary distortions (**Confluence, Isolation, Retroflectio
 
 Catalyst flows from LR (Exterior × Collective) through UR (Exterior × Individual) into the contact boundary, where it is processed by the Matrix (UL) into Experience.
 
-The detailed step-by-step processing dynamics and feedback mechanics are decoupled from this scalar metrics document. For the complete, 7-step **Catalyst-Experience Transmutation Cycle**, refer to **`./22_Universal_Evolutionary_Protocol.md` Section 4**.
+The detailed step-by-step processing dynamics and feedback mechanics are decoupled from this scalar metrics document. For the complete, 7-step **Catalyst-Experience Transmutation Cycle**, refer to **`./19_Universal_Evolutionary_Protocol.md` Section 4**.
 
 *   **At lower rays:** Catalyst is processed AUTONOMOUSLY—the cosmic trajectory drives the processing. The atom's quantum state is determined by the autonomous flow of intelligent infinity.
 *   **At higher rays:** Catalyst is processed INTENTIONALLY—the holon uses its exterior structures (UR) to channel intelligent infinity into the processing. The sage intentionally processes catalyst into experience.

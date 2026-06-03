@@ -11,12 +11,12 @@ related_documents:
   - _THEORY/02_Ontology/06_Microcosmic_Metabolic_Architecture.md
   - _THEORY/02_Ontology/07_Macrocosmic_Metabolic_Architecture.md
   - _THEORY/02_Ontology/08_Universal_Archetype_Anatomy.md
-  - _THEORY/02_Ontology/09_Mind_Complex_Archetype_Architecture.md
-  - _THEORY/02_Ontology/10_Body_Complex_Archetype_Architecture.md
-  - _THEORY/02_Ontology/11_Spirit_Complex_Archetype_Architecture.md
-  - _THEORY/02_Ontology/12_Complexity_Differentiation_and_Evolutionary_Coefficient.md
-  - _THEORY/02_Ontology/13_Holonic_Typology_Derivator.md
-  - _THEORY/02_Ontology/14_Significator_Valence_and_Type_Derivation.md
+  - _THEORY/02_Ontology/09a_Mind_Complex_Archetype_Architecture.md
+  - _THEORY/02_Ontology/09b_Body_Complex_Archetype_Architecture.md
+  - _THEORY/02_Ontology/09c_Spirit_Complex_Archetype_Architecture.md
+  - _THEORY/02_Ontology/09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md
+  - _THEORY/02_Ontology/10_Holonic_Typology_Derivator.md
+  - _THEORY/02_Ontology/11_Significator_Valence_and_Type_Derivation.md
 subtitle: "The Master Map — Every Component of the Ontological Holonic Architecture, with the Gz and Pz Health Metrics Articulated in Full"
 ---
 
@@ -25,7 +25,7 @@ subtitle: "The Master Map — Every Component of the Ontological Holonic Archite
 > **Read this first.** This is the single entry point to the ontological holonic
 > architecture. It names every concept and component and links to the canonical document
 > where each is fully specified. It also gives the **complete, self-contained articulation
-> of the two health metrics — $G_z$ (microcosmic) and $P_z$ (macrocosmic)** — in §6, for
+> of the two health metrics — $[G_z](./06_Microcosmic_Metabolic_Architecture.md)$ (microcosmic) and $[P_z](./07_Macrocosmic_Metabolic_Architecture.md)$ (macrocosmic)** — in §6, for
 > validation. The method by which all of this was derived and is kept honest is
 > [`../01_Epistemology/`](../01_Epistemology/0_Method_of_Holonic_Inquiry.md).
 
@@ -41,9 +41,9 @@ preserves coherence while converting perturbation into adaptive structure. Its a
 Experience builds the holon's persistent system-identity (**Significator**), which enters a
 macro-scale state-transition loop with the **Great Way** (operating environment), using
 **Transformation** (threshold restructuring event) and **Choice** (directional commitment)
-as currencies. The lesser cycle is the continuous regulation engine; the greater cycle is
+as currencies. The [lesser cycle](./06_Microcosmic_Metabolic_Architecture.md) is the continuous regulation engine; the [greater cycle](./07_Macrocosmic_Metabolic_Architecture.md) is
 the discontinuous evolutionary transition engine. A holon's **Type** is the invariant
-bonding-valence its identity presents to its environment; its **health** is two coupled
+bonding-[valence](./11_Significator_Valence_and_Type_Derivation.md) its identity presents to its environment; its **health** is two coupled
 metrics — $G_z$ (state-processing balance) and $P_z$ (directional transition coherence).
 The whole architecture recurs **fractally** (every component is itself a holon) and
 **across octaves** (Causal → Subtle → Gross), with the Absolute itself unmodelable.
@@ -65,17 +65,17 @@ The `02_Ontology/` documents are numbered in dependency/study order:
 | 06 | [`06_Microcosmic_Metabolic_Architecture`](./06_Microcosmic_Metabolic_Architecture.md) | **the lesser cycle** (M·P·C·E, drives, shadows, $G_z$) |
 | 07 | [`07_Macrocosmic_Metabolic_Architecture`](./07_Macrocosmic_Metabolic_Architecture.md) | **the greater cycle** (S·G reservoirs, T·Ch currencies, $P_z$) |
 | 08 | [`08_Universal_Archetype_Anatomy`](./08_Universal_Archetype_Anatomy.md) | **ai-draft** universal processing anatomy of the eight archetypes |
-| 09a | [`09a_Mind_Complex_Archetype_Architecture`](./09_Mind_Complex_Archetype_Architecture.md) | **R&D draft** Mind complex as interior-model domain |
-| 09b | [`09b_Body_Complex_Archetype_Architecture`](./10_Body_Complex_Archetype_Architecture.md) | **R&D draft** Body complex as operational-substrate domain |
-| 09c | [`09c_Spirit_Complex_Archetype_Architecture`](./11_Spirit_Complex_Archetype_Architecture.md) | **R&D draft** Spirit complex as individual-collective channel and gateway architecture |
-| 09d | [`09d_Complexity_Differentiation_and_Evolutionary_Coefficient`](./12_Complexity_Differentiation_and_Evolutionary_Coefficient.md) | **R&D draft** how complexity splits into Mind/Body/Spirit and how $G_z$ becomes stable evolutionary trajectory |
-| 10 | [`10_Holonic_Typology_Derivator`](./13_Holonic_Typology_Derivator.md) | Type = valence; the periodic-table-of-holons derivator |
-| 11 | [`11_Significator_Valence_and_Type_Derivation`](./14_Significator_Valence_and_Type_Derivation.md) | how lesser-cycle deficits become Significator valence → types |
-| 12–14 | [`12_Causal`](./15_Causal_Realm_Octave.md) / [`13_Subtle`](./16_Subtle_Realm_Octave.md) / [`14_Gross`](./17_Gross_Realm_Octave.md) `_Realm_Octave` | the three manifestation octaves |
-| 15–16 | [`15_Causal_to_Subtle_Bridge`](./18_Causal_to_Subtle_Bridge.md) / [`16_Subtle_to_Subatomic_Bridge`](./19_Subtle_to_Subatomic_Bridge.md) | the inter-octave seams |
-| 17 | [`17_Invariant_Bridge`](./20_Invariant_Bridge.md) | the same architecture recurs at every octave |
-| 18 | [`18_Involution_Sequence`](./21_Involution_Sequence.md) | the full involutionary descent |
-| 19 | [`19_Universal_Evolutionary_Protocol`](./22_Universal_Evolutionary_Protocol.md) | the 8-step protocol across scales |
+| 09a | [`09a_Mind_Complex_Archetype_Architecture`](./09a_Mind_Complex_Archetype_Architecture.md) | **R&D draft** [Mind complex](./09a_Mind_Complex_Archetype_Architecture.md) as interior-model domain |
+| 09b | [`09b_Body_Complex_Archetype_Architecture`](./09b_Body_Complex_Archetype_Architecture.md) | **R&D draft** [Body complex](./09b_Body_Complex_Archetype_Architecture.md) as operational-substrate domain |
+| 09c | [`09c_Spirit_Complex_Archetype_Architecture`](./09c_Spirit_Complex_Archetype_Architecture.md) | **R&D draft** [Spirit complex](./09c_Spirit_Complex_Archetype_Architecture.md) as individual-collective channel and gateway architecture |
+| 09d | [`09d_Complexity_Differentiation_and_Evolutionary_Coefficient`](./09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md) | **R&D draft** how complexity splits into Mind/Body/Spirit and how $G_z$ becomes stable evolutionary trajectory |
+| 10 | [`10_Holonic_Typology_Derivator`](./10_Holonic_Typology_Derivator.md) | Type = valence; the periodic-table-of-holons derivator |
+| 11 | [`11_Significator_Valence_and_Type_Derivation`](./11_Significator_Valence_and_Type_Derivation.md) | how lesser-cycle deficits become Significator valence → types |
+| 12–14 | [`12_Causal`](./12_Causal_Realm_Octave.md) / [`13_Subtle`](./13_Subtle_Realm_Octave.md) / [`14_Gross`](./14_Gross_Realm_Octave.md) `_Realm_Octave` | the three manifestation octaves |
+| 15–16 | [`15_Causal_to_Subtle_Bridge`](./15_Causal_to_Subtle_Bridge.md) / [`16_Subtle_to_Subatomic_Bridge`](./16_Subtle_to_Subatomic_Bridge.md) | the inter-octave seams |
+| 17 | [`17_Invariant_Bridge`](./17_Invariant_Bridge.md) | the same architecture recurs at every octave |
+| 18 | [`18_Involution_Sequence`](./18_Involution_Sequence.md) | the full involutionary descent |
+| 19 | [`19_Universal_Evolutionary_Protocol`](./19_Universal_Evolutionary_Protocol.md) | the [8-step protocol](./19_Universal_Evolutionary_Protocol.md) across scales |
 
 ---
 
@@ -99,7 +99,7 @@ example, or source-reference.
 | **Flow pathologies** | Shadows | dark/golden addictions/allergies | Hyper- or hypo-ingestion failures in reservoirs or currencies. |
 
 **Rule:** prefer primary system terms in general architecture. Use aliases only when a
-specific scale requires them: e.g. "body" = operational substrate, "mind" = interior model,
+specific scale requires them: e.g. "body" = [operational substrate](./09b_Body_Complex_Archetype_Architecture.md), "mind" = [interior model](./09a_Mind_Complex_Archetype_Architecture.md),
 "spirit" = emergent trans-scale channel, "soul" = persistent identity-pattern in a
 person-scale spiritual vocabulary.
 
@@ -119,18 +119,18 @@ Every component of the architecture, and where it is specified or currently draf
 | **Great Way (G)** | operating environment — context that receives commitments and generates transition pressure | 07, 08 |
 | **Transformation (T)** | threshold restructuring event — phase-change pressure the identity-pattern must digest | 07, 08 |
 | **Choice (Ch)** | directional commitment — polarity/vector emitted into the operating environment | 07, 08, 10 |
-| **Archetype anatomy** | intake, digestion, output, failure mode, role-holon recursion | 08 |
+| **[Archetype anatomy](./08_Universal_Archetype_Anatomy.md)** | intake, digestion, output, failure mode, role-holon recursion | 08 |
 | **Mind complex** | interior-model domain: subjective state-space, self/other geometry, and meaning digestion | 09a |
 | **Body complex** | operational-substrate domain: gross activity, regulation, embodiment, and dense-to-fine transmutation | 09b |
-| **Spirit complex** | emergent channel between individual and collective holon; gateway to intelligent-infinity contact | 09c |
-| **Complexity differentiation / $E_z$** | proposed bridge from Goldilocks throughput to stable evolutionary coefficient: $G_z$, $P_z$, novelty, domain differentiation, and rewrite capacity | 09d |
+| **Spirit complex** | [emergent channel](./09c_Spirit_Complex_Archetype_Architecture.md) between individual and collective holon; gateway to intelligent-infinity contact | 09c |
+| **Complexity differentiation / $[E_z](./09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md)$** | proposed bridge from Goldilocks throughput to stable [evolutionary coefficient](./09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md): $G_z$, $P_z$, novelty, domain differentiation, and rewrite capacity | 09d |
 | **The 4 Drives** | boundary-control vectors: conservation/opening and ascent/descent | 06, 07, 19 |
 | **The 4 Shadows** | flow pathologies: hyper-/hypo-ingestion in current-state or latent-state reservoirs | 06, 08, 19 |
 | **Contact boundaries** | M⇄P (lesser) and S⇄G (greater) — where drives operate | 06, 07 |
 | **Valence / Type** | the identity-pattern's bonding-disposition toward its operating environment | 10, 11 |
 | **$G_z$ / $P_z$** | state-processing balance / directional transition coherence | §6 below; 06, 07, 08 |
 | **Octaves & bridges** | Causal/Subtle/Gross + inter-octave seams | 12–17 |
-| **Tetra-axes / scalar** | the coordinate system locating any holon | 02–05 |
+| **[Tetra-axes](./02_Tetra_Axes_Coordinate_System.md) / scalar** | the [coordinate system](./02_Tetra_Axes_Coordinate_System.md) locating any holon | 02–05 |
 | **Drives/Stages/Lines** | *derived dynamics* of the core cycles | 01, 19 |
 
 ---
@@ -190,8 +190,8 @@ Four variables, each in $[0,1]$:
 $$\boxed{\;G_z = 100 \times \left(\eta_M \cdot \eta_P \cdot B_H \cdot B_V\right)^{1/4}\;}$$
 
 - **Geometric mean of 4 factors** → any single factor near 0 collapses $G_z$ (a broken engine cannot be compensated by the others).
-- **Rewards balance:** $B_H, B_V$ peak at *equilibrium*; the target is the **Goldilocks Zone**.
-- **Thresholds:** $<30$ severe distortion (stagnant); $30$–$70$ sub-optimal (active shadows); $>70$ Goldilocks equilibrium (clean metabolism, stable scale-ups).
+- **Rewards balance:** $B_H, B_V$ peak at *equilibrium*; the target is the **[Goldilocks Zone](./06_Microcosmic_Metabolic_Architecture.md)**.
+- **Thresholds:** $<30$ severe distortion (stagnant); $30$–$70$ sub-optimal (active shadows); $>70$ [Goldilocks equilibrium](./06_Microcosmic_Metabolic_Architecture.md) (clean metabolism, stable scale-ups).
 
 ### 6.2 $P_z$ — Macrocosmic Health = POLARIZATION
 
@@ -252,7 +252,7 @@ To validate the $G_z$/$P_z$ hypothesis, the load-bearing joints are:
 
 > **Evolutionary coefficient bridge.** $G_z$ is the lesser-cycle engine condition, not
 > the whole trajectory. The proposed draft bridge
-> [`12_Complexity_Differentiation_and_Evolutionary_Coefficient.md`](./12_Complexity_Differentiation_and_Evolutionary_Coefficient.md)
+> [`09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md`](./09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md)
 > adds $E_z$ as a validation target for progressive development: $G_z$ plus $P_z$ plus
 > metabolizable novelty, domain differentiation-integration, and rewrite/inclusion
 > capacity.

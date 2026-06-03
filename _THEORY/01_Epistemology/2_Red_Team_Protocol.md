@@ -48,7 +48,7 @@ A candidate is not admitted whole. It is **decomposed into its load-bearing join
 each joint is validated independently before the structure hardens. This was the operative
 rhythm of the dual-metabolism derivation: *"accept / fix / kill each of these joints."*
 
-- A joint is a single claim the rest of the structure rests on (e.g. "Significator = macro-Matrix," "Transformation is the food of the Significator," "valence = the Significator's bonding-disposition").
+- A joint is a single claim the rest of the structure rests on (e.g. "Significator = macro-Matrix," "Transformation is the food of the Significator," "[valence](../02_Ontology/11_Significator_Valence_and_Type_Derivation.md) = the Significator's bonding-disposition").
 - Each joint carries a status: **validated**, **proposed** (derivable but unconfirmed), or **rejected**.
 - A document may claim `canonical` only when its load-bearing joints are **validated**; otherwise it is at most `canonical-hypothesis`.
 - Joints are validated by the human steward, by cross-derivation, or — for types — by the operational tests in [`4_Type_Validation_Protocol.md`](./4_Type_Validation_Protocol.md).

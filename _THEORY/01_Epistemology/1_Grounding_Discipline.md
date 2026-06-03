@@ -18,9 +18,9 @@ failure it prevents, and given its operational test.
 **Reduce every question to the single most undistorted articulation available, and treat
 everything else as suspect until re-grounded on it.**
 
-In the dual-metabolism work, the anchor was the **lesser cycle** (the microcosmic
+In the dual-metabolism work, the anchor was the **[lesser cycle](../02_Ontology/06_Microcosmic_Metabolic_Architecture.md)** (the microcosmic
 metabolism): the one articulation that was internally consistent, cosmologically universal,
-and free of borrowed apparatus. Everything else — typology, the greater cycle, the octave
+and free of borrowed apparatus. Everything else — typology, the [greater cycle](../02_Ontology/07_Macrocosmic_Metabolic_Architecture.md), the octave
 bridges — was derived from it or held suspect.
 
 - *Prevents:* building on contaminated ground (the QIM had infected most documents; without an anchor there is nothing to re-derive from).
@@ -43,7 +43,7 @@ rigor while contributing nothing from the metabolic axioms. They were rigor-cosp
 **External correspondences (chemistry's octet, the enneagram, developmental stages) are
 *witnesses* that the invariant is real — never the *source* from which it is derived.**
 
-The periodic table is a *printout* of the typology derivator, not its origin. The QIM
+The periodic table is a *printout* of the [typology derivator](../02_Ontology/10_Holonic_Typology_Derivator.md), not its origin. The QIM
 inverted this: it made the atomic subshell the source and bent the architecture to fit it
 (mapping 7 archetypes onto the 14-capacity f-shell, etc.).
 

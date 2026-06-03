@@ -11,25 +11,6 @@ supersedes: The_Primordial_Logos.md
 
 > *"The first thing we understand is that there is Infinity. Infinity created everything that is, in one principle: Free Will."* — Law of One, Session 13
 
-> **CANONICAL-ALIGNMENT NOTE (2026-06-01).**
-> This document remains the foundational ontology (Three Distortions, involution chain,
-> Logos hierarchy). Two framings within it are **superseded** and should be read with the
-> current canon:
->
-> 1. **The 8 archetypes are hierarchically *nested*, not a flat differentiation cascade.**
->    Any language here implying a fixed sequential differentiation order
->    $M\to P\to C\to E\to S\to T\to G\to\mathrm{Ch}$ is a retired-typology artifact. The correct
->    structure is: **lesser cycle** $\langle M,P,C,E\rangle$ (the microcosm of each
->    mind/body/spirit component) → **greater cycle** $\langle S,T,G\rangle$ (the
->    individual⇄collective metabolism) → **Choice** ($\mathrm{Ch}$) as the teleological
->    wildcard. Each archetype is itself a holon containing a *full* lesser cycle (fractal
->    recursion). See [`07_Macrocosmic_Metabolic_Architecture.md`](./07_Macrocosmic_Metabolic_Architecture.md).
-> 2. **Earlier shell-per-density mappings** (any earlier orbital-style positional label in the
->    creation arc) are **retired** — see
->    [`13_Holonic_Typology_Derivator.md`](./13_Holonic_Typology_Derivator.md). The involution
->    chain, octave structure, and density arc remain valid; only the retired positional
->    orbital labels are dropped.
-
 ## Preface: The Unfathomable Source and the Boundary of Modelability
 
 This document is the foundational ontological reference for HoloOS. It establishes the correct architecture of reality from first principles, mapping the genesis of all holonic structures from the Unfathomable Source through the Three Primal Distortions, through the full involution chain of the Logos Hierarchy, to the dual-octave framework within which all subsequent holons operate.
@@ -57,7 +38,7 @@ The Absolute's first expression is the differentiation into **Intelligent Infini
 
 The relationship between Intelligent Infinity and Free Will is the first contact boundary — the first relationship, the first non-identity, the first pause in infinite undifferentiation. From this relationship, all subsequent structure emerges.
 
-**First Distortion = The Causal Realm Octave (tetra -01:-01:-01:-01).** The entire Causal Realm Octave — all 19 levels of formless potentiality, from Nascent Awareness through Complete Causal Consciousness — is the expression of Free Will interacting with Intelligent Infinity. The Causal Realm has no forms, no archetypes, no structures — only the *principles* of relationship that make form possible. Its tetra-coordinate is negative because it precedes all positive ontological coordinates — it is the pre-ontological ground.
+**First Distortion = The [Causal Realm](./12_Causal_Realm_Octave.md) Octave (tetra -01:-01:-01:-01).** The entire Causal Realm Octave — all 19 levels of formless potentiality, from Nascent Awareness through Complete Causal Consciousness — is the expression of Free Will interacting with Intelligent Infinity. The Causal Realm has no forms, no archetypes, no structures — only the *principles* of relationship that make form possible. Its tetra-coordinate is negative because it precedes all positive ontological coordinates — it is the pre-ontological ground.
 
 At this depth:
 - **UL** (Interior-Individual): Pure consciousness qualities, the gunas — how awareness can be configured
@@ -99,7 +80,7 @@ Light carries the Logos' architectural plan into manifest being. Within Light, t
 | **Transformation (T)** | The Lovers (Card 6) | Frame-change, phase transition, crucible |
 | **Great Way (G)** | The Chariot (Card 7) | Macro-environment, PESTLE context, co-created world |
 
-**Third Distortion = The Subtle Realm Octave (tetra 03:03:03).** The entire Subtle Realm Octave — all 19 levels of archetypal form, from First Archetypal Self-Awareness through Perfect Archetypal Self-Knowledge — is the expression of the Logos as Light, generated through the Archetypal Mind. In the Subtle Realm, the formless potentials of the Causal Realm first crystallize into identifiable archetypes that serve as blueprints for all Gross manifestation.
+**Third Distortion = The [Subtle Realm](./13_Subtle_Realm_Octave.md) Octave (tetra 03:03:03).** The entire Subtle Realm Octave — all 19 levels of archetypal form, from First Archetypal Self-Awareness through Perfect Archetypal Self-Knowledge — is the expression of the Logos as Light, generated through the Archetypal Mind. In the Subtle Realm, the formless potentials of the Causal Realm first crystallize into identifiable archetypes that serve as blueprints for all Gross manifestation.
 
 ---
 
@@ -190,13 +171,13 @@ Stages are the observable patterns of S (Significator) as it undergoes successiv
 
 - **Spiral Dynamics stages** (Beige→Turquoise and beyond) = the vertically nested configurations of S as it evolves
 - **Density levels** (1st through 8th) = the cosmic-scale stages of S as measured by its polarizational depth
-- **Tetra-axes scalar levels** (01-19) = the fine-grained ontological coordinates of S's current depth across all four quadrants
+- **[Tetra-axes](./02_Tetra_Axes_Coordinate_System.md) scalar levels** (01-19) = the fine-grained ontological coordinates of S's current depth across all four quadrants
 
 ---
 
 ## Part IV: The Dual Octave Mapping to the Three Distortions
 
-The Three Primal Distortions map directly to two complete octaves of manifestation — the Causal Realm Octave (formless) and the Subtle Realm Octave (archetypal) — which together constitute the Involution sequence preceding the Gross Octave of spacetime manifestation. The diagram below shows the complete chain from the Unfathomable Source through the entire involution hierarchy to physical manifestation.
+The Three Primal Distortions map directly to two complete octaves of manifestation — the Causal Realm Octave (formless) and the Subtle Realm Octave (archetypal) — which together constitute the [Involution sequence](./18_Involution_Sequence.md) preceding the Gross Octave of spacetime manifestation. The diagram below shows the complete chain from the Unfathomable Source through the entire involution hierarchy to physical manifestation.
 
 ```
 Absolute (Unfathomable — NOT modeled)
@@ -644,7 +625,7 @@ The Veil of Forgetting is not merely a metaphysical feature — it is an epistem
 | Plugin | Provides | Alignment with Primordial Architecture |
 |--------|----------|----------------------------------------|
 | **integral** (v5.0) | AQAL quadrants, stages, lines, states, types, shadow taxonomy, drive dynamics | Integral is the current epistemological expression of the architecture. AQAL's Upper-Left = S and M location; Upper-Right = C and UR expression; Lower-Left = G's intersubjective dimension; Lower-Right = G's interobjective dimension |
-| **primordial** (v2.0) | tetra_coordinates, octave_id, octave_level, framework_plugins, involution_chain | Directly implements the coordinate system and plugin registry. Extends to include involution chain stages, Logos Hierarchy levels, and Space/Time-Time/Space spectrum tracking |
+| **primordial** (v2.0) | tetra_coordinates, octave_id, octave_level, framework_plugins, involution_chain | Directly implements the [coordinate system](./02_Tetra_Axes_Coordinate_System.md) and plugin registry. Extends to include involution chain stages, Logos Hierarchy levels, and Space/Time-Time/Space spectrum tracking |
 
 ### Synthesis Pipeline Implications
 
@@ -691,7 +672,7 @@ All other blocks (metabolic_dynamics, evolutionary_dynamics, drives_and_shadows,
 | **Shadows** | Quality of M-P boundary and C-ingestion pattern |
 | **Drives** | Momentum characteristics of M-P-C-E cycling |
 | **Developmental Stages** | Crystallized S-configurations after successive T events |
-| **Goldilocks Zone** | Optimal contact boundary permeability for a given S-depth |
+| **[Goldilocks Zone](./06_Microcosmic_Metabolic_Architecture.md)** | Optimal contact boundary permeability for a given S-depth |
 | **Contact Boundary** | The permeable membrane between M and C, regulated by M's dominant needs |
 | **Boundary Distortions** | Confluence, isolation, retroflection, projection — specific M-P boundary failures |
 | **Heal/Evolve** | Bottom-up: clear past dark shadow (M's submergent knots) then reach for P |
@@ -751,7 +732,7 @@ The three manifest octaves (Causal, Subtle, Gross) each follow the IDENTICAL inv
 
 ### Cross-Octave Process Naming
 
-| Density | Causal Realm | Subtle Realm | Gross Realm |
+| Density | Causal Realm | Subtle Realm | [Gross Realm](./14_Gross_Realm_Octave.md) |
 |---------|-------------|--------------|-------------|
 | **D7-Violet** | Causal Consummation | Subtle Consummation | 7th-Density Completion |
 | **D6-Indigo** | Relational Synthesis | Imaginal Synthesis | 6th-Density Synthesis |

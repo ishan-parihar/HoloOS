@@ -6,8 +6,8 @@ realm: ontological_architecture
 holon_id: meta-theory-core
 related_documents:
   - _THEORY/02_Ontology/03_Tetra_Axes_Hierarchy.md
-  - _THEORY/02_Ontology/15_Causal_Realm_Octave.md
-  - _THEORY/02_Ontology/16_Subtle_Realm_Octave.md
+  - _THEORY/02_Ontology/12_Causal_Realm_Octave.md
+  - _THEORY/02_Ontology/13_Subtle_Realm_Octave.md
 ---
 
 # The Gross Realm Octave
@@ -373,7 +373,7 @@ This content is **valid** — it accurately describes the upper arc of 3rd-densi
 | **Violet (19): 3rd-Density Completion (RE-HOMED)** | | | | |
 | 19 | Universal Consciousness | Universal Infrastructure | Universal Fields | Universal Coordination |
 
-> **Note:** The D3 sub-octave uses the same 19-level VIBGYOR template as the gross octave. Its Red→Orange→Yellow levels describe the **emergence and full development** of 3rd-density capacities (self-consciousness, language, culture). Its Green→Blue→Indigo→Violet levels describe 3rd-density **civilization end-game** (states, technology, planetary systems) — the existing tetra-axes content at levels 11-19, correctly understood as 3rd-density's self-transcendence attempt.
+> **Note:** The D3 sub-octave uses the same 19-level VIBGYOR template as the gross octave. Its Red→Orange→Yellow levels describe the **emergence and full development** of 3rd-density capacities (self-consciousness, language, culture). Its Green→Blue→Indigo→Violet levels describe 3rd-density **civilization end-game** (states, technology, planetary systems) — the existing [tetra-axes](./02_Tetra_Axes_Coordinate_System.md) content at levels 11-19, correctly understood as 3rd-density's self-transcendence attempt.
 
 ### Other Density Sub-Octaves (D1, D2, D4, D5, D6, D7)
 
@@ -432,7 +432,7 @@ The invariant template (VIBGYOR, II distribution) applies at EVERY level of this
 2. **Each Density Sub-Octave**: 1 level-set → 19 level-positions × 4 quadrants (8 such sets = D1-D7)
 3. **Each D3 Sub-Octave Level**: Could conceptually have its own sub-sub-octave (19 levels within level 6, etc.)
 
-The scalar metric `S(Ω, δ, λ) = (T(λ), Σ(Ω, δ, λ))` generalizes to:
+The [scalar metric](./04_Scalar_Metric.md) `S(Ω, δ, λ) = (T(λ), Σ(Ω, δ, λ))` generalizes to:
 
 ```
 S(octave_depth, density_band, sub_octave_level) = (Template(level), Substrate(octave, density, level))

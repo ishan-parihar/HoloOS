@@ -7,8 +7,8 @@ holon_id: meta-theory-core
 related_documents:
   - _THEORY/02_Ontology/06_Microcosmic_Metabolic_Architecture.md
   - _THEORY/02_Ontology/07_Macrocosmic_Metabolic_Architecture.md
-  - _THEORY/02_Ontology/12_Complexity_Differentiation_and_Evolutionary_Coefficient.md
-  - _THEORY/02_Ontology/13_Holonic_Typology_Derivator.md
+  - _THEORY/02_Ontology/09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md
+  - _THEORY/02_Ontology/10_Holonic_Typology_Derivator.md
 ---
 
 # The Universal Evolutionary Protocol
@@ -19,14 +19,14 @@ related_documents:
 
 > **CANONICAL-ALIGNMENT NOTE (2026-06-01).** This protocol's metabolic core — the 4 Drives
 > as contact-boundary operators, the 4-quadrant shadow matrix as digestive inefficiencies,
-> and the $G_z$ equilibrium — is **aligned with canon** and grounded in
+> and the $[G_z](./06_Microcosmic_Metabolic_Architecture.md)$ equilibrium — is **aligned with canon** and grounded in
 > [`06_Microcosmic_Metabolic_Architecture.md`](./06_Microcosmic_Metabolic_Architecture.md). Two refinements
 > from the current canon apply: (1) the 4 Drives resolve into **two boundary axes** —
 > Eros/Agape governs the lesser (Matrix⇄Potentiator) boundary, Agency/Communion governs the
 > greater (Significator⇄Great Way) boundary (see
 > [`07_Macrocosmic_Metabolic_Architecture.md`](./07_Macrocosmic_Metabolic_Architecture.md) §4);
 > (2) any earlier orbital/shell-numerology language is retired in favor of the
-> metabolic typology in [`13_Holonic_Typology_Derivator.md`](./13_Holonic_Typology_Derivator.md).
+> metabolic typology in [`10_Holonic_Typology_Derivator.md`](./10_Holonic_Typology_Derivator.md).
 > (3) any scale-specific vocabulary in this protocol is an applied alias. For
 > scale-agnostic analysis, normalize through the system-theory terms in
 > [`00_Complete_Holonic_Architecture.md`](./00_Complete_Holonic_Architecture.md) §2.1 and
@@ -34,8 +34,8 @@ related_documents:
 > current-state organizer, latent-state generator, input perturbation, integrated
 > state-update, persistent identity-pattern, operating environment, threshold
 > restructuring event, and directional commitment. The proposed distinction between
-> $G_z$ as dynamic throughput and $E_z$ as stable evolutionary coefficient is drafted in
-> [`12_Complexity_Differentiation_and_Evolutionary_Coefficient.md`](./12_Complexity_Differentiation_and_Evolutionary_Coefficient.md).
+> $G_z$ as dynamic throughput and $[E_z](./09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md)$ as stable [evolutionary coefficient](./09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md) is drafted in
+> [`09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md`](./09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md).
 
 ---
 
@@ -489,7 +489,7 @@ Where:
 ### 13.1 Core Principle & Cross-References
 The 4 drives (Agency, Communion, Eros, Agape) are contact-boundary operators regulating the single metabolic flow of Catalyst ⇄ Experience transmutation between the Matrix (UL) and Potentiator (LL). 
 
-The detailed structure of the lesser cycle (reservoirs, currencies, metabolic loops, digestive shadows, and contact boundary distortions) is specified in [`06_Microcosmic_Metabolic_Architecture.md`](./06_Microcosmic_Metabolic_Architecture.md). The corresponding greater cycle structure (Significator, Great Way, Choice, Transformation, macro-shadows, and polarization $P_z$) is specified in [`07_Macrocosmic_Metabolic_Architecture.md`](./07_Macrocosmic_Metabolic_Architecture.md).
+The detailed structure of the [lesser cycle](./06_Microcosmic_Metabolic_Architecture.md) (reservoirs, currencies, metabolic loops, digestive shadows, and contact boundary distortions) is specified in [`06_Microcosmic_Metabolic_Architecture.md`](./06_Microcosmic_Metabolic_Architecture.md). The corresponding [greater cycle](./07_Macrocosmic_Metabolic_Architecture.md) structure (Significator, Great Way, Choice, Transformation, macro-shadows, and polarization $[P_z](./07_Macrocosmic_Metabolic_Architecture.md)$) is specified in [`07_Macrocosmic_Metabolic_Architecture.md`](./07_Macrocosmic_Metabolic_Architecture.md).
 
 For the purpose of the Universal Evolutionary Protocol, metabolic integrity decomposes or integrates during the 8 developmental steps of the lesser cycle through two coupled pathologies:
 1. **Hyper-Ingestion Loop (Active Decomposition / Addiction):** The active over-consumption of Catalyst (in Loop A) or Experience (in Loop B).
@@ -541,7 +541,7 @@ When the horizontal and vertical boundary operators are aligned, the holon maint
 7. **The catalyst-experience transmutation** — boundary operators regulate the two metabolic loops (Loop A: Matrix → Experience; Loop B: Potentiator → Catalyst).
 8. **The transformation vectors** — heal/evolve (Agape + Agency drain hyper-ingestion) and evolve/heal (Eros + Communion restore hypo-ingestion).
 9. **The decomposition dynamics** — hyper-ingestion loops (addiction) and hypo-ingestion paths (allergy), both derived from metabolic digestive inefficiencies.
-10. **The Goldilocks equilibrium ($G_z$)** — metric-derived value $G_z = 100 \times (\eta_M \cdot \eta_P \cdot B_H \cdot B_V)^{1/4}$ defining the ideal metabolic balance (see Section 15 and [`06_Microcosmic_Metabolic_Architecture.md`](./06_Microcosmic_Metabolic_Architecture.md) §6).
+10. **The [Goldilocks equilibrium](./06_Microcosmic_Metabolic_Architecture.md) ($G_z$)** — metric-derived value $G_z = 100 \times (\eta_M \cdot \eta_P \cdot B_H \cdot B_V)^{1/4}$ defining the ideal metabolic balance (see Section 15 and [`06_Microcosmic_Metabolic_Architecture.md`](./06_Microcosmic_Metabolic_Architecture.md) §6).
 
 ---
 
@@ -551,4 +551,4 @@ The holon's capacity to maintain balanced metabolic flow is expressed as the **G
 
 Rather than being defined as an external environmental buffer, $G_z$ represents the dynamic throughput equilibrium of the lesser cycle. The mathematical definition, threshold regimes (stagnant, volatile, and equilibrium), and the role of $G_z$ in stable stage-up transitions are fully specified in [`06_Microcosmic_Metabolic_Architecture.md`](./06_Microcosmic_Metabolic_Architecture.md) §6. 
 
-To transition from mere homeostatic throughput balance to stable evolutionary complexity increases, $G_z$ must be coupled with polarization ($P_z$) and the broader evolutionary coefficient ($E_z$) defined in [`12_Complexity_Differentiation_and_Evolutionary_Coefficient.md`](./12_Complexity_Differentiation_and_Evolutionary_Coefficient.md).
+To transition from mere homeostatic throughput balance to stable evolutionary complexity increases, $G_z$ must be coupled with polarization ($P_z$) and the broader evolutionary coefficient ($E_z$) defined in [`09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md`](./09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md).

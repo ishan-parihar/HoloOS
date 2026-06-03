@@ -7,9 +7,9 @@ ontology_levels: [causal_octave, subtle_octave, gross_octave]
 related_documents:
   - _THEORY/02_Ontology/02_Tetra_Axes_Coordinate_System.md
   - _THEORY/02_Ontology/01_Primordial_Architecture.md
-  - _THEORY/02_Ontology/15_Causal_Realm_Octave.md
-  - _THEORY/02_Ontology/16_Subtle_Realm_Octave.md
-  - _THEORY/02_Ontology/21_Involution_Sequence.md
+  - _THEORY/02_Ontology/12_Causal_Realm_Octave.md
+  - _THEORY/02_Ontology/13_Subtle_Realm_Octave.md
+  - _THEORY/02_Ontology/18_Involution_Sequence.md
 ---
 
 > **THEORETICAL INVARIANT & CANON ALIGNMENT NOTE**
@@ -20,7 +20,7 @@ related_documents:
 > file are **retired**. The cross-octave invariance thesis — that the same
 > architecture recurs at every depth — is **retained and canonical**; only the retired
 > orbital labels are dropped. For typology see
-> [`13_Holonic_Typology_Derivator.md`](./13_Holonic_Typology_Derivator.md); for the dual
+> [`10_Holonic_Typology_Derivator.md`](./10_Holonic_Typology_Derivator.md); for the dual
 > metabolism see [`06_Microcosmic_Metabolic_Architecture.md`](./06_Microcosmic_Metabolic_Architecture.md)
 > (lesser cycle) and [`07_Macrocosmic_Metabolic_Architecture.md`](./07_Macrocosmic_Metabolic_Architecture.md)
 > (greater cycle). The 8 archetypes are **hierarchically nested** (lesser $\langle M,P,C,E\rangle$
@@ -28,13 +28,13 @@ related_documents:
 > 
 > **Legacy content in this file:**
 > - Section 2.5 (Shadows) uses the **5 static shadow types** (Submergent Structural Fractures, Emergent Potential Horizon, Substitute Transcendence, Actualization Resistance, Projection Ecology). This is a pre-canonical taxonomy.
-> - Section 2.8 (Goldilocks Zone) treats the Goldilocks Zone as **external fine-tuning conditions** (physical constants). This is a pre-canonical framing.
+> - Section 2.8 (Goldilocks Zone) treats the [Goldilocks Zone](./06_Microcosmic_Metabolic_Architecture.md) as **external fine-tuning conditions** (physical constants). This is a pre-canonical framing.
 > 
 > **For the unified canon, see:** [`06_Microcosmic_Metabolic_Architecture.md`](./06_Microcosmic_Metabolic_Architecture.md) which reframes shadows as **digestive inefficiencies** (Dark-Addiction, Dark-Allergy, Golden-Addiction, Golden-Allergy) and the Goldilocks Zone as a **metric-derived equilibrium value** ($G_z$).
 > 
 > The physical/subatomic analogies in this file (quantum decoherence as Shadow, fundamental forces as Drives, fine-tuned constants as Goldilocks) are **macro-metaphorical mappings**. They illustrate the invariant pattern at the Gross Octave level but are not literal structural specifications for interior-holonic analysis.
 
-# The Holonic Architecture as Invariant Bridge: Subtle Realm to Subatomic Realm
+# The Holonic Architecture as Invariant Bridge: [Subtle Realm](./13_Subtle_Realm_Octave.md) to Subatomic Realm
 
 ## Core Thesis
 
@@ -45,8 +45,8 @@ structural grammar** that operates at EVERY ontological depth. Each octave (Caus
 Gross) is a complete instantiation of this grammar at its respective depth.
 
 The Subtle Realm Octave is the "big mystery" because it is the **bridge domain** — it is
-where the formless potentials of the Causal Realm first crystallize into identifiable
-patterns (archetypes) that then serve as the blueprints for the Gross Realm's physical
+where the formless potentials of the [Causal Realm](./12_Causal_Realm_Octave.md) first crystallize into identifiable
+patterns (archetypes) that then serve as the blueprints for the [Gross Realm](./14_Gross_Realm_Octave.md)'s physical
 manifestations. Understanding the Subtle Realm's architecture IS understanding how the
 subatomic realm is composed, because the subatomic realm is the Gross Octave's expression
 of the SAME architecture.
@@ -486,8 +486,8 @@ the Subtle Octave is the mystery: it contains MORE resolution than our octave.
 
 ### 2.8 Goldilocks Zone
 
-In the unified holonic architecture, the **Goldilocks Zone** is not an external environment but a metric-derived internal equilibrium value ($G_z$). It measures the condition of maximum metabolic throughput in the lesser cycle, computed as the geometric mean of reservoir efficiencies and boundary permabilities:
-$$G_z = 100 \times (\eta_M \cdot \eta_P \cdot B_H \cdot B_V)^{1/4}$$
+In the unified holonic architecture, the **Goldilocks Zone** is not an external environment but a metric-derived internal equilibrium value ($G_z$). It measures the condition of maximum metabolic throughput in the [lesser cycle](./06_Microcosmic_Metabolic_Architecture.md), computed as the geometric mean of reservoir efficiencies and boundary permabilities:
+$$[G_z](./06_Microcosmic_Metabolic_Architecture.md) = 100 \times (\eta_M \cdot \eta_P \cdot B_H \cdot B_V)^{1/4}$$
 A healthy holon maintains $G_z > 70$.
 
 **At Causal Octave depth (formless potentiality):**
@@ -526,7 +526,7 @@ streams within the archetypal field that develop with partial autonomy:
 | Line | Archetypal Domain | Gross Octave Correspondent |
 |------|------------------|--------------------------|
 | Cognitive | Archetypal pattern-recognition | Logical-mathematical intelligence |
-| Affective | Archetypal valence/feeling | Emotional intelligence |
+| Affective | Archetypal [valence](./11_Significator_Valence_and_Type_Derivation.md)/feeling | Emotional intelligence |
 | Somatic | Archetypal embodiment | Kinesthetic intelligence |
 | Aesthetic | Archetypal beauty/proportion | Artistic intelligence |
 | Relational | Archetypal connection | Interpersonal intelligence |
@@ -647,7 +647,7 @@ depth coordinate.
 
 ### 4.3 Next Steps for HoloOS
 
-1. **Populate the Subtle Realm holon sub-levels** with proper edges.children, intra-octave relations, and synthesis content from the 16_Subtle_Realm_Octave.md document.
+1. **Populate the Subtle Realm holon sub-levels** with proper edges.children, intra-octave relations, and synthesis content from the 13_Subtle_Realm_Octave.md document.
 
 2. **Formalize the 19-level ↔ 8-density mapping** as a schema or YAML file with explicit correspondences for each density's 19-level sub-structure.
 

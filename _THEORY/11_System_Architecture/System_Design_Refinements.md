@@ -12,15 +12,15 @@
 
 ### What This Means
 
-The tetra-axes scalar levels are **not just developmental stages** — they are **ontological levels**. Each scalar index (01-19) represents a distinct **level of reality** that expresses simultaneously across all four axes (UL/UR/LL/LR). A holon does not simply "develop through" these levels — it **exists AT** a particular tetra-coordinate.
+The [tetra-axes](../02_Ontology/02_Tetra_Axes_Coordinate_System.md) scalar levels are **not just developmental stages** — they are **ontological levels**. Each scalar index (01-19) represents a distinct **level of reality** that expresses simultaneously across all four axes (UL/UR/LL/LR). A holon does not simply "develop through" these levels — it **exists AT** a particular tetra-coordinate.
 
 ### Impact on Documents
 
 | Document | How Incorporated |
 |----------|-----------------|
-| **Doc 3: Ontological Coordinate System** | Central thesis — each scalar index IS an ontological level. The entire document reframes the tetra-axes as the ontological coordinate system. |
+| **Doc 3: Ontological [Coordinate System](../02_Ontology/02_Tetra_Axes_Coordinate_System.md)** | Central thesis — each scalar index IS an ontological level. The entire document reframes the tetra-axes as the ontological coordinate system. |
 | **Doc 1: Primordial Logos** | The Logos occupies Level 00 — a PRE-01 extension of the same scalar system, not a separate axis |
-| **Doc 2: Involution Sequence** | Each involution stage maps to specific tetra-axes levels (00, Pre-01, 01, 02-19) |
+| **Doc 2: [Involution Sequence](../02_Ontology/18_Involution_Sequence.md)** | Each involution stage maps to specific tetra-axes levels (00, Pre-01, 01, 02-19) |
 | **Plugin Architecture** | The `tetra_coordinates` field in the core schema is PRIMARY — it uses the existing 01-19 range with pre-01/00 extensions |
 
 ### System Design Decision #1

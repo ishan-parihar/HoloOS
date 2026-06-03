@@ -10,11 +10,11 @@ related_documents:
   - _THEORY/02_Ontology/00_Complete_Holonic_Architecture.md
   - _THEORY/02_Ontology/06_Microcosmic_Metabolic_Architecture.md
   - _THEORY/02_Ontology/07_Macrocosmic_Metabolic_Architecture.md
-  - _THEORY/02_Ontology/09_Mind_Complex_Archetype_Architecture.md
-  - _THEORY/02_Ontology/10_Body_Complex_Archetype_Architecture.md
-  - _THEORY/02_Ontology/11_Spirit_Complex_Archetype_Architecture.md
-  - _THEORY/02_Ontology/12_Complexity_Differentiation_and_Evolutionary_Coefficient.md
-  - _THEORY/02_Ontology/22_Universal_Evolutionary_Protocol.md
+  - _THEORY/02_Ontology/09a_Mind_Complex_Archetype_Architecture.md
+  - _THEORY/02_Ontology/09b_Body_Complex_Archetype_Architecture.md
+  - _THEORY/02_Ontology/09c_Spirit_Complex_Archetype_Architecture.md
+  - _THEORY/02_Ontology/09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md
+  - _THEORY/02_Ontology/19_Universal_Evolutionary_Protocol.md
 source_references:
   - /home/ishanp/Documents/Knowledge-Base/0_DOMAINS/1_Source/z.archive/law-of-one/Archetypes
   - /home/ishanp/Documents/Knowledge-Base/0_DOMAINS/1_Source/z.archive/law-of-one/Disciplines_of_Mind.json
@@ -32,13 +32,13 @@ subtitle: "Universal Processing Anatomy of the Archetypes as Lesser-Cycle and Gr
 > and [`07_Macrocosmic_Metabolic_Architecture.md`](./07_Macrocosmic_Metabolic_Architecture.md).
 > It does **not** finalize the domain-specific complex archetypes. The downstream R&D
 > drafts now at
-> [`09_Mind_Complex_Archetype_Architecture.md`](./09_Mind_Complex_Archetype_Architecture.md),
-> [`10_Body_Complex_Archetype_Architecture.md`](./10_Body_Complex_Archetype_Architecture.md), and
-> [`11_Spirit_Complex_Archetype_Architecture.md`](./11_Spirit_Complex_Archetype_Architecture.md)
+> [`09a_Mind_Complex_Archetype_Architecture.md`](./09a_Mind_Complex_Archetype_Architecture.md),
+> [`09b_Body_Complex_Archetype_Architecture.md`](./09b_Body_Complex_Archetype_Architecture.md), and
+> [`09c_Spirit_Complex_Archetype_Architecture.md`](./09c_Spirit_Complex_Archetype_Architecture.md)
 > remain pending human verification. The companion bridge
-> [`12_Complexity_Differentiation_and_Evolutionary_Coefficient.md`](./12_Complexity_Differentiation_and_Evolutionary_Coefficient.md)
+> [`09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md`](./09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md)
 > explains why those domains differentiate under increasing complexity and proposes the
-> $E_z$ evolutionary-readiness diagnostic.
+> $[E_z](./09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md)$ evolutionary-readiness diagnostic.
 
 ---
 
@@ -48,9 +48,9 @@ An archetype is not primarily a mythic image, psychological symbol, or card-name
 HoloOS, an archetype is a **universal processing function** inside holonic metabolism.
 Every holon, at every scale and octave, runs the same anatomical pattern:
 
-1. The **lesser cycle** continuously digests local catalyst into experience:
+1. The **[lesser cycle](./06_Microcosmic_Metabolic_Architecture.md)** continuously digests local catalyst into experience:
    **Matrix <-> Potentiator**, with **Catalyst in** and **Experience out**.
-2. The **greater cycle** discontinuously digests frame-change into polarity:
+2. The **[greater cycle](./07_Macrocosmic_Metabolic_Architecture.md)** discontinuously digests frame-change into polarity:
    **Significator <-> Great Way**, with **Transformation in** and **Choice out**.
 3. The **Significator bridges the two cycles**: accumulated lesser-cycle Experience builds
    the Significator; greater-cycle Transformation rewrites the Matrix and Potentiator of
@@ -122,9 +122,9 @@ architecture uses scale-agnostic systems terms:
 
 | Primary term | Source alias | Use in this document |
 |---|---|---|
-| **Interior model** | Mind | The holon's interior state-space: attention, meaning, memory, interpretation, and implicit constraints. |
-| **Operational substrate** | Body | The holon's gross/exterior embodiment: material structure, activity-pattern, regulatory pathways, and resource throughput. |
-| **Emergent channel** | Spirit | The higher-order communication/function that becomes available when interior model and operational substrate are sufficiently coherent. |
+| **[Interior model](./09a_Mind_Complex_Archetype_Architecture.md)** | Mind | The holon's interior state-space: attention, meaning, memory, interpretation, and implicit constraints. |
+| **[Operational substrate](./09b_Body_Complex_Archetype_Architecture.md)** | Body | The holon's gross/exterior embodiment: material structure, activity-pattern, regulatory pathways, and resource throughput. |
+| **[Emergent channel](./09c_Spirit_Complex_Archetype_Architecture.md)** | Spirit | The higher-order communication/function that becomes available when interior model and operational substrate are sufficiently coherent. |
 | **Current-state organizer** | Matrix | The active configuration that preserves identity and converts perturbation into state-update. |
 | **Latent-state generator** | Potentiator | The possibility-space that receives state-update and returns refined future perturbation. |
 | **Input perturbation** | Catalyst | Any unprocessed environmental, relational, energetic, informational, or structural pressure. |
@@ -292,7 +292,7 @@ derived by asking:
 7. **What opens only when interior/substrate domains are balanced?** What emergent channel or
    higher-order property becomes available?
 
-### 4.3 Matrix and $G_z$
+### 4.3 Matrix and $[G_z](./06_Microcosmic_Metabolic_Architecture.md)$
 
 $G_z$ follows from Matrix organization:
 
@@ -443,7 +443,7 @@ substrates.
 
 | Scale | Matrix | Potentiator | Catalyst | Experience | Balance condition |
 |---|---|---|---|---|---|
-| **Atom** | Allowed current-state configuration: nucleus/electron organization, charge distribution, quantum constraints, valence geometry. | Accessible excited, ionized, bonded, or field-coupled states. | Photons, collisions, thermal gradients, electromagnetic fields, neighboring atoms, pressure. | Emission/absorption, stable orbital adjustment, bond formation, ionization, decay pathway, lattice participation. | The atom remains coherent when forces, charges, and allowed states are dynamically resolved; perturbation is absorbed, emitted, bonded, or transformed without destroying identity except at threshold. |
+| **Atom** | Allowed current-state configuration: nucleus/electron organization, charge distribution, quantum constraints, [valence](./11_Significator_Valence_and_Type_Derivation.md) geometry. | Accessible excited, ionized, bonded, or field-coupled states. | Photons, collisions, thermal gradients, electromagnetic fields, neighboring atoms, pressure. | Emission/absorption, stable orbital adjustment, bond formation, ionization, decay pathway, lattice participation. | The atom remains coherent when forces, charges, and allowed states are dynamically resolved; perturbation is absorbed, emitted, bonded, or transformed without destroying identity except at threshold. |
 | **Molecule / reaction network** | Bonding topology, conformational state, charge distribution, solvent relation, reaction constraints. | Accessible conformers, reaction pathways, catalytic capacities, autocatalytic loops, polymerization potential. | Heat, photons, pH, minerals, gradients, neighboring molecules, membranes, solvents, pressure cycles. | New conformation, product formation, catalytic participation, retained reaction bias, network stabilization. | The molecule/network remains coherent when it is stable enough to persist but reactive enough to participate in self-maintaining and self-amplifying pathways. |
 | **Cell** | Membrane-bounded metabolic state: genome, cytoplasm, organelles, ion gradients, protein networks, current phenotype. | Regulatory and developmental possibility: gene expression, repair, differentiation, immune/metabolic flexibility. | Nutrients, toxins, signals, pathogens, temperature, mechanical stress, neighboring cells. | Metabolic adaptation, signaling response, epigenetic change, immune memory, repair, division, apoptosis. | The cell remains coherent when membrane selectivity, metabolic throughput, feedback regulation, and adaptive memory preserve homeostasis while allowing growth. |
 | **Complex organism** | Embodied baseline: nervous, endocrine, immune, musculoskeletal, microbiome, and behavioral set-points. | Healing, learning, developmental, reproductive, and adaptive capacities. | Food, threat, relationship, environment, pathogen, injury, information, social demand. | Conditioning, skill, tissue repair, emotional memory, immune adaptation, behavior change. | The organism remains coherent when body regulation and mind interpretation coordinate without either gross collapse or interior distortion. |
@@ -644,7 +644,7 @@ that converts identity-pattern crisis into directional commitment.
 | **Boundary operator** | Requires enough Agency to preserve boundary distinction and enough Communion to be changed by the operating environment. |
 | **Healthy state** | Stable enough to survive Transformation; plastic enough to be transformed. |
 | **Failure mode** | Hyper-ingestion produces perpetual crisis and identity-pattern churn; hypo-ingestion produces ossified configuration and arrested ascent. |
-| **Metric relevance** | Damages $\eta_S$ and collapses $P_z$ when Transformation cannot become coherent Choice. |
+| **Metric relevance** | Damages $\eta_S$ and collapses $[P_z](./07_Macrocosmic_Metabolic_Architecture.md)$ when Transformation cannot become coherent Choice. |
 
 The Significator is the bridge-archetype. It is built from accumulated lesser-cycle
 Experience, yet it lives in the greater cycle as the identity-pattern that must digest

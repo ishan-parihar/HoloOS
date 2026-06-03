@@ -11,9 +11,9 @@ related_documents:
   - _THEORY/02_Ontology/06_Microcosmic_Metabolic_Architecture.md
   - _THEORY/02_Ontology/07_Macrocosmic_Metabolic_Architecture.md
   - _THEORY/02_Ontology/08_Universal_Archetype_Anatomy.md
-  - _THEORY/02_Ontology/10_Body_Complex_Archetype_Architecture.md
-  - _THEORY/02_Ontology/11_Spirit_Complex_Archetype_Architecture.md
-  - _THEORY/02_Ontology/12_Complexity_Differentiation_and_Evolutionary_Coefficient.md
+  - _THEORY/02_Ontology/09b_Body_Complex_Archetype_Architecture.md
+  - _THEORY/02_Ontology/09c_Spirit_Complex_Archetype_Architecture.md
+  - _THEORY/02_Ontology/09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md
 source_references:
   - /home/ishanp/Documents/Knowledge-Base/0_DOMAINS/1_Source/z.archive/law-of-one/Archetypes/1. Mind
   - /home/ishanp/Documents/Knowledge-Base/0_DOMAINS/1_Source/z.archive/law-of-one/Disciplines_of_Mind.json
@@ -38,7 +38,7 @@ choice-preparation.
 
 In AQAL terms, the Mind complex is the **UL face**. In realm terms, it is the
 time/space-oriented subtle/causal interior. In metabolic terms, it runs a domain-specific
-lesser cycle:
+[lesser cycle](./06_Microcosmic_Metabolic_Architecture.md):
 
 ```
 Interior Matrix -> Interior Experience -> Interior Potentiator -> refined Interior Catalyst
@@ -77,7 +77,7 @@ steady silence
 
 This balance is the foundation for healing because the interior model is the holon's
 microcosmic lens. If the lens is distorted, every Catalyst is misclassified before the
-operational substrate or emergent channel can respond coherently.
+[operational substrate](./09b_Body_Complex_Archetype_Architecture.md) or [emergent channel](./09c_Spirit_Complex_Archetype_Architecture.md) can respond coherently.
 
 ---
 
@@ -140,7 +140,7 @@ Accumulated Experience
 
 The Mind complex is healthy when this loop produces self-knowledge rather than merely
 more thought. A mind can be active, intelligent, and symbolically rich while still having
-low $G_z$ if it cannot digest Catalyst into accepted polarity-completeness.
+low $[G_z](./06_Microcosmic_Metabolic_Architecture.md)$ if it cannot digest Catalyst into accepted polarity-completeness.
 
 ---
 
@@ -210,7 +210,7 @@ fantasy or ideology.
 
 | Scale | Mind-complex expression | Balanced state |
 |---|---|---|
-| **Atom** | Lawful interior ordering constraints: allowed states, valence geometry, possible interactions. | Perturbations are classified into allowed transitions, bonds, emissions, or threshold events. |
+| **Atom** | Lawful interior ordering constraints: allowed states, [valence](./11_Significator_Valence_and_Type_Derivation.md) geometry, possible interactions. | Perturbations are classified into allowed transitions, bonds, emissions, or threshold events. |
 | **Molecule / reaction network** | Conformational possibility-space and reaction constraints. | The network retains pattern while interpreting gradients, catalysts, and neighboring molecules as usable pathways. |
 | **Cell** | Regulatory interpretation: signal processing, gene-expression state-space, internal model of environment. | Signals become adaptive expression rather than noise, autoimmunity, cancerous misreading, or collapse. |
 | **Organism** | Attention, meaning, memory, emotion, self/other model. | Self and other are known as complete; Catalyst becomes learning instead of projection. |

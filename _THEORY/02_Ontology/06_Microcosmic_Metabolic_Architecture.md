@@ -8,12 +8,12 @@ formerly: goldilocks_zone_architecture.md
 related_documents:
   - _THEORY/02_Ontology/07_Macrocosmic_Metabolic_Architecture.md
   - _THEORY/02_Ontology/08_Universal_Archetype_Anatomy.md
-  - _THEORY/02_Ontology/09_Mind_Complex_Archetype_Architecture.md
-  - _THEORY/02_Ontology/10_Body_Complex_Archetype_Architecture.md
-  - _THEORY/02_Ontology/11_Spirit_Complex_Archetype_Architecture.md
-  - _THEORY/02_Ontology/12_Complexity_Differentiation_and_Evolutionary_Coefficient.md
-  - _THEORY/02_Ontology/13_Holonic_Typology_Derivator.md
-  - _THEORY/02_Ontology/14_Significator_Valence_and_Type_Derivation.md
+  - _THEORY/02_Ontology/09a_Mind_Complex_Archetype_Architecture.md
+  - _THEORY/02_Ontology/09b_Body_Complex_Archetype_Architecture.md
+  - _THEORY/02_Ontology/09c_Spirit_Complex_Archetype_Architecture.md
+  - _THEORY/02_Ontology/09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md
+  - _THEORY/02_Ontology/10_Holonic_Typology_Derivator.md
+  - _THEORY/02_Ontology/11_Significator_Valence_and_Type_Derivation.md
   - _THEORY/07_Archetypal_Mind/The Architecture of Consciousness — Mapping the Dynamics of the Emergent and Submergent Shadows.md
 subtitle: "The Lesser Cycle — Matrix·Potentiator·Catalyst·Experience, the Four Drives, the Four Digestive Shadows, and the Goldilocks Metric Gz"
 ---
@@ -37,15 +37,15 @@ holon.
 
 > **Cosmological scope.** Every claim here is holonically universal — it holds for atoms,
 > cells, organisms, civilizations, and galaxies alike. The current articulation is grounded
-> primarily through interior-model source material. The universal archetype anatomy is drafted in
+> primarily through interior-model source material. The universal [archetype anatomy](./08_Universal_Archetype_Anatomy.md) is drafted in
 > [`08_Universal_Archetype_Anatomy.md`](./08_Universal_Archetype_Anatomy.md); the
-> domain-specific Mind, Body, and Spirit complex expansions in
-> [`09_Mind_Complex_Archetype_Architecture.md`](./09_Mind_Complex_Archetype_Architecture.md),
-> [`10_Body_Complex_Archetype_Architecture.md`](./10_Body_Complex_Archetype_Architecture.md), and
-> [`11_Spirit_Complex_Archetype_Architecture.md`](./11_Spirit_Complex_Archetype_Architecture.md)
+> domain-specific Mind, Body, and [Spirit complex](./09c_Spirit_Complex_Archetype_Architecture.md) expansions in
+> [`09a_Mind_Complex_Archetype_Architecture.md`](./09a_Mind_Complex_Archetype_Architecture.md),
+> [`09b_Body_Complex_Archetype_Architecture.md`](./09b_Body_Complex_Archetype_Architecture.md), and
+> [`09c_Spirit_Complex_Archetype_Architecture.md`](./09c_Spirit_Complex_Archetype_Architecture.md)
 > remain R&D pending verification. The proposed bridge from Goldilocks throughput to
 > stable evolutionary complexity is drafted in
-> [`12_Complexity_Differentiation_and_Evolutionary_Coefficient.md`](./12_Complexity_Differentiation_and_Evolutionary_Coefficient.md).
+> [`09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md`](./09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md).
 
 ---
 
@@ -87,7 +87,7 @@ scale:
 ## 2. Reservoirs and Currencies
 
 The four components partition into **two reservoirs (domains)** and **two currencies
-(flows)** — the structure the greater cycle later mirrors exactly:
+(flows)** — the structure the [greater cycle](./07_Macrocosmic_Metabolic_Architecture.md) later mirrors exactly:
 
 | Role | Component | Nature |
 |---|---|---|
@@ -247,11 +247,11 @@ This is the ambient condition for stable, permanent scale-up transitions.
 This does **not** mean $G_z$ alone guarantees evolution. High $G_z$ can become efficient
 homeostasis if the Significator lacks directional commitment, metabolizable novelty,
 domain differentiation-integration, or rewrite capacity. The proposed stable
-evolutionary coefficient $E_z$ in
-[`12_Complexity_Differentiation_and_Evolutionary_Coefficient.md`](./12_Complexity_Differentiation_and_Evolutionary_Coefficient.md)
+[evolutionary coefficient](./09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md) $[E_z](./09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md)$ in
+[`09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md`](./09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md)
 formalizes that distinction.
 
-> **$G_z$ (throughput balance) vs. $P_z$ (polarization).** Lesser-cycle health rewards
+> **$G_z$ (throughput balance) vs. $[P_z](./07_Macrocosmic_Metabolic_Architecture.md)$ (polarization).** Lesser-cycle health rewards
 > **balanced throughput**. The greater cycle's health metric $P_z$ inverts the target to
 > reward **polarization** (commitment); a holon can be Goldilocks-balanced yet
 > depolarized (the sinkhole of indifference). See the macrocosmic companion §5 and the
@@ -278,8 +278,8 @@ This is the holographic principle applied one level inward: the lesser cycle is
 own function" — e.g. the Matrix's interior lesser cycle digests the catalyst it is tasked
 to consolidate into the structure it deposits. This recursion is what makes the architecture
 a true invariant rather than a single-level model, and it is the foundation on which the
-typology derivator reads a holon's valence (see
-[`14_Significator_Valence_and_Type_Derivation.md`](./14_Significator_Valence_and_Type_Derivation.md)).
+[typology derivator](./10_Holonic_Typology_Derivator.md) reads a holon's [valence](./11_Significator_Valence_and_Type_Derivation.md) (see
+[`11_Significator_Valence_and_Type_Derivation.md`](./11_Significator_Valence_and_Type_Derivation.md)).
 
 ---
 
@@ -290,9 +290,9 @@ component-specific split is finalized (see
 [`08_Universal_Archetype_Anatomy.md`](./08_Universal_Archetype_Anatomy.md)). The downstream
 hypothesis that mind, body, and spirit complexes each run this topology on distinct
 substrates remains an R&D draft in
-[`09_Mind_Complex_Archetype_Architecture.md`](./09_Mind_Complex_Archetype_Architecture.md),
-[`10_Body_Complex_Archetype_Architecture.md`](./10_Body_Complex_Archetype_Architecture.md), and
-[`11_Spirit_Complex_Archetype_Architecture.md`](./11_Spirit_Complex_Archetype_Architecture.md).
+[`09a_Mind_Complex_Archetype_Architecture.md`](./09a_Mind_Complex_Archetype_Architecture.md),
+[`09b_Body_Complex_Archetype_Architecture.md`](./09b_Body_Complex_Archetype_Architecture.md), and
+[`09c_Spirit_Complex_Archetype_Architecture.md`](./09c_Spirit_Complex_Archetype_Architecture.md).
 
 These parallel lesser cycles are the **continuous engine**; their accumulated Experience
 builds the **Significator**, pressurizing the greater cycle's discontinuous, ratcheting
