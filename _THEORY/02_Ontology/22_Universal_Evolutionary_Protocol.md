@@ -497,11 +497,7 @@ For the purpose of the Universal Evolutionary Protocol, metabolic integrity deco
 
 ### 13.2 Developmental Pathologies: The 8-Step Mappings
 
-At each step of the evolutionary protocol, metabolic inefficiencies manifest as distinct dark or golden addictions (hyper-ingestion) and allergies (hypo-ingestion).
-
 #### The Hyper-Ingestion Loop (Addictions) Across the 8 Steps
-At each step, Loop A (Matrix) or Loop B (Potentiator) hyper-ingestion blocks development:
-
 | Step | Ray | Dark-Addiction (Loop A Hyper-ingestion) | Golden-Addiction (Loop B Hyper-ingestion) |
 |------|-----|-----------------------------------------|------------------------------------------|
 | 1 | Red | Excess survival Catalyst un-metabolized; clings to bare existence | Premature transcendence of survival needs; bypasses embodiment |
@@ -514,8 +510,6 @@ At each step, Loop A (Matrix) or Loop B (Potentiator) hyper-ingestion blocks dev
 | 8 | Return | Excess return Catalyst un-metabolized; attachment to form | Cannot release into next octave; stays in the return |
 
 #### The Hypo-Ingestion Path (Allergies) Across the 8 Steps
-At each step, Loop A (Matrix) or Loop B (Potentiator) hypo-ingestion starves development:
-
 | Step | Ray | Dark-Allergy (Loop A Hypo-ingestion) | Golden-Allergy (Loop B Hypo-ingestion) |
 |------|-----|---------------------------------------|----------------------------------------|
 | 1 | Red | Rejects survival Catalyst; cannot establish foundation | Blocks foundational Experience from reaching Potentiator; unstable |
@@ -529,8 +523,8 @@ At each step, Loop A (Matrix) or Loop B (Potentiator) hypo-ingestion starves dev
 
 ### 13.3 Metabolic Restoration & Transformation Vectors
 To restore balanced metabolic flow, two transformation vectors are employed:
-- **Heal/Evolve (Bottom-Up):** Agape (opens boundary downward to drain excess accumulated Catalyst) + Agency (contracts boundary to process held material) to clear Loop A hyper-ingestion.
-- **Evolve/Heal (Top-Down):** Eros (opens boundary upward to transmit Experience) + Communion (expands boundary to join with emergent patterns) to clear Loop B hypo-ingestion.
+- **Heal/Evolve (Bottom-Up):** Agape (opens boundary downward to drain excess accumulated Catalyst from the Matrix) + Agency (contracts boundary to process held material) to clear Loop A hyper-ingestion.
+- **Evolve/Heal (Top-Down):** Eros (opens boundary upward to transmit Experience to the Potentiator) + Communion (expands boundary to join with emergent patterns) to clear Loop B hypo-ingestion.
 
 When the horizontal and vertical boundary operators are aligned, the holon maintains the dynamic Goldilocks throughput equilibrium ($G_z > 70$), which is the ambient engine condition for stable stage transitions and permanent S-code scale-ups.
 

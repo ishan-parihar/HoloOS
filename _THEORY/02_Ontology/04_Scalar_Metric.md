@@ -97,15 +97,15 @@ The ratio of individual (actualized) to collective (potentiated) follows a fixed
 
 | Ray | Individual | Collective | Interpretation |
 |-----|-----------|------------|----------------|
-| Red | 0% | 100% | All potential, zero actualization |
-| Orange | 8% | 92% | Nascent individualization |
-| Yellow | 20% | 80% | Emergent self-identity |
-| Green | 40% | 60% | Balancing individual-collective |
-| Blue | 65% | 35% | Individual predominance |
-| Indigo | 85% | 15% | Near-complete individualization |
+| Red | ~0% | ~100% | All potential, zero actualization |
+| Orange | 15% | 85% | Nascent individualization |
+| Yellow | 40% | 60% | Emergent self-identity |
+| Green | 60% | 40% | Balancing individual-collective |
+| Blue | 80% | 20% | Individual predominance |
+| Indigo | 92% | 8% | Near-complete individualization |
 | Violet | 100% | 0% | Full actualization, gateway |
 
-**Convergence curve:** The II distribution follows an S-curve from pure collective (Red, 0%) to pure individual (Violet, 100%). The midpoint (Green, 40%/60%) is the inflection point where the balance tips.
+**Convergence curve:** The II distribution follows an S-curve from pure collective (Red, ~0%) to pure individual (Violet, 100%). The midpoint (between Yellow and Green) is the inflection point where the balance tips.
 
 ### 2.4 Density Mapping
 
