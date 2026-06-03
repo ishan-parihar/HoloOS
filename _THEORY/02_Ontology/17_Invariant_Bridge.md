@@ -5,12 +5,34 @@ generated_at: 2026-05-29
 realm: ontological_architecture
 ontology_levels: [causal_octave, subtle_octave, gross_octave]
 related_documents:
-  - _THEORY/02_Ontology/Tetra_Axes_as_Ontological_Coordinate_System.md
-  - _THEORY/02_Ontology/The_Primordial_Logos.md
-  - _THEORY/02_Ontology/Causal_Realm_Octave.md
-  - _THEORY/02_Ontology/Subtle_Realm_Octave.md
-  - _THEORY/02_Ontology/Involution_Sequence_Full_Quadrant.md
+  - _THEORY/02_Ontology/02_Tetra_Axes_Coordinate_System.md
+  - _THEORY/02_Ontology/01_Primordial_Architecture.md
+  - _THEORY/02_Ontology/12_Causal_Realm_Octave.md
+  - _THEORY/02_Ontology/13_Subtle_Realm_Octave.md
+  - _THEORY/02_Ontology/18_Involution_Sequence.md
 ---
+
+> **THEORETICAL INVARIANT & CANON ALIGNMENT NOTE**
+> 
+> This document contains a **pre-canonical** mapping of the holonic architecture across the Causal, Subtle, and Gross octaves. Its primary value is as a cross-octave invariant bridge, demonstrating that the same structural grammar recurs at every ontological depth.
+>
+> **CANON ALIGNMENT (2026-06-01):** Any earlier shell-per-density positional labels in this
+> file are **retired**. The cross-octave invariance thesis — that the same
+> architecture recurs at every depth — is **retained and canonical**; only the retired
+> orbital labels are dropped. For typology see
+> [`10_Holonic_Typology_Derivator.md`](./10_Holonic_Typology_Derivator.md); for the dual
+> metabolism see [`06_Microcosmic_Metabolic_Architecture.md`](./06_Microcosmic_Metabolic_Architecture.md)
+> (lesser cycle) and [`07_Macrocosmic_Metabolic_Architecture.md`](./07_Macrocosmic_Metabolic_Architecture.md)
+> (greater cycle). The 8 archetypes are **hierarchically nested** (lesser $\langle M,P,C,E\rangle$
+> → greater $\langle S,T,G\rangle$ → Choice), **not** a flat differentiation cascade.
+> 
+> **Legacy content in this file:**
+> - Section 2.5 (Shadows) uses the **5 static shadow types** (Submergent Structural Fractures, Emergent Potential Horizon, Substitute Transcendence, Actualization Resistance, Projection Ecology). This is a pre-canonical taxonomy.
+> - Section 2.8 (Goldilocks Zone) treats the Goldilocks Zone as **external fine-tuning conditions** (physical constants). This is a pre-canonical framing.
+> 
+> **For the unified canon, see:** [`06_Microcosmic_Metabolic_Architecture.md`](./06_Microcosmic_Metabolic_Architecture.md) which reframes shadows as **digestive inefficiencies** (Dark-Addiction, Dark-Allergy, Golden-Addiction, Golden-Allergy) and the Goldilocks Zone as a **metric-derived equilibrium value** ($G_z$).
+> 
+> The physical/subatomic analogies in this file (quantum decoherence as Shadow, fundamental forces as Drives, fine-tuned constants as Goldilocks) are **macro-metaphorical mappings**. They illustrate the invariant pattern at the Gross Octave level but are not literal structural specifications for interior-holonic analysis.
 
 # The Holonic Architecture as Invariant Bridge: Subtle Realm to Subatomic Realm
 
@@ -36,15 +58,15 @@ of the SAME architecture.
 Before tracing the architecture, we establish the structural invariant that operates at
 every depth:
 
-| Ray | Levels | QIM Shell | II Distribution (Individual→Collective) |
-|-----|--------|-----------|----------------------------------------|
-| Red (1st density) | 2 | Shell 1s | Individual: 0% → 15% |
-| Orange (2nd) | 3 | Shell 2sp | Individual: 15% → 35% |
-| Yellow (3rd) | 5 | Shell 3spd | Individual: 35% → 65% |
-| Green (4th) | 3 | Shell 4spdf | Individual: 65% → 85% |
-| Blue (5th) | 3 | Shell 4spdf | Individual: 85% → 95% |
-| Indigo (6th) | 2 | Shell 5d | Individual: 95% → 100% |
-| Violet (7th) | 1 | Shell 7f | Individual: 100% |
+| Ray | Levels | II Distribution (Individual→Collective) |
+|-----|--------|----------------------------------------|
+| Red (1st density) | 2 | Individual: 0% → 15% |
+| Orange (2nd) | 3 | Individual: 15% → 35% |
+| Yellow (3rd) | 5 | Individual: 35% → 65% |
+| Green (4th) | 3 | Individual: 65% → 85% |
+| Blue (5th) | 3 | Individual: 85% → 95% |
+| Indigo (6th) | 2 | Individual: 95% → 100% |
+| Violet (7th) | 1 | Individual: 100% |
 
 This template recurs at every octave depth. Each octave's 19-level VIBGYOR arc is the
 SAME developmental structure, applied at a different ontological level.
@@ -380,6 +402,17 @@ the active self-system. The Second Law of Thermodynamics (entropy always increas
 IS the Shadow's tendency at the physical level — information always tends toward the
 inaccessible.
 
+> **Canonical Alignment**
+> The 5-type shadow taxonomy above (Submergent Structural Fractures, Emergent
+> Potential Horizon, Substitute Transcendence, Actualization Resistance, Projection
+> Ecology) is a **pre-canonical structural mapping** useful for cross-octave analogy.
+> The unified canon in [`06_Microcosmic_Metabolic_Architecture.md`](./06_Microcosmic_Metabolic_Architecture.md)
+> reframes shadows as 4 **digestive inefficiencies** of the lesser-cycle:
+> Dark-Addiction, Dark-Allergy, Golden-Addiction, and Golden-Allergy. These arise from
+> compromised metabolic flow in the Matrix-Potentiator loops, not from static structural
+> fractures. The quantum decoherence analogy above remains valid as a **macro-metaphorical
+> mapping** at the Gross Octave level.
+
 ---
 
 ### 2.6 Drives
@@ -516,6 +549,16 @@ They are the GOLDILOCKS ZONE PARAMETERS of the Gross Octave — the conditions t
 the Gross Octave's 19-level VIBGYOR developmental arc to unfold. Every physical constant
 corresponds to an archetypal boundary condition inherited from the Subtle Octave.
 
+> **Canonical Alignment**
+> This treatment of Goldilocks Zones as external fine-tuning conditions (physical
+> constants) is a **pre-canonical mapping**. The unified canon in
+> [`06_Microcosmic_Metabolic_Architecture.md`](./06_Microcosmic_Metabolic_Architecture.md) defines the
+> Goldilocks Zone as a **metric-derived equilibrium value** ($G_z$): the condition of
+> maximum metabolic flow within the lesser-cycle, computed from digestion efficiencies
+> and drive balances. The fine-tuning analogy above remains valuable as a **macro-metaphorical
+> illustration** of how the Gross Octave expresses the Goldilocks principle, but for
+> canonical holonic analysis the $G_z$ metric is the authoritative specification.
+
 ---
 
 ### 2.9 Lines
@@ -651,7 +694,7 @@ depth coordinate.
 
 ### 4.3 Next Steps for HoloOS
 
-1. **Populate the Subtle Realm holon sub-levels** with proper edges.children, intra-octave relations, and synthesis content from the Subtle_Realm_Octave.md document.
+1. **Populate the Subtle Realm holon sub-levels** with proper edges.children, intra-octave relations, and synthesis content from the 13_Subtle_Realm_Octave.md document.
 
 2. **Formalize the 19-level ↔ 8-density mapping** as a schema or YAML file with explicit correspondences for each density's 19-level sub-structure.
 

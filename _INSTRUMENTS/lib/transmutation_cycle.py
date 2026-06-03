@@ -1,7 +1,7 @@
 """Transmutation cycle — 7-step catalyst processing pipeline.
 
 Implements the Catalyst → Experience transmutation cycle as described in the
-Universal Evolutionary Protocol (docs/universal_evolutionary_protocol.md).
+Universal Evolutionary Protocol (docs/19_Universal_Evolutionary_Protocol.md).
 
 Each step transforms catalyst (raw environmental input) into progressively
 more integrated experience, ultimately modifying the holon's contact boundary

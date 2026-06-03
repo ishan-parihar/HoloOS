@@ -10,7 +10,7 @@
 
 ### The Problem
 
-The existing `tetra_axes_holonic_hierarchy.md` (and its source of truth `tetra_axes_levels.yaml`) correctly maps **19 levels × 4 quadrants** via the VIBGYOR ray distribution across all 7 densities:
+The existing `03_Tetra_Axes_Hierarchy.md` (and its source of truth `tetra_axes_levels.yaml`) correctly maps **19 levels × 4 quadrants** via the VIBGYOR ray distribution across all 7 densities:
 
 | Ray | Levels | Density | Current Content |
 |-----|--------|---------|----------------|
@@ -56,7 +56,7 @@ The gross octave is the **manifest universe octave** — the complete arc of ext
 
 The 19-level VIBGYOR template, consistent across all octaves:
 
-| Ray | Levels | Count | QIM Shells | II Individual | II Collective | Density |
+| Ray | Levels | Count | | II Individual | II Collective | Density |
 |-----|--------|-------|------------|:------------:|:------------:|:-------:|
 | Red | 1-2 | 2 | 1s | 0-2% | 100-98% | 1st |
 | Orange | 3-5 | 3 | 2s, 2p | 8-20% | 92-80% | 2nd |
@@ -414,7 +414,7 @@ Gross Octave (tetra_axes)
 
 ### Cross-Octave Invariance
 
-The invariant template (VIBGYOR, QIM shells, II distribution) applies at EVERY level of this hierarchy:
+The invariant template (VIBGYOR, II distribution) applies at EVERY level of this hierarchy:
 
 1. **Gross Octave**: 1 level-set → 19 level-positions × 4 quadrants
 2. **Each Density Sub-Octave**: 1 level-set → 19 level-positions × 4 quadrants (8 such sets = D1-D7)
@@ -431,7 +431,7 @@ S(octave_depth, density_band, sub_octave_level) = (Template(level), Substrate(oc
 ## Part IV: Next Steps
 
 1. **Update tetra_axes_levels.yaml v5.0**: Replace Green→Violet content with corrected 4th-7th density descriptions (as specified in Part I)
-2. **Update tetra_axes_holonic_hierarchy.md**: Replace sections for Green, Blue, Indigo, Violet rays with corrected content
+2. **Update 03_Tetra_Axes_Hierarchy.md**: Replace sections for Green, Blue, Indigo, Violet rays with corrected content
 3. **Create D3 Sub-Octave document**: Formalize the re-homed existing content as `./d3_sub_octave.md`
 4. **Create remaining sub-octave stubs**: D1, D2, D4, D5, D6, D7 (outline structure, content to be filled)
 5. **Validate consistency**: Ensure `octave_density_map.yaml` and `scalar_fractal.yaml` align with corrected architecture

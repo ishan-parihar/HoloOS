@@ -29,11 +29,11 @@ Before D1 proper begins, there is the **involutionary descent** — Intelligent 
 
 ### Relation to the Scalar Metric
 
-Each stage of the D1 sub-octave has the **19-level VIBGYOR fractal depth** described in `../02_Ontology/scalar_metric.md`. The material below describes the **macro-content** Σ(D1, 1–8) at each of the 8 stages. For the full invariant template T(λ), refer to `../02_Ontology/scalar_metric.md §2`.
+Each stage of the D1 sub-octave has the **19-level VIBGYOR fractal depth** described in `../02_Ontology/04_Scalar_Metric.md`. The material below describes the **macro-content** Σ(D1, 1–8) at each of the 8 stages. For the full invariant template T(λ), refer to `../02_Ontology/04_Scalar_Metric.md §2`.
 
 ### The ⟨M,P,C,E,S,T,G,Ch⟩ Architecture in D1
 
-The 8-element architecture tuple ⟨M,P,C,E,S,T,G,Ch⟩ from `../02_Ontology/QIM_Architecture_Coupling_Matrix.md` describes the invariant differentiation cascade that every holon undergoes. In the D1 gross substrate, these elements instantiate as:
+The 8-element architecture tuple ⟨M,P,C,E,S,T,G,Ch⟩ from `../02_Ontology/01_Primordial_Architecture.md` describes the nested architecture (lesser cycle M,P,C,E → greater cycle S,T,G → Choice) that every holon instantiates. In the D1 gross substrate, these elements instantiate as:
 
 | Element | D1 Instantiation | QIM Coupling Context |
 |---------|-----------------|---------------------|
@@ -248,8 +248,8 @@ Stage 8: Gate   — D1→D2 Transition (Threshold of Life)
 - **II:** 10% Individual / 90% Collective
 - **Flow:** 85% Autonomous
 - **Significance:** This is the **octave gate**. Stage 8 of D1 IS Stage 1 of D2 — the threshold crossed is the transition from non-living to living matter. The membrane that separates inside from outside is the first genuine boundary between individual and environment.
-- **Architecture Elements ⟨M,P,C,E,S,T,G,Ch⟩**: ⟨M,P,C,E,S,T,G,Ch⟩ — G begins to reveal itself as the arc completing; all 7 channel elements active with meta-axial Ch as the gate operator. The 7+1 architecture fully crystallizes at this threshold.
-- **Coupling Topology**: **2p→3s (Gate transition)** — the coupling topology shifts from the D1 subshell (2p) to the D2 subshell (3s). This is a shell transition: M reconfigures from "quantum vacuum" to "cellular interiority." The 7 active elements + Ch as gate-keeper form the **7+1 architecture** — Ch as the Fool's zero, the choice to pass through the gate or remain.
+- **Architecture Elements ⟨M,P,C,E,S,T,G,Ch⟩**: ⟨M,P,C,E,S,T,G,Ch⟩ — G begins to reveal itself as the arc completing; all 7 channel elements active with meta-axial Ch as the gate operator. The nested lesser/greater-cycle architecture fully crystallizes at this threshold.
+- **Coupling Topology**: **2p→3s (Gate transition)** — the coupling topology shifts from the D1 subshell (2p) to the D2 subshell (3s). This is a shell transition: M reconfigures from "quantum vacuum" to "cellular interiority." The 7 active elements + Ch as gate-keeper form the **nested lesser/greater-cycle architecture** — Ch as the Fool's zero, the choice to pass through the gate or remain.
 - **Shadow Profile**: **THE LIFE THRESHOLD SHADOW** — the gap between non-living and living. Dark-addiction: equilibrium — the thermodynamics of non-living systems resisting the far-from-equilibrium state of life. Dark-allergy: the lipid bilayer's fragility — membranes are delicate; "repulsion from incarnation." Golden-addiction: vitalism — the false belief that "life force" solves emergence without mechanism. Golden-allergy: the RNA-first/metabolism-first divide — each camp's resistance to the other's partial truth.
 - **Contact Boundary**: **DISTINCT BOUNDARY FORMATION** — the phospholipid membrane creates the first genuine inside/outside distinction. This is the birth of the individual in the biological sense. The boundary is selective (semi-permeable) — the most advanced contact boundary state in D1.
 - **Drive Pathology**: Agency = "I am a self-maintaining system"; pathology is the inert non-living molecule that refuses the leap — the last pre-biotic compound before life. Communion = "I participate in the environment"; pathology is lysis — dissolving the boundary back into the environment. Eros = "I reach toward the living state"; pathology is the protocell that forms but cannot maintain itself (no energy harvesting). Agape = "I hold my boundary"; pathology is the rigid boundary that prevents metabolism (the dead cell — a boundary with no interior activity).
@@ -286,7 +286,7 @@ This fractal depth applies identically to every stage of every sub-octave in eve
 
 ## Derived Dynamics: Drives, Lines, and Shadows
 
-The architecture elements ⟨M,P,C,E,S,T,G,Ch⟩ are the **primary structure**. The following are **derived dynamics** — emergent from specific coupling patterns among the eight elements (per `../02_Ontology/QIM_Architecture_Coupling_Matrix.md` §7):
+The architecture elements ⟨M,P,C,E,S,T,G,Ch⟩ are the **primary structure**. The following are **derived dynamics** — emergent from specific coupling patterns among the eight elements (per `../02_Ontology/01_Primordial_Architecture.md` §7):
 
 | Derived Dynamic | Origin | D1 Manifestation |
 |----------------|--------|-----------------|
@@ -297,7 +297,7 @@ The architecture elements ⟨M,P,C,E,S,T,G,Ch⟩ are the **primary structure**. 
 | **The Line** | S-Ch-T (the identity-that-chooses-transformation) | The trajectory of a specific atom through cosmic history; a molecule's career through chemical evolution |
 | **The Shadow** | M's blocked coupling to E, S, or Ch | The unmanifest; the elements that could-not-form; the bonds not made; the pre-life threshold not crossed |
 
-The **disintegrative loop** (from `../02_Ontology/universal_evolutionary_protocol.md` §4) activates when any derived dynamic pathologizes:
+The **disintegrative loop** (from `../02_Ontology/18_Universal_Evolutionary_Protocol.md` §4) activates when any derived dynamic pathologizes:
 
 ```
 Drive Pathology → Boundary Distortion → Catalyst Skewed → Experience Skewed
@@ -312,15 +312,15 @@ The **Goldilocks zone** for D1 is the narrow band where all four drives are in s
 
 | Reference | Relationship |
 |---|---|
-| `../02_Ontology/scalar_metric.md` | Defines the invariant template T(λ) and the scalar function S(Ω,δ,λ) |
-| `../02_Ontology/tetra_axes_holonic_hierarchy.md` | 19-level × 4-quadrant positional architecture — D1 maps to L01–L02 (Red-Ray) |
-| `../02_Ontology/gross_realm_octave.md` | The gross octave's macro-expression of D1 (the overall 1st-density pattern in the manifest universe) |
-| `../02_Ontology/QIM_Architecture_Coupling_Matrix.md` | The 8-element tuple ⟨M,P,C,E,S,T,G,Ch⟩, QIM subshell coupling topologies, drives as derived dynamics, 7+1 architecture |
-| `../02_Ontology/universal_evolutionary_protocol.md` | The 4 drives (Agency, Communion, Eros, Agape), 4×4 shadow matrix, contact boundary distortions, disintegrative loop, Goldilocks zone |
-| `../02_Ontology/Holonic_Architecture_as_Invariant_Bridge.md` | Cross-octave mapping showing holonic architecture is INVARIANT across Causal→Subtle→Gross depths |
+| `../02_Ontology/04_Scalar_Metric.md` | Defines the invariant template T(λ) and the scalar function S(Ω,δ,λ) |
+| `../02_Ontology/03_Tetra_Axes_Hierarchy.md` | 19-level × 4-quadrant positional architecture — D1 maps to L01–L02 (Red-Ray) |
+| `../02_Ontology/13_Gross_Realm_Octave.md` | The gross octave's macro-expression of D1 (the overall 1st-density pattern in the manifest universe) |
+| `../02_Ontology/01_Primordial_Architecture.md` | The 8-element tuple ⟨M,P,C,E,S,T,G,Ch⟩, drives as derived dynamics |
+| `../02_Ontology/18_Universal_Evolutionary_Protocol.md` | The 4 drives (Agency, Communion, Eros, Agape), 4×4 shadow matrix, contact boundary distortions, disintegrative loop, Goldilocks zone |
+| `../02_Ontology/16_Invariant_Bridge.md` | Cross-octave mapping showing holonic architecture is INVARIANT across Causal→Subtle→Gross depths |
 | `d2_sub_octave.md` | The next sub-octave — D2: Bio-Organic Emergence |
 | `d3_sub_octave.md` | D3: Self-Conscious Civilization |
-| `../02_Ontology/intelligent_infinity_distribution_hypothesis.md` | II curves — UL/UR monotonic, LL/LR bell curve — that govern the individual-collective balance at every stage |
+| `../02_Ontology/05_Intelligent_Infinity_Distribution.md` | II curves — UL/UR monotonic, LL/LR bell curve — that govern the individual-collective balance at every stage |
 
 ---
 

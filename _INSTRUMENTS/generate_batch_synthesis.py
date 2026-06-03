@@ -487,7 +487,7 @@ def generate_shadow_analysis(holon_id: str, name: str, meta: dict) -> str:
         lines.append(f"- **Cultivate Emergence** — create conditions for {len(horizon)} golden shadow capacities")
     if substitute:
         lines.append("- **Unmask Substitutes** — deconstruct substitute transcendence patterns")
-    lines.append("- **Balance Strengthen Heal Evolve** — apply the 4-fold healing protocol from universal_evolutionary_protocol.md")
+    lines.append("- **Balance Strengthen Heal Evolve** — apply the 4-fold healing protocol from 19_Universal_Evolutionary_Protocol.md")
     return "\n".join(lines)
 
 

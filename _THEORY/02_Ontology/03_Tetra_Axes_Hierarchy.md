@@ -2,7 +2,17 @@
 ## Complete 19-Level × 4-Axis Scale Architecture
 
 **Date:** 2026-05-28
-**Status:** Corrected — typology separated into `universal_typology_hypothesis.md` (intra-scalar only)
+**Status:** Corrected — typology separated into `10_Holonic_Typology_Derivator.md` (intra-scalar only)
+
+> **CANONICAL ROLE (2026-06-01): the REFERENCE-ENUMERATION doc of the coordinate-system
+> cluster.** This document is the canonical full table (19 levels × 4 axes, per-level
+> content and drives). For the coordinate-system *principle* (dual-use, epistemological
+> dimensions, pre-01 extension) see its companion
+> [`02_Tetra_Axes_Coordinate_System.md`](./02_Tetra_Axes_Coordinate_System.md).
+> Typology (WHAT kind of holon) is now derived metabolically in
+> [`10_Holonic_Typology_Derivator.md`](./10_Holonic_Typology_Derivator.md) 
+> the earlier numerology-based typology it replaced is retired (see epistemology provenance). Quantitative scaling curves:
+> [`05_Intelligent_Infinity_Distribution.md`](./05_Intelligent_Infinity_Distribution.md).
 
 ---
 
@@ -19,7 +29,7 @@ Each axis represents an independent dimension:
 Each ray has the SAME number of elements on all 4 axes:
 - Red = 2, Orange = 3, Yellow = 5, Green = 3, Blue = 3, Indigo = 2, Violet = 1
 
-**Note:** This document describes the **positional architecture** — WHERE a holon sits in the 4-axis hierarchy. The **typological architecture** — WHAT kind of holon it is (its drive configuration / valence) — is a separate, orthogonal dimension. See `./universal_typology_hypothesis.md`.
+**Note:** This document describes the **positional architecture** — WHERE a holon sits in the 4-axis hierarchy. The **typological architecture** — WHAT kind of holon it is (its drive configuration / valence) — is a separate, orthogonal dimension. See `./10_Holonic_Typology_Derivator.md`.
 
 ---
 
@@ -467,7 +477,7 @@ Each level describes how the 4 drives (Agency, Communion, Eros, Agape) operate a
 
 The quantitative dimensions of Interior, Exterior, Individual, and Collective scaling (including individual quadrant bell curves and flow coefficients) are decoupled from this positional document to prevent redundancy and metrics desynchronization. 
 
-For the complete, mathematical scaling metrics and curves across the 19 levels, please refer to the sole source of truth in `./intelligent_infinity_distribution_hypothesis.md`.
+For the complete, mathematical scaling metrics and curves across the 19 levels, please refer to the sole source of truth in `./05_Intelligent_Infinity_Distribution.md`.
 
 ---
 
@@ -478,7 +488,7 @@ The 4 axes (UL, UR, LL, LR) are ORTHOGONAL to each other and to the developmenta
 - **Scale** = WHERE the holon is in the organizational hierarchy (S01-S11)
 - **Sub-scale** = WHICH quadrant dimension (UL, UR, LL, LR × 19 levels each)
 - **Developmental Stage** = WHERE the holon is in its evolutionary trajectory (Red → Violet)
-- **Typology** = WHAT drive-configuration the holon has within its scale (intra-scalar; see `./universal_typology_hypothesis.md`)
+- **Typology** = WHAT drive-configuration the holon has within its scale (intra-scalar; see `./10_Holonic_Typology_Derivator.md`)
 
 ---
 
@@ -486,4 +496,4 @@ The 4 axes (UL, UR, LL, LR) are ORTHOGONAL to each other and to the developmenta
 
 19 (UL) × 19 (UR) × 19 (LL) × 19 (LR) = **130,321 scale codes**
 
-Each scale code identifies a holon's POSITION in the 4-axis hierarchy. The holon's TYPE (what kind of holon it is within its scale) is determined by its intra-scalar drive-configuration — see `./universal_typology_hypothesis.md`.
+Each scale code identifies a holon's POSITION in the 4-axis hierarchy. The holon's TYPE (what kind of holon it is within its scale) is determined by its intra-scalar drive-configuration — see `./10_Holonic_Typology_Derivator.md`.

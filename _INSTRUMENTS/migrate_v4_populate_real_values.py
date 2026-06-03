@@ -21,7 +21,7 @@ import yaml
 
 
 # ─── Polarity mapping: holon_type → STO/STS/undetermined ─────────────
-# From universal_typology_hypothesis.md:
+# From 10_Holonic_Typology_Derivator.md:
 #   STO  = Service to Others (Agape/Communion dominant)
 #   STS  = Service to Self (Agency/Eros dominant)
 #   undetermined = mixed orientation or unknown
@@ -97,7 +97,7 @@ def count_children(meta: dict) -> int:
 def compute_valence(boundary_depth_n: int, filled_slots: int = 0) -> int:
     """Compute valence = 2n² - filled_slots.
 
-    From universal_typology_hypothesis.md:
+    From 10_Holonic_Typology_Derivator.md:
       Valence = 2n² - Filled Relational Slots
     where filled_slots is the count of existing active_bonds.
     """

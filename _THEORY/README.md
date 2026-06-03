@@ -6,21 +6,31 @@ The canonical home for all theoretical frameworks, developmental models, and met
 
 This is a **synthetic waterfall**: epistemology enables ontology, ontology grounds derivative applications, and derivative applications continuously feed back into R&D. No stage is downstream-only — each layer constrains and informs the others cyclically.
 
+> **Where to start:** read [`02_Ontology/00_Complete_Holonic_Architecture.md`](./02_Ontology/00_Complete_Holonic_Architecture.md) first — it is the master map. The `02_Ontology/` files are **numbered (00→19) in study order**, with `09a`–`09d` as the domain-specific complex and evolutionary-coefficient draft sub-sequence, and `01_Epistemology/` files are numbered (0→4 + provenance). Lower numbers come first.
+
+> **Terminology contract:** for scale-agnostic analysis, use the system-theory terms in
+> [`02_Ontology/00_Complete_Holonic_Architecture.md`](./02_Ontology/00_Complete_Holonic_Architecture.md)
+> §2.1 and
+> [`02_Ontology/08_Universal_Archetype_Anatomy.md`](./02_Ontology/08_Universal_Archetype_Anatomy.md)
+> §2.3. Source-specific terms such as mind, body, spirit, self, soul, or world are aliases
+> or examples only; primary analysis should use current-state organizer, latent-state
+> generator, input perturbation, integrated state-update, persistent identity-pattern, and
+> operating environment.
+
 ---
 
 ## Directory Structure
 
 ```
 _THEORY/
-├── 01_Epistemology/               ← How we know: assessment protocols, research frameworks, typologies, holonic ID system
-├── 02_Ontology/                   ← What is: primordial architecture, octaves, QIM coupling topology, scalar metric, evolutionary protocol
-├── 03_Derivative_Applications/    ← Applied ontology: sub-octave mappings (d1/d2/d3), derived from 02
+├── 01_Epistemology/               ← How we know: the METHOD OF INQUIRY (closed loop) — grounding discipline, red-team protocol, derivation patterns, type-validation, provenance
+├── 02_Ontology/                   ← What is: primordial architecture, octaves + inter-octave bridges, dual metabolism (microcosmic+macrocosmic), typology derivator + valence mechanism, tetra-axes coordinate system, scalar metric, evolutionary protocol
+├── 03_Derivative_Applications/    ← Applied ontology: sub-octave mappings (d1/d2/d3); civilization_assessment/ (CAT, LSAP, AQAL-applied, Barrett, leadership)
 ├── 05_Collective_Interior/        ← LL quadrant theory: cultural gravity, mimetic warfare, elite capture
 ├── 06_Stage_Theory/               ← Integrated stage model: 13-stage/7-Ray/Integral-Stage matrix (single file)
-├── 07_Archetypal_Mind/            ← Macro-scale architecture of archetypal patterns
-├── 08_Shadow_Architecture/        ← Dual-axis shadow model: emergent/submergent, golden/dark
+├── 07_Archetypal_Mind/            ← Macro-scale archetypal architecture + dual-axis shadow model (golden/dark)
 ├── 10_Cross_Domain_Integration/   ← How domains interact, synergize, and co-evolve
-├── 11_System_Architecture/        ← HoloOS structural design: holonic anatomy, quadrant rules, plugin architecture
+├── 11_System_Architecture/        ← HoloOS structural design: holonic anatomy, quadrant rules, plugin architecture, Holonic ID taxonomy
 ├── 12_Thermodynamic_Framework/    ← Phase transitions, thermodynamic constraints on holonic evolution
 └── topological_risk_diagnostics_whitepaper.md  ← Standalone research: risk diagnostics in organizations
 ```
@@ -31,12 +41,14 @@ _THEORY/
 
 | Layer | Definition | Function |
 |-------|------------|----------|
-| **01 Epistemology** | How we know | Provides the frameworks, protocols, and typologies that enable structured inquiry |
+| **01 Epistemology** | How we know | The **method of inquiry** — the closed loop by which ontology is derived and validated, never asserted (grounding, red-team, derivation patterns, type-validation, provenance) |
 | **02 Ontology** | What is | The architecture of reality — what exists, how it's structured, its invariant features |
-| **03 Derivative** | Applied ontology | Mappings derived from ontology to specific domains (sub-octaves, density scales) |
+| **03 Derivative** | Applied ontology | Mappings derived from ontology to specific domains (sub-octaves, density scales) + applied assessment instruments |
 | **05–12 Domain theory** | Domain-specific lenses | Collective interior, stages, shadow, archetypes — the specific analytic domains |
 
-Derivative applications (03) generate insights that cycle back into epistemological refinement (01) — the waterfall has feedback loops.
+The waterfall is **closed-loop**: a felt-mismatch in any ontology element re-invokes the
+epistemology's red-team protocol, which re-grounds and re-derives — updating both the
+ontology and the `01_Epistemology/provenance/` record.
 
 ---
 
@@ -46,7 +58,7 @@ Theory files are **referenced by** but never duplicated into holon directories. 
 
 1. The theory here provides the **lens** (what to look for, how to categorize)
 2. Holon directories contain the **findings** (what was observed through that lens)
-3. `01_Epistemology/` provides the **templates** for structured analysis
+3. `03_Derivative_Applications/civilization_assessment/` provides the **templates** for structured domain analysis; `01_Epistemology/` provides the **method** by which the lens itself is derived and validated
 
 ---
 
@@ -54,26 +66,46 @@ Theory files are **referenced by** but never duplicated into holon directories. 
 
 | Document | Purpose |
 |----------|---------|
-| `01_Epistemology/CAT_Country_Assessment_Template.md` | Country assessment framework |
-| `01_Epistemology/Deep_Research_Framework.md` | Deep research methodology |
-| `01_Epistemology/README.md` | Holonic ID system (formerly in 07_ID_Taxonomy) |
-| `02_Ontology/Primordial_Architecture.md` | Foundational ontology: Three Distortions, archetypal mind, involution |
-| `02_Ontology/Causal_Realm_Octave.md` | Causal realm as first octave of manifestation |
-| `02_Ontology/Subtle_Realm_Octave.md` | Subtle realm as archetypal/formative octave |
-| `02_Ontology/Gross_Realm_Octave.md` | Gross realm as material octave |
-| `02_Ontology/QIM_Architecture_Coupling_Matrix.md` | QIM shell progression as coupling topology |
-| `02_Ontology/universal_evolutionary_protocol.md` | 4 drives, 16-shadow matrix, 8-stage protocol |
-| `02_Ontology/scalar_metric.md` | S(Ω,δ,λ) universal scalar function |
-| `03_Derivative_Applications/d1_sub_octave.md` | Sub-octave mapping for density 1 |
-| `03_Derivative_Applications/d2_sub_octave.md` | Sub-octave mapping for density 2 |
-| `03_Derivative_Applications/d3_sub_octave.md` | Sub-octave mapping for density 3 |
+| **— 01 Epistemology (method of inquiry) —** | |
+| `01_Epistemology/0_Method_of_Holonic_Inquiry.md` | **CANON** — master frame: the closed loop, the three acts, the status ladder |
+| `01_Epistemology/1_Grounding_Discipline.md` | **CANON** — the 5 derivation rules (trusted-anchor, derive-don't-borrow, witnesses-not-sources, cosmological scope, modelable boundary) |
+| `01_Epistemology/2_Red_Team_Protocol.md` | **CANON** — fabrication detection: felt-mismatch trigger, 5 failure-modes, validation-joints gating, contamination ledger |
+| `01_Epistemology/3_Derivation_Patterns.md` | **CANON** — fractal recursion, structural mirroring, invariant-vs-decoration |
+| `01_Epistemology/4_Type_Validation_Protocol.md` | **CANON** — validating ontological types at any scale (T1–T3 + bounded type-space) |
+| `01_Epistemology/provenance/dual_metabolism_derivation.md` | **CANON** — worked record of how the dual-metabolism ontology was derived (ingest before editing ontology) |
+| **— 02 Ontology (what is) — read in numbered order; start at 00 —** | |
+| `02_Ontology/00_Complete_Holonic_Architecture.md` | **CANON — READ FIRST** — master map of every component + the $G_z$/$P_z$ health metrics |
+| `02_Ontology/01_Primordial_Architecture.md` | Foundational ontology: Three Distortions, archetypal mind, involution |
+| `02_Ontology/02_Tetra_Axes_Coordinate_System.md` | Coordinate-system **principle** (dual-use, epistemological dimensions, pre-01) |
+| `02_Ontology/03_Tetra_Axes_Hierarchy.md` | Coordinate-system **reference table** (19 levels × 4 axes, per-level content + drives) |
+| `02_Ontology/04_Scalar_Metric.md` | S(Ω,δ,λ) coordinate function |
+| `02_Ontology/05_Intelligent_Infinity_Distribution.md` | Quantitative scaling curves across the 19 levels |
+| `02_Ontology/06_Microcosmic_Metabolic_Architecture.md` | **CANON** — Lesser cycle (microcosm): M-P-C-E metabolism, 4 shadows, 4 drives, $G_z$ (formerly `goldilocks_zone_architecture.md`) |
+| `02_Ontology/07_Macrocosmic_Metabolic_Architecture.md` | **CANON** — Greater cycle (macrocosm): Significator/Great Way reservoirs, Transformation/Choice currencies, mirrored metabolism, $P_z$ |
+| `02_Ontology/08_Universal_Archetype_Anatomy.md` | **AI-DRAFT** — universal processing anatomy: archetypes as digestion roles with role-holon recursion |
+| `02_Ontology/09a_Mind_Complex_Archetype_Architecture.md` | **R&D DRAFT** — Mind complex as interior-model domain |
+| `02_Ontology/09b_Body_Complex_Archetype_Architecture.md` | **R&D DRAFT** — Body complex as operational-substrate domain |
+| `02_Ontology/09c_Spirit_Complex_Archetype_Architecture.md` | **R&D DRAFT** — Spirit complex as individual-collective channel and gateway to intelligent infinity |
+| `02_Ontology/09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md` | **R&D DRAFT** — complexity split into Mind/Body/Spirit and proposed $E_z$ stable evolutionary coefficient |
+| `02_Ontology/10_Holonic_Typology_Derivator.md` | **CANON** — Typology derivator: valence as Significator↔Great-Way bonding-disposition; periodic-table-of-holons |
+| `02_Ontology/11_Significator_Valence_and_Type_Derivation.md` | **CANON-HYP** — mechanism: how lesser cycles feed Significator valence → derive types per scale |
+| `02_Ontology/12_Causal_Realm_Octave.md` / `13_Subtle_Realm_Octave.md` / `14_Gross_Realm_Octave.md` | The three manifestation octaves |
+| `02_Ontology/15_Causal_to_Subtle_Bridge.md` | Inter-octave bridge 1: formless qualities → archetypal forms (Logos-mediated) |
+| `02_Ontology/16_Subtle_to_Subatomic_Bridge.md` | Inter-octave bridge 2: archetypal forms → physical structure |
+| `02_Ontology/17_Invariant_Bridge.md` | Cross-octave invariance (the same architecture at every depth) |
+| `02_Ontology/18_Involution_Sequence.md` | Full involutionary descent |
+| `02_Ontology/19_Universal_Evolutionary_Protocol.md` | 4 drives, 4-quadrant shadow matrix, 8-stage protocol |
+| **— 03+ Derivative & Domain —** | |
+| `03_Derivative_Applications/d1_sub_octave.md` / `d2` / `d3` | Sub-octave mappings for densities 1–3 |
+| `03_Derivative_Applications/civilization_assessment/` | Applied assessment instruments (CAT, LSAP, AQAL-applied, Barrett, leadership, research prompts) |
 | `05_Collective_Interior/Pattern_Cultural_Gravity.md` | Cultural Gravity as psycho-social force |
 | `05_Collective_Interior/Pattern_Mimetic_Warfare.md` | Mimetic rivalry + 5GW synthesis algorithm |
 | `05_Collective_Interior/Pattern_Elite_Capture.md` | Elite capture and institutional decay |
 | `05_Collective_Interior/Pattern_Weaponized_Trauma.md` | Weaponized trauma as political tool |
 | `06_Stage_Theory/Integrated_Stage_Theory.md` | Triple-helix stage matrix (13-stage/7-Ray/Integral) |
-| `07_Archetypal_Mind/Macro-Scale Architecture...md` | Macro-archetype world-building framework |
-| `08_Shadow_Architecture/...Emergent and Submergent Shadows.md` | Dual-axis shadow model (golden + dark) |
+| `07_Archetypal_Mind/Macro-Scale Architecture...md` | Macro-archetype world-building framework (Significator, Transformation, Great Way, Choice) |
+| `07_Archetypal_Mind/...Emergent and Submergent Shadows.md` | Dual-axis shadow model (golden + dark); lesser cycle + heal/evolve |
+| `11_System_Architecture/Holonic_ID_Taxonomy.md` | Holonic ID system (scale/type/stage codes) |
 | `11_System_Architecture/README.md` | HoloOS structural design |
 | `11_System_Architecture/Plugin_Architecture_Design.md` | Plugin system architecture |
 | `12_Thermodynamic_Framework/01_Phase_Transition_Model_Synthesis.md` | Phase transitions in holonic evolution |
@@ -81,14 +113,44 @@ Theory files are **referenced by** but never duplicated into holon directories. 
 
 ---
 
+## Non-Redundancy Map
+
+Each ontology document has one primary responsibility:
+
+| Document | Unique responsibility |
+|----------|-----------------------|
+| `02_Ontology/00_Complete_Holonic_Architecture.md` | Master map, system-theory vocabulary contract, and $G_z$/$P_z$ validation joints |
+| `02_Ontology/06_Microcosmic_Metabolic_Architecture.md` | Lesser-cycle mechanics: Matrix/Potentiator/Catalyst/Experience, drives, shadows, $G_z$ |
+| `02_Ontology/07_Macrocosmic_Metabolic_Architecture.md` | Greater-cycle mechanics: Significator/Great Way/Transformation/Choice, mirrored metabolism, $P_z$ |
+| `02_Ontology/08_Universal_Archetype_Anatomy.md` | AI-draft universal anatomy: how each archetype functions as a scale-free processing role and role-holon |
+| `02_Ontology/09a_Mind_Complex_Archetype_Architecture.md` | R&D draft only: domain-specific Mind complex / interior-model architecture |
+| `02_Ontology/09b_Body_Complex_Archetype_Architecture.md` | R&D draft only: domain-specific Body complex / operational-substrate architecture |
+| `02_Ontology/09c_Spirit_Complex_Archetype_Architecture.md` | R&D draft only: domain-specific Spirit complex / emergent-channel and gateway architecture |
+| `02_Ontology/09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md` | R&D draft only: how Goldilocks throughput becomes progressive complexity via $E_z$ factors |
+| `02_Ontology/10_Holonic_Typology_Derivator.md` | Type derivation from valence; periodic-table-of-holons mechanism |
+| `02_Ontology/11_Significator_Valence_and_Type_Derivation.md` | Mechanism connecting lesser-cycle deficits to Significator valence |
+| `02_Ontology/12_Causal_Realm_Octave.md`–`18_Involution_Sequence.md` | Octaves, bridges, invariance, and involutionary descent |
+| `02_Ontology/19_Universal_Evolutionary_Protocol.md` | Evolutionary protocol and drive/shadow staging, aligned to docs 06–08 |
+
+Do not duplicate a component's full definition in downstream files. Link back to its owner
+document and only add the local derivation, witness, or application.
+
+---
+
 ## Archived Content
 
-The following directories have been moved to `99_ARCHIVE/_THEORY_redundant/` as standard theory exposition (AI training data) with no unique HoloOS content:
+Earlier directories moved to `99_ARCHIVE/_THEORY_redundant/` as standard theory exposition (AI training data) with no unique HoloOS content:
 
 - `04_AQAL_Architecture/` — Standard Integral Theory exposition (Sovereign Individual, Laws of Systems, Axioms of Human Nature)
 - `09_Individual_Interior/` — Standard sociological/psychological exposition (Integral Sociology Primer, Shadow Mechanic, Polarity Engine)
 - `06_Stage_Theory/existing/` — Standard stage theory (Spiral Dynamics Operationalized, VLD Stages)
 - `06_Stage_Theory/Developmental_Stages_vs_Lines_Mapping.md` — Standard Integral Theory distinction
+
+**QIM-superseded and restructuring archives (2026-06-01):**
+
+- `99_ARCHIVE/_THEORY_superseded/The_Primordial_Logos.md` — superseded by `01_Primordial_Architecture.md`
+- `99_ARCHIVE/_THEORY_epistemology_legacy/` — `Perplexity_Research_Notes.md`, `Deep_Research_Framework.md` (ephemeral notes / empty stub)
+- **Fully deleted (QIM legacy):** `universal_typology_hypothesis.md`, `QIM_Architecture_Coupling_Matrix.md`, `qim_metabolic_integration.md`, and the four `typology_{UL,UR,LL,LR}_*.md` quadrant docs — the Quantum Isomorphic Model, replaced by the metabolic typology derivator (`10_Holonic_Typology_Derivator.md`). The QIM is retained only as the red-team case study in `01_Epistemology/` (provenance + protocols).
 
 These remain available for reference but are not maintained as active theory documents.
 

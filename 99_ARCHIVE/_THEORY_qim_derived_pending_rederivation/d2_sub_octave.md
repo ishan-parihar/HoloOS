@@ -31,7 +31,7 @@ The D2 sub-octave traces biology's trajectory from **simple self-maintenance** (
 
 ### The ⟨M,P,C,E,S,T,G,Ch⟩ Architecture in D2
 
-In the D2 biological substrate, the 8-element architecture tuple from `QIM_Architecture_Coupling_Matrix.md` differentiates further:
+In the D2 biological substrate, the 8-element architecture tuple from `../02_Ontology/01_Primordial_Architecture.md` differentiates further:
 
 | Element | D2 Instantiation | QIM Coupling Context |
 |---------|-----------------|---------------------|
@@ -249,7 +249,7 @@ Stage 8: Gate   — D2→D3 Transition (Threshold of Self-Consciousness)
 - **II:** 25% Individual / 75% Collective
 - **Flow:** 70% Autonomous / 30% Channeled
 - **Significance:** This is the **Great Transition** of the biological realm. Stage 8 of D2 IS Stage 1 of D3. Self-consciousness transforms everything — from this point forward, evolution is no longer purely biological but **socio-cultural and symbolic**. The organism becomes a person.
-- **Architecture Elements ⟨M,P,C,E,S,T,G,Ch⟩**: ⟨M,P,C,E,S,T,G,Ch⟩ — all 7 channel elements active with G revealed as the arc from first cell to self-consciousness. Ch (Choice) ascends to the meta-axial role: the choice to become self-aware, to cross the threshold. The 7+1 architecture crystallizes as S is reborn from "organismic self" to "reflexive self."
+- **Architecture Elements ⟨M,P,C,E,S,T,G,Ch⟩**: ⟨M,P,C,E,S,T,G,Ch⟩ — all 7 channel elements active with G revealed as the arc from first cell to self-consciousness. Ch (Choice) ascends to the meta-axial role: the choice to become self-aware, to cross the threshold. The nested lesser/greater-cycle architecture crystallizes as S is reborn from "organismic self" to "reflexive self."
 - **Coupling Topology**: **4s→5s (Gate transition)** — the coupling topology shifts from D2's 4s subshell to D3's 5s. M reconfigures from "biological interiority" to "self-conscious subjectivity." The shell shift is the most profound in the Great Octave because it marks the transition from non-reflexive to reflexive being. Ch as the Fool's zero chooses the gate: to remain a sophisticated D2 organism or to awaken as a self-conscious D3 subject.
 - **Shadow Profile**: **THE SELF-CONSCIOUSNESS SHADOW** — the very capacity that enables D3 (reflexive self-awareness) is simultaneously the source of D3's deepest shadows. Dark-addiction: the comfort of unconsciousness — the organism's attachment to instinct, to not-knowing, to the pre-reflective state. Dark-allergy: the shock of self-awareness — the sudden knowledge of one's own mortality, finitude, separateness. Golden-addiction: the fantasy of complete self-transparency — as if self-consciousness could know everything about itself (the myth of total self-knowledge). Golden-allergy: the refusal of reflexivity — individuals or groups that resist becoming self-aware, staying in the "sleep" of instinct (the shadow of D3's own opportunity).
 - **Contact Boundary**: **PROJECTION (SYMBOLIC)** — the organism now projects meaning onto reality, not just sensory qualities or social roles. The world is a field of symbols, signs, stories. The contact boundary has become **virtual-symbolic** — mediated by language, ritual, and shared meaning.
@@ -280,15 +280,15 @@ This depth applies identically to every stage of the sub-octave.
 
 | Reference | Relationship |
 |---|---|
-| `../02_Ontology/scalar_metric.md` | Defines the invariant template T(λ) and scalar function S(Ω,δ,λ) |
-| `../02_Ontology/tetra_axes_holonic_hierarchy.md` | 19-level × 4-quadrant positional architecture — D2 maps to L03–L05 (Orange-Ray) |
-| `../02_Ontology/gross_realm_octave.md` | The gross octave's macro-expression of D2 (overall 2nd-density pattern in the manifest universe) |
-| `../02_Ontology/QIM_Architecture_Coupling_Matrix.md` | The 8-element tuple ⟨M,P,C,E,S,T,G,Ch⟩, QIM subshell coupling topologies, drives as derived dynamics |
-| `../02_Ontology/universal_evolutionary_protocol.md` | The 4 drives, 4×4 shadow matrix, contact boundary distortions, disintegrative loop, Goldilocks zone |
-| `../02_Ontology/Holonic_Architecture_as_Invariant_Bridge.md` | Cross-octave mapping showing architecture invariance across Causal→Subtle→Gross depths |
+| `../02_Ontology/04_Scalar_Metric.md` | Defines the invariant template T(λ) and scalar function S(Ω,δ,λ) |
+| `../02_Ontology/03_Tetra_Axes_Hierarchy.md` | 19-level × 4-quadrant positional architecture — D2 maps to L03–L05 (Orange-Ray) |
+| `../02_Ontology/13_Gross_Realm_Octave.md` | The gross octave's macro-expression of D2 (overall 2nd-density pattern in the manifest universe) |
+| `../02_Ontology/01_Primordial_Architecture.md` | The 8-element tuple ⟨M,P,C,E,S,T,G,Ch⟩, drives as derived dynamics |
+| `../02_Ontology/18_Universal_Evolutionary_Protocol.md` | The 4 drives, 4×4 shadow matrix, contact boundary distortions, disintegrative loop, Goldilocks zone |
+| `../02_Ontology/16_Invariant_Bridge.md` | Cross-octave mapping showing architecture invariance across Causal→Subtle→Gross depths |
 | `d1_sub_octave.md` | The preceding sub-octave — D1: Material Foundation |
 | `d3_sub_octave.md` | The next sub-octave — D3: Self-Conscious Civilization |
-| `../02_Ontology/intelligent_infinity_distribution_hypothesis.md` | II curves governing individual-collective balance at every stage |
+| `../02_Ontology/05_Intelligent_Infinity_Distribution.md` | II curves governing individual-collective balance at every stage |
 
 ---
 

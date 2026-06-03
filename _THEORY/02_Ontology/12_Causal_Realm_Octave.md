@@ -61,19 +61,19 @@ The Causal Realm Octave's 7 densities follow this invariant creation process:
 
 | Density | Process Name | What Happens |
 |---------|-------------|--------------|
-| D1-Red | Primordial Distinction | The first crack in the Absolute — the barest "this" distinguishable from "not-this." Shell 1s monadic. M (Matrix) as pure potential container. |
-| D2-Orange | Primal Polarization | Distinction becomes dyadic — qualities polarize into sattva/rajas/tamas threads. Shell 2s→2p. P (Potentiator) awakens as the drive toward differentiation. |
-| D3-Yellow | Triune Architecture | THE LOGOS EMERGES. M+P+Ch founded as the triune creative principle. Shell 3s→3p. The First Distortion (Free Will) crystallizes into the first modelable entity with intra/extra-holonic faces. |
-| D4-Green | Causal Coherence | The unified Light field emerges — Love/Light holographic substrate. Shell 4s→4p. C (Catalyst) and E (Experience) differentiate as the processing cycle begins. |
-| D5-Blue | Qualitative Articulation | The attribute spectrum articulates into distinct quality-threads (gunas as crystallized principles). Shell 5s→5p. S (Significator) begins as self-pattern quality. |
-| D6-Indigo | Relational Synthesis | Qualities recognize their π of relation — each defined by its relationship to all others. Shell 6d. T (Transformation) and G (Great Way) emerge as macro-dynamics. |
-| D7-Violet | Causal Consummation | Quality-spectrum fully actualized (100% II). Shell 7f. Ready to involute — bridge to Subtle Realm Octave. |
+| D1-Red | Primordial Distinction | The first crack in the Absolute — the barest "this" distinguishable from "not-this." monadic. M (Matrix) as pure potential container. |
+| D2-Orange | Primal Polarization | Distinction becomes dyadic — qualities polarize into sattva/rajas/tamas threads.. P (Potentiator) awakens as the drive toward differentiation. |
+| D3-Yellow | Triune Architecture | THE LOGOS EMERGES. M+P+Ch founded as the triune creative principle.. The First Distortion (Free Will) crystallizes into the first modelable entity with intra/extra-holonic faces. |
+| D4-Green | Causal Coherence | The unified Light field emerges — Love/Light holographic substrate.. C (Catalyst) and E (Experience) differentiate as the processing cycle begins. |
+| D5-Blue | Qualitative Articulation | The attribute spectrum articulates into distinct quality-threads (gunas as crystallized principles).. S (Significator) begins as self-pattern quality. |
+| D6-Indigo | Relational Synthesis | Qualities recognize their π of relation — each defined by its relationship to all others.. T (Transformation) and G (Great Way) emerge as macro-dynamics. |
+| D7-Violet | Causal Consummation | Quality-spectrum fully actualized (100% II).. Ready to involute — bridge to Subtle Realm Octave. |
 
 This process is NOT sequential in time — there is no time in the Causal Realm. These are logical steps of emanation: each later "density" is enfolded as potential within the earlier ones and actualized by the earlier ones' internal logic. D3 (Triune Architecture) is the critical pivot — the moment where the Logos differentiates from its own ground and becomes a modelable entity with intra-holonic structure.
 
 ---
 
-## Level CR01 (Red Ray, Shell 1s) -- Primordial Flicker
+## Level CR01 (Red Ray) -- Primordial Flicker
 
 ### UL: Nascent Awareness-Quality
 - **Archetype**: Quantum Fluctuation of Awareness
@@ -105,7 +105,7 @@ This process is NOT sequential in time — there is no time in the Causal Realm.
 
 ---
 
-## Level CR02 (Red Ray, Shell 1s) -- Elementary Distinction
+## Level CR02 (Red Ray) -- Elementary Distinction
 
 ### UL: Qualified Awareness-Event
 - **Archetype**: First Qualitative Tone
@@ -137,7 +137,7 @@ This process is NOT sequential in time — there is no time in the Causal Realm.
 
 ---
 
-## Level CR03 (Orange Ray, Shell 2s) -- Reactive Quality
+## Level CR03 (Orange Ray) -- Reactive Quality
 
 ### UL: Responsive Quality-Tone
 - **Archetype**: Irritability of Awareness
@@ -169,7 +169,7 @@ This process is NOT sequential in time — there is no time in the Causal Realm.
 
 ---
 
-## Level CR04 (Orange Ray, Shell 2p) -- Quality Differentiation
+## Level CR04 (Orange Ray) -- Quality Differentiation
 
 ### UL: Dual-Quality Awareness
 - **Archetype**: Polarity Recognition
@@ -201,7 +201,7 @@ This process is NOT sequential in time — there is no time in the Causal Realm.
 
 ---
 
-## Level CR05 (Orange Ray, Shell 2p) -- Quality Complexification
+## Level CR05 (Orange Ray) -- Quality Complexification
 
 ### UL: Triadic Quality-Field
 - **Archetype**: Guna Matrix
@@ -233,7 +233,7 @@ This process is NOT sequential in time — there is no time in the Causal Realm.
 
 ---
 
-## Level CR06 (Yellow Ray, Shell 3s) -- Quality Awakening
+## Level CR06 (Yellow Ray) -- Quality Awakening
 
 ### UL: Drive-Quality Emergence
 - **Archetype**: Quality-Vector Birth
@@ -265,7 +265,7 @@ This process is NOT sequential in time — there is no time in the Causal Realm.
 
 ---
 
-## Level CR07 (Yellow Ray, Shell 3s) -- Quality Resonance
+## Level CR07 (Yellow Ray) -- Quality Resonance
 
 ### UL: Affective Quality-Tone
 - **Archetype**: Proto-Feeling Texture
@@ -297,7 +297,7 @@ This process is NOT sequential in time — there is no time in the Causal Realm.
 
 ---
 
-## Level CR08 (Yellow Ray, Shell 3p) -- Complex Quality-Field
+## Level CR08 (Yellow Ray) -- Complex Quality-Field
 
 ### UL: Layered Quality-Interiority
 - **Archetype**: Stratified Awareness
@@ -329,7 +329,7 @@ This process is NOT sequential in time — there is no time in the Causal Realm.
 
 ---
 
-## Level CR09 (Yellow Ray, Shell 3p) -- Quality Symbolism
+## Level CR09 (Yellow Ray) -- Quality Symbolism
 
 ### UL: Proto-Symbolic Quality
 - **Archetype**: Quality-Gestalt
@@ -361,7 +361,7 @@ This process is NOT sequential in time — there is no time in the Causal Realm.
 
 ---
 
-## Level CR10 (Yellow Ray, Shell 3p) -- Maximum Causal Diversity
+## Level CR10 (Yellow Ray) -- Maximum Causal Diversity
 
 ### UL: Full Quality-Spectrum
 - **Archetype**: Causal Plenum
@@ -393,7 +393,7 @@ This process is NOT sequential in time — there is no time in the Causal Realm.
 
 ---
 
-## Level CR11 (Green Ray, Shell 4s) -- Quality Ordering
+## Level CR11 (Green Ray) -- Quality Ordering
 
 ### UL: Quality-Norm Formation
 - **Archetype**: Proto-Norm
@@ -425,7 +425,7 @@ This process is NOT sequential in time — there is no time in the Causal Realm.
 
 ---
 
-## Level CR12 (Green Ray, Shell 4p) -- Quality Institutionalization
+## Level CR12 (Green Ray) -- Quality Institutionalization
 
 ### UL: Stable Quality-Structure
 - **Archetype**: Quality-Institution
@@ -457,7 +457,7 @@ This process is NOT sequential in time — there is no time in the Causal Realm.
 
 ---
 
-## Level CR13 (Green Ray, Shell 4p) -- Quality Rationalization
+## Level CR13 (Green Ray) -- Quality Rationalization
 
 ### UL: Proto-Logical Quality
 - **Archetype**: Quality Reason
@@ -489,7 +489,7 @@ This process is NOT sequential in time — there is no time in the Causal Realm.
 
 ---
 
-## Level CR14 (Blue Ray, Shell 5s) -- Quality Formalization
+## Level CR14 (Blue Ray) -- Quality Formalization
 
 ### UL: Formal Quality-System
 - **Archetype**: Causal Algebra
@@ -521,7 +521,7 @@ This process is NOT sequential in time — there is no time in the Causal Realm.
 
 ---
 
-## Level CR15 (Blue Ray, Shell 5p) -- Quality Systematization
+## Level CR15 (Blue Ray) -- Quality Systematization
 
 ### UL: Meta-Quality System
 - **Archetype**: Causal Architecture
@@ -553,7 +553,7 @@ This process is NOT sequential in time — there is no time in the Causal Realm.
 
 ---
 
-## Level CR16 (Blue Ray, Shell 5p) -- Quality Crystallization
+## Level CR16 (Blue Ray) -- Quality Crystallization
 
 ### UL: Crystallized Quality-Form
 - **Archetype**: Invariant Quality
@@ -585,7 +585,7 @@ This process is NOT sequential in time — there is no time in the Causal Realm.
 
 ---
 
-## Level CR17 (Indigo Ray, Shell 6d) -- Quality Integration
+## Level CR17 (Indigo Ray) -- Quality Integration
 
 ### UL: Integrative Quality-Awareness
 - **Archetype**: Causal Synthesis
@@ -617,7 +617,7 @@ This process is NOT sequential in time — there is no time in the Causal Realm.
 
 ---
 
-## Level CR18 (Indigo Ray, Shell 6d) -- Meta-Systemic Quality
+## Level CR18 (Indigo Ray) -- Meta-Systemic Quality
 
 ### UL: Meta-Causal Awareness
 - **Archetype**: Causal Transparency
@@ -649,7 +649,7 @@ This process is NOT sequential in time — there is no time in the Causal Realm.
 
 ---
 
-## Level CR19 (Violet Ray, Shell 7f) -- Causal Completion
+## Level CR19 (Violet Ray) -- Causal Completion
 
 ### UL: Complete Causal Consciousness
 - **Archetype**: Causal Perfection
@@ -790,13 +790,13 @@ This is the full cycle of manifestation:
 ```
 Logos (00)
   └── Causal Realm Octave (CR01-CR19): Formless Quality-Spectrum
-       │   CR01-CR02: Primordial Flicker (Red, Shell 1s)
-       │   CR03-CR05: Guna Differentiation (Orange, Shell 2s-2p)
-       │   CR06-CR10: Quality Elaboration (Yellow, Shell 3s-3p)
-       │   CR11-CR13: Quality Ordering (Green, Shell 4s-4p)
-       │   CR14-CR16: Quality Crystallization (Blue, Shell 5s-5p)
-       │   CR17-CR18: Quality Integration (Indigo, Shell 6d)
-       │   CR19: Causal Completion (Violet, Shell 7f)
+       │   CR01-CR02: Primordial Flicker (Red)
+       │   CR03-CR05: Guna Differentiation (Orange)
+       │   CR06-CR10: Quality Elaboration (Yellow)
+       │   CR11-CR13: Quality Ordering (Green)
+       │   CR14-CR16: Quality Crystallization (Blue)
+       │   CR17-CR18: Quality Integration (Indigo)
+       │   CR19: Causal Completion (Violet)
        │
        └── Subtle Realm Octave (SR01-SR19): Archetypal Forms
             │

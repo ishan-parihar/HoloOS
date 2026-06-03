@@ -100,13 +100,13 @@ The Subtle Realm Octave's 7 densities operationalize on the Logos-created archit
 
 | Density | Process Name | What Happens |
 |---------|-------------|--------------|
-| D1-Red | Archetypal Imprinting | The first archetypal self-awareness crystallizes from Causal formlessness. Shell 1s monadic. M (Matrix) gains first archetypal content. Sub-Sub-Logos (3rd Refactor) — individual blueprint. |
-| D2-Orange | Archetypal Polarization | Archetypal domains polarize and differentiate into distinct families. Shell 2s→2p. P (Potentiator) activates as the archetypal drive toward manifestation. Sub-Logos (2nd Refactor) — solar-scale configuration. |
-| D3-Yellow | Archetypal Systematization | The FULL Archetypal Mind system operationalizes. Shell 3s→3p. C (Catalyst) and E (Experience) emerge as archetypal processing. All 22 major archetypes active. Primary Logos (1st Refactor) — galactic-scale. PEAK COMPLEXITY. |
-| D4-Green | Archetypal Communion | Archetypes enter relationship — the imaginal field becomes intersubjective. Shell 4s→4p. S (Significator) crystallizes as the first persistent self-pattern at archetypal level. |
-| D5-Blue | Archetypal Crystallization | Archetypal templates formalize into invariant structures. Shell 5s→5p. T (Transformation) and G (Great Way) emerge as the macro-scale archetypal dynamics. |
-| D6-Indigo | Imaginal Synthesis | The complete imaginal blueprint integrates. Shell 6d. All archetypal relationships resolved into a coherent whole. |
-| D7-Violet | Subtle Consummation | Subtle Realm perfectly actualized (100% II). Shell 7f. The complete blueprint is ready — bridge to the Gross Octave via condensation at L1. |
+| D1-Red | Archetypal Imprinting | The first archetypal self-awareness crystallizes from Causal formlessness. monadic. M (Matrix) gains first archetypal content. Sub-Sub-Logos (3rd Refactor) — individual blueprint. |
+| D2-Orange | Archetypal Polarization | Archetypal domains polarize and differentiate into distinct families.. P (Potentiator) activates as the archetypal drive toward manifestation. Sub-Logos (2nd Refactor) — solar-scale configuration. |
+| D3-Yellow | Archetypal Systematization | The FULL Archetypal Mind system operationalizes.. C (Catalyst) and E (Experience) emerge as archetypal processing. All 22 major archetypes active. Primary Logos (1st Refactor) — galactic-scale. PEAK COMPLEXITY. |
+| D4-Green | Archetypal Communion | Archetypes enter relationship — the imaginal field becomes intersubjective.. S (Significator) crystallizes as the first persistent self-pattern at archetypal level. |
+| D5-Blue | Archetypal Crystallization | Archetypal templates formalize into invariant structures.. T (Transformation) and G (Great Way) emerge as the macro-scale archetypal dynamics. |
+| D6-Indigo | Imaginal Synthesis | The complete imaginal blueprint integrates.. All archetypal relationships resolved into a coherent whole. |
+| D7-Violet | Subtle Consummation | Subtle Realm perfectly actualized (100% II).. The complete blueprint is ready — bridge to the Gross Octave via condensation at L1. |
 
 ### Intelligent Infinity Distribution at Subtle Realm Depth
 
@@ -124,7 +124,7 @@ The II curve follows the universal convergence pattern, with the Subtle Realm's 
 
 ---
 
-## Level SR01 (Red Ray, Shell 1s) — Primordial Archetypal Crystallization
+## Level SR01 (Red Ray) — Primordial Archetypal Crystallization
 
 The first emergence of structure from the formless causal substrate. Like the first condensation of vapor into droplet, the most fundamental archetypal patterns begin to cohere — not yet as distinct forms, but as the first "this-ness" (haecceity) within the imaginal field.
 
@@ -162,7 +162,7 @@ The first emergence of structure from the formless causal substrate. Like the fi
 
 ---
 
-## Level SR02 (Red Ray, Shell 1s) — Elementary Archetypal Distinction
+## Level SR02 (Red Ray) — Elementary Archetypal Distinction
 
 The archetypal field begins to differentiate into the first recognizable elemental patterns — the primordial images that will serve as the building blocks of all more complex archetypal structures.
 
@@ -200,7 +200,7 @@ The archetypal field begins to differentiate into the first recognizable element
 
 ---
 
-## Level SR03 (Orange Ray, Shell 2s) — Archetypal Polarization
+## Level SR03 (Orange Ray) — Archetypal Polarization
 
 The second shell begins as the archetypes develop their first dynamic: polarization. The undifferentiated forms of Red Ray now discover their opposites, and the subtle realm becomes structured by the tension of complementary pairs.
 
@@ -238,7 +238,7 @@ The second shell begins as the archetypes develop their first dynamic: polarizat
 
 ---
 
-## Level SR04 (Orange Ray, Shell 2p) — Archetypal Domain Differentiation
+## Level SR04 (Orange Ray) — Archetypal Domain Differentiation
 
 Archetypes develop distinct functional identities and domains. The unified imaginal field differentiates into internally-structured realms with specific characteristics.
 
@@ -276,7 +276,7 @@ Archetypes develop distinct functional identities and domains. The unified imagi
 
 ---
 
-## Level SR05 (Orange Ray, Shell 2p) — Inter-Archetypal Relationship Formation
+## Level SR05 (Orange Ray) — Inter-Archetypal Relationship Formation
 
 The isolated archetypes and domains now develop stable patterns of mutual interaction, forming the first dynamic web of archetypal relationships.
 
@@ -314,7 +314,7 @@ The isolated archetypes and domains now develop stable patterns of mutual intera
 
 ---
 
-## Level SR06 (Yellow Ray, Shell 3s) — Archetypal Familial Clustering
+## Level SR06 (Yellow Ray) — Archetypal Familial Clustering
 
 The third shell begins with the emergence of archetypal families or clusters — groups of related archetypes that share a common origin, function, or resonance.
 
@@ -352,7 +352,7 @@ The third shell begins with the emergence of archetypal families or clusters —
 
 ---
 
-## Level SR07 (Yellow Ray, Shell 3s) — Archetypal Hierarchy Formation
+## Level SR07 (Yellow Ray) — Archetypal Hierarchy Formation
 
 Archetypes begin to organize into graded hierarchies of increasing specificity and decreasing universality, establishing the vertical dimension of the imaginal cosmos.
 
@@ -390,7 +390,7 @@ Archetypes begin to organize into graded hierarchies of increasing specificity a
 
 ---
 
-## Level SR08 (Yellow Ray, Shell 3p) — Archetypal Narrative Emergence
+## Level SR08 (Yellow Ray) — Archetypal Narrative Emergence
 
 The axial breadth of Yellow Ray now generates temporal depth: archetypes begin to experience themselves within narrative time, and the imaginal realm becomes the stage for mythic drama.
 
@@ -428,7 +428,7 @@ The axial breadth of Yellow Ray now generates temporal depth: archetypes begin t
 
 ---
 
-## Level SR09 (Yellow Ray, Shell 3p) — Archetypal Polarity Elaboration
+## Level SR09 (Yellow Ray) — Archetypal Polarity Elaboration
 
 The polarities first discovered at Orange Ray become richly complex — no longer simple binary oppositions but nuanced spectra of archetypal expression.
 
@@ -466,7 +466,7 @@ The polarities first discovered at Orange Ray become richly complex — no longe
 
 ---
 
-## Level SR10 (Yellow Ray, Shell 3p) — Full Archetypal Pantheon
+## Level SR10 (Yellow Ray) — Full Archetypal Pantheon
 
 The Yellow Ray reaches its culmination: the complete elaboration of all archetypes in their full diversity and interrelationship. The subtle realm at SR10 is the fully populated imaginal cosmos.
 
@@ -504,7 +504,7 @@ The Yellow Ray reaches its culmination: the complete elaboration of all archetyp
 
 ---
 
-## Level SR11 (Green Ray, Shell 4s) — Archetypal Order Consolidation
+## Level SR11 (Green Ray) — Archetypal Order Consolidation
 
 Green Ray brings order to the exuberant diversity of Yellow. The imaginal realm develops norms, laws, and stable structures that regularize the behavior of archetypes.
 
@@ -542,7 +542,7 @@ Green Ray brings order to the exuberant diversity of Yellow. The imaginal realm 
 
 ---
 
-## Level SR12 (Green Ray, Shell 4p) — Cosmological Hierarchy Codification
+## Level SR12 (Green Ray) — Cosmological Hierarchy Codification
 
 The graded structure of the imaginal cosmos becomes explicitly codified into distinct levels, worlds, and planes with clear boundaries and relationships.
 
@@ -580,7 +580,7 @@ The graded structure of the imaginal cosmos becomes explicitly codified into dis
 
 ---
 
-## Level SR13 (Green Ray, Shell 4p) — Emanation Ladder Stabilization
+## Level SR13 (Green Ray) — Emanation Ladder Stabilization
 
 The descending and ascending paths between levels of reality stabilize into fixed, navigable structures — the "ladder" between worlds becomes a reliable bridge.
 
@@ -618,7 +618,7 @@ The descending and ascending paths between levels of reality stabilize into fixe
 
 ---
 
-## Level SR14 (Blue Ray, Shell 5s) — Archetypal Template Crystallization
+## Level SR14 (Blue Ray) — Archetypal Template Crystallization
 
 The archetypal forms crystallize into their most stable, perfect, and eternal patterns — the Platonic Forms in their full splendor. The subtle realm at Blue Ray is crystalline, precise, and immutable.
 
@@ -656,7 +656,7 @@ The archetypal forms crystallize into their most stable, perfect, and eternal pa
 
 ---
 
-## Level SR15 (Blue Ray, Shell 5p) — Formal Archetypal Grammar
+## Level SR15 (Blue Ray) — Formal Archetypal Grammar
 
 The crystalline forms of SR14 now develop a syntax — a formal language of archetypal relationships that is both precise and generative. The imaginal realm becomes a living grammar.
 
@@ -694,7 +694,7 @@ The crystalline forms of SR14 now develop a syntax — a formal language of arch
 
 ---
 
-## Level SR16 (Blue Ray, Shell 5p) — Abstract Archetypal Mathematics
+## Level SR16 (Blue Ray) — Abstract Archetypal Mathematics
 
 The highest formal expression of the subtle realm: archetypes as pure abstract mathematical structures. Number, proportion, and harmony as the ultimate archetypal language.
 
@@ -732,7 +732,7 @@ The highest formal expression of the subtle realm: archetypes as pure abstract m
 
 ---
 
-## Level SR17 (Indigo Ray, Shell 6d) — Archetypal Meta-Integration
+## Level SR17 (Indigo Ray) — Archetypal Meta-Integration
 
 The quadrated Indigo shell begins the integration and transcendence of the archetypal realm. The separate archetypes begin to recognize their fundamental unity.
 
@@ -770,7 +770,7 @@ The quadrated Indigo shell begins the integration and transcendence of the arche
 
 ---
 
-## Level SR18 (Indigo Ray, Shell 6d) — Trans-Archetypal Synthesis
+## Level SR18 (Indigo Ray) — Trans-Archetypal Synthesis
 
 The archetypal realm achieves its penultimate integration: the complete synthesis of all archetypes into a single living system that contains all possibilities while transcending all particular forms.
 
@@ -808,7 +808,7 @@ The archetypal realm achieves its penultimate integration: the complete synthesi
 
 ---
 
-## Level SR19 (Violet Ray, Shell 7f) — Subtle Realm Completion / Bridge to Etheric
+## Level SR19 (Violet Ray) — Subtle Realm Completion / Bridge to Etheric
 
 The Violet Ray culmination of the Subtle Realm Octave. The entire subtle realm achieves perfect self-knowledge and complete self-expression, becoming a sealed, perfect cosmos that simultaneously serves as the complete template for the next octave (Etheric/Quantum).
 

@@ -1,7 +1,7 @@
 """Dimension scaling curves — tetra-axes metric computation from IID hypothesis.
 
 Implements the Intelligent Infinity Distribution (IID) scaling curves
-described in docs/intelligent_infinity_distribution_hypothesis.md:
+described in docs/05_Intelligent_Infinity_Distribution.md:
 
   Dimension   | Curve         | Red  | Orange | Yellow | Green | Blue | Indigo | Violet
   ------------|---------------|------|--------|--------|-------|------|--------|-------
@@ -28,7 +28,7 @@ from typing import Optional
 # ── Reference data ─────────────────────────────────────────────────────────────
 
 # Per-ray dimension scaling values (Intelligent Infinity Distribution)
-# Source: docs/intelligent_infinity_distribution_hypothesis.md, §7
+# Source: docs/05_Intelligent_Infinity_Distribution.md, §7
 _RAY_DIMENSIONS: dict[str, dict[str, float]] = {
     "red":    {"interior": 0.0, "exterior": 0.0, "individual": 0.0, "collective": 100.0},
     "orange": {"interior": 15.0, "exterior": 15.0, "individual": 15.0, "collective": 85.0},

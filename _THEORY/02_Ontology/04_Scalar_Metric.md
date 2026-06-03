@@ -24,7 +24,7 @@ Where:
 | Ω | Ontological depth | `{causal, subtle, gross, trans-gross, ...}` | Which octave the holon inhabits |
 | δ | Density | `{1, 2, 3, 4, 5, 6, 7}` | Which density within that octave |
 | λ | Level | `{1, ..., 19}` | Which level within the density or octave |
-| T(λ) | Invariant template | → {ray, shell, II, Q} | Fixed structural properties at level λ |
+| T(λ) | Invariant template | → {ray, octave-position, II, Q} | Fixed structural properties at level λ |
 | Σ(Ω, δ, λ) | Substrate content | → description string | Octave- and density-specific content at level λ |
 
 **Interpretation:** Every holon's scale is determined by *where* it sits ontologically (Ω, δ, λ), whose structural properties are invariant (T) and whose content is parametric (Σ).
@@ -60,25 +60,24 @@ The 19 levels distribute across 7 rays in a fixed pattern:
 
 **Invariant:** 2 + 3 + 5 + 3 + 3 + 2 + 1 = 19. This holds at EVERY octave and every density sub-octave.
 
-### 2.2 QIM Shell Architecture
+### 2.2 Architecture
 
-Each level maps to a Quantum Interaction Matrix subshell. The shell progression is identical at all depths:
+Each level occupies a position in the **VIBGYOR octave** (the 2+3+5+3+3+2+1 ray structure
+of §2.1). Octave position — not any atomic-orbital label — is the canonical positional
+descriptor; the closure dynamic (the 8th level = the 1st of the next octave) is specified in
+[`10_Holonic_Typology_Derivator.md`](./10_Holonic_Typology_Derivator.md) §3.1.
 
-| Shell | Subshell | Levels | Levels Count |
-|-------|----------|--------|-------------|
-| 1 | s | 1–2 | 2 |
-| 2 | s | 3 | 1 |
-| 2 | p | 4–5 | 2 |
-| 3 | s | 6–7 | 2 |
-| 3 | p | 8–10 | 3 |
-| 4 | s | 11 | 1 |
-| 4 | p | 12–13 | 2 |
-| 5 | s | 14 | 1 |
-| 5 | p | 15–16 | 2 |
-| 6 | d | 17–18 | 2 |
-| 7 | f | 19 | 1 |
+| Ray | Levels | Count | Octave Position |
+|-----|--------|-------|-----------------|
+| Red | 1–2 | 2 | foundation / emergence |
+| Orange | 3–5 | 3 | polarization |
+| Yellow | 6–10 | 5 | peak differentiation |
+| Green | 11–13 | 3 | ordering |
+| Blue | 14–16 | 3 | formalization |
+| Indigo | 17–18 | 2 | integration |
+| Violet | 19 | 1 | completion / gateway to next octave |
 
-**Total:** 11 shells, 4 subshell types (s, p, d, f), 19 levels.
+**Total:** 19 levels per octave, distributed across the 7 rays.
 
 ### 2.3 Intelligent Infinity (II) Distribution
 
@@ -265,7 +264,7 @@ The following MUST hold for any valid instantiation:
 
 1. **Level count**: Exactly 19 per octave (or sub-octave)
 2. **Ray distribution**: 2-3-5-3-3-2-1 always
-3. **Shell architecture**: 11 shells, same subshell assignment per level
+3. **Octave position**: each level sits in the VIBGYOR octave (same ray assignment per level)
 4. **II curve**: Same ratios per ray position
 5. **Quadrant count**: 4 quadrants always
 6. **Density sequence**: 1→2→3→4→5→6→7 (never skip or reorder)
@@ -307,7 +306,7 @@ IF λ₁ = λ₂ THEN:
 | Causal | Existing document | Fixed-tetra |
 | Subtle | Existing document | Fixed-tetra |
 | Gross (old) | Existing tetra_axes_levels.yaml | Variable-tetra (needs remapping) |
-| Gross (new) | Documented in gross_realm_octave.md | Variable-tetra with density sub-octaves |
+| Gross (new) | Documented in 14_Gross_Realm_Octave.md | Variable-tetra with density sub-octaves |
 | Trans-Gross | Not yet derived | Unknown |
 
 ### 7.2 Backward Compatibility

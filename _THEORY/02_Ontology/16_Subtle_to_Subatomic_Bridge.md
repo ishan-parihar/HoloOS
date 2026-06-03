@@ -19,11 +19,11 @@ The Subtle Realm Octave (SR01–SR19) represents this architecture at a **higher
 
 This compression is NOT uniform across the Gross Octave's densities. The key to understanding the quantum-to-classical transition — and the long-standing mystery of integrating quantum mechanics with Newtonian physics — lies in how the Veil of Forgetting operates at different Gross Octave densities:
 
-- **D1 (Red, Shell 1s, Gross Octave) — Quantum Condensation**: The Subtle Realm's complete archetypal blueprint condenses into physical substrate at the Gross Octave's minimum resolution. The Veil has NOT yet crystallized at this density. Superposition, entanglement, wave-particle duality — these ARE the Holonic Architecture operating in pre-Veil mode: the Matrix (M) as Hilbert space, the Potentiator (P) as symmetry-breaking, the Catalyst (C) as measurement interaction, the Choice (Ch) as wave function collapse. This domain = QUANTUM MECHANICS.
+- **D1 (Red, Gross Octave) — Quantum Condensation**: The Subtle Realm's complete archetypal blueprint condenses into physical substrate at the Gross Octave's minimum resolution. The Veil has NOT yet crystallized at this density. Superposition, entanglement, wave-particle duality — these ARE the Holonic Architecture operating in pre-Veil mode: the Matrix (M) as Hilbert space, the Potentiator (P) as symmetry-breaking, the Catalyst (C) as measurement interaction, the Choice (Ch) as wave function collapse. This domain = QUANTUM MECHANICS.
 
-- **D2 (Orange, Shell 2s→2p, Gross Octave) — Polarization**: The first boundary distortions of the physical realm. Decoherence emerges as the Gross octave's equivalent of confluence/isolation distortions. The quantum field polarizes into observer/observed, subject/object, wave/particle. This is the transition zone.
+- **D2 (Orange, Gross Octave) — Polarization**: The first boundary distortions of the physical realm. Decoherence emerges as the Gross octave's equivalent of confluence/isolation distortions. The quantum field polarizes into observer/observed, subject/object, wave/particle. This is the transition zone.
 
-- **D3 (Yellow, Shell 3s→3p, Gross Octave) — Self-Reflection**: The Veil of Forgetting fully crystallizes at this density. Local causality, determinism, separability — these are the Veil's epistemological constraints on a D3-perspective. This domain = NEWTONIAN PHYSICS. "Objective reality" is the product of a D3 consciousness processing the Gross Octave through a fully closed Veil.
+- **D3 (Yellow, Gross Octave) — Self-Reflection**: The Veil of Forgetting fully crystallizes at this density. Local causality, determinism, separability — these are the Veil's epistemological constraints on a D3-perspective. This domain = NEWTONIAN PHYSICS. "Objective reality" is the product of a D3 consciousness processing the Gross Octave through a fully closed Veil.
 
 Thus the quantum/classical mystery resolves: QM and Newtonian physics are NOT competing descriptions of the same domain. They are accurate descriptions of DIFFERENT DENSITIES within the same Gross Octave, separated by the Veil's crystallization at D2→D3.
 
@@ -182,7 +182,7 @@ When we trace the architecture backward from L1 (quantum) to SR19 (subtle comple
 1. **The coupling topology**: M→P→C→E→S→T→G→Ch coupling structure (and its derived dynamics D, L) CANNOT change — only its instantiation
 2. **The dynamical regime sequence**: The 7-density VIBGYOR arc (Red→Violet) MUST exist at EVERY octave depth — it is the developmental trajectory G
 3. **The Drives balance**: Eros/Agape, Agency/Communion are the fundamental force dyads — they MUST appear at every depth
-4. **The QIM shell progression**: s→s/p→d→f shell structure is the **resolution gradient** — HOW the architecture increases its resolution at each level
+4. **The progression**: s→s/p→d→f shell structure is the **resolution gradient** — HOW the architecture increases its resolution at each level
 
 ### 3.3 What the Subtle Realm MUST Provide
 
@@ -501,7 +501,7 @@ This IS the fine-tuning of physical constants. Every "coincidence" of cosmology 
 
 ### 6.2 Predictions for Particle Physics
 
-5. **The 8-fold way maps to 7 QIM shells + 1 transition**: Hadron classification (SU(3) flavor symmetry) should show a 7+1 structure corresponding to the 7 QIM shells (s→s/p→d→f) plus the octave transition.
+5. **The 8-fold way maps to 7 + 1 transition**: Hadron classification (SU(3) flavor symmetry) should show a 7+1 structure corresponding to the 7 (s→s/p→d→f) plus the octave transition.
 
 6. **Neutrino oscillations reflect SR levels**: Neutrino flavor oscillations ARE the subtle realm's "kin-group" dynamics (SR06–SR07) impinging on the Gross level. The three neutrino mass eigenstates correspond to three archetypal function-domains.
 

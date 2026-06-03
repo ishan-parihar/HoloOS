@@ -1,5 +1,16 @@
 # Tetra-Axes as Ontological Coordinate System
 
+> **CANONICAL ROLE (2026-06-01): the PRINCIPLE doc of the coordinate-system cluster.**
+> This document is the canonical home for the *coordinate-system principle* — the dual-use
+> (inter-holonic / intra-holonic) framing, the three epistemological dimensions, and the
+> pre-01 extension. Its companion
+> [`03_Tetra_Axes_Hierarchy.md`](./03_Tetra_Axes_Hierarchy.md) is the canonical
+> **reference enumeration** (the full 19-level × 4-axis table with per-level content and
+> drives). The two are one cluster: read this for *how the coordinate system works*, that
+> for *the complete level-by-level values*. Quantitative scaling curves live in
+> [`05_Intelligent_Infinity_Distribution.md`](./05_Intelligent_Infinity_Distribution.md);
+> the coordinate function S(Ω,δ,λ) lives in [`04_Scalar_Metric.md`](./04_Scalar_Metric.md).
+
 > **Revision Note**: This document supersedes the narrow framing of the tetra-axes as merely "developmental stage indicators." It re-articulates them as the fundamental ontological coordinate system of HoloOS — each scalar-index is an ontological level that exists across all axes of existence simultaneously.
 
 ---

@@ -114,13 +114,13 @@ The contact boundary is the MEMBRANE between UL (Matrix) and LL (Potentiator). I
 *   **At lower rays:** The contact boundary is minimal and largely impermeable. The atom's "boundary" is its electron cloud—but this does not selectively ingest catalyst. The atom's quantum state is determined by the autonomous flow of intelligent infinity.
 *   **At higher rays:** The contact boundary becomes dynamic and selectively permeable. The organism's membrane selectively ingests catalyst based on its dominant need. The sage's consciousness selectively channels intelligent infinity based on its conscious intention.
 
-For the definitive, mathematically modeled QIM boundary distortions (including **Confluence, Isolation, Retroflection, and Projection** wave-function mechanics), see **`./universal_typology_hypothesis.md` Section 7**.
+For the four contact-boundary distortions (**Confluence, Isolation, Retroflection, Projection**), see **`./06_Microcosmic_Metabolic_Architecture.md` §4**.
 
 ### 3.3 The Catalyst Processing Cycle
 
 Catalyst flows from LR (Exterior × Collective) through UR (Exterior × Individual) into the contact boundary, where it is processed by the Matrix (UL) into Experience.
 
-The detailed step-by-step processing dynamics and feedback mechanics are decoupled from this scalar metrics document. For the complete, 7-step **Catalyst-Experience Transmutation Cycle**, refer to **`./universal_evolutionary_protocol.md` Section 4**.
+The detailed step-by-step processing dynamics and feedback mechanics are decoupled from this scalar metrics document. For the complete, 7-step **Catalyst-Experience Transmutation Cycle**, refer to **`./19_Universal_Evolutionary_Protocol.md` Section 4**.
 
 *   **At lower rays:** Catalyst is processed AUTONOMOUSLY—the cosmic trajectory drives the processing. The atom's quantum state is determined by the autonomous flow of intelligent infinity.
 *   **At higher rays:** Catalyst is processed INTENTIONALLY—the holon uses its exterior structures (UR) to channel intelligent infinity into the processing. The sage intentionally processes catalyst into experience.

@@ -1,7 +1,7 @@
 """Protocol engine — 8-step transmutation cycle state machine.
 
 Manages the lifecycle of transmutation cycles across the holarchical tree,
-following the Universal Evolutionary Protocol (docs/universal_evolutionary_protocol.md).
+following the Universal Evolutionary Protocol (docs/19_Universal_Evolutionary_Protocol.md).
 
 Each step validates preconditions before state changes, writes structured logs
 to ``_Protocol_History/``, and enforces the Phase Coupling Rule — only one

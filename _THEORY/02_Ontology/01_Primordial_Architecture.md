@@ -11,6 +11,25 @@ supersedes: The_Primordial_Logos.md
 
 > *"The first thing we understand is that there is Infinity. Infinity created everything that is, in one principle: Free Will."* — Law of One, Session 13
 
+> **CANONICAL-ALIGNMENT NOTE (2026-06-01).**
+> This document remains the foundational ontology (Three Distortions, involution chain,
+> Logos hierarchy). Two framings within it are **superseded** and should be read with the
+> current canon:
+>
+> 1. **The 8 archetypes are hierarchically *nested*, not a flat differentiation cascade.**
+>    Any language here implying a fixed sequential differentiation order
+>    $M\to P\to C\to E\to S\to T\to G\to\mathrm{Ch}$ is a retired-typology artifact. The correct
+>    structure is: **lesser cycle** $\langle M,P,C,E\rangle$ (the microcosm of each
+>    mind/body/spirit component) → **greater cycle** $\langle S,T,G\rangle$ (the
+>    individual⇄collective metabolism) → **Choice** ($\mathrm{Ch}$) as the teleological
+>    wildcard. Each archetype is itself a holon containing a *full* lesser cycle (fractal
+>    recursion). See [`07_Macrocosmic_Metabolic_Architecture.md`](./07_Macrocosmic_Metabolic_Architecture.md).
+> 2. **Earlier shell-per-density mappings** (any earlier orbital-style positional label in the
+>    creation arc) are **retired** — see
+>    [`10_Holonic_Typology_Derivator.md`](./10_Holonic_Typology_Derivator.md). The involution
+>    chain, octave structure, and density arc remain valid; only the retired positional
+>    orbital labels are dropped.
+
 ## Preface: The Unfathomable Source and the Boundary of Modelability
 
 This document is the foundational ontological reference for HoloOS. It establishes the correct architecture of reality from first principles, mapping the genesis of all holonic structures from the Unfathomable Source through the Three Primal Distortions, through the full involution chain of the Logos Hierarchy, to the dual-octave framework within which all subsequent holons operate.
@@ -188,7 +207,7 @@ Absolute (Unfathomable — NOT modeled)
     │       ├── Free Will as the principle of choice
     │       │   └── M (Matrix) + P (Potentiator) + Ch (Choice)
     │       │       └── First contact boundary → THE LOGOS
-    │       └── 19-level VIBGYOR/QIM arc (Red→Violet at causal depth)
+    │       └── 19-level VIBGYOR arc (Red→Violet at causal depth)
     │
     ├── SECOND DISTORTION: LOVE
     │   └── The Logos Holon (tetra 00:00:00 — the first modelable entity)
@@ -203,7 +222,7 @@ Absolute (Unfathomable — NOT modeled)
     │       ├── T (Transformation) + G (Great Way)
     │       ├── Complete Archetypal Mind (all 22 archetypes)
     │       ├── Law of Light: the structured medium of creation
-    │       ├── 19-level VIBGYOR/QIM arc (Red→Violet at subtle depth)
+    │       ├── 19-level VIBGYOR arc (Red→Violet at subtle depth)
     │       └── Holographic Light/Love field →
     │
     ├── DIMENSIONAL EMERGENCE (tetra 06:06:06)
@@ -243,7 +262,7 @@ Absolute (Unfathomable — NOT modeled)
 
 ### Octave Nesting
 
-Per the fractal-holographic principle: **the 1st density of this octave contains the entire Subtle Realm Octave AND the entire Causal Realm Octave within it**, nested as sub-octaves at finer resolution. This is not a contradiction of the sequential presentation above — it is a statement about the holographic architecture of reality. Each octave recapitulates the complete VIBGYOR/QIM/II template at its own depth, and higher-resolution octaves are nested within the lower "bandwidth" densities of coarser octaves.
+Per the fractal-holographic principle: **the 1st density of this octave contains the entire Subtle Realm Octave AND the entire Causal Realm Octave within it**, nested as sub-octaves at finer resolution. This is not a contradiction of the sequential presentation above — it is a statement about the holographic architecture of reality. Each octave recapitulates the complete VIBGYOR/II template at its own depth, and higher-resolution octaves are nested within the lower "bandwidth" densities of coarser octaves.
 
 ---
 
@@ -747,13 +766,13 @@ The three manifest octaves (Causal, Subtle, Gross) each follow the IDENTICAL inv
 Every octave follows these 7 steps, each building on the previous:
 
 ```
-D1 (Red, Shell 1s, Monadic)      — Posit: The first distinction emerges from undifferentiated ground
-D2 (Orange, Shell 2s→2p, Dyadic)  — Polarize: The distinction becomes a polarized relationship
-D3 (Yellow, Shell 3s→3p, Triadic) — Systematize: The polarity establishes triune architecture = PEAK COMPLEXITY
-D4 (Green, Shell 4s→4p, Order)    — Relate: The system enters self-relational mode; reflection emerges
-D5 (Blue, Shell 5s→5p, Formal)    — Crystallize: Structures formalize into invariant templates
-D6 (Indigo, Shell 6d, Quadrated)  — Synthesize: All elements integrate into coherent unity
-D7 (Violet, Shell 7f, Holarchical) — Consummate: Perfection achieved; bridges to next octave
+D1 (Red, Monadic)      — Posit: The first distinction emerges from undifferentiated ground
+D2 (Orange, Dyadic)  — Polarize: The distinction becomes a polarized relationship
+D3 (Yellow, Triadic) — Systematize: The polarity establishes triune architecture = PEAK COMPLEXITY
+D4 (Green, Order)    — Relate: The system enters self-relational mode; reflection emerges
+D5 (Blue, Formal)    — Crystallize: Structures formalize into invariant templates
+D6 (Indigo, Quadrated)  — Synthesize: All elements integrate into coherent unity
+D7 (Violet, Holarchical) — Consummate: Perfection achieved; bridges to next octave
 ```
 
 ### The QM/Newtonian Integration Bridge
@@ -764,9 +783,9 @@ This flow-chart reveals why quantum mechanics and Newtonian physics appear incom
 
 | Gross Density | Physical Domain | Key Phenomenology |
 |---------------|----------------|-------------------|
-| D1 (Red, Shell 1s) | **QUANTUM MECHANICS** | Superposition = archetypal potential expressed in physical substrate. Entanglement = imaginal unity surviving condensation. Wave function collapse = **Significator-Choice (Ch) at Gross depth**. The measurement problem IS The Choice. |
-| D2 (Orange, Shell 2s→2p) | Quantum→Classical Transition | Decoherence emerges as the boundary distortions of the Gross octave. The Veil of Forgetting begins to crystallize at the micro/macro interface. |
-| D3 (Yellow, Shell 3s→3p) | **NEWTONIAN PHYSICS** | The Veil fully crystallizes. Classical causality (locality, determinism, separability) IS the Veil's epistemological effect on perception. "Objective reality" is the product of a D3-perspective operating under a fully closed Veil. |
+| D1 (Red) | **QUANTUM MECHANICS** | Superposition = archetypal potential expressed in physical substrate. Entanglement = imaginal unity surviving condensation. Wave function collapse = **Significator-Choice (Ch) at Gross depth**. The measurement problem IS The Choice. |
+| D2 (Orange) | Quantum→Classical Transition | Decoherence emerges as the boundary distortions of the Gross octave. The Veil of Forgetting begins to crystallize at the micro/macro interface. |
+| D3 (Yellow) | **NEWTONIAN PHYSICS** | The Veil fully crystallizes. Classical causality (locality, determinism, separability) IS the Veil's epistemological effect on perception. "Objective reality" is the product of a D3-perspective operating under a fully closed Veil. |
 | D4+ | Biology → Consciousness → Spirit | The Veil progressively thins as the architecture recapitulates at higher organizational scales. |
 
 **The resolution:** Quantum mechanics and Newtonian physics are NOT two incompatible descriptions of the same domain. They are accurate descriptions of DIFFERENT DENSITIES within the same Gross Octave:
@@ -819,7 +838,7 @@ This flow-chart reveals why quantum mechanics and Newtonian physics appear incom
 
 ### Key Principles
 
-1. **Every octave is complete**: Each has its own full Red→Violet arc with 7 densities, 19 tetra-levels, QIM shell progression, and II distribution.
+1. **Every octave is complete**: Each has its own full Red→Violet arc with 7 densities, 19 tetra-levels, progression, and II distribution.
 
 2. **Fractal nesting**: D1 of any higher octave contains the entire lower octave. The Gross Octave's D1 contains the Subtle Realm Octave and Causal Realm Octave as nested sub-structures.
 

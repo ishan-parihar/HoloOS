@@ -3,7 +3,7 @@
 
 Reads every _meta.yaml under _UNIVERSE/ that has a goldilocks_zone block,
 computes contact_boundary_coupling_cc (Cc), pathology_state, and
-scale_transition_status using heuristic rules from goldilocks_zone_architecture.md.
+scale_transition_status using heuristic rules from 06_Microcosmic_Metabolic_Architecture.md.
 
 Usage:
     python3 _INSTRUMENTS/migrate_v4_populate_cc_pathology.py          # execute
@@ -41,7 +41,7 @@ def _list_non_empty(lst):
 def compute_cc(meta):
     """Compute contact_boundary_coupling_cc using heuristic rules.
 
-    Rules (from goldilocks_zone_architecture.md):
+    Rules (from 06_Microcosmic_Metabolic_Architecture.md):
     - Base: 0.5
     - Structural adjustments:
       - children non-empty: +0.1

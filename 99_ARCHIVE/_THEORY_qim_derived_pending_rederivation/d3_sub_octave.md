@@ -262,7 +262,7 @@ This stage spans 4 tetra-axes levels and represents the **entire upper arc of D3
 - **Attractor Field:** Convergence / Wholeness / Transcendence
 - **Drives:** Agency = "I encompass everything" (cosmic sovereignty); Communion = "I am everything" (cosmic connection); Eros = transcends and includes (integrative transcendence); Agape = holds the universe and more (infinite embrace)
 - **QIM Shells:** 6d–7f (fractal)
-- **Architecture Elements ⟨M,P,C,E,S,T,G,Ch⟩**: All 8 elements at full **heptadic integration**. M (Matrix) has expanded from "I think" (L13) through "I model" (L14–15) to "I AM the universal field" (L19). The 7+1 architecture is fully realized: Ch as the Fool's zero stands outside the system, holding the possibility of transcendence even from the highest D3 achievement.
+- **Architecture Elements ⟨M,P,C,E,S,T,G,Ch⟩**: All 8 elements at full **heptadic integration**. M (Matrix) has expanded from "I think" (L13) through "I model" (L14–15) to "I AM the universal field" (L19). The nested lesser/greater-cycle architecture is fully realized: Ch as the Fool's zero stands outside the system, holding the possibility of transcendence even from the highest D3 achievement.
 - **Coupling Topology**: **6d→7f Pentadic→Heptadic (convergent)** — the progressive opening from 6d through 7f represents the complete integration of all 7 channel elements into a single, self-aware coupling. Each sub-stage (L16→L17→L18→L19) adds a higher-order feedback loop:
   - L16: pluralistic coupling — S identifies with multiple perspectives; Ch chooses among them
   - L17: integral coupling — T integrates across perspectives; Ch Ch chooses for integration
@@ -289,7 +289,7 @@ This stage spans 4 tetra-axes levels and represents the **entire upper arc of D3
 - **II:** 100% Individual → the individual enters D4 with full sovereignty
 - **Flow:** Now 100% Channeled — the distinction between individual flow and collective flow begins to dissolve
 - **Significance:** This is the **master transition** of the Great Octave. D1→D2 crossed the non-living/living boundary. D2→D3 crossed the non-conscious/self-conscious boundary. D3→D4 crosses the self-conscious → **telepathically-shared-conscious** boundary. The Social Memory Complex (SMC) of D4 is not a metaphor — it is the actual next mode of being, where individual selves retain identity while participating in a shared awareness that includes all members of the SMC.
-- **Architecture Elements ⟨M,P,C,E,S,T,G,Ch⟩**: All 8 elements at full heptadic integration, with **Ch (Choice) fully realized as the meta-axial element** — the Fool's zero that stands outside the entire 7-element system, holding the capacity for the next octave's opening. The 7+1 architecture is complete: the density's entire arc has been traversed, and Ch now faces the choice-to-transcend-density itself.
+- **Architecture Elements ⟨M,P,C,E,S,T,G,Ch⟩**: All 8 elements at full heptadic integration, with **Ch (Choice) fully realized as the meta-axial element** — the Fool's zero that stands outside the entire 7-element system, holding the capacity for the next octave's opening. The nested lesser/greater-cycle architecture is complete: the density's entire arc has been traversed, and Ch now faces the choice-to-transcend-density itself.
 - **Coupling Topology**: **7f→Gate transition** — the 7f shell represents the highest coupling density in the QIM progression: all elements in all-to-all mutual feedback. The gate transition is not a shell change but a **dimensional shift**: the coupling topology of D3 (within-individual) gives way to the coupling topology of D4 (between-individuals-in-shared-awareness). The individual's 7f coupling becomes the foundation for D4's new mode.
 - **Shadow Profile**: **THE SMC SHADOW** — what resists the merging of minds. Dark-addiction: the comfort of separate selfhood — the attachment to the "I" that has been the central project of D3; the reluctance to share one's interior fully with others. Dark-allergy: telepathic overwhelm — the fear that others' consciousness will flood and dissolve one's own; the "repulsion from intimacy" at cosmic scale. Golden-addiction: SMC as escape — the fantasy that merging with others will solve all problems of separate selfhood (the "spiritual bypass" of collective consciousness). Golden-allergy: sovereign individuality — the refusal to share, the insistence on absolute privacy, the shadow of D3's gift (self-consciousness) as the barrier to D4.
 - **Contact Boundary**: **NO-BOUNDARY (PREPARATION)** — the boundary between self and other is voluntarily permeable. The individual has integrated enough shadow, resolved enough trauma, and stabilized enough identity that opening to others' consciousness is not a threat but an opportunity. The contact boundary becomes a **threshold** rather than a barrier.
@@ -333,16 +333,16 @@ Each of D3's 8 stages contains the full **19-level VIBGYOR template** internally
 
 | Reference | Relationship |
 |---|---|
-| `../02_Ontology/scalar_metric.md` | Defines the invariant template T(λ) and scalar function S(Ω,δ,λ) |
-| `../02_Ontology/tetra_axes_holonic_hierarchy.md` | 19-level × 4-quadrant positional architecture — D3 draws primarily from L06–L19 |
-| `../02_Ontology/gross_realm_octave.md` | Gross octave's macro-expression of D3 (overall 3rd-density pattern in the manifest universe) |
-| `../02_Ontology/QIM_Architecture_Coupling_Matrix.md` | The 8-element tuple ⟨M,P,C,E,S,T,G,Ch⟩, QIM subshell coupling topologies, drives as derived dynamics, 7+1 architecture |
-| `../02_Ontology/universal_evolutionary_protocol.md` | The 4 drives, 4×4 shadow matrix, contact boundary distortions, disintegrative loop, Goldilocks zone |
-| `../02_Ontology/Holonic_Architecture_as_Invariant_Bridge.md` | Cross-octave mapping showing architecture invariance across Causal→Subtle→Gross depths |
+| `../02_Ontology/04_Scalar_Metric.md` | Defines the invariant template T(λ) and scalar function S(Ω,δ,λ) |
+| `../02_Ontology/03_Tetra_Axes_Hierarchy.md` | 19-level × 4-quadrant positional architecture — D3 draws primarily from L06–L19 |
+| `../02_Ontology/13_Gross_Realm_Octave.md` | Gross octave's macro-expression of D3 (overall 3rd-density pattern in the manifest universe) |
+| `../02_Ontology/01_Primordial_Architecture.md` | The 8-element tuple ⟨M,P,C,E,S,T,G,Ch⟩, drives as derived dynamics |
+| `../02_Ontology/18_Universal_Evolutionary_Protocol.md` | The 4 drives, 4×4 shadow matrix, contact boundary distortions, disintegrative loop, Goldilocks zone |
+| `../02_Ontology/16_Invariant_Bridge.md` | Cross-octave mapping showing architecture invariance across Causal→Subtle→Gross depths |
 | `d1_sub_octave.md` | Preceding sub-octave — D1: Material Foundation |
 | `d2_sub_octave.md` | Preceding sub-octave — D2: Bio-Organic Emergence |
-| `../02_Ontology/intelligent_infinity_distribution_hypothesis.md` | II curves — the mathematical basis for the individual/collective ratio shift across D3's arc |
-| `../02_Ontology/universal_typology_hypothesis.md` | Intra-scalar typology — drives-configuration orthogonal to D3's positional hierarchy |
+| `../02_Ontology/05_Intelligent_Infinity_Distribution.md` | II curves — the mathematical basis for the individual/collective ratio shift across D3's arc |
+| `../02_Ontology/09_Holonic_Typology_Derivator.md` | Intra-scalar typology — drives-configuration orthogonal to D3's positional hierarchy |
 
 ---
 
