@@ -11,9 +11,9 @@ related_documents:
   - _THEORY/02_Ontology/06_Microcosmic_Metabolic_Architecture.md
   - _THEORY/02_Ontology/07_Macrocosmic_Metabolic_Architecture.md
   - _THEORY/02_Ontology/08_Universal_Archetype_Anatomy.md
-  - _THEORY/02_Ontology/09b_Body_Complex_Archetype_Architecture.md
-  - _THEORY/02_Ontology/09c_Spirit_Complex_Archetype_Architecture.md
-  - _THEORY/02_Ontology/09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md
+  - _THEORY/02_Ontology/10_Body_Complex_Archetype_Architecture.md
+  - _THEORY/02_Ontology/11_Spirit_Complex_Archetype_Architecture.md
+  - _THEORY/02_Ontology/12_Complexity_Differentiation_and_Evolutionary_Coefficient.md
 source_references:
   - /home/ishanp/Documents/Knowledge-Base/0_DOMAINS/1_Source/z.archive/law-of-one/Archetypes/1. Mind
   - /home/ishanp/Documents/Knowledge-Base/0_DOMAINS/1_Source/z.archive/law-of-one/Disciplines_of_Mind.json

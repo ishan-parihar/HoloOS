@@ -5,10 +5,10 @@ generated_at: 2026-06-01T00:00:00Z
 realm: ontological_architecture
 ontology_levels: [causal_octave, subtle_octave]
 related_documents:
-  - _THEORY/02_Ontology/12_Causal_Realm_Octave.md
-  - _THEORY/02_Ontology/13_Subtle_Realm_Octave.md
-  - _THEORY/02_Ontology/16_Subtle_to_Subatomic_Bridge.md
-  - _THEORY/02_Ontology/17_Invariant_Bridge.md
+  - _THEORY/02_Ontology/15_Causal_Realm_Octave.md
+  - _THEORY/02_Ontology/16_Subtle_Realm_Octave.md
+  - _THEORY/02_Ontology/19_Subtle_to_Subatomic_Bridge.md
+  - _THEORY/02_Ontology/20_Invariant_Bridge.md
   - _THEORY/02_Ontology/01_Primordial_Architecture.md
   - _THEORY/02_Ontology/06_Microcosmic_Metabolic_Architecture.md
 subtitle: "The Inheritance Interface where Formless Causal Qualities are Focused by the Logos into Archetypal Subtle Forms"
@@ -19,7 +19,7 @@ subtitle: "The Inheritance Interface where Formless Causal Qualities are Focused
 ## 0. Status and Place in the Bridge Series
 
 This is the **first** member of the inter-octave bridge series, the companion that precedes
-[`16_Subtle_to_Subatomic_Bridge.md`](./16_Subtle_to_Subatomic_Bridge.md):
+[`19_Subtle_to_Subatomic_Bridge.md`](./19_Subtle_to_Subatomic_Bridge.md):
 
 ```
    Causal Octave ──[THIS BRIDGE]──▶ Subtle Octave ──[subtle→subatomic bridge]──▶ Gross Octave
@@ -27,7 +27,7 @@ This is the **first** member of the inter-octave bridge series, the companion th
 ```
 
 The overarching claim that the *same* architecture recurs at every octave is
-[`17_Invariant_Bridge.md`](./17_Invariant_Bridge.md);
+[`20_Invariant_Bridge.md`](./20_Invariant_Bridge.md);
 the bridges specify the **concrete handoff mechanics** at each octave seam. Earlier
 shell-per-density labels are retired throughout (see the typology canon).
 

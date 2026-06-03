@@ -1,3 +1,15 @@
+---
+synthesis_status: canonical-hypothesis
+generated_by: involution-sequence-mapping
+generated_at: 2026-06-01
+realm: ontological_architecture
+holon_id: meta-theory-core
+related_documents:
+  - _THEORY/02_Ontology/01_Primordial_Architecture.md
+  - _THEORY/02_Ontology/18_Causal_to_Subtle_Bridge.md
+  - _THEORY/02_Ontology/19_Subtle_to_Subatomic_Bridge.md
+---
+
 # Involution Sequence: Full-Quadrant Mapping
 
 > **Preface**: Involution is the **descent** of the Logos through the ontological levels — the process by which the unmanifest becomes manifest. It is the mirror-image of evolution (the ascent of matter back toward spirit). HoloOS has extensively mapped evolution (levels UL01→UL19 etc.); this document maps the involution that **precedes and enables** that evolution, with ALL FOUR QUADRANTS populated at every stage — including the pre-physical UR/LR dimensions, however faint.

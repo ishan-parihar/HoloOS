@@ -1,3 +1,15 @@
+---
+synthesis_status: canonical
+generated_by: tetra-axes-coordinate-system
+generated_at: 2026-06-01
+realm: ontological_architecture
+holon_id: meta-theory-core
+related_documents:
+  - _THEORY/02_Ontology/03_Tetra_Axes_Hierarchy.md
+  - _THEORY/02_Ontology/04_Scalar_Metric.md
+  - _THEORY/02_Ontology/05_Intelligent_Infinity_Distribution.md
+---
+
 # Tetra-Axes as Ontological Coordinate System
 
 > **CANONICAL ROLE (2026-06-01): the PRINCIPLE doc of the coordinate-system cluster.**

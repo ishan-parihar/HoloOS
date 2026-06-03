@@ -5,13 +5,13 @@ generated_at: 2026-06-01T00:00:00Z
 realm: ontological_architecture
 holon_id: meta-theory-core
 related_documents:
-  - _THEORY/02_Ontology/10_Holonic_Typology_Derivator.md
+  - _THEORY/02_Ontology/13_Holonic_Typology_Derivator.md
   - _THEORY/02_Ontology/06_Microcosmic_Metabolic_Architecture.md
   - _THEORY/02_Ontology/07_Macrocosmic_Metabolic_Architecture.md
-  - _THEORY/02_Ontology/09a_Mind_Complex_Archetype_Architecture.md
-  - _THEORY/02_Ontology/09b_Body_Complex_Archetype_Architecture.md
-  - _THEORY/02_Ontology/09c_Spirit_Complex_Archetype_Architecture.md
-  - _THEORY/02_Ontology/09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md
+  - _THEORY/02_Ontology/09_Mind_Complex_Archetype_Architecture.md
+  - _THEORY/02_Ontology/10_Body_Complex_Archetype_Architecture.md
+  - _THEORY/02_Ontology/11_Spirit_Complex_Archetype_Architecture.md
+  - _THEORY/02_Ontology/12_Complexity_Differentiation_and_Evolutionary_Coefficient.md
   - _THEORY/01_Epistemology/4_Type_Validation_Protocol.md
 subtitle: "How the Lesser Cycles Feed Significator Valence, and How Significator Valence-Configurations Derive Holon Types at Any Scale"
 ---
@@ -21,7 +21,7 @@ subtitle: "How the Lesser Cycles Feed Significator Valence, and How Significator
 ## 0. Status and Relationship to Canon
 
 This document is the **mechanism layer** beneath
-[`10_Holonic_Typology_Derivator.md`](./10_Holonic_Typology_Derivator.md). The derivator states
+[`13_Holonic_Typology_Derivator.md`](./13_Holonic_Typology_Derivator.md). The derivator states
 *that* Type = the Significator's bonding-disposition toward the Great Way. This document
 specifies *how* that disposition arises from the metabolism and *how* its configurations
 enumerate the types of a holon at a given scale — the step that lets the derivator validate

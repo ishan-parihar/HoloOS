@@ -1,3 +1,15 @@
+---
+synthesis_status: canonical-hypothesis
+generated_by: intelligent-infinity-distribution
+generated_at: 2026-06-01
+realm: ontological_architecture
+holon_id: meta-theory-core
+related_documents:
+  - _THEORY/02_Ontology/02_Tetra_Axes_Coordinate_System.md
+  - _THEORY/02_Ontology/03_Tetra_Axes_Hierarchy.md
+  - _THEORY/02_Ontology/04_Scalar_Metric.md
+---
+
 # The Intelligent Infinity Distribution Hypothesis (v3)
 ## Tetra-Axes Scalar Metric for Mapping Holonic Reality
 
@@ -120,7 +132,7 @@ For the four contact-boundary distortions (**Confluence, Isolation, Retroflectio
 
 Catalyst flows from LR (Exterior × Collective) through UR (Exterior × Individual) into the contact boundary, where it is processed by the Matrix (UL) into Experience.
 
-The detailed step-by-step processing dynamics and feedback mechanics are decoupled from this scalar metrics document. For the complete, 7-step **Catalyst-Experience Transmutation Cycle**, refer to **`./19_Universal_Evolutionary_Protocol.md` Section 4**.
+The detailed step-by-step processing dynamics and feedback mechanics are decoupled from this scalar metrics document. For the complete, 7-step **Catalyst-Experience Transmutation Cycle**, refer to **`./22_Universal_Evolutionary_Protocol.md` Section 4**.
 
 *   **At lower rays:** Catalyst is processed AUTONOMOUSLY—the cosmic trajectory drives the processing. The atom's quantum state is determined by the autonomous flow of intelligent infinity.
 *   **At higher rays:** Catalyst is processed INTENTIONALLY—the holon uses its exterior structures (UR) to channel intelligent infinity into the processing. The sage intentionally processes catalyst into experience.

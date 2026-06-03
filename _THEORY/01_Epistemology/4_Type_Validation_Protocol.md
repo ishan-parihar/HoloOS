@@ -5,17 +5,17 @@ generated_at: 2026-06-01T00:00:00Z
 realm: epistemology
 holon_id: meta-theory-core
 related_documents:
-  - _THEORY/02_Ontology/10_Holonic_Typology_Derivator.md
-  - _THEORY/02_Ontology/11_Significator_Valence_and_Type_Derivation.md
+  - _THEORY/02_Ontology/13_Holonic_Typology_Derivator.md
+  - _THEORY/02_Ontology/14_Significator_Valence_and_Type_Derivation.md
 subtitle: "How to Validate an Ontological Type at Any Scale Without Breaking Under Complexity"
 ---
 
 # The Type Validation Protocol
 
 The typology derivator
-([`10_Holonic_Typology_Derivator.md`](../02_Ontology/10_Holonic_Typology_Derivator.md)) and its
+([`13_Holonic_Typology_Derivator.md`](../02_Ontology/13_Holonic_Typology_Derivator.md)) and its
 mechanism layer
-([`11_Significator_Valence_and_Type_Derivation.md`](../02_Ontology/11_Significator_Valence_and_Type_Derivation.md))
+([`14_Significator_Valence_and_Type_Derivation.md`](../02_Ontology/14_Significator_Valence_and_Type_Derivation.md))
 *assign* a Type to a holon (its Significator valence signature). This protocol decides
 whether a given assignment is **correct** — and does so robustly from the simplest holon to
 the most complex.
@@ -72,7 +72,7 @@ failure-mode: humanistic/scale-local reduction).
 This protocol is `canonical-hypothesis`: the three tests follow directly from the
 Type⊥Stage axiom and the bounded-type-space principle, but the formal stability criterion
 (tying T3 to explicit $G_z$/$P_z$ thresholds) is still open — see
-`11_Significator_Valence_and_Type_Derivation.md` §8. The qualitative protocol (T1–T3 +
+`14_Significator_Valence_and_Type_Derivation.md` §8. The qualitative protocol (T1–T3 +
 boundary-only reading) is usable now; the quantitative thresholds are the next derivation
 step.
 

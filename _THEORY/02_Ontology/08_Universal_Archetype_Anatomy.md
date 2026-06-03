@@ -10,11 +10,11 @@ related_documents:
   - _THEORY/02_Ontology/00_Complete_Holonic_Architecture.md
   - _THEORY/02_Ontology/06_Microcosmic_Metabolic_Architecture.md
   - _THEORY/02_Ontology/07_Macrocosmic_Metabolic_Architecture.md
-  - _THEORY/02_Ontology/09a_Mind_Complex_Archetype_Architecture.md
-  - _THEORY/02_Ontology/09b_Body_Complex_Archetype_Architecture.md
-  - _THEORY/02_Ontology/09c_Spirit_Complex_Archetype_Architecture.md
-  - _THEORY/02_Ontology/09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md
-  - _THEORY/02_Ontology/19_Universal_Evolutionary_Protocol.md
+  - _THEORY/02_Ontology/09_Mind_Complex_Archetype_Architecture.md
+  - _THEORY/02_Ontology/10_Body_Complex_Archetype_Architecture.md
+  - _THEORY/02_Ontology/11_Spirit_Complex_Archetype_Architecture.md
+  - _THEORY/02_Ontology/12_Complexity_Differentiation_and_Evolutionary_Coefficient.md
+  - _THEORY/02_Ontology/22_Universal_Evolutionary_Protocol.md
 source_references:
   - /home/ishanp/Documents/Knowledge-Base/0_DOMAINS/1_Source/z.archive/law-of-one/Archetypes
   - /home/ishanp/Documents/Knowledge-Base/0_DOMAINS/1_Source/z.archive/law-of-one/Disciplines_of_Mind.json
@@ -32,11 +32,11 @@ subtitle: "Universal Processing Anatomy of the Archetypes as Lesser-Cycle and Gr
 > and [`07_Macrocosmic_Metabolic_Architecture.md`](./07_Macrocosmic_Metabolic_Architecture.md).
 > It does **not** finalize the domain-specific complex archetypes. The downstream R&D
 > drafts now at
-> [`09a_Mind_Complex_Archetype_Architecture.md`](./09a_Mind_Complex_Archetype_Architecture.md),
-> [`09b_Body_Complex_Archetype_Architecture.md`](./09b_Body_Complex_Archetype_Architecture.md), and
-> [`09c_Spirit_Complex_Archetype_Architecture.md`](./09c_Spirit_Complex_Archetype_Architecture.md)
+> [`09_Mind_Complex_Archetype_Architecture.md`](./09_Mind_Complex_Archetype_Architecture.md),
+> [`10_Body_Complex_Archetype_Architecture.md`](./10_Body_Complex_Archetype_Architecture.md), and
+> [`11_Spirit_Complex_Archetype_Architecture.md`](./11_Spirit_Complex_Archetype_Architecture.md)
 > remain pending human verification. The companion bridge
-> [`09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md`](./09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md)
+> [`12_Complexity_Differentiation_and_Evolutionary_Coefficient.md`](./12_Complexity_Differentiation_and_Evolutionary_Coefficient.md)
 > explains why those domains differentiate under increasing complexity and proposes the
 > $E_z$ evolutionary-readiness diagnostic.
 

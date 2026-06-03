@@ -26,7 +26,7 @@ supersedes: The_Primordial_Logos.md
 >    recursion). See [`07_Macrocosmic_Metabolic_Architecture.md`](./07_Macrocosmic_Metabolic_Architecture.md).
 > 2. **Earlier shell-per-density mappings** (any earlier orbital-style positional label in the
 >    creation arc) are **retired** — see
->    [`10_Holonic_Typology_Derivator.md`](./10_Holonic_Typology_Derivator.md). The involution
+>    [`13_Holonic_Typology_Derivator.md`](./13_Holonic_Typology_Derivator.md). The involution
 >    chain, octave structure, and density arc remain valid; only the retired positional
 >    orbital labels are dropped.
 
@@ -745,7 +745,7 @@ All other blocks (metabolic_dynamics, evolutionary_dynamics, drives_and_shadows,
 
 ---
 
-## Part X: The Complete Creation Flow-Chart
+## Part XII: The Complete Creation Flow-Chart
 
 The three manifest octaves (Causal, Subtle, Gross) each follow the IDENTICAL invariant creation arc. Below is the complete flow-chart showing process names at each density, cross-octave relationships, and the key insight that resolves the quantum-mechanics/Newtonian-physics integration mystery.
 

@@ -1,3 +1,15 @@
+---
+synthesis_status: canonical-hypothesis
+generated_by: gross-realm-octave-derivation
+generated_at: 2026-06-01
+realm: ontological_architecture
+holon_id: meta-theory-core
+related_documents:
+  - _THEORY/02_Ontology/03_Tetra_Axes_Hierarchy.md
+  - _THEORY/02_Ontology/15_Causal_Realm_Octave.md
+  - _THEORY/02_Ontology/16_Subtle_Realm_Octave.md
+---
+
 # The Gross Realm Octave
 ## 19-Level × 4-Quadrant Architecture & Density Sub-Octaves
 

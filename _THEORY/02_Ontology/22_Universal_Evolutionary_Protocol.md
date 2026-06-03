@@ -1,3 +1,16 @@
+---
+synthesis_status: canonical-hypothesis
+generated_by: universal-evolutionary-protocol
+generated_at: 2026-06-01
+realm: ontological_architecture
+holon_id: meta-theory-core
+related_documents:
+  - _THEORY/02_Ontology/06_Microcosmic_Metabolic_Architecture.md
+  - _THEORY/02_Ontology/07_Macrocosmic_Metabolic_Architecture.md
+  - _THEORY/02_Ontology/12_Complexity_Differentiation_and_Evolutionary_Coefficient.md
+  - _THEORY/02_Ontology/13_Holonic_Typology_Derivator.md
+---
+
 # The Universal Evolutionary Protocol
 ## The Primary Hypothesis for HoloOS (Corrected)
 
@@ -13,7 +26,7 @@
 > greater (Significator⇄Great Way) boundary (see
 > [`07_Macrocosmic_Metabolic_Architecture.md`](./07_Macrocosmic_Metabolic_Architecture.md) §4);
 > (2) any earlier orbital/shell-numerology language is retired in favor of the
-> metabolic typology in [`10_Holonic_Typology_Derivator.md`](./10_Holonic_Typology_Derivator.md).
+> metabolic typology in [`13_Holonic_Typology_Derivator.md`](./13_Holonic_Typology_Derivator.md).
 > (3) any scale-specific vocabulary in this protocol is an applied alias. For
 > scale-agnostic analysis, normalize through the system-theory terms in
 > [`00_Complete_Holonic_Architecture.md`](./00_Complete_Holonic_Architecture.md) §2.1 and
@@ -22,7 +35,7 @@
 > state-update, persistent identity-pattern, operating environment, threshold
 > restructuring event, and directional commitment. The proposed distinction between
 > $G_z$ as dynamic throughput and $E_z$ as stable evolutionary coefficient is drafted in
-> [`09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md`](./09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md).
+> [`12_Complexity_Differentiation_and_Evolutionary_Coefficient.md`](./12_Complexity_Differentiation_and_Evolutionary_Coefficient.md).
 
 ---
 
@@ -772,7 +785,7 @@ Where:
 - $B_H$ = Horizontal drive balance (Agency ↔ Communion alignment)
 - $B_V$ = Vertical drive balance (Eros ↔ Agape alignment)
 
-When $G_z > 70$, the contact boundary is in its ideal selectively permeable state. The holon continuously ingests the environment, transmuting every event into evolutionary fuel without generating shadow fractures. This is the ambient condition for stable, permanent scale-up transitions, but not the whole evolutionary condition: stable scale-up also requires directional commitment, metabolizable novelty, domain differentiation-integration, and rewrite/inclusion capacity (see the proposed $E_z$ bridge in [`09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md`](./09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md)).
+When $G_z > 70$, the contact boundary is in its ideal selectively permeable state. The holon continuously ingests the environment, transmuting every event into evolutionary fuel without generating shadow fractures. This is the ambient condition for stable, permanent scale-up transitions, but not the whole evolutionary condition: stable scale-up also requires directional commitment, metabolizable novelty, domain differentiation-integration, and rewrite/inclusion capacity (see the proposed $E_z$ bridge in [`12_Complexity_Differentiation_and_Evolutionary_Coefficient.md`](./12_Complexity_Differentiation_and_Evolutionary_Coefficient.md)).
 
 - **Simple holons** (atoms, molecules) naturally maintain $G_z > 70$ — their boundary operators are balanced by physical laws
 - **Complex holons** (organisms, civilizations) must consciously maintain $G_z > 70$ — their boundary operators are balanced by conscious awareness
@@ -798,7 +811,7 @@ The attractor fields are always existent in the backdrop. The holon evolves by r
 
 ## 15. Goldilocks Equilibrium: Metric-Derived Metabolic Balance
 
-The holon's capacity to maintain balanced metabolic flow is expressed as the **Goldilocks equilibrium value ($G_z$)**, a metric-derived measure of lesser-cycle health (fully documented in `./06_Microcosmic_Metabolic_Architecture.md`). This replaces legacy definitions that treated the Goldilocks Zone as an external environmental buffer. In the current architecture, this is dynamic throughput equilibrium rather than static homeostasis; the proposed broader evolutionary coefficient is documented in `./09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md`.
+The holon's capacity to maintain balanced metabolic flow is expressed as the **Goldilocks equilibrium value ($G_z$)**, a metric-derived measure of lesser-cycle health (fully documented in `./06_Microcosmic_Metabolic_Architecture.md`). This replaces legacy definitions that treated the Goldilocks Zone as an external environmental buffer. In the current architecture, this is dynamic throughput equilibrium rather than static homeostasis; the proposed broader evolutionary coefficient is documented in `./12_Complexity_Differentiation_and_Evolutionary_Coefficient.md`.
 
 ### 15.1 Definition of $G_z$
 

@@ -11,12 +11,12 @@ related_documents:
   - _THEORY/02_Ontology/06_Microcosmic_Metabolic_Architecture.md
   - _THEORY/02_Ontology/07_Macrocosmic_Metabolic_Architecture.md
   - _THEORY/02_Ontology/08_Universal_Archetype_Anatomy.md
-  - _THEORY/02_Ontology/09a_Mind_Complex_Archetype_Architecture.md
-  - _THEORY/02_Ontology/09b_Body_Complex_Archetype_Architecture.md
-  - _THEORY/02_Ontology/09c_Spirit_Complex_Archetype_Architecture.md
-  - _THEORY/02_Ontology/09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md
-  - _THEORY/02_Ontology/10_Holonic_Typology_Derivator.md
-  - _THEORY/02_Ontology/11_Significator_Valence_and_Type_Derivation.md
+  - _THEORY/02_Ontology/09_Mind_Complex_Archetype_Architecture.md
+  - _THEORY/02_Ontology/10_Body_Complex_Archetype_Architecture.md
+  - _THEORY/02_Ontology/11_Spirit_Complex_Archetype_Architecture.md
+  - _THEORY/02_Ontology/12_Complexity_Differentiation_and_Evolutionary_Coefficient.md
+  - _THEORY/02_Ontology/13_Holonic_Typology_Derivator.md
+  - _THEORY/02_Ontology/14_Significator_Valence_and_Type_Derivation.md
 subtitle: "The Master Map — Every Component of the Ontological Holonic Architecture, with the Gz and Pz Health Metrics Articulated in Full"
 ---
 
@@ -65,17 +65,17 @@ The `02_Ontology/` documents are numbered in dependency/study order:
 | 06 | [`06_Microcosmic_Metabolic_Architecture`](./06_Microcosmic_Metabolic_Architecture.md) | **the lesser cycle** (M·P·C·E, drives, shadows, $G_z$) |
 | 07 | [`07_Macrocosmic_Metabolic_Architecture`](./07_Macrocosmic_Metabolic_Architecture.md) | **the greater cycle** (S·G reservoirs, T·Ch currencies, $P_z$) |
 | 08 | [`08_Universal_Archetype_Anatomy`](./08_Universal_Archetype_Anatomy.md) | **ai-draft** universal processing anatomy of the eight archetypes |
-| 09a | [`09a_Mind_Complex_Archetype_Architecture`](./09a_Mind_Complex_Archetype_Architecture.md) | **R&D draft** Mind complex as interior-model domain |
-| 09b | [`09b_Body_Complex_Archetype_Architecture`](./09b_Body_Complex_Archetype_Architecture.md) | **R&D draft** Body complex as operational-substrate domain |
-| 09c | [`09c_Spirit_Complex_Archetype_Architecture`](./09c_Spirit_Complex_Archetype_Architecture.md) | **R&D draft** Spirit complex as individual-collective channel and gateway architecture |
-| 09d | [`09d_Complexity_Differentiation_and_Evolutionary_Coefficient`](./09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md) | **R&D draft** how complexity splits into Mind/Body/Spirit and how $G_z$ becomes stable evolutionary trajectory |
-| 10 | [`10_Holonic_Typology_Derivator`](./10_Holonic_Typology_Derivator.md) | Type = valence; the periodic-table-of-holons derivator |
-| 11 | [`11_Significator_Valence_and_Type_Derivation`](./11_Significator_Valence_and_Type_Derivation.md) | how lesser-cycle deficits become Significator valence → types |
-| 12–14 | [`12_Causal`](./12_Causal_Realm_Octave.md) / [`13_Subtle`](./13_Subtle_Realm_Octave.md) / [`14_Gross`](./14_Gross_Realm_Octave.md) `_Realm_Octave` | the three manifestation octaves |
-| 15–16 | [`15_Causal_to_Subtle_Bridge`](./15_Causal_to_Subtle_Bridge.md) / [`16_Subtle_to_Subatomic_Bridge`](./16_Subtle_to_Subatomic_Bridge.md) | the inter-octave seams |
-| 17 | [`17_Invariant_Bridge`](./17_Invariant_Bridge.md) | the same architecture recurs at every octave |
-| 18 | [`18_Involution_Sequence`](./18_Involution_Sequence.md) | the full involutionary descent |
-| 19 | [`19_Universal_Evolutionary_Protocol`](./19_Universal_Evolutionary_Protocol.md) | the 8-step protocol across scales |
+| 09a | [`09a_Mind_Complex_Archetype_Architecture`](./09_Mind_Complex_Archetype_Architecture.md) | **R&D draft** Mind complex as interior-model domain |
+| 09b | [`09b_Body_Complex_Archetype_Architecture`](./10_Body_Complex_Archetype_Architecture.md) | **R&D draft** Body complex as operational-substrate domain |
+| 09c | [`09c_Spirit_Complex_Archetype_Architecture`](./11_Spirit_Complex_Archetype_Architecture.md) | **R&D draft** Spirit complex as individual-collective channel and gateway architecture |
+| 09d | [`09d_Complexity_Differentiation_and_Evolutionary_Coefficient`](./12_Complexity_Differentiation_and_Evolutionary_Coefficient.md) | **R&D draft** how complexity splits into Mind/Body/Spirit and how $G_z$ becomes stable evolutionary trajectory |
+| 10 | [`10_Holonic_Typology_Derivator`](./13_Holonic_Typology_Derivator.md) | Type = valence; the periodic-table-of-holons derivator |
+| 11 | [`11_Significator_Valence_and_Type_Derivation`](./14_Significator_Valence_and_Type_Derivation.md) | how lesser-cycle deficits become Significator valence → types |
+| 12–14 | [`12_Causal`](./15_Causal_Realm_Octave.md) / [`13_Subtle`](./16_Subtle_Realm_Octave.md) / [`14_Gross`](./17_Gross_Realm_Octave.md) `_Realm_Octave` | the three manifestation octaves |
+| 15–16 | [`15_Causal_to_Subtle_Bridge`](./18_Causal_to_Subtle_Bridge.md) / [`16_Subtle_to_Subatomic_Bridge`](./19_Subtle_to_Subatomic_Bridge.md) | the inter-octave seams |
+| 17 | [`17_Invariant_Bridge`](./20_Invariant_Bridge.md) | the same architecture recurs at every octave |
+| 18 | [`18_Involution_Sequence`](./21_Involution_Sequence.md) | the full involutionary descent |
+| 19 | [`19_Universal_Evolutionary_Protocol`](./22_Universal_Evolutionary_Protocol.md) | the 8-step protocol across scales |
 
 ---
 
@@ -252,7 +252,7 @@ To validate the $G_z$/$P_z$ hypothesis, the load-bearing joints are:
 
 > **Evolutionary coefficient bridge.** $G_z$ is the lesser-cycle engine condition, not
 > the whole trajectory. The proposed draft bridge
-> [`09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md`](./09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md)
+> [`12_Complexity_Differentiation_and_Evolutionary_Coefficient.md`](./12_Complexity_Differentiation_and_Evolutionary_Coefficient.md)
 > adds $E_z$ as a validation target for progressive development: $G_z$ plus $P_z$ plus
 > metabolizable novelty, domain differentiation-integration, and rewrite/inclusion
 > capacity.

@@ -7,8 +7,8 @@ holon_id: meta-theory-core
 related_documents:
   - _THEORY/02_Ontology/06_Microcosmic_Metabolic_Architecture.md
   - _THEORY/02_Ontology/07_Macrocosmic_Metabolic_Architecture.md
-  - _THEORY/02_Ontology/11_Significator_Valence_and_Type_Derivation.md
-  - _THEORY/02_Ontology/19_Universal_Evolutionary_Protocol.md
+  - _THEORY/02_Ontology/14_Significator_Valence_and_Type_Derivation.md
+  - _THEORY/02_Ontology/22_Universal_Evolutionary_Protocol.md
   - _THEORY/02_Ontology/04_Scalar_Metric.md
   - _THEORY/01_Epistemology/4_Type_Validation_Protocol.md
 subtitle: "Valence as the Significator's Bonding-Disposition toward the Great Way — Deriving the Periodic Table of Holons at Any Scale"
@@ -24,7 +24,7 @@ entirely in the dual metabolism
 ([`06_Microcosmic_Metabolic_Architecture.md`](./06_Microcosmic_Metabolic_Architecture.md) +
 [`07_Macrocosmic_Metabolic_Architecture.md`](./07_Macrocosmic_Metabolic_Architecture.md)).
 Its mechanism layer — how valence is produced and how configurations enumerate types — is
-[`11_Significator_Valence_and_Type_Derivation.md`](./11_Significator_Valence_and_Type_Derivation.md).
+[`14_Significator_Valence_and_Type_Derivation.md`](./14_Significator_Valence_and_Type_Derivation.md).
 
 > Typology is derived **from metabolism**, never from atomic numerology. The atomic periodic
 > table is a *witness* of this derivator — a printout, not the source. The account of why
@@ -61,7 +61,7 @@ current state.
 > holons inside a shared Great Way.
 
 The grounding chain (full mechanism in
-[`11_Significator_Valence_and_Type_Derivation.md`](./11_Significator_Valence_and_Type_Derivation.md)):
+[`14_Significator_Valence_and_Type_Derivation.md`](./14_Significator_Valence_and_Type_Derivation.md)):
 
 1. The per-component lesser cycles are **open** — a holon cannot supply its own Catalyst; it must ingest from the environment/other holons.
 2. That openness is a **metabolic deficit** — specific unmet digestion demands.

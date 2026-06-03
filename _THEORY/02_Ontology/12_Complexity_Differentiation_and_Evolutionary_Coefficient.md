@@ -11,11 +11,11 @@ related_documents:
   - _THEORY/02_Ontology/06_Microcosmic_Metabolic_Architecture.md
   - _THEORY/02_Ontology/07_Macrocosmic_Metabolic_Architecture.md
   - _THEORY/02_Ontology/08_Universal_Archetype_Anatomy.md
-  - _THEORY/02_Ontology/09a_Mind_Complex_Archetype_Architecture.md
-  - _THEORY/02_Ontology/09b_Body_Complex_Archetype_Architecture.md
-  - _THEORY/02_Ontology/09c_Spirit_Complex_Archetype_Architecture.md
-  - _THEORY/02_Ontology/11_Significator_Valence_and_Type_Derivation.md
-  - _THEORY/02_Ontology/19_Universal_Evolutionary_Protocol.md
+  - _THEORY/02_Ontology/09_Mind_Complex_Archetype_Architecture.md
+  - _THEORY/02_Ontology/10_Body_Complex_Archetype_Architecture.md
+  - _THEORY/02_Ontology/11_Spirit_Complex_Archetype_Architecture.md
+  - _THEORY/02_Ontology/14_Significator_Valence_and_Type_Derivation.md
+  - _THEORY/02_Ontology/22_Universal_Evolutionary_Protocol.md
 subtitle: "From Goldilocks Throughput to Complexity Differentiation, Stable Scale-Up, and Predictive Holonic Upgrade"
 ---
 
