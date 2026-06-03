@@ -486,103 +486,21 @@ Where:
 
 ## 13. Intra-Holonic Metabolic Integrity Dynamics
 
-### 13.1 The Core Principle
+### 13.1 Core Principle & Cross-References
+The 4 drives (Agency, Communion, Eros, Agape) are contact-boundary operators regulating the single metabolic flow of Catalyst ⇄ Experience transmutation between the Matrix (UL) and Potentiator (LL). 
 
-The 4 drives (Agency, Communion, Eros, Agape) are contact-boundary operators regulating the single metabolic flow of Catalyst → Experience transmutation between the Matrix (UL) and Potentiator (LL). When the boundary operators are balanced, the evolutionary protocol unfolds at the Goldilocks equilibrium (see Section 15). When the operators are dysregulated, the holon's metabolic integrity decomposes through two interconnected dynamics: the hyper-ingestion loop (addiction) and the hypo-ingestion path (allergy).
+The detailed structure of the lesser cycle (reservoirs, currencies, metabolic loops, digestive shadows, and contact boundary distortions) is specified in [`06_Microcosmic_Metabolic_Architecture.md`](./06_Microcosmic_Metabolic_Architecture.md). The corresponding greater cycle structure (Significator, Great Way, Choice, Transformation, macro-shadows, and polarization $P_z$) is specified in [`07_Macrocosmic_Metabolic_Architecture.md`](./07_Macrocosmic_Metabolic_Architecture.md).
 
-These two dynamics are NOT separate — they are two faces of the same metabolic dysregulation. The hyper-ingestion loop is ACTIVE over-consumption (the holon ingests more Catalyst or Experience than it can digest). The hypo-ingestion path is PASSIVE starvation (the holon fails to ingest the Catalyst or Experience it requires). Both degrade metabolic integrity, and they often co-occur: a holon can hyper-ingest in one loop while hypo-ingesting in the other.
+For the purpose of the Universal Evolutionary Protocol, metabolic integrity decomposes or integrates during the 8 developmental steps of the lesser cycle through two coupled pathologies:
+1. **Hyper-Ingestion Loop (Active Decomposition / Addiction):** The active over-consumption of Catalyst (in Loop A) or Experience (in Loop B).
+2. **Hypo-Ingestion Path (Passive Starvation / Allergy):** The passive starvation of Catalyst (in Loop A) or Experience (in Loop B).
 
-### 13.2 The Healthy State: Balanced Metabolic Flow
+### 13.2 Developmental Pathologies: The 8-Step Mappings
 
-When all 4 boundary operators are harmoniously regulating the single metabolic flow:
-- **Agency** contracts the boundary appropriately — the holon maintains Matrix sovereignty without isolation
-- **Communion** expands the boundary appropriately — the holon receives external Catalyst without collapsing into confluence
-- **Eros** opens the boundary upward — the Matrix reaches toward the Potentiator for evolutionary growth, without bypassing integration
-- **Agape** opens the boundary downward — the Potentiator's blueprints return to the Matrix for embodiment, without regressing
+At each step of the evolutionary protocol, metabolic inefficiencies manifest as distinct dark or golden addictions (hyper-ingestion) and allergies (hypo-ingestion).
 
-The evolutionary protocol unfolds at the **Goldilocks equilibrium ($G_z > 70$)** determined by the holon's complexity. The holon processes Catalyst into Experience cleanly through both metabolic loops, and the contact boundary is properly calibrated — selectively permeable to admit nourishing Catalyst and screen out toxins, while maintaining sufficient Experience flow to the Potentiator.
-
-### 13.3 The Unified Shadow Model: Metabolic Digestive Inefficiencies
-
-In the unified lesser-cycle architecture (see `./06_Microcosmic_Metabolic_Architecture.md`, Section 4), shadows are **not** static structural entities or the product of a 4x4 drive-siloed grid. They are **derived metabolic loop digestive inefficiencies** — specific imbalances in the ingestion-digestion cycle between the Matrix and Potentiator.
-
-| Shadow Quadrant | Metabolic Inefficiency | Loop | Hyper/Hypo | Digestion Failure |
-|-----------------|----------------------|------|------------|-------------------|
-| **Dark-Addiction** | Current-state hyper-ingestion | Loop A (Matrix ingests Catalyst → Experience) | Hyper: excess Catalyst held without metabolizing | Matrix is congested with un-metabolized historical events; fixation on lower-stage structures; repetition compulsion |
-| **Dark-Allergy** | Current-state hypo-ingestion | Loop A (Matrix ingests Catalyst → Experience) | Hypo: deficient Catalyst allowed to enter | Matrix rejects necessary developmental friction; fragile configuration lacking consolidated foundations; isolation |
-| **Golden-Addiction** | Latent-state hyper-ingestion | Loop B (Potentiator ingests Experience → Catalyst) | Hyper: excess ungrounded Experience floods Potentiator | Substitute-transcendence signature; premature structural expansion without stable Matrix foundation |
-| **Golden-Allergy** | Latent-state hypo-ingestion | Loop B (Potentiator ingests Experience → Catalyst) | Hypo: deficient Experience nourishes Potentiator | Active refusal of emergence; Potentiator cannot generate evolved Catalyst to pull the Matrix forward |
-
-This 2x2 metabolic model replaces the legacy 16-cell drive-siloed grid. The shadow quadrants are derived properties of *metabolic flow efficiency*, not independent structural dimensions crossed with each drive.
-
-### 13.4 The Hyper-Ingestion Loop (Active Decomposition)
-
-When one or both metabolic loops suffer from hyper-ingestion (addiction), the holon enters an active decomposition cycle. The loop operates across all 4 quadrants simultaneously:
-
-#### The Loop Mechanics
-
-**Step 1 — Metabolic Hyper-Ingestion Emerges:**
-One of the two metabolic loops becomes fixated on over-consumption. In Loop A (Matrix), hyper-ingestion means excess Catalyst accumulates without being metabolized to Experience. In Loop B (Potentiator), hyper-ingestion means excess Experience floods the Potentiator without generating refined Catalyst.
-
-**Step 2 — Contact Boundary Distorts:**
-The hyper-ingestion distorts the contact boundary between the Matrix and Potentiator:
-- **Loop A hyper-ingestion (Dark-addiction)** → Boundary becomes rigid and hyper-permeable to familiar Catalyst only; the Matrix locks onto historical patterns
-- **Loop B hyper-ingestion (Golden-addiction)** → Boundary becomes hyper-permeable to ungrounded Experience; the Potentiator floods the Matrix with premature blueprints
-
-**Step 3 — Catalyst Selection Becomes Pathological:**
-The distorted boundary selectively ingests only material that reinforces the metabolic imbalance:
-- **Dark-addiction** ingests Catalyst that confirms "the old way is the only way"
-- **Golden-addiction** ingests Experience that confirms "transcendence is the only path"
-
-**Step 4 — Experience Generation Becomes Skewed:**
-The pathological Catalyst or Experience is processed through the dysregulated loops, generating output that reinforces the hyper-ingestion:
-- The Matrix (UL) is modified in a way that deepens the fixation
-- The Potentiator (LL) is blocked from balanced informing of the Matrix
-- The Infrastructure (UR) develops in a one-sided way
-- The Catalyst Field (LR) is filtered to only deliver reinforcing material
-
-**Step 5 — Metabolic Inefficiency Deepens:**
-The skewed processing deepens the digestive inefficiency:
-- **Dark-addiction deepens:** The holon clings more tightly to un-metabolized Catalyst
-- **Golden-addiction deepens:** The holion floods further with ungrounded Experience
-- The Goldilocks metric $G_z$ drops below the equilibrium threshold
-- The holon's capacity to process healthy Catalyst decreases
-
-**Step 6 — Structural Integrity Degrades:**
-The holon's internal structure begins to fragment:
-- **UL (Matrix):** The conscious mind becomes dominated by the metabolic imbalance
-- **UR (Infrastructure):** The body/brain/technology develops one-sidedly
-- **LL (Potentiator):** The emergent unconscious is increasingly blocked or flooded
-- **LR (Catalyst Field):** The collective systems the holon participates in become distorted
-
-**Step 7 — Cross-Axis Contamination:**
-The pathology spreads across quadrants:
-- A pathology in UL (Matrix) distorts UR (Infrastructure) — the mind's metabolic imbalance is reflected in the body
-- A pathology in UR (Infrastructure) distorts LL (Potentiator) — the physical blocks the subtle
-- A pathology in LL (Potentiator) distorts LR (Catalyst Field) — the subtle distorts the collective
-- A pathology in LR (Catalyst Field) distorts UL (Matrix) — the collective conditions the individual
-
-**Step 8 — Return to Step 1:**
-The cycle repeats with increased intensity. Each iteration:
-- Deepens the hyper-ingestion
-- Distorts the boundary further
-- Narrows the Catalyst or Experience selection
-- Skews the metabolic output more
-- Degrades structural integrity further
-- Accelerates decomposition
-
-#### The Loop Across the 4 Quadrants
-
-| Quadrant | How It Degrades | Signature Pathology |
-|----------|----------------|-------------------|
-| **UL (Matrix)** | The conscious mind becomes dominated by the metabolic imbalance | Dark-addiction → rigid ego locked in historical patterns; Golden-addiction → inflated ego chasing ungrounded states |
-| **UR (Infrastructure)** | The body/brain/technology develops one-sidedly | Dark-addiction → armoured, defensive body; Golden-addiction → disembodied "ascended" body |
-| **LL (Potentiator)** | The emergent unconscious is blocked or flooded | Dark-addiction → cannot receive from Potentiator; Golden-addiction → fused with Potentiator, overwhelmed by ungrounded blueprints |
-| **LR (Catalyst Field)** | The collective systems become distorted | Dark-addiction → rigid conservative systems that resist new Catalyst; Golden-addiction → chaotic systems chasing next innovation |
-
-#### The Loop Across the 8 Steps
-
-At each step of the evolutionary protocol, the hyper-ingestion loop manifests differently through the two metabolic pathways:
+#### The Hyper-Ingestion Loop (Addictions) Across the 8 Steps
+At each step, Loop A (Matrix) or Loop B (Potentiator) hyper-ingestion blocks development:
 
 | Step | Ray | Dark-Addiction (Loop A Hyper-ingestion) | Golden-Addiction (Loop B Hyper-ingestion) |
 |------|-----|-----------------------------------------|------------------------------------------|
@@ -595,71 +513,8 @@ At each step of the evolutionary protocol, the hyper-ingestion loop manifests di
 | 7 | Violet | Excess convergent Catalyst un-metabolized; cosmic fixation | Premature return bypass; dissolves individuality too soon |
 | 8 | Return | Excess return Catalyst un-metabolized; attachment to form | Cannot release into next octave; stays in the return |
 
-### 13.5 The Hypo-Ingestion Path (Passive Starvation)
-
-When one or both metabolic loops suffer from hypo-ingestion (allergy), the holon enters a passive starvation cycle:
-
-#### The Starvation Mechanics
-
-**Step 1 — Metabolic Hypo-Ingestion Emerges:**
-One of the two metabolic loops fails to ingest sufficient input. In Loop A (Matrix), hypo-ingestion means deficient Catalyst enters — the Matrix starves of developmental friction. In Loop B (Potentiator), hypo-ingestion means deficient Experience flows — the Potentiator starves of nourishing integrated meaning.
-
-**Step 2 — Contact Boundary Becomes Blocked:**
-The hypo-ingestion blocks the contact boundary in the corresponding direction:
-- **Loop A hypo-ingestion (Dark-allergy)** → Boundary closes to external Catalyst; Matrix cannot receive what it needs for development
-- **Loop B hypo-ingestion (Golden-allergy)** → Boundary blocks Experience from reaching Potentiator; Potentiator cannot generate evolved Catalyst
-
-**Step 3 — Catalyst or Experience Starvation Begins:**
-The blocked boundary cannot ingest what the metabolic loop requires:
-- **Dark-allergy** cannot ingest Catalyst that would challenge the current Matrix configuration
-- **Golden-allergy** cannot transmit Experience that would differentiate the Potentiator's higher blueprints in invariant order
-
-**Step 4 — Metabolic Arrest Follows:**
-Without input, no output is generated in the starved loop:
-- The Matrix (UL) receives no new Catalyst in the blocked direction
-- The Potentiator (LL) cannot inform the Matrix with evolved Catalyst
-- The Infrastructure (UR) atrophies from disuse
-- The Catalyst Field (LR) becomes irrelevant
-
-**Step 5 — Evolution Stops:**
-Without metabolic throughput, the holon cannot evolve:
-- The holon's developmental trajectory stalls
-- The Goldilocks metric $G_z$ drops toward the stagnation range ($< 30$)
-- The attractor field for the next step becomes invisible
-
-**Step 6 — Structural Integrity Degrades from Starvation:**
-The holon's internal structure atrophies in the starved metabolic direction:
-- **UL (Matrix):** The conscious mind loses capacity in the direction of the blocked loop
-- **UR (Infrastructure):** The body/brain/technology atrophies from disuse
-- **LL (Potentiator):** The emergent unconscious becomes inaccessible
-- **LR (Catalyst Field):** The collective systems become irrelevant
-
-**Step 7 — Regression Begins:**
-The holon regresses to a lower complexity where the blocked metabolic loop was not needed:
-- The holon's effective altitude drops
-- Lower-stage patterns re-emerge
-- The holon's complexity decreases
-- The holon's capacity to process even baseline Catalyst diminishes
-
-**Step 8 — Cross-Axis Atrophy:**
-The starvation spreads across quadrants:
-- A starvation in UL (Matrix) causes atrophy in UR (Infrastructure)
-- A starvation in UR (Infrastructure) causes atrophy in LL (Potentiator)
-- A starvation in LL (Potentiator) causes atrophy in LR (Catalyst Field)
-- A starvation in LR (Catalyst Field) causes atrophy in UL (Matrix)
-
-#### The Hypo-Ingestion Across the 4 Quadrants
-
-| Quadrant | How It Starves | Signature Pathology |
-|----------|---------------|-------------------|
-| **UL (Matrix)** | The conscious mind loses capacity in the starved direction | Dark-allergy → cannot consolidate foundations; Golden-allergy → cannot access higher potentials |
-| **UR (Infrastructure)** | The body/brain/technology atrophies from disuse | Dark-allergy → body weakens from lack of survival Catalyst; Golden-allergy → body rigidifies against emergent Experience |
-| **LL (Potentiator)** | The emergent unconscious becomes inaccessible | Dark-allergy → cannot individuate from Potentiator; Golden-allergy → cannot receive from Potentiator |
-| **LR (Catalyst Field)** | The collective systems become irrelevant | Dark-allergy → cannot participate in collective Catalyst exchange; Golden-allergy → collective has no evolved direction |
-
-#### The Hypo-Ingestion Across the 8 Steps
-
-At each step of the evolutionary protocol, the hypo-ingestion path manifests differently:
+#### The Hypo-Ingestion Path (Allergies) Across the 8 Steps
+At each step, Loop A (Matrix) or Loop B (Potentiator) hypo-ingestion starves development:
 
 | Step | Ray | Dark-Allergy (Loop A Hypo-ingestion) | Golden-Allergy (Loop B Hypo-ingestion) |
 |------|-----|---------------------------------------|----------------------------------------|
@@ -672,183 +527,34 @@ At each step of the evolutionary protocol, the hypo-ingestion path manifests dif
 | 7 | Violet | Rejects convergent Catalyst; cannot unify | Blocks convergent Experience; cosmic terror of dissolution |
 | 8 | Return | Rejects return Catalyst; cannot transcend | Blocks return Experience; refuses the source call |
 
-### 13.6 The Integration of Hyper-Ingestion and Hypo-Ingestion
+### 13.3 Metabolic Restoration & Transformation Vectors
+To restore balanced metabolic flow, two transformation vectors are employed:
+- **Heal/Evolve (Bottom-Up):** Agape (opens boundary downward to drain excess accumulated Catalyst) + Agency (contracts boundary to process held material) to clear Loop A hyper-ingestion.
+- **Evolve/Heal (Top-Down):** Eros (opens boundary upward to transmit Experience) + Communion (expands boundary to join with emergent patterns) to clear Loop B hypo-ingestion.
 
-The hyper-ingestion loop and the hypo-ingestion path are NOT separate — they are two faces of the same metabolic dysregulation. They often co-occur:
-
-**Co-Occurrence Pattern 1: Hyper in One Loop, Hypo in the Other**
-- Example: Dark-addiction (Loop A hyper-ingestion — excess un-metabolized Catalyst in Matrix) + Golden-allergy (Loop B hypo-ingestion — deficient Experience reaching Potentiator)
-- The Matrix is stuffed with historical material that cannot be processed, while the Potentiator starves for the Experience that would catalyze emergence
-- The fixation on the past prevents growth, and the blocked emergence reinforces the fixation
-
-**Co-Occurrence Pattern 2: Hyper and Hypo in the Same Loop**
-- Example: Loop A: Dark-addiction (excess survival Catalyst) + Dark-allergy (rejects growth Catalyst)
-- The holon over-consumes one type of Catalyst while starving for another
-- Compulsive focus on survival prevents intake of developmental challenges
-
-**Co-Occurrence Pattern 3: Cross-Loop Metabolic Stall**
-- Example: Dark-addiction (Loop A hyper) + Golden-allergy (Loop B hypo)
-- The holon fixates on what it already has (un-metabolized historical material) while refusing the Experience that would differentiate its next stage in invariant order
-- The dark fixation is a substitute for the emergence it fears
-
-**Co-Occurrence Pattern 4: All Four Metabolic Inefficiencies Simultaneously**
-- Dark-addiction + Dark-allergy + Golden-addiction + Golden-allergy all active
-- Both metabolic loops are maximally dysregulated
-- The Goldilocks metric $G_z$ nears zero; structural integrity collapses entirely
-
-### 13.7 The Four Contact Boundary Distortions
-
-The contact boundary distortions arise from specific metabolic inefficiencies:
-
-| Distortion | Primary Metabolic Inefficiency | What Happens | Effect on Metabolic Flow |
-|------------|-------------------------------|--------------|--------------------------|
-| **Confluence** (Boundary Collapse) | Golden-addiction (emergent hyper-ingestion) — excess Experience floods the boundary | Self-other separation dissolves; the Matrix fuses with the environment | Cannot distinguish own Catalyst from others' demands; ingests others' unprocessed material as own |
-| **Isolation** (Boundary Rigidity) | Dark-allergy (submergent hypo-ingestion) — deficient Catalyst starves the boundary | Boundary becomes heavily armored and completely impermeable | Blocks all external input; both metabolic loops starve |
-| **Retroflection** (Boundary Turns Inward) | Dark-addiction (submergent hyper-ingestion) — un-metabolized Catalyst accumulates and is turned against the self | The individual splits the self, directing unprocessed material inward | Processes Catalyst against the self instead of through the metabolic loops |
-| **Projection** (Boundary Expels Contents) | Golden-allergy (emergent hypo-ingestion) — deficient Experience forces expulsion | The Matrix disowns its un-metabolized contents and projects them onto external actors | Perceives the environment as possessing the traits the ego refuses to metabolize |
-
-### 13.8 The Healing Dynamics
-
-Healing requires restoring balanced metabolic flow across both lesser-cycle loops:
-
-#### The 4 Metabolic Restoration Operations
-
-| Operation | What It Does | When It's Needed | Boundary Operators Involved |
-|-----------|--------------|------------------|-----------------------------|
-| **Drain** | Drains excess un-metabolized Catalyst from the Matrix | Dark-addiction (Loop A hyper-ingestion) — Matrix is congested | Agape opens boundary downward to release accumulated material; Agency contracts to contain the release |
-| **Open** | Opens the boundary to admit deficient Catalyst | Dark-allergy (Loop A hypo-ingestion) — Matrix is starved | Communion expands boundary to receive external Catalyst; Agency relaxes defensive contraction |
-| **Ground** | Grounds excess Experience into the Matrix | Golden-addiction (Loop B hyper-ingestion) — Potentiator is flooded | Agape opens boundary downward to incarnate the blueprints; Agency contracts to embody them |
-| **Elevate** | Lifts blocked Experience into the Potentiator | Golden-allergy (Loop B hypo-ingestion) — Potentiator is starved | Eros opens boundary upward to transmit Experience; Communion expands to join with emergent patterns |
-
-#### The Two Transformation Vectors
-
-**Heal/Evolve (Bottom-Up) — resolving Loop A dysregulation first:**
-- **Agape** opens the boundary downward — draining excess accumulated Catalyst from the Matrix
-- **Agency** contracts the boundary for sovereign self-examination — processing what was held
-- The Dark-addiction (submergent hyper-ingestion) is cleared
-- The Matrix becomes more expansive and available for new Catalyst
-- The holon can now transmit Experience to the Potentiator
-- **Limitation:** If Loop B hypo-ingestion (Golden-allergy) remains, produces a "clean but stuck" state
-
-**Evolve/Heal (Top-Down) — resolving Loop B dysregulation first:**
-- **Eros** opens the boundary upward — transmitting Experience to the Potentiator
-- **Communion** expands the boundary to join with emergent patterns — allowing the Potentiator to generate evolved Catalyst
-- The Golden-allergy (emergent hypo-ingestion) is cleared
-- The Potentiator generates fresh Catalyst that pulls the Matrix forward
-- The Loop A hyper-ingestion is automatically dissolved (transcend and include)
-- **Limitation:** If Loop A hyper-ingestion (Dark-addiction) remains unaddressed, produces
-  substitute-transcendence bypass
-
-**The Integration:**
-Both vectors must operate simultaneously for genuine evolution:
-- Heal/Evolve drains the excess and opens the Matrix
-- Evolve/Heal feeds the Potentiator and differentiates emergence in invariant order
-- Together they restore the Goldilocks equilibrium ($G_z > 70$) — the holon achieves integrative transcendence
-
-#### The Healing Across the 4 Quadrants
-
-| Quadrant | What Metabolic Restoration Looks Like | What Continued Dysregulation Looks Like |
-|----------|--------------------------------------|----------------------------------------|
-| **UL (Matrix)** | The conscious mind becomes clear, expansive, and responsive with balanced metabolic flow | The conscious mind becomes rigid (hyper-ingested) or contracted (hypo-ingested) |
-| **UR (Infrastructure)** | The body/brain/technology becomes balanced and capable | The body/brain/technology becomes one-sided (hyper) or atrophied (hypo) |
-| **LL (Potentiator)** | The emergent unconscious becomes accessible and informing | The emergent unconscious becomes flooded (hyper) or blocked (hypo) |
-| **LR (Catalyst Field)** | The collective systems become supportive and evolving | The collective systems become distorted (hyper) or irrelevant (hypo) |
-
-### 13.9 The General-Holonic Application
-
-This metabolic dynamics applies to ALL holons at ALL scales:
-
-**At the Atomic Scale (S10):**
-- Bounday operators: Agency contracts electron configuration; Communion expands for bonding; Eros excites to higher states; Agape de-excites to lower states
-- Loop A (Matrix) hyper-ingestion (Dark-addiction): excess energy held in excited state without radiative relaxation
-- Loop B (Potentiator) hypo-ingestion (Golden-allergy): deficient virtual photon exchange prevents bonding
-
-**At the Cellular Scale (S08):**
-- Boundary operators: Agency maintains membrane integrity; Communion communicates for tissue formation; Eros differentiates; Agape dedifferentiates
-- Loop A hyper-ingestion (Dark-addiction): excess metabolic material not processed — rigid membrane, cannot communicate, cancer
-- Loop B hypo-ingestion (Golden-allergy): deficient differentiation signals — stays stem cell, cannot form tissues, organism cannot develop
-
-**At the Population Scale (S06):**
-- Boundary operators: Agency maintains cultural identity; Communion forms alliances; Eros evolves complexity; Agape returns to roots
-- Loop A hyper-ingestion (Dark-addiction): excess cultural Catalyst un-metabolized — rigid identity, cannot assimilate, isolation
-- Loop B hypo-ingestion (Golden-allergy): deficient civilizational Experience reaching the Potentiator — cannot evolve, stays tribal, regression
-
-### 13.10 The Goldilocks Equilibrium
-
-When all 4 boundary operators are balanced, the holon evolves at the **Goldilocks equilibrium** defined by the metric:
-
-$$G_z = 100 \times (\eta_M \cdot \eta_P \cdot B_H \cdot B_V)^{1/4}$$
-
-Where:
-- $\eta_M$ = Submergent digestion efficiency (Loop A throughput)
-- $\eta_P$ = Emergent digestion efficiency (Loop B throughput)
-- $B_H$ = Horizontal drive balance (Agency ↔ Communion alignment)
-- $B_V$ = Vertical drive balance (Eros ↔ Agape alignment)
-
-When $G_z > 70$, the contact boundary is in its ideal selectively permeable state. The holon continuously ingests the environment, transmuting every event into evolutionary fuel without generating shadow fractures. This is the ambient condition for stable, permanent scale-up transitions, but not the whole evolutionary condition: stable scale-up also requires directional commitment, metabolizable novelty, domain differentiation-integration, and rewrite/inclusion capacity (see the proposed $E_z$ bridge in [`12_Complexity_Differentiation_and_Evolutionary_Coefficient.md`](./12_Complexity_Differentiation_and_Evolutionary_Coefficient.md)).
-
-- **Simple holons** (atoms, molecules) naturally maintain $G_z > 70$ — their boundary operators are balanced by physical laws
-- **Complex holons** (organisms, civilizations) must consciously maintain $G_z > 70$ — their boundary operators are balanced by conscious awareness
-
-The attractor fields are always existent in the backdrop. The holon evolves by resonating with these patterns and organizing itself more intelligently. The boundary operators are the mechanism of resonance. When the metabolic loops are balanced, the resonance is clean and $G_z$ remains in the Goldilocks range. When metabolic inefficiencies distort the loops, $G_z$ drops and the holon's structural integrity decomposes accordingly.
+When the horizontal and vertical boundary operators are aligned, the holon maintains the dynamic Goldilocks throughput equilibrium ($G_z > 70$), which is the ambient engine condition for stable stage transitions and permanent S-code scale-ups.
 
 ---
 
 ## 14. Summary of Corrections
 
-1. **Drives are contact-boundary operators** — Agency, Communion, Eros, Agape regulate the single metabolic flow between Matrix and Potentiator
-2. **Attractor fields are backdrop patterns** — always existent, not pulling forces
-3. **Indigo-Violet is integrative transcendence** — not dissolution
-4. **The sub-octave chain is transcend and include** — not dissolution
-5. **The 4 shadow quadrants are metabolic digestive inefficiencies** — dark-addiction (submergent hyper-ingestion), dark-allergy (submergent hypo-ingestion), golden-addiction (emergent hyper-ingestion), golden-allergy (emergent hypo-ingestion) — replacing the legacy 16-cell drive-siloed grid
-6. **The contact boundary distortions are metabolic blockages** — confluence, isolation, retroflection, projection
-7. **The catalyst-experience transmutation** — boundary operators regulate the two metabolic loops (Loop A: Matrix → Experience; Loop B: Potentiator → Catalyst)
-8. **The transformation vectors** — heal/evolve (Agape + Agency drain hyper-ingestion) and evolve/heal (Eros + Communion restore hypo-ingestion)
-9. **The decomposition dynamics** — hyper-ingestion loops (addiction) and hypo-ingestion paths (allergy), both derived from metabolic digestive inefficiencies
-10. **The Goldilocks equilibrium ($G_z$)** — metric-derived value $G_z = 100 \times (\eta_M \cdot \eta_P \cdot B_H \cdot B_V)^{1/4}$ defining the ideal metabolic balance (see Section 15 and `./06_Microcosmic_Metabolic_Architecture.md`)
+1. **Drives are contact-boundary operators** — Agency, Communion, Eros, Agape regulate the single metabolic flow between Matrix and Potentiator (see [`06_Microcosmic_Metabolic_Architecture.md`](./06_Microcosmic_Metabolic_Architecture.md) §5 and [`07_Macrocosmic_Metabolic_Architecture.md`](./07_Macrocosmic_Metabolic_Architecture.md) §4).
+2. **Attractor fields are backdrop patterns** — always existent, not pulling forces.
+3. **Indigo-Violet is integrative transcendence** — not dissolution.
+4. **The sub-octave chain is transcend and include** — not dissolution.
+5. **The 4 shadow quadrants are metabolic digestive inefficiencies** — dark-addiction (submergent hyper-ingestion), dark-allergy (submergent hypo-ingestion), golden-addiction (emergent hyper-ingestion), golden-allergy (emergent hypo-ingestion) — replacing the legacy 16-cell drive-siloed grid.
+6. **The contact boundary distortions are metabolic blockages** — confluence, isolation, retroflection, projection.
+7. **The catalyst-experience transmutation** — boundary operators regulate the two metabolic loops (Loop A: Matrix → Experience; Loop B: Potentiator → Catalyst).
+8. **The transformation vectors** — heal/evolve (Agape + Agency drain hyper-ingestion) and evolve/heal (Eros + Communion restore hypo-ingestion).
+9. **The decomposition dynamics** — hyper-ingestion loops (addiction) and hypo-ingestion paths (allergy), both derived from metabolic digestive inefficiencies.
+10. **The Goldilocks equilibrium ($G_z$)** — metric-derived value $G_z = 100 \times (\eta_M \cdot \eta_P \cdot B_H \cdot B_V)^{1/4}$ defining the ideal metabolic balance (see Section 15 and [`06_Microcosmic_Metabolic_Architecture.md`](./06_Microcosmic_Metabolic_Architecture.md) §6).
 
 ---
 
 ## 15. Goldilocks Equilibrium: Metric-Derived Metabolic Balance
 
-The holon's capacity to maintain balanced metabolic flow is expressed as the **Goldilocks equilibrium value ($G_z$)**, a metric-derived measure of lesser-cycle health (fully documented in `./06_Microcosmic_Metabolic_Architecture.md`). This replaces legacy definitions that treated the Goldilocks Zone as an external environmental buffer. In the current architecture, this is dynamic throughput equilibrium rather than static homeostasis; the proposed broader evolutionary coefficient is documented in `./12_Complexity_Differentiation_and_Evolutionary_Coefficient.md`.
+The holon's capacity to maintain balanced metabolic flow is expressed as the **Goldilocks equilibrium value ($G_z$)**, a metric-derived measure of lesser-cycle health. 
 
-### 15.1 Definition of $G_z$
+Rather than being defined as an external environmental buffer, $G_z$ represents the dynamic throughput equilibrium of the lesser cycle. The mathematical definition, threshold regimes (stagnant, volatile, and equilibrium), and the role of $G_z$ in stable stage-up transitions are fully specified in [`06_Microcosmic_Metabolic_Architecture.md`](./06_Microcosmic_Metabolic_Architecture.md) §6. 
 
-The Goldilocks metric is the geometric mean of four core metabolic variables:
-
-$$G_z = 100 \times (\eta_M \cdot \eta_P \cdot B_H \cdot B_V)^{1/4}$$
-
-| Variable | Description | Range |
-|----------|-------------|-------|
-| $\eta_M$ | Current-state digestion efficiency (Loop A: Matrix Catalyst → Experience throughput) | $[0, 1]$ |
-| $\eta_P$ | Latent-state digestion efficiency (Loop B: Potentiator Experience → Catalyst throughput) | $[0, 1]$ |
-| $B_H$ | Horizontal drive balance (Agency ↔ Communion alignment: $1 - \lvert Ag - Cm\rvert$) | $[0, 1]$ |
-| $B_V$ | Vertical drive balance (Eros ↔ Agape alignment: $1 - \lvert Er - Agp\rvert$) | $[0, 1]$ |
-
-### 15.2 $G_z$ Threshold Regimes
-
-```
-   Gz VALUE      METABOLIC PATHOLOGY                  EVOLUTIONARY VECTOR
-  ┌───────────┬─────────────────────────────────────┬────────────────────────────────────┐
-  │   < 30    │ Severe boundary distortion          │ Stagnant (atrophy or dissolution)  │
-  │           │ (isolation / confluence / trauma)   │                                    │
-  ├───────────┼─────────────────────────────────────┼────────────────────────────────────┤
-  │  30 - 70  │ Sub-optimal digestion               │ Volatile (erratic transitions,     │
-  │           │ (active hyper/hypo-ingestion)        │ state-only high inflation)         │
-  ├───────────┼─────────────────────────────────────┼────────────────────────────────────┤
-  │   > 70    │ Goldilocks equilibrium              │ Ideal evolutionary scale-up        │
-  │           │ (efficient metabolism, balanced)     │ (stable stage transitions)         │
-  └───────────┴─────────────────────────────────────┴────────────────────────────────────┘
-```
-
-When $G_z > 70$, the contact boundary is in its ideal selectively permeable state. Both metabolic loops operate with peak efficiency: the Matrix transmutes Catalyst into Experience cleanly, and the Potentiator digests Experience into evolved Catalyst without pathological accumulation or starvation.
-
-### 15.3 Metabolic Restoration via $G_z$
-
-The transformation vectors (Section 7) operate by moving $G_z$ across thresholds:
-
-- **Heal/Evolve (bottom-up):** Drains Loop A hyper-ingestion — clears excess un-metabolized Catalyst from the Matrix — raises $\eta_M$, improving $G_z$
-- **Evolve/Heal (top-down):** Restores Loop B hypo-ingestion — delivers deficient Experience to the Potentiator — raises $\eta_P$, improving $G_z$
-
-When $G_z > 70$, the horizontal ($B_H$) and vertical ($B_V$) boundary operators maintain harmonious resonance automatically. This self-stabilizing throughput provides the engine condition for stable scale transitions and permanent S-code scale-ups ($n \to n+1$), but it must be coupled with $P_z$ and the proposed $E_z$ factors to avoid mere homeostatic plateau. The scale-up is the **integrative-transcendence** of the sub-octave chain (Step 8).
+To transition from mere homeostatic throughput balance to stable evolutionary complexity increases, $G_z$ must be coupled with polarization ($P_z$) and the broader evolutionary coefficient ($E_z$) defined in [`12_Complexity_Differentiation_and_Evolutionary_Coefficient.md`](./12_Complexity_Differentiation_and_Evolutionary_Coefficient.md).
