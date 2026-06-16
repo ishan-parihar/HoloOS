@@ -82,19 +82,20 @@ Theory files are **referenced by** but never duplicated into holon directories. 
 | `02_Ontology/05_Intelligent_Infinity_Distribution.md` | Quantitative scaling curves across the 19 levels |
 | `02_Ontology/06_Microcosmic_Metabolic_Architecture.md` | **CANON** — [Lesser cycle](./02_Ontology/06_Microcosmic_Metabolic_Architecture.md) (microcosm): M-P-C-E metabolism, 4 shadows, 4 drives, $G_z$ (formerly `goldilocks_zone_architecture.md`) |
 | `02_Ontology/07_Macrocosmic_Metabolic_Architecture.md` | **CANON** — [Greater cycle](./02_Ontology/07_Macrocosmic_Metabolic_Architecture.md) (macrocosm): Significator/Great Way reservoirs, Transformation/Choice currencies, mirrored metabolism, $P_z$ |
-| `02_Ontology/08_Universal_Archetype_Anatomy.md` | **AI-DRAFT** — universal processing anatomy: archetypes as digestion roles with role-holon recursion |
-| `02_Ontology/09a_Mind_Complex_Archetype_Architecture.md` | **R&D DRAFT** — [Mind complex](./02_Ontology/09a_Mind_Complex_Archetype_Architecture.md) as interior-model domain |
-| `02_Ontology/09b_Body_Complex_Archetype_Architecture.md` | **R&D DRAFT** — [Body complex](./02_Ontology/09b_Body_Complex_Archetype_Architecture.md) as operational-substrate domain |
-| `02_Ontology/09c_Spirit_Complex_Archetype_Architecture.md` | **R&D DRAFT** — [Spirit complex](./02_Ontology/09c_Spirit_Complex_Archetype_Architecture.md) as individual-collective channel and gateway to intelligent infinity |
-| `02_Ontology/09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md` | **R&D DRAFT** — complexity split into Mind/Body/Spirit and proposed $[E_z](./02_Ontology/09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md)$ stable [evolutionary coefficient](./02_Ontology/09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md) |
+| `02_Ontology/08_Universal_Archetype_Anatomy.md` | **CANONICAL-HYPOTHESIS** — universal processing anatomy: archetypes as digestion roles with role-holon recursion |
+| `02_Ontology/08b_22_Named_Archetypes_Index.md` | **AI-DRAFT** | consolidated index of 22 named archetypes (7 × 3 + Choice) across 09a-c |
+| `02_Ontology/09a_Mind_Complex_Archetype_Architecture.md` | **AI-DRAFT** — [Mind complex](./02_Ontology/09a_Mind_Complex_Archetype_Architecture.md) as interior-model domain |
+| `02_Ontology/09b_Body_Complex_Archetype_Architecture.md` | **AI-DRAFT** — [Body complex](./02_Ontology/09b_Body_Complex_Archetype_Architecture.md) as operational-substrate domain |
+| `02_Ontology/09c_Spirit_Complex_Archetype_Architecture.md` | **AI-DRAFT** — [Spirit complex](./02_Ontology/09c_Spirit_Complex_Archetype_Architecture.md) as individual-collective channel and gateway to intelligent infinity |
+| `02_Ontology/09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md` | **AI-DRAFT** — complexity split into Mind/Body/Spirit and proposed $[E_z](./02_Ontology/09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md)$ stable [evolutionary coefficient](./02_Ontology/09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md) |
 | `02_Ontology/10_Holonic_Typology_Derivator.md` | **CANON** — [Typology derivator](./02_Ontology/10_Holonic_Typology_Derivator.md): [valence](./02_Ontology/11_Significator_Valence_and_Type_Derivation.md) as Significator↔Great-Way bonding-disposition; periodic-table-of-holons |
-| `02_Ontology/11_Significator_Valence_and_Type_Derivation.md` | **CANON-HYP** — mechanism: how lesser cycles feed Significator valence → derive types per scale |
+| `02_Ontology/11_Significator_Valence_and_Type_Derivation.md` | **CANONICAL-HYPOTHESIS** — mechanism: how lesser cycles feed Significator valence → derive types per scale |
 | `02_Ontology/12_Causal_Realm_Octave.md` / `13_Subtle_Realm_Octave.md` / `14_Gross_Realm_Octave.md` | The three manifestation octaves |
 | `02_Ontology/15_Causal_to_Subtle_Bridge.md` | Inter-octave bridge 1: formless qualities → archetypal forms (Logos-mediated) |
 | `02_Ontology/16_Subtle_to_Subatomic_Bridge.md` | Inter-octave bridge 2: archetypal forms → physical structure |
 | `02_Ontology/17_Invariant_Bridge.md` | Cross-octave invariance (the same architecture at every depth) |
 | `02_Ontology/18_Involution_Sequence.md` | Full involutionary descent |
-| `02_Ontology/19_Universal_Evolutionary_Protocol.md` | 4 drives, 4-quadrant shadow matrix, 8-stage protocol |
+| `02_Ontology/19_Universal_Evolutionary_Protocol.md` | **CANONICAL-HYPOTHESIS** | 4 drives, 4-quadrant shadow matrix, 8-stage protocol |
 | **— 03+ Derivative & Domain —** | |
 | `03_Derivative_Applications/d1_sub_octave.md` / `d2` / `d3` | Sub-octave mappings for densities 1–3 |
 | `03_Derivative_Applications/civilization_assessment/` | Applied assessment instruments (CAT, LSAP, AQAL-applied, Barrett, leadership, research prompts) |
@@ -123,6 +124,7 @@ Each ontology document has one primary responsibility:
 | `02_Ontology/06_Microcosmic_Metabolic_Architecture.md` | Lesser-cycle mechanics: Matrix/Potentiator/Catalyst/Experience, drives, shadows, $G_z$ |
 | `02_Ontology/07_Macrocosmic_Metabolic_Architecture.md` | Greater-cycle mechanics: Significator/Great Way/Transformation/Choice, mirrored metabolism, $P_z$ |
 | `02_Ontology/08_Universal_Archetype_Anatomy.md` | AI-draft universal anatomy: how each archetype functions as a scale-free processing role and role-holon |
+| `02_Ontology/08b_22_Named_Archetypes_Index.md` | AI-draft only: consolidates 09a/09b/09c (21 numbered archetypes + Choice) into a single navigable index; no new content |
 | `02_Ontology/09a_Mind_Complex_Archetype_Architecture.md` | R&D draft only: domain-specific Mind complex / interior-model architecture |
 | `02_Ontology/09b_Body_Complex_Archetype_Architecture.md` | R&D draft only: domain-specific Body complex / operational-substrate architecture |
 | `02_Ontology/09c_Spirit_Complex_Archetype_Architecture.md` | R&D draft only: domain-specific Spirit complex / emergent-channel and gateway architecture |

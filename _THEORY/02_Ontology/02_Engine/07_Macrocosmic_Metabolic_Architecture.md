@@ -14,113 +14,137 @@ related_documents:
   - _THEORY/02_Ontology/09c_Spirit_Complex_Archetype_Architecture.md
   - _THEORY/02_Ontology/09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md
   - _THEORY/02_Ontology/10_Holonic_Typology_Derivator.md
-subtitle: "The Greater Cycle as a Metabolism Mirroring the Lesser Cycle — Individual ⇄ Collective Digestion, and the Fractal Recursion of the Microcosm"
+subtitle: "The All-Stage Perspective — Significator·Great Way·Transformation·The Choice, the Cross-Holonic Trajectory, and the Pz Metric"
 ---
 
-# Macrocosmic Metabolic Architecture: The Greater Cycle
+# The Trajectory Axis: The All-Stage Perspective
 
 ## 0. Status and Relationship to Canon
 
-This document is the **macrocosmic companion** to
-[`06_Microcosmic_Metabolic_Architecture.md`](./06_Microcosmic_Metabolic_Architecture.md) (the canonical
-microcosmic / lesser-cycle spine). Together the two specify the **complete dual
-metabolism** of any holon. It draws its greater-cycle archetypes from the published
-[`Macro-Scale Architecture of the Archetypal Mind`](../07_Archetypal_Mind/Macro-Scale%20Architecture%20of%20the%20Archetypal%20Mind.md)
-and its shadow dynamics from
-[`The Architecture of Consciousness`](../07_Archetypal_Mind/The%20Architecture%20of%20Consciousness%20—%20Mapping%20the%20Dynamics%20of%20the%20Emergent%20and%20Submergent%20Shadows.md).
+This document is the **all-stage perspective** of the holonic trajectory axis — the
+canonical articulation of how any holon moves through its evolutionary arc across
+developmental stages and interactions with other holons. It is the canonical companion to
+[`06_Microcosmic_Metabolic_Architecture.md`](./06_Microcosmic_Metabolic_Architecture.md)
+(the current-stage perspective); together the two specify the **complete holonic
+architecture** through two perspectives sharing the same structures.
 
-The structure below is derived **only** by analogy to the validated [lesser cycle](./06_Microcosmic_Metabolic_Architecture.md). The
-atomic periodic table is treated as one *witness* of the result, never its source — see
-[`10_Holonic_Typology_Derivator.md`](./10_Holonic_Typology_Derivator.md). (The earlier
-numerology-based treatment of the greater cycle was retired; that history is recorded in
-the epistemology provenance, not restated here.)
+> **Document history.** This file was formerly `07_Macrocosmic_Metabolic_Architecture.md`
+> (the "greater cycle as mirrored metabolism"). It has been completely rewritten to
+> reflect the unified model: the all-stage perspective operates through the SAME contact-
+> boundary and the SAME universal bridges (Catalyst and Experience) as the current-stage
+> perspective, but at a different scale (all stages vs. current stage).
 
-> **Cosmological scope.** Every claim here is holonically universal — it holds for atoms,
-> cells, organisms, civilizations, and galaxies alike. The illustrations are deliberately
-> drawn from across scales to prevent the architecture from collapsing into a
-> human-psychological model. The archetypes are cosmological functions, not personality
-> features.
+> **The key insight:** Significator ≈ Matrix (same intra-holonic structure, different
+> scales). Great Way ≈ Potentiator (same extra-holonic structure, different scales).
+> Catalyst and Experience are universal bridges flowing in opposite directions through the
+> shared contact-boundary (Transformation) on BOTH perspectives.
 
 ---
 
-## 1. The Two Cycles and the Fractal Principle
+## 1. The All-Stage Perspective
 
-### 1.1 The lesser cycle is the undistorted microcosm
+### 1.1 The current-stage perspective is the undistorted metabolic axis
 
-The **lesser cycle** (Matrix–Potentiator–Catalyst–Experience, with the contact boundary,
-four Drives, and four digestive shadows) is the canonical articulation of intra-holonic
-state-processing. It is fully specified in the canonical
-[`06_Microcosmic_Metabolic_Architecture.md`](./06_Microcosmic_Metabolic_Architecture.md). Briefly:
+The **current-stage perspective** (Matrix–Potentiator–Catalyst–Experience, with the
+contact-boundary and the $G_z$ metric) is the canonical articulation of metabolic
+processing at the holon's present stage. It is fully specified in the canonical
+[`06_Microcosmic_Metabolic_Architecture.md`](./06_Microcosmic_Metabolic_Architecture.md).
+Briefly:
 
-- **Matrix ($M$)** — the current-state organizer; the conserved configuration, *what the
-  holon currently is*.
-- **Potentiator ($P$)** — the latent-state generator; the reachable possibility-space,
-  *what the holon could become*.
-- **Catalyst ($C$)** — input perturbation.
-- **Experience ($E$)** — integrated state-update.
-- **Axiom:** *What Catalyst is to the Matrix, Experience is to the Potentiator.* The Matrix digests Catalyst → generates Experience; the Potentiator digests Experience → generates Catalyst.
-- **Health:** the Goldilocks metric $[G_z](./06_Microcosmic_Metabolic_Architecture.md) = 100\,(\eta_M\,\eta_P\,B_H\,B_V)^{1/4}$, maximized by **balance**.
+- **Matrix ($M$)** — the submergent-unconscious; intra-holonic structure; holds the past;
+  processes Catalyst, stores Experience.
+- **Potentiator ($P$)** — the emergent-unconscious; extra-holonic structure; holds the
+  future; processes Experience, stores Catalyst.
+- **Catalyst ($C$)** — universal bridge: extra-holonic → intra-holonic.
+- **Experience ($E$)** — universal bridge: intra-holonic → extra-holonic.
+- **Axiom:** *What Catalyst is to the Matrix, Experience is to the Potentiator.*
+- **Health:** $G_z = 100\,(\eta_M\,\eta_P\,B_H\,B_V)^{1/4}$, maximized by **balance**.
 
-### 1.2 The lesser cycle can be instantiated per component (R&D boundary)
+### 1.2 The all-stage perspective shares the same structures
 
-The lesser cycle is the microcosmic engine. Its universal [archetype anatomy](./08_Universal_Archetype_Anatomy.md) is specified
-in [`08_Universal_Archetype_Anatomy.md`](./08_Universal_Archetype_Anatomy.md). The
-downstream claim that interior-model, operational-substrate, and emergent-channel domains
-each run the identical metabolic topology on distinct substrates remains an R&D
-hypothesis, not settled canon (see
-[`09a_Mind_Complex_Archetype_Architecture.md`](./09a_Mind_Complex_Archetype_Architecture.md),
-[`09b_Body_Complex_Archetype_Architecture.md`](./09b_Body_Complex_Archetype_Architecture.md), and
-[`09c_Spirit_Complex_Archetype_Architecture.md`](./09c_Spirit_Complex_Archetype_Architecture.md)).
-The macrocosmic mirror below does not depend on the final component-domain derivation.
+The **all-stage perspective** operates through the SAME contact-boundary and the SAME
+universal bridges (Catalyst and Experience) as the current-stage perspective, but at a
+different scale (all stages vs. current stage).
 
-### 1.3 The fractal principle: every archetype contains a full lesser cycle
+The key overlaps:
+- **Significator ≈ Matrix** — same intra-holonic structure, different scales. Matrix is
+  the current-stage foundation; Significator is the accumulated Matrix across all stages
+  (the holon-as-whole identity).
+- **Great Way ≈ Potentiator** — same extra-holonic structure, different scales. Potentiator
+  is the current-stage latent potential; Great Way is the accumulated Potentiator across
+  all stages (the environment/framework of the trajectory).
+- **Contact-boundary (Transformation) is SHARED** — the common membrane through which
+  Catalyst and Experience flow on BOTH perspectives.
 
-Because each archetype is itself a **holon**, each archetype contains a *complete lesser
-cycle* as its interior — not a reduced "port" or "transducer." The internal
+### 1.3 The fractal principle: every archetype contains a full metabolic axis
+
+Because each archetype is itself a **holon**, each archetype contains a *complete metabolic
+axis* as its interior — not a reduced "port" or "transducer." The internal
 balance/imbalance of any archetype is the **$G_z$ health of that archetype's own interior
-lesser cycle**:
+metabolic axis**:
 
 ```
-   HOLON  (interior = lesser cycle)
+   HOLON  (interior = metabolic axis)
      │
-     ├─ M   → holon → interior lesser cycle ⟨m,p,c,e⟩
-     ├─ P   → holon → interior lesser cycle ⟨m,p,c,e⟩
-     ├─ C, E (lesser-cycle currencies)        → each a holon with its own ⟨m,p,c,e⟩
-     └─ S, T, G, Ch (greater-cycle elements)  → each a holon with its own ⟨m,p,c,e⟩
+     ├─ M   → holon → interior metabolic axis ⟨m,p,c,e⟩
+     ├─ P   → holon → interior metabolic axis ⟨m,p,c,e⟩
+     ├─ C, E (universal bridges)              → each a holon with its own ⟨m,p,c,e⟩
+     └─ S, T, G, Ch (trajectory elements)     → each a holon with its own ⟨m,p,c,e⟩
 ```
 
-This is the holographic principle (asserted in `01_Primordial_Architecture.md`: "the
-individual is a hologram of the whole") applied one level inward. The lesser cycle is
+This is the holographic principle applied one level inward. The metabolic axis is
 **scale-free and depth-free**: it recurs at every nesting. An archetype "metabolizes its
-own function" — e.g. the Matrix's interior lesser cycle digests the catalyst it is tasked
-to consolidate into the structure it deposits.
+own function" — e.g. the Matrix's interior metabolic axis digests the catalyst it is
+tasked to consolidate into the structure it deposits.
 
 ---
 
-## 2. The Structural Mirror: the Greater Cycle as Mirrored Metabolism
+## 2. The Shared Structures: How the All-Stage Perspective Operates
 
-The greater cycle is **not a different kind of process**. It is the *same metabolic loop*
-mirrored across a different reservoir-pair, one octave up. Where the lesser cycle is the
-state-processing loop of a holon's components, the greater cycle is the
-**identity-pattern ⇄ operating-environment** metabolism of the holon as a whole.
+The all-stage perspective is **not a different kind of process**. It is the *same metabolic
+axis* operating at a different scale (all stages vs. current stage). The structures are
+SHARED:
 
-### 2.1 Reservoirs and currencies (VALIDATED)
+### 2.1 The Overlap: Matrix ≈ Significator, Potentiator ≈ Great Way
 
-The lesser cycle has **two reservoirs (domains)** and **two currencies (flows)**. The four
-greater-cycle archetypes partition identically — this is forced by the mirror, not chosen:
-
-| Role | Lesser cycle (state-processing) | Greater cycle (identity-pattern ⇄ operating-environment) |
+| Current-stage | All-stage | Relationship |
 |---|---|---|
-| **Reservoir A** — current / *what-is* | **Matrix** (current-state organizer) | **Significator** — the persistent identity-pattern that *encompasses the lesser cycle* |
-| **Reservoir B** — latent / *what-could-be* | **Potentiator** (latent-state generator) | **Great Way** — the operating environment that receives commitments and generates threshold pressures |
-| **Currency ingested by A** — input perturbation | **Catalyst** | **Transformation** |
-| **Currency A generates → B ingests** — integrated output | **Experience** | **Choice** (directional commitment) |
+| **Matrix** (current-state foundation) | **Significator** (accumulated identity) | Same intra-holonic structure, different scales |
+| **Potentiator** (current-stage potential) | **Great Way** (accumulated environment) | Same extra-holonic structure, different scales |
+| **Catalyst** (extra→intra bridge) | **Catalyst** (extra→intra bridge) | SAME universal bridge, different scale |
+| **Experience** (intra→extra bridge) | **Experience** (intra→extra bridge) | SAME universal bridge, different scale |
+| **Contact-boundary** (Transformation) | **Contact-boundary** (Transformation) | SAME membrane, shared across both perspectives |
 
-$M, P$ are reservoirs; $C, E$ are currencies. Identically: **$S, G$ are reservoirs;
-$T, \mathrm{Ch}$ are currencies.** As in the lesser cycle, *nothing else exists* in the
-greater cycle — these four are complete.
+### 2.2 The Metabolic Flow on the All-Stage Perspective
 
-### 2.2 Potentiator ≠ Great Way (the critical distinction)
+On the all-stage perspective, the SAME universal bridges (Catalyst and Experience) flow
+through the SAME contact-boundary (Transformation), but between DIFFERENT reservoirs:
+
+- **Catalyst** flows from Great Way (extra-holonic, all stages) → through contact-boundary
+  → into Significator (intra-holonic, all stages)
+- **Experience** flows from Significator (intra-holonic, all stages) → through
+  contact-boundary → into Great Way (extra-holonic, all stages)
+
+```
+   SIGNIFICATOR (intra-holonic, all stages)     GREAT WAY (extra-holonic, all stages)
+         │                                            │
+         │ ──────── Catalyst (extra→intra) ────────▶  │
+         │                                            │
+         │ ◀──────── Experience (intra→extra) ─────   │
+         │                                            │
+         └──────── through CONTACT-BOUNDARY ──────────┘
+                          (Transformation)
+```
+
+### 2.3 Potentiator ≠ Great Way (the critical distinction)
+
+Potentiator is the **current-stage** latent potential — what the holon could become at
+this moment. Great Way is the **all-stage** environment/framework — the trajectory within
+which the holon's entire evolutionary arc unfolds.
+
+Potentiator is *pulled toward* by the Matrix in the present. Great Way *surrounds* the
+Significator across all stages. They are the same extra-holonic structure at different
+scales, but they are NOT interchangeable.
 
 Both the Potentiator and the Great Way are access relations to the same deeper possibility
 field — but through opposite system faces:
@@ -232,37 +256,100 @@ boundaries**, and the four Drives resolve into one orthogonal axis governing eac
 
 ---
 
-## 5. Macro-Health: Polarization, not Balance
+## 5. Universal Metrics: Agape and Eros as Dual Aspects of the Same Cycle
 
-Lesser-cycle health ($G_z$) rewards **balance** — the geometric mean is maximized when
-ingestion and digestion rates match and the drives are equalized. The greater cycle
-mirrors the *structure* of the metric but **inverts the teleological target**: its goal is
-**polarization (commitment)**, and its characteristic pathology is **depolarization** (the
-sinkhole).
+The fundamental cycle M → E → P → C → M is responsible for **BOTH** integrative
+capacity (Agape / $G_z$) **AND** transcendental capacity (Eros / $P_z$). These are not
+separated across different cycles; they are universal metrics of the single metabolic
+architecture at every scale.
 
-Define a **polarization-zone metric $P_z$** as the mirror of $G_z$:
+**$G_z$ (Agape)** measures the cycle's **integrative efficiency** — how well the holon
+maintains coherence while metabolizing novelty. It rewards **balance**.
 
-$$P_z = 100 \times \big(\eta_S \cdot \eta_G \cdot |\pi|\big)^{1/3}$$
+**$P_z$ (Eros)** measures the cycle's **transcendental tension** — how strongly the holon
+is polarized toward evolutionary restructuring. It rewards **commitment**.
 
-| Variable | Meaning | Range |
+$$G_z \cdot P_z = \text{Total Metabolic Health}$$
+
+The decisive contrast: $G_z$'s balance factors reward **proximity to equilibrium**, while
+$P_z$ rewards **distance from neutrality**. A holon can be metabolically efficient yet
+depolarized (the sinkhole of indifference). Both metrics are required.
+
+### 5.1 Eros ($P_z$ — Polarization Power)
+
+**Structural Responsibility:** The potential gradient across the contact-boundary membrane
+($T$). Eros is the evolutionary pressure gradient between the submergent-unconscious
+(past/structure $M$) and the emergent-unconscious (future/potential $P$).
+
+**Structural Potential Gradient ($\nabla \Psi$):**
+
+$$\nabla \Psi = \frac{|P - M|}{P + M + \epsilon}$$
+
+**Diagnostic Health Metric ($P_z$ — Polarization Power):**
+
+$$P_z = 100 \cdot \nabla \Psi \cdot \cos(\theta_{alignment})$$
+
+*Where $\theta_{alignment}$ is the alignment angle of the holon's behavioral output with
+its core polar archetype (STO vs. STS).*
+
+| State | Condition | Interpretation |
 |---|---|---|
-| $\eta_S$ | Significator's Transformation-digestion efficiency (how cleanly frame-change is metabolized into a restructured identity-pattern) | $[0,1]$ |
-| $\eta_G$ | Great Way's Choice-digestion efficiency (how cleanly directional commitment reconfigures the operating environment into coherent next-Catalyst) | $[0,1]$ |
-| $\lvert\pi\rvert$ | Net directional displacement from zero (magnitude of committed path-orientation; STO/STS is the 3D moral case) | $[0,1]$ |
+| **Optimal** | $P_z \to 100$ | High evolutionary tension; prepared for structural restructuring |
+| **Sinkhole** | $P_z \to 0$ | Depolarized stagnation; no tension between what-is and what-could-be |
 
-The decisive contrast with $G_z$: the third factor rewards **distance from neutrality**,
-where $G_z$'s balance factors reward **proximity to equilibrium**. A holon can be
-metabolically efficient ($\eta_S, \eta_G \to 1$) yet have $P_z \to 0$ if it refuses to
-polarize ($|\pi| \to 0$) — that is the sinkhole of indifference: efficient, balanced, and
-going nowhere.
+### 5.2 Agape ($G_z$ — Goldilocks Coherence)
 
-> **Status — proposed metric.** The structure ($\eta_S,\eta_G$, polarity magnitude) follows
-> directly from the validated mirror; the exact functional form is a first formalization,
-> offered in the same spirit as $G_z$ and subject to refinement. The qualitative claim —
-> *macro-health = efficient transformation-digestion × commitment magnitude* — is the
-> load-bearing part. The proposed $[E_z](./09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md)$ bridge in
-> [`09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md`](./09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md)
-> treats $P_z$ as necessary but not sufficient for stable evolutionary complexity.
+**Structural Responsibility:** The overall metabolic efficiency ($\eta_{loop}$) of the
+closed cycle maintaining scale-coherence.
+
+$$G_z = 100 \cdot \left( \frac{A_z}{100} \cdot \frac{C_z}{100} \cdot B_H \cdot B_V \right)^{1/4}$$
+
+*Where $B_H = \frac{\min(A_z, C_z)}{\max(A_z, C_z)}$ (horizontal drive balance) and
+$B_V = \frac{\min(E_r, A_g)}{\max(E_r, A_g)}$ (vertical drive balance).*
+
+### 5.3 The Critical Distinction
+
+A holon can be metabolically efficient ($\eta_S, \eta_G \to 1$) yet have $P_z \to 0$ if
+it refuses to polarize ($|\pi| \to 0$) — that is the **sinkhole of indifference**: efficient,
+balanced, and going nowhere.
+
+Conversely, a holon can have high $P_z$ (strong polarization) yet low $G_z$ (poor
+integration) — that is **premature ascension**: high tension without structural
+stability, leading to fragmentation.
+
+**Both metrics are required.** $G_z$ alone guarantees efficient throughput but not
+directional commitment. $P_z$ alone guarantees evolutionary tension but not structural
+stability.
+
+### 5.4 The Vertical Balance Term
+
+The vertical drive balance $B_V$ (used in $G_z$) is derived from the Eros and Agape
+intensities:
+
+$$B_V = \frac{\min(E_r, A_g)}{\max(E_r, A_g)}$$
+
+*Where $E_r$ is the Eros intensity and $A_g$ is the Agape intensity.*
+
+### 5.5 The Derivation Chain: From State Variables to $P_z$
+
+**Step 1: Compute the structural gradient from reservoir states.**
+
+$$\nabla \Psi = \frac{|P - M|}{P + M + \epsilon}$$
+
+**Step 2: Compute alignment from behavioral output.**
+
+$$\cos(\theta_{alignment}) = \frac{\vec{B} \cdot \vec{A}_{polar}}{|\vec{B}| \cdot |\vec{A}_{polar}|}$$
+
+*Where $\vec{B}$ is the holon's behavioral output vector and $\vec{A}_{polar}$ is its
+core polar archetype vector (STO or STS direction).*
+
+**Step 3: Compute $P_z$.**
+
+$$P_z = 100 \cdot \nabla \Psi \cdot \cos(\theta_{alignment})$$
+
+> **Status — proposed metric.** The structure follows directly from the validated mirror;
+> the exact functional form is a first formalization, offered in the same spirit as $G_z$
+> and subject to refinement.
 
 ---
 

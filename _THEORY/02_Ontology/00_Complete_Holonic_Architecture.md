@@ -20,12 +20,33 @@ related_documents:
 subtitle: "The Master Map — Every Component of the Ontological Holonic Architecture, with the Gz and Pz Health Metrics Articulated in Full"
 ---
 
+## Reading Guide
+
+**Read this document first** for orientation. Then follow the derivation sequence:
+
+| Phase | Docs | What they establish |
+|---|---|---|
+| Origin | 01 | Three primal distortions, involution, dual-octave framework |
+| Coordinate System | 02–05 | 4 axes × 19 levels, scalar metric, infinity distribution |
+| Dual Metabolism | 06, 07 | Lesser cycle (engine), greater cycle (ascent) — the trusted anchor |
+| Archetype Anatomy | 08, 08b | Universal structure, 22 named archetypes |
+| Component Differentiation | 09d → 09a, 09b, 09c | Why mind/body/spirit emerge, each complex's architecture |
+| Specialization Mechanism | 09e, 09f, 09g | HOW sub-holonic compartments emerge (catalytic interference → membrane → sub-holon); fractal nesting across all scales; D3→D7 density evolution (green-ray membrane, SMC, inner planes, incarnation cycle) |
+| Typology | 10, 11 | Periodic table of holons, valence → type derivation |
+| Octave Realizations | 12–14 | Causal, Subtle, Gross octaves |
+| Bridges | 15–17 | Inter-octave handoffs, cross-octave invariant |
+| Dynamics | 18, 19 | Involution (descent), evolutionary protocol (ascent) |
+
+---
+---
+
 # The Complete Holonic Architecture
 
 > **Read this first.** This is the single entry point to the ontological holonic
 > architecture. It names every concept and component and links to the canonical document
 > where each is fully specified. It also gives the **complete, self-contained articulation
-> of the two health metrics — $[G_z](./06_Microcosmic_Metabolic_Architecture.md)$ (microcosmic) and $[P_z](./07_Macrocosmic_Metabolic_Architecture.md)$ (macrocosmic)** — in §6, for
+> of the four-drive universal metrics — $G_z$ (Agape/integrative coherence) and
+> $P_z$ (Eros/transcendental tension) — in §6, for
 > validation. The method by which all of this was derived and is kept honest is
 > [`../01_Epistemology/`](../01_Epistemology/0_Method_of_Holonic_Inquiry.md).
 
@@ -34,19 +55,70 @@ subtitle: "The Master Map — Every Component of the Ontological Holonic Archite
 ## 1. The Thesis in One Paragraph
 
 Every holon — atom, molecule, cell, organism, civilization, galaxy — runs **one invariant
-systems architecture**. Its intra-holonic engine is a four-function state-processing loop:
-**Matrix** (current-state organizer) · **Potentiator** (latent-state generator) ·
-**Catalyst** (input perturbation) · **Experience** (integrated state-update). This loop
-preserves coherence while converting perturbation into adaptive structure. Its accumulated
-Experience builds the holon's persistent system-identity (**Significator**), which enters a
-macro-scale state-transition loop with the **Great Way** (operating environment), using
-**Transformation** (threshold restructuring event) and **Choice** (directional commitment)
-as currencies. The [lesser cycle](./06_Microcosmic_Metabolic_Architecture.md) is the continuous regulation engine; the [greater cycle](./07_Macrocosmic_Metabolic_Architecture.md) is
-the discontinuous evolutionary transition engine. A holon's **Type** is the invariant
-bonding-[valence](./11_Significator_Valence_and_Type_Derivation.md) its identity presents to its environment; its **health** is two coupled
-metrics — $G_z$ (state-processing balance) and $P_z$ (directional transition coherence).
-The whole architecture recurs **fractally** (every component is itself a holon) and
-**across octaves** (Causal → Subtle → Gross), with the Absolute itself unmodelable.
+systems architecture** with **two symmetrical but inverted metabolic cycles** operating in
+the unconscious, and **two perspectives** (current-stage and all-stage) sharing the same
+structures through a common contact-boundary.
+
+### The Two Inverted Cycles
+
+**Cycle A — Matrix (Submergent-Unconscious / Intra-holonic / Past):**
+- Receives Catalyst from the contact-boundary
+- Processes Catalyst → produces Experience
+- Stores Experience within itself
+- Generates Catalyst from itself
+- Sends Catalyst through the contact-boundary
+
+**Cycle B — Potentiator (Emergent-Unconscious / Extra-holonic / Future):**
+- Receives Experience from the contact-boundary
+- Processes Experience → produces Catalyst
+- Stores Catalyst within itself
+- Generates Experience from itself
+- Sends Experience through the contact-boundary
+
+**The Inversion:** Matrix processes C, stores E. Potentiator processes E, stores C.
+**The Symmetry:** Both receive → process → store → generate → send.
+
+### The Two Perspectives
+
+These two cycles operate at **two scales** through the same contact-boundary
+(Transformation):
+
+- **Current-stage perspective (lesser cycle):** Matrix ↔ Potentiator, exchanging Catalyst
+  and Experience through the contact-boundary. This is the holon's moment-to-moment
+  metabolic processing.
+
+- **All-stage perspective (greater cycle):** Significator ↔ Great Way, exchanging Catalyst
+  and Experience through the SAME contact-boundary. This is the holon's long-term
+  evolutionary trajectory across developmental stages and interactions with other holons.
+
+### The Universal Bridges
+
+**Catalyst** and **Experience** are **universal bridges** flowing in opposite directions:
+- **Catalyst** always flows: extra-holonic → contact-boundary → intra-holonic
+- **Experience** always flows: intra-holonic → contact-boundary → extra-holonic
+
+They are the SAME bridges operating at DIFFERENT SCALES (current stage vs. all stages).
+
+### The Overlap
+
+- **Matrix ≈ Significator** — same intra-holonic structure, different scales (current stage
+  vs. all stages)
+- **Potentiator ≈ Great Way** — same extra-holonic structure, different scales (current
+  stage vs. all stages)
+- **Contact-boundary (Transformation) is SHARED** — the common membrane through which
+  Catalyst and Experience flow on both perspectives
+
+### The Culmination
+
+The accumulated Experience builds the holon's persistent system-identity (**Significator**),
+which operates at the all-stage perspective. The **Transformation** is the contact-boundary
+itself — the structural interface where the two perspectives intersect. The **Choice** is
+the fundamental polarity commitment that determines the entire trajectory. A holon's
+**Type** is the invariant [valence](./11_Significator_Valence_and_Type_Derivation.md) its
+identity presents to its environment; its **health** is two coupled metrics — $G_z$
+(Agape/integrative coherence) and $P_z$ (Eros/transcendental tension). The whole architecture
+recurs **fractally** (every component is itself a holon) and **across octaves** (Causal →
+Subtle → Gross), with the Absolute itself unmodelable.
 
 ---
 
@@ -62,20 +134,21 @@ The `02_Ontology/` documents are numbered in dependency/study order:
 | 03 | [`03_Tetra_Axes_Hierarchy`](./03_Tetra_Axes_Hierarchy.md) | the full 19-level × 4-axis reference table |
 | 04 | [`04_Scalar_Metric`](./04_Scalar_Metric.md) | the coordinate function S(Ω,δ,λ) |
 | 05 | [`05_Intelligent_Infinity_Distribution`](./05_Intelligent_Infinity_Distribution.md) | the individual↔collective scaling curves |
-| 06 | [`06_Microcosmic_Metabolic_Architecture`](./06_Microcosmic_Metabolic_Architecture.md) | **the lesser cycle** (M·P·C·E, drives, shadows, $G_z$) |
-| 07 | [`07_Macrocosmic_Metabolic_Architecture`](./07_Macrocosmic_Metabolic_Architecture.md) | **the greater cycle** (S·G reservoirs, T·Ch currencies, $P_z$) |
-| 08 | [`08_Universal_Archetype_Anatomy`](./08_Universal_Archetype_Anatomy.md) | **ai-draft** universal processing anatomy of the eight archetypes |
-| 09a | [`09a_Mind_Complex_Archetype_Architecture`](./09a_Mind_Complex_Archetype_Architecture.md) | **R&D draft** [Mind complex](./09a_Mind_Complex_Archetype_Architecture.md) as interior-model domain |
-| 09b | [`09b_Body_Complex_Archetype_Architecture`](./09b_Body_Complex_Archetype_Architecture.md) | **R&D draft** [Body complex](./09b_Body_Complex_Archetype_Architecture.md) as operational-substrate domain |
-| 09c | [`09c_Spirit_Complex_Archetype_Architecture`](./09c_Spirit_Complex_Archetype_Architecture.md) | **R&D draft** [Spirit complex](./09c_Spirit_Complex_Archetype_Architecture.md) as individual-collective channel and gateway architecture |
-| 09d | [`09d_Complexity_Differentiation_and_Evolutionary_Coefficient`](./09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md) | **R&D draft** how complexity splits into Mind/Body/Spirit and how $G_z$ becomes stable evolutionary trajectory |
+| 06 | [`06_Microcosmic_Metabolic_Architecture`](./06_Microcosmic_Metabolic_Architecture.md) | **current-stage perspective** (M·P·C·E, drives, shadows, $G_z$, $P_z$) |
+| 07 | [`07_Macrocosmic_Metabolic_Architecture`](./07_Macrocosmic_Metabolic_Architecture.md) | **all-stage perspective** (S·T·G·Ch, shared structures, $G_z$, $P_z$) |
+| 08 | [`08_Universal_Archetype_Anatomy`](./08_Universal_Archetype_Anatomy.md) | **canonical-hypothesis** | universal processing anatomy of the **eight functional roles** (9-stage lesser cycle) — see §2.1 for the 8-vs-22 disambiguation |
+| 08b | [`08b_22_Named_Archetypes_Index`](./08b_22_Named_Archetypes_Index.md) | **ai-draft** | consolidated index of the 22 named archetypes (7 × 3 + Choice) across Mind/Body/Spirit; navigation aid only |
+| 09a | [`09a_Mind_Complex_Archetype_Architecture`](./09a_Mind_Complex_Archetype_Architecture.md) | **ai-draft** | [Mind complex](./09a_Mind_Complex_Archetype_Architecture.md) as interior-model domain (archetypes 1–7) |
+| 09b | [`09b_Body_Complex_Archetype_Architecture`](./09b_Body_Complex_Archetype_Architecture.md) | **ai-draft** | [Body complex](./09b_Body_Complex_Archetype_Architecture.md) as operational-substrate domain (archetypes 8–14) |
+| 09c | [`09c_Spirit_Complex_Archetype_Architecture`](./09c_Spirit_Complex_Archetype_Architecture.md) | **ai-draft** | [Spirit complex](./09c_Spirit_Complex_Archetype_Architecture.md) as individual-collective channel and gateway architecture (archetypes 15–21) |
+| 09d | [`09d_Complexity_Differentiation_and_Evolutionary_Coefficient`](./09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md) | **ai-draft** | how complexity splits into Mind/Body/Spirit and how $G_z$ becomes stable evolutionary trajectory |
 | 10 | [`10_Holonic_Typology_Derivator`](./10_Holonic_Typology_Derivator.md) | Type = valence; the periodic-table-of-holons derivator |
 | 11 | [`11_Significator_Valence_and_Type_Derivation`](./11_Significator_Valence_and_Type_Derivation.md) | how lesser-cycle deficits become Significator valence → types |
 | 12–14 | [`12_Causal`](./12_Causal_Realm_Octave.md) / [`13_Subtle`](./13_Subtle_Realm_Octave.md) / [`14_Gross`](./14_Gross_Realm_Octave.md) `_Realm_Octave` | the three manifestation octaves |
 | 15–16 | [`15_Causal_to_Subtle_Bridge`](./15_Causal_to_Subtle_Bridge.md) / [`16_Subtle_to_Subatomic_Bridge`](./16_Subtle_to_Subatomic_Bridge.md) | the inter-octave seams |
 | 17 | [`17_Invariant_Bridge`](./17_Invariant_Bridge.md) | the same architecture recurs at every octave |
 | 18 | [`18_Involution_Sequence`](./18_Involution_Sequence.md) | the full involutionary descent |
-| 19 | [`19_Universal_Evolutionary_Protocol`](./19_Universal_Evolutionary_Protocol.md) | the [8-step protocol](./19_Universal_Evolutionary_Protocol.md) across scales |
+| 19 | [`19_Universal_Evolutionary_Protocol`](./19_Universal_Evolutionary_Protocol.md) | **canonical-hypothesis** | the [8-step protocol](./19_Universal_Evolutionary_Protocol.md) across scales |
 
 ---
 
@@ -97,6 +170,8 @@ example, or source-reference.
 | **Directional commitment** | Choice | polarity output; path commitment; STO/STS in 3D moral cases | The direction-setting output emitted by a transformed identity-pattern into its operating environment. |
 | **Boundary-control vectors** | Drives | Agency, Communion, Eros, Agape | The control axes regulating conservation/opening and ascent/descent across contact boundaries. |
 | **Flow pathologies** | Shadows | dark/golden addictions/allergies | Hyper- or hypo-ingestion failures in reservoirs or currencies. |
+
+> **Disambiguation (22 named archetypes vs 8 functional roles)**: The eight terms above (M, P, C, E, S, T, G, Ch) are the **eight functional roles** — the abstract skeleton that repeats at every scale. They are NOT the same as the **22 named archetypes**, which are the domain-specific elaborations of these roles across three complexes (Mind, Body, Spirit) plus the Choice pivot. Specifically: 7 roles × 3 complexes = 21 numbered archetypes, plus Choice (the 22nd, the meta-pivot), documented in detail across 09a (Mind), 09b (Body), 09c (Spirit), and consolidated as an index in 08b. The functional roles are the **operators**; the named archetypes are the **operands**.
 
 **Rule:** prefer primary system terms in general architecture. Use aliases only when a
 specific scale requires them: e.g. "body" = [operational substrate](./09b_Body_Complex_Archetype_Architecture.md), "mind" = [interior model](./09a_Mind_Complex_Archetype_Architecture.md),
@@ -128,7 +203,7 @@ Every component of the architecture, and where it is specified or currently draf
 | **The 4 Shadows** | flow pathologies: hyper-/hypo-ingestion in current-state or latent-state reservoirs | 06, 08, 19 |
 | **Contact boundaries** | M⇄P (lesser) and S⇄G (greater) — where drives operate | 06, 07 |
 | **Valence / Type** | the identity-pattern's bonding-disposition toward its operating environment | 10, 11 |
-| **$G_z$ / $P_z$** | state-processing balance / directional transition coherence | §6 below; 06, 07, 08 |
+| **$G_z$ / $P_z$** | Agape (integrative coherence) / Eros (transcendental tension) | §6 below; 06, 07, 08 |
 | **Octaves & bridges** | Causal/Subtle/Gross + inter-octave seams | 12–17 |
 | **[Tetra-axes](./02_Tetra_Axes_Coordinate_System.md) / scalar** | the [coordinate system](./02_Tetra_Axes_Coordinate_System.md) locating any holon | 02–05 |
 | **Drives/Stages/Lines** | *derived dynamics* of the core cycles | 01, 19 |
@@ -147,6 +222,27 @@ Two **reservoirs** + two **currencies**, and nothing else (full spec: doc 06):
 - **Open, not closed:** it draws Catalyst from outside and **accumulates** Experience — the accumulation builds the Significator and pressurizes the ascent.
 - **Four shadows** = too-much/too-little of each currency in each reservoir (dark/golden × addiction/allergy).
 - **Boundary:** M⇄P, regulated chiefly by the **Eros↔Agape** (vertical) drive axis.
+
+### 4.1 Component Differentiation: Mind / Body / Spirit
+
+The lesser cycle is **generic** — the same M·P·C·E loop runs everywhere. But as a
+holon's complexity increases, a single undifferentiated loop cannot metabolize all classes
+of Catalyst while preserving $G_z$. The holon **differentiates** the loop into three
+domain-specific complexes, each running the same archetypal topology on a different
+substrate face:
+
+| Complex | Substrate face | What it specializes in |
+|---|---|---|
+| **Body** (operational substrate) | Exterior-extreme (gross) | Resource throughput, contact, repair, operational constraint |
+| **Mind** (interior model) | Interior-extreme (causal) | Interpretation, memory, meaning, self/other distinction, polarity-pairing |
+| **Spirit** (emergent channel) | Individual↔collective seam | Coordination with superordinate collective field, higher-order creative direction |
+
+The split is an **evolutionary solution to increasing Catalyst complexity**. Each
+complex preserves the same lesser-cycle topology (M·P·C·E) but processes different
+*classes* of input. The Spirit complex is accessible only when both Body and Mind are
+sufficiently developed and integrated — it is the channel that opens between the
+developed exterior (gross) and developed interior (causal). Full specification:
+`09d` (why the split happens), `09a` (mind), `09b` (body), `09c` (spirit).
 
 ## 5. The Macrocosm: The Greater Cycle (ascent)
 
@@ -169,93 +265,118 @@ greater. Thus the four Drives are exactly the two contact boundaries of the two 
 
 ---
 
-## 6. The Two Health Metrics — $G_z$ and $P_z$ (for validation)
+## 6. The Four-Drive Universal Metrics — $G_z$ and $P_z$
 
-This section is self-contained: it states both metrics, what every variable means, why their
-*forms differ*, how they *relate*, and the diagnostic each enables. **This is the articulation
-to validate.**
+The fundamental cycle M → E → P → C → M is responsible for **BOTH** integrative
+capacity (Agape / $G_z$) **AND** transcendental capacity (Eros / $P_z$). These are not
+separated across different cycles; they are universal metrics of the single metabolic
+architecture at every scale.
 
-### 6.1 $G_z$ — Microcosmic Health = BALANCE
+### 6.1 The Four Drives and Their Metrics
 
-The lesser cycle is healthy when it **metabolizes cleanly and its drives are balanced**.
-Four variables, each in $[0,1]$:
+```
+                    [VERTICAL AXIS: SCALE JUMPS]
+                Eros (Pz): Structural Gradient (∇Ψ)
+                                 ▲
+                                 │
+   [HORIZONTAL AXIS:             │             [HORIZONTAL AXIS:
+    BOUNDARY PRESERVATION]       │              FIELD COUPLING]
+   Agency (Az): Boundary ◄───────┼───────────► Communion (Cz): Field
+   Resistance (Ω_A)              │             Conductance (σ_C)
+                                 │
+                                 ▼
+                 Agape (Gz): Loop Efficiency (η_loop)
+                    [VERTICAL AXIS: STABILIZATION]
+```
+
+| Drive | Metric | Formula | Structural Pole |
+|---|---|---|---|
+| **Agency** ($A_z$) | Autonomy Coefficient | $\Omega_A = \frac{M \cdot \eta_M}{\|C\| + \epsilon}$ → $A_z = 100 \cdot \exp(-\|\ln(\Omega_A)\|)$ | Matrix (submergent) |
+| **Communion** ($C_z$) | Connection Coefficient | $\sigma_C = \frac{P \cdot \eta_P}{\|E\| + \epsilon}$ → $C_z = 100 \cdot \exp(-\|\ln(\sigma_C)\|)$ | Potentiator (emergent) |
+| **Agape** ($G_z$) | Goldilocks Coherence | $G_z = 100 \cdot \left(\frac{A_z}{100} \cdot \frac{C_z}{100} \cdot B_H \cdot B_V\right)^{1/4}$ | Closed cycle efficiency |
+| **Eros** ($P_z$) | Polarization Power | $P_z = 100 \cdot \nabla\Psi \cdot \cos(\theta_{alignment})$ | Contact-boundary gradient |
+
+### 6.2 $G_z$ — Agape = Integrative Coherence
+
+$G_z$ measures the cycle's **integrative efficiency** — how well the holon maintains
+coherence while metabolizing novelty. It rewards **balance**.
+
+$$G_z = 100 \cdot \left(\frac{A_z}{100} \cdot \frac{C_z}{100} \cdot B_H \cdot B_V\right)^{1/4}$$
 
 | Var | Meaning | Reads "1" when… |
 |-----|---------|-----------------|
-| $\eta_M$ | **Current-state digestion efficiency** — fraction of ingested Catalyst the Matrix converts into integrated Experience (vs. undigested accumulation = current-state shadow) | the Matrix digests everything it takes in |
-| $\eta_P$ | **Latent-state digestion efficiency** — fraction of Experience the Potentiator converts into evolved Catalyst (vs. un-metabolized state-update = latent-state shadow) | the Potentiator fully metabolizes rising Experience |
-| $B_H$ | **Horizontal drive balance** $= 1 - \lvert Ag - Cm\rvert$ — Agency vs. Communion equilibrium | Agency and Communion are equal |
-| $B_V$ | **Vertical drive balance** $= 1 - \lvert Er - Agp\rvert$ — Eros vs. Agape equilibrium | Eros and Agape are equal |
+| $A_z$ | **Autonomy Coefficient** — boundary resistance (Agency) | optimal boundary maintenance |
+| $C_z$ | **Connection Coefficient** — field conductance (Communion) | seamless coupling |
+| $B_H$ | **Horizontal drive balance** $= \frac{\min(A_z, C_z)}{\max(A_z, C_z)}$ | Agency and Communion are equal |
+| $B_V$ | **Vertical drive balance** $= \frac{\min(E_r, A_g)}{\max(E_r, A_g)}$ | Eros and Agape are equal |
 
-$$\boxed{\;G_z = 100 \times \left(\eta_M \cdot \eta_P \cdot B_H \cdot B_V\right)^{1/4}\;}$$
+- **Geometric mean of 4 factors** → any single factor near 0 collapses $G_z$.
+- **Rewards balance:** $B_H, B_V$ peak at *equilibrium*; the target is the **Goldilocks Zone**.
+- **Thresholds:** $<30$ severe distortion; $30$–$70$ sub-optimal; $>70$ dynamic equilibrium.
 
-- **Geometric mean of 4 factors** → any single factor near 0 collapses $G_z$ (a broken engine cannot be compensated by the others).
-- **Rewards balance:** $B_H, B_V$ peak at *equilibrium*; the target is the **[Goldilocks Zone](./06_Microcosmic_Metabolic_Architecture.md)**.
-- **Thresholds:** $<30$ severe distortion (stagnant); $30$–$70$ sub-optimal (active shadows); $>70$ [Goldilocks equilibrium](./06_Microcosmic_Metabolic_Architecture.md) (clean metabolism, stable scale-ups).
+### 6.3 $P_z$ — Eros = Transcendental Tension
 
-### 6.2 $P_z$ — Macrocosmic Health = POLARIZATION
+$P_z$ measures the cycle's **transcendental tension** — how strongly the holon is polarized
+toward evolutionary restructuring. It rewards **commitment**.
 
-The greater cycle is healthy when it **digests frame-change cleanly *and commits*** —
-its target is **not balance but polarization**. Three variables, each in $[0,1]$:
+$$P_z = 100 \cdot \nabla\Psi \cdot \cos(\theta_{alignment})$$
 
 | Var | Meaning | Reads "1" when… |
 |-----|---------|-----------------|
-| $\eta_S$ | **Significator's Transformation-digestion efficiency** — how cleanly frame-change is metabolized into a restructured identity-pattern (vs. churning crisis or refusal) | every Transformation is integrated into a stronger identity-pattern |
-| $\eta_G$ | **Great Way's Choice-digestion efficiency** — how cleanly directional commitment reconfigures the operating environment into coherent next-Transformation (vs. fanatical or directionless environment) | committed direction reshapes the environment productively |
-| $\lvert\pi\rvert$ | **Directional-commitment magnitude** — distance of the holon's net direction from neutral ($0$ = perfectly neutral, $1$ = fully committed; STO/STS is the 3D moral case) | the holon is strongly committed either way |
+| $\nabla\Psi$ | **Structural potential gradient** $= \frac{\|P - M\|}{P + M + \epsilon}$ | maximum tension between Matrix and Potentiator |
+| $\cos(\theta_{alignment})$ | **Polar alignment** — behavioral output aligned with core choice | fully committed (STO or STS) |
 
-$$\boxed{\;P_z = 100 \times \left(\eta_S \cdot \eta_G \cdot \lvert\pi\rvert\right)^{1/3}\;}$$
+- **Rewards distance from neutrality:** $\cos(\theta_{alignment})$ inverts the balance logic —
+  **neutrality is the pathology** (the sinkhole of indifference).
+- **Thresholds (proposed):** $<30$ depolarized/arrested; $30$–$70$ polarizing but unstable;
+  $>70$ committed, cleanly-digesting ascent.
 
-- **Geometric mean of 3 factors** (hence the cube root, vs. $G_z$'s fourth root for 4 factors).
-- **Rewards distance from neutrality:** the third factor $\lvert\pi\rvert$ **inverts** the balance logic — where $G_z$'s $B_H,B_V$ reward *proximity to equilibrium*, $\lvert\pi\rvert$ rewards *commitment*. In the 3D moral case, STO and STS are both strong commitments; **neutrality is the pathology.**
-- **Thresholds (proposed):** $<30$ depolarized/arrested; $30$–$70$ polarizing but unstable; $>70$ committed, cleanly-digesting ascent.
+### 6.4 The Unified Relationship
 
-### 6.3 Why the Forms Differ — the Core Insight
+$$G_z \cdot P_z = \text{Total Metabolic Health}$$
 
-| | $G_z$ (lesser / engine) | $P_z$ (greater / ascent) |
+$G_z$ and $P_z$ are **dual aspects of the same universal metabolic architecture** (M → E →
+P → C → M) at every scale.
+
+| | $G_z$ (Agape) | $P_z$ (Eros) |
 |---|---|---|
-| What it measures | metabolic throughput + drive balance | frame-change digestion + commitment |
+| What it measures | integrative efficiency | transcendental tension |
 | Teleological target | **balance** (equilibrium) | **polarization** (commitment) |
-| Healthy extreme | the centered Goldilocks zone | strong directional commitment; STO/STS is the 3D moral case |
-| Characteristic pathology | shadow (addiction/allergy imbalance) | **the sinkhole of indifference** (neutrality) |
-| Factors | 4 ($\eta_M,\eta_P,B_H,B_V$) | 3 ($\eta_S,\eta_G,\lvert\pi\rvert$) |
+| Healthy extreme | centered Goldilocks zone | strong directional commitment |
+| Characteristic pathology | shadow (addiction/allergy) | **the sinkhole of indifference** |
 
-The lesser cycle wants **stable dynamic throughput**: remain coherent while metabolizing
-novelty. The greater cycle wants **directional transition**: commit accumulated
-throughput into a new frame. Balance is health for the engine only when it remains open
-to metabolizable novelty; without commitment it becomes plateau. Balance is *death* for
-the ascent when it neutralizes Choice.
+**Critical distinction:** A holon can be metabolically efficient yet depolarized (the
+sinkhole of indifference). $G_z$ alone guarantees efficient throughput but not directional
+commitment. $P_z$ alone guarantees evolutionary tension but not structural stability.
+**Both are required.**
 
-### 6.4 How They Relate — One Holon, Two Coupled Metrics
+### 6.5 The Derivation Chain
 
-A whole holon needs **both** high $G_z$ and high $P_z$, and they are coupled:
+**Step 1: Compute horizontal drive metrics from reservoir states and currency fluxes.**
+- $\Omega_A = \frac{M \cdot \eta_M}{|C| + \epsilon}$ → $A_z = 100 \cdot \exp(-|\ln(\Omega_A)|)$
+- $\sigma_C = \frac{P \cdot \eta_P}{|E| + \epsilon}$ → $C_z = 100 \cdot \exp(-|\ln(\sigma_C)|)$
 
-1. **Engine feeds ascent.** High $G_z$ → clean Experience accumulation → a well-fed Significator → the raw material $\eta_S$ needs to digest Transformation. A holon with chronically low $G_z$ cannot sustain a high $P_z$.
-2. **Ascent rewrites engine.** A fired Transformation (greater cycle) **rewrites the Matrix and Potentiator** of the lesser cycles at the next octave — resetting the engine's $G_z$ landscape one level up.
-3. **The decisive diagnostic — they can diverge.** A holon can have **high $G_z$ and near-zero $P_z$**: a metabolically efficient, balanced, shadow-free engine that *refuses to commit* — efficient, balanced, and **going nowhere**. That is the **sinkhole of indifference**, and it is invisible to $G_z$ alone. Conversely **high $\lvert\pi\rvert$ with low $\eta_S,\eta_G$** is the fanatic: strongly committed but unable to digest the transformations its commitment unleashes. **The two metrics are non-redundant precisely because balance-health and commitment-health can pull apart.**
+**Step 2: Compute balance terms from drive metrics.**
+- $B_H = \frac{\min(A_z, C_z)}{\max(A_z, C_z)}$ — horizontal balance (boundary symmetry)
+- $B_V = \frac{\min(E_r, A_g)}{\max(E_r, A_g)}$ — vertical balance (ascent/descent symmetry)
 
-### 6.5 The Validation Questions
+**Step 3: Compute vertical drive metrics.**
+- $G_z = 100 \cdot (\frac{A_z}{100} \cdot \frac{C_z}{100} \cdot B_H \cdot B_V)^{1/4}$
+- $P_z = 100 \cdot \nabla\Psi \cdot \cos(\theta_{alignment})$
 
-To validate the $G_z$/$P_z$ hypothesis, the load-bearing joints are:
+**The key insight:** $\eta_M$ and $\eta_P$ are *latent* parameters (digestion efficiencies);
+$A_z$ and $C_z$ are *observable* metrics (computed from measurable reservoir states $M$, $P$
+and currency fluxes $C$, $E$). The CLI computes $A_z$ and $C_z$ from holon state, then
+derives $G_z$ and $P_z$.
 
-1. **Reservoir→efficiency mapping.** Is $\eta_S$ (Significator digests Transformation) the correct macro-analog of $\eta_M$, and $\eta_G$ (Great Way digests Choice) of $\eta_P$? (i.e. does the mirror of doc 07 §2 carry to the efficiencies?)
-2. **The third factor.** Is **polarity magnitude $\lvert\pi\rvert$** the right third term for $P_z$ — i.e. is *commitment* the macro-analog of the lesser cycle's *balance* terms, correctly **inverted**? Or should $P_z$ retain a balance-like term as well?
-3. **The form.** Is the **geometric mean** (any factor → 0 collapses the metric) right for *both*? For $P_z$, does the cube-root-of-3-factors form hold, or are there more macro-variables?
-4. **The divergence claim.** Is the central diagnostic — that **high $G_z$ + low $P_z$ = the sinkhole of indifference** — the correct and complete statement of how the two metrics relate? Are there other meaningful $(G_z, P_z)$ quadrants to name (e.g. low-$G_z$/high-$P_z$ = the unstable fanatic)?
-5. **Directional neutrality.** Is it correct that strong commitment in either direction
-   is healthier than neutrality at the macro scale — with STO/STS as the 3D moral case —
-   i.e. that $P_z$ should be sign-agnostic in $\pi$?
+> **Status.** $G_z$ is canonical (grounded in doc 06). $P_z$ and the four-drive model are
+> **proposed** — derived by mirroring, not yet validated. This section exists so those
+> joints can be accepted, fixed, or killed.
 
-> **Status.** $G_z$ is canonical (long-standing, grounded in doc 06). $P_z$ and the
-> drive-axis split are **proposed** — derived by mirroring, not yet validated. This section
-> exists so those joints can be accepted, fixed, or killed.
-
-> **Evolutionary coefficient bridge.** $G_z$ is the lesser-cycle engine condition, not
-> the whole trajectory. The proposed draft bridge
+> **Evolutionary coefficient bridge.** The proposed draft bridge
 > [`09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md`](./09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md)
 > adds $E_z$ as a validation target for progressive development: $G_z$ plus $P_z$ plus
-> metabolizable novelty, domain differentiation-integration, and rewrite/inclusion
-> capacity.
+> metabolizable novelty, domain differentiation-integration, and rewrite/inclusion capacity.
 
 ---
 
@@ -279,14 +400,31 @@ To validate the $G_z$/$P_z$ hypothesis, the load-bearing joints are:
                                  ▼  every holon, every octave, runs:
    ┌─────────────────────────── ONE HOLON ───────────────────────────┐
    │                                                                  │
-   │   GREATER CYCLE (ascent; health = Pz; polarize)                  │
-   │      Significator ⇄ Great Way    [T in, Ch out]   (doc 07)       │
-   │            ▲ Experience accumulates    │ Transformation rewrites │
-   │            │ (engine feeds ascent)     ▼ (ascent rewrites engine)│
-   │   LESSER CYCLES ×k  (engine; health = Gz; balance)               │
-   │      Matrix ⇄ Potentiator       [C in, E out]    (docs 06, 08)   │
-   │         processing domains/components, each fractally a holon    │
+   │   TWO INVERTED CYCLES (operating in the unconscious):           │
    │                                                                  │
+   │   MATRIX (submergent, intra, past)                              │
+   │     processes Catalyst → stores Experience                       │
+   │         ↕ Catalyst (extra→intra)                                │
+   │         ↕ Experience (intra→extra)                              │
+   │   POTENTIATOR (emergent, extra, future)                         │
+   │     processes Experience → stores Catalyst                       │
+   │                                                                  │
+   │   ─────────────── through CONTACT-BOUNDARY ──────────────────── │
+   │                                                                  │
+   │   TWO PERSPECTIVES (sharing the same structures):               │
+   │                                                                  │
+   │   CURRENT-STAGE (lesser cycle):                                  │
+   │     Matrix ⇄ Potentiator    [C in, E out]     (doc 06)         │
+   │     Health = Gz; target = balance                                │
+   │                                                                  │
+   │   ALL-STAGE (greater cycle):                                     │
+   │     Significator ⇄ Great Way [C in, E out]    (doc 07)         │
+   │     Health = Pz; target = polarization                           │
+   │     ▲ Experience accumulates    │ Transformation rewrites       │
+   │     │ (engine feeds ascent)     ▼ (ascent rewrites engine)      │
+   │                                                                  │
+   │   TRANSFORMATION = contact-boundary itself (the membrane)        │
+   │   THE CHOICE = fundamental polarity commitment (D3 culmination)  │
    │   TYPE = the valence the Significator presents (docs 10–11)      │
    └──────────────────────────────────────────────────────────────────┘
 ```

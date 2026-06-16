@@ -95,20 +95,27 @@ contacts, more memory, more relationships, and more possible futures. A single
 undifferentiated [lesser cycle](./06_Microcosmic_Metabolic_Architecture.md) eventually cannot preserve $G_z$ while handling that load.
 The holon differentiates the loop into three coordinated domains:
 
-| Complexity pressure | Differentiated domain | Why it appears |
-|---|---|---|
-| Gross activity, resource throughput, contact, repair, and operational constraint exceed simple state-maintenance. | **[Body complex](./09b_Body_Complex_Archetype_Architecture.md) / [operational substrate](./09b_Body_Complex_Archetype_Architecture.md)** | The holon needs a specialized gross activity-pattern to stabilize space/time function. |
-| Interpretation, memory, meaning, self/other distinction, and polarity-pairing exceed simple reactivity. | **[Mind complex](./09a_Mind_Complex_Archetype_Architecture.md) / [interior model](./09a_Mind_Complex_Archetype_Architecture.md)** | The holon needs a specialized interior state-space to classify Catalyst and store Experience as usable meaning. |
-| The local holon must coordinate with a superordinate collective field and receive higher-order creative direction. | **[Spirit complex](./09c_Spirit_Complex_Archetype_Architecture.md) / [emergent channel](./09c_Spirit_Complex_Archetype_Architecture.md)** | The holon needs a controlled gateway between local identity and larger holonic order. |
+| Complexity pressure | Differentiated domain | Substrate face | Why it appears |
+|---|---|---|---|
+| Gross activity, resource throughput, contact, repair, and operational constraint exceed simple state-maintenance. | **[Body complex](./09b_Body_Complex_Archetype_Architecture.md) / [operational substrate](./09b_Body_Complex_Archetype_Architecture.md)** | Exterior-extreme (gross) — primarily UR/LR dimensional access | The holon needs a specialized gross activity-pattern to stabilize space/time function. |
+| Interpretation, memory, meaning, self/other distinction, and polarity-pairing exceed simple reactivity. | **[Mind complex](./09a_Mind_Complex_Archetype_Architecture.md) / [interior model](./09a_Mind_Complex_Archetype_Architecture.md)** | Interior-extreme (causal) — primarily UL/LL dimensional access | The holon needs a specialized interior state-space to classify Catalyst and store Experience as usable meaning. |
+| The local holon must coordinate with a superordinate collective field and receive higher-order creative direction. | **[Spirit complex](./09c_Spirit_Complex_Archetype_Architecture.md) / [emergent channel](./09c_Spirit_Complex_Archetype_Architecture.md)** | Individual↔collective seam — accesses UL↔LL bridge | The holon needs a controlled gateway between local identity and larger holonic order. The Spirit complex becomes accessible only when both Body (developed exterior) and Mind (developed interior) are integrated to a sufficient degree. |
 
 The split is therefore an **evolutionary solution to increasing Catalyst complexity**.
 Each domain preserves the same archetypal topology, but on a different face of the holon:
 
 ```
-Body complex   = operational stabilization of gross activity
-Mind complex   = interior modeling of meaning and polarity
-Spirit complex = individual-collective channel and gateway function
+Body complex   = operational stabilization of gross activity    (extreme: exterior/gross)
+Mind complex   = interior modeling of meaning and polarity       (extreme: interior/causal)
+Spirit complex = individual-collective channel and gateway       (bridge: opens between the two extremes)
 ```
+
+The key insight: the lesser-cycle architecture is **generic** — the same M·P·C·E loop runs
+in every component. The mind/body/spirit split is a **dimensional divergence** driven by
+complexity: as the holon accesses more dimensions, its sub-components分化 onto different
+substrate faces. The Spirit complex is not a third parallel loop but the **channel** that
+opens when the exterior (Body) and interior (Mind) are developed and integrated to a
+certain degree — it is emergent, not prior.
 
 The split happens when the holon can no longer maintain efficient digestion by one
 undifferentiated Matrix/Potentiator loop. Differentiation preserves balance by assigning
