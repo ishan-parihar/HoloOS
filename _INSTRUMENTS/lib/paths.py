@@ -85,3 +85,62 @@ def vault_dir() -> Path:
 def universe_dir() -> Path:
     """Alias for vault_dir() — maintained for backward compatibility."""
     return vault_dir()
+
+# ─── Archetype state file paths ────────────────────────────────
+
+def holon_archetype_dir(holon_path: Path) -> Path:
+    """Return the holon directory (which contains *state.yaml files).
+
+    For the new archetype state file structure, state files live
+    directly in the holon directory, not in a subdirectory.
+
+    Args:
+        holon_path: Path to the holon directory.
+
+    Returns:
+        The holon directory path itself.
+    """
+    return holon_path
+
+
+def archetype_state_path(holon_path: Path, archetype_name: str) -> Path:
+    """Return the path to a specific archetype state YAML file.
+
+    Args:
+        holon_path: Path to the holon directory.
+        archetype_name: Archetype name (e.g. 'matrix', 'potentiator').
+
+    Returns:
+        Path to ``{holon_path}/{archetype_name}_state.yaml``.
+    """
+    return holon_path / f"{archetype_name}_state.yaml"
+
+
+def resolve_holon_id(holon_id: str) -> Path:
+    """Map a holon ID string to its physical path on disk.
+
+    Searches the vault directory tree for a ``_meta.yaml`` whose
+    ``holon_id`` field matches.
+
+    Args:
+        holon_id: Canonical holon ID (e.g. ``H.S11.T01.my-holon``).
+
+    Returns:
+        Path to the holon directory.
+
+    Raises:
+        FileNotFoundError: If no holon with that ID exists.
+    """
+    root = vault_dir()
+    for meta_file in root.rglob("_meta.yaml"):
+        if any(part in SKIP_DIRS for part in meta_file.parts):
+            continue
+        try:
+            import yaml as _yaml
+            with open(meta_file) as f:
+                data = _yaml.safe_load(f) or {}
+            if data.get("holon_id") == holon_id:
+                return meta_file.parent
+        except Exception:
+            continue
+    raise FileNotFoundError(f"No holon found with ID: {holon_id}")

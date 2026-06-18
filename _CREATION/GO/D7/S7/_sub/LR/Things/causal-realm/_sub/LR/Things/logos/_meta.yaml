@@ -36,6 +36,7 @@ relations:
       interior: []
       exterior:
       - H.S03.T00.subtle-realm
+      - H.S11.T01.test-holon
     canonical_path: _CREATION/GO/D7/S7/_sub/LR/Things/causal-realm/_sub/LR/Things/logos
     canonical_parent: H.S01.T00.causal-realm
 metabolic_dynamics:
@@ -51,8 +52,8 @@ metabolic_dynamics:
     dominant_unfinished_business: undetermined
 evolutionary_dynamics:
   persistent_self_pattern:
-    description: "The Logos as the eternal blueprint of reality \u2014 the self-pattern\
-      \ of creation itself, expressed through the tetra-axes scalar system"
+    description: The Logos as the eternal blueprint of reality — the self-pattern
+      of creation itself, expressed through the tetra-axes scalar system
     crystallization_degree: high
   structural_frame_change_status:
     transition_state: stable
@@ -152,8 +153,8 @@ archetypal_mind:
       crystallization_degree: high
       hierophant_phase: stable
       persistent_pattern_history: []
-      covenant_with_spirit: "The Logos is the first self-expression of the Unfathomable\
-        \ Source \u2014 the blueprint of all manifestation"
+      covenant_with_spirit: The Logos is the first self-expression of the Unfathomable
+        Source — the blueprint of all manifestation
     transformation:
       current_phase: post
       crucible_intensity: low

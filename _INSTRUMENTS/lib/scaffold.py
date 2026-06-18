@@ -1052,6 +1052,10 @@ def scaffold_holon(
         ops.append(("file", syn / "Trajectory_Scenarios" / sc,
                     f"# {name} — Trajectory {sc.replace('_','').replace('.md','')}\n\n*stub*\n"))
 
+    # Archetype state files (8 YAML files with symmetric drive model)
+    archetype_state_ops = create_archetype_states(holon_path, holon_type)
+    ops.extend(archetype_state_ops)
+
     if not dry_run:
         _apply_ops(ops)
 
@@ -1087,4 +1091,98 @@ def add_aspect(holon_path: Path, aspect: str, quadrant: str) -> list:
     ctx = {"holon_id": m["holon_id"], "slug": m["slug"], "name": m["name"], "timestamp": ""}
     ops = _scaffold_aspect(aspects_path, aspect, quadrant, ctx)
     _apply_ops(ops)
+    return ops
+
+
+# ─── Archetype State Files ─────────────────────────────────────
+
+# Default archetype state templates for new holons
+_DEFAULT_ARCHETYPE_STATES = {
+    "matrix": {
+        "role": "M", "polarity": "positive", "dimension": "Interior",
+        "state": "undetermined",
+        "drives": {"eros": 0.5, "agape": 0.5, "agency": 0.5, "communion": 0.5},
+        "shadows": {"submergent_fractures": [], "emergent_horizon": []},
+        "currencies": {"inflow": [], "outflow": []},
+        "boundaries": {"horizontal": 1.0, "vertical": 1.0, "permeability": "undetermined"},
+    },
+    "potentiator": {
+        "role": "P", "polarity": "negative", "dimension": "Interior",
+        "state": "undetermined",
+        "drives": {"eros": 0.5, "agape": 0.5, "agency": 0.5, "communion": 0.5},
+        "shadows": {"submergent_fractures": [], "emergent_horizon": []},
+        "currencies": {"inflow": [], "outflow": []},
+        "boundaries": {"horizontal": 1.0, "vertical": 1.0, "permeability": "undetermined"},
+    },
+    "catalyst": {
+        "role": "C", "polarity": "positive", "dimension": "Exterior",
+        "state": "undetermined",
+        "drives": {"eros": 0.5, "agape": 0.5, "agency": 0.5, "communion": 0.5},
+        "shadows": {"submergent_fractures": [], "emergent_horizon": []},
+        "currencies": {"inflow": [], "outflow": []},
+        "boundaries": {"horizontal": 1.0, "vertical": 1.0, "permeability": "undetermined"},
+    },
+    "experience": {
+        "role": "E", "polarity": "negative", "dimension": "Exterior",
+        "state": "undetermined",
+        "drives": {"eros": 0.5, "agape": 0.5, "agency": 0.5, "communion": 0.5},
+        "shadows": {"submergent_fractures": [], "emergent_horizon": []},
+        "currencies": {"inflow": [], "outflow": []},
+        "boundaries": {"horizontal": 1.0, "vertical": 1.0, "permeability": "undetermined"},
+    },
+    "significator": {
+        "role": "S", "polarity": "positive", "dimension": "Interior",
+        "state": "undetermined",
+        "drives": {"eros": 0.5, "agape": 0.5, "agency": 0.5, "communion": 0.5},
+        "shadows": {"submergent_fractures": [], "emergent_horizon": []},
+        "currencies": {"inflow": [], "outflow": []},
+        "boundaries": {"horizontal": 1.0, "vertical": 1.0, "permeability": "undetermined"},
+    },
+    "transformation": {
+        "role": "T", "polarity": "negative", "dimension": "Interior",
+        "state": "undetermined",
+        "drives": {"eros": 0.5, "agape": 0.5, "agency": 0.5, "communion": 0.5},
+        "shadows": {"submergent_fractures": [], "emergent_horizon": []},
+        "currencies": {"inflow": [], "outflow": []},
+        "boundaries": {"horizontal": 1.0, "vertical": 1.0, "permeability": "undetermined"},
+    },
+    "great_way": {
+        "role": "G", "polarity": "positive", "dimension": "Exterior",
+        "state": "undetermined",
+        "drives": {"eros": 0.5, "agape": 0.5, "agency": 0.5, "communion": 0.5},
+        "shadows": {"submergent_fractures": [], "emergent_horizon": []},
+        "currencies": {"inflow": [], "outflow": []},
+        "boundaries": {"horizontal": 1.0, "vertical": 1.0, "permeability": "undetermined"},
+    },
+    "choice": {
+        "role": "Ch", "polarity": "negative", "dimension": "Exterior",
+        "state": "undetermined",
+        "drives": {"eros": 0.5, "agape": 0.5, "agency": 0.5, "communion": 0.5},
+        "shadows": {"submergent_fractures": [], "emergent_horizon": []},
+        "currencies": {"inflow": [], "outflow": []},
+        "boundaries": {"horizontal": 1.0, "vertical": 1.0, "permeability": "undetermined"},
+    },
+}
+
+
+def create_archetype_states(holon_path: Path, holon_type: str = "generic") -> list:
+    """Create the 8 archetype state YAML files with default values.
+
+    Writes ``matrix_state.yaml`` through ``choice_state.yaml`` directly
+    into the holon directory.  Each file contains the full archetype state
+    structure: role, polarity, dimension, state, drives, shadows,
+    currencies, boundaries.
+
+    Args:
+        holon_path: Path to the holon directory.
+        holon_type: Holon type string (for future per-type customization).
+
+    Returns:
+        List of ``(kind, path, content)`` tuples (same format as scaffold ops).
+    """
+    ops: list = []
+    for role_name, template in _DEFAULT_ARCHETYPE_STATES.items():
+        content = yaml.dump(template, sort_keys=False, default_flow_style=False, allow_unicode=True)
+        state_path = holon_path / f"{role_name}_state.yaml"
+        ops.append(("file", state_path, content))
     return ops

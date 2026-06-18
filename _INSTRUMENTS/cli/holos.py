@@ -3861,6 +3861,371 @@ def cmd_attractor(args):
     return 1
 
 
+# ─── introspect ────────────────────────────────────────────────
+def cmd_introspect(args):
+    """Show complete archetype state for a holon (reads all *_state.yaml files)."""
+    holon = find_holon_by_id(args.holon_id)
+    if not holon:
+        print(red(f"❌ Not found: {args.holon_id}"))
+        return 1
+
+    from lib.holon import discover_archetype_states, load_archetype_state
+
+    roles = discover_archetype_states(holon.path)
+    if not roles:
+        print(yellow(f"⚠️  No archetype state files for {args.holon_id}"))
+        print(dim("   Run: holos archetype create {args.holon_id}"))
+        return 0
+
+    if args.json:
+        states = {}
+        for r in roles:
+            s = load_archetype_state(holon.path, r)
+            if s:
+                from dataclasses import asdict
+                states[r] = asdict(s)
+        out(states, as_json=True)
+        return 0
+
+    print(bold(f"\nArchetype State — {holon.name} ({holon.holon_id})\n"))
+    print(f"  State files found: {len(roles)}/8\n")
+
+    for r in roles:
+        s = load_archetype_state(holon.path, r)
+        if not s:
+            continue
+        label = arch.ARCHETYPE_LABELS.get(r, r)
+        print(bold(f"  {label} ({s.role})"))
+        print(f"    Polarity:   {s.polarity}")
+        print(f"    Dimension:  {s.dimension}")
+        print(f"    State:      {s.state}")
+        drives = s.drives or {}
+        d_parts = []
+        for k in ("eros", "agape", "agency", "communion"):
+            v = drives.get(k, 0.5)
+            d_parts.append(f"{k}={v:.1f}")
+        print(f"    Drives:     {', '.join(d_parts)}")
+        shadows = s.shadows or {}
+        if shadows:
+            sf = shadows.get("submergent_fractures", [])
+            eh = shadows.get("emergent_horizon", [])
+            print(f"    Shadows:    {len(sf)} fractures, {len(eh)} horizon")
+        currencies = s.currencies or {}
+        if currencies:
+            print(f"    Currencies: {list(currencies.keys())}")
+        boundaries = s.boundaries or {}
+        if boundaries:
+            print(f"    Boundaries: H={boundaries.get('horizontal', 1.0)} V={boundaries.get('vertical', 1.0)}")
+        print()
+
+    return 0
+
+
+# ─── flow ──────────────────────────────────────────────────────
+def cmd_flow(args):
+    """Trace currency flows through the holon (Matrix->Potentiator, Significator->Great Way)."""
+    holon = find_holon_by_id(args.holon_id)
+    if not holon:
+        print(red(f"❌ Not found: {args.holon_id}"))
+        return 1
+
+    from lib.holon import discover_archetype_states, load_archetype_state
+
+    roles = discover_archetype_states(holon.path)
+    if not roles:
+        print(yellow(f"⚠️  No archetype state files for {args.holon_id}"))
+        return 0
+
+    # Load all states
+    states = {}
+    for r in roles:
+        s = load_archetype_state(holon.path, r)
+        if s:
+            states[r] = s
+
+    if args.json:
+        flows = _compute_flows(states)
+        out(flows, as_json=True)
+        return 0
+
+    print(bold(f"\nCurrency Flows — {holon.name} ({holon.holon_id})\n"))
+
+    # Lesser Cycle: Matrix → Potentiator → Catalyst → Experience
+    print(bold("  Lesser Cycle (Interior Catalyst Processing)"))
+    print(f"  {'─' * 50}")
+
+    m = states.get("matrix")
+    p = states.get("potentiator")
+    c = states.get("catalyst")
+    e = states.get("experience")
+
+    if m and p:
+        print(f"  Matrix ({m.state}) → Potentiator ({p.state})")
+        # Compute gradient
+        _STATE_MAP = {"undetermined": 50, "hijacked": 10, "conditioned": 25,
+                      "clarified": 75, "blocked": 15, "partial": 50,
+                      "open": 90, "dissolved": 95}
+        mv = _STATE_MAP.get(m.state, 50)
+        pv = _STATE_MAP.get(p.state, 50)
+        grad = abs(pv - mv) / (pv + mv + 1e-6)
+        bar_len = int(grad * 40)
+        bar = "█" * bar_len + "░" * (40 - bar_len)
+        print(f"    Gradient ∇Ψ: {bar} {grad:.3f}")
+
+    if c:
+        print(f"  Catalyst ingestion: {c.state}")
+    if e:
+        print(f"  Experience output:  {e.state}")
+
+    print()
+
+    # Greater Cycle: Significator → Transformation → Great Way → Choice
+    print(bold("  Greater Cycle (Exterior Structural Response)"))
+    print(f"  {'─' * 50}")
+
+    sig = states.get("significator")
+    trans = states.get("transformation")
+    gw = states.get("great_way")
+    ch = states.get("choice")
+
+    if sig:
+        print(f"  Significator (persistent self): {sig.state}")
+    if trans:
+        print(f"  Transformation (frame-change):  {trans.state}")
+    if gw:
+        print(f"  Great Way (structural outcome): {gw.state}")
+    if ch:
+        print(f"  Choice (action selection):      {ch.state}")
+
+    # Show currency summary
+    flows = _compute_flows(states)
+    if flows.get("flows"):
+        print()
+        print(bold("  Active Currencies"))
+        print(f"  {'─' * 50}")
+        for flow_name, flow_info in flows["flows"].items():
+            print(f"  {flow_name}: {flow_info}")
+
+    return 0
+
+
+def _compute_flows(states: dict) -> dict:
+    """Compute currency flow data from archetype states."""
+    flows = {}
+
+    # Lesser cycle flow
+    m = states.get("matrix")
+    p = states.get("potentiator")
+    if m and p:
+        m_currencies = m.currencies or {}
+        p_currencies = p.currencies or {}
+        flows["lesser_cycle"] = {
+            "matrix_outflow": m_currencies.get("outflow", []),
+            "potentiator_inflow": p_currencies.get("inflow", []),
+            "matrix_state": m.state,
+            "potentiator_state": p.state,
+        }
+
+    # Greater cycle flow
+    sig = states.get("significator")
+    gw = states.get("great_way")
+    if sig and gw:
+        sig_currencies = sig.currencies or {}
+        gw_currencies = gw.currencies or {}
+        flows["greater_cycle"] = {
+            "significator_outflow": sig_currencies.get("outflow", []),
+            "great_way_inflow": gw_currencies.get("inflow", []),
+            "significator_state": sig.state,
+            "great_way_state": gw.state,
+        }
+
+    return {"flows": flows}
+
+
+# ─── topography ────────────────────────────────────────────────
+def cmd_topography(args):
+    """Show topographic position (actualized/potentiated ratio)."""
+    holon = find_holon_by_id(args.holon_id)
+    if not holon:
+        print(red(f"❌ Not found: {args.holon_id}"))
+        return 1
+
+    from lib.attractor import compute_topographic_position, compute_actualized_potentiated_ratio
+
+    topo = compute_topographic_position(holon.path)
+    ratio = compute_actualized_potentiated_ratio(holon.path)
+
+    if args.json:
+        out({"topographic_position": topo, "actualized_potentiated_ratio": ratio}, as_json=True)
+        return 0
+
+    print(bold(f"\nTopographic Position — {holon.name} ({holon.holon_id})\n"))
+    print(f"  Matrix state:      {topo['matrix_state']}")
+    print(f"  Potentiator state: {topo['potentiator_state']}")
+    print(f"  Gradient ∇Ψ:       {topo['gradient']:.4f}")
+    print(f"  Topographic label: {bold(topo['topographic_label'])}")
+    print()
+    print(bold("  Actualized / Potentiated Ratio"))
+    print(f"  {'─' * 50}")
+    print(f"  Actualized:  {ratio['actualized']:.1f}")
+    print(f"  Potentiated: {ratio['potentiated']:.1f}")
+    print(f"  Ratio:       {ratio['ratio']:.4f}")
+    print(f"  Total:       {ratio['total']:.1f}")
+
+    # Visual bar
+    total = ratio["total"] or 1
+    act_bar_len = int((ratio["actualized"] / total) * 40)
+    pot_bar_len = 40 - act_bar_len
+    act_bar = "█" * act_bar_len
+    pot_bar = "░" * pot_bar_len
+    print(f"\n  {act_bar}{pot_bar}")
+    print(f"  {'actualized':^20s}{'potentiated':^20s}")
+
+    return 0
+
+
+# ─── harmonize ─────────────────────────────────────────────────
+def cmd_harmonize(args):
+    """Check drive balance and shadow conditions across all archetypes."""
+    holon = find_holon_by_id(args.holon_id)
+    if not holon:
+        print(red(f"❌ Not found: {args.holon_id}"))
+        return 1
+
+    from lib.holon import discover_archetype_states, load_archetype_state, compute_drives_from_reservoirs
+
+    roles = discover_archetype_states(holon.path)
+    if not roles:
+        print(yellow(f"⚠️  No archetype state files for {args.holon_id}"))
+        return 0
+
+    # Load all states
+    states = {}
+    for r in roles:
+        s = load_archetype_state(holon.path, r)
+        if s:
+            states[r] = s
+
+    if args.json:
+        result = _compute_harmonize(states)
+        out(result, as_json=True)
+        return 0
+
+    print(bold(f"\nHarmonize — {holon.name} ({holon.holon_id})\n"))
+
+    # Compute drives from Matrix and Potentiator
+    m = states.get("matrix")
+    p = states.get("potentiator")
+    drives = {}
+    if m and p:
+        drives = compute_drives_from_reservoirs(m, p)
+        print(bold("  Canonical Drive Scores (from reservoirs)"))
+        print(f"  {'─' * 50}")
+        for k in ("eros", "agape", "agency", "communion"):
+            v = drives.get(k, 0.0)
+            bar_len = int(v * 0.4)
+            bar = "█" * bar_len + "░" * (40 - bar_len)
+            print(f"    {k:12s}: {bar} {v:.1f}/100")
+        print()
+
+    # Drive balance check
+    print(bold("  Drive Balance"))
+    print(f"  {'─' * 50}")
+    if m and p:
+        erosion = abs(drives.get("eros", 50) - 50)
+        agape_balance = abs(drives.get("agape", 50) - 50)
+        agency_balance = abs(drives.get("agency", 50) - 50)
+        communion_balance = abs(drives.get("communion", 50) - 50)
+        max_imbalance = max(erosion, agape_balance, agency_balance, communion_balance)
+
+        if max_imbalance < 15:
+            status = green("✓ Balanced")
+        elif max_imbalance < 30:
+            status = yellow("⚠ Moderate imbalance")
+        else:
+            status = red("✗ Significant imbalance")
+        print(f"  Overall balance: {status} (max deviation: {max_imbalance:.1f})")
+    else:
+        print(dim("  Cannot compute — missing matrix or potentiator state"))
+    print()
+
+    # Shadow conditions
+    print(bold("  Shadow Conditions"))
+    print(f"  {'─' * 50}")
+    total_shadows = 0
+    total_fractures = 0
+    total_horizon = 0
+    for r_name, s in states.items():
+        shadows = s.shadows or {}
+        fractures = shadows.get("submergent_fractures", [])
+        horizon = shadows.get("emergent_horizon", [])
+        total_fractures += len(fractures)
+        total_horizon += len(horizon)
+        total_shadows += len(fractures) + len(horizon)
+
+    print(f"  Total shadow elements: {total_shadows}")
+    print(f"    Submergent fractures: {total_fractures}")
+    print(f"    Emergent horizon:     {total_horizon}")
+
+    if total_shadows == 0:
+        print(dim("    No shadow data recorded yet"))
+    elif total_fractures > total_horizon * 2:
+        print(yellow("    ⚠ High fracture/horizon ratio — shadow integration needed"))
+    elif total_fractures < 2:
+        print(green("    ✓ Low fracture count — relatively integrated"))
+    print()
+
+    # State distribution
+    print(bold("  State Distribution"))
+    print(f"  {'─' * 50}")
+    state_counts = {}
+    for r_name, s in states.items():
+        st = s.state or "undetermined"
+        state_counts[st] = state_counts.get(st, 0) + 1
+    for st, count in sorted(state_counts.items()):
+        print(f"    {st:20s}: {count}")
+
+    return 0
+
+
+def _compute_harmonize(states: dict) -> dict:
+    """Compute harmonize data from archetype states."""
+    from lib.holon import compute_drives_from_reservoirs
+
+    result = {"drives": {}, "balance": {}, "shadows": {}, "states": {}}
+
+    m = states.get("matrix")
+    p = states.get("potentiator")
+    if m and p:
+        drives = compute_drives_from_reservoirs(m, p)
+        result["drives"] = drives
+
+        # Balance
+        max_dev = max(abs(v - 50) for v in drives.values())
+        result["balance"] = {
+            "max_deviation": round(max_dev, 1),
+            "balanced": max_dev < 15,
+        }
+
+    # Shadows
+    total_fractures = 0
+    total_horizon = 0
+    for s in states.values():
+        shadows = s.shadows or {}
+        total_fractures += len(shadows.get("submergent_fractures", []))
+        total_horizon += len(shadows.get("emergent_horizon", []))
+    result["shadows"] = {
+        "total_fractures": total_fractures,
+        "total_horizon": total_horizon,
+    }
+
+    # States
+    for r_name, s in states.items():
+        result["states"][r_name] = s.state
+
+    return result
+
+
 def main():
     p = argparse.ArgumentParser(description="holos — HoloOS CLI")
     p.add_argument("--json", action="store_true", help="Machine-readable JSON output")
@@ -4468,6 +4833,31 @@ def main():
     att_summary = attsub.add_parser("summary", help="Human-readable attractor field summary")
     att_summary.add_argument("holon_id", help="Holon ID")
     att_summary.set_defaults(func=cmd_attractor)
+
+    # ── archetype state commands ────────────────────────────────
+    # introspect
+    ip = sub.add_parser("introspect", help="Show complete archetype state for a holon")
+    ip.add_argument("holon_id", help="Holon ID")
+    ip.add_argument("--json", action="store_true")
+    ip.set_defaults(func=cmd_introspect)
+
+    # flow
+    fl = sub.add_parser("flow", help="Trace currency flows through the holon")
+    fl.add_argument("holon_id", help="Holon ID")
+    fl.add_argument("--json", action="store_true")
+    fl.set_defaults(func=cmd_flow)
+
+    # topography
+    tp = sub.add_parser("topography", help="Show topographic position (actualized/potentiated ratio)")
+    tp.add_argument("holon_id", help="Holon ID")
+    tp.add_argument("--json", action="store_true")
+    tp.set_defaults(func=cmd_topography)
+
+    # harmonize
+    hz = sub.add_parser("harmonize", help="Check drive balance and shadow conditions")
+    hz.add_argument("holon_id", help="Holon ID")
+    hz.add_argument("--json", action="store_true")
+    hz.set_defaults(func=cmd_harmonize)
 
     args = p.parse_args()
     # Propagate global flags to args namespace for subcommands

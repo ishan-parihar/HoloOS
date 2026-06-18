@@ -16,6 +16,7 @@ from .paths import (
     QUADRANT_TO_DIMENSION,
     DIMENSION_QUADRANTS,
 )
+from .paths import archetype_state_path, holon_archetype_dir
 from .taxonomy import is_valid_scale, is_valid_type
 
 
@@ -286,3 +287,195 @@ def normalize_all_holon_ids(dry_run: bool = False) -> list[dict]:
                 "status": "would_change" if dry_run else "changed",
             })
     return changes
+
+
+# ─── Archetype State File Support ──────────────────────────────
+
+# The 8 canonical archetype roles that have state files
+ARCHETYPE_STATE_ROLES = [
+    "matrix", "potentiator", "catalyst", "experience",
+    "significator", "transformation", "great_way", "choice",
+]
+
+# Archetype state field keys (the symmetric drive model fields)
+ARCHETYPE_STATE_FIELDS = ["role", "polarity", "dimension", "state",
+                          "drives", "shadows", "currencies", "boundaries"]
+
+
+@dataclass
+class ArchetypeState:
+    """Complete state for a single archetype role within a holon.
+
+    Attributes:
+        name: Archetype name (e.g. ``matrix``).
+        role: Functional role label (e.g. ``"M"``).
+        polarity: Polarity label (e.g. ``"positive"``, ``"negative"``).
+        dimension: Dimension label (e.g. ``"Interior"``, ``"Exterior"``).
+        state: Current state string (e.g. ``"clarified"``, ``"open"``).
+        drives: Four-drive balance: {eros, agape, agency, communion}.
+        shadows: Shadow references for this archetype.
+        currencies: Currency flows through this archetype.
+        boundaries: Boundary configuration for this archetype.
+    """
+
+    name: str = ""
+    role: str = ""
+    polarity: str = "undetermined"
+    dimension: str = "undetermined"
+    state: str = "undetermined"
+    drives: dict = field(default_factory=lambda: {
+        "eros": 0.5, "agape": 0.5, "agency": 0.5, "communion": 0.5,
+    })
+    shadows: dict = field(default_factory=dict)
+    currencies: dict = field(default_factory=dict)
+    boundaries: dict = field(default_factory=dict)
+
+
+def discover_archetype_states(holon_path: Path) -> list[str]:
+    """Scan for ``*_state.yaml`` files in a holon directory.
+
+    Args:
+        holon_path: Path to the holon directory.
+
+    Returns:
+        Sorted list of archetype role names that have state files.
+    """
+    found: list[str] = []
+    if not holon_path.is_dir():
+        return found
+    for p in sorted(holon_path.glob("*_state.yaml")):
+        name = p.stem.replace("_state", "")
+        if name:
+            found.append(name)
+    return found
+
+
+def load_archetype_state(holon_path: Path, archetype_name: str) -> ArchetypeState | None:
+    """Load a single archetype state from ``{name}_state.yaml``.
+
+    Args:
+        holon_path: Path to the holon directory.
+        archetype_name: Archetype name (e.g. ``matrix``).
+
+    Returns:
+        Populated ``ArchetypeState`` or ``None`` if the file is missing.
+    """
+    path = archetype_state_path(holon_path, archetype_name)
+    if not path.exists():
+        return None
+    try:
+        with open(path) as f:
+            data = yaml.safe_load(f) or {}
+        return ArchetypeState(
+            name=archetype_name,
+            role=data.get("role", ""),
+            polarity=data.get("polarity", "undetermined"),
+            dimension=data.get("dimension", "undetermined"),
+            state=data.get("state", "undetermined"),
+            drives=data.get("drives", {
+                "eros": 0.5, "agape": 0.5, "agency": 0.5, "communion": 0.5,
+            }),
+            shadows=data.get("shadows", {}),
+            currencies=data.get("currencies", {}),
+            boundaries=data.get("boundaries", {}),
+        )
+    except (yaml.YAMLError, TypeError, ValueError):
+        return None
+
+
+def load_all_archetype_states(holon_path: Path) -> dict[str, ArchetypeState]:
+    """Load all available archetype state files for a holon.
+
+    Args:
+        holon_path: Path to the holon directory.
+
+    Returns:
+        Dict mapping archetype name → ArchetypeState.
+    """
+    states = {}
+    for name in discover_archetype_states(holon_path):
+        s = load_archetype_state(holon_path, name)
+        if s is not None:
+            states[name] = s
+    return states
+
+
+def compute_drives_from_reservoirs(
+    m_state: ArchetypeState,
+    p_state: ArchetypeState,
+) -> dict[str, float]:
+    """Compute the four canonical drive scores from Matrix and Potentiator states.
+
+    Uses the symmetrical drive model formulas:
+
+    - **Eros (G_z)**:
+      ``G_z = 100 · (A_z/100 · C_z/100 · B_H · B_V) ^ {1/4}``
+
+    - **Agency (P_z)**:
+      ``P_z = 100 · ∇Ψ · cos(θ)`` where ``∇Ψ = |P-M|/(P+M+ε)``
+
+    - **Communion (A_z)**:
+      ``A_z = 100 · exp(-|ln(Ω_A)|)`` where ``Ω_A = M·η_M/(|C|+ε)``
+
+    - **Agape (C_z)**:
+      ``C_z = 100 · exp(-|ln(σ_C)|)`` where ``σ_C = P·η_P/(|E|+ε)``
+
+    Args:
+        m_state: Matrix archetype state.
+        p_state: Potentiator archetype state.
+
+    Returns:
+        Dict with keys ``eros``, ``agape``, ``agency``, ``communion``.
+    """
+    import math
+    epsilon = 1e-6
+
+    _STATE_MAP = {
+        "undetermined": 50.0,
+        "hijacked": 10.0,
+        "conditioned": 25.0,
+        "clarified": 75.0,
+        "blocked": 15.0,
+        "partial": 50.0,
+        "open": 90.0,
+        "dissolved": 95.0,
+    }
+
+    M = _STATE_MAP.get(m_state.state, 50.0)
+    P = _STATE_MAP.get(p_state.state, 50.0)
+    C = 50.0
+    E = 50.0
+
+    B_H = m_state.boundaries.get("horizontal", 1.0) if m_state.boundaries else 1.0
+    B_V = p_state.boundaries.get("vertical", 1.0) if p_state.boundaries else 1.0
+
+    eta_M = m_state.drives.get("agency", 1.0) if m_state.drives else 1.0
+    eta_P = p_state.drives.get("agency", 1.0) if p_state.drives else 1.0
+
+    # Agency (P_z): gradient of potential
+    grad_psi = abs(P - M) / (P + M + epsilon)
+    theta = 0.0
+    P_z = 100.0 * grad_psi * math.cos(theta)
+
+    # Communion (A_z): Matrix efficiency
+    omega_A = (M * eta_M) / (abs(C) + epsilon)
+    A_z = 100.0 * math.exp(-abs(math.log(max(omega_A, epsilon))))
+
+    # Agape (C_z): Potentiator efficiency
+    sigma_C = (P * eta_P) / (abs(E) + epsilon)
+    C_z = 100.0 * math.exp(-abs(math.log(max(sigma_C, epsilon))))
+
+    # Eros (G_z): geometric mean of all factors
+    raw = (A_z / 100.0) * (C_z / 100.0) * B_H * B_V
+    raw = max(raw, epsilon)
+    G_z = 100.0 * (raw ** 0.25)
+
+    def _clamp(v: float) -> float:
+        return max(0.0, min(100.0, v))
+
+    return {
+        "eros": round(_clamp(G_z), 1),
+        "agape": round(_clamp(C_z), 1),
+        "agency": round(_clamp(P_z), 1),
+        "communion": round(_clamp(A_z), 1),
+    }

@@ -213,3 +213,126 @@ def summarize_attractor(field: AttractorField) -> str:
         bar = "█" * bar_len + "░" * (20 - bar_len)
         lines.append(f"    {k:12s}: {bar} {val:.3f}")
     return "\n".join(lines)
+
+
+# ── AttractorField alias ─────────────────────────────────────
+# The attractor field IS the archetype architecture.
+ArchetypeArchitecture = AttractorField
+
+
+# ── Topographic position computation ──────────────────────────
+
+def _load_yaml_file(path: Path) -> dict:
+    """Safely load a YAML file, returning empty dict on failure."""
+    if not path.exists():
+        return {}
+    try:
+        with open(path) as f:
+            return yaml.safe_load(f) or {}
+    except Exception:
+        return {}
+
+
+def compute_topographic_position(holon_path: Path) -> dict:
+    """Compute topographic position from Matrix and Potentiator state files.
+
+    Reads ``matrix_state.yaml`` and ``potentiator_state.yaml`` and computes
+    the topographic position: the holon's place in ontological space based
+    on its actualized and potentiated content.
+
+    Args:
+        holon_path: Path to the holon directory.
+
+    Returns:
+        Dict with keys:
+        - ``matrix_state``: Matrix state string
+        - ``potentiator_state``: Potentiator state string
+        - ``actualized_ratio``: Fraction of potential actualized (0.0-1.0)
+        - ``gradient``: Gradient magnitude nabla-Psi
+        - ``topographic_label``: Human-readable position label
+    """
+    from .paths import archetype_state_path
+
+    m_data = _load_yaml_file(archetype_state_path(holon_path, "matrix"))
+    p_data = _load_yaml_file(archetype_state_path(holon_path, "potentiator"))
+
+    _STATE_MAP = {
+        "undetermined": 50.0,
+        "hijacked": 10.0,
+        "conditioned": 25.0,
+        "clarified": 75.0,
+        "blocked": 15.0,
+        "partial": 50.0,
+        "open": 90.0,
+        "dissolved": 95.0,
+    }
+
+    m_str = m_data.get("state", "undetermined")
+    p_str = p_data.get("state", "undetermined")
+    M = _STATE_MAP.get(m_str, 50.0)
+    P = _STATE_MAP.get(p_str, 50.0)
+
+    actualized_ratio = M / (M + P + 1e-6)
+    gradient = abs(P - M) / (P + M + 1e-6)
+
+    if actualized_ratio > 0.7:
+        topo_label = "actualized-dominant"
+    elif actualized_ratio < 0.3:
+        topo_label = "potentiated-dominant"
+    else:
+        topo_label = "balanced"
+
+    return {
+        "matrix_state": m_str,
+        "potentiator_state": p_str,
+        "actualized_ratio": round(actualized_ratio, 4),
+        "gradient": round(gradient, 4),
+        "topographic_label": topo_label,
+    }
+
+
+def compute_actualized_potentiated_ratio(holon_path: Path) -> dict:
+    """Compute the actualized/potentiated ratio for a holon.
+
+    This is the core metric from the topographic position analysis:
+    how much of the holon's total potential has been actualized
+    vs. remains potentiated.
+
+    Args:
+        holon_path: Path to the holon directory.
+
+    Returns:
+        Dict with keys:
+        - ``actualized``: Actualized value (0.0-100.0)
+        - ``potentiated``: Potentiated value (0.0-100.0)
+        - ``ratio``: actualized / potentiated (0.0-infinity, 1.0 = balanced)
+        - ``total``: Sum of actualized + potentiated
+    """
+    from .paths import archetype_state_path
+
+    m_data = _load_yaml_file(archetype_state_path(holon_path, "matrix"))
+    p_data = _load_yaml_file(archetype_state_path(holon_path, "potentiator"))
+
+    _STATE_MAP = {
+        "undetermined": 50.0,
+        "hijacked": 10.0,
+        "conditioned": 25.0,
+        "clarified": 75.0,
+        "blocked": 15.0,
+        "partial": 50.0,
+        "open": 90.0,
+        "dissolved": 95.0,
+    }
+
+    M = _STATE_MAP.get(m_data.get("state", "undetermined"), 50.0)
+    P = _STATE_MAP.get(p_data.get("state", "undetermined"), 50.0)
+
+    total = M + P
+    ratio = M / (P + 1e-6) if P > 0 else float("inf")
+
+    return {
+        "actualized": M,
+        "potentiated": P,
+        "ratio": round(ratio, 4),
+        "total": round(total, 2),
+    }
