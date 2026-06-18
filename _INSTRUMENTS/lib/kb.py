@@ -16,20 +16,17 @@ from __future__ import annotations
 
 import json
 import os
-from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any, Iterator, Optional
 
 import yaml
 
+from .utils import utc_now_strftime
+
 
 # ─── Filenames ────────────────────────────────────────────────
 KB_FILE = "_kb.yaml"
 EVENTS_FILE = "_kb_events.jsonl"
-
-
-def _iso_now() -> str:
-    return datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ")
 
 
 def kb_path(holon_path: Path) -> Path:
@@ -42,7 +39,7 @@ def events_path(holon_path: Path) -> Path:
 
 # ─── KB load / write ──────────────────────────────────────────
 def default_kb() -> dict:
-    now = _iso_now()
+    now = utc_now_strftime()
     return {
         "kb": {
             "schema_version": "5.0",
@@ -81,7 +78,7 @@ def load_kb(holon_path: Path) -> dict:
 
 def write_kb(holon_path: Path, kb: dict) -> None:
     fp = kb_path(holon_path)
-    kb.setdefault("kb", {})["last_modified"] = _iso_now()
+    kb.setdefault("kb", {})["last_modified"] = utc_now_strftime()
     tmp = fp.with_suffix(".yaml.tmp")
     with open(tmp, "w") as f:
         yaml.safe_dump(kb, f, sort_keys=False, default_flow_style=False, allow_unicode=True)
@@ -106,7 +103,7 @@ def append_event(holon_path: Path, *, agent: str, action: str, target: str,
     Standard fields: ts, agent, action, target, status. Extra keys are passed through.
     """
     event: dict[str, Any] = {
-        "ts": _iso_now(),
+        "ts": utc_now_strftime(),
         "agent": agent,
         "action": action,
         "target": target,
@@ -205,8 +202,8 @@ def reconcile(kb_a: dict, kb_b: dict) -> dict:
     b = kb_b.get("kb", {}) or {}
     out: dict[str, Any] = {}
     out["schema_version"] = a.get("schema_version") or b.get("schema_version") or "5.0"
-    out["created"] = min(filter(None, [a.get("created"), b.get("created")]), default=_iso_now())
-    out["last_modified"] = max(filter(None, [a.get("last_modified"), b.get("last_modified")]), default=_iso_now())
+    out["created"] = min(filter(None, [a.get("created"), b.get("created")]), default=utc_now_strftime())
+    out["last_modified"] = max(filter(None, [a.get("last_modified"), b.get("last_modified")]), default=utc_now_strftime())
     out["language"] = a.get("language") or b.get("language") or "en"
     out["sensitivity"] = a.get("sensitivity") or b.get("sensitivity") or "public"
     out["verification_status"] = a.get("verification_status") or b.get("verification_status") or "ai-synthesized"

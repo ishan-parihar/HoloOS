@@ -17,7 +17,7 @@ from typing import Optional
 from .ontology import OntologicalPosition
 from .harness import scaffold_at
 from .paths import vault_dir
-from .octave_scaffold import OCTAVE_DEFS, CAUSAL_OCTAVE_LEVELS, SUBTLE_OCTAVE_LEVELS, GROSS_OCTAVE_LEVELS
+from .octave_scaffold import OCTAVE_DEFS, scaffold_octave
 
 
 # ─── Primordial Chain Definition ────────────────────────────────
@@ -130,43 +130,17 @@ def init_vault(vault_path: Optional[Path] = None, dry_run: bool = False) -> dict
 def init_full_vault(vault_path: Optional[Path] = None, dry_run: bool = False) -> dict:
     """Initialize vault with primordial chain + ALL octave sub-levels.
 
-    Scaffolds: 8 primordial holons + 19 Causal levels + 19 Subtle levels.
-    (Gross octave sub-levels require level name definition first.)
+    Scaffolds: 8 primordial holons + 7×7×4 Causal + Subtle + Gross octaves.
     """
     results = init_vault(vault_path, dry_run)
 
-    # Causal octave sub-levels
-    causal_cfg = OCTAVE_DEFS["causal"]
-    from .harness import scaffold_octave_levels
-    results["causal_octave"] = scaffold_octave_levels(
-        octave_id="causal",
-        level_names=CAUSAL_OCTAVE_LEVELS,
-        tetra_base=causal_cfg["tetra_base"],
-        parent_id=causal_cfg["parent_holon_id"],
-        prefix=causal_cfg["slug_prefix"],
-        dry_run=dry_run,
-    )
+    # Causal octave: 7 densities × 7 sub-densities × 4 quadrants
+    results["causal_octave"] = scaffold_octave("causal", dry_run=dry_run)
 
-    # Subtle octave sub-levels
-    subtle_cfg = OCTAVE_DEFS["subtle"]
-    results["subtle_octave"] = scaffold_octave_levels(
-        octave_id="subtle",
-        level_names=SUBTLE_OCTAVE_LEVELS,
-        tetra_base=subtle_cfg["tetra_base"],
-        parent_id=subtle_cfg["parent_holon_id"],
-        prefix=subtle_cfg["slug_prefix"],
-        dry_run=dry_run,
-    )
+    # Subtle octave: 7 densities × 7 sub-densities × 4 quadrants
+    results["subtle_octave"] = scaffold_octave("subtle", dry_run=dry_run)
 
-    # Gross octave sub-levels (nested within universe holon)
-    gross_cfg = OCTAVE_DEFS["gross"]
-    results["gross_octave"] = scaffold_octave_levels(
-        octave_id="gross",
-        level_names=GROSS_OCTAVE_LEVELS,
-        tetra_base=gross_cfg["tetra_base"],
-        parent_id=gross_cfg["parent_holon_id"],
-        prefix=gross_cfg["slug_prefix"],
-        dry_run=dry_run,
-    )
+    # Gross octave: 7 densities × 7 sub-densities × 4 quadrants
+    results["gross_octave"] = scaffold_octave("gross", dry_run=dry_run)
 
     return results

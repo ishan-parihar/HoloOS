@@ -50,7 +50,7 @@ No build step. The CLI (`./holos`) is a single-file Python script.
 ## Architecture
 
 ```
-_UNIVERSE/         ← Holarchical tree (79 holons, Universe → Person)
+_CREATION/         ← Holarchical tree (octave-based: CO/SO/GO/XO, 588 quadrant positions)
 _THEORY/           ← Unified theoretical foundation (waterfall: epistemology → ontology → derivative)
                      ├── 01_Epistemology/       ← How we know: protocols, typologies, ID taxonomy
                      ├── 02_Ontology/           ← What is: architecture of reality, octaves, QIM

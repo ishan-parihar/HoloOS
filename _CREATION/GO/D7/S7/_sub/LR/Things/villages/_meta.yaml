@@ -1,0 +1,138 @@
+holon_id: H.S10.T03.villages
+slug: villages
+name: Villages
+holon_type: village
+type_code: T03
+holon_class: specific
+stage_of_complexity: S10
+cumulative_consciousness_index: 0.5
+holonic_integrity: 0.5
+balance_multiplier: 1.0
+aliases: []
+relations:
+  vertical:
+    superstrate: H.S10.T02.tribes
+    general_parent: _Things
+    substrates:
+      interior:
+      - H.S10.T04.chiefdoms
+      exterior: []
+    canonical_path: _CREATION/GO/D7/S7/_sub/LR/Things/villages
+    canonical_parent: null
+metabolic_dynamics:
+  conscious_will_matrix: hijacked
+  latent_emergent_potential: blocked
+  environmental_inputs:
+    catalyst_ingestion_rate: low
+    processing_quality: partial
+    integration_trajectory: regressing
+  contact_boundary:
+    permeability_state: rigid
+    distortion_mode: isolation
+    dominant_unfinished_business: economic_sustainability_and_cultural_preservation_tension
+evolutionary_dynamics:
+  persistent_self_pattern:
+    description: traditional_place_based_identity
+    crystallization_degree: high
+  structural_frame_change_status:
+    transition_state: disequilibrium
+    crucible_intensity: moderate
+  macro_environmental_container:
+    parent_holon_id: H.S10.T02.tribes
+    pestle_alignment:
+      political: neutral
+      economic: misaligned
+      social: aligned
+      technological: misaligned
+      legal: neutral
+      environmental: aligned
+  teleological_polarity:
+    dominant_orientation: undetermined
+    crystallization_ratio: 0.4
+  epistemological_veil_status: heavy
+drives_and_shadows:
+  drives:
+    primary_vector: communion
+    momentum: stagnant
+    inertia: extreme
+    eros_agape_balance: descending_dominant
+    agency_communion_balance: communion_dominant
+    distortion_factors:
+    - economic_isolation
+    - cultural_erosion
+  shadows:
+    submergent_structural_fractures:
+    - id: land_dispossession
+      originating_stage: L3
+      distortion_type: undetermined
+      repressed_content: Land Dispossession
+    - id: intergenerational_poverty
+      originating_stage: L3
+      distortion_type: undetermined
+      repressed_content: Intergenerational Poverty
+    emergent_potential_horizon:
+    - id: self_sufficient_resilience
+      target_stage: L4
+      resistance_mechanism: undetermined
+      potential_capacity: Self Sufficient Resilience
+    - id: bioregional_stewardship
+      target_stage: L4
+      resistance_mechanism: undetermined
+      potential_capacity: Bioregional Stewardship
+    substitute_transcendence_mechanisms:
+    - traditionalist_idealization
+    - autarkic_isolation
+    actualization_resistance:
+    - fear_of_outside_contamination
+    - resistance_to_change
+    projection_ecology:
+      dark_targets: []
+      golden_targets: []
+    quadrant_expressions:
+      UL: insular_anxiety_and_change_resistance
+      UR: economic_constraint_and_migration_pressure
+      LL: tradition_rigidity_and_gatekeeping
+      LR: infrastructure_scarcity_and_extractive_economy
+quantum_isomorphism:
+  boundary_depth_n: 10
+  symmetry_geometry_l: d
+  relational_alignment_ml: 0
+  polarity_ms: undetermined
+  holonic_charge_z: 1
+  valence: 4
+  bonding_type: undetermined
+  active_bonds: []
+goldilocks_zone:
+  contact_boundary_coupling_cc: 0.5
+  environmental_catalyst_delta_phi: 0.5
+  resonance_intensity_i_res: 0.5
+  gamma_scaling_constant: 1.0
+  coupling_threshold_min: 0.2
+  coupling_threshold_max: 0.8
+  pathology_state: undetermined
+  scale_transition_status: stable
+kb:
+  schema_version: '4.0'
+  created: 2026-05-29T14:48:56+0530
+  last_modified: 2026-05-29T14:48:56+0530
+  language: en
+  sensitivity: public
+  verification_status: ai-synthesized
+  trajectory_vector: undetermined
+center_of_gravity_stage: L1
+stage:
+  primary_axis: spiral_dynamics
+  center_of_gravity:
+  - L1
+  - L2
+  - L3
+  - L4
+  - L5a
+  - L5ap
+  - L5b
+  - L6a
+  - L6b
+  - L6bp
+  - L6bpp
+  - L7
+  - L8

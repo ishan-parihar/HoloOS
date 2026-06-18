@@ -1,0 +1,80 @@
+holon_id: H.S13.T00.sub-logos
+slug: sub-logos
+name: Sub-Logos
+holon_type: concept
+type_code: T00
+holon_class: specific
+stage_of_complexity: S13
+framework_plugins:
+- integral
+- primordial
+tetra_coordinates:
+  UL: '12'
+  UR: '12'
+  LL: '12'
+  LR: '12'
+edges:
+  parent: H.S10.T00.primary-logos
+  children:
+    interior: []
+    exterior:
+    - H.S16.T00.sub-sub-logos
+aliases:
+- Solar Logos
+- Solar-scale Logoi
+- Archetypal Mind Architect
+- Second Refactor
+cumulative_consciousness_index: 0.5
+holonic_integrity: 0.5
+balance_multiplier: 0.5
+relations:
+  vertical:
+    superstrate: H.S10.T00.primary-logos
+    general_parent: null
+    substrates:
+      interior: []
+      exterior:
+      - H.S16.T00.sub-sub-logos
+    canonical_path: _CREATION/sub-logos
+evolutionary_dynamics:
+  persistent_self_pattern:
+    description: The Logos expressing at solar-system scale — configuring the spectrum
+      into solar-system patterns and developing specific archetypical mind systems
+      (10 or 22 archetypes). Each Solar Logos chooses its own articulation level and
+      veiling intensity.
+    crystallization_degree: medium
+  structural_frame_change_status:
+    transition_state: disequilibrium
+    crucible_intensity: moderate
+  macro_environmental_container:
+    parent_holon_id: H.S10.T00.primary-logos
+    pestle_alignment:
+      political: undetermined
+      economic: undetermined
+      social: undetermined
+      technological: undetermined
+      legal: undetermined
+      environmental: undetermined
+  teleological_polarity:
+    dominant_orientation: cooperative_integration
+    crystallization_ratio: 0.5
+  epistemological_veil_status: heavy
+goldilocks_zone:
+  contact_boundary_coupling_cc: 0.5
+  environmental_catalyst_delta_phi: 0.3
+  resonance_intensity_i_res: 0.5
+  gamma_scaling_constant: 1.0
+  coupling_threshold_min: 0.2
+  coupling_threshold_max: 0.8
+  pathology_state: none
+  scale_transition_status: shell_promotion
+kb:
+  schema_version: '4.0'
+  created: 2026-05-30T00:00:00+0000
+  last_modified: 2026-05-30T00:00:00+0000
+  language: en
+  sensitivity: public
+  verification_status: ai-synthesized
+  trajectory_vector: undetermined
+octave_id: gross
+octave_level: 3

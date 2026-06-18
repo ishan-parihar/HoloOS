@@ -29,7 +29,7 @@ Its mechanism layer — how [valence](./11_Significator_Valence_and_Type_Derivat
 > Typology is derived **from metabolism**, never from atomic numerology. The atomic periodic
 > table is a *witness* of this derivator — a printout, not the source. The account of why
 > earlier numerology-based typologies were retired lives in the epistemology provenance
-> ([`../01_Epistemology/provenance/dual_metabolism_derivation.md`](../01_Epistemology/provenance/dual_metabolism_derivation.md));
+> ([`../01_Epistemology/provenance/dual_metabolism_derivation.md`](../../01_Epistemology/provenance/dual_metabolism_derivation.md));
 > it is deliberately not restated here, so the ontology stays clean.
 
 ---
@@ -41,7 +41,7 @@ orthogonality is honored here because **Type is defined independently of Stage**
 
 | Axis | Question | Source |
 |---|---|---|
-| **Scale** | At what organizational depth / octave does it operate? | [`04_Scalar_Metric.md`](./04_Scalar_Metric.md) |
+| **Scale** | At what organizational depth / octave does it operate? | [`04_Scalar_Metric.md`](../01_Architecture/04_Scalar_Metric.md) |
 | **Stage** | What level of complexity has been *actualized* (how full is the engine)? | stage theory |
 | **Phase** | Where in the metabolic cycle is it right now? | the two metabolisms |
 | **Type** | What is its intrinsic bonding-disposition (valence shape)? | **this document** |
@@ -96,7 +96,7 @@ Type(holon) = Derivator( d, k, V, π )
   π  = polarity disposition → donor / acceptor / sharer / multivalent / noble
 ```
 
-- **Period (row) = octave-depth $d$.** Simpler holons run fewer cycles; richer holons run a full [greater cycle](./07_Macrocosmic_Metabolic_Architecture.md); the [spirit complex](./09c_Spirit_Complex_Archetype_Architecture.md) and Choice activate later — which is why early periods are short.
+- **Period (row) = octave-depth $d$.** Simpler holons run fewer cycles; richer holons run a full [greater cycle](./07_Macrocosmic_Metabolic_Architecture.md); the [spirit complex](../04_Specializations/04a_3rd_Density_Complexes/09c_Spirit_Complex_Archetype_Architecture.md) and Choice activate later — which is why early periods are short.
 - **Group (column) = valence configuration $V$.** The invariant pattern of open vs closed archetypal registers — stable across excitation.
 - **Output = a *stable* configuration.** Not every valence vector is a stable type — only the attractor configurations are (stability filter: doc 10 §4). **Those stable vectors are the cells of the periodic table of holons.**
 

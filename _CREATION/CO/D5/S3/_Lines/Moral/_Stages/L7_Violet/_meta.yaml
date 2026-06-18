@@ -1,0 +1,9 @@
+holon_class: module
+line: Moral
+stage: L7
+health_score: 0.5
+components:
+  capacity: 0.5
+  drive_health: 0.5
+  shadow_integration: 0.5
+  theta_decay: 0.0

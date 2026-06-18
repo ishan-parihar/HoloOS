@@ -20,17 +20,17 @@ related_documents:
 > file are **retired**. The cross-octave invariance thesis — that the same
 > architecture recurs at every depth — is **retained and canonical**; only the retired
 > orbital labels are dropped. For typology see
-> [`10_Holonic_Typology_Derivator.md`](./10_Holonic_Typology_Derivator.md); for the dual
-> metabolism see [`06_Microcosmic_Metabolic_Architecture.md`](./06_Microcosmic_Metabolic_Architecture.md)
-> (lesser cycle) and [`07_Macrocosmic_Metabolic_Architecture.md`](./07_Macrocosmic_Metabolic_Architecture.md)
+> [`10_Holonic_Typology_Derivator.md`](../02_Engine/10_Holonic_Typology_Derivator.md); for the dual
+> metabolism see [`06_Microcosmic_Metabolic_Architecture.md`](../02_Engine/06_Microcosmic_Metabolic_Architecture.md)
+> (lesser cycle) and [`07_Macrocosmic_Metabolic_Architecture.md`](../02_Engine/07_Macrocosmic_Metabolic_Architecture.md)
 > (greater cycle). The 8 archetypes are **hierarchically nested** (lesser $\langle M,P,C,E\rangle$
 > → greater $\langle S,T,G\rangle$ → Choice), **not** a flat differentiation cascade.
 > 
 > **Legacy content in this file:**
 > - Section 2.5 (Shadows) uses the **5 static shadow types** (Submergent Structural Fractures, Emergent Potential Horizon, Substitute Transcendence, Actualization Resistance, Projection Ecology). This is a pre-canonical taxonomy.
-> - Section 2.8 (Goldilocks Zone) treats the [Goldilocks Zone](./06_Microcosmic_Metabolic_Architecture.md) as **external fine-tuning conditions** (physical constants). This is a pre-canonical framing.
+> - Section 2.8 (Goldilocks Zone) treats the [Goldilocks Zone](../02_Engine/06_Microcosmic_Metabolic_Architecture.md) as **external fine-tuning conditions** (physical constants). This is a pre-canonical framing.
 > 
-> **For the unified canon, see:** [`06_Microcosmic_Metabolic_Architecture.md`](./06_Microcosmic_Metabolic_Architecture.md) which reframes shadows as **digestive inefficiencies** (Dark-Addiction, Dark-Allergy, Golden-Addiction, Golden-Allergy) and the Goldilocks Zone as a **metric-derived equilibrium value** ($G_z$).
+> **For the unified canon, see:** [`06_Microcosmic_Metabolic_Architecture.md`](../02_Engine/06_Microcosmic_Metabolic_Architecture.md) which reframes shadows as **digestive inefficiencies** (Dark-Addiction, Dark-Allergy, Golden-Addiction, Golden-Allergy) and the Goldilocks Zone as a **metric-derived equilibrium value** ($G_z$).
 > 
 > The physical/subatomic analogies in this file (quantum decoherence as Shadow, fundamental forces as Drives, fine-tuned constants as Goldilocks) are **macro-metaphorical mappings**. They illustrate the invariant pattern at the Gross Octave level but are not literal structural specifications for interior-holonic analysis.
 
@@ -41,8 +41,9 @@ related_documents:
 The holonic architecture — Matrix-Potentiator, Catalyst-Experience, Significator-Choice,
 Transformation-Great Way, Shadows, Drives, Developmental Stage, Goldilocks Zone, Lines —
 is NOT a set of concepts invented to describe human development. It is an **invariant
-structural grammar** that operates at EVERY ontological depth. Each octave (Causal, Subtle,
+structural grammar** that operates at EVERY ontological depth. Each dimension (Causal, Subtle,
 Gross) is a complete instantiation of this grammar at its respective depth.
+Every holon contains all three dimensions simultaneously.
 
 The Subtle Realm Octave is the "big mystery" because it is the **bridge domain** — it is
 where the formless potentials of the [Causal Realm](./12_Causal_Realm_Octave.md) first crystallize into identifiable
@@ -68,7 +69,7 @@ every depth:
 | Indigo (6th) | 2 | Individual: 95% → 100% |
 | Violet (7th) | 1 | Individual: 100% |
 
-This template recurs at every octave depth. Each octave's 19-level VIBGYOR arc is the
+This template recurs at every dimensional depth. Each octave's 19-level VIBGYOR arc is the
 SAME developmental structure, applied at a different ontological level.
 
 ---
@@ -486,8 +487,8 @@ the Subtle Octave is the mystery: it contains MORE resolution than our octave.
 
 ### 2.8 Goldilocks Zone
 
-In the unified holonic architecture, the **Goldilocks Zone** is not an external environment but a metric-derived internal equilibrium value ($G_z$). It measures the condition of maximum metabolic throughput in the [lesser cycle](./06_Microcosmic_Metabolic_Architecture.md), computed as the geometric mean of reservoir efficiencies and boundary permabilities:
-$$[G_z](./06_Microcosmic_Metabolic_Architecture.md) = 100 \times (\eta_M \cdot \eta_P \cdot B_H \cdot B_V)^{1/4}$$
+In the unified holonic architecture, the **Goldilocks Zone** is not an external environment but a metric-derived internal equilibrium value ($G_z$). It measures the condition of maximum metabolic throughput in the [lesser cycle](../02_Engine/06_Microcosmic_Metabolic_Architecture.md), computed as the geometric mean of reservoir efficiencies and boundary permabilities:
+$$[G_z](../02_Engine/06_Microcosmic_Metabolic_Architecture.md) = 100 \times (\eta_M \cdot \eta_P \cdot B_H \cdot B_V)^{1/4}$$
 A healthy holon maintains $G_z > 70$.
 
 **At Causal Octave depth (formless potentiality):**
@@ -526,7 +527,7 @@ streams within the archetypal field that develop with partial autonomy:
 | Line | Archetypal Domain | Gross Octave Correspondent |
 |------|------------------|--------------------------|
 | Cognitive | Archetypal pattern-recognition | Logical-mathematical intelligence |
-| Affective | Archetypal [valence](./11_Significator_Valence_and_Type_Derivation.md)/feeling | Emotional intelligence |
+| Affective | Archetypal [valence](../02_Engine/11_Significator_Valence_and_Type_Derivation.md)/feeling | Emotional intelligence |
 | Somatic | Archetypal embodiment | Kinesthetic intelligence |
 | Aesthetic | Archetypal beauty/proportion | Artistic intelligence |
 | Relational | Archetypal connection | Interpersonal intelligence |
@@ -594,7 +595,7 @@ quadrants contain:**
 ### 3.3 Systems Theory Formalization
 
 The holonic architecture can be formalized as a **hierarchical dynamical system**
-with the following properties across all octaves:
+with the following properties across all dimensions:
 
 ```
 Holonic Architecture = ⟨M, P, C, E, S, Ch, T, G⟩
@@ -610,20 +611,25 @@ T = Transformation (phase transition)
 G = Great Way (complete developmental path)
 ```
 
-At each octave depth, these functions are instantiated with parameters
+At each dimensional depth, these functions are instantiated with parameters
 specific to that depth:
 
 ```
-Octave_instance(θ) = ⟨M_θ, P_θ, C_θ, E_θ, S_θ, Ch_θ, T_θ, G_θ⟩
-
-Where θ = ontological depth parameter (00 = Logos, 01-19 = Causal Octave,
-03-22 = Subtle Octave, 19-38 = Gross Octave)
+Dimension_instance(θ_d) = ⟨M_θd, P_θd, C_θd, E_θd, S_θd, Ch_θd, T_θd, G_θd⟩  where d ∈ {causal, subtle, gross}
 ```
 
-The holonic architecture is INVARIANT across θ. Only the instantiation changes.
-This is the structural equivalent of a RENORMALIZATION GROUP in physics — the same
-dynamics recur at every scale (ontological depth), with parameters adjusted by the
-depth coordinate.
+Where:
+  θ_c ∈ [01..19] — depth within the Causal dimension (formless-quality resolution)
+  θ_s ∈ [01..19] — depth within the Subtle dimension (archetypal-pattern resolution)
+  θ_g ∈ [01..19] — depth within the Gross dimension (manifest-expression resolution)
+
+Every holon H has a triple ⟨θ_c, θ_s, θ_g⟩ expressing its depth in each dimension.
+The holon's identity point (Logos) is at θ=00, from which all three dimensions extend.
+
+The holonic architecture is INVARIANT across all dimensional depths. Only the
+instantiation changes. This is the structural equivalent of a RENORMALIZATION GROUP
+in physics — the same dynamics recur at every scale, with parameters adjusted by the
+dimensional depth coordinates.
 
 ---
 

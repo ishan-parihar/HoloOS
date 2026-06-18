@@ -24,7 +24,7 @@ The tetra-axes are 4 INDEPENDENT dimensions, each with its own role, scaling cur
 
 ### Dimension 1: Interior (Subtle + Causal Realm)
 
-**Role:** The consciousness, subtle energy, thought-forms, wave function, chi/prana of the holon. It is the "what it is like" aspect — the subjective experience. The interior is the SUBTLE AND [CAUSAL REALM](./12_Causal_Realm_Octave.md) — the energy fields, archetypes, thought-forms, dream bodies, and ultimately the pure consciousness that is the ground of being.
+**Role:** The consciousness, subtle energy, thought-forms, wave function, chi/prana of the holon. It is the "what it is like" aspect — the subjective experience. The interior is the SUBTLE AND [CAUSAL REALM](../05_Octave_Structure/12_Causal_Realm_Octave.md) — the energy fields, archetypes, thought-forms, dream bodies, and ultimately the pure consciousness that is the ground of being.
 
 **What it is NOT:** The interior is NOT "internal state" in the statistical sense. It is the actual subtle/causal reality — the chi, prana, thought-forms, memory-constructs, the dream body made of light. At the sub-atomic level, it is the quantum wave function — the subtle energy pattern of the particle.
 
@@ -39,7 +39,7 @@ The tetra-axes are 4 INDEPENDENT dimensions, each with its own role, scaling cur
 
 ### Dimension 2: Exterior (Gross Realm)
 
-**Role:** The physical, observable, measurable manifestation of the holon. It is the "what it is" aspect — the objective structure. The exterior is the [GROSS REALM](./14_Gross_Realm_Octave.md) — the body, brain, technology, infrastructure that supports the actualization of intelligent infinity.
+**Role:** The physical, observable, measurable manifestation of the holon. It is the "what it is" aspect — the objective structure. The exterior is the [GROSS REALM](../05_Octave_Structure/14_Gross_Realm_Octave.md) — the body, brain, technology, infrastructure that supports the actualization of intelligent infinity.
 
 **What it is NOT:** The exterior is NOT merely "physical properties." It is the INFRASTRUCTURE through which intelligent infinity is channeled. At the sub-atomic level, it is the atom's nucleus and electron cloud — the physical structure that supports the quantum state.
 

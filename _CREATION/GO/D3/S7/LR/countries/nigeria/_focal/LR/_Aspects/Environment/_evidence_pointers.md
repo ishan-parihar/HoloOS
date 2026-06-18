@@ -1,0 +1,3 @@
+# Nigeria — Environment Evidence
+
+*stub*

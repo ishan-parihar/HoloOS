@@ -16,7 +16,7 @@ Holonic Science is the foundational discipline for understanding the one-infinit
 and its creation. It asks: **What is the general holonic template that allows holons
 across all scales to parse intelligent infinity for their evolutionary trajectory?**
 
-Intelligent infinity is the source-energy emanating from beyond the causal-realm-octave —
+Intelligent infinity is the source-energy emanating from beyond the causal dimension —
 the pulsation that drives everything. It is why molecules organize themselves into DNA/RNA
 structures, why cells differentiate into tissues, why societies develop institutions. The
 holon doesn't reorganize itself — it parses the source-energy and structures itself in
@@ -58,8 +58,9 @@ substrate face (body = exterior-extreme/gross, mind = interior-extreme/causal, s
 emergent channel between the two, accessible only when both body and mind are developed
 and integrated).
 
-**187 holons** scaffolded across the holarchical tree (Universe → Person), organized by
-scale (S00–S80) and type.
+**12,045 holons** scaffolded across the octave-based holarchical tree (`_CREATION/`),
+organized by octave (CO/SO/GO/XO), density (D1–D7), sub-density (S1–S7), and quadrant
+(UL/UR/LL/LR).
 
 ---
 
@@ -79,16 +80,16 @@ formalizes. The correspondence is exact:
 | **The Choice** | Harvest/graduation mechanism |
 | **Veil of Forgetting** | D3-specific feature enabling genuine choice |
 | **Social Memory Complex** | D4+ formation (group consciousness) |
-| **Intelligent Infinity** | Source-energy beyond the causal-realm-octave |
+| **Intelligent Infinity** | Source-energy beyond the causal dimension |
 | **Intelligent Energy** | Kinetic expression of intelligent infinity |
 | **Harvest** | Quantum-leap density transition |
-| **Octave** | Complete cycle (D1→D7 → next octave) |
+| **Octave** | Complete cycle (D1→D7 → next octave) — each holon contains all three dimensions |
 
 ### Key Law of One Insights for the Ontology
 
 1. **The Creative Sequence:** Infinity → Awareness → Logos (Love) → Light →
    Dimensions/Universes → Co-Creators. Our Primordial Architecture (01) formalizes
-   this as Three Primal Distortions → Involution → Dual-Octave Framework.
+   this as Three Primal Distortions → Involution → Three-Dimension Framework.
 
 2. **Densities are Quantum Leaps.** Not gradual evolution but discrete jumps in
    vibration and consciousness. Each density corresponds to a ray center activation.
@@ -124,7 +125,7 @@ the previous. Read in this sequence:
 | # | Document | What it establishes |
 |---|---|---|
 | 00 | `00_Complete_Holonic_Architecture.md` | **Read first** — the master overview. Names every concept, links to canonical documents, states both $G_z$ and $P_z$ metrics. |
-| 01 | `01_Primordial_Architecture.md` | The origin: three primal distortions (Free Will → Love → Light), involution, the dual-octave framework. The anchor from which everything else is derived. |
+| 01 | `01_Primordial_Architecture.md` | The origin: three primal distortions (Free Will → Love → Light), involution, the three-dimension framework. The anchor from which everything else is derived. |
 | 02 | `02_Tetra_Axes_Coordinate_System.md` | The coordinate system: 4 axes × 19 levels, dual-use principle (inter-holonic + intra-holonic), three epistemological dimensions. |
 | 03 | `03_Tetra_Axes_Hierarchy.md` | The full enumeration: 130,321 scale codes, per-level content and drives. Reference table, not a reading. |
 | 04 | `04_Scalar_Metric.md` | The universal scalar function T(λ): VIBGYOR distribution, substrate function, fractal nesting rules. |
@@ -139,13 +140,13 @@ the previous. Read in this sequence:
 | 09c | `09c_Spirit_Complex_Archetype_Architecture.md` | Spirit complex: emergent channel (individual↔collective), 7 spirit archetypes, gateway to intelligent infinity. |
 | 10 | `10_Holonic_Typology_Derivator.md` | The periodic table of holons: derived metabolically from the dual metabolism, not from atomic numerology. |
 | 11 | `11_Significator_Valence_and_Type_Derivation.md` | The mechanism: how lesser-cycle deficits become Significator valence, which becomes bonding demands (type). |
-| 12 | `12_Causal_Realm_Octave.md` | Causal octave: formless qualities, 19 levels × 4 quadrants. The "overtones" preceding physical manifestation. |
-| 13 | `13_Subtle_Realm_Octave.md` | Subtle octave: archetypal forms, 19 levels × 4 quadrants. The imaginal cosmos. |
-| 14 | `14_Gross_Realm_Octave.md` | Gross octave: physical structure, 19 levels × 4 quadrants. Spacetime manifestation. |
-| 15 | `15_Causal_to_Subtle_Bridge.md` | Bridge: how formless qualities hand off to archetypal forms (Logos-mediated). |
-| 16 | `16_Subtle_to_Subatomic_Bridge.md` | Bridge: how archetypal forms condense into quantum/subatomic structure. |
-| 17 | `17_Invariant_Bridge.md` | Cross-octave invariant: the same architecture recurs at every depth. |
-| 18 | `18_Involution_Sequence.md` | Full-quadrant involution mapping: descent from Source through all octaves to physical manifestation. |
+| 12 | `12_Causal_Realm_Octave.md` | Causal dimension: formless qualities, 19 levels × 4 quadrants. The "overtones" preceding physical manifestation. |
+| 13 | `13_Subtle_Realm_Octave.md` | Subtle dimension: archetypal forms, 19 levels × 4 quadrants. The imaginal cosmos. |
+| 14 | `14_Gross_Realm_Octave.md` | Gross dimension: physical structure, 19 levels × 4 quadrants. Spacetime manifestation. |
+| 15 | `15_Causal_to_Subtle_Bridge.md` | Interface: how formless qualities couple to archetypal forms (Logos-mediated). |
+| 16 | `16_Subtle_to_Subatomic_Bridge.md` | Interface: how archetypal forms instantiate into manifest form. |
+| 17 | `17_Invariant_Bridge.md` | Cross-dimensional invariant: the same architecture recurs at every depth. |
+| 18 | `18_Involution_Sequence.md` | Full-quadrant involution mapping: descent from Source through all dimensions to physical manifestation. |
 | 19 | `19_Universal_Evolutionary_Protocol.md` | The 8-step evolutionary protocol: how holons evolve through drives, shadows, and transformation vectors. |
 | 00 | `00_Complete_Holonic_Architecture.md` | **Read first** — the master overview. Names every concept, links to canonical documents, states both $G_z$ and $P_z$ metrics. |
 
@@ -189,13 +190,13 @@ The master overview. Names every concept, links to canonical documents.
   - `09b_Body_Complex_Archetype_Architecture.md` — Body: operational substrate, 7 archetypes
   - `09c_Spirit_Complex_Archetype_Architecture.md` — Spirit: emergent channel, 7 archetypes
 
-### `05_Octave_Structure/` — The Octave Structure
-- `12_Causal_Realm_Octave.md` — Causal realm: formless qualities
-- `13_Subtle_Realm_Octave.md` — Subtle realm: archetypal forms
-- `14_Gross_Realm_Octave.md` — Gross realm: physical structure
-- `15_Causal_to_Subtle_Bridge.md` — Quality → form transition
-- `16_Subtle_to_Subatomic_Bridge.md` — Archetypal → quantum transition
-- `17_Invariant_Bridge.md` — Cross-octave invariants
+### `05_Octave_Structure/` — The Dimensional Structure
+- `12_Causal_Realm_Octave.md` — Causal dimension: formless qualities
+- `13_Subtle_Realm_Octave.md` — Subtle dimension: archetypal forms
+- `14_Gross_Realm_Octave.md` — Gross dimension: physical structure
+- `15_Causal_to_Subtle_Bridge.md` — Causal-Subtle dimensional interface
+- `16_Subtle_to_Subatomic_Bridge.md` — Subtle-Gross dimensional interface
+- `17_Invariant_Bridge.md` — Cross-dimensional invariants
 
 ### `06_Evolutionary_Dynamics/` — The Evolutionary Dynamics
 - `18_Involution_Sequence.md` — Descent from Source
@@ -330,7 +331,7 @@ Current progress:
 
 ### Synthesis Pipeline (Ongoing)
 
-- 187 holons scaffolded; synthesis readiness varies by holon
+- 12,045 holons scaffolded; synthesis readiness varies by holon
 - CLI operational for evidence ingestion, synthesis, validation
 - Interior-first priority: UL and LL quadrant synthesis ahead of UR/LR
 

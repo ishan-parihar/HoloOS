@@ -1,0 +1,3 @@
+# France — Military Evidence
+
+*stub*

@@ -161,7 +161,7 @@ The current tetra-axes system defines levels 01-19, with 01 being the "most fund
 | **← UL00/UR00/LL00/LR00** | **?** | **?** | **?** | **?** |
 | **← Level -1 (Pre-00)** | **?** | **?** | **?** | **?** |
 
-These pre-01 levels are where the **primordial ontology** lives — the Logos, the [Causal realm](./12_Causal_Realm_Octave.md), the Subtle/Archetypal realm. They are not "nothing" — they are **ontologically prior** to the levels we have already defined.
+These pre-01 levels are where the **primordial ontology** lives — the Logos, the [Causal realm](../05_Octave_Structure/12_Causal_Realm_Octave.md), the Subtle/Archetypal realm. They are not "nothing" — they are **ontologically prior** to the levels we have already defined.
 
 The extension preserves the same structure (4 axes, co-arising, dual-use, fractal branching) but at levels of reality that precede physical manifestation.
 

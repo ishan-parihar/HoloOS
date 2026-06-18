@@ -43,7 +43,7 @@ ROOT_AUTO_DOCS = [
 ]
 
 # Top-level repo dirs
-TOP_LEVEL_DIRS = ["_UNIVERSE", "_THEORY", "_RESEARCH", "_OPERATIONS", "_OUTPUTS", "_INSTRUMENTS"]
+TOP_LEVEL_DIRS = ["_CREATION", "_THEORY", "_RESEARCH", "_OPERATIONS", "_OUTPUTS", "_INSTRUMENTS"]
 
 # Dirs to skip during tree walks
 SKIP_DIRS = {
@@ -72,7 +72,7 @@ def vault_dir() -> Path:
     """Return the vault directory (holon storage root).
     
     Respects HOLOS_VAULT env var for multi-vault support.
-    Falls back to _UNIVERSE/ for backward compatibility.
+    Falls back to _CREATION/ for octave-based architecture.
     """
     override = os.environ.get("HOLOS_VAULT")
     if override:
@@ -80,7 +80,7 @@ def vault_dir() -> Path:
         if p.is_absolute():
             return p
         return find_repo_root() / override
-    return find_repo_root() / "_UNIVERSE"
+    return find_repo_root() / "_CREATION"
 
 def universe_dir() -> Path:
     """Alias for vault_dir() — maintained for backward compatibility."""

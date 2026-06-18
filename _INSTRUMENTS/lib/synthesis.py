@@ -29,6 +29,8 @@ def _build_scale_order() -> list:
                       key=lambda x: (int(x[1:3]) if x[1:3].isdigit() else 99, x))
     return org_keys
 
+SCALE_ORDER = _build_scale_order()
+
 def calculate_holarchic_distance(h1: Holon, h2: Holon) -> int:
     """Return the ordinal distance between two holons by scale code index.
     Returns 99 if either scale code is unknown."""

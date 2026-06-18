@@ -132,14 +132,14 @@ Choice: direction                  Spirit: service path                Intellige
 
 This is why Spirit belongs in both the lesser-cycle and greater-cycle analysis:
 
-1. As a **domain [lesser cycle](./06_Microcosmic_Metabolic_Architecture.md)**, Spirit has Matrix, Potentiator, Catalyst, Experience,
+1. As a **domain [lesser cycle](../../02_Engine/06_Microcosmic_Metabolic_Architecture.md)**, Spirit has Matrix, Potentiator, Catalyst, Experience,
    Significator, Transformation, and Great Way.
 2. As a **macro-coupling channel**, Spirit helps the individual holon's Significator
    relate to the Great Way and make Choice consequential.
 3. As a **gateway**, Spirit opens the pathway toward intelligent infinity while remaining
    disciplined by boundary control.
 
-High $[G_z](./06_Microcosmic_Metabolic_Architecture.md)$ without Spirit-channel activation can produce a balanced but sealed holon.
+High $[G_z](../../02_Engine/06_Microcosmic_Metabolic_Architecture.md)$ without Spirit-channel activation can produce a balanced but sealed holon.
 Spirit-channel activation without $G_z$ produces random breach, inflation, possession by
 field contents, or dissociation. The target is not either efficiency or openness; it is
 **regulated permeability in service of direction**.
@@ -248,7 +248,7 @@ reconfiguring.
 The Spirit complex is the channel where the individual holon becomes permeable to the
 collective/superordinate holon without losing its local identity. It mediates between the
 Significator's local identity-pattern and the Great Way's operating environment. This is
-why Spirit strongly affects $[P_z](./07_Macrocosmic_Metabolic_Architecture.md)$: it helps Choice become more than private preference by
+why Spirit strongly affects $[P_z](../../02_Engine/07_Macrocosmic_Metabolic_Architecture.md)$: it helps Choice become more than private preference by
 making it consequential in the wider field.
 
 ---
@@ -295,7 +295,7 @@ This draft becomes canonical only if these joints are accepted or corrected:
 2. **Gateway scope:** Should Spirit be defined as emergent from balanced mind/body, or as
    an always-present least-distorted domain that only becomes dependable after balance?
 3. **Great Way coupling:** Is Spirit the correct domain for mediating Significator-Great
-   Way relation, or should this be reserved only for the [macrocosmic cycle](./07_Macrocosmic_Metabolic_Architecture.md)?
+   Way relation, or should this be reserved only for the [macrocosmic cycle](../../02_Engine/07_Macrocosmic_Metabolic_Architecture.md)?
 4. **Intelligent infinity boundary:** Is the modelable boundary stated correctly: channel
    and effects can be modeled, source cannot?
 5. **Spirit $G_z$:** Should Spirit receive its own domain $G_z$, or should channel state

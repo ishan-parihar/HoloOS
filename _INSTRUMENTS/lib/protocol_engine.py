@@ -37,6 +37,9 @@ from typing import Optional
 
 import yaml
 
+from .utils import utc_now_iso, append_jsonl, read_jsonl
+from .cycle_state import GenericCycleState
+
 
 # ── Protocol phases ────────────────────────────────────────────────────────
 
@@ -66,7 +69,7 @@ PROTOCOL_TRANSITIONS: dict[str, list[str]] = {
     "penetration":              ["the_great_work", "initialization"],
     "the_great_work":           ["metabolization", "penetration"],
     "metabolization":           ["metamorphosis", "penetration"],
-    "metamorphosis":            ["re_emergence", "metabolization"],
+    "metamorphosis":            ["re_emergence", "metamorphosis"],
     "re_emergence":             ["completion", "metamorphosis"],
     "completion":               [],  # terminal state
 }
@@ -146,18 +149,27 @@ def _check_preconditions(
     return errors
 
 
+# ── Generic state instance ───────────────────────────────────────────────
+
+_state = GenericCycleState(
+    '_Protocol_History',
+    PROTOCOL_PHASES,
+    PROTOCOL_TRANSITIONS,
+)
+
+
 # ── Storage helpers ────────────────────────────────────────────────────────
 
 def _protocol_dir(holon_path: Path) -> Path:
-    return holon_path / "_Protocol_History"
+    return _state._state_dir(holon_path)
 
 
 def get_current_protocol_state(holon_path: Path) -> dict:
     """Read _current.yaml from _Protocol_History/. Returns defaults if absent."""
-    current_file = _protocol_dir(holon_path) / "_current.yaml"
-    if current_file.exists():
+    f = _state._current_file(holon_path)
+    if f.exists():
         try:
-            data = yaml.safe_load(current_file.read_text(encoding="utf-8")) or {}
+            data = yaml.safe_load(f.read_text(encoding="utf-8")) or {}
             return data
         except Exception:
             pass
@@ -169,7 +181,7 @@ def get_current_protocol_state(holon_path: Path) -> dict:
 
 
 def _write_current(holon_path: Path, state: dict) -> None:
-    sd = _protocol_dir(holon_path)
+    sd = _state._state_dir(holon_path)
     sd.mkdir(exist_ok=True)
     current_file = sd / "_current.yaml"
     tmp = current_file.with_suffix(".yaml.tmp")
@@ -178,27 +190,14 @@ def _write_current(holon_path: Path, state: dict) -> None:
 
 
 def _append_event(holon_path: Path, event: dict) -> None:
-    sd = _protocol_dir(holon_path)
-    sd.mkdir(exist_ok=True)
-    log_file = sd / "protocol_cycle.jsonl"
-    with open(log_file, "a", encoding="utf-8") as f:
-        f.write(json.dumps(event, default=str) + "\n")
+    log_file = _state._state_dir(holon_path) / "protocol_cycle.jsonl"
+    append_jsonl(log_file, event)
 
 
 def read_protocol_history(holon_path: Path) -> list[dict]:
     """Read all protocol cycle events from a holon's log."""
-    log_file = _protocol_dir(holon_path) / "protocol_cycle.jsonl"
-    if not log_file.exists():
-        return []
-    events = []
-    for line in log_file.read_text(encoding="utf-8").splitlines():
-        line = line.strip()
-        if line:
-            try:
-                events.append(json.loads(line))
-            except json.JSONDecodeError:
-                continue
-    return events
+    log_file = _state._state_dir(holon_path) / "protocol_cycle.jsonl"
+    return read_jsonl(log_file)
 
 
 # ── Great Work sub-stage management ────────────────────────────────────────
@@ -273,7 +272,7 @@ def advance_protocol(
             ]
 
         event = {
-            "ts": datetime.now(tz=timezone.utc).isoformat(),
+            "ts": utc_now_iso(),
             "type": "sub_stage_advance",
             "phase": from_phase,
             "from_sub_stage": sub_stage,
@@ -337,7 +336,7 @@ def advance_protocol(
         cycle_count += 1
 
     event = {
-        "ts": datetime.now(tz=timezone.utc).isoformat(),
+        "ts": utc_now_iso(),
         "type": "phase_transition",
         "from": from_phase,
         "to": to_phase,
@@ -368,7 +367,7 @@ def advance_protocol(
 
 def init_protocol_history(holon_path: Path) -> None:
     """Create _Protocol_History/ with default state if not already present."""
-    sd = _protocol_dir(holon_path)
+    sd = _state._state_dir(holon_path)
     sd.mkdir(exist_ok=True)
     current_file = sd / "_current.yaml"
     if not current_file.exists():
@@ -376,7 +375,7 @@ def init_protocol_history(holon_path: Path) -> None:
             "protocol_phase": "initialization",
             "sub_stage": None,
             "cycle_count": 0,
-            "created_at": datetime.now(tz=timezone.utc).isoformat(),
+            "created_at": utc_now_iso(),
         })
 
 

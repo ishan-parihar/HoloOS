@@ -1,0 +1,3 @@
+# Japan — Military Evidence
+
+*stub*

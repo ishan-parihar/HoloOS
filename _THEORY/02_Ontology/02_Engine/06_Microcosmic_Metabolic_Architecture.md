@@ -38,15 +38,15 @@ any holon through two perspectives sharing the same structures.
 
 > **Cosmological scope.** Every claim here is holonically universal — it holds for atoms,
 > cells, organisms, civilizations, and galaxies alike. The current articulation is grounded
-> primarily through interior-model source material. The universal [archetype anatomy](./08_Universal_Archetype_Anatomy.md) is drafted in
-> [`08_Universal_Archetype_Anatomy.md`](./08_Universal_Archetype_Anatomy.md); the
-> domain-specific Mind, Body, and [Spirit complex](./09c_Spirit_Complex_Archetype_Architecture.md) expansions in
-> [`09a_Mind_Complex_Archetype_Architecture.md`](./09a_Mind_Complex_Archetype_Architecture.md),
-> [`09b_Body_Complex_Archetype_Architecture.md`](./09b_Body_Complex_Archetype_Architecture.md), and
-> [`09c_Spirit_Complex_Archetype_Architecture.md`](./09c_Spirit_Complex_Archetype_Architecture.md)
+> primarily through interior-model source material. The universal [archetype anatomy](../03_Archetypal_Anatomy/08_Universal_Archetype_Anatomy.md) is drafted in
+> [`08_Universal_Archetype_Anatomy.md`](../03_Archetypal_Anatomy/08_Universal_Archetype_Anatomy.md); the
+> domain-specific Mind, Body, and [Spirit complex](../04_Specializations/04a_3rd_Density_Complexes/09c_Spirit_Complex_Archetype_Architecture.md) expansions in
+> [`09a_Mind_Complex_Archetype_Architecture.md`](../04_Specializations/04a_3rd_Density_Complexes/09a_Mind_Complex_Archetype_Architecture.md),
+> [`09b_Body_Complex_Archetype_Architecture.md`](../04_Specializations/04a_3rd_Density_Complexes/09b_Body_Complex_Archetype_Architecture.md), and
+> [`09c_Spirit_Complex_Archetype_Architecture.md`](../04_Specializations/04a_3rd_Density_Complexes/09c_Spirit_Complex_Archetype_Architecture.md)
 > remain R&D pending verification. The proposed bridge from Goldilocks throughput to
 > stable evolutionary complexity is drafted in
-> [`09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md`](./09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md).
+> [`09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md`](../04_Specializations/09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md).
 
 ---
 
@@ -207,7 +207,7 @@ inefficiencies: **Confluence** (boundary collapse ← golden-addiction), **Isola
 (boundary rigidity ← dark-allergy), **Retroflection** (boundary turns inward ←
 dark-addiction), **Projection** (boundary expels contents ← golden-allergy). Full
 treatment in
-[`The Architecture of Consciousness`](../07_Archetypal_Mind/The%20Architecture%20of%20Consciousness%20—%20Mapping%20the%20Dynamics%20of%20the%20Emergent%20and%20Submergent%20Shadows.md).
+`The Architecture of Consciousness` (pending — 07_Archetypal_Mind/ needs population).
 
 ---
 
@@ -354,8 +354,10 @@ Agape measures the **integrative capacity** of the metabolic loop — the overal
 
 $$G_z = 100 \cdot \left( \frac{A_z}{100} \cdot \frac{C_z}{100} \cdot B_H \cdot B_V \right)^{1/4}$$
 
-*Where $B_H = \frac{\min(A_z, C_z)}{\max(A_z, C_z)}$ (horizontal drive balance) and
-$B_V = \frac{\min(E_r, A_g)}{\max(E_r, A_g)}$ (vertical drive balance).*
+*Where $A_z$, $C_z$ are from §5.1; $B_H = \frac{\min(A_z, C_z)}{\max(A_z, C_z)}$
+(horizontal drive balance); $B_V = \frac{\min(E_r, A_g)}{\max(E_r, A_g)}$ (vertical drive
+balance); $E_r = \nabla\Psi$ (Eros intensity, the structural gradient from §6.2);
+$A_g = \eta_M \cdot \eta_P$ (Agape intensity, the combined loop efficiency).*
 
 **Operational Interpretation:**
 | State | Condition | Interpretation |
@@ -405,7 +407,7 @@ This is the chain the CLI implements:
 
 **Step 2: Compute balance terms from drive metrics.**
 - $B_H = \frac{\min(A_z, C_z)}{\max(A_z, C_z)}$ — horizontal balance (boundary symmetry)
-- $B_V = \frac{\min(E_r, A_g)}{\max(E_r, A_g)}$ — vertical balance (ascent/descent symmetry)
+- $B_V = \frac{\min(E_r, A_g)}{\max(E_r, A_g)}$ — vertical balance (ascent/descent symmetry), where $E_r = \nabla\Psi$ (Eros intensity) and $A_g = \eta_M \cdot \eta_P$ (Agape intensity)
 
 **Step 3: Compute vertical drive metrics from balance terms.**
 - $G_z = 100 \cdot (\frac{A_z}{100} \cdot \frac{C_z}{100} \cdot B_H \cdot B_V)^{1/4}$
@@ -449,7 +451,7 @@ runs at every scale and in every component. But as a holon increases complexity,
 undifferentiated loop cannot metabolize all classes of Catalyst while preserving $G_z$. The
 holon **differentiates** the loop into domain-specific complexes, each running the same
 archetypal topology on a different **substrate face** (see
-[`09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md`](./09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md)):
+[`09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md`](../04_Specializations/09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md)):
 
 | Complex | Substrate face | Dimensional access | What it specializes in |
 |---|---|---|---|
@@ -464,9 +466,9 @@ are sufficiently developed and integrated — it is the channel that opens betwe
 developed exterior (gross) and developed interior (causal).
 
 Domain-specific specifications:
-- [`09a_Mind_Complex_Archetype_Architecture.md`](./09a_Mind_Complex_Archetype_Architecture.md) — 7 mind archetypes, intra-holonic mind dynamics
-- [`09b_Body_Complex_Archetype_Architecture.md`](./09b_Body_Complex_Archetype_Architecture.md) — 7 body archetypes, intra-holonic body dynamics
-- [`09c_Spirit_Complex_Archetype_Architecture.md`](./09c_Spirit_Complex_Archetype_Architecture.md) — 7 spirit archetypes, gateway to intelligent infinity
+- [`09a_Mind_Complex_Archetype_Architecture.md`](../04_Specializations/04a_3rd_Density_Complexes/09a_Mind_Complex_Archetype_Architecture.md) — 7 mind archetypes, intra-holonic mind dynamics
+- [`09b_Body_Complex_Archetype_Architecture.md`](../04_Specializations/04a_3rd_Density_Complexes/09b_Body_Complex_Archetype_Architecture.md) — 7 body archetypes, intra-holonic body dynamics
+- [`09c_Spirit_Complex_Archetype_Architecture.md`](../04_Specializations/04a_3rd_Density_Complexes/09c_Spirit_Complex_Archetype_Architecture.md) — 7 spirit archetypes, gateway to intelligent infinity
 
 These parallel lesser cycles are the **continuous engine**; their accumulated Experience
 builds the **Significator**, pressurizing the greater cycle's discontinuous, ratcheting
@@ -514,7 +516,7 @@ drive–shadow coupling dependencies:
 3. **Open engine, not closed loop:** Loop A generates Experience; Loop B generates Catalyst; accumulated Experience pressurizes the greater-cycle ascent.
 4. **Shadows = digestive inefficiencies:** dark/golden × addiction/allergy; boundary distortions are their surface expression.
 5. **Drives = boundary operators:** Eros/Agape (vertical) is the salient regulator of this lesser boundary; Agency/Communion (horizontal) regulates the greater boundary.
-6. **$G_z = 100(\eta_M\eta_P B_H B_V)^{1/4}$** — health by **dynamic throughput balance** (contrast $P_z$, health by polarization; see doc 09d for the proposed $E_z$ evolutionary coefficient).
+6. **$G_z = 100 \cdot (A_z/100 \cdot C_z/100 \cdot B_H \cdot B_V)^{1/4}$** — health by **dynamic throughput balance** (contrast $P_z$, health by polarization; see doc 09d for the proposed $E_z$ evolutionary coefficient).
 7. **Fractal:** every archetype contains a full lesser cycle; its balance is that interior cycle's $G_z$.
 8. **Per-component + coupling:** $k\in\{2,3\}$ parallel lesser cycles form the engine; the Significator is the bridge to the ascent.
 9. **Cosmological & scale-free:** identical topology for atoms, cells, organisms, civilizations.

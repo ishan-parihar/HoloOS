@@ -2,7 +2,7 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://civilizationos.local/schemas/holon-meta.json",
   "title": "Holon Meta Schema",
-  "description": "Unified Fractal-Holographic Meta Schema for HoloOS — v4.0+ adds Quantum Isomorphism Model (QIM) parameters (n, l, ml, ms), Goldilocks Zone contact-boundary dynamics (Cc coupling coefficient), and tetra-axes holon ID format supporting quadrant-prefixed scale codes (UL##/UR##/LL##/LR##). All v3.1 fields remain fully supported for backward compatibility.",
+  "description": "Unified Fractal-Holographic Meta Schema for HoloOS — v5.0 adds attractor-field topology (basin, resonance, actualized depth per dimension, potentiated target, drive strengths), archetypal_mind cycle topology (lesser+greater cycles), and cross-dimensional depth triples. v4.0+ features (QIM, Goldilocks Zone, tetra-axes IDs) remain fully supported.",
   "type": "object",
   "properties": {
     "holon_id": {
@@ -1582,6 +1582,81 @@
           "type": "string",
           "enum": ["stable", "valence_sharing", "orbital_hybridization", "shell_promotion", "undetermined"],
           "description": "Scale transition status — describes the current phase of holonic scale transformation (analogous to electron orbital transitions)"
+        }
+      }
+    },
+    "attractor_field": {
+      "type": "object",
+      "description": "Attractor-field topology — describes the holon's position in ontological space: what content it has actualized (traversed), what it is moving toward (potentiated), and its resonance with the attractor landscape. Stores as _attractor.yaml inside the holon directory.",
+      "properties": {
+        "attractor_basin": {
+          "type": "string",
+          "pattern": "^D[1-7]-S[1-7]-(UL|UR|LL|LR)$",
+          "description": "Current topographic position label (density-subdensity-quadrant), e.g. D3-S2-UL"
+        },
+        "resonance_strength": {
+          "type": "number",
+          "minimum": 0.0,
+          "maximum": 1.0,
+          "description": "Overall resonance strength 0.0-1.0, computed from drives and actualized depth"
+        },
+        "actualized_depth": {
+          "type": "object",
+          "description": "Per-dimension depth already traversed (1-19 per dimension). Any holon contains all three dimensions; this tracks how far each has been actualized.",
+          "properties": {
+            "causal": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 19,
+              "description": "Depth within the causal dimension (interior-formless quality palette)"
+            },
+            "subtle": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 19,
+              "description": "Depth within the subtle dimension (interior-archetypal pattern library)"
+            },
+            "gross": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 19,
+              "description": "Depth within the gross dimension (exterior-manifest expression)"
+            }
+          }
+        },
+        "potentiated_target": {
+          "type": "string",
+          "description": "Next attractor position the holon is moving toward (D-S-Q format)"
+        },
+        "drives": {
+          "type": "object",
+          "description": "Normalised drive strengths (0.0-1.0) for the four universal drives",
+          "properties": {
+            "eros": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "description": "Vertical-upward drive (transcendence, aspiration toward higher attractors)"
+            },
+            "agape": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "description": "Vertical-downward drive (integration, stabilising lower attractors)"
+            },
+            "agency": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "description": "Horizontal-individual drive (boundary preservation, self-differentiation)"
+            },
+            "communion": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "description": "Horizontal-collective drive (field coupling, resonance with whole)"
+            }
+          }
         }
       }
     }

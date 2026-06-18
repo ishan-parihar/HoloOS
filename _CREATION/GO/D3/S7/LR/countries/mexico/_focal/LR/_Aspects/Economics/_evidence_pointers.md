@@ -1,0 +1,3 @@
+# Mexico — Economics Evidence
+
+*stub*

@@ -11,37 +11,7 @@ import re as _re
 import math as _math
 
 from .holon import Holon, discover_holons, find_holon_by_id, load_meta, write_meta
-
-
-def _dict_get(meta: dict, dotted_path: str) -> object:
-    """Traverse nested dict by dotted path, returning the value or None."""
-    keys = dotted_path.split(".")
-    current = meta
-    for key in keys:
-        if not isinstance(current, dict):
-            return None
-        current = current.get(key)
-    return current
-
-
-def _dict_set(meta: dict, dotted_path: str, value: object) -> None:
-    """Set a value at a dotted path in a nested dict (creates intermediate dicts)."""
-    keys = dotted_path.split(".")
-    current = meta
-    for key in keys[:-1]:
-        if key not in current or not isinstance(current[key], dict):
-            current[key] = {}
-        current = current[key]
-    current[keys[-1]] = value
-
-
-def _is_undetermined(val: object) -> bool:
-    """Check if a value is effectively 'undetermined' (string or missing)."""
-    if val is None:
-        return True
-    if isinstance(val, str) and val.strip() in ("undetermined", "", "—"):
-        return True
-    return False
+from .utils import is_undetermined, dict_get, dict_set, read_reservoir_fill
 
 
 def infer_holon_state(holon: Holon, dry_run: bool = False) -> dict:
@@ -62,18 +32,18 @@ def infer_holon_state(holon: Holon, dry_run: bool = False) -> dict:
 
     # ── Helper to apply inference ──────────────────────────────
     def _infer(field_path: str, new_value: object) -> None:
-        old_val = _dict_get(meta, field_path)
-        if not _is_undetermined(old_val):
+        old_val = dict_get(meta, field_path)
+        if not is_undetermined(old_val):
             return
         changes[field_path] = (old_val, new_value)
         if not dry_run:
-            _dict_set(meta, field_path, new_value)
+            dict_set(meta, field_path, new_value)
 
     # ── Read useful context values ─────────────────────────────
-    transition_state = _dict_get(meta, "evolutionary_dynamics.structural_frame_change_status.transition_state")
-    distortion_mode = _dict_get(meta, "metabolic_dynamics.contact_boundary.distortion_mode")
+    transition_state = dict_get(meta, "evolutionary_dynamics.structural_frame_change_status.transition_state")
+    distortion_mode = dict_get(meta, "metabolic_dynamics.contact_boundary.distortion_mode")
     cog_stage = holon.cog_stage
-    eros_agape = _dict_get(meta, "drives_and_shadows.drives.eros_agape_balance")
+    eros_agape = dict_get(meta, "drives_and_shadows.drives.eros_agape_balance")
 
     # ── Rule 1: conscious_will_matrix ─────────────────────────
     if transition_state == "stable":
@@ -88,7 +58,7 @@ def infer_holon_state(holon: Holon, dry_run: bool = False) -> dict:
         _infer("metabolic_dynamics.latent_emergent_potential", "dormant")
     elif distortion_mode == "retroflection":
         _infer("metabolic_dynamics.latent_emergent_potential", "building")
-    elif distortion_mode and _is_undetermined(_dict_get(meta, "metabolic_dynamics.latent_emergent_potential")):
+    elif distortion_mode and is_undetermined(dict_get(meta, "metabolic_dynamics.latent_emergent_potential")):
         _infer("metabolic_dynamics.latent_emergent_potential", "contained")
 
     # ── Rule 3: crystallization_degree ────────────────────────
@@ -102,7 +72,7 @@ def infer_holon_state(holon: Holon, dry_run: bool = False) -> dict:
             _infer("evolutionary_dynamics.persistent_self_pattern.crystallization_degree", "high")
 
     # ── Rule 4: teleological_polarity.dominant_orientation ─────
-    if eros_agape and not _is_undetermined(eros_agape):
+    if eros_agape and not is_undetermined(eros_agape):
         # Expect format like "eros_dominant" or "agape_dominant" or numbers
         eros_agape_str = str(eros_agape).lower()
         if "eros" in eros_agape_str and "agape" not in eros_agape_str:
@@ -140,6 +110,12 @@ def infer_holon_state(holon: Holon, dry_run: bool = False) -> dict:
     _infer("goldilocks_zone.coupling_threshold_max", 0.8)
     _infer_goldilocks_pathology(meta, _infer)
     _infer_goldilocks_transition(meta, _infer)
+
+    # ── Rule 8: Shadow detection from reservoir states (Doc 06 §4) ──
+    _infer_shadows_from_reservoirs(meta, _infer)
+
+    # ── Rule 9: Contact boundary dynamics (Doc 06 §10) ──────────
+    _infer_contact_boundary_dynamics(meta, _infer)
 
     # Write changes if not dry-run and any changes were made
     if not dry_run and changes:
@@ -182,7 +158,7 @@ def _infer_qim_boundary_depth(meta: dict, scale_code: str, infer_fn) -> None:
 
 def _infer_qim_symmetry(meta: dict, infer_fn) -> None:
     """Infer quantum_isomorphism.symmetry_geometry_l from boundary_depth_n."""
-    n_val = _dict_get(meta, "quantum_isomorphism.boundary_depth_n")
+    n_val = dict_get(meta, "quantum_isomorphism.boundary_depth_n")
     if n_val is None or n_val == "undetermined":
         return
     try:
@@ -200,9 +176,9 @@ def _infer_goldilocks_pathology(meta: dict, infer_fn) -> None:
     - Cc > Cmax → confluence
     - otherwise → balanced
     """
-    cc_val = _dict_get(meta, "goldilocks_zone.contact_boundary_coupling_cc")
-    c_min = _dict_get(meta, "goldilocks_zone.coupling_threshold_min")
-    c_max = _dict_get(meta, "goldilocks_zone.coupling_threshold_max")
+    cc_val = dict_get(meta, "goldilocks_zone.contact_boundary_coupling_cc")
+    c_min = dict_get(meta, "goldilocks_zone.coupling_threshold_min")
+    c_max = dict_get(meta, "goldilocks_zone.coupling_threshold_max")
 
     try:
         cc = float(cc_val) if cc_val not in (None, "undetermined") else 0.5
@@ -225,9 +201,9 @@ def _infer_goldilocks_transition(meta: dict, infer_fn) -> None:
     - Within 0.05 of either threshold → approaching
     - Otherwise → stable
     """
-    cc_val = _dict_get(meta, "goldilocks_zone.contact_boundary_coupling_cc")
-    c_min = _dict_get(meta, "goldilocks_zone.coupling_threshold_min")
-    c_max = _dict_get(meta, "goldilocks_zone.coupling_threshold_max")
+    cc_val = dict_get(meta, "goldilocks_zone.contact_boundary_coupling_cc")
+    c_min = dict_get(meta, "goldilocks_zone.coupling_threshold_min")
+    c_max = dict_get(meta, "goldilocks_zone.coupling_threshold_max")
 
     try:
         cc = float(cc_val) if cc_val not in (None, "undetermined") else 0.5
@@ -261,3 +237,121 @@ def infer_all_holons(dry_run: bool = False) -> dict:
         if changes:
             results[hid] = changes
     return results
+
+
+# ─── Shadow detection from reservoir states (Doc 06 §4) ──────
+
+def _infer_shadows_from_reservoirs(meta: dict, infer_fn) -> None:
+    """Detect shadows dynamically from reservoir fill levels and catalyst processing.
+
+    Per Doc 06 Section 4:
+    - Dark-Addiction: excess Catalyst in Matrix (M high, C high)
+    - Dark-Allergy: deficient Catalyst in Matrix (M low, C low)
+    - Golden-Addiction: excess Experience in Potentiator (P high, E high)
+    - Golden-Allergy: deficient Experience in Potentiator (P low, E low)
+    """
+    am = meta.get("archetypal_mind") or {}
+    lc = am.get("lesser_cycle") or {}
+
+    M = read_reservoir_fill(lc.get("matrix", {}))
+    P = read_reservoir_fill(lc.get("potentiator", {}))
+    C = read_reservoir_fill(lc.get("catalyst", {}), "ingestion_rate")
+    E = read_reservoir_fill(lc.get("experience", {}), "processing_quality")
+
+    # Shadow detection thresholds
+    HIGH = 0.7
+    LOW = 0.3
+
+    # Dark-Addiction: excess Catalyst accumulating in Matrix
+    if M > HIGH and C > HIGH:
+        _infer_shadow(meta, "dark_addiction", "Matrix hyper-ingestion: excess Catalyst accumulating", infer_fn)
+
+    # Dark-Allergy: deficient Catalyst in Matrix
+    if M < LOW and C < LOW:
+        _infer_shadow(meta, "dark_allergy", "Matrix hypo-ingestion: necessary friction excluded", infer_fn)
+
+    # Golden-Addiction: excess Experience flooding Potentiator
+    if P > HIGH and E > HIGH:
+        _infer_shadow(meta, "golden_addiction", "Potentiator hyper-ingestion: premature expansion", infer_fn)
+
+    # Golden-Allergy: deficient Experience in Potentiator
+    if P < LOW and E < LOW:
+        _infer_shadow(meta, "golden_allergy", "Potentiator hypo-ingestion: emergence refused", infer_fn)
+
+
+def _infer_shadow(meta: dict, shadow_type: str, description: str, infer_fn) -> None:
+    """Add a shadow entry if not already present."""
+    am = meta.setdefault("archetypal_mind", {})
+    lc = am.setdefault("lesser_cycle", {})
+    shadows = lc.setdefault("shadows", {})
+
+    if shadow_type.startswith("dark_"):
+        dark = shadows.setdefault("dark", {})
+        fractures = dark.setdefault("structural_fractures", [])
+        # Check if this shadow type already exists
+        existing = [f for f in fractures if isinstance(f, dict) and f.get("type") == shadow_type]
+        if not existing:
+            fractures.append({
+                "type": shadow_type,
+                "description": description,
+                "severity": "moderate",
+                "originating_stage": "inferred",
+            })
+    else:
+        golden = shadows.setdefault("golden", {})
+        horizon = golden.setdefault("potential_horizon", [])
+        existing = [h for h in horizon if isinstance(h, dict) and h.get("type") == shadow_type]
+        if not existing:
+            horizon.append({
+                "type": shadow_type,
+                "description": description,
+                "resistance_mechanism": "substitution" if shadow_type == "golden_addiction" else "isolation",
+                "status": "active",
+            })
+
+
+# ─── Contact boundary dynamics (Doc 06 §10) ─────────────────
+
+def _infer_contact_boundary_dynamics(meta: dict, infer_fn) -> None:
+    """Compute dynamic contact boundary coupling from reservoir states.
+
+    Per Doc 06 Section 10:
+    - Cc (contact_boundary_coupling) reflects actual catalyst throughput
+    - Permeability state affects η_M (stagnation rule)
+    - Distortion mode affects B_H (dissolution rule)
+    """
+    am = meta.get("archetypal_mind") or {}
+    lc = am.get("lesser_cycle") or {}
+    gz = meta.setdefault("goldilocks_zone", {})
+
+    M = read_reservoir_fill(lc.get("matrix", {}))
+    P = read_reservoir_fill(lc.get("potentiator", {}))
+    C = read_reservoir_fill(lc.get("catalyst", {}), "ingestion_rate")
+    E = read_reservoir_fill(lc.get("experience", {}), "processing_quality")
+
+    # Dynamic Cc: coupling reflects how well the boundary mediates flow
+    # Cc = balanced when M≈P and C≈E; deviates when imbalanced
+    total = M + P + C + E
+    if total > 0:
+        balance = 1.0 - abs((M + C) - (P + E)) / total
+        cc = max(0.0, min(1.0, balance))
+    else:
+        cc = 0.5
+
+    # Only infer if currently undetermined
+    current_cc = gz.get("contact_boundary_coupling_cc")
+    if is_undetermined(current_cc):
+        infer_fn("goldilocks_zone.contact_boundary_coupling_cc", round(cc, 4))
+
+    # Dynamic delta_phi: catalyst pressure gradient
+    delta_phi = abs(C - E) / max(C + E, 0.001)
+    current_dphi = gz.get("environmental_catalyst_delta_phi")
+    if is_undetermined(current_dphi):
+        infer_fn("goldilocks_zone.environmental_catalyst_delta_phi", round(delta_phi, 4))
+
+    # Dynamic i_res: resonance intensity from structural gradient
+    nabla_psi = abs(P - M) / max(P + M, 0.001)
+    i_res = nabla_psi
+    current_ires = gz.get("resonance_intensity_i_res")
+    if is_undetermined(current_ires):
+        infer_fn("goldilocks_zone.resonance_intensity_i_res", round(i_res, 4))

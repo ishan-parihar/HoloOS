@@ -1,0 +1,226 @@
+holon_id: H.S03.T00.subtle-realm
+slug: subtle-realm
+name: Subtle Realm
+holon_type: concept
+type_code: T00
+holon_class: specific
+stage_of_complexity: S03
+framework_plugins:
+- integral
+- primordial
+tetra_coordinates:
+  UL: '03'
+  UR: '03'
+  LL: '03'
+  LR: '03'
+edges:
+  parent: H.S00.T00.logos
+  children:
+    interior: []
+    exterior:
+    - H.S04.T00.dimensional-emergence
+aliases:
+- Subtle
+- Archetypal Realm
+- Mundus Imaginalis
+- Angelic Realm
+- Yetzirah
+- Platonic Forms
+cumulative_consciousness_index: 1.0
+holonic_integrity: 1.0
+balance_multiplier: 1.0
+relations:
+  vertical:
+    superstrate: H.S00.T00.logos
+    general_parent: null
+    substrates:
+      interior: []
+      exterior:
+      - H.S04.T00.dimensional-emergence
+    canonical_path: _CREATION/subtle-realm
+metabolic_dynamics:
+  conscious_will_matrix: clarified
+  latent_emergent_potential: partial
+  environmental_inputs:
+    catalyst_ingestion_rate: undetermined
+    processing_quality: integrated
+    integration_trajectory: heal_evolve
+  contact_boundary:
+    permeability_state: permeable
+    distortion_mode: none
+    dominant_unfinished_business: undetermined
+evolutionary_dynamics:
+  persistent_self_pattern:
+    description: The Subtle Realm as the archetypal template layer — the imaginal
+      matrix where all forms exist as potential before manifesting in gross reality
+    crystallization_degree: high
+  structural_frame_change_status:
+    transition_state: stable
+    crucible_intensity: low
+  macro_environmental_container:
+    parent_holon_id: H.S00.T00.logos
+    pestle_alignment:
+      political: undetermined
+      economic: undetermined
+      social: undetermined
+      technological: undetermined
+      legal: undetermined
+      environmental: undetermined
+  teleological_polarity:
+    dominant_orientation: cooperative_integration
+    crystallization_ratio: 0.9
+  epistemological_veil_status: translucent
+drives_and_shadows:
+  drives:
+    primary_vector: eros
+    momentum: moderate
+    inertia: low
+    eros_agape_balance: balanced
+    agency_communion_balance: balanced
+    distortion_factors: []
+  shadows:
+    submergent_structural_fractures: []
+    emergent_potential_horizon: []
+    substitute_transcendence_mechanisms: []
+    actualization_resistance: []
+    projection_ecology:
+      dark_targets: []
+      golden_targets: []
+    quadrant_expressions:
+      UL: undetermined
+      UR: undetermined
+      LL: undetermined
+      LR: undetermined
+archetypal_mind:
+  ground:
+    veil_status: translucent
+    veil_penetration_events: []
+    intelligent_infinity_orientation:
+      description: The Subtle Realm accesses the Logos blueprint through the Causal
+        Realm
+      access_quality: open
+  lesser_cycle:
+    matrix:
+      state: clarified
+      clarification_history: []
+    potentiator:
+      access_level: partial
+      blocked_horizons: []
+      gateway_events: []
+    catalyst:
+      active_catalysts: []
+      ingestion_rate: optimal
+      dominant_unfinished_business: undetermined
+    experience:
+      processing_quality: integrated
+      deviation_events: []
+      integration_trajectory: heal_evolve
+    contact_boundary:
+      permeability_state: permeable
+      distortion_mode: none
+      dominant_unfinished_business: undetermined
+    shadows:
+      dark:
+        structural_fractures: []
+        addiction_concentrations: {}
+        allergy_concentrations: {}
+      golden:
+        potential_horizon: []
+        addiction_concentrations: {}
+        allergy_concentrations: {}
+      projection_ecology:
+        dark_targets: []
+        golden_targets: []
+      atman_project:
+        rationalization:
+          active: false
+          intensity: 0.0
+        isolation:
+          active: false
+          intensity: 0.0
+        desacralizing:
+          active: false
+          intensity: 0.0
+        substitution:
+          active: false
+          intensity: 0.0
+      jonah_complex:
+        active: false
+  greater_cycle:
+    significator:
+      description: Archetypal template matrix — forms-in-potential
+      crystallization_degree: high
+      hierophant_phase: stable
+      persistent_pattern_history: []
+      covenant_with_spirit: The Subtle Realm translates the Logos blueprint into archetypal
+        forms that prefigure all manifest reality
+    transformation:
+      current_phase: stable
+      crucible_intensity: low
+      transformation_history: []
+    great_way:
+      container_id: H.S00.T00.logos
+      ambient_container_id: null
+      pestle:
+        political:
+          alignment: undetermined
+          catalyst_intensity: 0.0
+        economic:
+          alignment: undetermined
+          catalyst_intensity: 0.0
+        social:
+          alignment: undetermined
+          catalyst_intensity: 0.0
+        technological:
+          alignment: undetermined
+          catalyst_intensity: 0.0
+        legal:
+          alignment: undetermined
+          catalyst_intensity: 0.0
+        environmental:
+          alignment: undetermined
+          catalyst_intensity: 0.0
+      co_creation_partners: []
+      chariot_orientation: cooperative
+    choice:
+      dominant_orientation: cooperative_integration
+      crystallization_ratio: 0.9
+      polarity_lock_status: open
+  drives:
+    primary_vector: eros
+    momentum: moderate
+    inertia: low
+    eros_agape_balance: balanced
+    agency_communion_balance: balanced
+    distortion_factors: []
+    quadrant_expressions:
+      UL: clarified
+      UR: undetermined
+      LL: undetermined
+      LR: undetermined
+quantum_isomorphism:
+  boundary_depth_n: 3
+  symmetry_geometry_l: s
+  relational_alignment_ml: 0
+  polarity_ms: STO
+  holonic_charge_z: 0
+  valence: 8
+  bonding_type: covalent
+  active_bonds: []
+goldilocks_zone:
+  contact_boundary_coupling_cc: 0.6
+  environmental_catalyst_delta_phi: 0.2
+  resonance_intensity_i_res: 0.9
+  gamma_scaling_constant: 1.0
+  coupling_threshold_min: 0.15
+  coupling_threshold_max: 0.85
+  pathology_state: none
+  scale_transition_status: stable
+kb:
+  schema_version: '4.0'
+  created: 2026-05-29T00:00:00+0000
+  last_modified: 2026-05-29T00:00:00+0000
+  language: en
+  sensitivity: public
+  verification_status: ai-synthesized
+  trajectory_vector: undetermined

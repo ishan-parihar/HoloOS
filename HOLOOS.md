@@ -50,25 +50,17 @@ HoloOS integrates four frameworks into a single analytical engine:
 
 ```
 HoloOS/
-├── _UNIVERSE/                   ← The holarchical tree (68+ holons)
-│   └── universe/
-│       └── LR/_sub/Civilizations/india/
-│           ├── _meta.yaml       ← Machine-readable: stage, shadow, Significator, polarity
-│           ├── _PROFILE.md      ← Developmental identity card
-│           ├── UL/              ← Interior consciousness: Significator, shadow, Atman Project
-│           ├── UR/              ← Observable behavior: decision patterns, crisis responses
-│           ├── LL/              ← Intersubjective field: vMeme map, projection ecology
-│           ├── LR/              ← Systemic position: PESTLE, governance, economics
-│           ├── _Theaters/       ← Theater manifestations (conditional)
-│           ├── _Evidence/       ← Raw evidence base
-│           └── _Synthesis/      ← AI-generated synthesis chain
+├── _CREATION/                   ← The holarchical tree (octave-based nesting)
+│   ├── CO/                      ← Causal Dimension (interior-formless quality palette)
+│   │   └── D1-D7/              ← 7 Densities × 7 Sub-Densities × 4 Quadrants
+│   ├── SO/                      ← Subtle Dimension (interior-archetypal pattern library)
+│   │   └── D1-D7/              ← 7 Densities × 7 Sub-Densities × 4 Quadrants
+│   ├── GO/                      ← Gross Dimension (exterior-manifest expression)
+│   │   └── D1-D7/              ← 7 Densities × 7 Sub-Densities × 4 Quadrants
+│   │       └── UL/ UR/ LL/ LR/ ← AQAL quadrants at each position
+│   └── XO/                      ← Cross-Dimensional (logos hierarchy, motifs, synthesis)
 │
 ├── _THEORY/                     ← The lens: AQAL, Spiral Dynamics, Shadow Architecture
-├── _RESEARCH/                   ← Active investigations, briefings, stage-slices, comparisons
-│   ├── investigations/          ← Active research threads
-│   ├── briefings/               ← Synthesized research briefs
-│   ├── stage_slices/            ← Cross-holon stage analyses
-│   └── comparisons/             ← Inter-holon comparative studies
 │
 └── _INSTRUMENTS/                ← The CLI and all tooling
     ├── cli/holos.py             ← Primary interface: ./holos [command]
@@ -126,20 +118,20 @@ The most important and least-mapped dimensions of any holon:
 
 ```bash
 # Core CRUD
-./holos create-holon --type civilization --scale S11 --slug india --name "India" --parent H.S03.T12.earth
+./holos create-holon --type civilization --path GO/D5/S2/UL --slug india --name "India"
 ./holos apply _INSTRUMENTS/manifests/india_full.yaml
 ./holos upgrade-all                    # Add new aspects to all existing holons
 
 # Research loop
-./holos ingest <file> --holon-id H.S11.T01.india --quadrant LR --aspect Governance
-./holos readiness H.S11.T01.india      # What's ready to synthesize?
-./holos agenda H.S11.T01.india         # What should I research next?
-./holos synthesize --holon-id H.S11.T01.india --layer quadrant --quadrant UL
+./holos ingest <file> --holon GO/D5/S2/UL/india --quadrant LR --aspect Governance
+./holos readiness GO/D5/S2/UL/india    # What's ready to synthesize?
+./holos agenda GO/D5/S2/UL/india       # What should I research next?
+./holos synthesize --holon GO/D5/S2/UL/india --layer quadrant --quadrant UL
 
 # Analysis
 ./holos query "India shadow projection Pakistan"
-./holos compare H.S11.T01.india H.S11.T01.china --quadrant UL
-./holos brief H.S11.T01.india          # Export research brief
+./holos compare GO/D5/S2/UL/india GO/D5/S2/UL/china --quadrant UL
+./holos brief GO/D5/S2/UL/india        # Export research brief
 
 # System
 ./holos check                          # Validate all holons

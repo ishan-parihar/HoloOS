@@ -1,0 +1,137 @@
+holon_id: H.S22.T12.sao-paulo
+slug: sao-paulo
+name: "S\xE3o Paulo"
+holon_type: city
+type_code: T12
+holon_class: specific
+stage_of_complexity: S22
+cumulative_consciousness_index: 0.5
+holonic_integrity: 0.5
+balance_multiplier: 1.0
+aliases: []
+relations:
+  vertical:
+    superstrate: H.S11.T01.brazil
+    general_parent: _Things
+    substrates:
+      interior: []
+      exterior: []
+    canonical_path: _CREATION/GO/D7/S7/_sub/LR/Things/sao-paulo
+    canonical_parent: null
+metabolic_dynamics:
+  conscious_will_matrix: hijacked
+  latent_emergent_potential: partial
+  environmental_inputs:
+    catalyst_ingestion_rate: excessive
+    processing_quality: skewed
+    integration_trajectory: evolve_heal
+  contact_boundary:
+    permeability_state: permeable
+    distortion_mode: retroflection
+    dominant_unfinished_business: spatial_justice_and_belonging_for_all_residents
+evolutionary_dynamics:
+  persistent_self_pattern:
+    description: urban_cosmopolitan_identity_in_formation
+    crystallization_degree: low
+  structural_frame_change_status:
+    transition_state: disequilibrium
+    crucible_intensity: moderate
+  macro_environmental_container:
+    parent_holon_id: H.S11.T01.brazil
+    pestle_alignment:
+      political: misaligned
+      economic: aligned
+      social: aligned
+      technological: aligned
+      legal: neutral
+      environmental: volatile
+  teleological_polarity:
+    dominant_orientation: undetermined
+    crystallization_ratio: 0.3
+  epistemological_veil_status: thinning
+drives_and_shadows:
+  drives:
+    primary_vector: eros
+    momentum: low
+    inertia: moderate
+    eros_agape_balance: ascending_dominant
+    agency_communion_balance: agency_dominant
+    distortion_factors:
+    - infrastructure_overload
+    - segregation_reinforcement
+  shadows:
+    submergent_structural_fractures:
+    - id: infrastructure_injustice
+      originating_stage: L4
+      distortion_type: undetermined
+      repressed_content: Infrastructure Injustice
+    - id: segregation_legacy
+      originating_stage: L4
+      distortion_type: undetermined
+      repressed_content: Segregation Legacy
+    emergent_potential_horizon:
+    - id: regenerative_urbanism
+      target_stage: L5a
+      resistance_mechanism: undetermined
+      potential_capacity: Regenerative Urbanism
+    - id: cosmopolitan_inclusion
+      target_stage: L5a
+      resistance_mechanism: undetermined
+      potential_capacity: Cosmopolitan Inclusion
+    substitute_transcendence_mechanisms:
+    - consumer_paradise_myth
+    - architectural_monumentalism
+    actualization_resistance:
+    - fear_of_cosmopolitan_loss
+    - resistance_to_demographic_change
+    projection_ecology:
+      dark_targets: []
+      golden_targets: []
+    quadrant_expressions:
+      UL: cosmopolitan_anxiety_and_belonging_crisis
+      UR: infrastructure_strain_and_spatial_inequality
+      LL: cultural_fragmentation_and_segregation_norms
+      LR: uneven_development_and_resource_hoarding
+quantum_isomorphism:
+  boundary_depth_n: 19
+  symmetry_geometry_l: f
+  relational_alignment_ml: 0
+  polarity_ms: undetermined
+  holonic_charge_z: 0
+  valence: 8
+  bonding_type: undetermined
+  active_bonds: []
+goldilocks_zone:
+  contact_boundary_coupling_cc: 0.5
+  environmental_catalyst_delta_phi: 0.5
+  resonance_intensity_i_res: 0.5
+  gamma_scaling_constant: 1.0
+  coupling_threshold_min: 0.2
+  coupling_threshold_max: 0.8
+  pathology_state: undetermined
+  scale_transition_status: stable
+kb:
+  schema_version: '4.0'
+  created: 2026-05-29T16:27:45+0530
+  last_modified: 2026-05-29T16:27:45+0530
+  language: en
+  sensitivity: public
+  verification_status: ai-synthesized
+  trajectory_vector: undetermined
+center_of_gravity_stage: L1
+stage:
+  primary_axis: spiral_dynamics
+  center_of_gravity:
+  - L1
+  - L2
+  - L3
+  - L4
+  - L5a
+  - L5ap
+  - L5b
+  - L6a
+  - L6b
+  - L6bp
+  - L6bpp
+  - L7
+  - L8

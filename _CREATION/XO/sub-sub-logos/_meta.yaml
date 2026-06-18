@@ -1,0 +1,80 @@
+holon_id: H.S16.T00.sub-sub-logos
+slug: sub-sub-logos
+name: Sub-Sub-Logos
+holon_type: concept
+type_code: T00
+holon_class: specific
+stage_of_complexity: S16
+framework_plugins:
+- integral
+- primordial
+tetra_coordinates:
+  UL: '15'
+  UR: '15'
+  LL: '15'
+  LR: '15'
+edges:
+  parent: H.S13.T00.sub-logos
+  children:
+    interior: []
+    exterior:
+    - H.S00.T20.universe
+aliases:
+- Individual Entity
+- Holographic Blueprint
+- Entity Configuration
+- Third Refactor
+cumulative_consciousness_index: 0.5
+holonic_integrity: 0.5
+balance_multiplier: 0.5
+relations:
+  vertical:
+    superstrate: H.S13.T00.sub-logos
+    general_parent: null
+    substrates:
+      interior: []
+      exterior:
+      - H.S00.T20.universe
+    canonical_path: _CREATION/sub-sub-logos
+evolutionary_dynamics:
+  persistent_self_pattern:
+    description: The Logos expressing at the individual entity scale — folding the
+      entire galactic and solar spectrum configurations into individual-scale holographic
+      blueprints. Each entity inherits the complete archetypical mind system and has
+      a unique spectrum ratio determining its evolutionary path.
+    crystallization_degree: medium
+  structural_frame_change_status:
+    transition_state: disequilibrium
+    crucible_intensity: moderate
+  macro_environmental_container:
+    parent_holon_id: H.S13.T00.sub-logos
+    pestle_alignment:
+      political: undetermined
+      economic: undetermined
+      social: undetermined
+      technological: undetermined
+      legal: undetermined
+      environmental: undetermined
+  teleological_polarity:
+    dominant_orientation: cooperative_integration
+    crystallization_ratio: 0.5
+  epistemological_veil_status: heavy
+goldilocks_zone:
+  contact_boundary_coupling_cc: 0.5
+  environmental_catalyst_delta_phi: 0.2
+  resonance_intensity_i_res: 0.5
+  gamma_scaling_constant: 1.0
+  coupling_threshold_min: 0.2
+  coupling_threshold_max: 0.8
+  pathology_state: none
+  scale_transition_status: shell_promotion
+kb:
+  schema_version: '4.0'
+  created: 2026-05-30T00:00:00+0000
+  last_modified: 2026-05-30T00:00:00+0000
+  language: en
+  sensitivity: public
+  verification_status: ai-synthesized
+  trajectory_vector: undetermined
+octave_id: gross
+octave_level: 4

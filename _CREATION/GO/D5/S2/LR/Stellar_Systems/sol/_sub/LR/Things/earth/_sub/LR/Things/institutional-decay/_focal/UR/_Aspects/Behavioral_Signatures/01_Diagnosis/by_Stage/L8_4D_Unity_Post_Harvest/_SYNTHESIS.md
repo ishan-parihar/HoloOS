@@ -1,0 +1,3 @@
+# Institutional Decay — Behavioral_Signatures at L8_4D_Unity_Post_Harvest
+
+*stub*

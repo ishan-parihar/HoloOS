@@ -1,0 +1,138 @@
+holon_id: H.S10.T04.chiefdoms
+slug: chiefdoms
+name: Chiefdoms
+holon_type: organization
+type_code: T04
+holon_class: specific
+stage_of_complexity: S10
+cumulative_consciousness_index: 0.5
+holonic_integrity: 0.5
+balance_multiplier: 1.0
+aliases: []
+relations:
+  vertical:
+    superstrate: H.S10.T03.villages
+    general_parent: _organizations
+    substrates:
+      interior: []
+      exterior:
+      - H.S10.T05.city-states
+    canonical_path: _CREATION/GO/D3/S6/LR/organizations/chiefdoms
+    canonical_parent: null
+metabolic_dynamics:
+  conscious_will_matrix: clarified
+  latent_emergent_potential: open
+  environmental_inputs:
+    catalyst_ingestion_rate: excessive
+    processing_quality: partial
+    integration_trajectory: evolve_heal
+  contact_boundary:
+    permeability_state: healthy
+    distortion_mode: retroflection
+    dominant_unfinished_business: purpose_fidelity_versus_adaptation_to_environment
+evolutionary_dynamics:
+  persistent_self_pattern:
+    description: mission_and_brand_centered_corporate_identity
+    crystallization_degree: high
+  structural_frame_change_status:
+    transition_state: disequilibrium
+    crucible_intensity: moderate
+  macro_environmental_container:
+    parent_holon_id: H.S10.T03.villages
+    pestle_alignment:
+      political: neutral
+      economic: aligned
+      social: neutral
+      technological: aligned
+      legal: neutral
+      environmental: neutral
+  teleological_polarity:
+    dominant_orientation: extractive_separation
+    crystallization_ratio: 0.5
+  epistemological_veil_status: thinning
+drives_and_shadows:
+  drives:
+    primary_vector: agency
+    momentum: low
+    inertia: moderate
+    eros_agape_balance: ascending_dominant
+    agency_communion_balance: agency_dominant
+    distortion_factors:
+    - mission_drift
+    - hierarchical_distortion
+  shadows:
+    submergent_structural_fractures:
+    - id: founding_scandal
+      originating_stage: L4
+      distortion_type: undetermined
+      repressed_content: Founding Scandal
+    - id: restructuring_trauma
+      originating_stage: L4
+      distortion_type: undetermined
+      repressed_content: Restructuring Trauma
+    emergent_potential_horizon:
+    - id: steward_leadership
+      target_stage: L5a
+      resistance_mechanism: undetermined
+      potential_capacity: Steward Leadership
+    - id: regenerative_operation
+      target_stage: L5a
+      resistance_mechanism: undetermined
+      potential_capacity: Regenerative Operation
+    substitute_transcendence_mechanisms:
+    - growth_as_purpose
+    - efficiency_obsession
+    actualization_resistance:
+    - resistance_to_organizational_learning
+    - hierarchical_defense
+    projection_ecology:
+      dark_targets: []
+      golden_targets: []
+    quadrant_expressions:
+      UL: performance_anxiety_and_impostor_syndrome_at_scale
+      UR: process_rigidity_and_innovation_stifling
+      LL: culture_defensiveness_and_groupthink
+      LR: growth_compulsion_and_resource_misallocation
+quantum_isomorphism:
+  boundary_depth_n: 10
+  symmetry_geometry_l: d
+  relational_alignment_ml: 0
+  polarity_ms: undetermined
+  holonic_charge_z: 1
+  valence: 4
+  bonding_type: undetermined
+  active_bonds: []
+goldilocks_zone:
+  contact_boundary_coupling_cc: 0.5
+  environmental_catalyst_delta_phi: 0.5
+  resonance_intensity_i_res: 0.5
+  gamma_scaling_constant: 1.0
+  coupling_threshold_min: 0.2
+  coupling_threshold_max: 0.8
+  pathology_state: undetermined
+  scale_transition_status: stable
+kb:
+  schema_version: '4.0'
+  created: 2026-05-29T14:48:57+0530
+  last_modified: 2026-05-29T14:48:57+0530
+  language: en
+  sensitivity: public
+  verification_status: ai-synthesized
+  trajectory_vector: undetermined
+center_of_gravity_stage: L1
+stage:
+  primary_axis: spiral_dynamics
+  center_of_gravity:
+  - L1
+  - L2
+  - L3
+  - L4
+  - L5a
+  - L5ap
+  - L5b
+  - L6a
+  - L6b
+  - L6bp
+  - L6bpp
+  - L7
+  - L8

@@ -45,7 +45,7 @@ commitment that closes the greater cycle.
 
 ## 1. Architecture Mapping
 
-The 8 functional roles defined in [00_Complete_Holonic_Architecture.md](./00_Complete_Holonic_Architecture.md) (Section 2.1) form the
+The 8 functional roles defined in [00_Complete_Holonic_Architecture.md](../00_Complete_Holonic_Architecture.md) (Section 2.1) form the
 abstract skeleton of the archetype system. The 22 named archetypes are the domain-specific
 elaborations of these roles across the Mind, Body, and Spirit complexes, plus the
 culminating Choice. Each functional role (M, P, C, E, S, T, G, Ch) describes a universal
@@ -75,27 +75,27 @@ metabolic flow of a single domain.
 
 | # | Archetype Name | Complex | Functional Role | Canonical Source | Substrate Layer | Polarity Tendency |
 |---|---|---|---|---|---|---|
-| 1 | Matrix of the Mind | Mind | M (Current-state organizer) | [09a](./09a_Mind_Complex_Archetype_Architecture.md) | UL | STO |
-| 2 | Potentiator of the Mind | Mind | P (Latent-state generator) | [09a](./09a_Mind_Complex_Archetype_Architecture.md) | UL | STO |
-| 3 | Catalyst of the Mind | Mind | C (Input perturbation) | [09a](./09a_Mind_Complex_Archetype_Architecture.md) | UL | STO |
-| 4 | Experience of the Mind | Mind | E (Integrated state-update) | [09a](./09a_Mind_Complex_Archetype_Architecture.md) | UL | STO |
-| 5 | Significator of the Mind | Mind | S (Persistent identity-pattern) | [09a](./09a_Mind_Complex_Archetype_Architecture.md) | UL | STO |
-| 6 | Transformation of the Mind | Mind | T (Threshold restructuring event) | [09a](./09a_Mind_Complex_Archetype_Architecture.md) | UL | STO |
-| 7 | Great Way of the Mind | Mind | G (Operating environment) | [09a](./09a_Mind_Complex_Archetype_Architecture.md) | UL | STO |
-| 8 | Matrix of the Body | Body | M (Current-state organizer) | [09b](./09b_Body_Complex_Archetype_Architecture.md) | UR | STO |
-| 9 | Potentiator of the Body | Body | P (Latent-state generator) | [09b](./09b_Body_Complex_Archetype_Architecture.md) | UR | STO |
-| 10 | Catalyst of the Body | Body | C (Input perturbation) | [09b](./09b_Body_Complex_Archetype_Architecture.md) | UR | STO |
-| 11 | Experience of the Body | Body | E (Integrated state-update) | [09b](./09b_Body_Complex_Archetype_Architecture.md) | UR | STO |
-| 12 | Significator of the Body | Body | S (Persistent identity-pattern) | [09b](./09b_Body_Complex_Archetype_Architecture.md) | UR | STO |
-| 13 | Transformation of the Body | Body | T (Threshold restructuring event) | [09b](./09b_Body_Complex_Archetype_Architecture.md) | UR | STO |
-| 14 | Great Way of the Body | Body | G (Operating environment) | [09b](./09b_Body_Complex_Archetype_Architecture.md) | UR | STO |
-| 15 | Matrix of the Spirit | Spirit | M (Current-state organizer) | [09c](./09c_Spirit_Complex_Archetype_Architecture.md) | UL+LL | STO |
-| 16 | Potentiator of the Spirit | Spirit | P (Latent-state generator) | [09c](./09c_Spirit_Complex_Archetype_Architecture.md) | UL+LL | STO |
-| 17 | Catalyst of the Spirit | Spirit | C (Input perturbation) | [09c](./09c_Spirit_Complex_Archetype_Architecture.md) | UL+LL | STO |
-| 18 | Experience of the Spirit | Spirit | E (Integrated state-update) | [09c](./09c_Spirit_Complex_Archetype_Architecture.md) | UL+LL | STO |
-| 19 | Significator of the Spirit | Spirit | S (Persistent identity-pattern) | [09c](./09c_Spirit_Complex_Archetype_Architecture.md) | UL+LL | STO |
-| 20 | Transformation of the Spirit | Spirit | T (Threshold restructuring event) | [09c](./09c_Spirit_Complex_Archetype_Architecture.md) | UL+LL | STO |
-| 21 | Great Way of the Spirit | Spirit | G (Operating environment) | [09c](./09c_Spirit_Complex_Archetype_Architecture.md) | UL+LL | STO |
+| 1 | Matrix of the Mind | Mind | M (Current-state organizer) | [09a](../04_Specializations/04a_3rd_Density_Complexes/09a_Mind_Complex_Archetype_Architecture.md) | UL | STO |
+| 2 | Potentiator of the Mind | Mind | P (Latent-state generator) | [09a](../04_Specializations/04a_3rd_Density_Complexes/09a_Mind_Complex_Archetype_Architecture.md) | UL | STO |
+| 3 | Catalyst of the Mind | Mind | C (Input perturbation) | [09a](../04_Specializations/04a_3rd_Density_Complexes/09a_Mind_Complex_Archetype_Architecture.md) | UL | STO |
+| 4 | Experience of the Mind | Mind | E (Integrated state-update) | [09a](../04_Specializations/04a_3rd_Density_Complexes/09a_Mind_Complex_Archetype_Architecture.md) | UL | STO |
+| 5 | Significator of the Mind | Mind | S (Persistent identity-pattern) | [09a](../04_Specializations/04a_3rd_Density_Complexes/09a_Mind_Complex_Archetype_Architecture.md) | UL | STO |
+| 6 | Transformation of the Mind | Mind | T (Threshold restructuring event) | [09a](../04_Specializations/04a_3rd_Density_Complexes/09a_Mind_Complex_Archetype_Architecture.md) | UL | STO |
+| 7 | Great Way of the Mind | Mind | G (Operating environment) | [09a](../04_Specializations/04a_3rd_Density_Complexes/09a_Mind_Complex_Archetype_Architecture.md) | UL | STO |
+| 8 | Matrix of the Body | Body | M (Current-state organizer) | [09b](../04_Specializations/04a_3rd_Density_Complexes/09b_Body_Complex_Archetype_Architecture.md) | UR | STO |
+| 9 | Potentiator of the Body | Body | P (Latent-state generator) | [09b](../04_Specializations/04a_3rd_Density_Complexes/09b_Body_Complex_Archetype_Architecture.md) | UR | STO |
+| 10 | Catalyst of the Body | Body | C (Input perturbation) | [09b](../04_Specializations/04a_3rd_Density_Complexes/09b_Body_Complex_Archetype_Architecture.md) | UR | STO |
+| 11 | Experience of the Body | Body | E (Integrated state-update) | [09b](../04_Specializations/04a_3rd_Density_Complexes/09b_Body_Complex_Archetype_Architecture.md) | UR | STO |
+| 12 | Significator of the Body | Body | S (Persistent identity-pattern) | [09b](../04_Specializations/04a_3rd_Density_Complexes/09b_Body_Complex_Archetype_Architecture.md) | UR | STO |
+| 13 | Transformation of the Body | Body | T (Threshold restructuring event) | [09b](../04_Specializations/04a_3rd_Density_Complexes/09b_Body_Complex_Archetype_Architecture.md) | UR | STO |
+| 14 | Great Way of the Body | Body | G (Operating environment) | [09b](../04_Specializations/04a_3rd_Density_Complexes/09b_Body_Complex_Archetype_Architecture.md) | UR | STO |
+| 15 | Matrix of the Spirit | Spirit | M (Current-state organizer) | [09c](../04_Specializations/04a_3rd_Density_Complexes/09c_Spirit_Complex_Archetype_Architecture.md) | UL+LL | STO |
+| 16 | Potentiator of the Spirit | Spirit | P (Latent-state generator) | [09c](../04_Specializations/04a_3rd_Density_Complexes/09c_Spirit_Complex_Archetype_Architecture.md) | UL+LL | STO |
+| 17 | Catalyst of the Spirit | Spirit | C (Input perturbation) | [09c](../04_Specializations/04a_3rd_Density_Complexes/09c_Spirit_Complex_Archetype_Architecture.md) | UL+LL | STO |
+| 18 | Experience of the Spirit | Spirit | E (Integrated state-update) | [09c](../04_Specializations/04a_3rd_Density_Complexes/09c_Spirit_Complex_Archetype_Architecture.md) | UL+LL | STO |
+| 19 | Significator of the Spirit | Spirit | S (Persistent identity-pattern) | [09c](../04_Specializations/04a_3rd_Density_Complexes/09c_Spirit_Complex_Archetype_Architecture.md) | UL+LL | STO |
+| 20 | Transformation of the Spirit | Spirit | T (Threshold restructuring event) | [09c](../04_Specializations/04a_3rd_Density_Complexes/09c_Spirit_Complex_Archetype_Architecture.md) | UL+LL | STO |
+| 21 | Great Way of the Spirit | Spirit | G (Operating environment) | [09c](../04_Specializations/04a_3rd_Density_Complexes/09c_Spirit_Complex_Archetype_Architecture.md) | UL+LL | STO |
 
 ---
 
@@ -114,12 +114,12 @@ Catalyst and Experience, Choice describes *where* the holon is going and *why*.
 
 | # | Archetype Name | Complex | Functional Role | Canonical Source | Substrate Layer | Polarity Tendency |
 |---|---|---|---|---|---|---|
-| 22 | Choice | Pivot | Ch (Directional commitment) | [08](./08_Universal_Archetype_Anatomy.md), [19](./19_Universal_Evolutionary_Protocol.md) | UR+LR | STO or STS (uncommitted until choice) |
+| 22 | Choice | Pivot | Ch (Directional commitment) | [08](./08_Universal_Archetype_Anatomy.md), [19](../06_Evolutionary_Dynamics/19_Universal_Evolutionary_Protocol.md) | UR+LR | STO or STS (uncommitted until choice) |
 
 > The 22nd archetype is formally specified as the directional commitment vector
 > $Ch_t \in V_{\pi}$ in [08_Universal_Archetype_Anatomy.md](./08_Universal_Archetype_Anatomy.md) (Section 6.4) and
 > elaborated in the evolutionary protocol at
-> [19_Universal_Evolutionary_Protocol.md](./19_Universal_Evolutionary_Protocol.md).
+> [19_Universal_Evolutionary_Protocol.md](../06_Evolutionary_Dynamics/19_Universal_Evolutionary_Protocol.md).
 
 ---
 
@@ -129,12 +129,12 @@ Each row in the master table links to its canonical source document. For quick r
 
 | Complex | Source File | Coverage |
 |---|---|---|
-| Mind (1--7) | [09a_Mind_Complex_Archetype_Architecture.md](./09a_Mind_Complex_Archetype_Architecture.md) | Section 4: The Seven Mind Archetypes |
-| Body (8--14) | [09b_Body_Complex_Archetype_Architecture.md](./09b_Body_Complex_Archetype_Architecture.md) | Section 4: The Seven Body Archetypes |
-| Spirit (15--21) | [09c_Spirit_Complex_Archetype_Architecture.md](./09c_Spirit_Complex_Archetype_Architecture.md) | Section 5: The Seven Spirit Archetypes |
+| Mind (1--7) | [09a_Mind_Complex_Archetype_Architecture.md](../04_Specializations/04a_3rd_Density_Complexes/09a_Mind_Complex_Archetype_Architecture.md) | Section 4: The Seven Mind Archetypes |
+| Body (8--14) | [09b_Body_Complex_Archetype_Architecture.md](../04_Specializations/04a_3rd_Density_Complexes/09b_Body_Complex_Archetype_Architecture.md) | Section 4: The Seven Body Archetypes |
+| Spirit (15--21) | [09c_Spirit_Complex_Archetype_Architecture.md](../04_Specializations/04a_3rd_Density_Complexes/09c_Spirit_Complex_Archetype_Architecture.md) | Section 5: The Seven Spirit Archetypes |
 | Choice (22) | [08_Universal_Archetype_Anatomy.md](./08_Universal_Archetype_Anatomy.md) | Section 6.4: Choice ($Ch$); Section 4: Source-Derived Constraints |
-| Functional role definitions | [00_Complete_Holonic_Architecture.md](./00_Complete_Holonic_Architecture.md) | Section 2.1: System-Theory Terminology Contract |
-| Evolutionary protocol | [19_Universal_Evolutionary_Protocol.md](./19_Universal_Evolutionary_Protocol.md) | Full 8-step protocol |
+| Functional role definitions | [00_Complete_Holonic_Architecture.md](../00_Complete_Holonic_Architecture.md) | Section 2.1: System-Theory Terminology Contract |
+| Evolutionary protocol | [19_Universal_Evolutionary_Protocol.md](../06_Evolutionary_Dynamics/19_Universal_Evolutionary_Protocol.md) | Full 8-step protocol |
 
 ---
 

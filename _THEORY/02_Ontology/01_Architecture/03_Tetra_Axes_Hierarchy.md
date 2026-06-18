@@ -22,7 +22,7 @@ related_documents:
 > dimensions, pre-01 extension) see its companion
 > [`02_Tetra_Axes_Coordinate_System.md`](./02_Tetra_Axes_Coordinate_System.md).
 > Typology (WHAT kind of holon) is now derived metabolically in
-> [`10_Holonic_Typology_Derivator.md`](./10_Holonic_Typology_Derivator.md) 
+> [`10_Holonic_Typology_Derivator.md`](../02_Engine/10_Holonic_Typology_Derivator.md) 
 > the earlier numerology-based typology it replaced is retired (see epistemology provenance). Quantitative scaling curves:
 > [`05_Intelligent_Infinity_Distribution.md`](./05_Intelligent_Infinity_Distribution.md).
 
@@ -47,7 +47,7 @@ Each ray has the SAME number of elements on all 4 axes:
 
 ## The Sub-Octave Chain
 
-Each scale level is the **sub-octave** of the previous one. The [8-step protocol](./19_Universal_Evolutionary_Protocol.md) operates within each scale, and at Step 8 (Return), the holon integrates and transcends into the next scale level.
+Each scale level is the **sub-octave** of the previous one. The [8-step protocol](../06_Evolutionary_Dynamics/19_Universal_Evolutionary_Protocol.md) operates within each scale, and at Step 8 (Return), the holon integrates and transcends into the next scale level.
 
 ```
 S11 (Sub-Atomic) → integrates and transcends → S10 (Atomic)

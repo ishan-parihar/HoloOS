@@ -38,7 +38,7 @@ choice-preparation.
 
 In AQAL terms, the Mind complex is the **UL face**. In realm terms, it is the
 time/space-oriented subtle/causal interior. In metabolic terms, it runs a domain-specific
-[lesser cycle](./06_Microcosmic_Metabolic_Architecture.md):
+[lesser cycle](../../02_Engine/06_Microcosmic_Metabolic_Architecture.md):
 
 ```
 Interior Matrix -> Interior Experience -> Interior Potentiator -> refined Interior Catalyst
@@ -140,7 +140,7 @@ Accumulated Experience
 
 The Mind complex is healthy when this loop produces self-knowledge rather than merely
 more thought. A mind can be active, intelligent, and symbolically rich while still having
-low $[G_z](./06_Microcosmic_Metabolic_Architecture.md)$ if it cannot digest Catalyst into accepted polarity-completeness.
+low $[G_z](../../02_Engine/06_Microcosmic_Metabolic_Architecture.md)$ if it cannot digest Catalyst into accepted polarity-completeness.
 
 ---
 
@@ -210,7 +210,7 @@ fantasy or ideology.
 
 | Scale | Mind-complex expression | Balanced state |
 |---|---|---|
-| **Atom** | Lawful interior ordering constraints: allowed states, [valence](./11_Significator_Valence_and_Type_Derivation.md) geometry, possible interactions. | Perturbations are classified into allowed transitions, bonds, emissions, or threshold events. |
+| **Atom** | Lawful interior ordering constraints: allowed states, [valence](../../02_Engine/11_Significator_Valence_and_Type_Derivation.md) geometry, possible interactions. | Perturbations are classified into allowed transitions, bonds, emissions, or threshold events. |
 | **Molecule / reaction network** | Conformational possibility-space and reaction constraints. | The network retains pattern while interpreting gradients, catalysts, and neighboring molecules as usable pathways. |
 | **Cell** | Regulatory interpretation: signal processing, gene-expression state-space, internal model of environment. | Signals become adaptive expression rather than noise, autoimmunity, cancerous misreading, or collapse. |
 | **Organism** | Attention, meaning, memory, emotion, self/other model. | Self and other are known as complete; Catalyst becomes learning instead of projection. |

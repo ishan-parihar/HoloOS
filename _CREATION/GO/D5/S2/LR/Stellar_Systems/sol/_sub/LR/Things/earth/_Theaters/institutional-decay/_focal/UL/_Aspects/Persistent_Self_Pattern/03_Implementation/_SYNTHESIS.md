@@ -1,0 +1,3 @@
+# Institutional Decay — Persistent_Self_Pattern 03_Implementation
+
+*stub*

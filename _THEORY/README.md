@@ -11,7 +11,7 @@ This is a **synthetic waterfall**: epistemology enables ontology, ontology groun
 > **Terminology contract:** for scale-agnostic analysis, use the system-theory terms in
 > [`02_Ontology/00_Complete_Holonic_Architecture.md`](./02_Ontology/00_Complete_Holonic_Architecture.md)
 > §2.1 and
-> [`02_Ontology/08_Universal_Archetype_Anatomy.md`](./02_Ontology/08_Universal_Archetype_Anatomy.md)
+> [`02_Ontology/08_Universal_Archetype_Anatomy.md`](./02_Ontology/03_Archetypal_Anatomy/08_Universal_Archetype_Anatomy.md)
 > §2.3. Source-specific terms such as mind, body, spirit, self, soul, or world are aliases
 > or examples only; primary analysis should use current-state organizer, latent-state
 > generator, input perturbation, integrated state-update, persistent identity-pattern, and
@@ -74,21 +74,21 @@ Theory files are **referenced by** but never duplicated into holon directories. 
 | `01_Epistemology/4_Type_Validation_Protocol.md` | **CANON** — validating ontological types at any scale (T1–T3 + bounded type-space) |
 | `01_Epistemology/provenance/dual_metabolism_derivation.md` | **CANON** — worked record of how the dual-metabolism ontology was derived (ingest before editing ontology) |
 | **— 02 Ontology (what is) — read in numbered order; start at 00 —** | |
-| `02_Ontology/00_Complete_Holonic_Architecture.md` | **CANON — READ FIRST** — master map of every component + the $[G_z](./02_Ontology/06_Microcosmic_Metabolic_Architecture.md)$/$[P_z](./02_Ontology/07_Macrocosmic_Metabolic_Architecture.md)$ health metrics |
+| `02_Ontology/00_Complete_Holonic_Architecture.md` | **CANON — READ FIRST** — master map of every component + the $[G_z](./02_Ontology/02_Engine/06_Microcosmic_Metabolic_Architecture.md)$/$[P_z](./02_Ontology/02_Engine/07_Macrocosmic_Metabolic_Architecture.md)$ health metrics |
 | `02_Ontology/01_Primordial_Architecture.md` | Foundational ontology: Three Distortions, archetypal mind, involution |
 | `02_Ontology/02_Tetra_Axes_Coordinate_System.md` | Coordinate-system **principle** (dual-use, epistemological dimensions, pre-01) |
 | `02_Ontology/03_Tetra_Axes_Hierarchy.md` | Coordinate-system **reference table** (19 levels × 4 axes, per-level content + drives) |
 | `02_Ontology/04_Scalar_Metric.md` | S(Ω,δ,λ) coordinate function |
 | `02_Ontology/05_Intelligent_Infinity_Distribution.md` | Quantitative scaling curves across the 19 levels |
-| `02_Ontology/06_Microcosmic_Metabolic_Architecture.md` | **CANON** — [Lesser cycle](./02_Ontology/06_Microcosmic_Metabolic_Architecture.md) (microcosm): M-P-C-E metabolism, 4 shadows, 4 drives, $G_z$ (formerly `goldilocks_zone_architecture.md`) |
-| `02_Ontology/07_Macrocosmic_Metabolic_Architecture.md` | **CANON** — [Greater cycle](./02_Ontology/07_Macrocosmic_Metabolic_Architecture.md) (macrocosm): Significator/Great Way reservoirs, Transformation/Choice currencies, mirrored metabolism, $P_z$ |
+| `02_Ontology/06_Microcosmic_Metabolic_Architecture.md` | **CANON** — [Lesser cycle](./02_Ontology/02_Engine/06_Microcosmic_Metabolic_Architecture.md) (microcosm): M-P-C-E metabolism, 4 shadows, 4 drives, $G_z$ (formerly `goldilocks_zone_architecture.md`) |
+| `02_Ontology/07_Macrocosmic_Metabolic_Architecture.md` | **CANON** — [Greater cycle](./02_Ontology/02_Engine/07_Macrocosmic_Metabolic_Architecture.md) (macrocosm): Significator/Great Way reservoirs, Transformation/Choice currencies, mirrored metabolism, $P_z$ |
 | `02_Ontology/08_Universal_Archetype_Anatomy.md` | **CANONICAL-HYPOTHESIS** — universal processing anatomy: archetypes as digestion roles with role-holon recursion |
 | `02_Ontology/08b_22_Named_Archetypes_Index.md` | **AI-DRAFT** | consolidated index of 22 named archetypes (7 × 3 + Choice) across 09a-c |
-| `02_Ontology/09a_Mind_Complex_Archetype_Architecture.md` | **AI-DRAFT** — [Mind complex](./02_Ontology/09a_Mind_Complex_Archetype_Architecture.md) as interior-model domain |
-| `02_Ontology/09b_Body_Complex_Archetype_Architecture.md` | **AI-DRAFT** — [Body complex](./02_Ontology/09b_Body_Complex_Archetype_Architecture.md) as operational-substrate domain |
-| `02_Ontology/09c_Spirit_Complex_Archetype_Architecture.md` | **AI-DRAFT** — [Spirit complex](./02_Ontology/09c_Spirit_Complex_Archetype_Architecture.md) as individual-collective channel and gateway to intelligent infinity |
-| `02_Ontology/09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md` | **AI-DRAFT** — complexity split into Mind/Body/Spirit and proposed $[E_z](./02_Ontology/09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md)$ stable [evolutionary coefficient](./02_Ontology/09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md) |
-| `02_Ontology/10_Holonic_Typology_Derivator.md` | **CANON** — [Typology derivator](./02_Ontology/10_Holonic_Typology_Derivator.md): [valence](./02_Ontology/11_Significator_Valence_and_Type_Derivation.md) as Significator↔Great-Way bonding-disposition; periodic-table-of-holons |
+| `02_Ontology/09a_Mind_Complex_Archetype_Architecture.md` | **AI-DRAFT** — [Mind complex](./02_Ontology/04_Specializations/04a_3rd_Density_Complexes/09a_Mind_Complex_Archetype_Architecture.md) as interior-model domain |
+| `02_Ontology/09b_Body_Complex_Archetype_Architecture.md` | **AI-DRAFT** — [Body complex](./02_Ontology/04_Specializations/04a_3rd_Density_Complexes/09b_Body_Complex_Archetype_Architecture.md) as operational-substrate domain |
+| `02_Ontology/09c_Spirit_Complex_Archetype_Architecture.md` | **AI-DRAFT** — [Spirit complex](./02_Ontology/04_Specializations/04a_3rd_Density_Complexes/09c_Spirit_Complex_Archetype_Architecture.md) as individual-collective channel and gateway to intelligent infinity |
+| `02_Ontology/09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md` | **AI-DRAFT** — complexity split into Mind/Body/Spirit and proposed $[E_z](./02_Ontology/04_Specializations/09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md)$ stable [evolutionary coefficient](./02_Ontology/04_Specializations/09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md) |
+| `02_Ontology/10_Holonic_Typology_Derivator.md` | **CANON** — [Typology derivator](./02_Ontology/02_Engine/10_Holonic_Typology_Derivator.md): [valence](./02_Ontology/02_Engine/11_Significator_Valence_and_Type_Derivation.md) as Significator↔Great-Way bonding-disposition; periodic-table-of-holons |
 | `02_Ontology/11_Significator_Valence_and_Type_Derivation.md` | **CANONICAL-HYPOTHESIS** — mechanism: how lesser cycles feed Significator valence → derive types per scale |
 | `02_Ontology/12_Causal_Realm_Octave.md` / `13_Subtle_Realm_Octave.md` / `14_Gross_Realm_Octave.md` | The three manifestation octaves |
 | `02_Ontology/15_Causal_to_Subtle_Bridge.md` | Inter-octave bridge 1: formless qualities → archetypal forms (Logos-mediated) |

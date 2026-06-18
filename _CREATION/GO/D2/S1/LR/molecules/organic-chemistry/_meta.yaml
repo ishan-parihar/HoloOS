@@ -1,0 +1,118 @@
+holon_id: H.S02.T44.organic-chemistry
+slug: organic-chemistry
+name: Organic Chemistry
+holon_type: organic_chemistry
+type_code: T44
+holon_class: specific
+stage_of_complexity: S02
+cumulative_consciousness_index: 0.5
+holonic_integrity: 0.5
+balance_multiplier: 1.0
+aliases: []
+relations:
+  vertical:
+    superstrate: H.S02.T43.molecules
+    general_parent: _molecules
+    substrates:
+      interior: []
+      exterior:
+      - H.S03.T45.prokaryotic-cells
+    canonical_path: _CREATION/GO/D2/S1/LR/molecules/organic-chemistry
+    canonical_parent: null
+metabolic_dynamics:
+  conscious_will_matrix: conditioned
+  latent_emergent_potential: partial
+  environmental_inputs:
+    catalyst_ingestion_rate: low
+    processing_quality: partial
+    integration_trajectory: evolve_heal
+  contact_boundary:
+    permeability_state: permeable
+    distortion_mode: confluence
+    dominant_unfinished_business: undetermined
+evolutionary_dynamics:
+  persistent_self_pattern:
+    description: undetermined
+    crystallization_degree: low
+  structural_frame_change_status:
+    transition_state: disequilibrium
+    crucible_intensity: low
+  macro_environmental_container:
+    parent_holon_id: H.S02.T43.molecules
+    pestle_alignment:
+      political: neutral
+      economic: aligned
+      social: neutral
+      technological: aligned
+      legal: neutral
+      environmental: neutral
+  teleological_polarity:
+    dominant_orientation: cooperative_integration
+    crystallization_ratio: 0.5
+  epistemological_veil_status: heavy
+drives_and_shadows:
+  drives:
+    primary_vector: undetermined
+    momentum: high
+    inertia: low
+    eros_agape_balance: ascending_dominant
+    agency_communion_balance: balanced
+    distortion_factors:
+    - racemic_crystallization
+    - autocatalytic_runaway
+  shadows:
+    submergent_structural_fractures: []
+    emergent_potential_horizon: []
+    substitute_transcendence_mechanisms: []
+    actualization_resistance: []
+    projection_ecology:
+      dark_targets: []
+      golden_targets: []
+    quadrant_expressions:
+      UL: undetermined
+      UR: undetermined
+      LL: undetermined
+      LR: undetermined
+quantum_isomorphism:
+  boundary_depth_n: 2
+  symmetry_geometry_l: s
+  relational_alignment_ml: 0
+  polarity_ms: STO
+  holonic_charge_z: 1
+  valence: 4
+  bonding_type: undetermined
+  active_bonds: []
+goldilocks_zone:
+  contact_boundary_coupling_cc: 0.5
+  environmental_catalyst_delta_phi: 0.5
+  resonance_intensity_i_res: 0.5
+  gamma_scaling_constant: 1.0
+  coupling_threshold_min: 0.2
+  coupling_threshold_max: 0.8
+  pathology_state: undetermined
+  scale_transition_status: stable
+kb:
+  schema_version: '4.0'
+  created: 2026-05-29T14:49:04+0530
+  last_modified: 2026-05-29T14:49:04+0530
+  language: en
+  sensitivity: public
+  verification_status: ai-synthesized
+  trajectory_vector: undetermined
+center_of_gravity_stage: L1
+stage:
+  primary_axis: spiral_dynamics
+  center_of_gravity:
+  - L1
+  - L2
+  - L3
+  - L4
+  - L5a
+  - L5ap
+  - L5b
+  - L6a
+  - L6b
+  - L6bp
+  - L6bpp
+  - L7
+  - L8

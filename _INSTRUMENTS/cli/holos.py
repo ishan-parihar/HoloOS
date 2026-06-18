@@ -11,20 +11,23 @@ import inquirer
 
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
-from lib.paths import find_repo_root, TOP_LEVEL_DIRS, QUADRANT_NAMES, DIMENSION_NAMES, QUADRANT_TO_DIMENSION, DIMENSION_QUADRANTS
+from lib.paths import find_repo_root, TOP_LEVEL_DIRS, QUADRANT_NAMES
 from lib.holon import discover_holons, find_holon_by_id, derive_holon_id, normalize_all_holon_ids
 from lib.taxonomy import scale_codes, type_codes, stage_codes, get_placement, load_taxonomy
 from lib import scaffold as sc
 from lib import manifest as mf
 from lib.infer_state import infer_holon_state, infer_all_holons
-from lib.cache import TreeCache, cached_holon_map
-from lib.compare import compare_holons, compare_to_stage_baseline, find_global_gaps, HolonDiff
+from lib.cache import TreeCache
+from lib.compare import compare_holons, compare_to_stage_baseline, find_global_gaps
 from lib.cascade import cascade_reparent, cascade_delete, cascade_propagate_state
 from lib.plugin import get_registry
 from lib import octave_scaffold as osf
 from lib import vault as va
 from lib import ontology as onto
 from lib import harness as hr
+from lib.metrics import compute_all_metrics
+from lib import archetype as arch
+from lib import attractor as attr
 
 # ─── Output helpers ───────────────────────────────────────────
 def green(s):  return f"\033[32m{s}\033[0m"
@@ -77,14 +80,14 @@ def cmd_create_holon(args):
         if valid and args.scale not in valid:
             print(red(f"❌ Scale {args.scale} is not valid for type {args.type} ({matched_tc['name']})"))
             print(yellow(f"   Valid scales: {', '.join(valid)}"))
-            sys.exit(1)
+            return 1
 
     if placement.get("special") == "root":
-        parent_path = repo / "_UNIVERSE"
+        parent_path = repo / "_CREATION"
     elif args.parent:
         ph = find_holon_by_id(args.parent)
         if not ph:
-            print(red(f"❌ Parent not found: {args.parent}")); sys.exit(1)
+            print(red(f"❌ Parent not found: {args.parent}")); return 1
         if placement.get("special") == "theater":
             parent_path = ph.path / "_Theaters"
         else:
@@ -92,12 +95,12 @@ def cmd_create_holon(args):
             ud = args.under_dir or placement.get("under_dir", "Things")
             parent_path = ph.path / "_sub" / q / ud
     else:
-        print(red(f"❌ --parent required for type '{type_name}'")); sys.exit(1)
+        print(red(f"❌ --parent required for type '{type_name}'")); return 1
 
     parent_path.mkdir(parents=True, exist_ok=True)
     target = parent_path / args.slug
     if target.exists() and not args.force:
-        print(red(f"❌ Already exists: {target.relative_to(repo)}. Use --force.")); sys.exit(1)
+        print(red(f"❌ Already exists: {target.relative_to(repo)}. Use --force.")); return 1
 
     holon_path, ops = sc.scaffold_holon(
         parent_path=parent_path, slug=args.slug, name=args.name,
@@ -123,7 +126,7 @@ def cmd_create_holon(args):
 def cmd_apply(args):
     path = Path(args.manifest)
     if not path.exists():
-        print(red(f"❌ Manifest not found: {path}")); sys.exit(1)
+        print(red(f"❌ Manifest not found: {path}")); return 1
 
     print(bold(f"{'[DRY RUN] ' if args.dry_run else ''}Applying {path.name}..."))
     results = mf.apply_manifest(path, dry_run=args.dry_run)
@@ -156,10 +159,10 @@ def cmd_move(args):
     repo = find_repo_root()
     holon = find_holon_by_id(args.holon_id)
     if not holon:
-        print(red(f"❌ Not found: {args.holon_id}")); sys.exit(1)
+        print(red(f"❌ Not found: {args.holon_id}")); return 1
     new_parent = find_holon_by_id(args.new_parent)
     if not new_parent:
-        print(red(f"❌ New parent not found: {args.new_parent}")); sys.exit(1)
+        print(red(f"❌ New parent not found: {args.new_parent}")); return 1
 
     placement = get_placement(holon.holon_type)
     if placement.get("special") == "theater":
@@ -172,7 +175,7 @@ def cmd_move(args):
     dest = dest_parent / holon.path.name
 
     if dest.exists():
-        print(red(f"❌ Target exists: {dest.relative_to(repo)}")); sys.exit(1)
+        print(red(f"❌ Target exists: {dest.relative_to(repo)}")); return 1
 
     shutil.move(str(holon.path), str(dest))
     m = dict(holon.meta)
@@ -187,7 +190,7 @@ def cmd_delete(args):
     import shutil
     holon = find_holon_by_id(args.holon_id)
     if not holon:
-        print(red(f"❌ Not found: {args.holon_id}")); sys.exit(1)
+        print(red(f"❌ Not found: {args.holon_id}")); return 1
     if not args.yes:
         print(yellow(f"⚠️  Delete {holon.relative_path} ({holon.holon_id})?"))
         if input("   Type DELETE to confirm: ") != "DELETE":
@@ -199,7 +202,7 @@ def cmd_delete(args):
 def cmd_add_aspect(args):
     holon = find_holon_by_id(args.holon_id)
     if not holon:
-        print(red(f"❌ Not found: {args.holon_id}")); sys.exit(1)
+        print(red(f"❌ Not found: {args.holon_id}")); return 1
     ops = sc.add_aspect(holon.path, args.aspect, args.quadrant)
     if not ops:
         print(yellow(f"⚠️  Aspect '{args.aspect}' already exists"))
@@ -212,8 +215,8 @@ def cmd_relate(args):
     from lib.holon import write_meta
     h1 = find_holon_by_id(args.id1)
     h2 = find_holon_by_id(args.id2)
-    if not h1: print(red(f"❌ Not found: {args.id1}")); sys.exit(1)
-    if not h2: print(red(f"❌ Not found: {args.id2}")); sys.exit(1)
+    if not h1: print(red(f"❌ Not found: {args.id1}")); return 1
+    if not h2: print(red(f"❌ Not found: {args.id2}")); return 1
 
     rel_type = args.rel_type
     m1 = dict(h1.meta)
@@ -322,7 +325,7 @@ def cmd_status(args):
         out({"total": len(holons), "by_scale": by_scale, "by_type": by_type}, as_json=True)
         return
 
-    print(bold(f"\nCivilizationOS — {repo}\n"))
+    print(bold(f"\nHoloOS — {repo}\n"))
     print(f"  Total holons: {bold(str(len(holons)))}")
     print(f"\n  By scale:")
     for s, c in sorted(by_scale.items()):
@@ -336,7 +339,7 @@ def cmd_status(args):
 def cmd_info(args):
     h = find_holon_by_id(args.holon_id)
     if not h:
-        print(red(f"❌ Not found: {args.holon_id}")); sys.exit(1)
+        print(red(f"❌ Not found: {args.holon_id}")); return 1
     if args.json:
         out(h.meta, as_json=True); return
     print(bold(f"\n{h.name}"))
@@ -549,7 +552,7 @@ def cmd_state(args):
     from lib.state_machine import get_current_state, LESSER_PHASES, GREATER_PHASES
     holon = find_holon_by_id(args.holon_id)
     if not holon:
-        print(red(f"❌ Not found: {args.holon_id}")); sys.exit(1)
+        print(red(f"❌ Not found: {args.holon_id}")); return 1
 
     if args.collapsed:
         from lib.placement import resolve_placement
@@ -584,7 +587,7 @@ def cmd_goldilocks(args):
     from lib.state_machine import infer_scale_transition_status
     holon = find_holon_by_id(args.holon_id)
     if not holon:
-        print(red(f"❌ Not found: {args.holon_id}")); sys.exit(1)
+        print(red(f"❌ Not found: {args.holon_id}")); return 1
 
     meta = holon.meta
     qim = meta.get("quantum_isomorphism", {}) or {}
@@ -676,13 +679,248 @@ def cmd_goldilocks(args):
     return 0
 
 
+# ─── metrics (canonical four-drive metric computation) ────────
+
+def cmd_metrics(args):
+    """Compute and display canonical four-drive metrics for a holon."""
+    holon = find_holon_by_id(args.holon_id)
+    if not holon:
+        print(red(f"❌ Not found: {args.holon_id}")); return 1
+
+    meta = holon.meta
+    m = compute_all_metrics(meta)
+
+    if args.json:
+        out({"holon_id": holon.holon_id, "name": holon.name, **m}, as_json=True)
+        return 0
+
+    # Color-code states
+    def gz_color(s):
+        return green(s) if s == "optimal" else (yellow(s) if s == "sub_optimal" else red(s))
+    def pz_color(s):
+        return green(s) if s == "optimal" else (yellow(s) if s == "polarizing" else red(s))
+
+    print(bold(f"\n{holon.name} ({holon.holon_id})"))
+    print(bold("── Four-Drive Metrics (Docs 06/07) ──"))
+    print()
+    print(bold("  Reservoirs:"))
+    r = m["reservoirs"]
+    print(f"    Matrix (M):           {r['M']:.4f}")
+    print(f"    Potentiator (P):      {r['P']:.4f}")
+    print(f"    Catalyst flux (C):    {r['C']:.4f}")
+    print(f"    Experience flux (E):  {r['E']:.4f}")
+    print()
+    print(bold("  Latent Parameters:"))
+    print(f"    η_M (efficiency):     {m['eta_M']:.4f}")
+    print(f"    η_P (conductance):    {m['eta_P']:.4f}")
+    print(f"    cos(θ_alignment):     {m['cos_theta']:.4f}")
+    print()
+    print(bold("  Derived Ratios:"))
+    print(f"    Ω_A (resistance):     {m['omega_A']:.4f}")
+    print(f"    σ_C (conductance):    {m['sigma_C']:.4f}")
+    print(f"    ∇Ψ (gradient):        {m['nabla_psi']:.4f}")
+    print()
+    print(bold("  Horizontal Drives:"))
+    print(f"    A_z (Agency):         {m['Az']:.2f}  — boundary resistance")
+    print(f"    C_z (Communion):      {m['Cz']:.2f}  — field conductance")
+    print(f"    B_H (balance):        {m['Bh']:.4f}")
+    print()
+    print(bold("  Vertical Drives:"))
+    print(f"    G_z (Agape):          {m['Gz']:.2f}  [{gz_color(m['Gz_state'])}]  — integrative coherence")
+    print(f"    P_z (Eros):           {m['Pz']:.2f}  [{pz_color(m['Pz_state'])}]  — transcendental tension")
+    print(f"    B_V (balance):        {m['Bv']:.4f}")
+    print()
+    print(bold("  Unified Health:"))
+    print(f"    G_z × P_z / 100:     {m['total_health']:.2f}")
+    print()
+    return 0
+
+
+def cmd_metrics_batch(args):
+    """Compute metrics dashboard across all holons."""
+    holons = list(discover_holons())
+    results = []
+    for h in holons:
+        m = compute_all_metrics(h.meta)
+        results.append({
+            "holon_id": h.holon_id,
+            "name": h.name,
+            "Gz": m["Gz"],
+            "Pz": m["Pz"],
+            "Gz_state": m["Gz_state"],
+            "Pz_state": m["Pz_state"],
+            "total_health": m["total_health"],
+        })
+
+    if args.json:
+        out({"total": len(results), "holons": results}, as_json=True)
+        return 0
+
+    if not results:
+        print(yellow("No holons found."))
+        return 0
+
+    total = len(results)
+    avg_gz = sum(r["Gz"] for r in results) / total
+    avg_pz = sum(r["Pz"] for r in results) / total
+    gz_states = {}
+    pz_states = {}
+    for r in results:
+        gz_states[r["Gz_state"]] = gz_states.get(r["Gz_state"], 0) + 1
+        pz_states[r["Pz_state"]] = pz_states.get(r["Pz_state"], 0) + 1
+
+    print(bold(f"\nMetrics Dashboard — {total} holons\n"))
+    print(bold("  Summary:"))
+    print(f"    Avg G_z: {avg_gz:.2f}    Avg P_z: {avg_pz:.2f}")
+    print()
+    print(bold("  G_z States:"))
+    for state, count in sorted(gz_states.items()):
+        color_fn = green if state == "optimal" else (yellow if state == "sub_optimal" else red)
+        print(f"    {color_fn(state):30s} {count}")
+    print(bold("  P_z States:"))
+    for state, count in sorted(pz_states.items()):
+        color_fn = green if state == "optimal" else (yellow if state == "polarizing" else red)
+        print(f"    {color_fn(state):30s} {count}")
+    print()
+    print(bold("  Per-Holon:"))
+    for r in sorted(results, key=lambda x: x["holon_id"]):
+        gz_c = green if r["Gz_state"] == "optimal" else (yellow if r["Gz_state"] == "sub_optimal" else red)
+        pz_c = green if r["Pz_state"] == "optimal" else (yellow if r["Pz_state"] == "polarizing" else red)
+        gz_str = f"{r['Gz']:.1f}"
+        pz_str = f"{r['Pz']:.1f}"
+        print(f"    {cyan(r['holon_id']):55s} Gz={gz_c(gz_str):12s} Pz={pz_c(pz_str):12s} health={r['total_health']:.2f}")
+
+    return 0
+
+
+def cmd_ontology_show(args):
+    """Show ontological position and coordinate system for a holon."""
+    from lib.dimension_scaling import compute_dimension_value
+    holon = find_holon_by_id(args.holon_id)
+    if not holon:
+        print(red(f"❌ Not found: {args.holon_id}")); return 1
+
+    meta = holon.meta
+    tetra = meta.get("tetra_coordinates") or {}
+    octave_id = meta.get("octave_id")
+    octave_level = meta.get("octave_level")
+
+    pos = onto.OntologicalPosition(
+        tetra_coordinates=tetra,
+        octave_id=octave_id,
+        octave_level=octave_level,
+    )
+
+    density = pos.density or "—"
+    ray = pos.ray or "—"
+    qim_shell = pos.qim_shell_abbr or "—"
+    coupling = pos.coupling_mode or "—"
+    process = pos.process_name or "—"
+
+    payload = {
+        "holon_id": holon.holon_id,
+        "name": holon.name,
+        "tetra_coordinates": tetra,
+        "octave_id": octave_id,
+        "octave_level": octave_level,
+        "density": density,
+        "ray": ray,
+        "qim_shell": qim_shell,
+        "coupling_mode": coupling,
+        "process_name": process,
+        "scale_code": pos.scale_code,
+    }
+
+    if ray and ray != "—" and isinstance(ray, str):
+        iid = {}
+        for dim_name in ["UL", "UR", "LL", "LR"]:
+            iid[dim_name] = compute_dimension_value(dim_name, pos.octave_level or 1)
+        payload["iid_dimension_scaling"] = iid
+
+    if args.json:
+        out(payload, as_json=True)
+        return 0
+
+    print(bold(f"\n{holon.name} ({holon.holon_id})"))
+    print(bold("── Ontological Position ──"))
+    print(f"  Tetra-coordinates:  UL={cyan(str(tetra.get('UL','—')))}  UR={cyan(str(tetra.get('UR','—')))}  LL={cyan(str(tetra.get('LL','—')))}  LR={cyan(str(tetra.get('LR','—')))}")
+    print(f"  Octave:             {octave_id or '—'}  Level: {octave_level or '—'}")
+    print(f"  Density:            {cyan(str(density))}")
+    print(f"  Ray:                {cyan(ray)}")
+    print(f"  QIM Shell:          {cyan(qim_shell)}")
+    print(f"  Coupling Mode:      {cyan(coupling)}")
+    print(f"  Process Name:       {cyan(process)}")
+    print(f"  Scale Code:         {cyan(pos.scale_code)}")
+
+    if payload.get("iid_dimension_scaling"):
+        print(bold("\n── IID Dimension Scaling ──"))
+        for dim, val in payload["iid_dimension_scaling"].items():
+            print(f"  {dim:4s}: {val:.4f}")
+
+    return 0
+
+
+def cmd_evidence_list(args):
+    """List _Evidence/ directory contents for a holon."""
+    holon = find_holon_by_id(args.holon_id)
+    if not holon:
+        print(red(f"❌ Not found: {args.holon_id}")); return 1
+
+    ev_dir = holon.path / "_Evidence"
+    if not ev_dir.exists():
+        if args.json:
+            out({"holon_id": holon.holon_id, "files": []}, as_json=True)
+        else:
+            print(yellow(f"No _Evidence/ directory for {holon.holon_id}"))
+        return 0
+
+    import os
+    files = []
+    for root, dirs, fnames in os.walk(ev_dir):
+        # Skip staging dir
+        dirs[:] = [d for d in dirs if d != ".staging"]
+        for fname in fnames:
+            fpath = Path(root) / fname
+            rel = fpath.relative_to(ev_dir)
+            stat = fpath.stat()
+            files.append({
+                "path": str(rel),
+                "type": fpath.suffix.lstrip(".") or "unknown",
+                "size_bytes": stat.st_size,
+                "modified": stat.st_mtime,
+            })
+
+    if args.json:
+        out({"holon_id": holon.holon_id, "file_count": len(files), "files": files}, as_json=True)
+        return 0
+
+    if not files:
+        print(yellow(f"No evidence files for {holon.holon_id}"))
+        return 0
+
+    print(bold(f"\nEvidence for {holon.name} ({holon.holon_id}) — {len(files)} files\n"))
+    for f in sorted(files, key=lambda x: x["path"]):
+        from datetime import datetime
+        mod = datetime.fromtimestamp(f["modified"]).strftime("%Y-%m-%d %H:%M")
+        size = f["size_bytes"]
+        if size >= 1024 * 1024:
+            size_str = f"{size / (1024*1024):.1f}M"
+        elif size >= 1024:
+            size_str = f"{size / 1024:.1f}K"
+        else:
+            size_str = f"{size}B"
+        print(f"  {cyan(f['path']):50s} {f['type']:10s} {size_str:>8s}  {dim(mod)}")
+
+    return 0
+
+
 def cmd_transition(args):
     """Execute a cycle phase transition for a holon."""
     from lib.state_machine import transition_phase
-    from lib.holon import load_meta
+    from lib.holon import load_meta, write_meta
     holon = find_holon_by_id(args.holon_id)
     if not holon:
-        print(red(f"❌ Not found: {args.holon_id}")); sys.exit(1)
+        print(red(f"❌ Not found: {args.holon_id}")); return 1
 
     meta = load_meta(holon.path)
     ok, logs = transition_phase(
@@ -695,8 +933,10 @@ def cmd_transition(args):
     for line in logs:
         print(line)
     if not ok:
-        sys.exit(1)
+        return 1
     if not getattr(args, "dry_run", False):
+        # Persist reservoir/metrics updates back to _meta.yaml
+        write_meta(holon.path, meta)
         print(green(f"✅ Transition applied."))
     return 0
 
@@ -705,7 +945,7 @@ def cmd_timeline(args):
     """Show _TIMELINE.yaml events and/or phase-change history for a holon."""
     holon = find_holon_by_id(args.holon_id)
     if not holon:
-        print(red(f"❌ Not found: {args.holon_id}")); sys.exit(1)
+        print(red(f"❌ Not found: {args.holon_id}")); return 1
 
     # ── Timeline snapshot at a specific date ─────────────────────
     if getattr(args, "at", None):
@@ -853,7 +1093,7 @@ def cmd_compile_timeline(args):
     if holon_id:
         holon = find_holon_by_id(holon_id)
         if not holon:
-            print(red(f"❌ Not found: {holon_id}")); sys.exit(1)
+            print(red(f"❌ Not found: {holon_id}")); return 1
 
         depth = getattr(args, "depth", 0)
         if depth > 0:
@@ -1315,7 +1555,7 @@ def cmd_upgrade(args):
     """Re-apply current template to a holon (adds missing files/dirs, never overwrites)."""
     holon = find_holon_by_id(args.holon_id)
     if not holon:
-        print(red(f"❌ Not found: {args.holon_id}")); sys.exit(1)
+        print(red(f"❌ Not found: {args.holon_id}")); return 1
 
     fallback_tc = holon.type_code
     if not fallback_tc and holon.holon_id:
@@ -1384,14 +1624,14 @@ def cmd_template_show(args):
     from lib.paths import templates_dir
     p = templates_dir() / args.name
     if not p.exists():
-        print(red(f"❌ Not found: {args.name}")); sys.exit(1)
+        print(red(f"❌ Not found: {args.name}")); return 1
     print(p.read_text())
 
 def cmd_template_diff(args):
     """Show what upgrade would add to a holon."""
     holon = find_holon_by_id(args.holon_id)
     if not holon:
-        print(red(f"❌ Not found: {args.holon_id}")); sys.exit(1)
+        print(red(f"❌ Not found: {args.holon_id}")); return 1
     _, ops = sc.scaffold_holon(
         parent_path=holon.path.parent, slug=holon.path.name, name=holon.name,
         holon_type=holon.holon_type, scale_code=holon.scale_code,
@@ -1412,10 +1652,10 @@ def cmd_import_content(args):
     repo = find_repo_root()
     holon = find_holon_by_id(args.holon_id)
     if not holon:
-        print(red(f"❌ Not found: {args.holon_id}")); sys.exit(1)
+        print(red(f"❌ Not found: {args.holon_id}")); return 1
     source = Path(args.source).expanduser()
     if not source.exists():
-        print(red(f"❌ Source not found: {source}")); sys.exit(1)
+        print(red(f"❌ Source not found: {source}")); return 1
 
     if args.into_evidence:
         dest = holon.path / "_Evidence" / args.into_evidence
@@ -1428,7 +1668,7 @@ def cmd_import_content(args):
     elif args.into_dir:
         dest = holon.path / args.into_dir
     else:
-        print(red("❌ Specify --quadrant, --into-evidence, or --into-dir")); sys.exit(1)
+        print(red("❌ Specify --quadrant, --into-evidence, or --into-dir")); return 1
 
     dest.mkdir(parents=True, exist_ok=True)
     nf = nd = 0
@@ -1450,7 +1690,7 @@ def cmd_port_theory(args):
     repo = find_repo_root()
     source = Path(args.source).expanduser()
     if not source.exists():
-        print(red(f"❌ Not found: {source}")); sys.exit(1)
+        print(red(f"❌ Not found: {source}")); return 1
     dest = repo / "_THEORY" / args.into
     dest.mkdir(parents=True, exist_ok=True)
     if source.is_file():
@@ -1479,7 +1719,7 @@ def cmd_taxonomy(args):
 def cmd_lint(args):
     from lib.validate import parse_frontmatter, validate_doc_frontmatter
     repo = find_repo_root()
-    target = Path(args.path) if args.path else repo / "_UNIVERSE"
+    target = Path(args.path) if args.path else repo / "_CREATION"
     md_files = [target] if target.is_file() else list(target.rglob("*.md"))
     issues = []
     for md in md_files:
@@ -1503,7 +1743,7 @@ def cmd_ingest(args):
     repo = find_repo_root()
     holon = find_holon_by_id(args.holon_id)
     if not holon:
-        print(red(f"❌ Not found: {args.holon_id}")); sys.exit(1)
+        print(red(f"❌ Not found: {args.holon_id}")); return 1
 
     source = args.source
     ev_type = args.ev_type  # Primary, Secondary, Datasets, AI_Generated, Images
@@ -1520,7 +1760,7 @@ def cmd_ingest(args):
     else:
         src_path = Path(source).expanduser()
         if not src_path.exists():
-            print(red(f"❌ Source not found: {source}")); sys.exit(1)
+            print(red(f"❌ Source not found: {source}")); return 1
         dest = ev_dir / src_path.name
         if not args.dry_run:
             shutil.copy2(src_path, dest)
@@ -1555,7 +1795,7 @@ def cmd_ingest_batch(args):
     """Ingest a directory of source files into a holon's _Evidence/ and create evidence pointers."""
     src_dir = Path(args.dir).expanduser()
     if not src_dir.is_dir():
-        print(red(f"❌ Source directory not found: {args.dir}")); sys.exit(1)
+        print(red(f"❌ Source directory not found: {args.dir}")); return 1
 
     import copy
     files = [f for f in src_dir.iterdir() if f.is_file() and not f.name.startswith(".")]
@@ -1582,18 +1822,18 @@ def cmd_validate_meta(args):
     from lib.validate import validate_meta
     meta_path = Path(args.path).expanduser()
     if not meta_path.is_file():
-        print(red(f"❌ File not found: {args.path}")); sys.exit(1)
+        print(red(f"❌ File not found: {args.path}")); return 1
 
     try:
         with open(meta_path, encoding="utf-8") as f:
             meta = yaml.safe_load(f)
     except Exception as e:
         print(red(f"❌ YAML parse error in {args.path}: {e}"))
-        sys.exit(1)
+        return 1
 
     if not meta:
         print(red(f"❌ Empty or invalid YAML: {args.path}"))
-        sys.exit(1)
+        return 1
 
     issues = validate_meta(meta, str(meta_path))
     if not issues:
@@ -1627,7 +1867,7 @@ def cmd_infer_state(args):
 
     holon = find_holon_by_id(args.holon_id)
     if not holon:
-        print(red(f"❌ Not found: {args.holon_id}")); sys.exit(1)
+        print(red(f"❌ Not found: {args.holon_id}")); return 1
     state = infer_holon_state(holon, dry_run=args.dry_run)
     if args.json:
         out(state, as_json=True)
@@ -1677,11 +1917,11 @@ def cmd_diff(args):
         from lib.compare import compare_holons
         ids = args.cross if isinstance(args.cross, list) else args.cross.split()
         if len(ids) != 2:
-            print(red("❌ --cross requires exactly two holon IDs (space-separated)")); sys.exit(1)
+            print(red("❌ --cross requires exactly two holon IDs (space-separated)")); return 1
         ha = find_holon_by_id(ids[0])
         hb = find_holon_by_id(ids[1])
-        if not ha: print(red(f"❌ Not found: {ids[0]}")); sys.exit(1)
-        if not hb: print(red(f"❌ Not found: {ids[1]}")); sys.exit(1)
+        if not ha: print(red(f"❌ Not found: {ids[0]}")); return 1
+        if not hb: print(red(f"❌ Not found: {ids[1]}")); return 1
         diff = compare_holons(ha, hb)
         if args.json:
             out({"field_diffs": diff.field_diffs, "structure_diffs": diff.structure_diffs, "stage_diffs": diff.stage_diffs}, as_json=True)
@@ -1722,7 +1962,7 @@ def cmd_diff(args):
     if args.baseline:
         holon = find_holon_by_id(args.holon_id)
         if not holon:
-            print(red(f"❌ Not found: {args.holon_id}")); sys.exit(1)
+            print(red(f"❌ Not found: {args.holon_id}")); return 1
         from lib.compare import compare_to_stage_baseline
         diff = compare_to_stage_baseline(holon)
         if args.json:
@@ -1739,11 +1979,11 @@ def cmd_diff(args):
     # ── vcs diff (original behavior) ───────────────────────────
     holon = find_holon_by_id(args.holon_id)
     if not holon:
-        print(red(f"❌ Not found: {args.holon_id}")); sys.exit(1)
+        print(red(f"❌ Not found: {args.holon_id}")); return 1
 
     meta_path = holon.path / "_meta.yaml"
     if not meta_path.is_file():
-        print(red(f"❌ _meta.yaml not found for {args.holon_id}")); sys.exit(1)
+        print(red(f"❌ _meta.yaml not found for {args.holon_id}")); return 1
 
     repo_root = find_repo_root()
     rel_path = meta_path.relative_to(repo_root)
@@ -1874,20 +2114,20 @@ def cmd_theater_link(args):
 
     canonical = find_holon_by_id(args.canonical_id)
     if not canonical:
-        print(red(f"❌ Canonical theater not found: {args.canonical_id}")); sys.exit(1)
+        print(red(f"❌ Canonical theater not found: {args.canonical_id}")); return 1
     if canonical.holon_type not in ("theater", "crisis"):
-        print(red(f"❌ {args.canonical_id} is not a theater/crisis holon")); sys.exit(1)
+        print(red(f"❌ {args.canonical_id} is not a theater/crisis holon")); return 1
 
     parent = find_holon_by_id(args.parent_id)
     if not parent:
-        print(red(f"❌ Parent not found: {args.parent_id}")); sys.exit(1)
+        print(red(f"❌ Parent not found: {args.parent_id}")); return 1
 
     placement = get_placement(canonical.holon_type)
     if not placement.get("has_theaters", False):
         # Check parent has_theaters
         parent_placement = get_placement(parent.holon_type)
         if not parent_placement.get("has_theaters", False):
-            print(red(f"❌ Parent type '{parent.holon_type}' does not support _Theaters/")); sys.exit(1)
+            print(red(f"❌ Parent type '{parent.holon_type}' does not support _Theaters/")); return 1
 
     slug = args.slug or f"{canonical.slug}-{parent.slug}"
     theater_dir = parent.path / "_Theaters"
@@ -1962,14 +2202,14 @@ def cmd_synthesize(args):
     if not template_path.exists():
         print(red(f"❌ Template not found: {template_path.name}"))
         print(yellow(f"   Run: holos synthesize --layer {layer} (template missing — create it first)"))
-        sys.exit(1)
+        return 1
     template = template_path.read_text(encoding="utf-8")
 
     # ── INTRA-HOLON layers ──
     if layer in INTRA_LAYERS:
         holon = find_holon_by_id(args.holon_id)
         if not holon:
-            print(red(f"❌ Not found: {args.holon_id}")); sys.exit(1)
+            print(red(f"❌ Not found: {args.holon_id}")); return 1
 
         # Readiness check
         readiness = syn.compute_readiness(holon)
@@ -1988,7 +2228,7 @@ def cmd_synthesize(args):
                                       stage=getattr(args, "stage", None))
         except ValueError as e:
             print(red(f"❌ {e}"))
-            sys.exit(1)
+            return 1
 
         # Resolve output paths
         output_paths = syn.resolve_output_paths(
@@ -2010,11 +2250,11 @@ def cmd_synthesize(args):
     # ── INTER-HOLON types ──
     elif layer == "compare":
         if not args.holon_id or not args.compare_with:
-            print(red("❌ --holon-id and --compare-with required for compare")); sys.exit(1)
+            print(red("❌ --holon-id and --compare-with required for compare")); return 1
         h1 = find_holon_by_id(args.holon_id)
         h2 = find_holon_by_id(args.compare_with)
-        if not h1: print(red(f"❌ Not found: {args.holon_id}")); sys.exit(1)
-        if not h2: print(red(f"❌ Not found: {args.compare_with}")); sys.exit(1)
+        if not h1: print(red(f"❌ Not found: {args.holon_id}")); return 1
+        if not h2: print(red(f"❌ Not found: {args.compare_with}")); return 1
         ctx = syn.collect_compare_content(h1, h2,
                                           quadrant=getattr(args, "quadrant", None),
                                           aspect=getattr(args, "aspect", None))
@@ -2027,7 +2267,7 @@ def cmd_synthesize(args):
 
     elif layer == "aggregate":
         holon = find_holon_by_id(args.holon_id)
-        if not holon: print(red(f"❌ Not found: {args.holon_id}")); sys.exit(1)
+        if not holon: print(red(f"❌ Not found: {args.holon_id}")); return 1
         if holon.meta.get("holon_class") == "general":
             q = "general"
         else:
@@ -2040,7 +2280,7 @@ def cmd_synthesize(args):
 
     elif layer == "theater":
         canonical = find_holon_by_id(args.holon_id)
-        if not canonical: print(red(f"❌ Not found: {args.holon_id}")); sys.exit(1)
+        if not canonical: print(red(f"❌ Not found: {args.holon_id}")); return 1
         ctx = syn.collect_theater_content(canonical)
         output_paths = syn.resolve_output_paths(canonical, "theater")
         prompt_dir = canonical.path / "_Synthesis" / "_synthesis_prompts"
@@ -2049,7 +2289,7 @@ def cmd_synthesize(args):
 
     elif layer == "stage-slice":
         if not args.stage or not args.holon_type:
-            print(red("❌ --stage and --holon-type required for stage-slice")); sys.exit(1)
+            print(red("❌ --stage and --holon-type required for stage-slice")); return 1
         ctx = syn.collect_stage_slice_content(args.stage, args.holon_type)
         research_dir = repo / "_RESEARCH" / "stage_slices"
         research_dir.mkdir(parents=True, exist_ok=True)
@@ -2159,7 +2399,7 @@ def cmd_readiness(args):
     if args.holon_id:
         holon = find_holon_by_id(args.holon_id)
         if not holon:
-            print(red(f"❌ Not found: {args.holon_id}")); sys.exit(1)
+            print(red(f"❌ Not found: {args.holon_id}")); return 1
         r = syn.compute_readiness(holon)
         if args.json:
             out(r, as_json=True); return
@@ -2335,7 +2575,7 @@ def cmd_agenda(args):
     from lib import synthesis as syn
     holon = find_holon_by_id(args.holon_id)
     if not holon:
-        print(red(f"❌ Not found: {args.holon_id}")); sys.exit(1)
+        print(red(f"❌ Not found: {args.holon_id}")); return 1
 
     if getattr(args, "branch", False):
         descendants = [h for h in discover_holons() if h.path.is_relative_to(holon.path)]
@@ -2493,7 +2733,7 @@ def cmd_brief(args):
     repo = find_repo_root()
     holon = find_holon_by_id(args.holon_id)
     if not holon:
-        print(red(f"❌ Not found: {args.holon_id}")); sys.exit(1)
+        print(red(f"❌ Not found: {args.holon_id}")); return 1
 
     hp = holon.path
     sections = []
@@ -2685,7 +2925,7 @@ def cmd_graph(args):
     html_out.parent.mkdir(parents=True, exist_ok=True)
     svg_out.parent.mkdir(parents=True, exist_ok=True)
 
-    print(bold("Compiling holonic knowledge graph across all 68 active holons..."))
+    print(bold(f"Compiling holonic knowledge graph across all {len(discover_holons())} active holons..."))
     nodes, edges = generate_holonic_graph(html_out, svg_out)
     
     print(green(f"✅ Success! Graph compiled with {len(nodes)} nodes and {len(edges)} relations."))
@@ -2698,7 +2938,7 @@ def cmd_gaps(args):
     from lib.holon import discover_holons
     from lib.synthesis import is_stub
     
-    print(bold("\nHierarchic Gap-Crawler active. Analyzing 68 taxonomy targets...\n"))
+    print(bold(f"\nHierarchic Gap-Crawler active. Analyzing {len(discover_holons())} taxonomy targets...\n"))
     gaps_found = 0
     for h in discover_holons():
         profile = h.path / "_PROFILE.md"
@@ -2861,7 +3101,7 @@ def cmd_prompts(args):
         "node_modules", ".cache",
     }
 
-    search_roots = [repo / "_UNIVERSE", repo / "_RESEARCH", repo / "_THEORY"]
+    search_roots = [repo / "_CREATION", repo / "_RESEARCH", repo / "_THEORY"]
     prompts = []
     for search_root in search_roots:
         if not search_root.exists():
@@ -3524,6 +3764,103 @@ def cmd_scaffold_octave(args):
     return 1 if errors else 0
 
 
+# ─── archetype ──────────────────────────────────────────────────
+def cmd_archetype(args):
+    """Manage holon archetype files (create/show/list)."""
+    sub = args.archetype_cmd
+    holon = find_holon_by_id(args.holon_id)
+    if not holon:
+        print(red(f"Holon not found: {args.holon_id}"))
+        return 1
+
+    if sub == "list":
+        roles = arch.list_archetypes(holon.path)
+        if args.json:
+            out(roles, as_json=True); return 0
+        if not roles:
+            print(dim(f"No archetype files for {args.holon_id}"))
+            return 0
+        print(bold(f"Archetypes ({len(roles)}):"))
+        for r in roles:
+            label = arch.ARCHETYPE_LABELS.get(r, r)
+            print(f"  ✓ {label}")
+        return 0
+
+    elif sub == "create":
+        count = arch.write_archetype_files(holon.path)
+        if args.json:
+            out({"holon_id": args.holon_id, "count": count}, as_json=True); return 0
+        print(green(f"✅ Wrote {count} archetype files for {args.holon_id}"))
+        return 0
+
+    elif sub == "show":
+        role = getattr(args, "role", None)
+        if not role:
+            print(red("❌ Provide a role (matrix, potentiator, catalyst, experience, significator, transformation, great_way, choice)"))
+            return 1
+        try:
+            result = arch.read_archetype(holon.path, role)
+        except FileNotFoundError:
+            print(red(f"❌ Archetype '{role}' not found for {args.holon_id}"))
+            print(dim(f"Run: holos archetype create {args.holon_id}"))
+            return 1
+        if args.json:
+            out(result, as_json=True); return 0
+        print(bold(f"\n{result['frontmatter'].get('label', role)}"))
+        print(dim(f"  path: {result['path']}"))
+        print()
+        print(result["body"])
+        return 0
+
+    print(red("❌ Unknown archetype action. Use: create, show, list"))
+    return 1
+
+
+# ─── attractor ──────────────────────────────────────────────────
+def cmd_attractor(args):
+    """Manage holon attractor fields (show/init/summary)."""
+    sub = args.attractor_cmd
+    holon = find_holon_by_id(args.holon_id)
+    if not holon:
+        print(red(f"Holon not found: {args.holon_id}"))
+        return 1
+
+    if sub == "show":
+        field = attr.load_attractor(holon.path)
+        if not field:
+            print(dim(f"No attractor field for {args.holon_id}"))
+            return 0
+        if args.json:
+            from dataclasses import asdict
+            out(asdict(field), as_json=True); return 0
+        print(bold(f"\nAttractor Field — {args.holon_id}"))
+        print(attr.summarize_attractor(field))
+        return 0
+
+    elif sub == "init":
+        field = attr.default_attractor_from_meta(holon.meta)
+        attr.save_attractor(holon.path, field)
+        if args.json:
+            from dataclasses import asdict
+            out(asdict(field), as_json=True); return 0
+        print(green(f"✅ Initialized attractor field for {args.holon_id}"))
+        print(f"  Basin:     {field.attractor_basin}")
+        print(f"  Resonance: {field.resonance_strength:.3f}")
+        return 0
+
+    elif sub == "summary":
+        field = attr.load_attractor(holon.path)
+        if not field:
+            print(dim(f"No attractor field for {args.holon_id}"))
+            return 0
+        print()
+        print(attr.summarize_attractor(field))
+        return 0
+
+    print(red("❌ Unknown attractor action. Use: show, init, summary"))
+    return 1
+
+
 def main():
     p = argparse.ArgumentParser(description="holos — HoloOS CLI")
     p.add_argument("--json", action="store_true", help="Machine-readable JSON output")
@@ -3627,9 +3964,9 @@ def main():
 
     sub.add_parser("explore", help="Interactive TUI: browse and inspect holons").set_defaults(func=cmd_explore)
 
-    cp = sub.add_parser("context-pack", help="Aggregate multi-scale vertical parent-child contexts")
-    cp.add_argument("holon_id")
-    cp.set_defaults(func=cmd_context_pack)
+    cpk = sub.add_parser("context-pack", help="Aggregate multi-scale vertical parent-child contexts")
+    cpk.add_argument("holon_id")
+    cpk.set_defaults(func=cmd_context_pack)
 
     vw = sub.add_parser("view", help="View synthesized overviews immediately in the terminal")
     vw.add_argument("holon_id")
@@ -3768,10 +4105,10 @@ def main():
     ib.set_defaults(func=cmd_ingest_batch)
 
     # stage
-    st = sub.add_parser("stage", help="Stage a file for evidence ingestion")
-    st.add_argument("holon_id")
-    st.add_argument("source", help="Path to the source file to stage")
-    st.set_defaults(func=cmd_stage)
+    stg = sub.add_parser("stage", help="Stage a file for evidence ingestion")
+    stg.add_argument("holon_id")
+    stg.add_argument("source", help="Path to the source file to stage")
+    stg.set_defaults(func=cmd_stage)
 
     # stage-list
     sl = sub.add_parser("stage-list", help="List staged files for a holon")
@@ -3864,15 +4201,39 @@ def main():
     # state
     st = sub.add_parser("state", help="Show current lesser/greater cycle phase for a holon")
     st.add_argument("holon_id")
-    st.add_argument("--json", action="store_true")
     st.add_argument("--collapsed", action="store_true", help="Show collapsed quadrant placement view")
     st.set_defaults(func=cmd_state)
 
     # goldilocks (v4.0+)
     gk = sub.add_parser("goldilocks", help="Show v4.0+ QIM and Goldilocks Zone state for a holon")
     gk.add_argument("holon_id")
-    gk.add_argument("--json", action="store_true")
     gk.set_defaults(func=cmd_goldilocks)
+
+    # metrics (canonical four-drive computation)
+    mt = sub.add_parser("metrics", help="Compute canonical four-drive metrics (G_z, P_z, A_z, C_z)")
+    mt.add_argument("holon_id")
+    mt.set_defaults(func=cmd_metrics)
+
+    # metrics-batch (dashboard across all holons)
+    mtb = sub.add_parser("metrics-batch", help="Compute metrics dashboard across all holons")
+    mtb.add_argument("--json", action="store_true")
+    mtb.set_defaults(func=cmd_metrics_batch)
+
+    # ontology (ontological position and coordinate system)
+    ont = sub.add_parser("ontology", help="Show ontological position and coordinate system")
+    ontsub = ont.add_subparsers(dest="ontology_cmd", required=True)
+    ont_show = ontsub.add_parser("show", help="Show holon ontological position")
+    ont_show.add_argument("holon_id")
+    ont_show.add_argument("--json", action="store_true")
+    ont_show.set_defaults(func=cmd_ontology_show)
+
+    # evidence (manage holon evidence)
+    ev = sub.add_parser("evidence", help="Manage holon evidence")
+    evsub = ev.add_subparsers(dest="evidence_cmd", required=True)
+    ev_list = evsub.add_parser("list", help="List evidence files")
+    ev_list.add_argument("holon_id")
+    ev_list.add_argument("--json", action="store_true")
+    ev_list.set_defaults(func=cmd_evidence_list)
 
     # transition
     tr = sub.add_parser("transition", help="Execute a cycle phase transition")
@@ -3937,9 +4298,9 @@ def main():
 
     # taxonomy / lint
     sub.add_parser("taxonomy", help="Show codes").set_defaults(func=cmd_taxonomy)
-    ln = sub.add_parser("lint", help="Lint markdown docs")
-    ln.add_argument("path", nargs="?")
-    ln.set_defaults(func=cmd_lint)
+    lnp = sub.add_parser("lint", help="Lint markdown docs")
+    lnp.add_argument("path", nargs="?")
+    lnp.set_defaults(func=cmd_lint)
 
     # prompts
     pr = sub.add_parser("prompts", help="List pending *.prompt.md synthesis prompts")
@@ -3977,7 +4338,7 @@ def main():
     mi.add_argument("--preserved")
     mi.add_argument("--transformed")
     mi.set_defaults(func=cmd_motif_instantiate)
-    mtsub.add_parser("seed", help="Scaffold all 11 seed motifs into _UNIVERSE/_Motifs/").set_defaults(func=cmd_motif_seed)
+    mtsub.add_parser("seed", help="Scaffold all 11 seed motifs into _CREATION/XO/motifs/").set_defaults(func=cmd_motif_seed)
     mtsub.add_parser("emerging", help="List ai-draft bridges awaiting review").set_defaults(func=cmd_motif_emerging)
 
     # ── Pillar 5: kb / provenance ──────────────────────────────
@@ -4074,6 +4435,39 @@ def main():
     # ── kb-ensure-all ───────────────────────────────────────────
     ke = sub.add_parser("kb-ensure-all", help="Ensure every holon has a _kb.yaml")
     ke.set_defaults(func=cmd_kb_ensure_all)
+
+    # ── archetype ──────────────────────────────────────────────
+    arc = sub.add_parser("archetype", help="Manage holon archetype files")
+    arc.add_argument("--json", action="store_true")
+    arcsub = arc.add_subparsers(dest="archetype_cmd", required=True)
+    arc_create = arcsub.add_parser("create", help="Create all 8 archetype files for a holon")
+    arc_create.add_argument("holon_id", help="Holon ID")
+    arc_create.set_defaults(func=cmd_archetype)
+    arc_show = arcsub.add_parser("show", help="Show a specific archetype file")
+    arc_show.add_argument("holon_id", help="Holon ID")
+    arc_show.add_argument("role", choices=arch.ARCHETYPE_ROLES,
+                          help="Archetype role name")
+    arc_show.add_argument("--json", action="store_true")
+    arc_show.set_defaults(func=cmd_archetype)
+    arc_list = arcsub.add_parser("list", help="List archetype files for a holon")
+    arc_list.add_argument("holon_id", help="Holon ID")
+    arc_list.add_argument("--json", action="store_true")
+    arc_list.set_defaults(func=cmd_archetype)
+
+    # ── attractor ──────────────────────────────────────────────
+    att = sub.add_parser("attractor", help="Manage holon attractor fields")
+    att.add_argument("--json", action="store_true")
+    attsub = att.add_subparsers(dest="attractor_cmd", required=True)
+    att_show = attsub.add_parser("show", help="Show attractor field for a holon")
+    att_show.add_argument("holon_id", help="Holon ID")
+    att_show.add_argument("--json", action="store_true")
+    att_show.set_defaults(func=cmd_attractor)
+    att_init = attsub.add_parser("init", help="Initialize attractor field from _meta.yaml")
+    att_init.add_argument("holon_id", help="Holon ID")
+    att_init.set_defaults(func=cmd_attractor)
+    att_summary = attsub.add_parser("summary", help="Human-readable attractor field summary")
+    att_summary.add_argument("holon_id", help="Holon ID")
+    att_summary.set_defaults(func=cmd_attractor)
 
     args = p.parse_args()
     # Propagate global flags to args namespace for subcommands

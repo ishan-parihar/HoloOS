@@ -17,6 +17,7 @@ except ImportError:
 
 from .paths import schemas_dir, find_repo_root, ROOT_SYNTHESIS_DOCS, QUADRANT_NAMES, DIMENSION_NAMES, QUADRANT_TO_DIMENSION
 from .holon import discover_holons, Holon, load_meta, find_holon_by_id
+from .utils import is_undetermined, walk_meta
 
 
 FRONTMATTER_RE = re.compile(r"^---\n(.*?)\n---\n", re.DOTALL)
@@ -829,33 +830,6 @@ def validate_file_content(content: str) -> tuple[bool, list[str]]:
 # ─── Structural cross-holon validation ──────────────────────────
 
 
-def _is_undetermined(val) -> bool:
-    if val is None:
-        return True
-    if isinstance(val, str) and val.strip() in ("undetermined", "", "—"):
-        return True
-    return False
-
-
-def _walk_meta_fields(meta: dict, prefix: str = "") -> list[tuple[str, object]]:
-    """Walk a meta dict recursively, yielding (path, value) for leaf values."""
-    results: list[tuple[str, object]] = []
-    skipped = {"kb", "_load_error", "synthesis", "archetypal_mind", "relations", "aliases"}
-    for key, val in meta.items():
-        if key in skipped:
-            continue
-        path = f"{prefix}.{key}" if prefix else key
-        if isinstance(val, dict):
-            has_sub = any(isinstance(v, dict) for v in val.values())
-            if has_sub:
-                results.extend(_walk_meta_fields(val, path))
-            else:
-                results.append((path, val))
-        else:
-            results.append((path, val))
-    return results
-
-
 def check_global_undetermined() -> list[ValidationIssue]:
     """Check for structural fields that are 'undetermined' across ALL holons."""
     issues: list[ValidationIssue] = []
@@ -920,7 +894,7 @@ def check_inconsistent_types() -> list[ValidationIssue]:
         tcode = holon.type_code
         if not tcode:
             continue
-        fields = {p for p, v in _walk_meta_fields(holon.meta) if not _is_undetermined(v)}
+        fields = {p for p, v in walk_meta(holon.meta) if not is_undetermined(v)}
         by_type.setdefault(tcode, []).append((hid, fields))
 
     for tcode, holons_list in by_type.items():

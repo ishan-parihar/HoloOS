@@ -1,0 +1,139 @@
+holon_id: H.S40.T13.post-human
+slug: post-human
+name: Post-Human
+holon_type: person
+type_code: T13
+holon_class: specific
+stage_of_complexity: S40
+cumulative_consciousness_index: 0.5
+holonic_integrity: 0.5
+balance_multiplier: 1.0
+aliases: []
+relations:
+  vertical:
+    superstrate: H.S40.T12.digital-collectives
+    general_parent: _people
+    substrates:
+      interior: []
+      exterior: []
+    canonical_path: _CREATION/GO/D3/S5/UL/people/post-human
+    canonical_parent: null
+metabolic_dynamics:
+  conscious_will_matrix: clarified
+  latent_emergent_potential: open
+  environmental_inputs:
+    catalyst_ingestion_rate: excessive
+    processing_quality: skewed
+    integration_trajectory: evolve_heal
+  contact_boundary:
+    permeability_state: healthy
+    distortion_mode: retroflection
+    dominant_unfinished_business: self_acceptance_and_authentic_expression_in_relationship
+evolutionary_dynamics:
+  persistent_self_pattern:
+    description: narrative_self_identity_under_construction
+    crystallization_degree: medium
+  structural_frame_change_status:
+    transition_state: disequilibrium
+    crucible_intensity: acute
+  macro_environmental_container:
+    parent_holon_id: H.S40.T12.digital-collectives
+    pestle_alignment:
+      political: neutral
+      economic: neutral
+      social: volatile
+      technological: aligned
+      legal: neutral
+      environmental: volatile
+  teleological_polarity:
+    dominant_orientation: undetermined
+    crystallization_ratio: 0.2
+  epistemological_veil_status: thinning
+drives_and_shadows:
+  drives:
+    primary_vector: eros
+    momentum: low
+    inertia: moderate
+    eros_agape_balance: ascending_dominant
+    agency_communion_balance: agency_dominant
+    distortion_factors:
+    - ego_defensiveness
+    - cognitive_dissonance_aversion
+  shadows:
+    submergent_structural_fractures:
+    - id: attachment_wound
+      originating_stage: L4
+      distortion_type: undetermined
+      repressed_content: Attachment Wound
+    - id: developmental_arrest
+      originating_stage: L4
+      distortion_type: undetermined
+      repressed_content: Developmental Arrest
+    emergent_potential_horizon:
+    - id: self_actualization
+      target_stage: L5a
+      resistance_mechanism: undetermined
+      potential_capacity: Self Actualization
+    - id: authentic_expression
+      target_stage: L5a
+      resistance_mechanism: undetermined
+      potential_capacity: Authentic Expression
+    substitute_transcendence_mechanisms:
+    - material_success_as_fulfillment
+    - relationship_as_completion
+    - achievement_as_worth
+    actualization_resistance:
+    - fear_of_greatness
+    - comfort_zone_defense
+    - identity_rigidity
+    projection_ecology:
+      dark_targets: []
+      golden_targets: []
+    quadrant_expressions:
+      UL: ego_defensiveness_and_self_deception_patterns
+      UR: performance_compulsion_and_impression_management
+      LL: belonging_anxiety_and_social_conformity
+      LR: system_navigation_and_resources_anxiety
+quantum_isomorphism:
+  boundary_depth_n: 19
+  symmetry_geometry_l: f
+  relational_alignment_ml: 0
+  polarity_ms: undetermined
+  holonic_charge_z: 0
+  valence: 4
+  bonding_type: undetermined
+  active_bonds: []
+goldilocks_zone:
+  contact_boundary_coupling_cc: 0.5
+  environmental_catalyst_delta_phi: 0.5
+  resonance_intensity_i_res: 0.5
+  gamma_scaling_constant: 1.0
+  coupling_threshold_min: 0.2
+  coupling_threshold_max: 0.8
+  pathology_state: undetermined
+  scale_transition_status: stable
+kb:
+  schema_version: '4.0'
+  created: 2026-05-29T14:49:08+0530
+  last_modified: 2026-05-29T14:49:08+0530
+  language: en
+  sensitivity: public
+  verification_status: ai-synthesized
+  trajectory_vector: undetermined
+center_of_gravity_stage: L1
+stage:
+  primary_axis: spiral_dynamics
+  center_of_gravity:
+  - L1
+  - L2
+  - L3
+  - L4
+  - L5a
+  - L5ap
+  - L5b
+  - L6a
+  - L6b
+  - L6bp
+  - L6bpp
+  - L7
+  - L8

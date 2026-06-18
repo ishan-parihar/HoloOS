@@ -11,15 +11,15 @@ holon_type_placement:
   biosphere:         { quadrant: LR, dimension: Exterior, under_dir: Biospheric,         has_theaters: false, theater_manifestation: false }
   biome:             { quadrant: LR, dimension: Exterior, under_dir: Biospheric,         has_theaters: false, theater_manifestation: false }
   civilization_bloc: { quadrant: LR, dimension: Exterior, under_dir: Civilization_Blocs, has_theaters: true,  theater_manifestation: false }
-  civilization:      { quadrant: LR, dimension: Exterior, under_dir: Civilizations,      has_theaters: true,  theater_manifestation: false }
+  civilization:      { quadrant: LR, dimension: Exterior, under_dir: countries,          has_theaters: true,  theater_manifestation: false }
   trans_national:    { quadrant: LR, dimension: Exterior, under_dir: Trans_National,     has_theaters: false, theater_manifestation: false }
   inter_govt_org:    { quadrant: LR, dimension: Exterior, under_dir: Inter_Govt_Orgs,    has_theaters: false, theater_manifestation: false }
-  state:             { quadrant: LR, dimension: Exterior, under_dir: States,             has_theaters: true,  theater_manifestation: false }
+  state:             { quadrant: LR, dimension: Exterior, under_dir: countries,          has_theaters: true,  theater_manifestation: false }
   metropolitan:      { quadrant: LR, dimension: Exterior, under_dir: Metropolitan,       has_theaters: false, theater_manifestation: false }
   city:              { quadrant: LR, dimension: Exterior, under_dir: Cities,             has_theaters: false, theater_manifestation: false }
   village:           { quadrant: LR, dimension: Exterior, under_dir: Villages,           has_theaters: false, theater_manifestation: false }
   neighborhood:      { quadrant: LR, dimension: Exterior, under_dir: Neighborhoods,      has_theaters: false, theater_manifestation: false }
-  organization:      { quadrant: LR, dimension: Exterior, under_dir: Organizations,      has_theaters: false, theater_manifestation: false }
+  organization:      { quadrant: LR, dimension: Exterior, under_dir: organizations,      has_theaters: false, theater_manifestation: false }
   network:           { quadrant: LR, dimension: Exterior, under_dir: Networks,           has_theaters: false, theater_manifestation: false }
   family:            { quadrant: LR, dimension: Exterior, under_dir: Families,           has_theaters: false, theater_manifestation: false }
   thing:             { quadrant: LR, dimension: Exterior, under_dir: Things,             has_theaters: false, theater_manifestation: false }
@@ -35,7 +35,7 @@ holon_type_placement:
   movement:          { quadrant: LL, dimension: Interior, under_dir: Movements,          has_theaters: false, theater_manifestation: false }
   identity_group:    { quadrant: LL, dimension: Interior, under_dir: Identity_Groups,    has_theaters: false, theater_manifestation: false }
   concept:           { quadrant: LL, dimension: Interior, under_dir: Concepts,           has_theaters: false, theater_manifestation: false }
-  person:            { quadrant: UL, dimension: Interior, under_dir: People,             has_theaters: false, theater_manifestation: false }
+  person:            { quadrant: UL, dimension: Interior, under_dir: people,             has_theaters: false, theater_manifestation: false }
   role:              { quadrant: UL, dimension: Interior, under_dir: Roles,              has_theaters: false, theater_manifestation: false }
   theater:           { special: theater, dimension: null,        has_theaters: false, theater_manifestation: true }
   crisis:            { special: theater, dimension: null,        has_theaters: false, theater_manifestation: true }
@@ -59,4 +59,15 @@ holon_type_placement:
   research_investigation:  { quadrant: UR, dimension: Exterior, under_dir: Investigations,       has_theaters: false, theater_manifestation: false }
   argument:                { quadrant: LL, dimension: Interior, under_dir: Arguments,            has_theaters: false, theater_manifestation: false }
   biological_structure:    { quadrant: LR, dimension: Exterior, under_dir: Things,               has_theaters: false, theater_manifestation: false }
-  ecosystem:               { quadrant: LR, dimension: Exterior, under_dir: Biospheric,           has_theaters: false, theater_manifestation: false }
+  ecosystem:               { quadrant: LR, dimension: Exterior, under_dir: organisms,            has_theaters: false, theater_manifestation: false }
+  
+  # ── v5 natural scales ────────────────────────────────────────────────
+  sub_atomic_particle:     { quadrant: LR, dimension: Exterior, under_dir: sub-atomic,          has_theaters: false, theater_manifestation: false }
+  atom:                    { quadrant: LR, dimension: Exterior, under_dir: atoms,               has_theaters: false, theater_manifestation: false }
+  molecule:                { quadrant: LR, dimension: Exterior, under_dir: molecules,           has_theaters: false, theater_manifestation: false }
+  organic_chemistry:       { quadrant: LR, dimension: Exterior, under_dir: molecules,           has_theaters: false, theater_manifestation: false }
+  prokaryotic_cell:        { quadrant: LR, dimension: Exterior, under_dir: cells,               has_theaters: false, theater_manifestation: false }
+  eukaryotic_cell:         { quadrant: LR, dimension: Exterior, under_dir: cells,               has_theaters: false, theater_manifestation: false }
+  multicellular_organism:  { quadrant: LR, dimension: Exterior, under_dir: organisms,           has_theaters: false, theater_manifestation: false }
+  population:              { quadrant: LR, dimension: Exterior, under_dir: organisms,           has_theaters: false, theater_manifestation: false }
+

@@ -150,3 +150,118 @@ def choice_polarity(meta: dict) -> dict:
         "crystallization_ratio": tp.get("crystallization_ratio", 0.0),
         "polarity_lock_status": tp.get("polarity_lock_status", "undetermined"),
     }
+
+
+# ── Write accessors (set values with v5/v4 routing) ──────────────────────────
+
+def _ensure_v5(meta: dict) -> dict:
+    """Ensure archetypal_mind structure exists, creating if needed."""
+    return meta.setdefault("archetypal_mind", {})
+
+
+def set_veil_status(meta: dict, value: str) -> None:
+    """Set veil status in v5 or v4 format."""
+    am = _ensure_v5(meta)
+    if am:
+        am.setdefault("ground", {})["veil_status"] = value
+    else:
+        meta.setdefault("evolutionary_dynamics", {})["epistemological_veil_status"] = value
+
+
+def set_distortion_mode(meta: dict, value: str) -> None:
+    """Set contact boundary distortion mode."""
+    am = _ensure_v5(meta)
+    if am:
+        am.setdefault("lesser_cycle", {}).setdefault("contact_boundary", {})["distortion_mode"] = value
+    else:
+        meta.setdefault("metabolic_dynamics", {}).setdefault("contact_boundary", {})["distortion_mode"] = value
+
+
+def set_momentum(meta: dict, value: str) -> None:
+    """Set drives momentum."""
+    am = _ensure_v5(meta)
+    if am:
+        am.setdefault("drives", {})["momentum"] = value
+    else:
+        meta.setdefault("drives_and_shadows", {}).setdefault("drives", {})["momentum"] = value
+
+
+def set_inertia(meta: dict, value: str) -> None:
+    """Set drives inertia."""
+    am = _ensure_v5(meta)
+    if am:
+        am.setdefault("drives", {})["inertia"] = value
+    else:
+        meta.setdefault("drives_and_shadows", {}).setdefault("drives", {})["inertia"] = value
+
+
+def set_primary_vector(meta: dict, value: str) -> None:
+    """Set drives primary vector."""
+    am = _ensure_v5(meta)
+    if am:
+        am.setdefault("drives", {})["primary_vector"] = value
+    else:
+        meta.setdefault("drives_and_shadows", {}).setdefault("drives", {})["primary_vector"] = value
+
+
+def set_eros_agape_balance(meta: dict, value: str) -> None:
+    """Set drives eros/agape balance."""
+    am = _ensure_v5(meta)
+    if am:
+        am.setdefault("drives", {})["eros_agape_balance"] = value
+    else:
+        meta.setdefault("drives_and_shadows", {}).setdefault("drives", {})["eros_agape_balance"] = value
+
+
+def set_dark_fractures(meta: dict, value: list) -> None:
+    """Set dark structural fractures."""
+    am = _ensure_v5(meta)
+    if am:
+        am.setdefault("lesser_cycle", {}).setdefault("shadows", {}).setdefault("dark", {})["structural_fractures"] = value
+    else:
+        meta.setdefault("drives_and_shadows", {}).setdefault("shadows", {})["submergent_structural_fractures"] = value
+
+
+def set_golden_horizon(meta: dict, value: list) -> None:
+    """Set golden potential horizon."""
+    am = _ensure_v5(meta)
+    if am:
+        am.setdefault("lesser_cycle", {}).setdefault("shadows", {}).setdefault("golden", {})["potential_horizon"] = value
+    else:
+        meta.setdefault("drives_and_shadows", {}).setdefault("shadows", {})["emergent_potential_horizon"] = value
+
+
+def set_crystallization_ratio(meta: dict, value: float) -> None:
+    """Set crystallization ratio."""
+    am = _ensure_v5(meta)
+    if am:
+        am.setdefault("greater_cycle", {}).setdefault("choice", {})["crystallization_ratio"] = value
+    else:
+        meta.setdefault("evolutionary_dynamics", {}).setdefault("teleological_polarity", {})["crystallization_ratio"] = value
+
+
+def set_polarity_lock_status(meta: dict, value: str) -> None:
+    """Set polarity lock status."""
+    am = _ensure_v5(meta)
+    if am:
+        am.setdefault("greater_cycle", {}).setdefault("choice", {})["polarity_lock_status"] = value
+    else:
+        meta.setdefault("evolutionary_dynamics", {}).setdefault("teleological_polarity", {})["polarity_lock_status"] = value
+
+
+def set_dominant_orientation(meta: dict, value: str) -> None:
+    """Set dominant orientation."""
+    am = _ensure_v5(meta)
+    if am:
+        am.setdefault("greater_cycle", {}).setdefault("choice", {})["dominant_orientation"] = value
+    else:
+        meta.setdefault("evolutionary_dynamics", {}).setdefault("teleological_polarity", {})["dominant_orientation"] = value
+
+
+def set_agency_communion_balance(meta: dict, value: str) -> None:
+    """Set agency/communion balance."""
+    am = _ensure_v5(meta)
+    if am:
+        am.setdefault("drives", {})["agency_communion_balance"] = value
+    else:
+        meta.setdefault("drives_and_shadows", {}).setdefault("drives", {})["agency_communion_balance"] = value

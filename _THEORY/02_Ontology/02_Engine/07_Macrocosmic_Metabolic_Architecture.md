@@ -58,7 +58,7 @@ Briefly:
 - **Catalyst ($C$)** — universal bridge: extra-holonic → intra-holonic.
 - **Experience ($E$)** — universal bridge: intra-holonic → extra-holonic.
 - **Axiom:** *What Catalyst is to the Matrix, Experience is to the Potentiator.*
-- **Health:** $G_z = 100\,(\eta_M\,\eta_P\,B_H\,B_V)^{1/4}$, maximized by **balance**.
+- **Health:** $G_z = 100 \cdot (A_z/100 \cdot C_z/100 \cdot B_H \cdot B_V)^{1/4}$, maximized by **balance** (where $A_z$, $C_z$ are the observable drive metrics from doc 06 §5.1).
 
 ### 1.2 The all-stage perspective shares the same structures
 
@@ -304,8 +304,11 @@ closed cycle maintaining scale-coherence.
 
 $$G_z = 100 \cdot \left( \frac{A_z}{100} \cdot \frac{C_z}{100} \cdot B_H \cdot B_V \right)^{1/4}$$
 
-*Where $B_H = \frac{\min(A_z, C_z)}{\max(A_z, C_z)}$ (horizontal drive balance) and
-$B_V = \frac{\min(E_r, A_g)}{\max(E_r, A_g)}$ (vertical drive balance).*
+*Where $A_z$, $C_z$ are the observable drive metrics from doc 06 §5.1;
+$B_H = \frac{\min(A_z, C_z)}{\max(A_z, C_z)}$ (horizontal drive balance);
+$B_V = \frac{\min(E_r, A_g)}{\max(E_r, A_g)}$ (vertical drive balance);
+$E_r = \nabla\Psi$ (Eros intensity, the structural gradient from §5.1);
+$A_g = \eta_M \cdot \eta_P$ (Agape intensity, the combined loop efficiency).*
 
 ### 5.3 The Critical Distinction
 
@@ -328,7 +331,8 @@ intensities:
 
 $$B_V = \frac{\min(E_r, A_g)}{\max(E_r, A_g)}$$
 
-*Where $E_r$ is the Eros intensity and $A_g$ is the Agape intensity.*
+*Where $E_r = \nabla\Psi$ (Eros intensity, the structural gradient) and
+$A_g = \eta_M \cdot \eta_P$ (Agape intensity, the combined loop efficiency).*
 
 ### 5.5 The Derivation Chain: From State Variables to $P_z$
 
@@ -341,7 +345,9 @@ $$\nabla \Psi = \frac{|P - M|}{P + M + \epsilon}$$
 $$\cos(\theta_{alignment}) = \frac{\vec{B} \cdot \vec{A}_{polar}}{|\vec{B}| \cdot |\vec{A}_{polar}|}$$
 
 *Where $\vec{B}$ is the holon's behavioral output vector and $\vec{A}_{polar}$ is its
-core polar archetype vector (STO or STS direction).*
+core polar archetype vector (STO or STS direction). $\theta_{alignment}$ is an external
+input to the metric — either user-specified or supplied by a separate polarity-detection
+subsystem. It is NOT derived from the reservoir/currency state variables ($M$, $P$, $C$, $E$).*
 
 **Step 3: Compute $P_z$.**
 
@@ -423,7 +429,7 @@ one printout of the derivator — see [`10_Holonic_Typology_Derivator.md`](./10_
 5. **Macro-shadows:** the 2×2 of currency-in-reservoir excess/deficit; the **sinkhole of indifference = Great-Way Choice-starvation**.
 6. **Drive geometry:** Eros/Agape governs the lesser (M–P) boundary; Agency/Communion governs the greater (S–G) boundary — the four Drives *are* the two contact boundaries.
 7. **Macro-health = polarization, not balance** ($P_z$): efficient transformation-digestion × commitment magnitude.
-8. **[Evolutionary coefficient](./09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md) is proposed separately** ($E_z$): $G_z$ plus $P_z$ plus novelty, domain differentiation, and rewrite capacity (doc 09d).
+8. **[Evolutionary coefficient](../04_Specializations/09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md) is proposed separately** ($E_z$): $G_z$ plus $P_z$ plus novelty, domain differentiation, and rewrite capacity (doc 09d).
 9. **Coupling:** Experience accumulates upward into the Significator; Transformation rewrites the lesser cycles downward; the Significator is the bridge; Transformation fires where operating-environment pressure meets latent-state pull.
 10. **Fractal:** every archetype contains a full lesser cycle; its balance is that interior cycle's $G_z$.
 11. **Cosmological & scale-free:** the architecture runs identically for atoms, cells, and civilizations; the atomic periodic table is a witness, not the source.

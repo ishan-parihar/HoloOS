@@ -1,0 +1,3 @@
+# Institutional Decay — Collective_Shadow_Expression L6b_Turquoise Health
+
+*stub*

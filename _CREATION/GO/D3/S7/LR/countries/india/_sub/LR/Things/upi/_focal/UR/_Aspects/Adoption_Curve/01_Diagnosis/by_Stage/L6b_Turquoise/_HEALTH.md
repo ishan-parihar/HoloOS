@@ -1,0 +1,3 @@
+# UPI Architecture — Adoption_Curve L6b_Turquoise Health
+
+*stub*

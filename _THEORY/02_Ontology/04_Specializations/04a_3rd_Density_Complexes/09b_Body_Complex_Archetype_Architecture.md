@@ -37,7 +37,7 @@ through which a holon acts, receives contact, transforms resources, records phys
 learning, and manifests the fruits of interior and emergent processes.
 
 In AQAL terms, it is the **UR face**. In realm terms, it is the space/time gross exterior.
-In metabolic terms, it runs a domain-specific [lesser cycle](./06_Microcosmic_Metabolic_Architecture.md):
+In metabolic terms, it runs a domain-specific [lesser cycle](../../02_Engine/06_Microcosmic_Metabolic_Architecture.md):
 
 ```
 Substrate Matrix -> Substrate Experience -> Substrate Potentiator -> refined Substrate Catalyst

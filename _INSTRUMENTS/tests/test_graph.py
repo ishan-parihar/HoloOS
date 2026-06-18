@@ -175,14 +175,14 @@ class TestBuildHolonicGraph:
             assert d["relation"] in ("canonical_parent", "semantic", "influenced_by"), \
                 f"Edge {u}->{v} has unknown relation: {d['relation']}"
 
-    def test_universe_is_root(self):
-        """Universe node exists and has no canonical_parent incoming edges."""
+    def test_causal_realm_is_root(self):
+        """Causal Realm node exists and has no canonical_parent incoming edges."""
         G = build_holonic_graph()
-        assert ("H.S00.T20.universe" in G), "Universe node must exist"
-        # Universe should have no canonical_parent edge pointing to it
-        for u, v, d in G.in_edges("H.S00.T20.universe", data=True):
+        assert ("H.S01.T00.causal-realm" in G), "Causal Realm node must exist"
+        # Causal Realm should have no canonical_parent edge pointing to it
+        for u, v, d in G.in_edges("H.S01.T00.causal-realm", data=True):
             assert d.get("relation") != "canonical_parent", \
-                "Universe should not have a canonical parent"
+                "Causal Realm should not have a canonical parent"
 
     def test_earth_has_children(self):
         """Earth node has civilization-scale children."""

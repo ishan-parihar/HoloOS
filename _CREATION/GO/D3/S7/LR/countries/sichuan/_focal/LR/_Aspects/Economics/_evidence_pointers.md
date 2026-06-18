@@ -1,0 +1,3 @@
+# Sichuan — Economics Evidence
+
+*stub*

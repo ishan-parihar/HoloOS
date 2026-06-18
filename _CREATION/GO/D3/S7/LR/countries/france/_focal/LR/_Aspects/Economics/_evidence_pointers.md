@@ -1,0 +1,3 @@
+# France — Economics Evidence
+
+*stub*

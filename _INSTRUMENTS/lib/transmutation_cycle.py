@@ -41,6 +41,9 @@ from typing import Any, Optional
 
 import yaml
 
+from .utils import utc_now_iso, append_jsonl, read_jsonl
+from .cycle_state import GenericCycleState
+
 
 # ── Transmutation steps ────────────────────────────────────────────────────
 
@@ -112,18 +115,27 @@ def _check_preconditions(
     return errors
 
 
+# ── Generic state instance ───────────────────────────────────────────────
+
+_state = GenericCycleState(
+    '_Transmutation_History',
+    TRANSMUTATION_STEPS,
+    TRANSMUTATION_TRANSITIONS,
+)
+
+
 # ── Storage helpers ────────────────────────────────────────────────────────
 
 def _transmutation_dir(holon_path: Path) -> Path:
-    return holon_path / "_Transmutation_History"
+    return _state._state_dir(holon_path)
 
 
 def get_current_transmutation_state(holon_path: Path) -> dict:
     """Read _current.yaml from _Transmutation_History/. Returns defaults."""
-    current_file = _transmutation_dir(holon_path) / "_current.yaml"
-    if current_file.exists():
+    f = _state._current_file(holon_path)
+    if f.exists():
         try:
-            data = yaml.safe_load(current_file.read_text(encoding="utf-8")) or {}
+            data = yaml.safe_load(f.read_text(encoding="utf-8")) or {}
             return data
         except Exception:
             pass
@@ -137,7 +149,7 @@ def get_current_transmutation_state(holon_path: Path) -> dict:
 
 
 def _write_current(holon_path: Path, state: dict) -> None:
-    sd = _transmutation_dir(holon_path)
+    sd = _state._state_dir(holon_path)
     sd.mkdir(exist_ok=True)
     current_file = sd / "_current.yaml"
     tmp = current_file.with_suffix(".yaml.tmp")
@@ -146,27 +158,14 @@ def _write_current(holon_path: Path, state: dict) -> None:
 
 
 def _append_event(holon_path: Path, event: dict) -> None:
-    sd = _transmutation_dir(holon_path)
-    sd.mkdir(exist_ok=True)
-    log_file = sd / "transmutation_log.jsonl"
-    with open(log_file, "a", encoding="utf-8") as f:
-        f.write(json.dumps(event, default=str) + "\n")
+    log_file = _state._state_dir(holon_path) / "transmutation_log.jsonl"
+    append_jsonl(log_file, event)
 
 
 def read_transmutation_history(holon_path: Path) -> list[dict]:
     """Read all transmutation events from a holon's log."""
-    log_file = _transmutation_dir(holon_path) / "transmutation_log.jsonl"
-    if not log_file.exists():
-        return []
-    events = []
-    for line in log_file.read_text(encoding="utf-8").splitlines():
-        line = line.strip()
-        if line:
-            try:
-                events.append(json.loads(line))
-            except json.JSONDecodeError:
-                continue
-    return events
+    log_file = _state._state_dir(holon_path) / "transmutation_log.jsonl"
+    return read_jsonl(log_file)
 
 
 # ── Catalyst processing helpers ─────────────────────────────────────────────
@@ -262,7 +261,7 @@ def begin_cycle(
     )
 
     event = {
-        "ts": datetime.now(tz=timezone.utc).isoformat(),
+        "ts": utc_now_iso(),
         "type": "cycle_begin",
         "catalyst_id": catalyst_id,
         "catalyst_description": (catalyst_entry or {}).get("description", ""),
@@ -324,7 +323,7 @@ def advance_step(
     quality = estimate_processing_quality(holon_meta)
 
     event = {
-        "ts": datetime.now(tz=timezone.utc).isoformat(),
+        "ts": utc_now_iso(),
         "type": "step_advance",
         "from_step": current_step,
         "to_step": next_step,
@@ -379,7 +378,7 @@ def regress_step(
     prev_step = allowed[1]
 
     event = {
-        "ts": datetime.now(tz=timezone.utc).isoformat(),
+        "ts": utc_now_iso(),
         "type": "step_regress",
         "from_step": current_step,
         "to_step": prev_step,
@@ -432,7 +431,7 @@ def complete_cycle(
     completed_cycles = current.get("completed_cycles", 0) + 1
 
     event = {
-        "ts": datetime.now(tz=timezone.utc).isoformat(),
+        "ts": utc_now_iso(),
         "type": "cycle_complete",
         "catalyst_id": current.get("catalyst_id"),
         "final_step": current_step,
@@ -517,7 +516,7 @@ def get_transmutation_summary(holon_path: Path) -> dict[str, Any]:
 
 def init_transmutation_history(holon_path: Path) -> None:
     """Create _Transmutation_History/ with default state if not present."""
-    sd = _transmutation_dir(holon_path)
+    sd = _state._state_dir(holon_path)
     sd.mkdir(exist_ok=True)
     current_file = sd / "_current.yaml"
     if not current_file.exists():
@@ -527,5 +526,5 @@ def init_transmutation_history(holon_path: Path) -> None:
             "catalyst_id": None,
             "cycle_started_at": None,
             "completed_cycles": 0,
-            "created_at": datetime.now(tz=timezone.utc).isoformat(),
+            "created_at": utc_now_iso(),
         })

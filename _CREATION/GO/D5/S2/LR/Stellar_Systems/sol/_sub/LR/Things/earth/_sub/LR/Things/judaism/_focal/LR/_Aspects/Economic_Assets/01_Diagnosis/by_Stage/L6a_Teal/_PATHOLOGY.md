@@ -1,0 +1,3 @@
+# Judaism — Economic_Assets L6a_Teal Pathology
+
+*stub*

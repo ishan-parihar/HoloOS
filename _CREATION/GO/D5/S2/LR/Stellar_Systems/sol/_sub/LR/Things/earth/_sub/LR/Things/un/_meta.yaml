@@ -1,0 +1,241 @@
+holon_id: H.S13.T01.un
+slug: un
+name: United Nations
+holon_type: inter_govt_org
+type_code: T01
+holon_class: specific
+stage_of_complexity: S13
+cumulative_consciousness_index: 0.5
+holonic_integrity: 0.5
+balance_multiplier: 1.0
+aliases: []
+relations:
+  vertical:
+    superstrate: H.S03.T12.earth
+    general_parent: _Things
+    substrates:
+      interior: []
+      exterior: []
+    canonical_path: _CREATION/GO/D5/S2/LR/Stellar_Systems/sol/_sub/LR/Things/earth/_sub/LR/Things/un
+    canonical_parent: H.S03.T12.earth
+metabolic_dynamics:
+  conscious_will_matrix: hijacked
+  latent_emergent_potential: blocked
+  environmental_inputs:
+    catalyst_ingestion_rate: low
+    processing_quality: skewed
+    integration_trajectory: heal_evolve
+  contact_boundary:
+    permeability_state: collapsed
+    distortion_mode: retroflection
+    dominant_unfinished_business: collective_action_effectiveness_despite_sovereignty
+evolutionary_dynamics:
+  persistent_self_pattern:
+    description: consensus_based_collective_mandate_identity
+    crystallization_degree: low
+  structural_frame_change_status:
+    transition_state: disequilibrium
+    crucible_intensity: moderate
+  macro_environmental_container:
+    parent_holon_id: H.S03.T12.earth
+    pestle_alignment:
+      political: volatile
+      economic: neutral
+      social: aligned
+      technological: neutral
+      legal: aligned
+      environmental: aligned
+  teleological_polarity:
+    dominant_orientation: cooperative_integration
+    crystallization_ratio: 0.3
+  epistemological_veil_status: thinning
+drives_and_shadows:
+  drives:
+    primary_vector: communion
+    momentum: stagnant
+    inertia: high
+    eros_agape_balance: descending_dominant
+    agency_communion_balance: agency_dominant
+    distortion_factors:
+    - consensus_paralysis
+    - mandate_drift
+  shadows:
+    submergent_structural_fractures:
+    - id: collective_action_failure
+      originating_stage: L5a
+      distortion_type: undetermined
+      repressed_content: Collective Action Failure
+    - id: mandate_betrayal
+      originating_stage: L5a
+      distortion_type: undetermined
+      repressed_content: Mandate Betrayal
+    emergent_potential_horizon:
+    - id: global_governance
+      target_stage: L5b
+      resistance_mechanism: undetermined
+      potential_capacity: Global Governance
+    - id: planetary_stewardship
+      target_stage: L5b
+      resistance_mechanism: undetermined
+      potential_capacity: Planetary Stewardship
+    substitute_transcendence_mechanisms:
+    - process_perfectionism
+    - consensus_as_truth
+    actualization_resistance:
+    - resistance_to_structural_reform
+    - veto_player_paralysis
+    projection_ecology:
+      dark_targets: []
+      golden_targets: []
+    quadrant_expressions:
+      UL: collective_action_anxiety_and_legitimacy_fragility
+      UR: process_proliferation_and_bureaucratic_inertia
+      LL: consensus_culture_and_conflict_avoidance
+      LR: mandate_drift_and_resource_inefficiency
+kb:
+  schema_version: '4.0'
+  created: 2026-05-25T17:18:52+0530
+  last_modified: 2026-05-25T17:18:52+0530
+  language: en
+  sensitivity: public
+  verification_status: ai-synthesized
+  trajectory_vector: undetermined
+center_of_gravity_stage: nascent
+stage:
+  primary_axis: institutional_maturity
+  center_of_gravity:
+  - nascent
+archetypal_mind:
+  ground:
+    veil_status: heavy
+    veil_penetration_events: []
+    intelligent_infinity_orientation:
+      description: ''
+      access_quality: undetermined
+  lesser_cycle:
+    matrix:
+      state: undetermined
+      dominant_knot_active: null
+      clarification_history: []
+    potentiator:
+      access_level: undetermined
+      blocked_horizons: []
+      gateway_events: []
+    catalyst:
+      active_catalysts: []
+      ingestion_rate: undetermined
+      dominant_unfinished_business: undetermined
+      catalyst_log_ref: _Synthesis/_CATALYST_LOG.jsonl
+    experience:
+      processing_quality: undetermined
+      deviation_events: []
+      integration_trajectory: undetermined
+      experience_log_ref: _Synthesis/_EXPERIENCE_LOG.jsonl
+    contact_boundary:
+      permeability_state: undetermined
+      distortion_mode: undetermined
+      dominant_unfinished_business: undetermined
+    shadows:
+      dark:
+        structural_fractures: []
+        addiction_concentrations: {}
+        allergy_concentrations: {}
+      golden:
+        potential_horizon: []
+        addiction_concentrations: {}
+        allergy_concentrations: {}
+      projection_ecology:
+        dark_targets: []
+        golden_targets: []
+      atman_project:
+        rationalization:
+          active: false
+          intensity: 0.0
+          signature: ''
+        isolation:
+          active: false
+          intensity: 0.0
+          signature: ''
+        desacralizing:
+          active: false
+          intensity: 0.0
+          signature: ''
+        substitution:
+          active: false
+          intensity: 0.0
+          signature: ''
+      jonah_complex:
+        active: false
+        specific_greatness_refused: ''
+  greater_cycle:
+    significator:
+      description: undetermined
+      crystallization_degree: undetermined
+      hierophant_phase: undetermined
+      persistent_pattern_history: []
+      covenant_with_spirit: ''
+    transformation:
+      current_phase: undetermined
+      crucible_intensity: undetermined
+      transformation_history: []
+      active_crucible_ref: null
+    great_way:
+      container_id: H.S03.T12.earth
+      ambient_container_id: null
+      pestle:
+        political:
+          alignment: undetermined
+          catalyst_intensity: 0.0
+        economic:
+          alignment: undetermined
+          catalyst_intensity: 0.0
+        social:
+          alignment: undetermined
+          catalyst_intensity: 0.0
+        technological:
+          alignment: undetermined
+          catalyst_intensity: 0.0
+        legal:
+          alignment: undetermined
+          catalyst_intensity: 0.0
+        environmental:
+          alignment: undetermined
+          catalyst_intensity: 0.0
+      co_creation_partners: []
+      chariot_orientation: undetermined
+    choice:
+      dominant_orientation: undetermined
+      crystallization_ratio: 0.0
+      micro_choice_log_ref: _Synthesis/_CHOICE_LEDGER.jsonl
+      polarity_lock_status: undetermined
+  drives:
+    primary_vector: undetermined
+    momentum: undetermined
+    inertia: undetermined
+    eros_agape_balance: undetermined
+    agency_communion_balance: undetermined
+    distortion_factors: []
+edges:
+  parent: H.S03.T12.earth
+  subjects:
+  - H.S03.T12.earth
+quantum_isomorphism:
+  boundary_depth_n: 13
+  symmetry_geometry_l: f
+  relational_alignment_ml: 0
+  polarity_ms: undetermined
+  holonic_charge_z: 0
+  valence: 8
+goldilocks_zone:
+  contact_boundary_coupling_cc: 0.5
+  environmental_catalyst_delta_phi: 0.5
+  resonance_intensity_i_res: 0.5
+  gamma_scaling_constant: 1.0
+  coupling_threshold_min: 0.2
+  coupling_threshold_max: 0.8
+  pathology_state: undetermined
+  scale_transition_status: stable
+active_bonds:
+- target_holon_id: H.S03.T12.earth
+  bond_type: metallic
+  strength: 0.8

@@ -29,8 +29,8 @@ class TestHolarchicDistance:
         child = Holon(path=Path("/mock/c"), meta={
             "holon_id": "H.S40.T13.modi", "scale_code": "S40",
         })
-        # S11 idx=6, S40 idx=16 => |6-16| = 10
-        assert calculate_holarchic_distance(parent, child) == 10
+        # S11 idx=11, S40 idx=27 => |11-27| = 16
+        assert calculate_holarchic_distance(parent, child) == 16
 
     def test_unknown_scale_returns_99(self):
         h1 = Holon(path=Path("/mock/a"), meta={
@@ -149,8 +149,9 @@ class TestSCALEORDER:
 
     def test_scale_order_contains_all_scales(self):
         expected = [
-            "S00", "S01", "S02", "S03", "S04",
-            "S10", "S11", "S12", "S13",
+            "S00", "S01", "S02", "S03", "S04", "S05", "S06",
+            "S07", "S08", "S09", "S10", "S11", "S12", "S13",
+            "S14", "S15", "S16", "S17", "S18", "S19",
             "S20", "S21", "S22", "S23",
             "S30", "S31", "S32",
             "S40", "S41",

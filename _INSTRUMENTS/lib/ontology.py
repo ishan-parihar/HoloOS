@@ -657,9 +657,10 @@ class OntologicalPosition:
                 },
             },
             "lesser_cycle": {
-                "matrix": {"state": ma_state, "clarification_history": []},
+                "matrix": {"state": ma_state, "fill_level": 0.5, "clarification_history": []},
                 "potentiator": {
                     "access_level": po_level,
+                    "fill_level": 0.5,
                     "blocked_horizons": [],
                     "gateway_events": [],
                 },

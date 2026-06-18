@@ -1,0 +1,241 @@
+holon_id: H.S50.T08.constitution-of-india
+slug: constitution-of-india
+name: Constitution of India
+holon_type: legal_document
+type_code: T08
+holon_class: specific
+stage_of_complexity: S50
+cumulative_consciousness_index: 0.5
+holonic_integrity: 0.5
+balance_multiplier: 1.0
+aliases: []
+relations:
+  vertical:
+    superstrate: H.S11.LR.india
+    general_parent: _Things
+    substrates:
+      interior: []
+      exterior: []
+    canonical_path: _CREATION/GO/D3/S7/LR/countries/india/_sub/LR/Things/constitution-of-india
+    canonical_parent: H.S11.T01.india
+metabolic_dynamics:
+  conscious_will_matrix: conditioned
+  latent_emergent_potential: blocked
+  environmental_inputs:
+    catalyst_ingestion_rate: low
+    processing_quality: partial
+    integration_trajectory: heal_evolve
+  contact_boundary:
+    permeability_state: collapsed
+    distortion_mode: isolation
+    dominant_unfinished_business: interpretive_fidelity_versus_adaptability
+evolutionary_dynamics:
+  persistent_self_pattern:
+    description: authoritative_interpretive_framework_identity
+    crystallization_degree: high
+  structural_frame_change_status:
+    transition_state: stable
+    crucible_intensity: low
+  macro_environmental_container:
+    parent_holon_id: H.S11.LR.india
+    pestle_alignment:
+      political: aligned
+      economic: neutral
+      social: neutral
+      technological: neutral
+      legal: aligned
+      environmental: neutral
+  teleological_polarity:
+    dominant_orientation: undetermined
+    crystallization_ratio: 0.6
+  epistemological_veil_status: heavy
+drives_and_shadows:
+  drives:
+    primary_vector: agency
+    momentum: low
+    inertia: extreme
+    eros_agape_balance: ascending_dominant
+    agency_communion_balance: agency_dominant
+    distortion_factors:
+    - interpretation_drift
+    - originalism_paradox
+  shadows:
+    submergent_structural_fractures:
+    - id: interpretation_conflict_legacy
+      originating_stage: L4
+      distortion_type: undetermined
+      repressed_content: Interpretation Conflict Legacy
+    - id: enforcement_failure
+      originating_stage: L4
+      distortion_type: undetermined
+      repressed_content: Enforcement Failure
+    emergent_potential_horizon:
+    - id: living_interpretation
+      target_stage: L5a
+      resistance_mechanism: undetermined
+      potential_capacity: Living Interpretation
+    - id: equitable_evolution
+      target_stage: L5a
+      resistance_mechanism: undetermined
+      potential_capacity: Equitable Evolution
+    substitute_transcendence_mechanisms:
+    - legalism_as_justice
+    - proceduralism_as_morality
+    actualization_resistance:
+    - originalist_resistance
+    - precedent_rigidity
+    projection_ecology:
+      dark_targets: []
+      golden_targets: []
+    quadrant_expressions:
+      UL: legal_anxiety_and_interpretation_insecurity
+      UR: procedural_proliferation_and_formalism
+      LL: originalism_vs_living_constitution_divide
+      LR: enforcement_inequality_and_access_barriers
+kb:
+  schema_version: '4.0'
+  created: 2026-05-25T17:19:12+0530
+  last_modified: 2026-05-25T17:19:12+0530
+  language: en
+  sensitivity: public
+  verification_status: ai-synthesized
+  trajectory_vector: undetermined
+stage:
+  center_of_gravity:
+  - nascent
+  primary_axis: institutional_maturity
+center_of_gravity_stage: nascent
+archetypal_mind:
+  ground:
+    veil_status: heavy
+    veil_penetration_events: []
+    intelligent_infinity_orientation:
+      description: ''
+      access_quality: undetermined
+  lesser_cycle:
+    matrix:
+      state: undetermined
+      dominant_knot_active: null
+      clarification_history: []
+    potentiator:
+      access_level: undetermined
+      blocked_horizons: []
+      gateway_events: []
+    catalyst:
+      active_catalysts: []
+      ingestion_rate: undetermined
+      dominant_unfinished_business: undetermined
+      catalyst_log_ref: _Synthesis/_CATALYST_LOG.jsonl
+    experience:
+      processing_quality: undetermined
+      deviation_events: []
+      integration_trajectory: undetermined
+      experience_log_ref: _Synthesis/_EXPERIENCE_LOG.jsonl
+    contact_boundary:
+      permeability_state: undetermined
+      distortion_mode: undetermined
+      dominant_unfinished_business: undetermined
+    shadows:
+      dark:
+        structural_fractures: []
+        addiction_concentrations: {}
+        allergy_concentrations: {}
+      golden:
+        potential_horizon: []
+        addiction_concentrations: {}
+        allergy_concentrations: {}
+      projection_ecology:
+        dark_targets: []
+        golden_targets: []
+      atman_project:
+        rationalization:
+          active: false
+          intensity: 0.0
+          signature: ''
+        isolation:
+          active: false
+          intensity: 0.0
+          signature: ''
+        desacralizing:
+          active: false
+          intensity: 0.0
+          signature: ''
+        substitution:
+          active: false
+          intensity: 0.0
+          signature: ''
+      jonah_complex:
+        active: false
+        specific_greatness_refused: ''
+  greater_cycle:
+    significator:
+      description: undetermined
+      crystallization_degree: undetermined
+      hierophant_phase: undetermined
+      persistent_pattern_history: []
+      covenant_with_spirit: ''
+    transformation:
+      current_phase: undetermined
+      crucible_intensity: undetermined
+      transformation_history: []
+      active_crucible_ref: null
+    great_way:
+      container_id: H.S11.LR.india
+      ambient_container_id: null
+      pestle:
+        political:
+          alignment: undetermined
+          catalyst_intensity: 0.0
+        economic:
+          alignment: undetermined
+          catalyst_intensity: 0.0
+        social:
+          alignment: undetermined
+          catalyst_intensity: 0.0
+        technological:
+          alignment: undetermined
+          catalyst_intensity: 0.0
+        legal:
+          alignment: undetermined
+          catalyst_intensity: 0.0
+        environmental:
+          alignment: undetermined
+          catalyst_intensity: 0.0
+      co_creation_partners: []
+      chariot_orientation: undetermined
+    choice:
+      dominant_orientation: undetermined
+      crystallization_ratio: 0.0
+      micro_choice_log_ref: _Synthesis/_CHOICE_LEDGER.jsonl
+      polarity_lock_status: undetermined
+  drives:
+    primary_vector: undetermined
+    momentum: undetermined
+    inertia: undetermined
+    eros_agape_balance: undetermined
+    agency_communion_balance: undetermined
+    distortion_factors: []
+edges:
+  parent: H.S11.T01.india
+  subjects:
+  - H.S11.T01.india
+quantum_isomorphism:
+  boundary_depth_n: 19
+  symmetry_geometry_l: f
+  relational_alignment_ml: 0
+  polarity_ms: STO
+  holonic_charge_z: 0
+  valence: 8
+goldilocks_zone:
+  contact_boundary_coupling_cc: 0.5
+  environmental_catalyst_delta_phi: 0.5
+  resonance_intensity_i_res: 0.5
+  gamma_scaling_constant: 1.0
+  coupling_threshold_min: 0.2
+  coupling_threshold_max: 0.8
+  pathology_state: undetermined
+  scale_transition_status: stable
+active_bonds:
+- target_holon_id: H.S11.T01.india
+  bond_type: metallic
+  strength: 0.8

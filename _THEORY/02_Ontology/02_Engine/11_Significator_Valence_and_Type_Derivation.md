@@ -38,8 +38,8 @@ cycle) and [`07_Macrocosmic_Metabolic_Architecture.md`](./07_Macrocosmic_Metabol
 
 The derivator asserts Type = Significator valence, but leaves two joints unspecified:
 
-1. **Upward:** how do the domain-specific lesser cycles - Mind/[interior model](./09a_Mind_Complex_Archetype_Architecture.md),
-   Body/[operational substrate](./09b_Body_Complex_Archetype_Architecture.md), and Spirit/[emergent channel](./09c_Spirit_Complex_Archetype_Architecture.md) - *produce* the
+1. **Upward:** how do the domain-specific lesser cycles - Mind/[interior model](../04_Specializations/04a_3rd_Density_Complexes/09a_Mind_Complex_Archetype_Architecture.md),
+   Body/[operational substrate](../04_Specializations/04a_3rd_Density_Complexes/09b_Body_Complex_Archetype_Architecture.md), and Spirit/[emergent channel](../04_Specializations/04a_3rd_Density_Complexes/09c_Spirit_Complex_Archetype_Architecture.md) - *produce* the
    Significator's valence?
 2. **Outward:** how do different Significator valence-configurations *enumerate* the distinct types of a holon at a scale (the periodic-table cells)?
 
@@ -200,7 +200,7 @@ The alkali atom and the "single-loose-unit strong-donor" civilization share a **
 
 A type assignment $\mathcal{V}$ for a holon is **validated** iff all three hold — these are
 the operational tests carried into
-[`4_Type_Validation_Protocol.md`](../01_Epistemology/4_Type_Validation_Protocol.md):
+[`4_Type_Validation_Protocol.md`](../../01_Epistemology/4_Type_Validation_Protocol.md):
 
 1. **Behavioral match.** The holon's observed bonding behavior matches the signature's prediction (a predicted donor actually donates; an acceptor actually accepts).
 2. **Excitation-invariance.** $\mathcal{V}$ does not change when the holon's Stage/Phase changes (Type ⊥ Stage). If it changes with excitation, what was measured was Stage, not Type.

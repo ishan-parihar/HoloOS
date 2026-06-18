@@ -1,0 +1,3 @@
+# Gujarat — Governance Evidence
+
+*stub*

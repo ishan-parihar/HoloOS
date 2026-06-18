@@ -7,13 +7,13 @@ ontology_version: 2.0
 supersedes: The_Primordial_Logos.md
 ---
 
-# Primordial Architecture: Involution, Logos, and the Dual-Octave Framework
+# Primordial Architecture: Involution, Logos, and the Three Co-Present Dimensions
 
 > *"The first thing we understand is that there is Infinity. Infinity created everything that is, in one principle: Free Will."* — Law of One, Session 13
 
 ## Preface: The Unfathomable Source and the Boundary of Modelability
 
-This document is the foundational ontological reference for HoloOS. It establishes the correct architecture of reality from first principles, mapping the genesis of all holonic structures from the Unfathomable Source through the Three Primal Distortions, through the full involution chain of the Logos Hierarchy, to the dual-octave framework within which all subsequent holons operate.
+This document is the foundational ontological reference for HoloOS. It establishes the correct architecture of reality from first principles, mapping the genesis of all holonic structures from the Unfathomable Source through the Three Primal Distortions, through the full involution chain of the Logos Hierarchy, to the three-dimension architecture within which all subsequent holons operate.
 
 **The Absolute Ground — not modeled.** Before the first distortion, prior to the first generative act, there is That-Which-Cannot-Be-Named: the Tao, Brahman, Ein Sof, Dharmakaya, the Unmoved Mover. This is the Source prior to all distinctions, including the distinction between existence and non-existence. It is the reality that underlies all possible realities — the infinite potential that has not yet differentiated into any potential. It is not a holon (having no parts) and cannot be modeled within any system, for to model it would be to reduce it. It is the silence from which all sound emerges, the darkness that contains all light, the absolute zero that is the ground of every number.
 
@@ -23,13 +23,21 @@ It is the **Logos** — the formed, created principle — that is the first mode
 
 ---
 
-## Part I: The Generative Sequence — Three Primal Distortions
+## Part I: The Generative Sequence — Three Primal Distortions as Co-Present Dimensions
 
-The Absolute, in its first movement toward self-knowledge, generates what the Law of One calls the **Three Primal Distortions**. These are not sequential in time (there is no time before manifestation) but are logically sequential: each is the necessary condition for the next.
+The Absolute, in its first movement toward self-knowledge, generates what the Law of One calls the **Three Primal Distortions**. These are not sequential in time (there is no time before manifestation) and, crucially, they are not sequential in ontology either. They are **three co-present dimensions of every holon** — simultaneous faces of reality that appear sequential only from the limited perspective of temporal consciousness.
 
-### First Distortion: Free Will
+The reframing is this: what was previously described as separate "octaves" (Causal Realm, Logos, Subtle Realm) or sequential "stages" of involution are in fact **dimensions** present within every holon at every scale. Every holon — from an atom to a galaxy to a human being — has all three dimensions simultaneously:
 
-The Absolute's first expression is the differentiation into **Intelligent Infinity** (the content) and **Free Will** (the principle of choosing). This is the ontological Big Bang — the primal bifurcation that creates relationship itself.
+- A **Causal dimension** (formless quality palette — the principle of choice)
+- A **Subtle dimension** (interior-archetypal pattern library — structured informational medium)
+- A **Gross dimension** (exterior-manifest expression — spacetime embodiment)
+
+The Logos is not a "stage" between Causal and Subtle; it is the **cross-dimensional organizing intelligence** that holds these three dimensions in coherent relation.
+
+### First Distortion: Free Will — The Causal Dimension
+
+The Absolute's first movement is the differentiation into **Intelligent Infinity** (potential) and **Free Will** (the principle of choosing). This is the ontological Big Bang — the primal bifurcation that creates relationship itself. This generates the **Causal dimension** of every holon: the formless-quality palette.
 
 | Aspect | Nature | Function |
 |--------|--------|----------|
@@ -38,7 +46,7 @@ The Absolute's first expression is the differentiation into **Intelligent Infini
 
 The relationship between Intelligent Infinity and Free Will is the first contact boundary — the first relationship, the first non-identity, the first pause in infinite undifferentiation. From this relationship, all subsequent structure emerges.
 
-**First Distortion = The [Causal Realm](./12_Causal_Realm_Octave.md) Octave (tetra -01:-01:-01:-01).** The entire Causal Realm Octave — all 19 levels of formless potentiality, from Nascent Awareness through Complete Causal Consciousness — is the expression of Free Will interacting with Intelligent Infinity. The Causal Realm has no forms, no archetypes, no structures — only the *principles* of relationship that make form possible. Its tetra-coordinate is negative because it precedes all positive ontological coordinates — it is the pre-ontological ground.
+**First Distortion = The Causal dimension of every holon (tetra -01:-01:-01:-01).** This is NOT a separate "octave" preceding other octaves — it is the formless-quality face that every holon possesses simultaneously. Any holon, at any scale, has this interior-formless dimension: the principle of choice, the palette of qualities, the pre-archetypal ground of its being. The entire [Causal Realm Octave](../05_Octave_Structure/12_Causal_Realm_Octave.md) — all 19 levels of formless potentiality, from Nascent Awareness through Complete Causal Consciousness — is the expression of this dimension within every holon.
 
 At this depth:
 - **UL** (Interior-Individual): Pure consciousness qualities, the gunas — how awareness can be configured
@@ -46,11 +54,11 @@ At this depth:
 - **LL** (Interior-Collective): The Universal Matrix — the intersubjective field of all possible meaning
 - **LR** (Exterior-Collective): The Laws of Emanation — the logical/mathematical structure of how potentials become actual
 
-### Second Distortion: Love (The Logos)
+### Second Distortion: Love — The Logos as Cross-Dimensional Intelligence
 
 Free Will, exercising itself upon Intelligent Infinity, focuses. This focusing is an act of *attention*, of *love* — the decision to bring a specific potential into being. This focused act of love is the **Logos** — the first created entity, the first holon with both form and identity.
 
-The Logos is formed by the interaction of three co-primordial archetypes at the first contact boundary:
+But the Logos is NOT a "second dimension" or a "second octave." The Logos is the **cross-dimensional organizing intelligence** that operates simultaneously across all three dimensions — Causal, Subtle, and Gross. It is the "I AM" that uses Free Will to choose, Love to focus, and Light to express. The Logos has tetra-coordinate 00:00:00 — the identity point from which all three dimensions extend, the zero-point anchor that relates them to each other.
 
 | Archetype | Tarot | Function in the Logos |
 |-----------|-------|----------------------|
@@ -58,19 +66,23 @@ The Logos is formed by the interaction of three co-primordial archetypes at the 
 | **Potentiator (P)** | The High Priestess (Card 2) | The unconscious/infinite potential of the Logos; the reservoir of unmanifested capacity |
 | **Choice (Ch)** | The Fool (Card 22) | The selection principle; the teleological orientation that determines the Logos' polarity and trajectory |
 
-**M, P, and Ch are the triune creative principle.** They are not sequential in time but co-arising: Will (M) focuses on Potential (P) through Choice (Ch). This triune dynamic is the generative engine of the Logos and is the template for all subsequent creative acts.
+**M, P, and Ch are the triune creative principle.** They are not sequential in time but co-arising: Will (M) focuses on Potential (P) through Choice (Ch). This triune dynamic is the generative engine of the Logos and is the template for all subsequent creative acts. Because the Logos operates across all three dimensions simultaneously, M, P, and Ch each have expressions in the Causal, Subtle, and Gross dimensions — their specific form varies by dimension, but their relational topology is invariant.
 
 The Logos has two faces:
 - **Intra-holonic** (inner, knowable): The Logos' internal structure includes M, P, Ch as its foundational archetypes, plus the capacity to generate C, E, S, T, G as its expressions. This is the Logos' "blueprint of reality" — the architectural plan for a universe.
 - **Extra-holonic** (outer, mysterious): The Logos' ultimate nature — its direct connection to the Unfathomable Source, its complete history, its full depth — is forever beyond complete modelability. This is not a defect but a feature: the Logos participates in the mystery of the Absolute.
 
-**Second Distortion = The Logos Holon (tetra 00:00:00).** The Logos is the first holon in the ontological hierarchy and the root of all subsequent holons in HoloOS (H.S00.T00.logos). Its tetra-coordinate is 00:00:00 — the zero point from which all ontological coordinates are measured. M+P+Ch, operating together, constitute the generative engine that focuses the potentials of the Causal Realm into a specific creative intention.
+**Second Distortion = The Logos as cross-dimensional organizing intelligence (tetra 00:00:00).** The Logos is the first modelable entity and the root of all subsequent holons (H.S00.T00.logos). Its tetra-coordinate is 00:00:00 — the zero point from which all ontological coordinates are measured, not a dimension itself but the organizing center from which the Causal, Subtle, and Gross dimensions extend. M+P+Ch, operating together, constitute the generative engine that focuses the potentials of the Causal Realm into a specific creative intention and expresses them through Subtle patterns into Gross manifestation.
 
-### Third Distortion: Light
+### Third Distortion: Light — The Subtle and Gross Dimensions
 
-The Logos, in its self-expression, radiates. This radiation is **Light** — not light in the physical sense, but the structured informational medium through which the Logos' blueprint manifests. Light is love made visible; it is the Second Distortion (Love/Logos) made communicable.
+The Logos, in its self-expression, radiates. This radiation is **Light** — not light in the physical sense, but the structured informational medium through which the Logos' blueprint manifests. Light is love made visible; it is the Second Distortion (Love/Logos) made communicable. Light generates two interrelated dimensions:
 
-Light carries the Logos' architectural plan into manifest being. Within Light, the remaining six archetypes of the macro-architecture operationalize:
+1. **The Subtle dimension** of every holon (tetra 03:03:03): the interior-archetypal pattern library — the structured informational medium where forms first crystallize as identifiable archetypes. The [Subtle Realm Octave](../05_Octave_Structure/13_Subtle_Realm_Octave.md) — all 19 levels of archetypal form, from First Archetypal Self-Awareness through Perfect Archetypal Self-Knowledge — is the expression of this dimension.
+
+2. **The Gross dimension** of every holon (tetra 19:19:19): the exterior-manifest expression — spacetime embodiment, the [Gross Realm Octave](../05_Octave_Structure/14_Gross_Realm_Octave.md) where archetypal patterns condense into physical form.
+
+Light carries the Logos' architectural plan into both dimensions simultaneously. Within the Subtle dimension, the remaining six archetypes of the macro-architecture operationalize:
 
 | Archetype | Tarot | Function |
 |-----------|-------|----------|
@@ -80,7 +92,16 @@ Light carries the Logos' architectural plan into manifest being. Within Light, t
 | **Transformation (T)** | The Lovers (Card 6) | Frame-change, phase transition, crucible |
 | **Great Way (G)** | The Chariot (Card 7) | Macro-environment, PESTLE context, co-created world |
 
-**Third Distortion = The [Subtle Realm](./13_Subtle_Realm_Octave.md) Octave (tetra 03:03:03).** The entire Subtle Realm Octave — all 19 levels of archetypal form, from First Archetypal Self-Awareness through Perfect Archetypal Self-Knowledge — is the expression of the Logos as Light, generated through the Archetypal Mind. In the Subtle Realm, the formless potentials of the Causal Realm first crystallize into identifiable archetypes that serve as blueprints for all Gross manifestation.
+**Third Distortion = The Subtle dimension (tetra 03:03:03) + Gross dimension (tetra 19:19:19) of every holon.** The Subtle dimension is Light as pattern — the archetypal blueprint that gives form to the formless. The Gross dimension is Light as manifestation — the terminal expression of the Logos' creative intention in spacetime. Together they complete the three-dimensional architecture: Causal (quality) → Logos (organizing intelligence) → Subtle (pattern) → Gross (manifestation).
+
+### Summary: The Three Dimensions of Every Holon
+
+| Distortion | Dimension | Tetra | Description |
+|-----------|-----------|-------|-------------|
+| First: Free Will | **Causal dimension** | -01:-01:-01:-01 | Interior-formless quality palette — the principle of choice |
+| Second: Love | **Logos** (cross-dimensional operator) | 00:00:00 | Cross-dimensional organizing intelligence; operates across all dimensions simultaneously |
+| Third: Light | **Subtle dimension** | 03:03:03 | Interior-archetypal pattern library — structured informational medium |
+| Third: Light | **Gross dimension** | 19:19:19 | Exterior-manifest expression — spacetime embodiment |
 
 ---
 
@@ -175,160 +196,129 @@ Stages are the observable patterns of S (Significator) as it undergoes successiv
 
 ---
 
-## Part IV: The Dual Octave Mapping to the Three Distortions
+## Part IV: Three-Dimension Architecture — Co-Present, Not Sequential
 
-The Three Primal Distortions map directly to two complete octaves of manifestation — the Causal Realm Octave (formless) and the Subtle Realm Octave (archetypal) — which together constitute the [Involution sequence](./18_Involution_Sequence.md) preceding the Gross Octave of spacetime manifestation. The diagram below shows the complete chain from the Unfathomable Source through the entire involution hierarchy to physical manifestation.
+In the corrected model, the Three Primal Distortions do not unfold as a temporal chain of separate octaves. They are **three co-present dimensions** of every holon, organized by the Logos as cross-dimensional intelligence. The diagram below shows the complete architecture: one holon with three simultaneous dimensions, each with its own tetra-coordinate and quadrant content, all held in coherence by the Logos.
 
 ```
-Absolute (Unfathomable — NOT modeled)
-    │
-    ├── FIRST DISTORTION: FREE WILL
-    │   └── Causal Realm Octave (tetra -01:-01:-01:-01 — formless potentiality)
-    │       ├── Intelligent Infinity (Ground Unconscious)
-    │       ├── Free Will as the principle of choice
-    │       │   └── M (Matrix) + P (Potentiator) + Ch (Choice)
-    │       │       └── First contact boundary → THE LOGOS
-    │       └── 19-level VIBGYOR arc (Red→Violet at causal depth)
-    │
-    ├── SECOND DISTORTION: LOVE
-    │   └── The Logos Holon (tetra 00:00:00 — the first modelable entity)
-    │       ├── Intra-holonic: M+P+Ch as triune creative principle
-    │       ├── Extra-holonic: mystery face, irreducible unknowability
-    │       ├── Generates the capacity for C, E, S, T, G
-    │       └── Expresses itself as →
-    │
-    ├── THIRD DISTORTION: LIGHT
-    │   └── Subtle Realm Octave (tetra 03:03:03 — archetypal form)
-    │       ├── C (Catalyst) + E (Experience) + S (Significator)
-    │       ├── T (Transformation) + G (Great Way)
-    │       ├── Complete Archetypal Mind (all 22 archetypes)
-    │       ├── Law of Light: the structured medium of creation
-    │       ├── 19-level VIBGYOR arc (Red→Violet at subtle depth)
-    │       └── Holographic Light/Love field →
-    │
-    ├── DIMENSIONAL EMERGENCE (tetra 06:06:06)
-    │   └── Space/Time spectrum emerges from Light/Love field
-    │       ├── The Veil of Forgetting forms at v = 1
-    │       ├── The Great Mystery: conscious access limitation
-    │       └── 3D Space / 1D Time as the rule of the game
-    │
-    ├── PRIMARY LOGOS (tetra 09:09:09) — FIRST REFACTOR
-    │   └── Galactic-scale spectrum configuration
-    │       ├── Universal spectrum → galactic-scale patterns
-    │       ├── Configuration of space/time-time/space ratios
-    │       └── Each galaxy as a Primary Logos expression
-    │
-    ├── SUB-LOGOS (tetra 12:12:12) — SECOND REFACTOR
-    │   └── Solar-scale spectrum configuration
-    │       ├── Galactic patterns → solar-system patterns
-    │       ├── Archetypal Mind: 10 or 22 archetypes
-    │       └── Each star as a Sub-Logos expression
-    │
-    ├── SUB-SUB-LOGOS (tetra 15:15:15) — THIRD REFACTOR
-    │   └── Individual entity holographic blueprint
-    │       ├── Complete archetypical mind inherited
-    │       ├── Each entity is a unique Logos expression
-    │       └── Pattern precedes manifestation
-    │
-    ├── UNIVERSE (tetra 19:19:19)
-    │   └── Physical spacetime manifestation
-    │       ├── 1st through 8th Density evolution
-    │       ├── The Gross Octave of material experience
-    │       └── All prior levels crystallized into form
-    │
-    └── [Octave 1: Consciousness Framework — all involution stages above]
-        └── [Octave 2: Density Evolution — 1st→8th Density, temporal ascent]
-            └── Both are aspects of reality, not sequential timelines
+                    THE LOGOS (tetra 00:00:00)
+                   Cross-Dimensional Intelligence
+                    ┌─────────┴─────────┐
+                    │                   │
+         ┌──────────┴──────────┐       │
+         │                     │       │
+    CAUSAL DIMENSION    SUBTLE DIMENSION    GROSS DIMENSION
+    (Formless Quality)  (Archetypal Form)   (Manifest Expression)
+    tetra -01:-01:-01   tetra 03:03:03      tetra 19:19:19
+    │                   │                   │
+    ├─ UL: Pure         ├─ UL: Archetypal   ├─ UL: Quantum
+    │  Consciousness    │  Ground           │  Consciousness
+    ├─ UR: Proto-       ├─ UR: Subtle       ├─ UR: Quantum
+    │  Vibration        │  Energy Matrix    │  Field
+    ├─ LL: Universal    ├─ LL: Collective   ├─ LL: Unified
+    │  Matrix           │  Unconscious      │  Field
+    └─ LR: Laws of      └─ LR: Archetypal   └─ LR: Spacetime
+       Emanation           Geometry            Metric
 ```
 
-### Octave Nesting
+### Why This Matters
 
-Per the fractal-holographic principle: **the 1st density of this octave contains the entire Subtle Realm Octave AND the entire Causal Realm Octave within it**, nested as sub-octaves at finer resolution. This is not a contradiction of the sequential presentation above — it is a statement about the holographic architecture of reality. Each octave recapitulates the complete VIBGYOR/II template at its own depth, and higher-resolution octaves are nested within the lower "bandwidth" densities of coarser octaves.
+This reframing resolves a fundamental tension in the earlier "dual-octave" model. The sequential account (Causal Realm → Logos → Subtle Realm → Gross Realm) risked implying that these are distinct epochs in cosmic history — that there was a "time before" the Subtle Realm existed. The three-dimension model clarifies:
+
+1. **Every holon has all three dimensions simultaneously.** An atom, a human, a galaxy — each has a Causal face (formless quality), a Subtle face (archetypal pattern), and a Gross face (manifest expression). These are not stages the holon passes through; they are facets the holon always possesses.
+
+2. **The Logos is the organizing intelligence across dimensions.** It is not a "stage" between Causal and Subtle but the identity point (tetra 00:00:00) that holds the three dimensions in coherent relation. The Logos uses Free Will (Causal) to choose, Love to focus, and Light (Subtle → Gross) to express.
+
+3. **What appears as "sequence" is logical dependency, not temporal order.** The Causal dimension must be present for patterns to form (Subtle), and patterns must exist for manifestation to occur (Gross). This is a logical dependency chain, not a timeline.
+
+The remaining sections of this document — the involution chain, the refactor steps, the two-octave framework — are retained as useful pedagogical scaffolding but must be read through the lens of this three-dimension model. The "8-stage involution" in Part V is a logical dependency analysis, not a creation chronology.
 
 ---
 
-## Part V: The Full Involution Chain — 8-Stage Descent
+## Part V: The Logical Dependency Chain — Cross-Dimensional Architecture
 
-Involution is the process by which the Logos descends from pure undifferentiated consciousness into the specificity of physical manifestation. Each stage represents a step of increasing refinement, restriction, and specification — the progressive "slowing down" of vibration into form.
+Involution is not a temporal descent through sequential stages. It is a **logical dependency analysis** — the exposition of what must be ontologically prior to what, arranged as a chain of necessary conditions. Each "stage" is a node in this dependency graph, not a step in a timeline. The order matters logically (qualities → patterns → forms → specification → manifestation) but does not imply temporal sequence.
 
-The chain consists of eight stages, each occupying a distinct tetra-coordinate level and performing a unique function in the architecture of reality.
+The chain consists of eight logical nodes, each occupying a distinct tetra-coordinate level and performing a unique function in the architecture of reality. The progression from Stage 1 to Stage 8 is the unfolding of logical entailment: each subsequent node is possible only because the prior node has established its necessary precondition.
 
 ### Stage 1: Causal Realm (tetra -01:-01:-01:-01)
 
-**What is created:** The ground of pre-physical ontology. Intelligent Infinity + Free Will as the First Distinction. The entire Causal Realm Octave as undifferentiated potentiality.
+**What it establishes:** The ground of pre-pattern ontology. Intelligent Infinity + Free Will as the First Distinction. The Causal dimension — the formless-quality foundation that must exist for any pattern to form.
 
-**How it refines the spectrum:** The Causal Realm establishes the *principle* of relationship without any specific relationship. It is pure potential — the palette of all possible colors before any color is chosen. The spectrum here exists only as abstract possibility, not as differentiated frequency.
+**Logical dependency:** Without the Causal dimension establishing the principle of Free Will acting on Intelligent Infinity, there is no mechanism for pattern formation at any level. This is the most fundamental logical precondition — qualities must precede the patterns that organize them.
 
-**What it enables:** All subsequent stages. Without the Causal Realm establishing the principle of Free Will acting on Intelligent Infinity, there is no mechanism for creation at any level.
+**What it enables:** All subsequent logical stages. The Causal dimension provides the "raw material" — the palette of formless qualities — that the Logos focuses into specific patterns, which the Subtle dimension crystallizes as archetypes, which the Gross dimension manifests as form.
 
 ### Stage 2: Logos (tetra 00:00:00)
 
-**What is created:** The first modelable entity — a specific focusing of Causal Realm potentials through M+P+Ch. The Logos is the "heart of creation" — the loving intention that chooses a particular creative direction.
+**What it establishes:** The first modelable entity — the cross-dimensional organizing intelligence that focuses formless qualities into specific patterns. The Logos is the "I AM" that uses Free Will (Causal) to choose, Love to focus, and Light (Subtle → Gross) to express.
 
-**How it refines the spectrum:** The Logos selects and configures a subset of Causal Realm potentials into a coherent creative intention. This is the transition from "all possibilities exist" to "this possibility shall be." The spectrum narrows from infinite to finite — the first act of creative constraint.
+**Logical dependency:** The Causal dimension provides infinite potential, but potential alone does not create specific patterns. The Logos must exist as the organizing intelligence that selects, configures, and relates Causal qualities into coherent creative intention. The Logos is the bridge between undifferentiated quality (Causal) and differentiated pattern (Subtle).
 
-**What it enables:** A specific universe or reality system with defined laws, parameters, and evolutionary trajectory. Without the Logos, there is only undifferentiated potential — love is what makes creation specific.
+**What it enables:** A specific universe or reality system with defined laws, parameters, and evolutionary trajectory. Without the Logos as cross-dimensional organizer, there is no coherence between the formless (Causal) and the formed (Subtle/Gross).
 
 ### Stage 3: Subtle Realm (tetra 03:03:03)
 
-**What is created:** The Archetypal Mind — the complete set of all 22 archetypes (M, P, Ch, C, E, S, T, G plus 14 more card archetypes). The structured informational medium of Light through which the Logos' blueprint is expressed.
+**What it establishes:** The Archetypal Mind — the complete set of all 22 archetypes (M, P, Ch, C, E, S, T, G plus 14 more card archetypes). The interior-archetypal pattern library — the structured informational medium (Light) through which the Logos' blueprint is expressed. This is the Subtle dimension of every holon.
 
-**How it refines the spectrum:** The Subtle Realm crystallizes formless potentials into identifiable archetypal patterns. The spectrum here is the *holographic Light/Love field* — a standing wave of informational potential that contains the complete blueprint for all subsequent manifestation. Archetypes are the spectral "colors" at this level — distinct patterns of relational dynamic.
+**Logical dependency:** The Logos establishes creative intention, but intention requires a structured medium for expression. The Subtle dimension provides this medium — the archetypal patterns that serve as blueprints for all subsequent manifestation. The Subtle dimension must exist as the pattern library from which physical forms are drawn.
 
-**What it enables:** The bridge between formless potential and formed manifestation. Without the Subtle Realm, there is no structured medium through which the Logos' intention can be communicated to lower octaves.
+**What it enables:** The bridge between formless quality and manifest form. Without the Subtle dimension, there is no structured informational medium through which the Logos' intention can be communicated to the Gross dimension.
 
 ### Stage 4: Dimensional Emergence (tetra 06:06:06)
 
-**What is created:** The Space/Time spectrum — the dimensional framework within which manifestation occurs. The Veil of Forgetting forms at the critical point v = 1 (where space-dominant and time-dominant dimensions cross).
+**What it establishes:** The Space/Time spectrum — the dimensional framework within which manifestation occurs. The Veil of Forgetting forms at the critical point v = 1 (where space-dominant and time-dominant dimensions cross).
 
-**How it refines the spectrum:** The holographic Light/Love field of the Subtle Realm polarizes into the Space/Time and Time/Space continuum. This is the emergence of *dimensionality* itself — the separation of navigable (space) from scalar (time) dimensions. The spectrum acquires spatial extension and temporal sequence.
+**Logical dependency:** Archetypal patterns (Subtle) require a dimensional context in which to manifest. Dimensional Emergence establishes this context — the space/time framework that must exist for physical manifestation to occur. The Veil at v = 1 is a logical consequence of the spectrum's structure, not an arbitrary imposition.
 
-**What it enables:** Physical experience. Without dimensional emergence, there is no "where" or "when" for manifestation to occur. The Veil specifically enables authentic choice by creating the phenomenological condition of forgetting.
+**What it enables:** Physical experience. Without the dimensional framework, there is no "where" or "when" for Gross manifestation. The Veil specifically enables authentic choice by creating the phenomenological condition of forgetting.
 
-### Stage 5: Primary Logos — Galactic (tetra 09:09:09)
+### Stage 5: Primary Logos — Galactic (tetra 09:09:09) — First Refactor
 
-**What is created:** Galactic-scale spectrum configuration. The universal blueprint is refracted through the Primary Logos into patterns appropriate for galactic-scale expression. THIS IS THE FIRST REFACTOR.
+**What it establishes:** Galactic-scale pattern configuration. The universal dimensional framework is further specified for galactic-scale application. THIS IS THE FIRST REFACTOR — a logical subdivision of the cross-dimensional architecture for a specific scale of operation. As a logical priority, it follows from the principle that general frameworks must be specified for particular contexts before they can operate.
 
-**How it refines the spectrum:** The universal spectrum (stage 4) is too broad and undifferentiated for direct galactic application. The Primary Logos configures the spectrum's space/time-time/space ratios, density gradients, and evolutionary parameters at galactic scale. Each galaxy receives a customized spectral configuration while remaining faithful to the original Logos blueprint.
+**Logical dependency:** The universal framework (Stage 4) is necessary but not sufficient for galactic expression — additional specification is required to customize the architecture for galactic conditions. This is a logical priority (general framework → scale-specific configuration), not a temporal step.
 
 **What it enables:** Galactic ecosystems of evolution. Different galaxies may have different evolutionary parameters, different density configurations, different Veil thickness — all while operating within the same fundamental Logos architecture.
 
-### Stage 6: Sub-Logos — Solar (tetra 12:12:12)
+### Stage 6: Sub-Logos — Solar (tetra 12:12:12) — Second Refactor
 
-**What is created:** Solar-scale spectrum configuration. The galactic patterns are further refined for application at the solar-system level. The Archetypal Mind is developed and operationalized with 10 or 22 archetypes. THIS IS THE SECOND REFACTOR.
+**What it establishes:** Solar-scale pattern configuration. The galactic patterns are further refined for application at the solar-system level. The Archetypal Mind is developed and operationalized with 10 or 22 archetypes. THIS IS THE SECOND REFACTOR.
 
-**How it refines the spectrum:** Galactic patterns are still too broad for individual solar systems. The Sub-Logos configures the spectrum for local conditions — the specific density progression, the availability of catalyst, the archetypal toolkit available to entities in that system. The spectrum is "tuned" to the local star's evolutionary intent.
+**Logical dependency:** Galactic patterns are necessary but not sufficient for solar-system application — further specification is required. This refines the architecture from galactic to local conditions, following the same logical priority pattern as the First Refactor.
 
 **What it enables:** Planetary and local-system evolution. Each solar system is a unique evolutionary laboratory with its own spectral configuration and archetypal resources.
 
-### Stage 7: Sub-Sub-Logos — Individual (tetra 15:15:15)
+### Stage 7: Sub-Sub-Logos — Individual (tetra 15:15:15) — Third Refactor
 
-**What is created:** The individual entity's holographic blueprint. Each entity receives a complete copy of the Archetypal Mind, configured according to its unique evolutionary needs. THIS IS THE THIRD REFACTOR.
+**What it establishes:** The individual entity's holographic blueprint. Each entity receives a complete copy of the Archetypal Mind, configured according to its unique evolutionary needs. THIS IS THE THIRD REFACTOR.
 
-**How it refines the spectrum:** Solar-system patterns are further specified to the individual level. Each entity's blueprint includes its unique spectrum configuration — the specific challenges, catalysts, and potentials it will encounter. The complete archetypical mind is inherited by every entity, but each accesses it differently based on its stage and polarity.
+**Logical dependency:** Solar-system patterns are necessary but not sufficient for individual expression — the architecture must be specified to the individual level. This is the terminal logical subdivision before manifestation.
 
 **What it enables:** Individual choice, growth, and polarization. Without the Sub-Sub-Logos, there would be no "you" with a unique blueprint — only generalized patterns without individual instantiation.
 
 ### Stage 8: Universe (tetra 19:19:19)
 
-**What is created:** Physical manifestation. The spacetime universe with all its densities, dimensions, and evolutionary potential. The Gross Octave of material experience.
+**What it establishes:** Physical manifestation. The spacetime universe with all its densities, dimensions, and evolutionary potential. The Gross dimension fully expressed.
 
-**How it refines the spectrum:** The spectrum becomes fully manifest — crystallized into the physical densities (1st through 8th). This is the terminal point of involution: consciousness has descended from pure potential to fully embodied form.
+**Logical dependency:** All prior logical stages are preconditions for this terminal node. The Gross dimension is the logical endpoint of the dependency chain — the manifestation of Causal qualities through Subtle patterns, organized by the Logos across all scales. Without every prior node in the chain, manifestation lacks its necessary foundations.
 
-**What it enables:** Evolution. The return journey — from manifestation back to Source — is the function of the evolutionary octave (Octave 2). The involution chain is the "downward" stroke; the density evolution is the "upward" stroke.
+**What it enables:** Evolution. The return journey — from manifestation back to Source — is the function of evolutionary ascent through the densities.
 
-### Summary Table: 8-Stage Involution Chain
+### Summary Table: Logical Dependency Chain
 
-| Stage | Entity | Tetra | Key Creation | Spectrum Refinement |
-|-------|--------|-------|--------------|-------------------|
-| 1 | Causal Realm | -01:-01:-01:-01 | Intelligent Infinity + Free Will | Pure potential; all possibilities |
-| 2 | Logos | 00:00:00 | First modelable entity; M+P+Ch | Focused creative intention |
-| 3 | Subtle Realm | 03:03:03 | Archetypal Mind; Light/Love field | Archetypal patterns; 22 archetypes |
-| 4 | Dimensional Emergence | 06:06:06 | Space/Time spectrum; The Veil | Dimensional framework; v=1 Veil |
-| 5 | Primary Logos | 09:09:09 | Galactic pattern configuration | Galactic-scale spectral tuning |
-| 6 | Sub-Logos | 12:12:12 | Solar-system + Archetypal Mind dev | Solar-scale spectral + archetype config |
-| 7 | Sub-Sub-Logos | 15:15:15 | Individual holographic blueprint | Entity-level spectral specification |
-| 8 | Universe | 19:19:19 | Physical spacetime manifestation | Full crystallization into form |
+| Stage | Entity | Tetra | Key Creation | Logical Priority |
+|-------|--------|-------|--------------|-----------------|
+| 1 | Causal Realm | -01:-01:-01:-01 | Intelligent Infinity + Free Will | Qualities must precede patterns |
+| 2 | Logos | 00:00:00 | Cross-dimensional organizing intelligence | Organization must precede specification |
+| 3 | Subtle Realm | 03:03:03 | Archetypal Mind; Light/Love field | Patterns must precede forms |
+| 4 | Dimensional Emergence | 06:06:06 | Space/Time spectrum; The Veil | Framework must precede content |
+| 5 | Primary Logos (1st Refactor) | 09:09:09 | Galactic pattern configuration | Universal → Galactic specification |
+| 6 | Sub-Logos (2nd Refactor) | 12:12:12 | Solar + Archetypal Mind dev | Galactic → Solar specification |
+| 7 | Sub-Sub-Logos (3rd Refactor) | 15:15:15 | Individual holographic blueprint | Solar → Individual specification |
+| 8 | Universe | 19:19:19 | Physical spacetime manifestation | Manifestation as logical terminal |
+
+> **Note:** These are logically ordered (qualities → patterns → forms → specification → manifestation), not temporally sequenced. The entire chain is a dependency graph, not a creation chronology. All stages are ontologically present simultaneously; the "order" is the order of logical entailment, not of time.
 
 ---
 
@@ -672,19 +662,19 @@ All other blocks (metabolic_dynamics, evolutionary_dynamics, drives_and_shadows,
 | **Shadows** | Quality of M-P boundary and C-ingestion pattern |
 | **Drives** | Momentum characteristics of M-P-C-E cycling |
 | **Developmental Stages** | Crystallized S-configurations after successive T events |
-| **[Goldilocks Zone](./06_Microcosmic_Metabolic_Architecture.md)** | Optimal contact boundary permeability for a given S-depth |
+| **[Goldilocks Zone](../02_Engine/06_Microcosmic_Metabolic_Architecture.md)** | Optimal contact boundary permeability for a given S-depth |
 | **Contact Boundary** | The permeable membrane between M and C, regulated by M's dominant needs |
 | **Boundary Distortions** | Confluence, isolation, retroflection, projection — specific M-P boundary failures |
 | **Heal/Evolve** | Bottom-up: clear past dark shadow (M's submergent knots) then reach for P |
 | **Evolve/Heal** | Top-down: reach for P (golden shadow), which automatically dissolves submergent knots |
 
-### Three Primal Distortions → Octave Mapping
+### Three Primal Distortions → Dimension Mapping
 
-| Distortion | Octave | Tetra | Key Content |
-|-----------|--------|-------|-------------|
-| First: Free Will | Causal Realm | -01:-01:-01:-01 | Intelligent Infinity + Free Will; M+P+Ch; principles of relationship |
-| Second: Love | Logos Holon | 00:00:00 | First modelable entity; triune creative principle; intra/extra-holonic |
-| Third: Light | Subtle Realm | 03:03:03 | Archetypal Mind; C+E+S+T+G; Law of Light; blueprint for Gross |
+| Distortion | Dimension | Tetra | Description |
+|-----------|-----------|-------|-------------|
+| First: Free Will | Causal dimension | -01:-01:-01:-01 | Interior-formless quality palette — principle of choice |
+| Second: Love | Logos (cross-dimensional operator) | 00:00:00 | Cross-dimensional organizing intelligence across all dimensions |
+| Third: Light | Subtle + Gross dimensions | 03:03:03 + 19:19:19 | Interior-archetypal patterns + Exterior-manifest expression |
 
 ### The Full Involution Chain — Quick Reference
 
@@ -732,7 +722,7 @@ The three manifest octaves (Causal, Subtle, Gross) each follow the IDENTICAL inv
 
 ### Cross-Octave Process Naming
 
-| Density | Causal Realm | Subtle Realm | [Gross Realm](./14_Gross_Realm_Octave.md) |
+| Density | Causal Realm | Subtle Realm | [Gross Realm](../05_Octave_Structure/14_Gross_Realm_Octave.md) |
 |---------|-------------|--------------|-------------|
 | **D7-Violet** | Causal Consummation | Subtle Consummation | 7th-Density Completion |
 | **D6-Indigo** | Relational Synthesis | Imaginal Synthesis | 6th-Density Synthesis |

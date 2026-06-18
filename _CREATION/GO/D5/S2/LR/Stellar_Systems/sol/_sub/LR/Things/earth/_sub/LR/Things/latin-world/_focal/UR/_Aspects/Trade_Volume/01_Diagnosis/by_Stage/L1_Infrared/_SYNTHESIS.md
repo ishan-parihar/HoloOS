@@ -1,0 +1,3 @@
+# Latin World — Trade_Volume at L1_Infrared
+
+*stub*

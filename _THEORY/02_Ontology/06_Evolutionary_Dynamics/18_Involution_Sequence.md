@@ -64,7 +64,7 @@ Unfathomable Absolute (not modeled)
 
 ## 2. Stage 1: The Logos Emanation (Level 00)
 
-| Quadrant | Description | [Tetra-Axes](./02_Tetra_Axes_Coordinate_System.md) Coordinate |
+| Quadrant | Description | [Tetra-Axes](../01_Architecture/02_Tetra_Axes_Coordinate_System.md) Coordinate |
 |----------|-------------|----------------------|
 | **UL00** | **Primordial Consciousness** — the "I AM" of the Logos. Pure self-awareness without content. The first subject-object differentiation (the knower knowing itself). | UL00 |
 | **UR00** | **Primordial Form/Energy** — the substrate of all subsequent form. Intelligent Infinity as potential. The "body" of the Logos is the entire potential universe. | UR00 |
@@ -94,13 +94,13 @@ The Logos's first self-differentiation. From the undifferentiated unity of Level
 - Individual: ≈0.001
 - Collective: ≈0.999
 
-**Involution Status**: The first step outward from unity. The Logos has "breathed out" the [causal realm](./12_Causal_Realm_Octave.md) — formless but differentiated.
+**Involution Status**: The first step outward from unity. The Logos has "breathed out" the [causal realm](../05_Octave_Structure/12_Causal_Realm_Octave.md) — formless but differentiated.
 
 ---
 
 ## 4. Stage 3: The Subtle/Archetypal Realm (Pre-01 to Level 00-01 Interface)
 
-From causal potentiality, the [subtle realm](./13_Subtle_Realm_Octave.md) crystalizes as **the first actual structures** — the archetypal forms, the imaginal realm (mundus imaginalis), the Pleroma of the Gnostic traditions. This is where the Archetypal Mind document's macro-archetypes (Matrix, Potentiator, Catalyst, Experience, Significator, Transformation, Great Way, Choice) become distinct.
+From causal potentiality, the [subtle realm](../05_Octave_Structure/13_Subtle_Realm_Octave.md) crystalizes as **the first actual structures** — the archetypal forms, the imaginal realm (mundus imaginalis), the Pleroma of the Gnostic traditions. This is where the Archetypal Mind document's macro-archetypes (Matrix, Potentiator, Catalyst, Experience, Significator, Transformation, Great Way, Choice) become distinct.
 
 | Quadrant | Description | Tetra-Axes Coordinate |
 |----------|-------------|----------------------|
@@ -136,7 +136,7 @@ From the subtle/archetypal, the next involutionary step produces the **etheric/q
 
 ---
 
-## 6. Stage 5: The [Gross Realm](./14_Gross_Realm_Octave.md) (Levels 02-19)
+## 6. Stage 5: The [Gross Realm](../05_Octave_Structure/14_Gross_Realm_Octave.md) (Levels 02-19)
 
 From the quantum/etheric level, the gross realm unfolds through the existing tetra-axes levels. This is the domain that HoloOS has already extensively mapped.
 

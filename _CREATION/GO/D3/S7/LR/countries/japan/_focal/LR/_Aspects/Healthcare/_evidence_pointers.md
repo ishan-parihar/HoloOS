@@ -1,0 +1,3 @@
+# Japan — Healthcare Evidence
+
+*stub*
