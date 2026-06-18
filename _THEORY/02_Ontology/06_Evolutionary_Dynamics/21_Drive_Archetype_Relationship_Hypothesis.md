@@ -5,7 +5,7 @@ generated_at: 2026-06-18
 realm: ontological_architecture
 holon_id: meta-theory-core
 read_order: "21"
-status_note: "Revised hypothesis deriving the drive-archetype relationship from the trusted anchor (lesser cycle mathematics). Corrects the asymmetric drive-boundary assignment of the previous version. Proposes that all four drives operate symmetrically at all boundaries, regulating currency flow rather than being assigned to specific boundaries. The sacred geometry is the fractal recursion of this same pattern at every scale."
+status_note: "Revised hypothesis deriving the drive-archetype relationship from the trusted anchor (lesser cycle mathematics). Corrects the asymmetric drive-boundary assignment of the previous version. Proposes that all four drives operate symmetrically at all boundaries, regulating currency flow rather than being assigned to specific boundaries. The sacred geometry is the fractal recursion of this same pattern at every scale. Docs 06, 07, 08, and 20 have been updated to align with the symmetrical model. Implementation content (file schemas and directory structures) extracted to a separate design document."
 related_documents:
   - _THEORY/02_Ontology/02_Engine/06_Microcosmic_Metabolic_Architecture.md
   - _THEORY/02_Ontology/02_Engine/07_Macrocosmic_Metabolic_Architecture.md
@@ -190,97 +190,9 @@ Every archetype has the same four drives. The difference is HOW each drive
 manifests given the archetype's role (reservoir vs currency, individual vs
 collective, intra-holonic vs extra-holonic).
 
-## 5. Implications for _CREATION Structure
+## 5. _CREATION File Structure (Extracted)
 
-### 5.1 The Archetype File Structure
-
-Each archetype file contains ALL FOUR drives, plus the archetype's specific
-state. The drives are not separate concerns — they are properties of the
-archetype's boundary condition.
-
-```yaml
-# matrix.yaml — Matrix (Vertical Reservoir A, Intra-holonic, Individual)
-
-role: reservoir
-polarity: individual
-dimension: intra-holonic
-
-state:
-  active_configuration: "..."
-  consolidation_efficiency: 0.85  # η_M
-
-drives:
-  # All four drives operate on Matrix
-  agency:
-    value: 78.5
-    function: "preserves Matrix boundary — regulates Catalyst ingestion"
-  communion:
-    value: 82.1
-    function: "opens Matrix boundary — permits Experience egestion"
-  eros:
-    value: 71.3
-    function: "reaches toward Potentiator's higher possibilities"
-  agape:
-    value: 85.2
-    function: "grounds Potentiator's blueprints into Matrix structure"
-
-currencies:
-  # What flows THROUGH Matrix
-  catalyst:
-    ingestion_rate: optimal
-    active_catalysts: [...]
-  experience:
-    processing_quality: integrated
-    recent_experiences: [...]
-
-shadows:
-  dark_addiction: {active: false, intensity: 0.0}
-  dark_allergy: {active: false, intensity: 0.0}
-
-boundaries:
-  # The contact boundary with Potentiator
-  permeability_state: healthy
-  distortion_mode: none
-```
-
-Similarly for potentiator.yaml, significator.yaml, great_way.yaml — each
-contains ALL FOUR drives, with the function appropriate to its role.
-
-### 5.2 The Complete Holon Structure
-
-```
-{holon-name}/
-  _meta.yaml                    # Identity + holarchy address
-  _kb.yaml                      # Synthesis metadata
-
-  # The 8 Functional Roles (flat files)
-  # Each contains: state, all 4 drives, currencies, shadows, boundary
-  matrix.yaml
-  potentiator.yaml
-  catalyst.yaml
-  experience.yaml
-  significator.yaml
-  transformation.yaml
-  great_way.yaml
-  choice.yaml
-
-  # Quadrant Expressions
-  quadrants/
-    UL.yaml
-    UR.yaml
-    LL.yaml
-    LR.yaml
-
-  # Sub-Holons (fractal nesting)
-  sub/
-    _groups.yaml                # Grouping manifest
-    {child-holon-id}/           # Same template recursively
-
-  # R&D Surface
-  evidence/
-  synthesis/
-  open_questions/
-```
+The _CREATION file structure design is an implementation concern. See the _CREATION architecture design document (to be created) for the full directory structure and file schemas.
 
 ## 6. Open Joints
 

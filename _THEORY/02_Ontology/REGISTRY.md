@@ -37,7 +37,7 @@
 
 ### Doc 00: The Complete Holonic Architecture
 - **Path:** `00_Complete_Holonic_Architecture.md`
-- **Status:** canonical
+- **Status:** canonical (Rev 2026-06-18: §5 revised to symmetrical drive model)
 - **Core Thesis:** The single entry point to the ontological holonic architecture. Names every concept and component, links to the canonical document where each is fully specified. Gives the complete, self-contained articulation of the four-drive universal metrics — G_z (Agape/integrative coherence) and P_z (Eros/transcendental tension).
 - **Anchor:** _THEORY/01_Epistemology/0_Method_of_Holonic_Inquiry.md
 - **Read Order:** 0
@@ -59,7 +59,7 @@
 
 ### Doc 02: Tetra-Axes as Ontological Coordinate System
 - **Path:** `01_Architecture/02_Tetra_Axes_Coordinate_System.md`
-- **Status:** canonical
+- **Status:** canonical (Rev 2026-06-18: §5 revised to symmetrical drive model)
 - **Core Thesis:** The tetra-axes scalar system (UL01-19, UR01-19, LL01-19, LR01-19) is the foundational ontological coordinate system of HoloOS — a four-dimensional map of what exists, at every level of reality. Each scalar index is a unified ontological level that expresses simultaneously across four co-arising dimensions. Dual-use principle: every level is two maps (inter-holonic vertical relations + intra-holonic depth relations).
 - **Anchor:** 03_Tetra_Axes_Hierarchy.md (companion: principle vs reference-enumeration)
 - **Read Order:** 2
@@ -68,7 +68,7 @@
 
 ### Doc 03: The Tetra-Axes Holonic Hierarchy
 - **Path:** `01_Architecture/03_Tetra_Axes_Hierarchy.md`
-- **Status:** canonical
+- **Status:** canonical (Rev 2026-06-18: §5 revised to symmetrical drive model)
 - **Core Thesis:** The complete 19-level × 4-axis scale architecture — 4 axes × 19 levels = 130,321 scale codes. Each ray has the same number of elements on all 4 axes (Red=2, Orange=3, Yellow=5, Green=3, Blue=3, Indigo=2, Violet=1). This is the reference-enumeration doc; see 02 for the coordinate-system principle.
 - **Anchor:** 02_Tetra_Axes_Coordinate_System.md (companion)
 - **Read Order:** 3
@@ -77,7 +77,7 @@
 
 ### Doc 04: Universal Scalar Metric
 - **Path:** `01_Architecture/04_Scalar_Metric.md`
-- **Status:** canonical
+- **Status:** canonical (Rev 2026-06-18: §5 revised to symmetrical drive model)
 - **Core Thesis:** Defines the universal parametric scalar S(Ω, δ, λ) that determines the ontological position of any holon across all octaves, densities, and levels. Two regimes: Simple (Causal, Subtle — direct partition) and Complex (Gross — sub-octave structure with density/level resolution).
 - **Anchor:** (none specified)
 - **Read Order:** 4
@@ -86,7 +86,7 @@
 
 ### Doc 05: The Intelligent Infinity Distribution Hypothesis (v3)
 - **Path:** `01_Architecture/05_Intelligent_Infinity_Distribution.md`
-- **Status:** canonical-hypothesis
+- **Status:** canonical (Rev 2026-06-18: §5 revised to symmetrical drive model)-hypothesis
 - **Core Thesis:** Maps the 4 independent dimensions (Interior, Exterior, Individual, Collective) with their scaling curves across rays. Defines how Intelligent Infinity actualizes across the tetra-axes, with each dimension having its own role, scaling curve, and dynamics. Interior (Subtle+Causal) and Exterior (Gross) are the two faces; Individual and Collective are the other two axes.
 - **Anchor:** (none specified)
 - **Read Order:** 5
@@ -99,7 +99,7 @@
 
 ### Doc 06: The Metabolic Axis: The Current-Stage Perspective
 - **Path:** `02_Engine/06_Microcosmic_Metabolic_Architecture.md`
-- **Status:** canonical
+- **Status:** canonical (Rev 2026-06-18: §5 revised to symmetrical drive model)
 - **Core Thesis:** The current-stage perspective of the holonic metabolic axis — how any holon processes catalyst and experience at its present stage of development. Two symmetrical but inverted metabolic cycles (Matrix and Potentiator) operating in the unconscious, exchanging Catalyst and Experience through a shared contact-boundary. Cosmologically universal: holds for atoms, cells, organisms, civilizations, and galaxies alike. Companion to doc 07 (all-stage perspective).
 - **Anchor:** 07_Macrocosmic_Metabolic_Architecture.md
 - **Read Order:** 6
@@ -108,7 +108,7 @@
 
 ### Doc 07: The Trajectory Axis: The All-Stage Perspective
 - **Path:** `02_Engine/07_Macrocosmic_Metabolic_Architecture.md`
-- **Status:** canonical
+- **Status:** canonical (Rev 2026-06-18: §5 revised to symmetrical drive model)
 - **Core Thesis:** The all-stage perspective of the holonic trajectory axis — how any holon moves through its evolutionary arc across developmental stages and interactions with other holons. Key insight: Significator ≈ Matrix (same intra-holonic structure, different scales); Great Way ≈ Potentiator (same extra-holonic structure, different scales). Catalyst and Experience are universal bridges flowing in opposite directions through the shared contact-boundary (Transformation) on BOTH perspectives. Companion to doc 06.
 - **Anchor:** 06_Microcosmic_Metabolic_Architecture.md
 - **Read Order:** 7
@@ -117,7 +117,7 @@
 
 ### Doc 10: The Holonic Typology Derivator
 - **Path:** `02_Engine/10_Holonic_Typology_Derivator.md`
-- **Status:** canonical
+- **Status:** canonical (Rev 2026-06-18: §5 revised to symmetrical drive model)
 - **Core Thesis:** The generative function that emits the periodic-table-like attractor field of holon types at any scale, grounded entirely in the dual metabolism (06 + 07). Type ⊥ Stage: Type = what a holon IS (invariant bonding-disposition), Stage = where it IS GOING (dynamic metabolic fullness). Typology is derived from metabolism, never from atomic numerology. The atomic periodic table is a *witness* of this derivator — a printout, not the source.
 - **Anchor:** (none specified)
 - **Read Order:** 10
@@ -126,7 +126,7 @@
 
 ### Doc 11: Significator Valence and Type Derivation
 - **Path:** `02_Engine/11_Significator_Valence_and_Type_Derivation.md`
-- **Status:** canonical-hypothesis
+- **Status:** canonical (Rev 2026-06-18: §5 revised to symmetrical drive model)-hypothesis
 - **Core Thesis:** The mechanism layer beneath doc 10. Specifies *how* the Significator's valence arises from the metabolism and *how* its configurations enumerate the types of a holon at a given scale — the step that lets the derivator validate ontological types across scales without breaking down under complexity. Sections marked **hypothesis** are proposed-and-derivable, not yet validated.
 - **Anchor:** 10_Holonic_Typology_Derivator.md
 - **Read Order:** 11
@@ -143,7 +143,7 @@
 
 ### Doc 08: Universal Archetype Anatomy
 - **Path:** `03_Archetypal_Anatomy/08_Universal_Archetype_Anatomy.md`
-- **Status:** canonical-hypothesis
+- **Status:** canonical (Rev 2026-06-18: §5 revised to symmetrical drive model)-hypothesis
 - **Core Thesis:** Canonical-hypothesis formalizing universal archetype anatomy with systems-theoretic mathematical primitives and the 9-stage digestion process. An archetype is a universal systems-processing function within holonic metabolism. Every holon runs the same anatomical pattern: Lesser Cycle (M·P·C·E) + Greater Cycle (S·T·G·Ch) + Cycle Coupling. Reconciliation: 8 functional roles vs 22 named archetypes; 9-stage lesser cycle (08) vs 8-step greater protocol (19) — same architecture at different temporal scales. 08 is the engine; 19 is the odometer.
 - **Anchor:** 06_Microcosmic_Metabolic_Architecture + 07_Macrocosmic_Metabolic_Architecture (resolves preliminary drafts)
 - **Read Order:** 8
@@ -242,7 +242,7 @@
 
 ### Doc 14: The Gross Realm Octave
 - **Path:** `05_Octave_Structure/14_Gross_Realm_Octave.md`
-- **Status:** canonical-hypothesis
+- **Status:** canonical (Rev 2026-06-18: §5 revised to symmetrical drive model)-hypothesis
 - **Core Thesis:** The exterior-manifest dimension of every holon — the UR+LR quadrant expression of the holon's full cross-dimensional reality, from quantum fluctuation to cosmic completion. Architecture: 7 Densities × 7 Sub-Densities × 4 Quadrants = 196 level-positions. Each density characterized by ray color, attractor field, and Intelligent Infinity individual/collective ratios.
 - **Anchor:** 03_Tetra_Axes_Hierarchy
 - **Read Order:** 14
@@ -288,7 +288,7 @@
 
 ### Doc 18: Involution Sequence
 - **Path:** `06_Evolutionary_Dynamics/18_Involution_Sequence.md`
-- **Status:** canonical-hypothesis
+- **Status:** canonical (Rev 2026-06-18: §5 revised to symmetrical drive model)-hypothesis
 - **Core Thesis:** Maps the involution (descent) of the Logos through the ontological levels — the process by which the unmanifest becomes manifest. The mirror-image of evolution. Full-quadrant mapping at every stage, including the pre-physical UR/LR dimensions. Sequence: Unfathomable Absolute → Primordial Logos (Level 00) → Causal Realm (Pre-01) → Subtle Realm → Etheric/Quantum (Level 01) → Gross Realm.
 - **Anchor:** 01_Primordial_Architecture
 - **Read Order:** 18
@@ -297,7 +297,7 @@
 
 ### Doc 19: The Universal Evolutionary Protocol
 - **Path:** `06_Evolutionary_Dynamics/19_Universal_Evolutionary_Protocol.md`
-- **Status:** canonical-hypothesis
+- **Status:** canonical (Rev 2026-06-18: §5 revised to symmetrical drive model)-hypothesis
 - **Core Thesis:** The 19 scales are sub-octaves of each other. Each scale level is the result of the 8-step protocol applied to the previous scale level through integrative transcendence — not dissolution. The metabolic core — 4 Drives as contact-boundary operators, 4-quadrant shadow matrix as digestive inefficiencies, and G_z equilibrium — is aligned with canon. Two boundary axes: Eros/Agape governs the lesser (Matrix⇄Potentiator) boundary; Agency/Communion governs the greater (Significator⇄Great Way) boundary.
 - **Anchor:** 06_Microcosmic_Metabolic_Architecture + 07_Macrocosmic_Metabolic_Architecture
 - **Read Order:** 19
@@ -306,7 +306,7 @@
 
 ### Doc 20: The Attractor-Field Architecture
 - **Path:** `06_Evolutionary_Dynamics/20_Attractor_Field_Architecture.md`
-- **Status:** canonical-hypothesis
+- **Status:** canonical (Rev 2026-06-18: §5 revised to symmetrical drive model)-hypothesis
 - **Core Thesis:** Synthesizes 7 fragmented attractor references into a single coherent attractor-field model. Fills the gap in 09e (zero attractor mentions). Connects the metabolic architecture to the topographic positioning of holons across the attractor landscape. The attractor field is not a backdrop, not a pull, and not a metaphor — it is the topography of holonic developmental space. Three-level attractor hierarchy: homeostatic (A_M), evolutionary (A_E), omega (A_G).
 - **Anchor:** 06_Microcosmic_Metabolic_Architecture + 07_Macrocosmic_Metabolic_Architecture
 - **Read Order:** 20

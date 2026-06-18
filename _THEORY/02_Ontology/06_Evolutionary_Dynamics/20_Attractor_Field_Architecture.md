@@ -5,7 +5,7 @@ generated_at: 2026-06-17
 realm: ontological_architecture
 holon_id: meta-theory-core
 read_order: 20
-status_note: "Canonical-hypothesis unifying 7 fragmented attractor references into a single coherent attractor-field model. Fills the gap in 09e (zero attractor mentions). Connects the metabolic architecture to the topographic positioning of holons across the attractor landscape."
+status_note: "Canonical-hypothesis unifying 7 fragmented attractor references into a single coherent attractor-field model. Fills the gap in 09e (zero attractor mentions). Connects the metabolic architecture to the topographic positioning of holons across the attractor landscape. Revised 2026-06-18: §5.3 Agape definition realigned with Doc 06 (Agape measures loop efficiency η_M·η_P, not coupling dampening). §3.4 drive operations table revised to reflect the symmetrical model — all four drives operate at all boundaries, regulating currency flow."
 related_documents:
   - _THEORY/02_Ontology/02_Engine/06_Microcosmic_Metabolic_Architecture.md
   - _THEORY/02_Ontology/02_Engine/07_Macrocosmic_Metabolic_Architecture.md
@@ -306,9 +306,9 @@ ratio:
 | Drive | Operation on $\Psi$ | Effect on Topography |
 |-------|---------------------|----------------------|
 | **Eros** | Moves $\Psi$ up the gradient $\nabla A_P$ | Increases actualized content; increases $E(\Psi)$; reduces attractor horizon |
-| **Agape** | Consolidates $\Psi$ in current basin $A_M$ | Stabilizes actualized content; deepens $A_M$ without moving up gradient |
-| **Agency** | Contracts the accessible region of $A_P$ | Sharpens basin boundary; reduces coupling to external attractors |
-| **Communion** | Expands the accessible region of $A_P$ | Softens basin boundary; increases coupling to external attractors |
+| **Agape** | Measures loop efficiency $\eta_M \cdot \eta_P$; modulates currency flow at all boundaries | Integrative capacity of the metabolic loop; stabilizes the coupling tensor $\Gamma$ when high; low Agape indicates poor cross-boundary throughput |
+| **Agency** | Modulates currency flow at all boundaries; primary expression is boundary resistance | Regulates the rate and quality of currency flow; prevents flooding at the contact boundary |
+| **Communion** | Modulates currency flow at all boundaries; primary expression is field conductance | Regulates the rate and quality of currency flow; opens the contact boundary to shared attractor fields |
 
 A healthy holon uses all four drives in dynamic balance. Eros without Agape produces a
 shallow basin on a steep slope — fragile, prone to collapse. Agency without Communion
@@ -485,8 +485,10 @@ $$\frac{d\Gamma_{M \to P}}{dt} = f(Er, Agp, Ag, Cm)$$
 Where $f$ is the drive function:
 * Eros $(Er)$ increases $\Gamma_{M \to P}$ — strengthens how Matrix configurations
   influence the evolutionary gradient
-* Agape $(Agp)$ decreases $\Gamma_{M \to P}$ — dampens the influence of current state
-  on possibility space
+* Agape $(Agp)$ measures the integrative capacity of the metabolic loop: $A_g = \eta_M \cdot \eta_P$
+  (the combined loop efficiency from Doc 06 §6.2). High Agape indicates efficient cross-boundary
+  currency throughput; low Agape indicates poor integration between reservoirs. Agape does not
+  dampen coupling — it is the metric of how efficiently the cycle couples across boundaries.
 * Agency $(Ag)$ decreases $\Gamma_{P \to M}$ — shields the current basin from the
   evolutionary gradient
 * Communion $(Cm)$ increases $\Gamma_{P \to M}$ — opens the current basin to the

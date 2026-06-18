@@ -5,7 +5,7 @@ generated_at: 2026-06-05T16:40:00+05:30
 realm: ontological_architecture
 holon_id: meta-theory-core
 read_order: 8
-status_note: "Canonical-hypothesis formalizing universal archetype anatomy with systems-theoretic mathematical primitives and the 9-stage digestion process."
+status_note: "Canonical-hypothesis formalizing universal archetype anatomy with systems-theoretic mathematical primitives and the 9-stage digestion process. Rev 2026-06-18: (1) Aligned boundary operator descriptions in §5.1, §5.2, §6.1, §6.3 to the symmetrical drive model — all four drives (Agency, Communion, Eros, Agape) now operate on every archetype boundary, replacing the two-drive-only descriptions. (2) Fixed §10.1 G_z formula to canonical Doc 06 form using A_z/100 and C_z/100 instead of η_M and η_P. (3) Fixed §10.2 P_z formula to canonical Doc 06 form using ∇Ψ and cos(θ_alignment) instead of η_S, η_G, |π|. Rationale: Doc 08 previously described only the dominant pair of drives per archetype, contradicting the symmetrical model where all four drives regulate currency flow at every boundary. Formulas were inconsistent with the canonical derivations in Doc 06."
 related_documents:
   - _THEORY/02_Ontology/00_Complete_Holonic_Architecture.md
   - _THEORY/02_Ontology/06_Microcosmic_Metabolic_Architecture.md
@@ -232,7 +232,11 @@ The lesser cycle is the continuous metabolic engine of any holon or holonic comp
 * **Digestive Function:** Performs structural mapping, sorting, and integration of input:
   $$Digest(M, c_{in}) = M \oplus c_{in} \to e_t$$
 * **Egestion Domain:** $\Delta X$ (Experience $e_t$).
-* **Boundary Operators:** Regulated by Agency (to preserve configuration integrity) and Communion (to permit selective ingestion).
+* **Boundary Operators:** All four drives regulate Matrix currency flow:
+  * **Agency:** Preserves configuration integrity by contracting the ingestion window to shield the active state.
+  * **Communion:** Permits selective ingestion by expanding the boundary to admit structured Catalyst.
+  * **Eros:** Directs processed Experience upward toward the Potentiator, pulling the active configuration toward latent potential.
+  * **Agape:** Grounds and stabilizes the Matrix configuration, preventing disruption from un-integrated influx.
 * **Healthy State:** Selectively permeable. It maintains a stable core while transmuting perturbations into adaptive update:
   $$\eta_M > 0.7$$
 * **Failure Mode:** 
@@ -256,7 +260,11 @@ The lesser cycle is the continuous metabolic engine of any holon or holonic comp
 * **Digestive Function:** Maps integrated state-updates against latent evolutionary attractors:
   $$Potentiate(P, e_t) = P \oplus e_t \to c'_{t+1}$$
 * **Egestion Domain:** $\Delta E$ (Projected evolutionary Catalyst $c'_{t+1}$).
-* **Boundary Operators:** Regulated by Eros (to reach toward higher potentials) and Agape (to descend into embodied adaptation).
+* **Boundary Operators:** All four drives regulate Potentiator currency flow:
+  * **Eros:** Reaches toward higher-order evolutionary potentials, pulling Experience into latent possibility.
+  * **Agape:** Descends to ground potential in embodied adaptation, stabilizing the projected Catalyst.
+  * **Agency:** Contracts the boundary to prevent flooding of ungrounded possibility (Golden-Addiction guard).
+  * **Communion:** Expands the boundary to admit Experience for transformation into evolutionary Catalyst.
 * **Healthy State:** Accessible and responsive, returning precise, metabolizable challenges:
   $$\eta_P > 0.7$$
 * **Failure Mode:**
@@ -306,7 +314,11 @@ The greater cycle is the state-transition engine of the holon as a whole.
 * **Digestive Function:** Restructures the core system identity when environmental pressure and internal potential render the prior organization untenable:
   $$\text{Reorganize}(S_t, T_t) \to S_{new}$$
 * **Egestion Domain:** Polarity space $V_{\pi}$ (Choice $Ch_t$).
-* **Boundary Operators:** Governed by Agency (maintaining identity coherence during transition) and Communion (allowing the context to rewrite the self).
+* **Boundary Operators:** All four drives regulate Significator currency flow:
+  * **Agency:** Maintains identity coherence during transition, preventing dissolution of the self-pattern.
+  * **Communion:** Allows the context to rewrite the self, admitting environmental pressure into the identity core.
+  * **Eros:** Directs identity toward higher-order reorganization, pulling the Significator toward developmental transcendence.
+  * **Agape:** Grounds identity changes in developmental continuity, ensuring reorganization does not sever historical coherence.
 * **Healthy State:** Plastic stability. Coherent enough to withstand structural shock, yet plastic enough to reorganize:
   $$\eta_S > 0.7$$
 * **Failure Mode:**
@@ -340,7 +352,11 @@ The greater cycle is the state-transition engine of the holon as a whole.
 * **Digestive Function:** Aggregates and metabolizes aggregate Choices to update environmental constraints and generate next-stage evolutionary pressures:
   $$f_G(G_t, \sum Ch_i) \to T_{t+1}$$
 * **Egestion Domain:** $\Delta E_{trans}$ (Transformation pressure $T_{t+1}$).
-* **Boundary Operators:** Communion (integrates Choices) and Agency (preserves systemic lawfulness).
+* **Boundary Operators:** All four drives regulate Great Way currency flow:
+  * **Communion:** Integrates Choices from participating Significators into the collective field.
+  * **Agency:** Preserves systemic lawfulness, maintaining structural coherence against accumulated perturbation.
+  * **Eros:** Pushes the environment toward evolutionary tension and transition, generating Transformation pressure.
+  * **Agape:** Stabilizes the collective container against over-perturbation, preventing premature crystallization or dissolution.
 * **Healthy State:** Responsive and coherent container that reflects commitments back as precise developmental pressures:
   $$\eta_G > 0.7$$
 * **Failure Mode:**
@@ -439,15 +455,18 @@ The four contact-boundary distortions map directly to the boundary state-space o
 
 ### 10.1 Microcosmic Balance ($G_z$)
 $G_z$ measures lesser-cycle balance. It is maximized in the Goldilocks Zone, where ingestion and digestion are in equilibrium:
-$$G_z = 100 \times \left(\eta_M \cdot \eta_P \cdot B_H \cdot B_V\right)^{1/4}$$
-where:
-* $B_H = 1 - \lvert Ag - Cm\rvert$
-* $B_V = 1 - \lvert Er - Agp\rvert$
+$$G_z = 100 \cdot \left( \frac{A_z}{100} \cdot \frac{C_z}{100} \cdot B_H \cdot B_V \right)^{1/4}$$
+where $A_z$ (Autonomy Coefficient) and $C_z$ (Connection Coefficient) are the horizontal drive metrics from Doc 06 §5.1, derived from reservoir states and currency fluxes:
+* $A_z = 100 \cdot \exp(-|\ln(\Omega_A)|)$, where $\Omega_A = M \cdot \eta_M / (|C| + \epsilon)$
+* $C_z = 100 \cdot \exp(-|\ln(\sigma_C)|)$, where $\sigma_C = P \cdot \eta_P / (|E| + \epsilon)$
+* $B_H = \min(A_z, C_z) / \max(A_z, C_z)$ (horizontal drive balance)
+* $B_V = \min(E_r, A_g) / \max(E_r, A_g)$ (vertical drive balance)
 
 ### 10.2 Macrocosmic Polarization ($P_z$)
-$P_z$ measures greater-cycle polarization. It rewards committed direction and clean transition:
-$$P_z = 100 \times \left(\eta_S \cdot \eta_G \cdot \lvert\pi\rvert\right)^{1/3}$$
-Unlike $G_z$, $P_z$ collapses if the holon approaches neutrality ($\lvert\pi\rvert \to 0$).
+$P_z$ measures greater-cycle polarization — the structural potential gradient across the contact-boundary driving vertical ascension:
+$$\nabla \Psi = \frac{\|P - M\|}{P + M + \epsilon}$$
+$$P_z = 100 \cdot \nabla \Psi \cdot \cos(\theta_{alignment})$$
+where $\theta_{alignment}$ is the directional alignment with the core polarity commitment. Unlike $G_z$, $P_z$ collapses if the holon approaches structural neutrality ($\nabla \Psi \to 0$ or $\theta_{alignment} \to \pi/2$).
 
 ### 10.3 Stable Evolutionary Coefficient ($E_z$)
 The proposed evolutionary coefficient bridges the dual metabolism to progressive complexity differentiation:

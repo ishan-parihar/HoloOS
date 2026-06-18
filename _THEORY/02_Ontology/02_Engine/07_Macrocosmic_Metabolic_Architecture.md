@@ -15,6 +15,7 @@ related_documents:
   - _THEORY/02_Ontology/09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md
   - _THEORY/02_Ontology/10_Holonic_Typology_Derivator.md
 subtitle: "The All-Stage Perspective — Significator·Great Way·Transformation·The Choice, the Cross-Holonic Trajectory, and the Pz Metric"
+status_note: "Revised 2026-06-18: (1) §4 drive geometry updated from asymmetric to symmetrical model — all four drives operate at all boundaries; (2) §1.1-1.2 replaced lesser-cycle restatement with cross-reference to Doc 06 §1-4; (3) §5 replaced formula restatements with cross-reference to Doc 06 §6.1-6.2. Previous asymmetric drive assignment (Eros/Agape = lesser, Agency/Communion = greater) was a structural hypothesis that has been superseded by the symmetrical model."
 ---
 
 # The Trajectory Axis: The All-Stage Perspective
@@ -46,19 +47,16 @@ architecture** through two perspectives sharing the same structures.
 ### 1.1 The current-stage perspective is the undistorted metabolic axis
 
 The **current-stage perspective** (Matrix–Potentiator–Catalyst–Experience, with the
-contact-boundary and the $G_z$ metric) is the canonical articulation of metabolic
+contact-boundary, and the $G_z$/$P_z$ metrics) is the canonical articulation of metabolic
 processing at the holon's present stage. It is fully specified in the canonical
 [`06_Microcosmic_Metabolic_Architecture.md`](./06_Microcosmic_Metabolic_Architecture.md).
-Briefly:
+**See Doc 06 §1-4 for the full derivation** of the four structural elements (Matrix,
+Potentiator, Catalyst, Experience), the contact-boundary, and the lesser-cycle metabolic
+axis. The summary:
 
-- **Matrix ($M$)** — the submergent-unconscious; intra-holonic structure; holds the past;
-  processes Catalyst, stores Experience.
-- **Potentiator ($P$)** — the emergent-unconscious; extra-holonic structure; holds the
-  future; processes Experience, stores Catalyst.
-- **Catalyst ($C$)** — universal bridge: extra-holonic → intra-holonic.
-- **Experience ($E$)** — universal bridge: intra-holonic → extra-holonic.
+- **$M$ (Matrix)** → submergent-unconscious; **$P$ (Potentiator)** → emergent-unconscious;
+- **$C$ (Catalyst)** → extra→intra bridge; **$E$ (Experience)** → intra→extra bridge.
 - **Axiom:** *What Catalyst is to the Matrix, Experience is to the Potentiator.*
-- **Health:** $G_z = 100 \cdot (A_z/100 \cdot C_z/100 \cdot B_H \cdot B_V)^{1/4}$, maximized by **balance** (where $A_z$, $C_z$ are the observable drive metrics from doc 06 §5.1).
 
 ### 1.2 The all-stage perspective shares the same structures
 
@@ -238,21 +236,23 @@ prevent.
 ## 4. The Contact Boundaries and the Drive Geometry
 
 Each cycle has a contact boundary between its two reservoirs. There are therefore **two
-boundaries**, and the four Drives resolve into one orthogonal axis governing each:
+boundaries**. In the **symmetrical drive model**, all four Drives (Eros, Agape, Agency,
+Communion) operate at **both** boundaries — they regulate *currency flow* across each
+membrane, not which currencies flow where:
 
-| Boundary | Between | Salient drive axis | Reading |
-|---|---|---|---|
-| **Lesser** | Matrix ⇄ Potentiator (current-state ⇄ latent-state) | **Eros ↔ Agape** (vertical) | Reach toward possibility / stabilize into embodiment |
-| **Greater** | Significator ⇄ Great Way (identity-pattern ⇄ operating-environment) | **Agency ↔ Communion** (horizontal) | Maintain boundary distinction / participate in wider context |
+| Boundary | Between | Drives regulating flow |
+|---|---|---|
+| **Lesser** | Matrix ⇄ Potentiator (current-state ⇄ latent-state) | **All four**: Eros and Agape (vertical axis — gradient and integration), Agency and Communion (horizontal axis — boundary preservation and field coupling) |
+| **Greater** | Significator ⇄ Great Way (identity-pattern ⇄ operating-environment) | **All four**: Eros and Agape (vertical axis — gradient and integration), Agency and Communion (horizontal axis — boundary preservation and field coupling) |
 
-> **Status — structural hypothesis (strong).** This split explains *why there are exactly
-> four Drives forming two orthogonal axes*: the drive geometry is **the two contact
-> boundaries**. The vertical axis (Eros/Agape) primarily regulates the current-state
-> organizer ⇄ latent-state generator flow; the horizontal axis (Agency/Communion)
-> primarily regulates the identity-pattern ⇄ operating-environment flow. Both axes operate
-> at both boundaries to a degree; the claim is one of salience, not exclusivity. Flagged
-> for empirical refinement against the drive treatment in
-> `19_Universal_Evolutionary_Protocol.md`.
+> **Revised — symmetrical model (2026-06-18).** The previous asymmetric assignment
+> (Eros/Agape governing the lesser boundary; Agency/Communion governing the greater
+> boundary) was a structural hypothesis that has been superseded. In the symmetrical
+> model, all four Drives operate at both contact boundaries. The drives regulate
+> *how currency flows across each membrane* — not *which currencies are assigned to
+> which boundary*. The two orthogonal axes (vertical: Eros/Agape; horizontal:
+> Agency/Communion) are present at every contact boundary. See Doc 06 §5 for the
+> canonical treatment of the four drives at the contact boundary.
 
 ---
 
@@ -263,99 +263,22 @@ capacity (Agape / $G_z$) **AND** transcendental capacity (Eros / $P_z$). These a
 separated across different cycles; they are universal metrics of the single metabolic
 architecture at every scale.
 
-**$G_z$ (Agape)** measures the cycle's **integrative efficiency** — how well the holon
-maintains coherence while metabolizing novelty. It rewards **balance**.
+**See Doc 06 §6.1-6.2 for the canonical formulas** ($G_z$ and $P_z$ definitions,
+derivations, and operational interpretation tables). The summary:
 
-**$P_z$ (Eros)** measures the cycle's **transcendental tension** — how strongly the holon
-is polarized toward evolutionary restructuring. It rewards **commitment**.
+- **$G_z$ (Agape)** — integrative efficiency; rewards **balance** (proximity to
+  equilibrium across all four drives).
+- **$P_z$ (Eros)** — transcendental tension; rewards **commitment** (distance from
+  neutrality, directional alignment).
+- **$G_z \cdot P_z$ = Total Metabolic Health.** Both metrics are required; neither
+  alone is sufficient.
 
-$$G_z \cdot P_z = \text{Total Metabolic Health}$$
+### 5.1 The Critical Distinction
 
-The decisive contrast: $G_z$'s balance factors reward **proximity to equilibrium**, while
-$P_z$ rewards **distance from neutrality**. A holon can be metabolically efficient yet
-depolarized (the sinkhole of indifference). Both metrics are required.
-
-### 5.1 Eros ($P_z$ — Polarization Power)
-
-**Structural Responsibility:** The potential gradient across the contact-boundary membrane
-($T$). Eros is the evolutionary pressure gradient between the submergent-unconscious
-(past/structure $M$) and the emergent-unconscious (future/potential $P$).
-
-**Structural Potential Gradient ($\nabla \Psi$):**
-
-$$\nabla \Psi = \frac{|P - M|}{P + M + \epsilon}$$
-
-**Diagnostic Health Metric ($P_z$ — Polarization Power):**
-
-$$P_z = 100 \cdot \nabla \Psi \cdot \cos(\theta_{alignment})$$
-
-*Where $\theta_{alignment}$ is the alignment angle of the holon's behavioral output with
-its core polar archetype (STO vs. STS).*
-
-| State | Condition | Interpretation |
-|---|---|---|
-| **Optimal** | $P_z \to 100$ | High evolutionary tension; prepared for structural restructuring |
-| **Sinkhole** | $P_z \to 0$ | Depolarized stagnation; no tension between what-is and what-could-be |
-
-### 5.2 Agape ($G_z$ — Goldilocks Coherence)
-
-**Structural Responsibility:** The overall metabolic efficiency ($\eta_{loop}$) of the
-closed cycle maintaining scale-coherence.
-
-$$G_z = 100 \cdot \left( \frac{A_z}{100} \cdot \frac{C_z}{100} \cdot B_H \cdot B_V \right)^{1/4}$$
-
-*Where $A_z$, $C_z$ are the observable drive metrics from doc 06 §5.1;
-$B_H = \frac{\min(A_z, C_z)}{\max(A_z, C_z)}$ (horizontal drive balance);
-$B_V = \frac{\min(E_r, A_g)}{\max(E_r, A_g)}$ (vertical drive balance);
-$E_r = \nabla\Psi$ (Eros intensity, the structural gradient from §5.1);
-$A_g = \eta_M \cdot \eta_P$ (Agape intensity, the combined loop efficiency).*
-
-### 5.3 The Critical Distinction
-
-A holon can be metabolically efficient ($\eta_S, \eta_G \to 1$) yet have $P_z \to 0$ if
-it refuses to polarize ($|\pi| \to 0$) — that is the **sinkhole of indifference**: efficient,
-balanced, and going nowhere.
-
-Conversely, a holon can have high $P_z$ (strong polarization) yet low $G_z$ (poor
-integration) — that is **premature ascension**: high tension without structural
-stability, leading to fragmentation.
-
-**Both metrics are required.** $G_z$ alone guarantees efficient throughput but not
-directional commitment. $P_z$ alone guarantees evolutionary tension but not structural
-stability.
-
-### 5.4 The Vertical Balance Term
-
-The vertical drive balance $B_V$ (used in $G_z$) is derived from the Eros and Agape
-intensities:
-
-$$B_V = \frac{\min(E_r, A_g)}{\max(E_r, A_g)}$$
-
-*Where $E_r = \nabla\Psi$ (Eros intensity, the structural gradient) and
-$A_g = \eta_M \cdot \eta_P$ (Agape intensity, the combined loop efficiency).*
-
-### 5.5 The Derivation Chain: From State Variables to $P_z$
-
-**Step 1: Compute the structural gradient from reservoir states.**
-
-$$\nabla \Psi = \frac{|P - M|}{P + M + \epsilon}$$
-
-**Step 2: Compute alignment from behavioral output.**
-
-$$\cos(\theta_{alignment}) = \frac{\vec{B} \cdot \vec{A}_{polar}}{|\vec{B}| \cdot |\vec{A}_{polar}|}$$
-
-*Where $\vec{B}$ is the holon's behavioral output vector and $\vec{A}_{polar}$ is its
-core polar archetype vector (STO or STS direction). $\theta_{alignment}$ is an external
-input to the metric — either user-specified or supplied by a separate polarity-detection
-subsystem. It is NOT derived from the reservoir/currency state variables ($M$, $P$, $C$, $E$).*
-
-**Step 3: Compute $P_z$.**
-
-$$P_z = 100 \cdot \nabla \Psi \cdot \cos(\theta_{alignment})$$
-
-> **Status — proposed metric.** The structure follows directly from the validated mirror;
-> the exact functional form is a first formalization, offered in the same spirit as $G_z$
-> and subject to refinement.
+A holon can be metabolically efficient yet depolarized (the sinkhole of indifference):
+high $G_z$, $P_z \to 0$. Conversely, a holon can have high $P_z$ yet low $G_z$
+(premature ascension): high tension without structural stability, leading to
+fragmentation.
 
 ---
 
@@ -427,7 +350,7 @@ one printout of the derivator — see [`10_Holonic_Typology_Derivator.md`](./10_
 3. **Mirrored axiom:** *What Transformation is to the Significator, Choice is to the Great Way.*
 4. **Two macro-loops:** the Significator digests Transformation → Choice; the Great Way digests Choice → Transformation.
 5. **Macro-shadows:** the 2×2 of currency-in-reservoir excess/deficit; the **sinkhole of indifference = Great-Way Choice-starvation**.
-6. **Drive geometry:** Eros/Agape governs the lesser (M–P) boundary; Agency/Communion governs the greater (S–G) boundary — the four Drives *are* the two contact boundaries.
+6. **Drive geometry (symmetrical model):** All four Drives (Eros, Agape, Agency, Communion) operate at **both** contact boundaries (lesser M–P and greater S–G). The drives regulate *currency flow* across each membrane, not which currencies are assigned to which boundary. The two orthogonal axes (vertical: Eros/Agape; horizontal: Agency/Communion) are present at every boundary. *(Previously, Eros/Agape was assigned to the lesser boundary and Agency/Communion to the greater; this asymmetric hypothesis has been superseded.)*
 7. **Macro-health = polarization, not balance** ($P_z$): efficient transformation-digestion × commitment magnitude.
 8. **[Evolutionary coefficient](../04_Specializations/09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md) is proposed separately** ($E_z$): $G_z$ plus $P_z$ plus novelty, domain differentiation, and rewrite capacity (doc 09d).
 9. **Coupling:** Experience accumulates upward into the Significator; Transformation rewrites the lesser cycles downward; the Significator is the bridge; Transformation fires where operating-environment pressure meets latent-state pull.

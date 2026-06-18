@@ -2,6 +2,7 @@
 synthesis_status: canonical
 generated_by: microcosmic-metabolic-architecture
 generated_at: 2026-06-01T00:00:00Z
+status_note: "§5 revised (2026-06-18) to align with the symmetrical drive model per Doc 21. The previous asymmetric drive-boundary assignment (Eros/Agape → lesser boundary; Agency/Communion → greater boundary) has been replaced: ALL FOUR drives operate at ALL boundaries, regulating currency flow rather than assigning currencies to specific boundaries. Mathematical formulations in §5.1 and §6 are unchanged (canonical anchor)."
 realm: ontological_architecture
 holon_id: meta-theory-core
 formerly: goldilocks_zone_architecture.md
@@ -233,10 +234,27 @@ Potentiator interact. The **four Drives** are not structural divisions — they 
 - **Agape** — the descending vector; the Potentiator's blueprints flow back to saturate and stabilize within the Matrix. Failure: stagnation / regression.
 
 **Two orthogonal axes.** Agency↔Communion is the **horizontal** axis; Eros↔Agape is the
-**vertical** axis. Within the dual metabolism, Eros/Agape is the **salient regulator of
-this lesser (Matrix⇄Potentiator) boundary**; the horizontal Agency/Communion axis is the
-salient regulator of the *greater* (Significator⇄Great Way) boundary — i.e. the four Drives
-are the two contact boundaries of the two cycles (see macrocosmic companion §4).
+**vertical** axis. Within the dual metabolism, **all four drives operate at every
+boundary** — the lesser (Matrix⇄Potentiator) boundary AND the greater
+(Significator⇄Great Way) boundary. The drives do not assign currencies to specific
+boundaries; rather, they **regulate the flow of currencies** (Catalyst, Experience,
+Temporal, Change) across all boundaries simultaneously. The Layer 1/2/3 model
+clarifies the division of labor:
+
+> **Layer 1 — Reservoirs:** Matrix, Potentiator, Significator, Great Way (the four
+> holonic domains that hold state).
+> **Layer 2 — Currencies:** Catalyst, Experience, Temporal, Change (the four flows that
+> cross boundaries between reservoirs).
+> **Layer 3 — Drives:** Agency, Communion, Eros, Agape (the four dynamic operators that
+> regulate currency flow at every boundary).
+
+> **Revision note.** The previous version of this section proposed an asymmetric
+> assignment: Eros/Agape as the salient regulator of the lesser boundary and
+> Agency/Communion as the salient regulator of the greater boundary. This has been
+> revised to the symmetrical model (per Doc 21 research): all four drives are present
+> at all boundaries, and their role is to modulate the rate, quality, and direction of
+> currency flow — not to determine which currencies flow where. The mathematical
+> formulations in §5.1 and §6 are unchanged; they remain the canonical anchor.
 
 ### 5.1 Mathematical Formalization of the Horizontal Drives
 
@@ -515,7 +533,7 @@ drive–shadow coupling dependencies:
 2. **Core axiom:** *What Catalyst is to the Matrix, Experience is to the Potentiator.*
 3. **Open engine, not closed loop:** Loop A generates Experience; Loop B generates Catalyst; accumulated Experience pressurizes the greater-cycle ascent.
 4. **Shadows = digestive inefficiencies:** dark/golden × addiction/allergy; boundary distortions are their surface expression.
-5. **Drives = boundary operators:** Eros/Agape (vertical) is the salient regulator of this lesser boundary; Agency/Communion (horizontal) regulates the greater boundary.
+5. **Drives = flow regulators (Layer 3):** All four drives (Agency, Communion, Eros, Agape) operate at every boundary, regulating currency flow — not assigning currencies to boundaries. The Layer 1/2/3 model: Reservoirs (M, P, S, G) → Currencies (C, E, T, Ch) → Drives (the dynamic operators).
 6. **$G_z = 100 \cdot (A_z/100 \cdot C_z/100 \cdot B_H \cdot B_V)^{1/4}$** — health by **dynamic throughput balance** (contrast $P_z$, health by polarization; see doc 09d for the proposed $E_z$ evolutionary coefficient).
 7. **Fractal:** every archetype contains a full lesser cycle; its balance is that interior cycle's $G_z$.
 8. **Per-component + coupling:** $k\in\{2,3\}$ parallel lesser cycles form the engine; the Significator is the bridge to the ascent.
