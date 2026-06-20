@@ -210,11 +210,29 @@ the detailed step-by-step procedure for each phase.
 
 ---
 
+## Managing the Infrastructure
+
+HoloOS is organic. When the user identifies a deviation or distortion in _CREATION,
+agents update _THEORY and _INSTRUMENTS to keep the system coherent.
+
+**The feedback loop:**
+```
+_CREATION (observation field) → user identifies deviation
+    → _THEORY (update lens/formulas)
+    → _INSTRUMENTS (add/update CLI capabilities)
+    → _CREATION (enriched observation field)
+```
+
+**When to update _THEORY:** Formula inadequate, assumption wrong, new orthogonal topic
+**When to update _INSTRUMENTS:** CLI can't compute X, new analysis needed
+**When to update _CREATION:** Archetype states wrong, scaffold needs change
+**Standing rule:** Never leave distortions unaddressed — diagnose, fix, verify, commit.
+
 ## For AI Agents
 
 If you are an AI agent reading this repo:
 
-1. **Load the holos-cli skill** for CLI reference
+1. **Load the holos-cli skill** for CLI reference and infrastructure management
 2. **Load the holonic-theory-steward skill** before writing any _THEORY documents
 3. **Read AGENTS.md** (this file) for the complete operating manual
 4. **Read Doc 06** (trusted anchor) before making any ontological claims
@@ -222,6 +240,8 @@ If you are an AI agent reading this repo:
 6. **Use `holos lens`** to analyze holons — don't compute metrics manually
 7. **Never create files by hand** — use the CLI for all scaffold/ingest operations
 8. **Mark all new documents** as `synthesis_status: ai-draft`
+9. **Close the feedback loop** — when the user identifies a deviation, diagnose which
+   system needs updating, fix it, verify, and commit
 
 ---
 
