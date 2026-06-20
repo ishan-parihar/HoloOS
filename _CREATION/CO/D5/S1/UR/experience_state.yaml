@@ -1,19 +1,72 @@
-role: E
+role: experience
+label: Experience
 polarity: negative
 dimension: Exterior
-state: reflective
+ontology:
+  layer: 2
+  currency_type: experience
+  cycle_membership: lesser
+state:
+  state_label: latent
+  generation_rate: 0.28
+  integration_coherence: 0.52
+  accumulation:
+    total_generated: 0
+    pending_integration: 0
+    rejected_count: 0
+  deviation_events: []
 drives:
-  eros: 0.55
-  agape: 0.55
-  agency: 0.55
-  communion: 0.55
+  agency:
+    value: 0.5
+    function: Preserves Experience boundary integrity
+    metric: derived
+  communion:
+    value: 0.58
+    function: Opens Experience boundary for exchange
+    metric: derived
+  eros:
+    value: 0.51
+    function: Directs Experience output toward higher potential
+    metric: derived
+  agape:
+    value: 0.62
+    function: Grounds Experience input into stable organization
+    metric: derived
 shadows:
-  submergent_fractures: []
-  emergent_horizon: []
+  dark_addiction:
+    type: dark
+    intensity: 0.0
+    manifestation: Overflow — unintegrated output accumulation
+  dark_allergy:
+    type: dark
+    intensity: 0.0
+    manifestation: Drought — no experiential output generated
+  golden_addiction:
+    type: golden
+    intensity: 0.0
+    manifestation: Over-identification with experiential states
+  golden_allergy:
+    type: golden
+    intensity: 0.0
+    manifestation: Rejection of felt experience
+  boundary_distortion:
+    mode: none
+    severity: 0.0
 currencies:
-  inflow: []
-  outflow: []
+  ingested:
+  - name: E
+    source: matrix
+    rate: 0.5
+    quality: absent
+  generated:
+  - name: E
+    target: potentiator
+    rate: 0.5
+    quality: absent
 boundaries:
-  horizontal: 1.0
-  vertical: 1.0
-  permeability: undetermined
+  permeability: 0.5
+  distortion_mode: none
+  contact_boundary_state: undetermined
+  paired_archetype: catalyst
+  boundary_type: lesser
+  flow_direction: C→M, M→E

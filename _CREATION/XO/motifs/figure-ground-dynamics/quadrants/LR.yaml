@@ -1,16 +1,41 @@
 quadrant: LR
-label: Exterior-Collective
-dimension: Exterior
+name: Exterior-Collective
+dimension: Systems / Institutions / Shared Structures
 octave: XO
 holon_name: Figure Ground Dynamics
 state: undetermined
+manifestation:
+  description: How Figure Ground Dynamics expresses in Exterior-Collective
+  primary_archetypes:
+  - great_way
+  - transformation
+  - choice
+  ontological_level: 0
+  expression_quality: undetermined
+active_states:
+  great_way:
+    state_summary: XO structural — Great Way
+    container_quality: 0.5
+  transformation:
+    state_summary: XO structural — Transformation
+    crucible_intensity: 0.5
+  choice:
+    state_summary: XO structural — Choice
+    magnitude: 0.5
+dynamics:
+  systemic_quality:
+    institutional_integration: 0.45
+    systemic_influence: 0.35
+    collective_output: 0.4
+  shadow_expression:
+    dark: undetermined
+    golden: undetermined
+metrics:
+  systemic_health: 0.45
+  collective_influence: 0.35
+  institutional_alignment: 0.42
 analysis:
   primary_question: What does Figure Ground Dynamics look like from the Exterior-Collective perspective?
   aspect_inventory: []
   diagnosis: stub
   synthesis: stub
-drive_vector:
-  eros: 0.5
-  agape: 0.5
-  agency: 0.5
-  communion: 0.5

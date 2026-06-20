@@ -1,18 +1,43 @@
 quadrant: LR
-label: Exterior-Collective
-dimension: Exterior
+name: Exterior-Collective
+dimension: Systems / Institutions / Shared Structures
 octave: CO
 density: D3
 sub_density: 7
 holon_name: Qualitative Emergence / SD7 Bridge / UR
 state: undetermined
+manifestation:
+  description: How this holon's systems expresses
+  primary_archetypes:
+  - great_way
+  - transformation
+  - choice
+  ontological_level: 7
+  expression_quality: undetermined
+active_states:
+  great_way:
+    state_summary: Initial great way state at density 3
+    container_quality: 0.44
+  transformation:
+    state_summary: Initial transformation state at density 3
+    crucible_intensity: 0.14
+  choice:
+    state_summary: Initial choice state at density 3
+    magnitude: 0.0
+dynamics:
+  systemic_quality:
+    institutional_integration: 0.4
+    systemic_influence: 0.31
+    collective_output: 0.35
+  shadow_expression:
+    dark: undetermined
+    golden: undetermined
+metrics:
+  systemic_health: 0.4
+  collective_influence: 0.31
+  institutional_alignment: 0.37
 analysis:
   primary_question: What does Qualitative Emergence / SD7 Bridge / UR look like from the Exterior-Collective perspective?
   aspect_inventory: []
   diagnosis: stub
   synthesis: stub
-drive_vector:
-  eros: 0.35
-  agape: 0.35
-  agency: 0.35
-  communion: 0.35

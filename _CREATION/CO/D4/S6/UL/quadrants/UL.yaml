@@ -1,18 +1,43 @@
 quadrant: UL
-label: Interior-Individual
-dimension: Interior
+name: Interior-Individual
+dimension: Consciousness / Subtle Energy
 octave: CO
 density: D4
 sub_density: 6
 holon_name: Relational Coherence / SD6 Synthesis / UL
 state: undetermined
+manifestation:
+  description: How this holon's consciousness expresses
+  primary_archetypes:
+  - matrix
+  - potentiator
+  - significator
+  ontological_level: 6
+  expression_quality: undetermined
+active_states:
+  matrix:
+    state_summary: Initial matrix state at density 4
+    efficiency: 0.53
+  potentiator:
+    state_summary: Initial potentiator state at density 4
+    openness: 0.53
+  significator:
+    state_summary: Initial significator state at density 4
+    resonance: 0.53
+dynamics:
+  consciousness_quality:
+    depth: 0.48
+    clarity: 0.46
+    coherence: 0.43
+  shadow_expression:
+    dark: undetermined
+    golden: undetermined
+metrics:
+  experience_quality: 0.48
+  integration_depth: 0.41
+  self_model_accuracy: 0.43
 analysis:
   primary_question: What does Relational Coherence / SD6 Synthesis / UL look like from the Interior-Individual perspective?
   aspect_inventory: []
   diagnosis: stub
   synthesis: stub
-drive_vector:
-  eros: 0.45
-  agape: 0.45
-  agency: 0.45
-  communion: 0.45

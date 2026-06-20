@@ -1,18 +1,43 @@
 quadrant: UR
-label: Exterior-Individual
-dimension: Exterior
+name: Exterior-Individual
+dimension: Body / Infrastructure / Behavior
 octave: SO
 density: D4
 sub_density: 6
 holon_name: Relational Coherence / SD6 Synthesis / UR
 state: undetermined
+manifestation:
+  description: How this holon's body expresses
+  primary_archetypes:
+  - matrix
+  - catalyst
+  - great_way
+  ontological_level: 6
+  expression_quality: undetermined
+active_states:
+  matrix:
+    state_summary: Initial matrix state at density 4
+    efficiency: 0.53
+  catalyst:
+    state_summary: Initial catalyst state at density 4
+    rate: 0.32
+  great_way:
+    state_summary: Initial great way state at density 4
+    container_quality: 0.48
+dynamics:
+  body_quality:
+    structural_integrity: 0.48
+    functional_capacity: 0.46
+    adaptability: 0.41
+  shadow_expression:
+    dark: undetermined
+    golden: undetermined
+metrics:
+  behavioral_coherence: 0.43
+  structural_health: 0.48
+  resource_throughput: 0.41
 analysis:
   primary_question: What does Relational Coherence / SD6 Synthesis / UR look like from the Exterior-Individual perspective?
   aspect_inventory: []
   diagnosis: stub
   synthesis: stub
-drive_vector:
-  eros: 0.45
-  agape: 0.45
-  agency: 0.45
-  communion: 0.45

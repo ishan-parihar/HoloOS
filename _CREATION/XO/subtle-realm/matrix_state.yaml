@@ -1,19 +1,64 @@
-role: M
+role: matrix
+label: Matrix
 polarity: positive
 dimension: Interior
+ontology:
+  layer: 1
+  reservoir_type: current
+  cycle_membership: lesser
 state: undetermined
 drives:
-  eros: 0.5
-  agape: 0.5
-  agency: 0.5
-  communion: 0.5
+  agency:
+    value: 0.45
+    function: Preserves Matrix boundary integrity
+    metric: derived
+  communion:
+    value: 0.53
+    function: Opens Matrix boundary for exchange
+    metric: derived
+  eros:
+    value: 0.52
+    function: Directs Matrix output toward higher potential
+    metric: derived
+  agape:
+    value: 0.49
+    function: Grounds Matrix input into stable organization
+    metric: derived
 shadows:
-  submergent_fractures: []
-  emergent_horizon: []
+  dark_addiction:
+    type: dark
+    intensity: 0.0
+    manifestation: Excess Catalyst ingestion — hoarding patterns
+  dark_allergy:
+    type: dark
+    intensity: 0.0
+    manifestation: Blocked Catalyst — rigid filtering, refusal of input
+  golden_addiction:
+    type: golden
+    intensity: 0.0
+    manifestation: Over-identification with organized pattern
+  golden_allergy:
+    type: golden
+    intensity: 0.0
+    manifestation: Refusal to consolidate — perpetual dissolution
+  boundary_distortion:
+    mode: none
+    severity: 0.0
 currencies:
-  inflow: []
-  outflow: []
+  ingested:
+  - name: C
+    source: catalyst
+    rate: 0.5
+    quality: absent
+  generated:
+  - name: E
+    target: experience
+    rate: 0.5
+    quality: absent
 boundaries:
-  horizontal: 1.0
-  vertical: 1.0
-  permeability: undetermined
+  permeability: 0.5
+  distortion_mode: none
+  contact_boundary_state: undetermined
+  paired_archetype: potentiator
+  boundary_type: lesser
+  flow_direction: C→M, M→E

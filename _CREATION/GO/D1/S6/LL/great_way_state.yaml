@@ -1,19 +1,79 @@
-role: G
+role: great_way
+label: Great Way
 polarity: positive
 dimension: Exterior
-state: undetermined
+ontology:
+  layer: 1
+  reservoir_type: environment
+  cycle_membership: greater
+state:
+  state_label: undetermined
+  container_quality: 0.38
+  environmental_cohesion: 0.37
+  pestle_alignment:
+    political: neutral
+    economic: neutral
+    social: neutral
+    technological: neutral
+    legal: neutral
+    environmental: neutral
+  choices_ingested:
+    count: 0
+    average_magnitude: 0.0
+    dominant_polarity: mixed
+  co_creation_partners: []
 drives:
-  eros: 0.2
-  agape: 0.2
-  agency: 0.2
-  communion: 0.2
+  agency:
+    value: 0.16
+    function: Preserves Great Way boundary integrity
+    metric: derived
+  communion:
+    value: 0.26
+    function: Opens Great Way boundary for exchange
+    metric: derived
+  eros:
+    value: 0.15
+    function: Directs Great Way output toward higher potential
+    metric: derived
+  agape:
+    value: 0.23
+    function: Grounds Great Way input into stable organization
+    metric: derived
 shadows:
-  submergent_fractures: []
-  emergent_horizon: []
+  dark_addiction:
+    type: choice
+    intensity: 0.0
+    manifestation: Premature Order — premature crystallization
+  dark_allergy:
+    type: choice
+    intensity: 0.0
+    manifestation: Sinkhole of Indifference — depolarization
+  golden_addiction:
+    type: choice
+    intensity: 0.0
+    manifestation: Over-attachment to environmental container
+  golden_allergy:
+    type: choice
+    intensity: 0.0
+    manifestation: Rejection of environmental support
+  boundary_distortion:
+    mode: none
+    severity: 0.0
 currencies:
-  inflow: []
-  outflow: []
+  ingested:
+  - name: Ch
+    source: choice
+    rate: 0.5
+    quality: absent
+  generated:
+  - name: T
+    target: transformation
+    rate: 0.5
+    quality: absent
 boundaries:
-  horizontal: 1.0
-  vertical: 1.0
-  permeability: undetermined
+  permeability: 0.5
+  distortion_mode: none
+  contact_boundary_state: undetermined
+  paired_archetype: significator
+  boundary_type: greater
+  flow_direction: T→S, S→Ch

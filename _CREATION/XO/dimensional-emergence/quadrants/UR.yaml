@@ -1,16 +1,41 @@
 quadrant: UR
-label: Exterior-Individual
-dimension: Exterior
+name: Exterior-Individual
+dimension: Body / Infrastructure / Behavior
 octave: XO
 holon_name: Dimensional Emergence
 state: undetermined
+manifestation:
+  description: How Dimensional Emergence expresses in Exterior-Individual
+  primary_archetypes:
+  - matrix
+  - catalyst
+  - great_way
+  ontological_level: 0
+  expression_quality: undetermined
+active_states:
+  matrix:
+    state_summary: XO structural — Matrix
+    efficiency: 0.5
+  catalyst:
+    state_summary: XO structural — Catalyst
+    rate: 0.5
+  great_way:
+    state_summary: XO structural — Great Way
+    container_quality: 0.5
+dynamics:
+  body_quality:
+    structural_integrity: 0.5
+    functional_capacity: 0.47
+    adaptability: 0.42
+  shadow_expression:
+    dark: undetermined
+    golden: undetermined
+metrics:
+  behavioral_coherence: 0.45
+  structural_health: 0.5
+  resource_throughput: 0.42
 analysis:
   primary_question: What does Dimensional Emergence look like from the Exterior-Individual perspective?
   aspect_inventory: []
   diagnosis: stub
   synthesis: stub
-drive_vector:
-  eros: 0.5
-  agape: 0.5
-  agency: 0.5
-  communion: 0.5

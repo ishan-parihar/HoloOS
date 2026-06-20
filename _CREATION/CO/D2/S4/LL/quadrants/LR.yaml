@@ -1,18 +1,43 @@
 quadrant: LR
-label: Exterior-Collective
-dimension: Exterior
+name: Exterior-Collective
+dimension: Systems / Institutions / Shared Structures
 octave: CO
 density: D2
 sub_density: 4
 holon_name: Proto-Quality / SD4 Harmonization / LL
 state: undetermined
+manifestation:
+  description: How this holon's systems expresses
+  primary_archetypes:
+  - great_way
+  - transformation
+  - choice
+  ontological_level: 4
+  expression_quality: undetermined
+active_states:
+  great_way:
+    state_summary: Initial great way state at density 2
+    container_quality: 0.4
+  transformation:
+    state_summary: Initial transformation state at density 2
+    crucible_intensity: 0.1
+  choice:
+    state_summary: Initial choice state at density 2
+    magnitude: 0.0
+dynamics:
+  systemic_quality:
+    institutional_integration: 0.36
+    systemic_influence: 0.28
+    collective_output: 0.32
+  shadow_expression:
+    dark: undetermined
+    golden: undetermined
+metrics:
+  systemic_health: 0.36
+  collective_influence: 0.28
+  institutional_alignment: 0.34
 analysis:
   primary_question: What does Proto-Quality / SD4 Harmonization / LL look like from the Exterior-Collective perspective?
   aspect_inventory: []
   diagnosis: stub
   synthesis: stub
-drive_vector:
-  eros: 0.25
-  agape: 0.25
-  agency: 0.25
-  communion: 0.25

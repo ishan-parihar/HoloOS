@@ -508,6 +508,7 @@ def _archetype_specific_state(arch_name: str, base_drive: float,
     if arch_name == "matrix":
         d = DENSITIES[sub_density_num] if sub_density_num in DENSITIES else DENSITIES[1]
         return {
+            "state_label": d["matrix_default"],
             "consolidation_efficiency": round(0.3 + drive * 0.5, 2),
             "active_configuration": {
                 "description": "Initial configuration",
@@ -524,7 +525,9 @@ def _archetype_specific_state(arch_name: str, base_drive: float,
             },
         }
     elif arch_name == "potentiator":
+        d = DENSITIES[sub_density_num] if sub_density_num in DENSITIES else DENSITIES[1]
         return {
+            "state_label": d["potentiator_default"],
             "conductance_efficiency": round(0.3 + drive * 0.5, 2),
             "possibility_space": {
                 "description": "Latent evolutionary attractors",
@@ -539,6 +542,7 @@ def _archetype_specific_state(arch_name: str, base_drive: float,
         }
     elif arch_name == "catalyst":
         return {
+            "state_label": "undetermined",
             "ingestion_rate": round(drive * 0.7, 2),
             "structuredness": round(0.3 + drive * 0.4, 2),
             "environmental_pressure": {
@@ -549,7 +553,9 @@ def _archetype_specific_state(arch_name: str, base_drive: float,
             "unfinished_business_count": 0,
         }
     elif arch_name == "experience":
+        d = DENSITIES[sub_density_num] if sub_density_num in DENSITIES else DENSITIES[1]
         return {
+            "state_label": d["experience_default"],
             "generation_rate": round(drive * 0.5, 2),
             "integration_coherence": round(0.3 + drive * 0.4, 2),
             "accumulation": {
@@ -561,6 +567,7 @@ def _archetype_specific_state(arch_name: str, base_drive: float,
         }
     elif arch_name == "significator":
         return {
+            "state_label": "undetermined",
             "crystallization_degree": round(drive * 0.6, 2),
             "plasticity": round(0.7 - drive * 0.3, 2),
             "developmental_charge": {
@@ -576,6 +583,7 @@ def _archetype_specific_state(arch_name: str, base_drive: float,
         }
     elif arch_name == "transformation":
         return {
+            "state_label": "undetermined",
             "current_phase": "between",
             "crucible_intensity": round(drive * 0.4, 2),
             "threshold_proximity": round(drive * 0.3, 2),
@@ -585,6 +593,7 @@ def _archetype_specific_state(arch_name: str, base_drive: float,
         }
     elif arch_name == "great_way":
         return {
+            "state_label": "undetermined",
             "container_quality": round(0.3 + drive * 0.4, 2),
             "environmental_cohesion": round(0.3 + drive * 0.35, 2),
             "pestle_alignment": {
@@ -601,6 +610,7 @@ def _archetype_specific_state(arch_name: str, base_drive: float,
         }
     elif arch_name == "choice":
         return {
+            "state_label": "undetermined",
             "polarity_direction": "uncommitted",
             "commitment_magnitude": 0.0,
             "lock_status": "open",

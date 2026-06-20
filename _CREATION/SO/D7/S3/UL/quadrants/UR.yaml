@@ -1,18 +1,43 @@
 quadrant: UR
-label: Exterior-Individual
-dimension: Exterior
+name: Exterior-Individual
+dimension: Body / Infrastructure / Behavior
 octave: SO
 density: D7
 sub_density: 3
 holon_name: Unity Consciousness / SD3 Integration / UL
 state: undetermined
+manifestation:
+  description: How this holon's body expresses
+  primary_archetypes:
+  - matrix
+  - catalyst
+  - great_way
+  ontological_level: 3
+  expression_quality: undetermined
+active_states:
+  matrix:
+    state_summary: Initial matrix state at density 7
+    efficiency: 0.72
+  catalyst:
+    state_summary: Initial catalyst state at density 7
+    rate: 0.59
+  great_way:
+    state_summary: Initial great way state at density 7
+    container_quality: 0.64
+dynamics:
+  body_quality:
+    structural_integrity: 0.64
+    functional_capacity: 0.61
+    adaptability: 0.54
+  shadow_expression:
+    dark: undetermined
+    golden: undetermined
+metrics:
+  behavioral_coherence: 0.58
+  structural_health: 0.64
+  resource_throughput: 0.54
 analysis:
   primary_question: What does Unity Consciousness / SD3 Integration / UL look like from the Exterior-Individual perspective?
   aspect_inventory: []
   diagnosis: stub
   synthesis: stub
-drive_vector:
-  eros: 0.85
-  agape: 0.85
-  agency: 0.85
-  communion: 0.85

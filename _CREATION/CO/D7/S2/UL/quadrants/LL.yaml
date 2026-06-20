@@ -1,18 +1,43 @@
 quadrant: LL
-label: Interior-Collective
-dimension: Interior
+name: Interior-Collective
+dimension: Shared Meaning / Cultural Field
 octave: CO
 density: D7
 sub_density: 2
 holon_name: Unity Consciousness / SD2 Differentiation / UL
 state: undetermined
+manifestation:
+  description: How this holon's shared meaning expresses
+  primary_archetypes:
+  - potentiator
+  - significator
+  - experience
+  ontological_level: 2
+  expression_quality: undetermined
+active_states:
+  potentiator:
+    state_summary: Initial potentiator state at density 7
+    openness: 0.72
+  significator:
+    state_summary: Initial significator state at density 7
+    resonance: 0.72
+  experience:
+    state_summary: Initial experience state at density 7
+    integration_coherence: 0.64
+dynamics:
+  collective_field_quality:
+    cultural_coherence: 0.51
+    shared_meaning_depth: 0.54
+    field_resonance: 0.48
+  shadow_expression:
+    dark: undetermined
+    golden: undetermined
+metrics:
+  collective_resonance: 0.51
+  cultural_integration: 0.45
+  field_clarity: 0.48
 analysis:
   primary_question: What does Unity Consciousness / SD2 Differentiation / UL look like from the Interior-Collective perspective?
   aspect_inventory: []
   diagnosis: stub
   synthesis: stub
-drive_vector:
-  eros: 0.85
-  agape: 0.85
-  agency: 0.85
-  communion: 0.85

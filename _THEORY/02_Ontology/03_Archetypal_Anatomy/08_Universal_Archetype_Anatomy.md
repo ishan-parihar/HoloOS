@@ -5,7 +5,7 @@ generated_at: 2026-06-05T16:40:00+05:30
 realm: ontological_architecture
 holon_id: meta-theory-core
 read_order: 8
-status_note: "Canonical-hypothesis formalizing universal archetype anatomy with systems-theoretic mathematical primitives and the 9-stage digestion process. Rev 2026-06-18: (1) Aligned boundary operator descriptions in §5.1, §5.2, §6.1, §6.3 to the symmetrical drive model — all four drives (Agency, Communion, Eros, Agape) now operate on every archetype boundary, replacing the two-drive-only descriptions. (2) Fixed §10.1 G_z formula to canonical Doc 06 form using A_z/100 and C_z/100 instead of η_M and η_P. (3) Fixed §10.2 P_z formula to canonical Doc 06 form using ∇Ψ and cos(θ_alignment) instead of η_S, η_G, |π|. Rev 2026-06-20: (4) Added cross-references to Doc 22 for the formal derivation of the 22-archetype count (§4) and canonical metric formulas (§10.1–10.2). Rationale: Doc 08 previously described only the dominant pair of drives per archetype, contradicting the symmetrical model where all four drives regulate currency flow at every boundary. Formulas were inconsistent with the canonical derivations in Doc 06."
+status_note: "Canonical-hypothesis formalizing universal archetype anatomy with systems-theoretic mathematical primitives and the 9-stage digestion process. Rev 2026-06-18: (1) Aligned boundary operator descriptions in §5.1, §5.2, §6.1, §6.3 to the symmetrical drive model — all four drives (Agency, Communion, Eros, Agape) now operate on every archetype boundary, replacing the two-drive-only descriptions. (2) Fixed §10.1 G_z formula to canonical Doc 06 form using A_z/100 and C_z/100 instead of η_M and η_P. (3) Fixed §10.2 P_z formula to canonical Doc 06 form using ∇Ψ and cos(θ_alignment) instead of η_S, η_G, |π|. Rev 2026-06-20: (4) Added cross-references to Doc 22 for the formal derivation of the 22-archetype count (§4) and canonical metric formulas (§10.1–10.2). Rev 2026-06-21: (5) Completed symmetrical drive alignment across all remaining asymmetric references — Stage 2, Stage 6, §5.3 Catalyst, §5.4 Experience, §6.2 Transformation, §6.4 Choice now all reference all four drives at their boundaries, consistent with the §2.4 table and §5.1/§5.2/§6.1/§6.3 archetype descriptions."
 related_documents:
   - _THEORY/02_Ontology/00_Complete_Holonic_Architecture.md
   - _THEORY/02_Ontology/06_Microcosmic_Metabolic_Architecture.md
@@ -76,7 +76,7 @@ Reservoirs are stable domains that accumulate, select, and store information or 
 ### 2.3 Currencies (State Fluxes)
 Currencies are dynamic flows that transmit perturbations or commitments across boundaries:
 * **Catalyst ($c_t \in \Delta E$):** Input perturbation carrying environmental pressure:
-  $$c_{in} = B(c_t; Ag, Cm) \in \Delta X_{in}$$
+  $$c_{in} = B(c_t; Ag, Cm, Er, Agp) \in \Delta X_{in}$$
 * **Experience ($e_t \in \Delta X$):** Integrated state-update carrying subjective adaptation:
   $$e_t = \text{Digest}(M_t, c_{in}; \eta_M)$$
   where $\eta_M \in [0, 1]$ is the Matrix digestion efficiency. The active state updates via $x_t \to x_t + e_t$.
@@ -104,7 +104,7 @@ Every holonic metabolic cycle follows a standardized, sequential 9-stage pathway
                   │
                   ▼
       [STAGE 2: BOUNDARY CONTACT]
-      c_in = B(c_env; Ag, Cm)
+      c_in = B(c_env; Ag, Cm, Er, Agp)
                   │
                   ▼
       [STAGE 3: MATRIX INGESTION]
@@ -120,7 +120,7 @@ Every holonic metabolic cycle follows a standardized, sequential 9-stage pathway
                   │                            f(G_t, P_t, S_t) > T_thresh -> Trigger T_t
                   ▼                                              │
     [STAGE 6: POTENTIATOR DIGESTION]                             ▼
-c'_{t+1} = Potentiate(P_t, e_t; η_P, Er, Agp)  [STAGE 9: CHOICE & DOWNWARD REWRITE]
+c'_{t+1} = Potentiate(P_t, e_t; η_P, Ag, Cm, Er, Agp)  [STAGE 9: CHOICE & DOWNWARD REWRITE]
                                                 Ch_t = Choice(S_t, T_t; η_S) -> Rewrite M, P
 ```
 
@@ -130,9 +130,9 @@ c'_{t+1} = Potentiate(P_t, e_t; η_P, Er, Agp)  [STAGE 9: CHOICE & DOWNWARD REWR
 The holon is at rest in its active configuration state $x_t \in X$, organized by the Matrix projection operator $M_t: X \to X$, such that $M_t(x_{t-1}) = x_t$. The latent possibilities of transition from $x_t$ are defined by the Potentiator transition manifold $P_t(x_{next} \mid x_t) \subseteq X$.
 
 #### Stage 2: Boundary Contact
-An external environmental perturbation $c_{env} \in \Delta E$ strikes the contact boundary. The boundary operator $B$ gates the input based on the horizontal drives (Agency and Communion):
-$$c_{in} = B(c_{env}; Ag, Cm) \in \Delta X_{in}$$
-where $Ag$ filters and contracts the boundary to protect coherence, and $Cm$ expands the boundary to admit the stimulus.
+An external environmental perturbation $c_{env} \in \Delta E$ strikes the contact boundary. The boundary operator $B$ gates the input using all four drives ($Ag, Cm, Er, Agp$):
+$$c_{in} = B(c_{env}; Ag, Cm, Er, Agp) \in \Delta X_{in}$$
+where $Ag$ filters and contracts the boundary to protect coherence, $Cm$ expands the boundary to admit the stimulus, $Er$ directs the gated input toward higher-order potential, and $Agp$ grounds it in the active configuration.
 
 #### Stage 3: Matrix Ingestion
 The Matrix ingests the gated Catalyst $c_{in}$, inducing structural stress on the active configuration. This state represents a tension tensor:
@@ -152,9 +152,9 @@ $$P_t \oplus e_t$$
 This shifts the potential manifold from $P_t(x_{next} \mid x_t)$ to $P_t(x_{next} \mid x'_t)$, importing the state-update into the possibility landscape.
 
 #### Stage 6: Potentiator Digestion (Catalyst Generation)
-The Potentiator metabolizes the Experience $e_t$ against its latent-state potential, using the vertical drives (Eros and Agape) and efficiency $\eta_P$ to project a refined, targeted internal Catalyst ($c'_{t+1}$) back to expand the Matrix:
-$$c'_{t+1} = \text{Potentiate}(P_t, e_t; \eta_P, Er, Agp)$$
-where $Er$ pulls the configuration toward higher-order potential and $Agp$ grounds the potential in active organization. Un-metabolized Experience accumulates in the Potentiator as a latent-state shadow (Golden-Addiction):
+The Potentiator metabolizes the Experience $e_t$ against its latent-state potential, using all four drives and efficiency $\eta_P$ to project a refined, targeted internal Catalyst ($c'_{t+1}$) back to expand the Matrix:
+$$c'_{t+1} = \text{Potentiate}(P_t, e_t; \eta_P, Ag, Cm, Er, Agp)$$
+where $Er$ pulls the configuration toward higher-order potential, $Agp$ grounds the potential in active organization, $Ag$ contracts the boundary to prevent flooding of ungrounded possibility, and $Cm$ expands the boundary to admit Experience for transformation.
 $$S_{golden} = (1 - \eta_P) e_t$$
 If the Potentiator refuses emergent possibilities, it enters a Golden-Allergy state ($\eta_P \to 0$).
 
@@ -279,7 +279,7 @@ The lesser cycle is the continuous metabolic engine of any holon or holonic comp
 * **Ingestion Domain:** Environmental or internally generated perturbations ($c_t$).
 * **Digestive Function:** Converts raw environmental noise into structured perturbation that can be parsed by the Matrix.
 * **Egestion Domain:** $\Delta X_{in}$ (Gated Catalyst $c_{in}$).
-* **Boundary Operators:** Gatekeepers are Agency (contracts boundary to shield) and Communion (expands boundary to admit).
+* **Boundary Operators:** All four drives regulate Catalyst flow: Agency (contracts boundary to shield), Communion (expands boundary to admit), Eros (directs gated input toward higher-order potential), and Agape (grounds the input in the active configuration).
 * **Healthy State:** Balanced intensity. Friction is strong enough to trigger adaptation but within the processing capacity of the Matrix.
 * **Failure Mode:** Boundary overload (flooding) or sensory/structural deprivation (starvation).
 * **Metric Relevance:** Indirectly impacts $G_z$ by degrading $\eta_M$ if the input volume exceeds capacity.
@@ -289,7 +289,7 @@ The lesser cycle is the continuous metabolic engine of any holon or holonic comp
 * **Ingestion Domain:** Completed Matrix adaptations ($e_t$).
 * **Digestive Function:** Formulates state-updates into structured learning ready to modify the possibility space.
 * **Egestion Domain:** Potentiator state space ($P$) and Significator accumulator ($S$).
-* **Boundary Operators:** Controlled by the vertical axis (Eros/Agape) as it rises to potential.
+* **Boundary Operators:** All four drives regulate Experience flow: Eros (directs Experience toward higher-order potential), Agape (grounds Experience in the Potentiator), Agency (contracts boundary to prevent flooding of ungrounded Experience), and Communion (expands boundary to admit Experience for transformation).
 * **Healthy State:** Coherent and integrated learning, free of trauma-loops or dissociation.
 * **Failure Mode:** Dissociated or un-integrated state-updates that accumulate as un-metabolized memory blocks.
 * **Metric Relevance:** Directly affects $\eta_P$ and accumulates into the Significator.
@@ -333,7 +333,7 @@ The greater cycle is the state-transition engine of the holon as a whole.
 * **Ingestion Domain:** Joint attractor states $f(G_t, P_t)$.
 * **Digestive Function:** Transmits structural phase-change demands to the identity core.
 * **Egestion Domain:** Significator input domain.
-* **Boundary Operators:** Regulated by the joint threshold of environmental stress and vertical readiness.
+* **Boundary Operators:** All four drives regulate Transformation flow: Agency (maintains identity coherence during transition), Communion (allows the context to rewrite the self), Eros (directs identity toward higher-order reorganization), and Agape (grounds identity changes in developmental continuity).
 * **Healthy State:** Coherent phase-change pressure that forces reorganization without destroying the holon's substrate.
 * **Failure Mode:** Destructive overload (shatters the substrate) or insufficient pressure (fails to trigger transition).
 * **Metric Relevance:** Triggers the greater-cycle state transitions.
@@ -371,7 +371,7 @@ The greater cycle is the state-transition engine of the holon as a whole.
 * **Ingestion Domain:** Restructured Significator states.
 * **Digestive Function:** Encodes and transmits the directional commitment vector into the collective environment.
 * **Egestion Domain:** Great Way input domain.
-* **Boundary Operators:** Gated by the polarization commitment magnitude $\lvert\pi\rvert$.
+* **Boundary Operators:** All four drives regulate Choice flow: Agency (maintains directional commitment), Communion (joins the Choice to the collective field), Eros (pushes Choice toward evolutionary tension), and Agape (stabilizes Choice against over-perturbation).
 * **Healthy State:** High directional magnitude (STO or STS in 3D systems) that contributes to environmental polarization.
 * **Failure Mode:** Depolarization ($\lvert\pi\rvert \to 0$); the holon falls into neutrality, starving the Great Way.
 * **Metric Relevance:** Determines the commitment factor ($\lvert\pi\rvert$) in $P_z$.

@@ -21,13 +21,21 @@ cumulative_consciousness_index: 0.45
 holonic_integrity: 0.5
 balance_multiplier: 0.5
 aliases: []
-relations:
-  vertical:
-    superstrate: H.S40.T00.cosmic-realm
-    general_parent: null
-    substrates:
-      interior: []
-      exterior: []
+canonical_path: _CREATION/CO/D4/S6/LL
+edges:
+  parent: H.S40.T00.cosmic-realm
+  children:
+    interior: []
+    exterior: []
+provenance_events:
+- timestamp: 2026-06-21T03:03:04+0530
+  action: created
+  agent: ai-synthesis
+  description: Holon scaffolded by scaffold_full_kb.py
+evidence_coverage:
+  primary: 0
+  secondary: 0
+  datasets: 0
 metabolic_dynamics:
   conscious_will_matrix: clarified
   latent_emergent_potential: partial
@@ -99,9 +107,9 @@ goldilocks_zone:
   pathology_state: undetermined
   scale_transition_status: stable
 kb:
-  schema_version: '4.0'
-  created: 2026-06-20T23:39:30+0530
-  last_modified: 2026-06-20T23:39:30+0530
+  schema_version: '6.0'
+  created: 2026-06-21T03:03:04+0530
+  last_modified: 2026-06-21T03:03:04+0530
   language: en
   sensitivity: public
   verification_status: ai-synthesized

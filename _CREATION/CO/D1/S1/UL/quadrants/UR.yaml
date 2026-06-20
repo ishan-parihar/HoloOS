@@ -1,18 +1,43 @@
 quadrant: UR
-label: Exterior-Individual
-dimension: Exterior
+name: Exterior-Individual
+dimension: Body / Infrastructure / Behavior
 octave: CO
 density: D1
 sub_density: 1
 holon_name: Primordial Awareness / SD1 Genesis / UL
 state: undetermined
+manifestation:
+  description: How this holon's body expresses
+  primary_archetypes:
+  - matrix
+  - catalyst
+  - great_way
+  ontological_level: 1
+  expression_quality: undetermined
+active_states:
+  matrix:
+    state_summary: Initial matrix state at density 1
+    efficiency: 0.38
+  catalyst:
+    state_summary: Initial catalyst state at density 1
+    rate: 0.1
+  great_way:
+    state_summary: Initial great way state at density 1
+    container_quality: 0.36
+dynamics:
+  body_quality:
+    structural_integrity: 0.36
+    functional_capacity: 0.34
+    adaptability: 0.31
+  shadow_expression:
+    dark: undetermined
+    golden: undetermined
+metrics:
+  behavioral_coherence: 0.32
+  structural_health: 0.36
+  resource_throughput: 0.31
 analysis:
   primary_question: What does Primordial Awareness / SD1 Genesis / UL look like from the Exterior-Individual perspective?
   aspect_inventory: []
   diagnosis: stub
   synthesis: stub
-drive_vector:
-  eros: 0.15
-  agape: 0.15
-  agency: 0.15
-  communion: 0.15

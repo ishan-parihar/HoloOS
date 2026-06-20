@@ -349,6 +349,53 @@ def discover_archetype_states(holon_path: Path) -> list[str]:
             found.append(name)
     return found
 
+def _extract_state_label(data: dict) -> str:
+    """Extract a simple state label from archetype data (schema 6.0 compatible).
+
+    Schema 6.0 uses nested state dicts. We look for:
+    1. ``state_label`` (explicit label added by scaffold 6.0+)
+    2. ``state`` as a string (schema 4.0 compat)
+    3. ``state`` as a dict (fallback: first numeric-efficiency key → state name)
+    """
+    # Explicit label from scaffold
+    if "state_label" in data:
+        return str(data["state_label"])
+    state = data.get("state", "undetermined")
+    if isinstance(state, str):
+        return state
+    if isinstance(state, dict):
+        # Try common efficiency keys to derive state name
+        if "consolidation_efficiency" in state:
+            eff = state["consolidation_efficiency"]
+            if eff >= 0.7:
+                return "clarified"
+            return "conditioned"
+        if "conductance_efficiency" in state:
+            eff = state["conductance_efficiency"]
+            if eff >= 0.7:
+                return "open"
+            if eff >= 0.4:
+                return "partial"
+            return "blocked"
+        if "generation_rate" in state:
+            return "active"
+    return "undetermined"
+
+def _extract_drive_values(drives: dict) -> dict:
+    """Extract simple numeric drive values from schema 6.0 nested drive dicts.
+
+    Schema 6.0 wraps each drive as ``{value: float, function: str, metric: str}``.
+    Schema 4.0 had plain floats. This normalizes both to ``{name: float}``.
+    """
+    result = {}
+    for name, v in drives.items():
+        if isinstance(v, dict) and "value" in v:
+            result[name] = v["value"]
+        elif isinstance(v, (int, float)):
+            result[name] = v
+        else:
+            result[name] = 0.5
+    return result
 
 def load_archetype_state(holon_path: Path, archetype_name: str) -> ArchetypeState | None:
     """Load a single archetype state from ``{name}_state.yaml``.
@@ -371,10 +418,8 @@ def load_archetype_state(holon_path: Path, archetype_name: str) -> ArchetypeStat
             role=data.get("role", ""),
             polarity=data.get("polarity", "undetermined"),
             dimension=data.get("dimension", "undetermined"),
-            state=data.get("state", "undetermined"),
-            drives=data.get("drives", {
-                "eros": 0.5, "agape": 0.5, "agency": 0.5, "communion": 0.5,
-            }),
+            state=_extract_state_label(data),
+            drives=_extract_drive_values(data.get("drives", {})),
             shadows=data.get("shadows", {}),
             currencies=data.get("currencies", {}),
             boundaries=data.get("boundaries", {}),
@@ -439,6 +484,14 @@ def compute_drives_from_reservoirs(
         "partial": 50.0,
         "open": 90.0,
         "dissolved": 95.0,
+        # Experience states (schema 6.0)
+        "latent": 20.0,
+        "emergent": 35.0,
+        "active": 55.0,
+        "integrated": 70.0,
+        "reflective": 80.0,
+        "transpersonal": 88.0,
+        "unitive": 95.0,
     }
 
     M = _STATE_MAP.get(m_state.state, 50.0)
@@ -446,8 +499,15 @@ def compute_drives_from_reservoirs(
     C = 50.0
     E = 50.0
 
-    B_H = m_state.boundaries.get("horizontal", 1.0) if m_state.boundaries else 1.0
-    B_V = p_state.boundaries.get("vertical", 1.0) if p_state.boundaries else 1.0
+    # Support both schema 4.0 (horizontal/vertical) and 6.0 (permeability) boundary formats
+    B_H = 1.0
+    B_V = 1.0
+    if m_state.boundaries:
+        B_H = m_state.boundaries.get("horizontal",
+               m_state.boundaries.get("permeability", 1.0))
+    if p_state.boundaries:
+        B_V = p_state.boundaries.get("vertical",
+               p_state.boundaries.get("permeability", 1.0))
 
     eta_M = m_state.drives.get("agency", 1.0) if m_state.drives else 1.0
     eta_P = p_state.drives.get("agency", 1.0) if p_state.drives else 1.0

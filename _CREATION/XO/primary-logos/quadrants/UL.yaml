@@ -1,16 +1,41 @@
 quadrant: UL
-label: Interior-Individual
-dimension: Interior
+name: Interior-Individual
+dimension: Consciousness / Subtle Energy
 octave: XO
 holon_name: Primary Logos
 state: undetermined
+manifestation:
+  description: How Primary Logos expresses in Interior-Individual
+  primary_archetypes:
+  - matrix
+  - potentiator
+  - significator
+  ontological_level: 0
+  expression_quality: undetermined
+active_states:
+  matrix:
+    state_summary: XO structural — Matrix
+    efficiency: 0.5
+  potentiator:
+    state_summary: XO structural — Potentiator
+    openness: 0.5
+  significator:
+    state_summary: XO structural — Significator
+    resonance: 0.5
+dynamics:
+  consciousness_quality:
+    depth: 0.5
+    clarity: 0.47
+    coherence: 0.45
+  shadow_expression:
+    dark: undetermined
+    golden: undetermined
+metrics:
+  experience_quality: 0.5
+  integration_depth: 0.42
+  self_model_accuracy: 0.45
 analysis:
   primary_question: What does Primary Logos look like from the Interior-Individual perspective?
   aspect_inventory: []
   diagnosis: stub
   synthesis: stub
-drive_vector:
-  eros: 0.5
-  agape: 0.5
-  agency: 0.5
-  communion: 0.5

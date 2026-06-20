@@ -1,18 +1,43 @@
 quadrant: LL
-label: Interior-Collective
-dimension: Interior
+name: Interior-Collective
+dimension: Shared Meaning / Cultural Field
 octave: GO
 density: D4
 sub_density: 6
 holon_name: Relational Coherence / SD6 Synthesis / LR
 state: undetermined
+manifestation:
+  description: How this holon's shared meaning expresses
+  primary_archetypes:
+  - potentiator
+  - significator
+  - experience
+  ontological_level: 6
+  expression_quality: undetermined
+active_states:
+  potentiator:
+    state_summary: Initial potentiator state at density 4
+    openness: 0.53
+  significator:
+    state_summary: Initial significator state at density 4
+    resonance: 0.53
+  experience:
+    state_summary: Initial experience state at density 4
+    integration_coherence: 0.48
+dynamics:
+  collective_field_quality:
+    cultural_coherence: 0.38
+    shared_meaning_depth: 0.41
+    field_resonance: 0.36
+  shadow_expression:
+    dark: undetermined
+    golden: undetermined
+metrics:
+  collective_resonance: 0.38
+  cultural_integration: 0.34
+  field_clarity: 0.36
 analysis:
   primary_question: What does Relational Coherence / SD6 Synthesis / LR look like from the Interior-Collective perspective?
   aspect_inventory: []
   diagnosis: stub
   synthesis: stub
-drive_vector:
-  eros: 0.45
-  agape: 0.45
-  agency: 0.45
-  communion: 0.45

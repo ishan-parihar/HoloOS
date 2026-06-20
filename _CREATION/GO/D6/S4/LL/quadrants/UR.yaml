@@ -1,18 +1,43 @@
 quadrant: UR
-label: Exterior-Individual
-dimension: Exterior
+name: Exterior-Individual
+dimension: Body / Infrastructure / Behavior
 octave: GO
 density: D6
 sub_density: 4
 holon_name: Transpersonal Integration / SD4 Harmonization / LL
 state: undetermined
+manifestation:
+  description: How this holon's body expresses
+  primary_archetypes:
+  - matrix
+  - catalyst
+  - great_way
+  ontological_level: 4
+  expression_quality: undetermined
+active_states:
+  matrix:
+    state_summary: Initial matrix state at density 6
+    efficiency: 0.65
+  catalyst:
+    state_summary: Initial catalyst state at density 6
+    rate: 0.49
+  great_way:
+    state_summary: Initial great way state at density 6
+    container_quality: 0.58
+dynamics:
+  body_quality:
+    structural_integrity: 0.58
+    functional_capacity: 0.55
+    adaptability: 0.49
+  shadow_expression:
+    dark: undetermined
+    golden: undetermined
+metrics:
+  behavioral_coherence: 0.52
+  structural_health: 0.58
+  resource_throughput: 0.49
 analysis:
   primary_question: What does Transpersonal Integration / SD4 Harmonization / LL look like from the Exterior-Individual perspective?
   aspect_inventory: []
   diagnosis: stub
   synthesis: stub
-drive_vector:
-  eros: 0.7
-  agape: 0.7
-  agency: 0.7
-  communion: 0.7

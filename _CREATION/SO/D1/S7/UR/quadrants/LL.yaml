@@ -1,18 +1,43 @@
 quadrant: LL
-label: Interior-Collective
-dimension: Interior
+name: Interior-Collective
+dimension: Shared Meaning / Cultural Field
 octave: SO
 density: D1
 sub_density: 7
 holon_name: Primordial Awareness / SD7 Bridge / UR
 state: undetermined
+manifestation:
+  description: How this holon's shared meaning expresses
+  primary_archetypes:
+  - potentiator
+  - significator
+  - experience
+  ontological_level: 7
+  expression_quality: undetermined
+active_states:
+  potentiator:
+    state_summary: Initial potentiator state at density 1
+    openness: 0.38
+  significator:
+    state_summary: Initial significator state at density 1
+    resonance: 0.38
+  experience:
+    state_summary: Initial experience state at density 1
+    integration_coherence: 0.36
+dynamics:
+  collective_field_quality:
+    cultural_coherence: 0.29
+    shared_meaning_depth: 0.31
+    field_resonance: 0.27
+  shadow_expression:
+    dark: undetermined
+    golden: undetermined
+metrics:
+  collective_resonance: 0.29
+  cultural_integration: 0.25
+  field_clarity: 0.27
 analysis:
   primary_question: What does Primordial Awareness / SD7 Bridge / UR look like from the Interior-Collective perspective?
   aspect_inventory: []
   diagnosis: stub
   synthesis: stub
-drive_vector:
-  eros: 0.15
-  agape: 0.15
-  agency: 0.15
-  communion: 0.15

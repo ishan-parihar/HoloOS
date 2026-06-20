@@ -91,6 +91,53 @@ def build_holonic_graph() -> nx.DiGraph:
         if hid:
             holon_by_id[hid] = h
 
+    # ── Pre-scan: discover phantom parent IDs (referenced but absent from KB) ──
+    # Some _meta.yaml files reference parent holons that were not created in the KB
+    # (e.g. scale-level realm holons). We create lightweight phantom nodes for them
+    # so the full hierarchy is wired in the graph.
+    import re as _re
+    _SCALE_RE = _re.compile(r"^H\.(S\d+[a-z]?)\.")
+    phantom_parent_ids: set[str] = set()
+    for h in all_holons:
+        hid = h.holon_id
+        if not hid:
+            continue
+        meta = h.meta or {}
+        edges_block = meta.get("edges", {}) or {}
+        pid = edges_block.get("parent")
+        if pid and pid not in holon_by_id:
+            phantom_parent_ids.add(pid)
+        rels = meta.get("relations", {})
+        if isinstance(rels, dict):
+            vert = rels.get("vertical", {})
+            if isinstance(vert, dict):
+                for key in ("canonical_parent", "superstrate", "general_parent"):
+                    vpid = vert.get(key)
+                    if vpid and vpid not in holon_by_id:
+                        phantom_parent_ids.add(vpid)
+
+    # ── Add phantom nodes to the graph ─────────────────────────
+    for pid in sorted(phantom_parent_ids):
+        m = _SCALE_RE.match(pid)
+        phantom_scale = m.group(1) if m else ""
+        slug_part = pid.rsplit(".", 1)[-1] if "." in pid else pid
+        label = slug_part.replace("-", " ").title()
+        if phantom_scale:
+            label += f" ({phantom_scale})"
+        phantom_color = SCALE_COLORS.get(phantom_scale, "#cccccc")
+        G.add_node(
+            pid,
+            label=label,
+            holon_id=pid,
+            scale=phantom_scale,
+            holon_type="realm",
+            stage="",
+            color=phantom_color,
+            title=f"{label}\n(phantom — absent from KB)",
+        )
+        # Register in lookup so edge wiring can resolve references
+        holon_by_id[pid] = None  # sentinel: phantom, not a real Holon
+
     # ── Add nodes ──────────────────────────────────────────────
     for h in all_holons:
         hid = h.holon_id

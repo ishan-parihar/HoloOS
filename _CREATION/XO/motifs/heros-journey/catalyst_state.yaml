@@ -1,19 +1,64 @@
-role: C
+role: catalyst
+label: Catalyst
 polarity: positive
 dimension: Exterior
+ontology:
+  layer: 2
+  currency_type: catalyst
+  cycle_membership: lesser
 state: undetermined
 drives:
-  eros: 0.5
-  agape: 0.5
-  agency: 0.5
-  communion: 0.5
+  agency:
+    value: 0.53
+    function: Preserves Catalyst boundary integrity
+    metric: derived
+  communion:
+    value: 0.46
+    function: Opens Catalyst boundary for exchange
+    metric: derived
+  eros:
+    value: 0.51
+    function: Directs Catalyst output toward higher potential
+    metric: derived
+  agape:
+    value: 0.45
+    function: Grounds Catalyst input into stable organization
+    metric: derived
 shadows:
-  submergent_fractures: []
-  emergent_horizon: []
+  dark_addiction:
+    type: dark
+    intensity: 0.0
+    manifestation: Overstimulation — flooding with unstructured perturbation
+  dark_allergy:
+    type: dark
+    intensity: 0.0
+    manifestation: Starvation — deprivation of environmental input
+  golden_addiction:
+    type: golden
+    intensity: 0.0
+    manifestation: Seeking novelty compulsively
+  golden_allergy:
+    type: golden
+    intensity: 0.0
+    manifestation: Avoidance of all perturbation
+  boundary_distortion:
+    mode: none
+    severity: 0.0
 currencies:
-  inflow: []
-  outflow: []
+  ingested:
+  - name: C
+    source: environment
+    rate: 0.5
+    quality: absent
+  generated:
+  - name: C
+    target: matrix
+    rate: 0.5
+    quality: absent
 boundaries:
-  horizontal: 1.0
-  vertical: 1.0
-  permeability: undetermined
+  permeability: 0.5
+  distortion_mode: none
+  contact_boundary_state: undetermined
+  paired_archetype: experience
+  boundary_type: lesser
+  flow_direction: C→M, M→E

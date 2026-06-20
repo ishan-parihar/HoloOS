@@ -2929,7 +2929,7 @@ def cmd_graph(args):
     html_out.parent.mkdir(parents=True, exist_ok=True)
     svg_out.parent.mkdir(parents=True, exist_ok=True)
 
-    print(bold(f"Compiling holonic knowledge graph across all {len(discover_holons())} active holons..."))
+    print(bold(f"Compiling holonic knowledge graph across all {len(list(discover_holons()))} active holons..."))
     nodes, edges = generate_holonic_graph(html_out, svg_out)
     
     print(green(f"✅ Success! Graph compiled with {len(nodes)} nodes and {len(edges)} relations."))
@@ -2942,7 +2942,7 @@ def cmd_gaps(args):
     from lib.holon import discover_holons
     from lib.synthesis import is_stub
     
-    print(bold(f"\nHierarchic Gap-Crawler active. Analyzing {len(discover_holons())} taxonomy targets...\n"))
+    print(bold(f"\nHierarchic Gap-Crawler active. Analyzing {len(list(discover_holons()))} taxonomy targets...\n"))
     gaps_found = 0
     for h in discover_holons():
         profile = h.path / "_PROFILE.md"
