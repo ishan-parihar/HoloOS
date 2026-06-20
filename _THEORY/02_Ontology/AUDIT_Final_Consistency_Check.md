@@ -14,7 +14,7 @@
 | Category | Count | Severity |
 |----------|-------|----------|
 | Residual asymmetric drive references | 5 | HIGH — contradicts symmetrical model |
-| 7×19 referenced as canonical (not decoration) | 2 | MEDIUM — architectural inconsistency |
+| 7×19 referenced as canonical (not decoration) | 2 | ~~MEDIUM~~ **CLOSED** — Doc 03 patched; Doc 17 already resolved |
 | Formulas contradicting Doc 22 | 0 | ✓ Clean |
 | Legacy 5-type shadow taxonomy | 1 | MEDIUM — legacy content persists |
 | Old 10-step protocol references | 2 | ~~LOW~~ **CLOSED** — patched in Doc 09e §7 and AUDIT_Gaps |
@@ -115,7 +115,7 @@ Doc 22 §L3 marked this as [RESOLVED] and stated "Update Doc 19 §2 header to re
 
 Doc 22 §C3 established that the **7^n × 4** fractal architecture is canonical and the **7×19 VIBGYOR** scheme is scale-local decoration. Two documents still present the 19-level VIBGYOR arc as the invariant structure.
 
-### Issue 2.1 — Doc 03 (Tetra-Axes Hierarchy)
+### Issue 2.1 — Doc 03 (Tetra-Axes Hierarchy) — **RESOLVED (2026-06-21)**
 
 **Document:** `01_Architecture/03_Tetra_Axes_Hierarchy.md`  
 **Section:** Architecture header (line 33)  
@@ -127,8 +127,9 @@ And throughout the document, the 19-level VIBGYOR arc is presented as the invari
 **What it should say:**
 Add a status note (like Doc 04 has) clarifying that this 19-level × 4-axis table is the **Gross-octave decoration-level reference enumeration**, not the invariant coordinate system. The canonical architecture is 7^n × 4 per Doc 22 §1.3. This document's role is as the Gross-octave navigational reference.
 
-**Classification:** REWRITE (needs status note + conceptual reframing in header)  
-**Note:** This is a large document (500+ lines). The fix is adding a canonical caveat to the header and the architecture section, not rewriting the content.
+**Resolution:** Status note added below the header clarifying this is the Gross-octave decoration-level reference enumeration, with cross-reference to Doc 22 §C3. The 130,321 codes are retained as a scale-local navigation aid.
+
+**Classification:** ~~REWRITE~~ **CLOSED**
 
 ---
 
@@ -193,7 +194,7 @@ Then map each to the cross-octave invariant (causal, subtle, gross expressions).
 
 ## 5. Old 10-Step Protocol References
 
-### Issue 5.1 — Doc 09e §7
+### Issue 5.1 — Doc 09e §7 — **RESOLVED (2026-06-21)**
 
 **Document:** `04_Specializations/09e_Intra_Holonic_Specialization_and_Ascension_Mechanism.md`  
 **Section:** §7  
@@ -202,26 +203,22 @@ Contains a "10-step protocol" that conflicts with the canonical 8-step protocol 
 
 Doc 22 §M9 resolved this: *"The canonical protocol has **8 steps** (Doc 19). Doc 09e's '10-step' protocol includes 2 sub-steps that are part of Steps 3 and 7 of the canonical 8-step protocol."* But the file was never updated.
 
-**What it should say:**
-Replace the 10-step enumeration with a cross-reference to the canonical 8-step protocol in Doc 19 §6, noting that Doc 09e's specialization mechanism operates *within* each step.
+**Resolution:** §7 has been replaced with a cross-reference to Doc 19 §6, including a mapping table showing how the superseded 10-step sub-steps fold back into canonical Steps 3 and 7.
 
-**Classification:** REWRITE (§7 section restructuring)  
-**Note:** Doc 22 already provided the mapping table (M9).
+**Classification:** ~~REWRITE~~ **CLOSED**
 
 ---
 
-### Issue 5.2 — AUDIT_Ontology_Gaps.md
+### Issue 5.2 — AUDIT_Ontology_Gaps.md — **RESOLVED (2026-06-21)**
 
 **Document:** `AUDIT_Ontology_Gaps.md`  
 **Section:** Lines 400–409, 418, 466  
 **Problematic text:**
 Multiple references to "10-step upgrade procedure" and "10-step protocol" in the context of Doc 09d and Doc 09e.
 
-**What it should say:**
-Update these references to note that the 10-step protocol has been resolved to the canonical 8-step protocol (Doc 22 §M9).
+**Resolution:** All references updated to note the resolution to canonical 8-step protocol (Doc 22 §M9). The M9 gap entry is marked **CLOSED**.
 
-**Classification:** PATCH (audit document updates)  
-**Note:** This is a meta-document, not part of the ontology canon. Lower priority.
+**Classification:** ~~PATCH~~ **CLOSED**
 
 ---
 
@@ -265,14 +262,14 @@ The Gz and Pz formulas are fully restated with variable definitions. The section
 | **HIGH** | Doc 19 | §2 header | Asymmetric drives | PATCH — replace asymmetric text with symmetrical model |
 | **HIGH** | Doc 00 | §4, §5 | Asymmetric drives | PATCH — remove "chiefly" language, add all-four-drives |
 | **HIGH** | Doc 08 | §2.4 table | Asymmetric drives | PATCH — fix Boundary Operator Focus column |
-| **MED** | Doc 03 | Header + §Architecture | 7×19 as canonical | REWRITE — add decoration caveat status note |
+| **MED** | Doc 03 | Header + §Architecture | 7×19 as canonical | ~~REWRITE~~ **CLOSED** — decoration caveat status note added |
 | **MED** | Doc 01 | Part III Drives table | Asymmetric drives | PATCH — replace 2-drive rows with 4-drive summary |
 | **MED** | Doc 17 | §2.5 | 5-type shadow taxonomy | REWRITE — replace with 4-type canonical model |
 | **MED** | REGISTRY | Line 301 | Asymmetric drives | PATCH — update description |
-| **LOW** | Doc 17 | Line 72 | 7×19 as invariant | PATCH — one sentence fix |
-| **LOW** | Doc 09e | §7 | 10-step protocol | REWRITE — reference canonical 8-step |
+| **LOW** | Doc 17 | Line 72 | 7×19 as invariant | ~~PATCH~~ **CLOSED** — already resolved |
+| **LOW** | Doc 09e | §7 | 10-step protocol | ~~REWRITE~~ **CLOSED** — cross-reference to Doc 19 §6 |
 | **LOW** | Doc 00 | §6 | Formula restatement | PATCH — add cross-reference note |
-| **LOW** | AUDIT_Gaps | Multiple | 10-step references | PATCH — update to reflect resolution |
+| **LOW** | AUDIT_Gaps | Multiple | 10-step references | ~~PATCH~~ **CLOSED** — updated to reflect resolution |
 | **NONE** | Doc 08 | §10.1–10.2 | Formula restatement | Already has cross-refs — no action |
 
 ---
