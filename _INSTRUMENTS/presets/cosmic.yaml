@@ -1,0 +1,77 @@
+# HoloOS Scaffolding Preset: Cosmic/Astrophysical
+# Pre-populates archetype states with cosmic-relevant defaults.
+# Used by the scaffold when creating holons in the cosmic domain.
+
+domain_name: cosmic
+description: >
+  Cosmic/astrophysical domain preset. Maps archetypal dynamics to stellar
+  and galactic processes: stellar configuration, nuclear processes,
+  gravitational pressure, nucleosynthesis, element signatures, supernova
+  thresholds, galactic environments, and element dispersion. The fundamental
+  nature is the transformation of matter and energy across cosmic time.
+
+archetype_defaults:
+  matrix:
+    label: stellar_configuration
+    description: "The current configuration — mass, composition, and evolutionary stage"
+    nature: current_configuration
+    metric_hint: "Stellar parameters: mass, luminosity, temperature, age"
+
+  potentiator:
+    label: nuclear_processes
+    description: "The possibility space — fusion reactions, nucleosynthetic pathways"
+    nature: possibility_space
+    metric_hint: "Available fusion chains determined by temperature and composition"
+
+  catalyst:
+    label: gravitational_pressure
+    description: "Perturbation — gravitational compression driving nuclear ignition"
+    nature: perturbation
+    metric_hint: "Gravitational collapse as the fundamental stellar catalyst"
+
+  experience:
+    label: nucleosynthesis
+    description: "The state update — creation of new elements through nuclear fusion"
+    nature: state_update
+    metric_hint: "Element production rates and composition changes over time"
+
+  significator:
+    label: element_signature
+    description: "The identity pattern — the spectral and compositional fingerprint"
+    nature: identity_pattern
+    metric_hint: "Elemental abundances that uniquely identify a star's history"
+
+  transformation:
+    label: supernova_threshold
+    description: "Phase transition — when the star exhausts fuel and collapses/explodes"
+    nature: phase_transition
+    metric_hint: "Critical mass and fusion endpoint triggering catastrophic change"
+
+  great_way:
+    label: galactic_environment
+    description: "The operating container — the galaxy, local group, cosmic web"
+    nature: operating_container
+    metric_hint: "Galactic structure, dark matter halo, interstellar medium"
+
+  choice:
+    label: element_dispersion
+    description: "The polarity commitment — where and how elements are distributed"
+    nature: polarity_commitment
+    metric_hint: "Recycling pathways: remain in star, eject to ISM, form planets"
+
+drive_defaults:
+  agency: 0.8    # Stars have enormous autonomous energy output
+  communion: 0.3 # Stars are isolated; interaction is rare and catastrophic
+  eros: 0.9      # Immense drive toward fusion, energy output, transformation
+  agape: 0.5     # Supernova enrichment is 'giving back' to the cosmos
+
+typical_shadows:
+  - premature_collapse    # Ending before necessary processes complete
+  - runaway_fusion        # Uncontrolled energy output — nova without enrichment
+  - stellar_isolation     # Refusing to interact with interstellar medium
+  - entropy_denial        # Ignoring the second law — resisting necessary decay
+  - mass_worship          # Over-valuing massive stars, ignoring red dwarfs
+
+metrics_expectations:
+  gz_range: [0.3, 0.9]    # High GZ for stable main-sequence stars
+  pz_range: [0.2, 0.7]    # PZ moderate — cosmic systems follow physics strictly

@@ -1,0 +1,76 @@
+# HoloOS Scaffolding Preset: Quantum Mechanics
+# Pre-populates archetype states with quantum-relevant defaults.
+# Used by the scaffold when creating holons in the quantum domain.
+
+domain_name: quantum
+description: >
+  Quantum mechanics domain preset. Maps archetypal dynamics to quantum
+  phenomena: superposition, measurement, decoherence, and basis selection.
+  The fundamental nature here is probabilistic potentiality collapsing
+  through interaction into definite states.
+
+archetype_defaults:
+  matrix:
+    label: wave_function
+    description: "The full superposition state — all possibilities coexisting before measurement"
+    nature: potentiality_field
+    metric_hint: "Represents the complete quantum state before observation"
+
+  potentiator:
+    label: probability_amplitudes
+    description: "The space of possible outcomes with their likelihood weights"
+    nature: possibility_space
+    metric_hint: "Squared magnitudes give measurement probabilities"
+
+  catalyst:
+    label: measurement_interaction
+    description: "Any perturbation that forces the system to reveal definite properties"
+    nature: perturbation
+    metric_hint: "The act of observation that disrupts the superposition"
+
+  experience:
+    label: collapse_state
+    description: "The definite state that emerges after measurement — an update to reality"
+    nature: state_update
+    metric_hint: "Information gain from quantum measurement"
+
+  significator:
+    label: quantum_number_set
+    description: "The identity pattern — the conserved quantities that define the system"
+    nature: identity_pattern
+    metric_hint: "Quantum numbers (spin, charge, flavor) as identity markers"
+
+  transformation:
+    label: decoherence_event
+    description: "Phase transition where quantum coherence is lost to the environment"
+    nature: phase_transition
+    metric_hint: "Speed of decoherence determines quantum-to-classical boundary"
+
+  great_way:
+    label: classical_environment
+    description: "The macroscopic operating container that defines the classical regime"
+    nature: operating_container
+    metric_hint: "Thermal and environmental coupling that enforces classicality"
+
+  choice:
+    label: basis_selection
+    description: "The polarity commitment — choosing which basis to measure in"
+    nature: polarity_commitment
+    metric_hint: "Conjugate variable pairs (position/momentum, time/energy)"
+
+drive_defaults:
+  agency: 0.7    # Systems actively evolve under Hamiltonian dynamics
+  communion: 0.4 # Entanglement creates non-local correlations but isolation is default
+  eros: 0.8      # Strong drive toward specific measurement outcomes
+  agape: 0.3     # Rare unconditional collapse — most collapse is selective
+
+typical_shadows:
+  - measurement_backaction    # Observer effect distorting what is observed
+  - decoherence_denial        # Ignoring environmental coupling
+  - basis_mistake             # Measuring in the wrong basis — getting wrong answers
+  - superposition_fetish      # Over-attributing quantum effects to macro systems
+  - collapse_haste            # Prematurely fixing states before exploring potential
+
+metrics_expectations:
+  gz_range: [0.1, 0.9]    # Quantum systems can have very low or very high GZ
+  pz_range: [0.2, 0.8]    # PZ varies with decoherence time and system complexity

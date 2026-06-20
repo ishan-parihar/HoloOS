@@ -1,0 +1,76 @@
+# HoloOS Scaffolding Preset: Biological
+# Pre-populates archetype states with biological-relevant defaults.
+# Used by the scaffold when creating holons in the biological domain.
+
+domain_name: biological
+description: >
+  Biological domain preset. Maps archetypal dynamics to living systems:
+  genome, epigenome, environmental stimulus, gene expression, cell identity,
+  differentiation, and lineage commitment. The fundamental nature is
+  self-organizing complexity maintaining far-from-equilibrium states.
+
+archetype_defaults:
+  matrix:
+    label: genome
+    description: "The current genetic configuration — the blueprint and its history"
+    nature: current_configuration
+    metric_hint: "Complete DNA sequence with epigenetic marks as working matrix"
+
+  potentiator:
+    label: epigenome
+    description: "The possibility space — which genes could be expressed under conditions"
+    nature: possibility_space
+    metric_hint: "Methylation patterns, histone modifications as latent potential"
+
+  catalyst:
+    label: environmental_stimulus
+    description: "External signals that perturb the system — nutrients, toxins, signals"
+    nature: perturbation
+    metric_hint: "Any factor that triggers cellular response or adaptation"
+
+  experience:
+    label: gene_expression
+    description: "The state update — which genes are turned on/off in response"
+    nature: state_update
+    metric_hint: "Transcriptomic changes as lived experience of the cell"
+
+  significator:
+    label: cell_identity
+    description: "The identity pattern — what kind of cell this is and what it does"
+    nature: identity_pattern
+    metric_hint: "Cell type markers, functional role, lineage position"
+
+  transformation:
+    label: differentiation_signal
+    description: "Phase transition where a cell commits to a new fate"
+    nature: phase_transition
+    metric_hint: "Waddington landscape crossings — irreversible fate decisions"
+
+  great_way:
+    label: tissue_environment
+    description: "The operating container — the tissue, organ, and organism context"
+    nature: operating_container
+    metric_hint: "Microenvironment signals that constrain cellular behavior"
+
+  choice:
+    label: lineage_commitment
+    description: "The polarity commitment — choosing a developmental path"
+    nature: polarity_commitment
+    metric_hint: "Binary fate decisions at branch points in development"
+
+drive_defaults:
+  agency: 0.6    # Cells have autonomous behavior but are constrained
+  communion: 0.8 # High intercellular signaling and cooperation
+  eros: 0.7      # Strong drive toward growth, replication, differentiation
+  agape: 0.6     # Cells sacrifice for organism — apoptosis as selfless act
+
+typical_shadows:
+  - cancer_shadow    # Agency without communion — uncontrolled growth
+  - autoimmune       # Self/other boundary failure — attacking own tissue
+  - degeneration     # Loss of regenerative capacity — giving up on repair
+  - rigidity         # Over-commitment to one identity — loss of plasticity
+  - parasitism       # Taking communion without giving — exploitation of host
+
+metrics_expectations:
+  gz_range: [0.3, 0.8]    # Biological systems show moderate to high coherence
+  pz_range: [0.4, 0.9]    # PZ high due to complex adaptive organization

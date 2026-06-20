@@ -1,0 +1,77 @@
+# HoloOS Scaffolding Preset: Social/Collective
+# Pre-populates archetype states with social-relevant defaults.
+# Used by the scaffold when creating holons in the social/collective domain.
+
+domain_name: social
+description: >
+  Social/collective domain preset. Maps archetypal dynamics to societies
+  and civilizations: institutions, cultural movements, historical events,
+  cultural adaptation, collective identity, revolution thresholds, global
+  context, and civilizational direction. The fundamental nature is emergent
+  collective intelligence and meaning-making at scale.
+
+archetype_defaults:
+  matrix:
+    label: institutions
+    description: "The current configuration — established structures, norms, power arrangements"
+    nature: current_configuration
+    metric_hint: "Institutional maturity, stability, legitimacy as working matrix"
+
+  potentiator:
+    label: cultural_movements
+    description: "The possibility space — emerging ideas, values, grassroots energy"
+    nature: possibility_space
+    metric_hint: "Latent cultural potential waiting for catalytic moments"
+
+  catalyst:
+    label: historical_events
+    description: "Perturbation — crises, wars, discoveries, charismatic leaders"
+    nature: perturbation
+    metric_hint: "Events that destabilize existing order and create openings"
+
+  experience:
+    label: cultural_adaptation
+    description: "The state update — how societies process and integrate change"
+    nature: state_update
+    metric_hint: "Collective sense-making, institutional reform, norm shifts"
+
+  significator:
+    label: collective_identity
+    description: "The identity pattern — who are 'we'? Shared myths, flags, stories"
+    nature: identity_pattern
+    metric_hint: "National/cultural identity coherence and flexibility"
+
+  transformation:
+    label: revolution_threshold
+    description: "Phase transition — when accumulated tension forces systemic change"
+    nature: phase_transition
+    metric_hint: "Revolution, reformation, paradigm shift in collective consciousness"
+
+  great_way:
+    label: global_context
+    description: "The operating container — geopolitical, economic, ecological systems"
+    nature: operating_container
+    metric_hint: "Global interconnection constraining and enabling local action"
+
+  choice:
+    label: civilizational_direction
+    description: "The polarity commitment — choosing a collective path forward"
+    nature: polarity_commitment
+    metric_hint: "Ideological commitments, policy directions, cultural values"
+
+drive_defaults:
+  agency: 0.5    # Individual agency constrained by collective dynamics
+  communion: 0.9 # Very high — social systems are fundamentally about connection
+  eros: 0.6      # Collective drive toward growth, expansion, progress
+  agape: 0.4     # Rare in collectives — tend toward tribalism over universalism
+
+typical_shadows:
+  - mob_mentality     # Loss of individual agency in group dynamics
+  - institutional_rigidity # Institutions resisting necessary change
+  - tribalism         # In-group/out-group polarization
+  - propaganda        # Manipulation of collective meaning-making
+  - civilizational_narcissism # Collective grandiosity and denial
+
+metrics_expectations:
+  gz_range: [0.2, 0.7]    # Social coherence often low despite apparent order
+  pz_range: [0.3, 0.8]    # PZ driven by collective meaning-making capacity

@@ -28,6 +28,7 @@ from lib import harness as hr
 from lib.metrics import compute_all_metrics
 from lib import archetype as arch
 from lib import attractor as attr
+from lib import archetype_lens as lens
 
 # ─── Output helpers ───────────────────────────────────────────
 def green(s):  return f"\033[32m{s}\033[0m"
@@ -4226,6 +4227,427 @@ def _compute_harmonize(states: dict) -> dict:
     return result
 
 
+# ─── INSTRUMENT commands ────────────────────────────────────────────────
+
+# ─── shadows ────────────────────────────────────────────────────────────
+def cmd_shadows(args):
+    """Analyze shadow conditions across all archetype states for a holon."""
+    holon = find_holon_by_id(args.holon_id)
+    if not holon:
+        print(red(f"❌ Not found: {args.holon_id}"))
+        return 1
+
+    result = lens.analyze_shadows(holon.path)
+
+    if args.json:
+        out(result, as_json=True)
+        return 0
+
+    print(bold(f"\nShadow Analysis — {holon.name} ({holon.holon_id})\n"))
+
+    archetypes = result.get("archetypes", {})
+    if not archetypes:
+        print(dim("  No archetype state files found"))
+        return 0
+
+    for name, data in archetypes.items():
+        label = arch.ARCHETYPE_LABELS.get(name, name)
+        scores = data.get("scores", {})
+        active = data.get("active_shadows", [])
+        intensity = data.get("intensity", 0)
+
+        # Visual intensity bar
+        bar_len = int(intensity * 40)
+        bar = "█" * bar_len + "░" * (40 - bar_len)
+
+        status_color = green if intensity < 0.2 else (yellow if intensity < 0.5 else red)
+        status_label = "clean" if intensity < 0.1 else (
+            "mild" if intensity < 0.3 else (
+            "moderate" if intensity < 0.6 else "heavy"))
+
+        print(bold(f"  {label} ({data.get('role', name)})"))
+        print(f"    State:      {data.get('state', '?')}")
+        print(f"    Intensity:  {bar} {intensity:.2f} — {status_color(status_label)}")
+        print(f"    Fractures:  {data.get('fracture_count', 0)}  |  Horizon: {data.get('horizon_count', 0)}")
+
+        if scores:
+            print(f"    Dark  Add:  {scores.get('dark_addiction', 0):.2f}   "
+                  f"Allergy: {scores.get('dark_allergy', 0):.2f}")
+            print(f"    Gold  Add:  {scores.get('golden_addiction', 0):.2f}   "
+                  f"Allergy: {scores.get('golden_allergy', 0):.2f}")
+
+        if active:
+            print(f"    Active:     {', '.join(active)}")
+        print()
+
+    composite = result.get("composite", {})
+    ci = composite.get("intensity", 0)
+    status = composite.get("integration_status", "?")
+    total_active = composite.get("total_active_shadows", 0)
+
+    print(bold(f"  Composite Shadow Intensity: {ci:.3f}"))
+    print(f"  Integration Status:         {bold(status)}")
+    print(f"  Total Active Shadows:       {total_active}")
+
+    return 0
+
+
+# ─── evolution ──────────────────────────────────────────────────────────
+def cmd_evolution(args):
+    """Show evolutionary trajectory (Pz, G_z, direction, transitions)."""
+    holon = find_holon_by_id(args.holon_id)
+    if not holon:
+        print(red(f"❌ Not found: {args.holon_id}"))
+        return 1
+
+    result = lens.evolution_trajectory(holon.path)
+
+    if args.json:
+        out(result, as_json=True)
+        return 0
+
+    print(bold(f"\nEvolutionary Trajectory — {holon.name} ({holon.holon_id})\n"))
+
+    direction = result.get("direction", "?")
+    polarity = result.get("polarity", "?")
+    gz = result.get("G_z", 0)
+    pz = result.get("P_z", 0)
+    gradient = result.get("gradient_psi", 0)
+    total = result.get("total_health", 0)
+    suggestion = result.get("suggestion", "")
+    octave = result.get("octave_id", "?")
+    level = result.get("octave_level", 0)
+
+    print(bold("  Metrics"))
+    print(f"  {'─' * 50}")
+    print(f"  G_z (Goldilocks Coherence):  {gz:.2f}")
+    print(f"  P_z (Transcendental Tension): {pz:.2f}")
+    print(f"  Total Health (G_z × P_z):     {total:.2f}")
+    print(f"  Gradient ∇Ψ:                  {gradient:.4f}")
+    print()
+
+    print(bold("  Position"))
+    print(f"  {'─' * 50}")
+    print(f"  Octave:     {octave}")
+    print(f"  Level:      {level}")
+    print()
+
+    # Direction with arrow
+    dir_arrows = {
+        "evolving": green("↑ EVOLVING"),
+        "consolidating": yellow("→ CONSOLIDATING"),
+        "equilibrium": cyan("≡ EQUILIBRIUM"),
+    }
+    print(bold("  Direction"))
+    print(f"  {'─' * 50}")
+    print(f"  Current:    {dir_arrows.get(direction, direction)}")
+    print(f"  Polarity:   {polarity}")
+    print()
+
+    print(bold("  Recommendation"))
+    print(f"  {'─' * 50}")
+    print(f"  {suggestion}")
+    print()
+
+    # Visual health gauge
+    gz_bar = int(gz / 100 * 20)
+    pz_bar = int(pz / 100 * 20)
+    print(f"  G_z: {'█' * gz_bar}{'░' * (20 - gz_bar)} {gz:.0f}/100")
+    print(f"  P_z: {'█' * pz_bar}{'░' * (20 - pz_bar)} {pz:.0f}/100")
+
+    return 0
+
+
+# ─── octave ─────────────────────────────────────────────────────────────
+def cmd_octave(args):
+    """Show dimensional position in the 7^n × 4 holarchical tree."""
+    holon = find_holon_by_id(args.holon_id)
+    if not holon:
+        print(red(f"❌ Not found: {args.holon_id}"))
+        return 1
+
+    result = lens.octave_position(holon.path)
+
+    if args.json:
+        out(result, as_json=True)
+        return 0
+
+    print(bold(f"\nOctave Position — {holon.name} ({holon.holon_id})\n"))
+    print(f"  Octave:           {result.get('octave_id', '?')}")
+    print(f"  Octave Level:     {result.get('octave_level', 0)}")
+    print(f"  Density:          {result.get('density_number', 0)} — {result.get('density_name', '?')}")
+    print(f"  Sub-Density:      {result.get('sub_density_number', 0)} — {result.get('sub_density_name', '?')}")
+    print(f"  Quadrant:         {result.get('quadrant', '—')}")
+    print()
+    print(bold("  Holarchical Path"))
+    print(f"  {'─' * 50}")
+    print(f"  {result.get('tree_path', 'unpositioned')}")
+    print()
+    print(f"  Position in octave: {result.get('position_index', 0)} / {result.get('total_positions_in_octave', 196)}")
+
+    return 0
+
+
+# ─── compare ────────────────────────────────────────────────────────────
+def cmd_compare(args):
+    """Compare two holons by archetype states, drives, and shadow conditions."""
+    result = lens.compare_holons(args.id1, args.id2)
+
+    if args.json:
+        out(result, as_json=True)
+        return 0
+
+    if "error" in result:
+        print(red(f"❌ {result['error']}"))
+        return 1
+
+    ids = result.get("holons", [])
+    print(bold(f"\nHolon Comparison — {ids[0]} vs {ids[1]}\n"))
+
+    # Drive differences
+    print(bold("  Drive Differences"))
+    print(f"  {'─' * 50}")
+    for key, diff in result.get("drive_differences", {}).items():
+        d = diff.get("difference", 0)
+        arrow = green(f"+{d:.1f}") if d > 0 else (red(f"{d:.1f}") if d < 0 else cyan("0.0"))
+        print(f"    {key:12s}: {ids[0]}={diff.get(ids[0], 0):6.1f}  "
+              f"{ids[1]}={diff.get(ids[1], 0):6.1f}  Δ={arrow}")
+    print()
+
+    # Shadow differences
+    print(bold("  Shadow Differences"))
+    print(f"  {'─' * 50}")
+    sd = result.get("shadow_differences", {})
+    int_diff = sd.get("intensity", {})
+    print(f"    Intensity:   {ids[0]}={int_diff.get(ids[0], 0):.3f}  "
+          f"{ids[1]}={int_diff.get(ids[1], 0):.3f}")
+    ac = sd.get("active_count", {})
+    print(f"    Active:      {ids[0]}={ac.get(ids[0], 0)}  {ids[1]}={ac.get(ids[1], 0)}")
+    print()
+
+    # State distributions
+    print(bold("  State Distributions"))
+    print(f"  {'─' * 50}")
+    for hid, dist in result.get("state_distributions", {}).items():
+        print(f"    {hid}: {dist}")
+    print()
+
+    # Structural differences
+    print(bold("  Structural Differences"))
+    print(f"  {'─' * 50}")
+    struct = result.get("structural_differences", {})
+    only_first = struct.get("only_in_first", [])
+    only_second = struct.get("only_in_second", [])
+    if only_first:
+        print(f"    Only in {ids[0]}: {', '.join(only_first)}")
+    if only_second:
+        print(f"    Only in {ids[1]}: {', '.join(only_second)}")
+    if not only_first and not only_second:
+        print(green("    ✓ Same archetype set"))
+    print()
+
+    return 0
+
+
+# ─── domain-synth ────────────────────────────────────────────────────────
+def cmd_domain_synth(args):
+    """Synthesize metrics across all holons under a directory."""
+    domain_path = Path(args.path)
+    if not domain_path.is_absolute():
+        # Try relative to repo root
+        root = find_repo_root()
+        domain_path = root / args.path if not domain_path.exists() else domain_path
+
+    result = lens.synthesize_domain(domain_path)
+
+    if args.json:
+        out(result, as_json=True)
+        return 0
+
+    if "error" in result:
+        print(red(f"❌ {result['error']}"))
+        return 1
+
+    count = result.get("holon_count", 0)
+    print(bold(f"\nDomain Synthesis — {domain_path.name} ({count} holons)\n"))
+
+    if count == 0:
+        print(dim("  No holons found under this path"))
+        return 0
+
+    holon_names = result.get("holon_names", [])
+    print(bold("  Holons"))
+    print(f"  {'─' * 50}")
+    for name in holon_names:
+        print(f"    • {name}")
+    print()
+
+    # Average drives
+    print(bold("  Average Drives"))
+    print(f"  {'─' * 50}")
+    avg = result.get("avg_drives", {})
+    for key in ("eros", "agape", "agency", "communion"):
+        v = avg.get(key, 0)
+        bar_len = int(v / 100 * 40)
+        bar = "█" * bar_len + "░" * (40 - bar_len)
+        print(f"    {key:12s}: {bar} {v:.1f}")
+    print()
+
+    # Shadows
+    print(bold("  Aggregate Shadows"))
+    print(f"  {'─' * 50}")
+    agg = result.get("aggregate_shadows", {})
+    print(f"    Fractures:  {agg.get('total_fractures', 0)}")
+    print(f"    Horizon:    {agg.get('total_horizon', 0)}")
+    print()
+
+    # Integration summary
+    print(bold("  Integration Status"))
+    print(f"  {'─' * 50}")
+    for status, cnt in result.get("integration_summary", {}).items():
+        print(f"    {status:20s}: {cnt}")
+    print()
+
+    # Patterns
+    patterns = result.get("patterns", [])
+    if patterns:
+        print(bold("  Patterns Detected"))
+        print(f"  {'─' * 50}")
+        for p in patterns:
+            print(f"    • {p.get('type', '?')}: {p.get('value', p.get('description', ''))}")
+        print()
+
+    # Anomalies
+    anomalies = result.get("anomalies", [])
+    if anomalies:
+        print(bold("  Anomalies"))
+        print(f"  {'─' * 50}")
+        for a in anomalies:
+            flag = red("▲ HIGH") if a["type"] == "high" else yellow("▼ LOW")
+            print(f"    {a.get('holon', '?'):30s}  {a.get('metric', '?'):20s}  "
+                  f"{a.get('value', 0):.2f}  {flag}")
+        print()
+
+    return 0
+
+
+# ─── lens (master command) ──────────────────────────────────────────────
+def cmd_lens(args):
+    """Complete holonic analysis: archetypes, drives, shadows, evolution, position."""
+    result = lens.apply_lens(args.holon_id)
+
+    if args.json:
+        out(result, as_json=True)
+        return 0
+
+    if "error" in result:
+        print(red(f"❌ {result['error']}"))
+        return 1
+
+    print(bold(f"\n{'═' * 60}"))
+    print(bold(f"  HOLOS LENS — {result.get('holon_name', '?')} ({result.get('holon_id', '?')})"))
+    print(bold(f"{'═' * 60}\n"))
+
+    health = result.get("health_rating", "?")
+    health_colors = {
+        "thriving": green("✦ THRIVING"),
+        "healthy": green("✓ HEALTHY"),
+        "developing": yellow("↓ DEVELOPING"),
+        "shadow_heavy": red("⚠ SHADOW HEAVY"),
+        "depleted": red("✗ DEPLETED"),
+    }
+    print(bold(f"  Health Rating: {health_colors.get(health, health)}\n"))
+
+    # Metrics
+    metrics = result.get("metrics", {})
+    gz = metrics.get("G_z", 0) or 0
+    pz = metrics.get("P_z", 0) or 0
+    total = metrics.get("total_health", 0) or 0
+    gradient = metrics.get("gradient_psi", 0) or 0
+
+    print(bold("  Core Metrics"))
+    print(f"  {'─' * 56}")
+    print(f"    G_z (Goldilocks Coherence):  {gz:.2f}")
+    print(f"    P_z (Transcendental Tension): {pz:.2f}")
+    print(f"    Total Health (G_z × P_z):     {total:.2f}")
+    print(f"    Gradient ∇Ψ:                  {gradient:.4f}")
+    print()
+
+    # Drives
+    drives = result.get("drives", {})
+    if drives:
+        print(bold("  Canonical Drives"))
+        print(f"  {'─' * 56}")
+        for k in ("eros", "agape", "agency", "communion"):
+            v = drives.get(k, 0)
+            bar_len = int(v / 100 * 30)
+            bar = "█" * bar_len + "░" * (30 - bar_len)
+            print(f"    {k:12s}: {bar} {v:.1f}/100")
+        print()
+
+    # Shadows
+    shadows = result.get("shadows", {})
+    composite = shadows.get("composite", {})
+    print(bold("  Shadow Conditions"))
+    print(f"  {'─' * 56}")
+    ci = composite.get("intensity", 0)
+    int_status = composite.get("integration_status", "?")
+    total_active = composite.get("total_active_shadows", 0)
+    print(f"    Composite Intensity: {ci:.3f}")
+    print(f"    Integration Status:  {bold(int_status)}")
+    print(f"    Active Shadows:      {total_active}")
+
+    # Per-archetype shadow summary
+    arch_shadows = shadows.get("archetypes", {})
+    if arch_shadows:
+        print(f"    {'Archetype':16s} {'Intensity':>10s} {'Active':>8s}")
+        for name, data in arch_shadows.items():
+            label = arch.ARCHETYPE_LABELS.get(name, name)[:15]
+            print(f"    {label:16s} {data.get('intensity', 0):10.3f} "
+                  f"{len(data.get('active_shadows', [])):8d}")
+    print()
+
+    # Evolution
+    evo = result.get("evolution", {})
+    direction = evo.get("direction", "?")
+    polarity = evo.get("polarity", "?")
+    suggestion = evo.get("suggestion", "")
+    print(bold("  Evolutionary Direction"))
+    print(f"  {'─' * 56}")
+    print(f"    Direction:   {direction}")
+    print(f"    Polarity:    {polarity}")
+    print(f"    Suggestion:  {suggestion}")
+    print()
+
+    # Position
+    pos = result.get("position", {})
+    print(bold("  Dimensional Position"))
+    print(f"  {'─' * 56}")
+    print(f"    Octave:      {pos.get('octave_id', '?')}")
+    print(f"    Density:     {pos.get('density_number', 0)} — {pos.get('density_name', '?')}")
+    print(f"    Sub-Density: {pos.get('sub_density_number', 0)} — {pos.get('sub_density_name', '?')}")
+    print(f"    Quadrant:    {pos.get('quadrant', '—')}")
+    print(f"    Tree Path:   {pos.get('tree_path', 'unpositioned')}")
+    print()
+
+    # Archetype states summary
+    archetypes = result.get("archetypes", {})
+    if archetypes:
+        print(bold(f"  Archetype States ({len(archetypes)}/8)"))
+        print(f"  {'─' * 56}")
+        for name, data in archetypes.items():
+            label = arch.ARCHETYPE_LABELS.get(name, name)[:15]
+            state = data.get("state", "?")
+            pol = data.get("polarity", "?")
+            dim = data.get("dimension", "?")
+            print(f"    {label:16s}  {state:14s}  {pol:10s}  {dim}")
+        print()
+
+    print(f"{'═' * 60}")
+
+    return 0
+
+
 def main():
     p = argparse.ArgumentParser(description="holos — HoloOS CLI")
     p.add_argument("--json", action="store_true", help="Machine-readable JSON output")
@@ -4858,6 +5280,44 @@ def main():
     hz.add_argument("holon_id", help="Holon ID")
     hz.add_argument("--json", action="store_true")
     hz.set_defaults(func=cmd_harmonize)
+
+    # ── INSTRUMENT commands ──────────────────────────────────────
+    # shadows
+    sh = sub.add_parser("shadows", help="Analyze shadow conditions across all archetypes")
+    sh.add_argument("holon_id", help="Holon ID")
+    sh.add_argument("--json", action="store_true")
+    sh.set_defaults(func=cmd_shadows)
+
+    # evolution
+    ev = sub.add_parser("evolution", help="Show evolutionary trajectory (Pz, direction)")
+    ev.add_argument("holon_id", help="Holon ID")
+    ev.add_argument("--json", action="store_true")
+    ev.set_defaults(func=cmd_evolution)
+
+    # octave
+    oc = sub.add_parser("octave", help="Show dimensional position in the 7^n x 4 tree")
+    oc.add_argument("holon_id", help="Holon ID")
+    oc.add_argument("--json", action="store_true")
+    oc.set_defaults(func=cmd_octave)
+
+    # compare
+    cp = sub.add_parser("compare", help="Compare two holons by archetype states and drives")
+    cp.add_argument("id1", help="First holon ID")
+    cp.add_argument("id2", help="Second holon ID")
+    cp.add_argument("--json", action="store_true")
+    cp.set_defaults(func=cmd_compare)
+
+    # domain-synth
+    ds = sub.add_parser("domain-synth", help="Synthesize metrics across holons in a directory")
+    ds.add_argument("path", help="Directory path containing holons")
+    ds.add_argument("--json", action="store_true")
+    ds.set_defaults(func=cmd_domain_synth)
+
+    # lens
+    le = sub.add_parser("lens", help="Complete holonic analysis (the master instrument)")
+    le.add_argument("holon_id", help="Holon ID")
+    le.add_argument("--json", action="store_true")
+    le.set_defaults(func=cmd_lens)
 
     args = p.parse_args()
     # Propagate global flags to args namespace for subcommands

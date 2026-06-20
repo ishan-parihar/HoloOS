@@ -1,0 +1,76 @@
+# HoloOS Scaffolding Preset: Psychological
+# Pre-populates archetype states with psychological-relevant defaults.
+# Used by the scaffold when creating holons in the psychological domain.
+
+domain_name: psychological
+description: >
+  Psychological domain preset. Maps archetypal dynamics to the psyche:
+  ego structure, unconscious potential, life events, insight, self-narrative,
+  crisis thresholds, social context, and value commitments. The fundamental
+  nature is meaning-making through narrative and integration.
+
+archetype_defaults:
+  matrix:
+    label: ego_structure
+    description: "The current configuration — conscious identity, defense patterns, worldview"
+    nature: current_configuration
+    metric_hint: "Ego strength, defense maturity, cognitive schema as working matrix"
+
+  potentiator:
+    label: unconscious_potential
+    description: "The possibility space — repressed material, shadow, archetypal energies"
+    nature: possibility_space
+    metric_hint: "Depth of unconscious reserves and unexplored psychic territory"
+
+  catalyst:
+    label: life_event
+    description: "Perturbation — any experience that challenges existing structures"
+    nature: perturbation
+    metric_hint: "Trauma, loss, achievement, encounter — forces psychic adjustment"
+
+  experience:
+    label: insight_learning
+    description: "The state update — new understanding that reorganizes psychic structures"
+    nature: state_update
+    metric_hint: "Aha moments, integration, reprocessing of experience into meaning"
+
+  significator:
+    label: self_narrative
+    description: "The identity pattern — the story one tells about who one is"
+    nature: identity_pattern
+    metric_hint: "Narrative coherence, identity flexibility, self-concept stability"
+
+  transformation:
+    label: crisis_threshold
+    description: "Phase transition — breakdown of old structures enabling emergence of new"
+    nature: phase_transition
+    metric_hint: "Developmental crises, dark night of the soul, ego death/rebirth"
+
+  great_way:
+    label: social_context
+    description: "The operating container — relationships, culture, therapeutic setting"
+    nature: operating_container
+    metric_hint: "Interpersonal field and cultural narratives that shape psyche"
+
+  choice:
+    label: value_commitment
+    description: "The polarity commitment — choosing what matters, taking a stand"
+    nature: polarity_commitment
+    metric_hint: "Values clarification, moral development, individuation choices"
+
+drive_defaults:
+  agency: 0.6    # Agency through self-knowledge, tempered by unconscious forces
+  communion: 0.7 # Deep need for connection, but shadow of isolation
+  eros: 0.7      # Driven toward meaning, beauty, connection, integration
+  agape: 0.5     # Growth toward unconditional self-acceptance and compassion
+
+typical_shadows:
+  - projection          # Seeing shadow material in others rather than self
+  - dissociation        # Disconnecting from painful experience
+  - grandiosity         # Inflated ego compensating for hidden inadequacy
+  - codependency        # Losing self in others — communion without agency
+  - intellectualization # Using understanding as defense against feeling
+
+metrics_expectations:
+  gz_range: [0.2, 0.8]    # Varies widely with psychological health and development
+  pz_range: [0.3, 0.9]    # High PZ when meaning-making is active
