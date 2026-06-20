@@ -2,7 +2,8 @@
 """Scaffold the COMPLETE _CREATION knowledge base from scratch.
 
 Builds the full octave directory tree with archetype state files at every
-holon position.
+holon position. Schema version 6.0 with enriched archetype states, quadrant
+files, and structural directories.
 
 Structure:
   CO/ SO/ GO/  → 7 densities × 7 sub-densities × 4 quadrants = 196 holons each
@@ -10,16 +11,15 @@ Structure:
 
 Each holon directory gets:
   _meta.yaml, _kb.yaml, 8 archetype state files, quadrants/ (UL/UR/LL/LR.yaml)
+  evidence/, synthesis/, open_questions/
 
 Holon ID format:  H.{scale_code}.{type_code}.{slug}
-
 Usage:
     python3 _INSTRUMENTS/scaffold_full_kb.py
     python3 _INSTRUMENTS/scaffold_full_kb.py --dry-run
 """
 
 import argparse
-import copy
 import sys
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
@@ -58,7 +58,7 @@ DENSITIES = {
     1: {
         "label": "D1",
         "name": "Primordial Awareness",
-        "drive_scale": 0.15,   # low drives — elemental / mineral
+        "drive_scale": 0.15,
         "matrix_default": "conditioned",
         "potentiator_default": "blocked",
         "experience_default": "latent",
@@ -127,10 +127,169 @@ SUB_DENSITY_NAMES = {
 
 # Quadrant info for _meta
 QUADRANT_INFO = {
-    "UL": {"label": "Interior-Individual", "dimension": "Interior"},
-    "UR": {"label": "Exterior-Individual", "dimension": "Exterior"},
-    "LL": {"label": "Interior-Collective", "dimension": "Interior"},
-    "LR": {"label": "Exterior-Collective", "dimension": "Exterior"},
+    "UL": {"label": "Interior-Individual", "dimension": "Interior",
+           "primary_archetypes": ["matrix", "potentiator", "significator"],
+           "dimension_desc": "Consciousness / Subtle Energy"},
+    "UR": {"label": "Exterior-Individual", "dimension": "Exterior",
+           "primary_archetypes": ["matrix", "catalyst", "great_way"],
+           "dimension_desc": "Body / Infrastructure / Behavior"},
+    "LL": {"label": "Interior-Collective", "dimension": "Interior",
+           "primary_archetypes": ["potentiator", "significator", "experience"],
+           "dimension_desc": "Shared Meaning / Cultural Field"},
+    "LR": {"label": "Exterior-Collective", "dimension": "Exterior",
+           "primary_archetypes": ["great_way", "transformation", "choice"],
+           "dimension_desc": "Systems / Institutions / Shared Structures"},
+}
+
+# Archetype ontology definitions
+ARCHETYPE_ONTOLOGY = {
+    "matrix":       {"layer": 1, "reservoir_type": "current",      "cycle_membership": "lesser"},
+    "potentiator":  {"layer": 1, "reservoir_type": "latent",       "cycle_membership": "lesser"},
+    "catalyst":     {"layer": 2, "currency_type": "catalyst",      "cycle_membership": "lesser"},
+    "experience":   {"layer": 2, "currency_type": "experience",    "cycle_membership": "lesser"},
+    "significator": {"layer": 1, "reservoir_type": "identity",     "cycle_membership": "greater"},
+    "transformation": {"layer": 2, "currency_type": "transformation", "cycle_membership": "greater"},
+    "great_way":    {"layer": 1, "reservoir_type": "environment",  "cycle_membership": "greater"},
+    "choice":       {"layer": 2, "currency_type": "choice",        "cycle_membership": "greater"},
+}
+
+# Archetype role labels
+ARCHETYPE_ROLE_LABELS = {
+    "matrix": "Matrix", "potentiator": "Potentiator", "catalyst": "Catalyst",
+    "experience": "Experience", "significator": "Significator",
+    "transformation": "Transformation", "great_way": "Great Way", "choice": "Choice",
+}
+
+# Shadow definitions per archetype
+SHADOW_TEMPLATES = {
+    "matrix": {
+        "dark_addiction": {"type": "dark", "intensity": 0.0,
+                           "manifestation": "Excess Catalyst ingestion — hoarding patterns"},
+        "dark_allergy":   {"type": "dark", "intensity": 0.0,
+                           "manifestation": "Blocked Catalyst — rigid filtering, refusal of input"},
+        "golden_addiction": {"type": "golden", "intensity": 0.0,
+                             "manifestation": "Over-identification with organized pattern"},
+        "golden_allergy":  {"type": "golden", "intensity": 0.0,
+                            "manifestation": "Refusal to consolidate — perpetual dissolution"},
+    },
+    "potentiator": {
+        "dark_addiction": {"type": "dark", "intensity": 0.0,
+                           "manifestation": "Excess Experience — flooding with unprocessed content"},
+        "dark_allergy":   {"type": "dark", "intensity": 0.0,
+                           "manifestation": "Blocked Experience — psychic numbing, dissociation"},
+        "golden_addiction": {"type": "golden", "intensity": 0.0,
+                             "manifestation": "Over-attachment to latent potential"},
+        "golden_allergy":  {"type": "golden", "intensity": 0.0,
+                            "manifestation": "Premature Actualization — forcing emergence"},
+    },
+    "catalyst": {
+        "dark_addiction": {"type": "dark", "intensity": 0.0,
+                           "manifestation": "Overstimulation — flooding with unstructured perturbation"},
+        "dark_allergy":   {"type": "dark", "intensity": 0.0,
+                           "manifestation": "Starvation — deprivation of environmental input"},
+        "golden_addiction": {"type": "golden", "intensity": 0.0,
+                             "manifestation": "Seeking novelty compulsively"},
+        "golden_allergy":  {"type": "golden", "intensity": 0.0,
+                            "manifestation": "Avoidance of all perturbation"},
+    },
+    "experience": {
+        "dark_addiction": {"type": "dark", "intensity": 0.0,
+                           "manifestation": "Overflow — unintegrated output accumulation"},
+        "dark_allergy":   {"type": "dark", "intensity": 0.0,
+                           "manifestation": "Drought — no experiential output generated"},
+        "golden_addiction": {"type": "golden", "intensity": 0.0,
+                             "manifestation": "Over-identification with experiential states"},
+        "golden_allergy":  {"type": "golden", "intensity": 0.0,
+                            "manifestation": "Rejection of felt experience"},
+    },
+    "significator": {
+        "dark_addiction": {"type": "transformation", "intensity": 0.0,
+                           "manifestation": "Identity Churn — perpetual reorganization"},
+        "dark_allergy":   {"type": "transformation", "intensity": 0.0,
+                           "manifestation": "Identity Ossification — rigid lock"},
+        "golden_addiction": {"type": "transformation", "intensity": 0.0,
+                             "manifestation": "Over-attachment to identity pattern"},
+        "golden_allergy":  {"type": "transformation", "intensity": 0.0,
+                            "manifestation": "Identity dissolution — loss of coherent self"},
+    },
+    "transformation": {
+        "dark_addiction": {"type": "transformation", "intensity": 0.0,
+                           "manifestation": "Crisis Addiction — constant crisis-seeking"},
+        "dark_allergy":   {"type": "transformation", "intensity": 0.0,
+                           "manifestation": "Crisis Avoidance — never transitions"},
+        "golden_addiction": {"type": "transformation", "intensity": 0.0,
+                             "manifestation": "Over-attachment to transformative events"},
+        "golden_allergy":  {"type": "transformation", "intensity": 0.0,
+                            "manifestation": "Resistance to all structural change"},
+    },
+    "great_way": {
+        "dark_addiction": {"type": "choice", "intensity": 0.0,
+                           "manifestation": "Premature Order — premature crystallization"},
+        "dark_allergy":   {"type": "choice", "intensity": 0.0,
+                           "manifestation": "Sinkhole of Indifference — depolarization"},
+        "golden_addiction": {"type": "choice", "intensity": 0.0,
+                             "manifestation": "Over-attachment to environmental container"},
+        "golden_allergy":  {"type": "choice", "intensity": 0.0,
+                            "manifestation": "Rejection of environmental support"},
+    },
+    "choice": {
+        "dark_addiction": {"type": "choice", "intensity": 0.0,
+                           "manifestation": "Compulsive Commitment — reflexive polarity lock"},
+        "dark_allergy":   {"type": "choice", "intensity": 0.0,
+                           "manifestation": "Indecision Paralysis — cannot commit"},
+        "golden_addiction": {"type": "choice", "intensity": 0.0,
+                             "manifestation": "Over-identification with polarity choice"},
+        "golden_allergy":  {"type": "choice", "intensity": 0.0,
+                            "manifestation": "Refusal to commit direction"},
+    },
+}
+
+# Boundary pairing per archetype
+BOUNDARY_PAIRS = {
+    "matrix":       {"pair": "potentiator",     "boundary": "lesser",   "flow": "C→M, M→E"},
+    "potentiator":  {"pair": "matrix",          "boundary": "lesser",   "flow": "C→M, M→E"},
+    "catalyst":     {"pair": "experience",      "boundary": "lesser",   "flow": "C→M, M→E"},
+    "experience":   {"pair": "catalyst",        "boundary": "lesser",   "flow": "C→M, M→E"},
+    "significator": {"pair": "great_way",       "boundary": "greater",  "flow": "T→S, S→Ch"},
+    "transformation": {"pair": "choice",        "boundary": "greater",  "flow": "T→S, S→Ch"},
+    "great_way":    {"pair": "significator",    "boundary": "greater",  "flow": "T→S, S→Ch"},
+    "choice":       {"pair": "transformation",  "boundary": "greater",  "flow": "T→S, S→Ch"},
+}
+
+# Default currencies per archetype
+CURRENCY_DEFAULTS = {
+    "matrix": {
+        "ingested": [{"name": "C", "source": "catalyst", "rate": 0.5, "quality": "absent"}],
+        "generated": [{"name": "E", "target": "experience", "rate": 0.5, "quality": "absent"}],
+    },
+    "potentiator": {
+        "ingested": [{"name": "E", "source": "experience", "rate": 0.5, "quality": "absent"}],
+        "generated": [{"name": "C", "target": "catalyst", "rate": 0.5, "quality": "absent"}],
+    },
+    "catalyst": {
+        "ingested": [{"name": "C", "source": "environment", "rate": 0.5, "quality": "absent"}],
+        "generated": [{"name": "C", "target": "matrix", "rate": 0.5, "quality": "absent"}],
+    },
+    "experience": {
+        "ingested": [{"name": "E", "source": "matrix", "rate": 0.5, "quality": "absent"}],
+        "generated": [{"name": "E", "target": "potentiator", "rate": 0.5, "quality": "absent"}],
+    },
+    "significator": {
+        "ingested": [{"name": "E", "source": "experience", "rate": 0.5, "quality": "absent"}],
+        "generated": [{"name": "Ch", "target": "choice", "rate": 0.5, "quality": "absent"}],
+    },
+    "transformation": {
+        "ingested": [{"name": "T", "source": "great_way", "rate": 0.5, "quality": "absent"}],
+        "generated": [{"name": "T", "target": "significator", "rate": 0.5, "quality": "absent"}],
+    },
+    "great_way": {
+        "ingested": [{"name": "Ch", "source": "choice", "rate": 0.5, "quality": "absent"}],
+        "generated": [{"name": "T", "target": "transformation", "rate": 0.5, "quality": "absent"}],
+    },
+    "choice": {
+        "ingested": [{"name": "Ch", "source": "significator", "rate": 0.5, "quality": "absent"}],
+        "generated": [{"name": "Ch", "target": "great_way", "rate": 0.5, "quality": "absent"}],
+    },
 }
 
 # XO structural holons
@@ -203,140 +362,429 @@ def _dir(path: Path, dry_run=False):
 
 
 # ═══════════════════════════════════════════════════════════════════
-# Archetype state defaults (scaled by density)
+# Independent drive value generation (varies by archetype + position)
 # ═══════════════════════════════════════════════════════════════════
 
-def _archetype_states(density_num: int, sub_density_num: int, quadrant: str) -> dict:
-    """Return the 8 archetype state dicts with position-appropriate values."""
-    d = DENSITIES[density_num]
-    base_drive = d["drive_scale"]
+def _independent_drives(base_drive: float, sub_density_num: int,
+                        archetype_name: str, role_label: str) -> dict:
+    """Generate drive values that vary INDEPENDENTLY per archetype.
+
+    Uses a deterministic hash-like offset scheme based on archetype name
+    and sub-density position so drives are never identical across archetypes.
+    """
     # Sub-density adds slight variation (+0 to +0.08)
     drive = min(base_drive + (sub_density_num - 1) * 0.01, 0.95)
 
-    def _drives():
-        return {"eros": round(drive, 2), "agape": round(drive, 2),
-                "agency": round(drive, 2), "communion": round(drive, 2)}
+    # Each archetype gets a unique offset per drive based on its position
+    # in the cycle. This ensures drives vary independently.
+    offsets = {
+        "matrix":       {"agency": -0.08, "communion":  0.05, "eros":  0.03, "agape": -0.02},
+        "potentiator":  {"agency": -0.03, "communion":  0.08, "eros":  0.06, "agape": -0.05},
+        "catalyst":     {"agency":  0.04, "communion": -0.06, "eros":  0.02, "agape": -0.08},
+        "experience":   {"agency": -0.05, "communion":  0.03, "eros": -0.04, "agape":  0.07},
+        "significator": {"agency":  0.06, "communion": -0.04, "eros": -0.03, "agape":  0.05},
+        "transformation": {"agency": 0.02, "communion": -0.08, "eros": 0.08, "agape": -0.04},
+        "great_way":    {"agency": -0.04, "communion":  0.06, "eros": -0.05, "agape":  0.03},
+        "choice":       {"agency":  0.07, "communion": -0.03, "eros": -0.06, "agape":  0.08},
+    }
+    off = offsets.get(archetype_name, {"agency": 0, "communion": 0, "eros": 0, "agape": 0})
 
-    states = {
-        "matrix": {
-            "role": "M", "polarity": "positive", "dimension": "Interior",
-            "state": d["matrix_default"],
-            "drives": _drives(),
-            "shadows": {"submergent_fractures": [], "emergent_horizon": []},
-            "currencies": {"inflow": [], "outflow": []},
-            "boundaries": {"horizontal": 1.0, "vertical": 1.0,
-                           "permeability": "undetermined"},
-        },
-        "potentiator": {
-            "role": "P", "polarity": "negative", "dimension": "Interior",
-            "state": d["potentiator_default"],
-            "drives": _drives(),
-            "shadows": {"submergent_fractures": [], "emergent_horizon": []},
-            "currencies": {"inflow": [], "outflow": []},
-            "boundaries": {"horizontal": 1.0, "vertical": 1.0,
-                           "permeability": "undetermined"},
-        },
-        "catalyst": {
-            "role": "C", "polarity": "positive", "dimension": "Exterior",
-            "state": "undetermined",
-            "drives": _drives(),
-            "shadows": {"submergent_fractures": [], "emergent_horizon": []},
-            "currencies": {"inflow": [], "outflow": []},
-            "boundaries": {"horizontal": 1.0, "vertical": 1.0,
-                           "permeability": "undetermined"},
-        },
-        "experience": {
-            "role": "E", "polarity": "negative", "dimension": "Exterior",
-            "state": d["experience_default"],
-            "drives": _drives(),
-            "shadows": {"submergent_fractures": [], "emergent_horizon": []},
-            "currencies": {"inflow": [], "outflow": []},
-            "boundaries": {"horizontal": 1.0, "vertical": 1.0,
-                           "permeability": "undetermined"},
-        },
-        "significator": {
-            "role": "S", "polarity": "positive", "dimension": "Interior",
-            "state": "undetermined",
-            "drives": _drives(),
-            "shadows": {"submergent_fractures": [], "emergent_horizon": []},
-            "currencies": {"inflow": [], "outflow": []},
-            "boundaries": {"horizontal": 1.0, "vertical": 1.0,
-                           "permeability": "undetermined"},
-        },
-        "transformation": {
-            "role": "T", "polarity": "negative", "dimension": "Interior",
-            "state": "undetermined",
-            "drives": _drives(),
-            "shadows": {"submergent_fractures": [], "emergent_horizon": []},
-            "currencies": {"inflow": [], "outflow": []},
-            "boundaries": {"horizontal": 1.0, "vertical": 1.0,
-                           "permeability": "undetermined"},
-        },
-        "great_way": {
-            "role": "G", "polarity": "positive", "dimension": "Exterior",
-            "state": "undetermined",
-            "drives": _drives(),
-            "shadows": {"submergent_fractures": [], "emergent_horizon": []},
-            "currencies": {"inflow": [], "outflow": []},
-            "boundaries": {"horizontal": 1.0, "vertical": 1.0,
-                           "permeability": "undetermined"},
-        },
-        "choice": {
-            "role": "Ch", "polarity": "negative", "dimension": "Exterior",
-            "state": "undetermined",
-            "drives": _drives(),
-            "shadows": {"submergent_fractures": [], "emergent_horizon": []},
-            "currencies": {"inflow": [], "outflow": []},
-            "boundaries": {"horizontal": 1.0, "vertical": 1.0,
-                           "permeability": "undetermined"},
-        },
+    def _clamp(v):
+        return round(max(0.05, min(0.95, drive + v)), 2)
+
+    return {
+        "agency": _clamp(off["agency"]),
+        "communion": _clamp(off["communion"]),
+        "eros": _clamp(off["eros"]),
+        "agape": _clamp(off["agape"]),
     }
 
-    # Quadrant-specific state adjustments
-    if quadrant == "UL":
-        states["matrix"]["state"] = d["matrix_default"]
-        states["potentiator"]["state"] = d["potentiator_default"]
-    elif quadrant == "UR":
-        states["catalyst"]["state"] = "active"
-        states["experience"]["state"] = d["experience_default"]
-    elif quadrant == "LL":
-        states["matrix"]["state"] = d["matrix_default"]
-        states["significator"]["state"] = "emergent" if drive > 0.3 else "latent"
-    elif quadrant == "LR":
-        states["great_way"]["state"] = "active" if drive > 0.4 else "latent"
-        states["choice"]["state"] = "active" if drive > 0.5 else "latent"
+
+def _drive_function(archetype_name: str, role_label: str) -> dict:
+    """Return drive functions descriptions for this archetype."""
+    return {
+        "agency": f"Preserves {role_label} boundary integrity",
+        "communion": f"Opens {role_label} boundary for exchange",
+        "eros": f"Directs {role_label} output toward higher potential",
+        "agape": f"Grounds {role_label} input into stable organization",
+    }
+
+
+# ═══════════════════════════════════════════════════════════════════
+# Archetype state defaults (scaled by density) — Schema 6.0
+# ═══════════════════════════════════════════════════════════════════
+
+def _archetype_states(density_num: int, sub_density_num: int, quadrant: str) -> dict:
+    """Return the 8 archetype state dicts with enriched schema 6.0 structure."""
+    d = DENSITIES[density_num]
+    base_drive = d["drive_scale"]
+
+    def _make_archetype(arch_name: str) -> dict:
+        role_label = ARCHETYPE_ROLE_LABELS[arch_name]
+        onto = ARCHETYPE_ONTOLOGY[arch_name]
+        shadows = SHADOW_TEMPLATES[arch_name]
+        currencies = CURRENCY_DEFAULTS[arch_name]
+        boundary_info = BOUNDARY_PAIRS[arch_name]
+        drives = _independent_drives(base_drive, sub_density_num, arch_name, role_label)
+        drive_fns = _drive_function(arch_name, role_label)
+
+        # Archetype-specific state block
+        state_block = _archetype_specific_state(arch_name, base_drive, sub_density_num, quadrant)
+
+        return {
+            "role": arch_name,
+            "label": role_label,
+            "polarity": _polarity_for_role(arch_name),
+            "dimension": _dimension_for_role(arch_name),
+            "ontology": {
+                "layer": onto["layer"],
+                **({k: v for k, v in onto.items() if k != "layer"}),
+            },
+            "state": state_block,
+            "drives": {
+                drive_name: {
+                    "value": drives[drive_name],
+                    "function": drive_fns[drive_name],
+                    "metric": "derived",
+                }
+                for drive_name in ["agency", "communion", "eros", "agape"]
+            },
+            "shadows": {
+                "dark_addiction": shadows["dark_addiction"],
+                "dark_allergy": shadows["dark_allergy"],
+                "golden_addiction": shadows["golden_addiction"],
+                "golden_allergy": shadows["golden_allergy"],
+                "boundary_distortion": {
+                    "mode": "none",
+                    "severity": 0.0,
+                },
+            },
+            "currencies": {
+                "ingested": currencies["ingested"],
+                "generated": currencies["generated"],
+            },
+            "boundaries": {
+                "permeability": 0.5,
+                "distortion_mode": "none",
+                "contact_boundary_state": "undetermined",
+                "paired_archetype": boundary_info["pair"],
+                "boundary_type": boundary_info["boundary"],
+                "flow_direction": boundary_info["flow"],
+            },
+        }
+
+    states = {}
+    for arch_name in ARCHETYPE_ONTOLOGY:
+        states[arch_name] = _make_archetype(arch_name)
 
     return states
 
 
+def _polarity_for_role(arch_name: str) -> str:
+    """Return polarity for archetype role."""
+    return {
+        "matrix": "positive", "potentiator": "negative",
+        "catalyst": "positive", "experience": "negative",
+        "significator": "positive", "transformation": "negative",
+        "great_way": "positive", "choice": "negative",
+    }.get(arch_name, "positive")
+
+
+def _dimension_for_role(arch_name: str) -> str:
+    """Return primary dimension for archetype role."""
+    return {
+        "matrix": "Interior", "potentiator": "Interior",
+        "catalyst": "Exterior", "experience": "Exterior",
+        "significator": "Interior", "transformation": "Interior",
+        "great_way": "Exterior", "choice": "Exterior",
+    }.get(arch_name, "Interior")
+
+
+def _archetype_specific_state(arch_name: str, base_drive: float,
+                               sub_density_num: int, quadrant: str) -> dict:
+    """Return archetype-specific state block with position-appropriate values."""
+    drive = min(base_drive + (sub_density_num - 1) * 0.01, 0.95)
+
+    if arch_name == "matrix":
+        d = DENSITIES[sub_density_num] if sub_density_num in DENSITIES else DENSITIES[1]
+        return {
+            "consolidation_efficiency": round(0.3 + drive * 0.5, 2),
+            "active_configuration": {
+                "description": "Initial configuration",
+                "stability": "low" if drive < 0.3 else "medium" if drive < 0.6 else "high",
+                "adaptability": "high" if drive < 0.3 else "medium",
+            },
+            "ingestion_capacity": {
+                "current_load": round(drive * 0.5, 2),
+                "max_capacity": 0.9,
+            },
+            "experience_accumulation": {
+                "total_integrated": 0,
+                "recent_quality": 0.0,
+            },
+        }
+    elif arch_name == "potentiator":
+        return {
+            "conductance_efficiency": round(0.3 + drive * 0.5, 2),
+            "possibility_space": {
+                "description": "Latent evolutionary attractors",
+                "openness": "high" if drive > 0.5 else "medium",
+                "diversity": round(drive * 0.8, 2),
+            },
+            "catalyst_generation": {
+                "current_output": round(drive * 0.5, 2),
+                "precision": round(0.3 + drive * 0.4, 2),
+            },
+            "blocked_horizons": [],
+        }
+    elif arch_name == "catalyst":
+        return {
+            "ingestion_rate": round(drive * 0.7, 2),
+            "structuredness": round(0.3 + drive * 0.4, 2),
+            "environmental_pressure": {
+                "intensity": round(drive * 0.6, 2),
+                "alignment": round(0.3 + drive * 0.4, 2),
+            },
+            "active_catalysts": [],
+            "unfinished_business_count": 0,
+        }
+    elif arch_name == "experience":
+        return {
+            "generation_rate": round(drive * 0.5, 2),
+            "integration_coherence": round(0.3 + drive * 0.4, 2),
+            "accumulation": {
+                "total_generated": 0,
+                "pending_integration": 0,
+                "rejected_count": 0,
+            },
+            "deviation_events": [],
+        }
+    elif arch_name == "significator":
+        return {
+            "crystallization_degree": round(drive * 0.6, 2),
+            "plasticity": round(0.7 - drive * 0.3, 2),
+            "developmental_charge": {
+                "total": 0,
+                "recent_trend": "stable",
+            },
+            "polarity_commitment": {
+                "direction": "uncommitted",
+                "magnitude": 0.0,
+                "lock_status": "open",
+            },
+            "persistent_pattern_history": [],
+        }
+    elif arch_name == "transformation":
+        return {
+            "current_phase": "between",
+            "crucible_intensity": round(drive * 0.4, 2),
+            "threshold_proximity": round(drive * 0.3, 2),
+            "great_way_push": round(drive * 0.5, 2),
+            "potentiator_pull": round(drive * 0.4, 2),
+            "transformation_history": [],
+        }
+    elif arch_name == "great_way":
+        return {
+            "container_quality": round(0.3 + drive * 0.4, 2),
+            "environmental_cohesion": round(0.3 + drive * 0.35, 2),
+            "pestle_alignment": {
+                "political": "neutral", "economic": "neutral",
+                "social": "neutral", "technological": "neutral",
+                "legal": "neutral", "environmental": "neutral",
+            },
+            "choices_ingested": {
+                "count": 0,
+                "average_magnitude": 0.0,
+                "dominant_polarity": "mixed",
+            },
+            "co_creation_partners": [],
+        }
+    elif arch_name == "choice":
+        return {
+            "polarity_direction": "uncommitted",
+            "commitment_magnitude": 0.0,
+            "lock_status": "open",
+            "choice_history": [],
+            "evolutionary_trajectory": {
+                "target_density": "undetermined",
+                "target_stage": "undetermined",
+                "trajectory_description": "undetermined",
+            },
+            "rewrite_impact": {
+                "matrix_rewrite": 0.0,
+                "potentiator_rewrite": 0.0,
+            },
+        }
+    else:
+        return {}
+
+
+# ═══════════════════════════════════════════════════════════════════
+# Quadrant YAML — Schema 6.0 with real content blocks
+# ═══════════════════════════════════════════════════════════════════
+
 def _quadrant_yaml(density_num: int, sub_density_num: int, quadrant: str,
                     octave: str, holon_name: str) -> dict:
-    """Return the quadrant YAML content (UL.yaml, UR.yaml, etc.)."""
+    """Return the quadrant YAML content with manifestation, active_states, dynamics, metrics."""
     info = QUADRANT_INFO[quadrant]
     d = DENSITIES[density_num]
     drive = d["drive_scale"]
+    primary_archs = info["primary_archetypes"]
+
+    # Build active_states from primary archetypes
+    active_states = {}
+    for arch in primary_archs:
+        role_label = ARCHETYPE_ROLE_LABELS[arch]
+        if arch in ("matrix", "potentiator", "significator"):
+            active_states[arch] = {
+                "state_summary": f"Initial {role_label.lower()} state at density {density_num}",
+                **({"efficiency": round(0.3 + drive * 0.5, 2)} if arch == "matrix" else {}),
+                **({"openness": round(0.3 + drive * 0.5, 2)} if arch == "potentiator" else {}),
+                **({"resonance": round(0.3 + drive * 0.5, 2)} if arch == "significator" else {}),
+            }
+        elif arch in ("catalyst",):
+            active_states[arch] = {
+                "state_summary": f"Initial {role_label.lower()} state at density {density_num}",
+                "rate": round(drive * 0.7, 2),
+            }
+        elif arch in ("great_way",):
+            active_states[arch] = {
+                "state_summary": f"Initial {role_label.lower()} state at density {density_num}",
+                "container_quality": round(0.3 + drive * 0.4, 2),
+            }
+        elif arch in ("transformation",):
+            active_states[arch] = {
+                "state_summary": f"Initial {role_label.lower()} state at density {density_num}",
+                "crucible_intensity": round(drive * 0.4, 2),
+            }
+        elif arch in ("choice",):
+            active_states[arch] = {
+                "state_summary": f"Initial {role_label.lower()} state at density {density_num}",
+                "magnitude": 0.0,
+            }
+        elif arch in ("experience",):
+            active_states[arch] = {
+                "state_summary": f"Initial {role_label.lower()} state at density {density_num}",
+                "integration_coherence": round(0.3 + drive * 0.4, 2),
+            }
+
+    # Build quadrant-specific dynamics
+    dynamics = _quadrant_dynamics(quadrant, drive, sub_density_num)
+
+    # Build quadrant-specific metrics
+    metrics = _quadrant_metrics(quadrant, drive, sub_density_num)
+
     return {
         "quadrant": quadrant,
-        "label": info["label"],
-        "dimension": info["dimension"],
+        "name": info["label"],
+        "dimension": info["dimension_desc"],
         "octave": octave,
         "density": d["label"],
         "sub_density": sub_density_num,
         "holon_name": holon_name,
         "state": "undetermined",
+        "manifestation": {
+            "description": f"How this holon's {info['dimension_desc'].split('/')[0].strip().lower()} expresses",
+            "primary_archetypes": primary_archs,
+            "ontological_level": sub_density_num,
+            "expression_quality": "undetermined",
+        },
+        "active_states": active_states,
+        "dynamics": dynamics,
+        "metrics": metrics,
         "analysis": {
             "primary_question": f"What does {holon_name} look like from the {info['label']} perspective?",
             "aspect_inventory": [],
             "diagnosis": "stub",
             "synthesis": "stub",
         },
-        "drive_vector": {
-            "eros": round(drive, 2),
-            "agape": round(drive, 2),
-            "agency": round(drive, 2),
-            "communion": round(drive, 2),
-        },
     }
+
+
+def _quadrant_dynamics(quadrant: str, drive: float, sub_density_num: int) -> dict:
+    """Return quadrant-specific dynamics block."""
+    base = round(0.3 + drive * 0.4, 2)
+
+    if quadrant == "UL":
+        return {
+            "consciousness_quality": {
+                "depth": base,
+                "clarity": round(base * 0.95, 2),
+                "coherence": round(base * 0.9, 2),
+            },
+            "shadow_expression": {
+                "dark": "undetermined",
+                "golden": "undetermined",
+            },
+        }
+    elif quadrant == "UR":
+        return {
+            "body_quality": {
+                "structural_integrity": base,
+                "functional_capacity": round(base * 0.95, 2),
+                "adaptability": round(base * 0.85, 2),
+            },
+            "shadow_expression": {
+                "dark": "undetermined",
+                "golden": "undetermined",
+            },
+        }
+    elif quadrant == "LL":
+        return {
+            "collective_field_quality": {
+                "cultural_coherence": round(base * 0.8, 2),
+                "shared_meaning_depth": round(base * 0.85, 2),
+                "field_resonance": round(base * 0.75, 2),
+            },
+            "shadow_expression": {
+                "dark": "undetermined",
+                "golden": "undetermined",
+            },
+        }
+    elif quadrant == "LR":
+        return {
+            "systemic_quality": {
+                "institutional_integration": round(base * 0.9, 2),
+                "systemic_influence": round(base * 0.7, 2),
+                "collective_output": round(base * 0.8, 2),
+            },
+            "shadow_expression": {
+                "dark": "undetermined",
+                "golden": "undetermined",
+            },
+        }
+    return {}
+
+
+def _quadrant_metrics(quadrant: str, drive: float, sub_density_num: int) -> dict:
+    """Return quadrant-specific metrics block."""
+    base = round(0.3 + drive * 0.4, 2)
+
+    if quadrant == "UL":
+        return {
+            "experience_quality": base,
+            "integration_depth": round(base * 0.85, 2),
+            "self_model_accuracy": round(base * 0.9, 2),
+        }
+    elif quadrant == "UR":
+        return {
+            "behavioral_coherence": round(base * 0.9, 2),
+            "structural_health": base,
+            "resource_throughput": round(base * 0.85, 2),
+        }
+    elif quadrant == "LL":
+        return {
+            "collective_resonance": round(base * 0.8, 2),
+            "cultural_integration": round(base * 0.7, 2),
+            "field_clarity": round(base * 0.75, 2),
+        }
+    elif quadrant == "LR":
+        return {
+            "systemic_health": round(base * 0.9, 2),
+            "collective_influence": round(base * 0.7, 2),
+            "institutional_alignment": round(base * 0.85, 2),
+        }
+    return {}
 
 
 # ═══════════════════════════════════════════════════════════════════
@@ -361,13 +809,34 @@ def scaffold_holon(holon_path: Path, meta: dict, archetype_states: dict,
 
     # _kb.yaml
     kb = {
-        "schema_version": "4.0",
+        "schema_version": "6.0",
         "created": meta.get("kb", {}).get("created", _ts()),
         "last_modified": _ts(),
         "language": "en",
         "sensitivity": "public",
         "verification_status": "ai-synthesized",
+        "evidence_coverage": {
+            "primary": 0,
+            "secondary": 0,
+            "datasets": 0,
+            "ai_generated": 1,
+        },
+        "synthesis_state": {
+            "last_synthesized": {
+                "lesser_cycle": _ts(),
+                "greater_cycle": _ts(),
+            },
+            "pending_layers": [],
+        },
+        "research_questions_open": 0,
+        "research_questions_resolved": 0,
         "trajectory_vector": "undetermined",
+        "provenance_events": [{
+            "timestamp": _ts(),
+            "action": "created",
+            "agent": "ai-synthesis",
+            "description": "Initial archetype state population",
+        }],
     }
     _yaml_write(holon_path / "_kb.yaml", kb)
     count += 1
@@ -383,6 +852,15 @@ def scaffold_holon(holon_path: Path, meta: dict, archetype_states: dict,
     for q_name, q_data in quadrant_data.items():
         _yaml_write(q_dir / f"{q_name}.yaml", q_data)
         count += 1
+
+    # evidence/ directory (empty, ready for R&D)
+    _dir(holon_path / "evidence")
+
+    # synthesis/ directory (empty, ready for R&D)
+    _dir(holon_path / "synthesis")
+
+    # open_questions/ directory (empty, ready for R&D)
+    _dir(holon_path / "open_questions")
 
     return count
 
@@ -413,12 +891,24 @@ def build_octave_meta(octave: str, density_num: int, sub_density_num: int,
         "holonic_integrity": 0.5,
         "balance_multiplier": 0.5,
         "aliases": [],
-        "relations": {
-            "vertical": {
-                "superstrate": parent_id,
-                "general_parent": None,
-                "substrates": {"interior": [], "exterior": []},
-            }
+        "canonical_path": f"_CREATION/{octave}/D{density_num}/S{sub_density_num}/{quadrant}",
+        "edges": {
+            "parent": parent_id,
+            "children": {
+                "interior": [],
+                "exterior": [],
+            },
+        },
+        "provenance_events": [{
+            "timestamp": _ts(),
+            "action": "created",
+            "agent": "ai-synthesis",
+            "description": "Holon scaffolded by scaffold_full_kb.py",
+        }],
+        "evidence_coverage": {
+            "primary": 0,
+            "secondary": 0,
+            "datasets": 0,
         },
         "metabolic_dynamics": {
             "conscious_will_matrix": d["matrix_default"],
@@ -501,7 +991,7 @@ def build_octave_meta(octave: str, density_num: int, sub_density_num: int,
             "scale_transition_status": "stable",
         },
         "kb": {
-            "schema_version": "4.0",
+            "schema_version": "6.0",
             "created": _ts(),
             "last_modified": _ts(),
             "language": "en",
@@ -531,12 +1021,24 @@ def build_xo_meta(holon_info: dict) -> dict:
         "holonic_integrity": 0.5,
         "balance_multiplier": 0.5,
         "aliases": [],
-        "relations": {
-            "vertical": {
-                "superstrate": None,
-                "general_parent": None,
-                "substrates": {"interior": [], "exterior": []},
-            }
+        "canonical_path": f"_CREATION/XO/{holon_info['slug']}",
+        "edges": {
+            "parent": None,
+            "children": {
+                "interior": [],
+                "exterior": [],
+            },
+        },
+        "provenance_events": [{
+            "timestamp": _ts(),
+            "action": "created",
+            "agent": "ai-synthesis",
+            "description": "XO structural holon scaffolded",
+        }],
+        "evidence_coverage": {
+            "primary": 0,
+            "secondary": 0,
+            "datasets": 0,
         },
         "metabolic_dynamics": {
             "conscious_will_matrix": "undetermined",
@@ -619,7 +1121,7 @@ def build_xo_meta(holon_info: dict) -> dict:
             "scale_transition_status": "stable",
         },
         "kb": {
-            "schema_version": "4.0",
+            "schema_version": "6.0",
             "created": _ts(),
             "last_modified": _ts(),
             "language": "en",
@@ -631,48 +1133,120 @@ def build_xo_meta(holon_info: dict) -> dict:
 
 
 def build_xo_archetype_states() -> dict:
-    """Default archetype states for XO holons (neutral / structural)."""
-    def _drives():
-        return {"eros": 0.5, "agape": 0.5, "agency": 0.5, "communion": 0.5}
+    """Enriched archetype states for XO holons (neutral / structural, schema 6.0)."""
+    def _drives(arch_name: str) -> dict:
+        role_label = ARCHETYPE_ROLE_LABELS[arch_name]
+        offsets = {
+            "matrix":       {"agency": -0.05, "communion":  0.03, "eros":  0.02, "agape": -0.01},
+            "potentiator":  {"agency": -0.02, "communion":  0.05, "eros":  0.04, "agape": -0.03},
+            "catalyst":     {"agency":  0.03, "communion": -0.04, "eros":  0.01, "agape": -0.05},
+            "experience":   {"agency": -0.03, "communion":  0.02, "eros": -0.02, "agape":  0.04},
+            "significator": {"agency":  0.04, "communion": -0.02, "eros": -0.01, "agape":  0.03},
+            "transformation": {"agency": 0.01, "communion": -0.05, "eros": 0.05, "agape": -0.02},
+            "great_way":    {"agency": -0.02, "communion":  0.04, "eros": -0.03, "agape":  0.02},
+            "choice":       {"agency":  0.05, "communion": -0.01, "eros": -0.04, "agape":  0.05},
+        }
+        off = offsets.get(arch_name, {"agency": 0, "communion": 0, "eros": 0, "agape": 0})
+        def _clamp(v):
+            return round(max(0.05, min(0.95, 0.5 + v)), 2)
+        return {
+            "agency": _clamp(off["agency"]), "communion": _clamp(off["communion"]),
+            "eros": _clamp(off["eros"]), "agape": _clamp(off["agape"]),
+        }
 
-    _shadows = {"submergent_fractures": [], "emergent_horizon": []}
-    _currencies = {"inflow": [], "outflow": []}
-    _boundaries = {"horizontal": 1.0, "vertical": 1.0, "permeability": "undetermined"}
+    def _make(arch_name: str) -> dict:
+        role_label = ARCHETYPE_ROLE_LABELS[arch_name]
+        onto = ARCHETYPE_ONTOLOGY[arch_name]
+        shadows = SHADOW_TEMPLATES[arch_name]
+        currencies = CURRENCY_DEFAULTS[arch_name]
+        boundary_info = BOUNDARY_PAIRS[arch_name]
+        drives = _drives(arch_name)
+        drive_fns = _drive_function(arch_name, role_label)
 
-    return {
-        "matrix": {"role": "M", "polarity": "positive", "dimension": "Interior",
-                    "state": "undetermined", "drives": _drives(),
-                    "shadows": _shadows, "currencies": _currencies,
-                    "boundaries": _boundaries},
-        "potentiator": {"role": "P", "polarity": "negative", "dimension": "Interior",
-                         "state": "undetermined", "drives": _drives(),
-                         "shadows": _shadows, "currencies": _currencies,
-                         "boundaries": _boundaries},
-        "catalyst": {"role": "C", "polarity": "positive", "dimension": "Exterior",
-                      "state": "undetermined", "drives": _drives(),
-                      "shadows": _shadows, "currencies": _currencies,
-                      "boundaries": _boundaries},
-        "experience": {"role": "E", "polarity": "negative", "dimension": "Exterior",
-                        "state": "undetermined", "drives": _drives(),
-                        "shadows": _shadows, "currencies": _currencies,
-                        "boundaries": _boundaries},
-        "significator": {"role": "S", "polarity": "positive", "dimension": "Interior",
-                          "state": "undetermined", "drives": _drives(),
-                          "shadows": _shadows, "currencies": _currencies,
-                          "boundaries": _boundaries},
-        "transformation": {"role": "T", "polarity": "negative", "dimension": "Interior",
-                            "state": "undetermined", "drives": _drives(),
-                            "shadows": _shadows, "currencies": _currencies,
-                            "boundaries": _boundaries},
-        "great_way": {"role": "G", "polarity": "positive", "dimension": "Exterior",
-                       "state": "undetermined", "drives": _drives(),
-                       "shadows": _shadows, "currencies": _currencies,
-                       "boundaries": _boundaries},
-        "choice": {"role": "Ch", "polarity": "negative", "dimension": "Exterior",
-                    "state": "undetermined", "drives": _drives(),
-                    "shadows": _shadows, "currencies": _currencies,
-                    "boundaries": _boundaries},
-    }
+        return {
+            "role": arch_name,
+            "label": role_label,
+            "polarity": _polarity_for_role(arch_name),
+            "dimension": _dimension_for_role(arch_name),
+            "ontology": {
+                "layer": onto["layer"],
+                **({k: v for k, v in onto.items() if k != "layer"}),
+            },
+            "state": "undetermined",
+            "drives": {
+                drive_name: {
+                    "value": drives[drive_name],
+                    "function": drive_fns[drive_name],
+                    "metric": "derived",
+                }
+                for drive_name in ["agency", "communion", "eros", "agape"]
+            },
+            "shadows": {
+                "dark_addiction": shadows["dark_addiction"],
+                "dark_allergy": shadows["dark_allergy"],
+                "golden_addiction": shadows["golden_addiction"],
+                "golden_allergy": shadows["golden_allergy"],
+                "boundary_distortion": {"mode": "none", "severity": 0.0},
+            },
+            "currencies": {
+                "ingested": currencies["ingested"],
+                "generated": currencies["generated"],
+            },
+            "boundaries": {
+                "permeability": 0.5,
+                "distortion_mode": "none",
+                "contact_boundary_state": "undetermined",
+                "paired_archetype": boundary_info["pair"],
+                "boundary_type": boundary_info["boundary"],
+                "flow_direction": boundary_info["flow"],
+            },
+        }
+
+    return {arch: _make(arch) for arch in ARCHETYPE_ONTOLOGY}
+
+
+def _xo_quadrant_data(holon_name: str) -> dict:
+    """Build enriched quadrant data for XO holons."""
+    result = {}
+    for qn in QUADRANT_NAMES:
+        info = QUADRANT_INFO[qn]
+        result[qn] = {
+            "quadrant": qn,
+            "name": info["label"],
+            "dimension": info["dimension_desc"],
+            "octave": "XO",
+            "holon_name": holon_name,
+            "state": "undetermined",
+            "manifestation": {
+                "description": f"How {holon_name} expresses in {info['label']}",
+                "primary_archetypes": info["primary_archetypes"],
+                "ontological_level": 0,
+                "expression_quality": "undetermined",
+            },
+            "active_states": {
+                arch: {
+                    "state_summary": f"XO structural — {ARCHETYPE_ROLE_LABELS[arch]}",
+                    **({"efficiency": 0.5} if arch == "matrix" else {}),
+                    **({"openness": 0.5} if arch == "potentiator" else {}),
+                    **({"resonance": 0.5} if arch == "significator" else {}),
+                    **({"rate": 0.5} if arch in ("catalyst",) else {}),
+                    **({"container_quality": 0.5} if arch in ("great_way",) else {}),
+                    **({"crucible_intensity": 0.5} if arch in ("transformation",) else {}),
+                    **({"magnitude": 0.5} if arch in ("choice",) else {}),
+                    **({"integration_coherence": 0.5} if arch in ("experience",) else {}),
+                }
+                for arch in info["primary_archetypes"]
+            },
+            "dynamics": _quadrant_dynamics(qn, 0.5, 4),
+            "metrics": _quadrant_metrics(qn, 0.5, 4),
+            "analysis": {
+                "primary_question": f"What does {holon_name} look like from the {info['label']} perspective?",
+                "aspect_inventory": [],
+                "diagnosis": "stub",
+                "synthesis": "stub",
+            },
+        }
+    return result
 
 
 # ═══════════════════════════════════════════════════════════════════
@@ -734,23 +1308,7 @@ def scaffold_xo(dry_run: bool = False) -> int:
         holon_path = _VAULT / "XO" / holon_info["slug"]
         meta = build_xo_meta(holon_info)
         archetype_states = build_xo_archetype_states()
-
-        # XO holons get their quadrant data too
-        quadrant_data = {qn: {
-            "quadrant": qn,
-            "label": QUADRANT_INFO[qn]["label"],
-            "dimension": QUADRANT_INFO[qn]["dimension"],
-            "octave": "XO",
-            "holon_name": holon_info["name"],
-            "state": "undetermined",
-            "analysis": {
-                "primary_question": f"What does {holon_info['name']} look like from the {QUADRANT_INFO[qn]['label']} perspective?",
-                "aspect_inventory": [],
-                "diagnosis": "stub",
-                "synthesis": "stub",
-            },
-            "drive_vector": {"eros": 0.5, "agape": 0.5, "agency": 0.5, "communion": 0.5},
-        } for qn in QUADRANT_NAMES}
+        quadrant_data = _xo_quadrant_data(holon_info["name"])
 
         count = scaffold_holon(holon_path, meta, archetype_states,
                                quadrant_data, dry_run=dry_run)
@@ -777,13 +1335,18 @@ def scaffold_xo(dry_run: bool = False) -> int:
             "holonic_integrity": 0.5,
             "balance_multiplier": 0.5,
             "aliases": [],
-            "relations": {
-                "vertical": {
-                    "superstrate": "H.S00.T00.logos",
-                    "general_parent": None,
-                    "substrates": {"interior": [], "exterior": []},
-                }
+            "canonical_path": f"_CREATION/XO/motifs/{motif_slug}",
+            "edges": {
+                "parent": "H.S00.T00.logos",
+                "children": {"interior": [], "exterior": []},
             },
+            "provenance_events": [{
+                "timestamp": _ts(),
+                "action": "created",
+                "agent": "ai-synthesis",
+                "description": "XO motif scaffolded",
+            }],
+            "evidence_coverage": {"primary": 0, "secondary": 0, "datasets": 0},
             "metabolic_dynamics": {
                 "conscious_will_matrix": "undetermined",
                 "latent_emergent_potential": "undetermined",
@@ -865,7 +1428,7 @@ def scaffold_xo(dry_run: bool = False) -> int:
                 "scale_transition_status": "stable",
             },
             "kb": {
-                "schema_version": "4.0",
+                "schema_version": "6.0",
                 "created": _ts(),
                 "last_modified": _ts(),
                 "language": "en",
@@ -875,21 +1438,7 @@ def scaffold_xo(dry_run: bool = False) -> int:
             },
         }
         archetype_states = build_xo_archetype_states()
-        quadrant_data = {qn: {
-            "quadrant": qn,
-            "label": QUADRANT_INFO[qn]["label"],
-            "dimension": QUADRANT_INFO[qn]["dimension"],
-            "octave": "XO",
-            "holon_name": label,
-            "state": "undetermined",
-            "analysis": {
-                "primary_question": f"What does {label} look like from the {QUADRANT_INFO[qn]['label']} perspective?",
-                "aspect_inventory": [],
-                "diagnosis": "stub",
-                "synthesis": "stub",
-            },
-            "drive_vector": {"eros": 0.5, "agape": 0.5, "agency": 0.5, "communion": 0.5},
-        } for qn in QUADRANT_NAMES}
+        quadrant_data = _xo_quadrant_data(label)
 
         count = scaffold_holon(motif_path, meta, archetype_states,
                                quadrant_data, dry_run=dry_run)
@@ -904,7 +1453,7 @@ def scaffold_xo(dry_run: bool = False) -> int:
 
 def main():
     parser = argparse.ArgumentParser(
-        description="Scaffold the complete _CREATION knowledge base."
+        description="Scaffold the complete _CREATION knowledge base (schema 6.0)."
     )
     parser.add_argument("--dry-run", action="store_true",
                         help="Report what would be created without writing files.")
@@ -916,6 +1465,7 @@ def main():
         print("=== DRY RUN — no files will be written ===\n")
 
     print(f"Vault directory: {_VAULT}")
+    print(f"Schema version: 6.0")
     print(f"Timestamp: {_ts()}")
     print()
 
@@ -927,7 +1477,7 @@ def main():
         _dir(_VAULT / octave)
         files = scaffold_octave(octave, dry_run=dry_run)
         holons = 7 * 7 * 4
-        print(f"  {holons} holons × ~14 files = {files} files created")
+        print(f"  {holons} holons × ~15 files = {files} files created")
         grand_total += files
         print()
 
@@ -936,7 +1486,7 @@ def main():
     _dir(_VAULT / "XO")
     files = scaffold_xo(dry_run=dry_run)
     xo_holons = len(XO_HOLONS) + len(XO_MOTIFS)
-    print(f"  {xo_holons} structural holons × ~14 files = {files} files created")
+    print(f"  {xo_holons} structural holons × ~15 files = {files} files created")
     grand_total += files
     print()
 
@@ -947,6 +1497,7 @@ def main():
     print(f"  CO/SO/GO: {7*7*4*3} holons (7 densities × 7 sub-densities × 4 quadrants × 3 octaves)")
     print(f"  XO: {len(XO_HOLONS)} structural + {len(XO_MOTIFS)} motifs = {xo_holons} holons")
     print(f"  Total files: {grand_total}")
+    print(f"  Schema version: 6.0")
     print("=" * 60)
 
 

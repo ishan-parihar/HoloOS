@@ -43,6 +43,9 @@ provisional and permanently grounded.
 | [`2_Red_Team_Protocol.md`](./2_Red_Team_Protocol.md) | Fabrication detection: the felt-mismatch trigger, the five failure-modes checklist, validation-joints gating, contamination tracking. |
 | [`3_Derivation_Patterns.md`](./3_Derivation_Patterns.md) | The constructive methods: fractal recursion, structural mirroring, invariant-vs-decoration. |
 | [`4_Type_Validation_Protocol.md`](./4_Type_Validation_Protocol.md) | How to validate ontological *types* at any scale without breaking under complexity. |
+| [`4_Investigation_Protocol.md`](./4_Investigation_Protocol.md) | The complete R&D workflow: question → scaffold → ingest → ground → compute → analyze → synthesize → record. The operational bridge between epistemology and ontology. |
+| [`5_Domain_Mapping_Methodology.md`](./5_Domain_Mapping_Methodology.md) | The method for translating domain phenomena into holonic components — the 8 roles as universal mapping categories, the translation rules, the orthogonality test. |
+| [`6_Falsification_Criteria.md`](./6_Falsification_Criteria.md) | What would disprove the theory, testable predictions at each scale, the demarcation criterion, and how to handle partial falsification. |
 | [`provenance/dual_metabolism_derivation.md`](./provenance/dual_metabolism_derivation.md) | The worked record of how the current dual-metabolism ontology was derived — the case study every agent ingests before touching ontology. |
 
 *Method is how we earn the right to the map. The map is `02_Ontology/`.*

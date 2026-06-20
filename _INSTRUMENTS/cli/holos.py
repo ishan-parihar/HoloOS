@@ -29,6 +29,9 @@ from lib.metrics import compute_all_metrics
 from lib import archetype as arch
 from lib import attractor as attr
 from lib import archetype_lens as lens
+from lib import topological_risk as trisk
+from lib import dimension_scaling as dscaling
+from lib import graph as hgraph
 
 # ─── Output helpers ───────────────────────────────────────────
 def green(s):  return f"\033[32m{s}\033[0m"
@@ -4648,6 +4651,642 @@ def cmd_lens(args):
     return 0
 
 
+# ══════════════════════════════════════════════════════════════════
+# NEW: Topological Risk & Dimension Scaling CLI commands
+# ══════════════════════════════════════════════════════════════════
+
+import numpy as _np
+
+
+def _build_holon_graph_for_holon(holon_id, max_hops=2):
+    """Build an undirected NetworkX graph centered on a holon for spectral analysis.
+
+    Discovers all holons in the KB, extracts parent/semantic edges, and
+    builds a local subgraph within max_hops of the target holon.
+    Returns (G, holon_ids, edges_list).
+    """
+    import networkx as nx
+
+    holon = find_holon_by_id(holon_id)
+    if not holon:
+        return None, None, None
+
+    # Use the existing graph builder
+    DG = hgraph.build_holonic_graph()
+
+    # Convert to undirected for spectral analysis
+    G = DG.to_undirected()
+
+    # Extract local subgraph within max_hops
+    if holon_id not in G:
+        return None, None, None
+
+    # BFS to find nodes within max_hops
+    neighbors = {holon_id}
+    frontier = {holon_id}
+    for _ in range(max_hops):
+        next_frontier = set()
+        for n in frontier:
+            for nb in G.neighbors(n):
+                if nb not in neighbors:
+                    next_frontier.add(nb)
+        neighbors |= next_frontier
+        frontier = next_frontier
+
+    # If the local subgraph is too small (<3 nodes), use the full graph
+    if len(neighbors) < 3:
+        nodes = list(G.nodes())
+        edges = [(u, v, G[u][v].get("weight", 1.0)) for u, v in G.edges()]
+    else:
+        nodes = list(neighbors)
+        edges = [(u, v, G[u][v].get("weight", 1.0)) for u, v in G.edges() if u in neighbors and v in neighbors]
+
+    return nodes, edges, holon
+
+
+# ─── risk ──────────────────────────────────────────────────────
+def cmd_risk(args):
+    """Topological risk analysis: OCI, BVI, Kirchhoff, SRI, SRC metrics."""
+    import numpy as np
+
+    holon_id = args.holon_id
+    nodes, edges, holon = _build_holon_graph_for_holon(holon_id)
+    if nodes is None:
+        print(red(f"❌ Cannot build graph for: {holon_id}"))
+        return 1
+
+    G = trisk.build_holon_graph(nodes, edges)
+    n = G.number_of_nodes()
+    m = G.number_of_edges()
+
+    if n < 2:
+        print(yellow(f"⚠️  Graph too small for spectral analysis ({n} nodes, {m} edges)"))
+        return 0
+
+    oci = trisk.compute_oci(G)
+    bvi = trisk.compute_bvi(G)
+    kirchhoff = trisk.compute_kirchhoff_index(G)
+    sri = trisk.compute_sri(G)
+    src = trisk.compute_src(G)
+    fiedler_val = trisk.compute_fiedler_value(G)
+    turing = trisk.turing_threshold(G)
+    heatmap = trisk.compute_risk_heatmap(G, nodes)
+
+    result = {
+        "holon_id": holon_id,
+        "graph": {"nodes": n, "edges": m},
+        "oci": oci,
+        "bvi": bvi,
+        "kirchhoff_index": kirchhoff,
+        "sri": sri,
+        "src": src,
+        "fiedler_value": fiedler_val,
+        "turing_threshold": turing,
+        "heatmap": heatmap,
+    }
+
+    if args.json:
+        out(result, as_json=True)
+        return 0
+
+    print(bold(f"\n{'═' * 60}"))
+    print(bold(f"  TOPOLOGICAL RISK — {holon_id}"))
+    print(bold(f"{'═' * 60}\n"))
+
+    print(bold("  Graph Structure"))
+    print(f"  {'─' * 56}")
+    print(f"    Nodes: {n}    Edges: {m}")
+    print()
+
+    # OCI status
+    if oci < 0.05:
+        oci_status = red("CRITICAL")
+    elif oci < 0.15:
+        oci_status = yellow("WARNING")
+    else:
+        oci_status = green("HEALTHY")
+
+    print(bold("  Spectral Indices"))
+    print(f"  {'─' * 56}")
+    print(f"    OCI (Cohesion Index):      {oci:.4f}  [{oci_status}]")
+    print(f"    Fiedler Value (λ₂):        {fiedler_val:.4f}")
+    print(f"    Kirchhoff Index:           {kirchhoff:.2f}")
+    print(f"    SRI (Resilience Index):    {sri:.4f}")
+    print(f"    Turing Threshold (βc):     {turing:.4f}")
+    print()
+
+    # BVI per node
+    print(bold("  Bridge Vulnerability Index"))
+    print(f"  {'─' * 56}")
+    bvi_sorted = sorted(bvi.items(), key=lambda x: x[1], reverse=True)
+    for node, val in bvi_sorted[:10]:
+        flag = red(" ⚠ BRIDGE") if val > 0.7 else ""
+        print(f"    {node:30s}  {val:.4f}{flag}")
+    print()
+
+    # SRC per node
+    print(bold("  Spectral Risk Centrality"))
+    print(f"  {'─' * 56}")
+    src_sorted = sorted(src.items(), key=lambda x: x[1], reverse=True)
+    for node, val in src_sorted[:10]:
+        print(f"    {node:30s}  {val:.4f}")
+    print()
+
+    # Risk heatmap
+    print(bold("  Risk Heatmap (Top 10)"))
+    print(f"  {'─' * 56}")
+    heat_sorted = sorted(heatmap.items(), key=lambda x: x[1].get("combined", 0), reverse=True)
+    for node, hdata in heat_sorted[:10]:
+        combined = hdata.get("combined", 0)
+        if combined > 0.7:
+            color_fn = red
+        elif combined > 0.4:
+            color_fn = yellow
+        else:
+            color_fn = green
+        print(f"    {node:30s}  {color_fn(f'{combined:.3f}')}  (src={hdata.get('src', 0):.3f} bvi={hdata.get('bvi', 0):.3f})")
+    print()
+
+    print(f"{'═' * 60}")
+    return 0
+
+
+# ─── iid ──────────────────────────────────────────────────────
+def cmd_iid(args):
+    """IID dimension scaling profile: per-ray scaling, quadrants, flow ratios."""
+    ray_or_level = args.ray_or_level
+
+    try:
+        profile = dscaling.get_full_profile(ray_or_level)
+    except (ValueError, KeyError) as e:
+        print(red(f"❌ {e}"))
+        return 1
+
+    flow = dscaling.get_flow_ratio(ray_or_level)
+    dominant = dscaling.get_dominant_dimension(ray_or_level)
+    ray_name = dscaling._resolve_input(ray_or_level)
+    levels = dscaling.get_levels_for_ray(ray_name)
+
+    # Compute all quadrant scaling values
+    all_quads = {}
+    for q in dscaling.VALID_QUADRANTS:
+        all_quads[q] = dscaling.get_quadrant_scaling(ray_name, q)
+
+    # Balance validation
+    dims = profile["dimensions"]
+    balance = dscaling.validate_dimension_balance(
+        interior=dims.get("interior"),
+        exterior=dims.get("exterior"),
+        individual=dims.get("individual"),
+        collective=dims.get("collective"),
+    )
+
+    result = {
+        "ray": ray_name,
+        "levels": levels,
+        "dimensions": profile["dimensions"],
+        "quadrants": all_quads,
+        "dominant_dimension": {"name": dominant[0], "value": dominant[1]},
+        "flow_ratio": flow,
+        "balance": balance,
+    }
+
+    if args.json:
+        out(result, as_json=True)
+        return 0
+
+    print(bold(f"\n{'═' * 60}"))
+    print(bold(f"  IID SCALING PROFILE — {ray_name.upper()} RAY"))
+    print(bold(f"{'═' * 60}\n"))
+
+    print(bold("  Per-Dimension Scaling"))
+    print(f"  {'─' * 56}")
+    for dim_name in ("interior", "exterior", "individual", "collective"):
+        val = dims.get(dim_name, 0)
+        bar_len = int(val / 100 * 30)
+        bar = "█" * bar_len + "░" * (30 - bar_len)
+        print(f"    {dim_name:12s}: {bar} {val:.1f}%")
+    print()
+
+    print(bold("  Quadrant Scaling"))
+    print(f"  {'─' * 56}")
+    for q in ("UL", "UR", "LL", "LR"):
+        val = all_quads[q]
+        bar_len = int(val / 100 * 30)
+        bar = "█" * bar_len + "░" * (30 - bar_len)
+        print(f"    {q:4s}: {bar} {val:.1f}%")
+    print()
+
+    print(bold("  Flow Ratio"))
+    print(f"  {'─' * 56}")
+    print(f"    Autonomous: {flow['autonomous_pct']:.1f}%")
+    print(f"    Channeled:  {flow['channeled_pct']:.1f}%")
+    print(f"    {dim(flow['description'])}")
+    print()
+
+    print(bold(f"  Dominant Dimension: {dominant[0]} ({dominant[1]:.1f}%)"))
+    print(f"{'═' * 60}")
+    return 0
+
+
+# ─── spectrum ──────────────────────────────────────────────────
+def cmd_spectrum(args):
+    """Spectral analysis: Laplacian eigenvalues, Fiedler vector, connectivity."""
+    import numpy as np
+
+    holon_id = args.holon_id
+    nodes, edges, holon = _build_holon_graph_for_holon(holon_id)
+    if nodes is None:
+        print(red(f"❌ Cannot build graph for: {holon_id}"))
+        return 1
+
+    G = trisk.build_holon_graph(nodes, edges)
+    n = G.number_of_nodes()
+    m = G.number_of_edges()
+
+    if n < 2:
+        print(yellow(f"⚠️  Graph too small for spectral analysis ({n} nodes, {m} edges)"))
+        return 0
+
+    eigenvalues, eigenvectors = trisk._spectral_decomposition(G)
+    fiedler_vec = trisk.compute_fiedler_vector(G)
+    fiedler_val = trisk.compute_fiedler_value(G)
+    oci = trisk.compute_oci(G)
+    kirchhoff = trisk.compute_kirchhoff_index(G)
+
+    # Connectivity assessment
+    import networkx as nx
+    is_connected = nx.is_connected(G)
+    num_components = nx.number_connected_components(G)
+    diameter = nx.diameter(G) if is_connected else float("inf")
+    avg_path = nx.average_shortest_path_length(G) if is_connected else float("inf")
+
+    # Fiedler bisection
+    node_list = list(G.nodes())
+    cluster_A = [node_list[i] for i in range(n) if fiedler_vec[i] >= 0]
+    cluster_B = [node_list[i] for i in range(n) if fiedler_vec[i] < 0]
+
+    # Cut value (number of edges between clusters)
+    cut_edges = sum(1 for u, v in G.edges() if (u in cluster_A and v in cluster_B) or (u in cluster_B and v in cluster_A))
+
+    result = {
+        "holon_id": holon_id,
+        "graph": {"nodes": n, "edges": m},
+        "eigenvalues": [float(e) for e in eigenvalues],
+        "fiedler_value": fiedler_val,
+        "fiedler_vector": {node_list[i]: float(fiedler_vec[i]) for i in range(n)},
+        "oci": oci,
+        "kirchhoff_index": kirchhoff,
+        "connectivity": {
+            "is_connected": is_connected,
+            "num_components": num_components,
+            "diameter": diameter if diameter != float("inf") else None,
+            "avg_path_length": avg_path if avg_path != float("inf") else None,
+        },
+        "fiedler_bisection": {
+            "cluster_A": cluster_A,
+            "cluster_B": cluster_B,
+            "cut_edges": cut_edges,
+        },
+    }
+
+    if args.json:
+        out(result, as_json=True)
+        return 0
+
+    print(bold(f"\n{'═' * 60}"))
+    print(bold(f"  SPECTRAL ANALYSIS — {holon_id}"))
+    print(bold(f"{'═' * 60}\n"))
+
+    print(bold("  Graph Structure"))
+    print(f"  {'─' * 56}")
+    print(f"    Nodes: {n}    Edges: {m}")
+    conn_str = green("CONNECTED") if is_connected else red("DISCONNECTED")
+    print(f"    Status: {conn_str}  ({num_components} component{'s' if num_components != 1 else ''})")
+    if is_connected:
+        print(f"    Diameter: {diameter}    Avg Path: {avg_path:.2f}")
+    print()
+
+    print(bold("  Laplacian Eigenvalue Spectrum"))
+    print(f"  {'─' * 56}")
+    for i, ev in enumerate(eigenvalues):
+        label = f"λ{i+1}"
+        bar_len = min(int(ev / max(eigenvalues[-1], 1) * 40), 40)
+        bar = "█" * bar_len + "░" * (40 - bar_len)
+        print(f"    {label:5s}: {bar} {ev:.4f}")
+    print()
+
+    print(bold("  Fiedler Vector Analysis"))
+    print(f"  {'─' * 56}")
+    print(f"    Fiedler Value (λ₂): {fiedler_val:.4f}")
+    print(f"    OCI (Cohesion):      {oci:.4f}")
+    print()
+
+    print(bold("  Spectral Bisection"))
+    print(f"  {'─' * 56}")
+    print(f"    Cluster A ({len(cluster_A)} nodes): {', '.join(cluster_A[:8])}{'...' if len(cluster_A) > 8 else ''}")
+    print(f"    Cluster B ({len(cluster_B)} nodes): {', '.join(cluster_B[:8])}{'...' if len(cluster_B) > 8 else ''}")
+    print(f"    Cut Edges: {cut_edges}")
+    print()
+
+    # Per-node Fiedler values
+    print(bold("  Node Fiedler Contributions"))
+    print(f"  {'─' * 56}")
+    fv_sorted = sorted(result["fiedler_vector"].items(), key=lambda x: abs(x[1]), reverse=True)
+    for node, val in fv_sorted[:10]:
+        cluster = "A" if val >= 0 else "B"
+        print(f"    {node:30s}  u₂={val:+.4f}  [cluster {cluster}]")
+    print()
+
+    print(bold(f"  Kirchhoff Index: {kirchhoff:.2f}"))
+    print(f"{'═' * 60}")
+    return 0
+
+
+# ─── simulate ──────────────────────────────────────────────────
+def cmd_simulate(args):
+    """Forward simulation: replicator dynamics over N steps."""
+    import numpy as np
+
+    holon_id = args.holon_id
+    steps = args.steps or 20
+
+    holon = find_holon_by_id(holon_id)
+    if not holon:
+        print(red(f"❌ Not found: {holon_id}"))
+        return 1
+
+    # Load archetype states for this holon to build fitness/population vectors
+    from lib.holon import discover_archetype_states, load_archetype_state
+    import networkx as nx
+
+    roles = discover_archetype_states(holon.path)
+    if not roles:
+        print(yellow(f"⚠️  No archetype states for {holon_id}. Creating synthetic population."))
+        # Fallback: build a synthetic 4-strategy system
+        strategies = ["eros", "agape", "agency", "communion"]
+        np.random.seed(42)
+        x0 = np.random.dirichlet(np.ones(4))
+    else:
+        # Build population from drives
+        strategies = []
+        x0_vals = []
+        for r in roles:
+            s = load_archetype_state(holon.path, r)
+            if s and s.drives:
+                # Use the average of the 4 drives as this strategy's weight
+                avg_drive = np.mean([s.drives.get(k, 0.5) for k in ("eros", "agape", "agency", "communion")])
+                strategies.append(r)
+                x0_vals.append(avg_drive)
+
+        if not strategies:
+            print(yellow(f"⚠️  Could not load drives from archetype states. Using synthetic."))
+            strategies = ["eros", "agape", "agency", "communion"]
+            np.random.seed(42)
+            x0_vals = list(np.random.dirichlet(np.ones(4)))
+
+    x0 = np.array(x0_vals, dtype=float)
+    total = x0.sum()
+    if total > 0:
+        x0 = x0 / total
+    else:
+        x0 = np.ones_like(x0) / len(x0)
+
+    # Build a simple fitness matrix (identity + small cross-terms)
+    m = len(strategies)
+    np.random.seed(42)
+    P = np.eye(m) * 0.5 + np.random.uniform(0, 0.1, (m, m))
+    P = (P + P.T) / 2  # symmetric
+
+    # Simulate
+    trajectory = [x0.copy()]
+    for _ in range(steps):
+        x_new = trisk.replicator_dynamics(P, trajectory[-1], dt=0.1)
+        trajectory.append(x_new)
+
+    # Build result
+    traj_dict = {}
+    for t, x in enumerate(trajectory):
+        traj_dict[t] = {strategies[i]: float(x[i]) for i in range(m)}
+
+    # Equilibrium analysis
+    x_final = trajectory[-1]
+    x_initial = trajectory[0]
+    shifts = {strategies[i]: float(x_final[i] - x_initial[i]) for i in range(m)}
+    winners = [strategies[i] for i in range(m) if shifts[strategies[i]] > 0.01]
+    losers = [strategies[i] for i in range(m) if shifts[strategies[i]] < -0.01]
+
+    result = {
+        "holon_id": holon_id,
+        "steps": steps,
+        "strategies": strategies,
+        "payoff_matrix": P.tolist(),
+        "initial_state": traj_dict[0],
+        "final_state": traj_dict[steps],
+        "trajectory": traj_dict,
+        "shifts": shifts,
+        "growing": winners,
+        "declining": losers,
+    }
+
+    if args.json:
+        out(result, as_json=True)
+        return 0
+
+    print(bold(f"\n{'═' * 60}"))
+    print(bold(f"  REPLICATOR DYNAMICS — {holon_id}"))
+    print(bold(f"  ({steps} steps, dt=0.1)\n"))
+    print(bold(f"{'═' * 60}\n"))
+
+    print(bold("  Strategy Evolution"))
+    print(f"  {'─' * 56}")
+    for i, s in enumerate(strategies):
+        init_val = x_initial[i]
+        final_val = x_final[i]
+        shift = shifts[s]
+        arrow = "↗" if shift > 0.01 else ("↘" if shift < -0.01 else "→")
+        color_fn = green if shift > 0.01 else (red if shift < -0.01 else dim)
+        bar_len = int(final_val / max(x_final.max(), 0.01) * 30)
+        bar = "█" * bar_len + "░" * (30 - bar_len)
+        print(f"    {s:16s}: {bar} {init_val:.3f} → {final_val:.3f}  {color_fn(arrow + f' {shift:+.3f}')}")
+    print()
+
+    print(bold("  Trajectory (key frames)"))
+    print(f"  {'─' * 56}")
+    key_frames = [0, steps // 4, steps // 2, 3 * steps // 4, steps]
+    header = f"    {'Step':>4s}"
+    for s in strategies:
+        header += f"  {s[:8]:>8s}"
+    print(header)
+    for t in key_frames:
+        row = f"    {t:4d}"
+        x = trajectory[t]
+        for i in range(m):
+            row += f"  {x[i]:8.3f}"
+        print(row)
+    print()
+
+    if winners:
+        print(bold(f"  Growing:  {', '.join(winners)}"))
+    if losers:
+        print(bold(f"  Declining: {', '.join(losers)}"))
+    if not winners and not losers:
+        print(dim("  System at equilibrium — no significant shifts."))
+    print(f"{'═' * 60}")
+    return 0
+
+
+# ─── batch-lens ────────────────────────────────────────────────
+def cmd_batch_lens(args):
+    """Apply archetype lens across multiple holons matching a query."""
+    from lib.holon import discover_holons
+
+    query_str = args.query
+
+    # Discover holons
+    all_holons = list(discover_holons())
+    if not all_holons:
+        print(yellow("⚠️  No holons found in the knowledge base."))
+        return 0
+
+    # Filter holons by query string (match against holon_id, name, slug)
+    matched = []
+    for h in all_holons:
+        hid = h.holon_id or ""
+        name = (h.name or "").lower()
+        slug = (h.path.name or "").lower()
+        q = query_str.lower()
+        if q in hid.lower() or q in name or q in slug:
+            matched.append(h)
+
+    if not matched:
+        # Try as a directory path
+        from pathlib import Path
+        root = find_repo_root()
+        qpath = root / query_str
+        if qpath.is_dir():
+            matched = [h for h in all_holons if str(h.path).startswith(str(qpath))]
+
+    if not matched:
+        print(yellow(f"⚠️  No holons matched query '{query_str}'"))
+        print(dim(f"   Total holons in KB: {len(all_holons)}"))
+        return 0
+
+    print(dim(f"  Matching holons: {len(matched)}/{len(all_holons)}"))
+
+    # Apply lens to each matched holon
+    results = []
+    errors = []
+    for h in matched[:50]:  # cap at 50 to avoid timeout
+        result = lens.apply_lens(h.holon_id)
+        if "error" in result:
+            errors.append(result["error"])
+        else:
+            results.append(result)
+
+    if not results:
+        print(red(f"❌ No successful lens analyses. Errors: {len(errors)}"))
+        for e in errors[:5]:
+            print(dim(f"  • {e}"))
+        return 1
+
+    # Aggregate metrics
+    avg_gz = _np.mean([r.get("metrics", {}).get("G_z", 0) or 0 for r in results])
+    avg_pz = _np.mean([r.get("metrics", {}).get("P_z", 0) or 0 for r in results])
+    avg_total = _np.mean([r.get("metrics", {}).get("total_health", 0) or 0 for r in results])
+
+    # Health distribution
+    health_counts = {}
+    for r in results:
+        h = r.get("health_rating", "unknown")
+        health_counts[h] = health_counts.get(h, 0) + 1
+
+    # Shadow aggregation
+    all_shadows = []
+    for r in results:
+        shadows = r.get("shadows", {}).get("archetypes", {})
+        for arch_name, sdata in shadows.items():
+            for shadow in sdata.get("active_shadows", []):
+                all_shadows.append({
+                    "holon": r.get("holon_id"),
+                    "archetype": arch_name,
+                    "shadow": shadow,
+                })
+
+    # Pattern detection
+    patterns = []
+    if len(results) > 2:
+        gz_vals = [r.get("metrics", {}).get("G_z", 0) or 0 for r in results]
+        if max(gz_vals) - min(gz_vals) > 0.5:
+            patterns.append({"type": "wide_Gz_spread", "description": f"G_z range: {min(gz_vals):.2f}–{max(gz_vals):.2f}"})
+
+        health_set = set(health_counts.keys())
+        if len(health_set) > 2:
+            patterns.append({"type": "mixed_health", "description": f"Health ratings: {health_counts}"})
+
+    result = {
+        "query": query_str,
+        "holon_count": len(results),
+        "error_count": len(errors),
+        "holon_ids": [r.get("holon_id") for r in results],
+        "avg_metrics": {
+            "G_z": avg_gz,
+            "P_z": avg_pz,
+            "total_health": avg_total,
+        },
+        "health_distribution": health_counts,
+        "shadow_count": len(all_shadows),
+        "top_shadows": all_shadows[:20],
+        "patterns": patterns,
+    }
+
+    if args.json:
+        out(result, as_json=True)
+        return 0
+
+    print(bold(f"\n{'═' * 60}"))
+    print(bold(f"  BATCH LENS — '{query_str}'"))
+    print(bold(f"{'═' * 60}\n"))
+
+    print(bold("  Aggregate Metrics"))
+    print(f"  {'─' * 56}")
+    print(f"    Holons Analyzed: {len(results)}")
+    print(f"    Avg G_z:         {avg_gz:.3f}")
+    print(f"    Avg P_z:         {avg_pz:.3f}")
+    print(f"    Avg Total:       {avg_total:.3f}")
+    print()
+
+    print(bold("  Health Distribution"))
+    print(f"  {'─' * 56}")
+    for h, cnt in sorted(health_counts.items(), key=lambda x: -x[1]):
+        color_fn = {"thriving": green, "healthy": green, "developing": yellow, "shadow_heavy": red, "depleted": red}.get(h, dim)
+        bar = "█" * cnt
+        print(f"    {h:16s}: {bar} {cnt}")
+    print()
+
+    print(bold(f"  Active Shadows: {len(all_shadows)}"))
+    if all_shadows:
+        # Count by archetype
+        arch_counts = {}
+        for s in all_shadows:
+            a = s["archetype"]
+            arch_counts[a] = arch_counts.get(a, 0) + 1
+        for a, c in sorted(arch_counts.items(), key=lambda x: -x[1])[:8]:
+            label = arch.ARCHETYPE_LABELS.get(a, a)
+            print(f"    {label:20s}: {c}")
+    print()
+
+    if patterns:
+        print(bold("  Patterns Detected"))
+        print(f"  {'─' * 56}")
+        for p in patterns:
+            print(f"    • {p['type']}: {p['description']}")
+        print()
+
+    print(f"{'═' * 60}")
+    return 0
+
+
 def main():
     p = argparse.ArgumentParser(description="holos — HoloOS CLI")
     p.add_argument("--json", action="store_true", help="Machine-readable JSON output")
@@ -5318,6 +5957,37 @@ def main():
     le.add_argument("holon_id", help="Holon ID")
     le.add_argument("--json", action="store_true")
     le.set_defaults(func=cmd_lens)
+
+    # ── risk ───────────────────────────────────────────────────
+    rk = sub.add_parser("risk", help="Topological risk analysis (OCI, BVI, Kirchhoff, SRI)")
+    rk.add_argument("holon_id", help="Holon ID")
+    rk.add_argument("--json", action="store_true")
+    rk.set_defaults(func=cmd_risk)
+
+    # ── iid ────────────────────────────────────────────────────
+    iid = sub.add_parser("iid", help="IID dimension scaling profile")
+    iid.add_argument("ray_or_level", help="Ray name (red, yellow) or level code (UL06, 14)")
+    iid.add_argument("--json", action="store_true")
+    iid.set_defaults(func=cmd_iid)
+
+    # ── spectrum ───────────────────────────────────────────────
+    sp = sub.add_parser("spectrum", help="Spectral analysis (Laplacian eigenvalues, Fiedler vector)")
+    sp.add_argument("holon_id", help="Holon ID")
+    sp.add_argument("--json", action="store_true")
+    sp.set_defaults(func=cmd_spectrum)
+
+    # ── simulate ───────────────────────────────────────────────
+    sm = sub.add_parser("simulate", help="Forward simulation (replicator dynamics)")
+    sm.add_argument("holon_id", help="Holon ID")
+    sm.add_argument("--steps", type=int, default=20, help="Number of simulation steps")
+    sm.add_argument("--json", action="store_true")
+    sm.set_defaults(func=cmd_simulate)
+
+    # ── batch-lens ─────────────────────────────────────────────
+    bl = sub.add_parser("batch-lens", help="Apply archetype lens across multiple holons")
+    bl.add_argument("query", help="Query string to match holons (holon_id, name, slug, or path)")
+    bl.add_argument("--json", action="store_true")
+    bl.set_defaults(func=cmd_batch_lens)
 
     args = p.parse_args()
     # Propagate global flags to args namespace for subcommands
