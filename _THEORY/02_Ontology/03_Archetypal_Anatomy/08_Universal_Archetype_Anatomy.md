@@ -5,7 +5,7 @@ generated_at: 2026-06-05T16:40:00+05:30
 realm: ontological_architecture
 holon_id: meta-theory-core
 read_order: 8
-status_note: "Canonical-hypothesis formalizing universal archetype anatomy with systems-theoretic mathematical primitives and the 9-stage digestion process. Rev 2026-06-18: (1) Aligned boundary operator descriptions in §5.1, §5.2, §6.1, §6.3 to the symmetrical drive model — all four drives (Agency, Communion, Eros, Agape) now operate on every archetype boundary, replacing the two-drive-only descriptions. (2) Fixed §10.1 G_z formula to canonical Doc 06 form using A_z/100 and C_z/100 instead of η_M and η_P. (3) Fixed §10.2 P_z formula to canonical Doc 06 form using ∇Ψ and cos(θ_alignment) instead of η_S, η_G, |π|. Rationale: Doc 08 previously described only the dominant pair of drives per archetype, contradicting the symmetrical model where all four drives regulate currency flow at every boundary. Formulas were inconsistent with the canonical derivations in Doc 06."
+status_note: "Canonical-hypothesis formalizing universal archetype anatomy with systems-theoretic mathematical primitives and the 9-stage digestion process. Rev 2026-06-18: (1) Aligned boundary operator descriptions in §5.1, §5.2, §6.1, §6.3 to the symmetrical drive model — all four drives (Agency, Communion, Eros, Agape) now operate on every archetype boundary, replacing the two-drive-only descriptions. (2) Fixed §10.1 G_z formula to canonical Doc 06 form using A_z/100 and C_z/100 instead of η_M and η_P. (3) Fixed §10.2 P_z formula to canonical Doc 06 form using ∇Ψ and cos(θ_alignment) instead of η_S, η_G, |π|. Rev 2026-06-20: (4) Added cross-references to Doc 22 for the formal derivation of the 22-archetype count (§4) and canonical metric formulas (§10.1–10.2). Rationale: Doc 08 previously described only the dominant pair of drives per archetype, contradicting the symmetrical model where all four drives regulate currency flow at every boundary. Formulas were inconsistent with the canonical derivations in Doc 06."
 related_documents:
   - _THEORY/02_Ontology/00_Complete_Holonic_Architecture.md
   - _THEORY/02_Ontology/06_Microcosmic_Metabolic_Architecture.md
@@ -41,7 +41,7 @@ The universal anatomy of an archetype has two faces:
 * **Role-Face:** The specific functional role the archetype executes in the host holon's cycle (e.g., acting as Matrix, Potentiator, etc.).
 * **Holon-Face:** The archetype's own internal metabolism. Every archetype is itself a holon, containing its own internal lesser cycle.
 
-**Reconciliation: 8 Functional Roles vs 22 Named Archetypes.** The eight archetypes in this document (M, P, C, E, S, T, G, Ch) are the **eight functional roles** — the abstract, fractal operators that recur at every scale. They are NOT a typology of 8 distinct entities. The 22 named archetypes (numbered 1-21 across [09a](../04_Specializations/04a_3rd_Density_Complexes/09a_Mind_Complex_Archetype_Architecture.md) (Mind), [09b](../04_Specializations/04a_3rd_Density_Complexes/09b_Body_Complex_Archetype_Architecture.md) (Body), [09c](../04_Specializations/04a_3rd_Density_Complexes/09c_Spirit_Complex_Archetype_Architecture.md) (Spirit), plus the 22nd Choice) are the **domain elaborations** of these 8 functional roles across three complexes and the meta-pivot. So when this document says "the eight archetypes," it means the eight operators; when 09a-c say "an archetype," they mean one of 21 specific domain elaborations (the 22nd being the Choice itself). An index consolidating all 22 is provided in [08b](./08b_22_Named_Archetypes_Index.md).
+**Reconciliation: 8 Functional Roles vs 22 Named Archetypes.** The eight archetypes in this document (M, P, C, E, S, T, G, Ch) are the **eight functional roles** — the abstract, fractal operators that recur at every scale. They are NOT a typology of 8 distinct entities. The 22 named archetypes (numbered 1-21 across [09a](../04_Specializations/04a_3rd_Density_Complexes/09a_Mind_Complex_Archetype_Architecture.md) (Mind), [09b](../04_Specializations/04a_3rd_Density_Complexes/09b_Body_Complex_Archetype_Architecture.md) (Body), [09c](../04_Specializations/04a_3rd_Density_Complexes/09c_Spirit_Complex_Archetype_Architecture.md) (Spirit), plus the 22nd Choice) are the **domain elaborations** of these 8 functional roles across three complexes and the meta-pivot. The formal derivation of the 22-count is in [22 §1.4](../06_Evolutionary_Dynamics/22_Formal_Derivations_and_Gap_Resolutions.md#c4-22-archetype-count-from-metabolic-structure) (formula: N_archetypes = 3 × 7 + 1 = 22). So when this document says "the eight archetypes," it means the eight operators; when 09a-c say "an archetype," they mean one of 21 specific domain elaborations (the 22nd being the Choice itself). An index consolidating all 22 is provided in [08b](./08b_22_Named_Archetypes_Index.md).
 
 **Reconciliation: 9-stage lesser cycle (this document) vs 8-step greater protocol ([19](../06_Evolutionary_Dynamics/19_Universal_Evolutionary_Protocol.md)).** This document describes the **9-stage digestion process** (Loop A: M·P·C·E; Loop B: S·G·T·Ch — both wrapping the 8 functional roles). Document 19 describes the **8-step evolutionary protocol** that drives a holon *across scales* via integrative transcendence. The 9-stage cycle is **micro** — it runs continuously within a single holon at a single scale. The 8-step protocol is **macro** — it runs when the holon completes a micro-cycle and integrates into the next scale level. The nesting is: each "step" of the 8-step protocol (19) is itself a complete 9-stage digestion cycle (08). So 08 is the **engine**, 19 is the **odometer**. Both close as `canonical-hypothesis`; the reconciliation is that they are not parallel processes but the same architecture observed at different temporal scales.
 
@@ -180,6 +180,8 @@ $$P_{t+1} = \mathbf{R}_P(S_{new}) \cdot P_t$$
 ---
 
 ## 4. Source-Derived Constraints
+
+> **Note.** The formal derivation of the 22-archetype count (3 × 7 + 1) from metabolic structure is provided in [22 §1.4](../06_Evolutionary_Dynamics/22_Formal_Derivations_and_Gap_Resolutions.md#c4-22-archetype-count-from-metabolic-structure). Doc 08 asserts the 3-complex × 7-roles structure from source material; Doc 22 derives it from the 8 functional roles, the three substrate faces, and the shared-currency partitioning.
 
 The archetypal system is organized as three cycles of seven plus a single culmination:
 
@@ -454,7 +456,7 @@ The four contact-boundary distortions map directly to the boundary state-space o
 ## 10. Metric Implications
 
 ### 10.1 Microcosmic Balance ($G_z$)
-$G_z$ measures lesser-cycle balance. It is maximized in the Goldilocks Zone, where ingestion and digestion are in equilibrium:
+$G_z$ measures lesser-cycle balance. It is maximized in the Goldilocks Zone, where ingestion and digestion are in equilibrium (canonical formula from Doc 06 §5.1, §6.2; derivation traceable through [22 §1.1](../06_Evolutionary_Dynamics/22_Formal_Derivations_and_Gap_Resolutions.md#c1-η_m-and-η_p-from-observable-state)):
 $$G_z = 100 \cdot \left( \frac{A_z}{100} \cdot \frac{C_z}{100} \cdot B_H \cdot B_V \right)^{1/4}$$
 where $A_z$ (Autonomy Coefficient) and $C_z$ (Connection Coefficient) are the horizontal drive metrics from Doc 06 §5.1, derived from reservoir states and currency fluxes:
 * $A_z = 100 \cdot \exp(-|\ln(\Omega_A)|)$, where $\Omega_A = M \cdot \eta_M / (|C| + \epsilon)$
@@ -463,10 +465,14 @@ where $A_z$ (Autonomy Coefficient) and $C_z$ (Connection Coefficient) are the ho
 * $B_V = \min(E_r, A_g) / \max(E_r, A_g)$ (vertical drive balance)
 
 ### 10.2 Macrocosmic Polarization ($P_z$)
-$P_z$ measures greater-cycle polarization — the structural potential gradient across the contact-boundary driving vertical ascension:
-$$\nabla \Psi = \frac{\|P - M\|}{P + M + \epsilon}$$
-$$P_z = 100 \cdot \nabla \Psi \cdot \cos(\theta_{alignment})$$
-where $\theta_{alignment}$ is the directional alignment with the core polarity commitment. Unlike $G_z$, $P_z$ collapses if the holon approaches structural neutrality ($\nabla \Psi \to 0$ or $\theta_{alignment} \to \pi/2$).
+$P_z$ measures greater-cycle polarization — the structural potential gradient across the contact-boundary driving vertical ascension (canonical formula from Doc 06 §6.2; $\theta_{alignment}$ derived in [22 §1.2](../06_Evolutionary_Dynamics/22_Formal_Derivations_and_Gap_Resolutions.md#c2-θ_alignment-for-p_z)):
+$$
+\nabla \Psi = \frac{\|P - M\|}{P + M + \epsilon}
+$$
+$$
+P_z = 100 \cdot \nabla \Psi \cdot \cos(\theta_{alignment})
+$$
+where $\theta_{alignment}$ is the directional alignment with the core polarity commitment (see [22 §1.2](../06_Evolutionary_Dynamics/22_Formal_Derivations_and_Gap_Resolutions.md#c2-θ_alignment-for-p_z) for the formal derivation of $\cos(\theta_{alignment}) = \frac{\vec{S} \cdot \vec{G}}{|\vec{S}| |\vec{G}|}$). Unlike $G_z$, $P_z$ collapses if the holon approaches structural neutrality ($\nabla \Psi \to 0$ or $\theta_{alignment} \to \pi/2$).
 
 ### 10.3 Stable Evolutionary Coefficient ($E_z$)
 The proposed evolutionary coefficient bridges the dual metabolism to progressive complexity differentiation:

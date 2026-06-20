@@ -4,10 +4,15 @@ generated_by: gross-realm-octave-derivation
 generated_at: 2026-06-01
 realm: ontological_architecture
 holon_id: meta-theory-core
+status_note: >
+  The 7×7×4 architecture (196 level-positions per octave) is confirmed as
+  consistent with the canonical 7^n × 4 invariant from Doc 22 §1.3 (C3).
+  This document's structure is architecturally canonical — not decoration.
 related_documents:
   - _THEORY/02_Ontology/03_Tetra_Axes_Hierarchy.md
   - _THEORY/02_Ontology/12_Causal_Realm_Octave.md
   - _THEORY/02_Ontology/13_Subtle_Realm_Octave.md
+  - _THEORY/02_Ontology/06_Evolutionary_Dynamics/22_Formal_Derivations_and_Gap_Resolutions.md
 ---
 
 # The Gross Realm Octave
@@ -19,6 +24,14 @@ related_documents:
 ---
 
 ## The Architecture
+
+> **Canonical source:** This 7×7×4 architecture is confirmed as consistent with
+> the invariant **7^n × 4** formula from
+> [`22_Formal_Derivations_and_Gap_Resolutions.md`](../06_Evolutionary_Dynamics/22_Formal_Derivations_and_Gap_Resolutions.md)
+> §1.3 (gap C3). The Gross Realm's 7×7×4 = 196 level-positions correspond to
+> the depth-2 case: 7^2 × 4 = 196. The 7×19 VIBGYOR scheme in the
+> [Scalar Metric](../01_Architecture/04_Scalar_Metric.md) is scale-local
+> decoration for Gross-octave navigation, not the invariant coordinate system.
 
 The Gross Realm is the **exterior-manifest dimension of every holon** — the UR+LR quadrant expression of the holon's full cross-dimensional reality, from quantum fluctuation to cosmic completion. The Gross dimension is NOT a separate octave from the Causal and Subtle dimensions; all three are co-present within every holon simultaneously. It follows the universal **7×7×4 holonic template**:
 

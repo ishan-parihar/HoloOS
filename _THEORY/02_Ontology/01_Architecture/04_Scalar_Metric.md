@@ -4,15 +4,33 @@ generated_by: scalar-metric-spec
 generated_at: 2026-06-01
 realm: ontological_architecture
 holon_id: meta-theory-core
+status_note: >
+  The 7×19 VIBGYOR mapping (§2.1–2.4) is SCALE-LOCAL DECORATION for the
+  Gross octave, not the invariant architecture. The canonical architecture is
+  7^n × 4 as established in Doc 22 §1.3 (C3 resolution). The scalar metric
+  S(Ω,δ,λ) is retained for Gross-octave navigation but should be understood
+  as operating within the decoration space. For the invariant coordinate
+  system, see Doc 22.
 related_documents:
   - _THEORY/02_Ontology/02_Tetra_Axes_Coordinate_System.md
   - _THEORY/02_Ontology/03_Tetra_Axes_Hierarchy.md
   - _THEORY/02_Ontology/05_Intelligent_Infinity_Distribution.md
+  - _THEORY/02_Ontology/06_Evolutionary_Dynamics/22_Formal_Derivations_and_Gap_Resolutions.md
 ---
 
 # Universal Scalar Metric
 
 **Document Status:** Formal Specification — v1.0
+
+> **⚠ Canonical Architecture Note (from Doc 22 §1.3).** The 7×19 VIBGYOR
+> mapping described in this document (§2.1–2.4) is **scale-local decoration**
+> — it describes the Gross octave's spectral appearance at atomic-scale holons.
+> The **canonical architecture** is **7^n × 4** (fractal nesting of 7s with 4
+> quadrants at every level), as established in
+> [`22_Formal_Derivations_and_Gap_Resolutions.md`](../06_Evolutionary_Dynamics/22_Formal_Derivations_and_Gap_Resolutions.md)
+> §1.3 (gap C3). The invariant formula is **Level-positions at depth n = 7^n × 4**.
+> This scalar metric S(Ω,δ,λ) is retained for Gross-octave navigation but
+> operates within the decoration space, not the invariant coordinate system.
 
 **Purpose:** Define the universal parametric scalar that determines the ontological position of any holon across all octaves, densities, and levels.
 
@@ -56,7 +74,10 @@ This distinction is not a flaw in the metric — it reflects the increasing "ont
 
 ## 2. The Invariant Template T(λ)
 
-### 2.1 VIBGYOR Ray Distribution
+### 2.1 VIBGYOR Ray Distribution (Decoration-Level)
+
+> **Note:** This 7-ray VIBGYOR mapping is **scale-local decoration** for the
+> Gross octave. The invariant architecture is 7^n × 4 per Doc 22 §1.3.
 
 The 19 levels distribute across 7 rays in a fixed pattern:
 

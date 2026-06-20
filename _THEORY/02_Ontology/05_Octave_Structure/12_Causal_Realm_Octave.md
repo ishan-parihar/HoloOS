@@ -4,6 +4,12 @@ generated_by: Causal_Realm_Octave_Derivation
 generated_at: 2026-05-29T00:00:00+0000
 restructured: 2026-06-17T00:00:00+0000
 restructure_note: Refactored from 19-level CR01-CR19 to 7x7x4 architecture (7 Densities × 7 Sub-Densities × 4 Quadrants = 196 level-positions)
+status_note: >
+  The 7×7×4 architecture (196 level-positions per octave) is confirmed as
+  consistent with the canonical 7^n × 4 invariant from Doc 22 §1.3 (C3).
+  This document's structure is architecturally canonical — not decoration.
+related_documents:
+  - _THEORY/02_Ontology/06_Evolutionary_Dynamics/22_Formal_Derivations_and_Gap_Resolutions.md
 topic: Causal Realm Octave -- 7x7x4 Ontological Mapping
 ---
 
@@ -14,6 +20,12 @@ topic: Causal Realm Octave -- 7x7x4 Ontological Mapping
 The Causal Realm is the **interior-formless dimension of every holon** — its deepest quality-palette of pre-archetypal consciousness. It exists within every holon simultaneously with the subtle and gross dimensions, not as a prior stage but as the innermost layer of a single co-present architecture. It is the realm of **formless potentiality** — the Logos's primary differentiation of itself into distinguishable qualities, pre-archetypal and pre-structural. While the [Subtle Realm](./13_Subtle_Realm_Octave.md) constitutes the interior-archetypal dimension (the pattern library) and the [Gross Realm](./14_Gross_Realm_Octave.md) constitutes the exterior-manifest dimension (physical expression), the Causal Realm constitutes the interior-formless dimension: the differentiated **QUALITIES** of consciousness, the proto-vibrations that will become energy, the universal matrix of potential patterns, and the invariant laws of emanation. These three dimensions are co-present, holographically nested — every holon contains all three simultaneously.
 
 ### Architecture: 7 × 7 × 4
+
+> **Canonical source:** This 7×7×4 architecture is confirmed as consistent with
+> the invariant **7^n × 4** formula from
+> [`22_Formal_Derivations_and_Gap_Resolutions.md`](../06_Evolutionary_Dynamics/22_Formal_Derivations_and_Gap_Resolutions.md)
+> §1.3 (gap C3). The Causal Realm's 7×7×4 = 196 level-positions correspond to
+> the depth-2 case: 7^2 × 4 = 196.
 
 The Causal Realm Octave is organized as:
 

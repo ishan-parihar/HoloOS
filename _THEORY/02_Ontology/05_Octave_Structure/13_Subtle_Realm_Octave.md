@@ -2,6 +2,12 @@
 synthesis_status: ai-draft
 generated_by: Subtle_Realm_Octave_Derivation
 generated_at: 2026-06-17T00:00:00+0000
+status_note: >
+  The 7×7×4 architecture (196 level-positions per octave) is confirmed as
+  consistent with the canonical 7^n × 4 invariant from Doc 22 §1.3 (C3).
+  This document's structure is architecturally canonical — not decoration.
+related_documents:
+  - _THEORY/02_Ontology/06_Evolutionary_Dynamics/22_Formal_Derivations_and_Gap_Resolutions.md
 topic: Subtle Realm Octave — 7×7×4 Archetypal Ontological Mapping
 ---
 
@@ -38,6 +44,12 @@ Gross Realm (Levels 02-19 in tetra-axes) — exterior-manifest expression
 ```
 
 ### Architecture: 7×7×4
+
+> **Canonical source:** This 7×7×4 architecture is confirmed as consistent with
+> the invariant **7^n × 4** formula from
+> [`22_Formal_Derivations_and_Gap_Resolutions.md`](../06_Evolutionary_Dynamics/22_Formal_Derivations_and_Gap_Resolutions.md)
+> §1.3 (gap C3). The Subtle Realm's 7×7×4 = 196 level-positions correspond to
+> the depth-2 case: 7^2 × 4 = 196.
 
 The Subtle Realm Octave is structured as:
 

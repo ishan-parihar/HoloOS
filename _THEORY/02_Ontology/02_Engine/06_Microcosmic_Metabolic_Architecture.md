@@ -2,7 +2,7 @@
 synthesis_status: canonical
 generated_by: microcosmic-metabolic-architecture
 generated_at: 2026-06-01T00:00:00Z
-status_note: "§5 revised (2026-06-18) to align with the symmetrical drive model per Doc 21. The previous asymmetric drive-boundary assignment (Eros/Agape → lesser boundary; Agency/Communion → greater boundary) has been replaced: ALL FOUR drives operate at ALL boundaries, regulating currency flow rather than assigning currencies to specific boundaries. Mathematical formulations in §5.1 and §6 are unchanged (canonical anchor)."
+status_note: "§5 revised (2026-06-18) to align with the symmetrical drive model per Doc 21. The previous asymmetric drive-boundary assignment (Eros/Agape → lesser boundary; Agency/Communion → greater boundary) has been replaced: ALL FOUR drives operate at ALL boundaries, regulating currency flow rather than assigning currencies to specific boundaries. Mathematical formulations in §5.1 and §6 are unchanged (canonical anchor). Doc 22 (Formal Derivations) now provides the computational closure for Gz and Pz: ηM and ηP are derived as dynamic rate measurements (Doc 22 §1.1), θ_alignment is derived from the gradient-polarity dot product (Doc 22 §1.2), and the 7^n × 4 fractal architecture is formally resolved (Doc 22 §1.3)."
 realm: ontological_architecture
 holon_id: meta-theory-core
 formerly: goldilocks_zone_architecture.md
@@ -15,6 +15,7 @@ related_documents:
   - _THEORY/02_Ontology/09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md
   - _THEORY/02_Ontology/10_Holonic_Typology_Derivator.md
   - _THEORY/02_Ontology/11_Significator_Valence_and_Type_Derivation.md
+  - _THEORY/02_Ontology/06_Evolutionary_Dynamics/22_Formal_Derivations_and_Gap_Resolutions.md
   - _THEORY/07_Archetypal_Mind/The Architecture of Consciousness — Mapping the Dynamics of the Emergent and Submergent Shadows.md
 subtitle: "The Current-Stage Perspective — Matrix·Potentiator·Catalyst·Experience, the Symmetric Metabolic Cycles, the Universal Bridges, and the Gz Metric"
 ---
@@ -274,9 +275,10 @@ disruptive Catalyst ($C$) flux.
 $$\Omega_A = \frac{M \cdot \eta_M}{|C| + \epsilon}$$
 
 Where:
-- $\eta_M \in [0,1]$ — the Matrix consolidation efficiency (fraction of ingested Catalyst
+$\eta_M \in [0,1]$ — the Matrix consolidation efficiency (fraction of ingested Catalyst
   converted into integrated Experience)
-- $\epsilon$ — infinitesimal stabilizer preventing division by zero
+$\eta_M$ is now derived as a dynamic rate measurement from observable fluxes (Doc 22 §1.1): $\eta_M(t) = \sum e_t / \sum c_{in,t}$ over a moving window $\Delta t$. See Doc 22 §1.1.4 for the EMA computational protocol.
+$\epsilon$ — infinitesimal stabilizer preventing division by zero
 
 **Diagnostic Health Metric ($A_z$ — Autonomy Coefficient):**
 
@@ -301,8 +303,9 @@ bond with external systems via Experience ($E$) flux.
 $$\sigma_C = \frac{P \cdot \eta_P}{|E| + \epsilon}$$
 
 Where:
-- $\eta_P \in [0,1]$ — the Potentiator's conductance capacity (fraction of Experience
+$\eta_P \in [0,1]$ — the Potentiator's conductance capacity (fraction of Experience
   converted into evolved Catalyst)
+$\eta_P$ is now derived as a dynamic rate measurement from observable fluxes (Doc 22 §1.1): $\eta_P(t) = \sum c'_{t+1} / \sum e_t$ over a moving window $\Delta t$. Symmetric to $\eta_M$.
 - $E$ — outbound Experience flux
 
 **Diagnostic Health Metric ($C_z$ — Connection Coefficient):**
@@ -395,6 +398,8 @@ $$P_z = 100 \cdot \nabla \Psi \cdot \cos(\theta_{alignment})$$
 
 *Where $\theta_{alignment}$ is the directional alignment with the core choice of polarity.*
 
+> **Derivation.** $\theta_{alignment}$ is now formally derived from the gradient-polarity dot product (Doc 22 §1.2): $\theta_{alignment} = \arccos(\mathbf{d}_\nabla \cdot \mathbf{d}_\pi)$ where $\mathbf{d}_\nabla$ is the normalized gradient direction $(\mathbf{P} - \mathbf{M})/|\mathbf{P} - \mathbf{M}|$ and $\mathbf{d}_\pi$ is the normalized polarity direction $\mathbf{Ch}/|\mathbf{Ch}|$.
+
 **Operational Interpretation:**
 | State | Condition | Interpretation |
 |---|---|---|
@@ -459,6 +464,11 @@ to consolidate into the structure it deposits. This recursion is what makes the 
 a true invariant rather than a single-level model, and it is the foundation on which the
 [typology derivator](./10_Holonic_Typology_Derivator.md) reads a holon's [valence](./11_Significator_Valence_and_Type_Derivation.md) (see
 [`11_Significator_Valence_and_Type_Derivation.md`](./11_Significator_Valence_and_Type_Derivation.md)).
+
+> **Fractal nesting (Doc 22 §1.3).** The canonical architecture is **7^n × 4** — fractal
+> nesting of 7s with 4 quadrants at every level. Level-positions at depth *n* = 7^n × 4.
+> The 7×19 VIBGYOR scheme (Doc 04) is a scale-local decoration; the invariant is the
+> 7-fold nesting with quadrant structure preserved at every depth.
 
 ---
 
