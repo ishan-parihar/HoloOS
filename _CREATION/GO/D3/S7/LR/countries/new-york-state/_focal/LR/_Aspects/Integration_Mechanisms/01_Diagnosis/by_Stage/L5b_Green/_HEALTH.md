@@ -1,3 +1,0 @@
-# New York State — Integration_Mechanisms L5b_Green Health
-
-*stub*

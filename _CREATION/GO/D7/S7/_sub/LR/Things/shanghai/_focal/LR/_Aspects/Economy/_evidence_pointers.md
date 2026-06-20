@@ -1,3 +1,0 @@
-# Shanghai — Economy Evidence
-
-*stub*

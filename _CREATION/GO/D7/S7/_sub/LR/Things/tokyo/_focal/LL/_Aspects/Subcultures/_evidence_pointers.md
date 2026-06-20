@@ -1,3 +1,0 @@
-# Tokyo — Subcultures Evidence
-
-*stub*

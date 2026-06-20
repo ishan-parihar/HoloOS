@@ -1,3 +1,0 @@
-# Guangdong — Governance Evidence
-
-*stub*

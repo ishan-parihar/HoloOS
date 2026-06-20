@@ -1,3 +1,0 @@
-# New York State — Resource_Allocation_Mechanisms at L6a_Teal
-
-*stub*

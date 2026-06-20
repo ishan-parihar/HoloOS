@@ -1,0 +1,19 @@
+role: M
+polarity: positive
+dimension: Interior
+state: conditioned
+drives:
+  eros: 0.29
+  agape: 0.29
+  agency: 0.29
+  communion: 0.29
+shadows:
+  submergent_fractures: []
+  emergent_horizon: []
+currencies:
+  inflow: []
+  outflow: []
+boundaries:
+  horizontal: 1.0
+  vertical: 1.0
+  permeability: undetermined

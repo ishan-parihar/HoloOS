@@ -1,3 +1,0 @@
-# London — Environment Evidence
-
-*stub*

@@ -1,0 +1,108 @@
+holon_id: H.S51.T04.gross-d5-s1-lr
+slug: gross-d5-s1-lr
+name: Reflective Consciousness / SD1 Genesis / LR
+holon_type: concept
+type_code: T04
+holon_class: specific
+stage_of_complexity: S51
+framework_plugins:
+- integral
+- primordial
+octave: GO
+density: D5
+sub_density: 1
+quadrant: LR
+tetra_coordinates:
+  UL: '1'
+  UR: '1'
+  LL: '1'
+  LR: '1'
+cumulative_consciousness_index: 0.55
+holonic_integrity: 0.5
+balance_multiplier: 0.5
+aliases: []
+relations:
+  vertical:
+    superstrate: H.S50.T00.gross-realm
+    general_parent: null
+    substrates:
+      interior: []
+      exterior: []
+metabolic_dynamics:
+  conscious_will_matrix: clarified
+  latent_emergent_potential: partial
+  environmental_inputs:
+    catalyst_ingestion_rate: undetermined
+    processing_quality: undetermined
+    integration_trajectory: undetermined
+  contact_boundary:
+    permeability_state: undetermined
+    distortion_mode: undetermined
+    dominant_unfinished_business: undetermined
+evolutionary_dynamics:
+  persistent_self_pattern:
+    description: undetermined
+    crystallization_degree: undetermined
+  structural_frame_change_status:
+    transition_state: undetermined
+    crucible_intensity: undetermined
+  macro_environmental_container:
+    parent_holon_id: H.S50.T00.gross-realm
+    pestle_alignment:
+      political: undetermined
+      economic: undetermined
+      social: undetermined
+      technological: undetermined
+      legal: undetermined
+      environmental: undetermined
+  teleological_polarity:
+    dominant_orientation: undetermined
+    crystallization_ratio: 0.0
+  epistemological_veil_status: heavy
+drives_and_shadows:
+  drives:
+    primary_vector: undetermined
+    momentum: undetermined
+    inertia: undetermined
+    eros_agape_balance: undetermined
+    agency_communion_balance: undetermined
+    distortion_factors: []
+  shadows:
+    submergent_structural_fractures: []
+    emergent_potential_horizon: []
+    substitute_transcendence_mechanisms: []
+    actualization_resistance: []
+    projection_ecology:
+      dark_targets: []
+      golden_targets: []
+    quadrant_expressions:
+      UL: undetermined
+      UR: undetermined
+      LL: undetermined
+      LR: undetermined
+quantum_isomorphism:
+  boundary_depth_n: 1
+  symmetry_geometry_l: s
+  relational_alignment_ml: 0
+  polarity_ms: undetermined
+  holonic_charge_z: 0
+  valence: 2
+  bonding_type: undetermined
+  active_bonds: []
+goldilocks_zone:
+  contact_boundary_coupling_cc: 0.5
+  environmental_catalyst_delta_phi: 0.5
+  resonance_intensity_i_res: 0.5
+  gamma_scaling_constant: 1.0
+  coupling_threshold_min: 0.2
+  coupling_threshold_max: 0.8
+  pathology_state: undetermined
+  scale_transition_status: stable
+kb:
+  schema_version: '4.0'
+  created: 2026-06-20T23:39:34+0530
+  last_modified: 2026-06-20T23:39:34+0530
+  language: en
+  sensitivity: public
+  verification_status: ai-synthesized
+  trajectory_vector: undetermined

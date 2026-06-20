@@ -1,3 +1,0 @@
-# Nigeria — Education Evidence
-
-*stub*

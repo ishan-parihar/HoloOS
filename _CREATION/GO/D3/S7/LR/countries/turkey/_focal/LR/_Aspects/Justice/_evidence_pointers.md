@@ -1,3 +1,0 @@
-# Turkey — Justice Evidence
-
-*stub*

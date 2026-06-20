@@ -1,3 +1,0 @@
-# Australia — Economics Evidence
-
-*stub*

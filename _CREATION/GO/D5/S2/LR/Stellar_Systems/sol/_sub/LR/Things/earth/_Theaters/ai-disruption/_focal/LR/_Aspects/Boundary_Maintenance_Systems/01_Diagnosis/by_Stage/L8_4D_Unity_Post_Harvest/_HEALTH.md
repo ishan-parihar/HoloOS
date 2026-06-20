@@ -1,3 +1,0 @@
-# AI Disruption — Boundary_Maintenance_Systems L8_4D_Unity_Post_Harvest Health
-
-*stub*

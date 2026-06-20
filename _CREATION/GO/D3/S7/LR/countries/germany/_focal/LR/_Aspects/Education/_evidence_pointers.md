@@ -1,3 +1,0 @@
-# Germany — Education Evidence
-
-*stub*

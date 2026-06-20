@@ -1,0 +1,18 @@
+quadrant: UL
+label: Interior-Individual
+dimension: Interior
+octave: SO
+density: D1
+sub_density: 5
+holon_name: Primordial Awareness / SD5 Crystallization / UR
+state: undetermined
+analysis:
+  primary_question: What does Primordial Awareness / SD5 Crystallization / UR look like from the Interior-Individual perspective?
+  aspect_inventory: []
+  diagnosis: stub
+  synthesis: stub
+drive_vector:
+  eros: 0.15
+  agape: 0.15
+  agency: 0.15
+  communion: 0.15

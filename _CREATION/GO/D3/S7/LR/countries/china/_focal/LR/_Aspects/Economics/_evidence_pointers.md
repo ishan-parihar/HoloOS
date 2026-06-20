@@ -1,3 +1,0 @@
-# China — Economics Evidence
-
-*stub*

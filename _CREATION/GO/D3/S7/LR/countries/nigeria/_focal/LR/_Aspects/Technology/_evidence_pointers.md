@@ -1,3 +1,0 @@
-# Nigeria — Technology Evidence
-
-*stub*

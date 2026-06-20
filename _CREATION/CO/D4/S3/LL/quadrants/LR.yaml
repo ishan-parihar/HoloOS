@@ -1,0 +1,18 @@
+quadrant: LR
+label: Exterior-Collective
+dimension: Exterior
+octave: CO
+density: D4
+sub_density: 3
+holon_name: Relational Coherence / SD3 Integration / LL
+state: undetermined
+analysis:
+  primary_question: What does Relational Coherence / SD3 Integration / LL look like from the Exterior-Collective perspective?
+  aspect_inventory: []
+  diagnosis: stub
+  synthesis: stub
+drive_vector:
+  eros: 0.45
+  agape: 0.45
+  agency: 0.45
+  communion: 0.45

@@ -1,3 +1,0 @@
-# India — Healthcare Evidence
-
-*stub*

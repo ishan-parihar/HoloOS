@@ -1,3 +1,0 @@
-# Canada — Communication_Style at L5b_Green
-
-*stub*

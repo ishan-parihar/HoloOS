@@ -1,3 +1,0 @@
-# Bihar — Governance Evidence
-
-*stub*

@@ -1,3 +1,0 @@
-# Tokyo — Economy Evidence
-
-*stub*

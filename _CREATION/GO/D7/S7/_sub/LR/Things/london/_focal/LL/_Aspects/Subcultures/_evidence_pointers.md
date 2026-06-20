@@ -1,3 +1,0 @@
-# London — Subcultures Evidence
-
-*stub*

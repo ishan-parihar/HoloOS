@@ -1,3 +1,0 @@
-# Rajasthan — Education Evidence
-
-*stub*

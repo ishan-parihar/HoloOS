@@ -1,3 +1,0 @@
-# Ecosystems — Habitat_Organization at L4_Amber
-
-*stub*

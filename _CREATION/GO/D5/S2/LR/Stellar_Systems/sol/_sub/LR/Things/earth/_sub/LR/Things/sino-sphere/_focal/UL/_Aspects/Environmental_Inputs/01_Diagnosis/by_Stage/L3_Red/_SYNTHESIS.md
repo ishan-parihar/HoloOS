@@ -1,3 +1,0 @@
-# Sino Sphere — Environmental_Inputs at L3_Red
-
-*stub*

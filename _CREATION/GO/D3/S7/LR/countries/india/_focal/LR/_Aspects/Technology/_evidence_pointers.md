@@ -1,3 +1,0 @@
-# India — Technology Evidence
-
-*stub*

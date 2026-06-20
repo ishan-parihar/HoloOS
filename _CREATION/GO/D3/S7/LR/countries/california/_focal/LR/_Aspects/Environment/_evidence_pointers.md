@@ -1,3 +1,0 @@
-# California — Environment Evidence
-
-*stub*

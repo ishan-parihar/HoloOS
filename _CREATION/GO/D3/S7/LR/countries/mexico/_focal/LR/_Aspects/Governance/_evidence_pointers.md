@@ -1,3 +1,0 @@
-# Mexico — Governance Evidence
-
-*stub*

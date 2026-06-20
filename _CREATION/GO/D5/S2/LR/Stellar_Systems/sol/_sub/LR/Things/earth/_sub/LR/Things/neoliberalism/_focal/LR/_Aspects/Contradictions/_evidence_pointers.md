@@ -1,3 +1,0 @@
-# Neoliberalism — Contradictions Evidence
-
-*stub*

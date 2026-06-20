@@ -1,3 +1,0 @@
-# Rahul Gandhi — Action_Logic_Stage L5b_Green Health
-
-*stub*

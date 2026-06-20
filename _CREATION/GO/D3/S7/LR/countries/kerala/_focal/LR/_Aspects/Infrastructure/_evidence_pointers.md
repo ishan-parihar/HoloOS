@@ -1,3 +1,0 @@
-# Kerala — Infrastructure Evidence
-
-*stub*

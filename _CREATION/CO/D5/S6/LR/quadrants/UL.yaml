@@ -1,0 +1,18 @@
+quadrant: UL
+label: Interior-Individual
+dimension: Interior
+octave: CO
+density: D5
+sub_density: 6
+holon_name: Reflective Consciousness / SD6 Synthesis / LR
+state: undetermined
+analysis:
+  primary_question: What does Reflective Consciousness / SD6 Synthesis / LR look like from the Interior-Individual perspective?
+  aspect_inventory: []
+  diagnosis: stub
+  synthesis: stub
+drive_vector:
+  eros: 0.55
+  agape: 0.55
+  agency: 0.55
+  communion: 0.55

@@ -1,0 +1,18 @@
+quadrant: LL
+label: Interior-Collective
+dimension: Interior
+octave: CO
+density: D3
+sub_density: 7
+holon_name: Qualitative Emergence / SD7 Bridge / UL
+state: undetermined
+analysis:
+  primary_question: What does Qualitative Emergence / SD7 Bridge / UL look like from the Interior-Collective perspective?
+  aspect_inventory: []
+  diagnosis: stub
+  synthesis: stub
+drive_vector:
+  eros: 0.35
+  agape: 0.35
+  agency: 0.35
+  communion: 0.35

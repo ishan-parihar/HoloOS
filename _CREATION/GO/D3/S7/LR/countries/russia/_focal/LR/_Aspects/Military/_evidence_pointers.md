@@ -1,3 +1,0 @@
-# Russia — Military Evidence
-
-*stub*

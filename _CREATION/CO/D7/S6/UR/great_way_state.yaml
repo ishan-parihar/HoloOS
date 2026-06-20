@@ -1,0 +1,19 @@
+role: G
+polarity: positive
+dimension: Exterior
+state: undetermined
+drives:
+  eros: 0.9
+  agape: 0.9
+  agency: 0.9
+  communion: 0.9
+shadows:
+  submergent_fractures: []
+  emergent_horizon: []
+currencies:
+  inflow: []
+  outflow: []
+boundaries:
+  horizontal: 1.0
+  vertical: 1.0
+  permeability: undetermined

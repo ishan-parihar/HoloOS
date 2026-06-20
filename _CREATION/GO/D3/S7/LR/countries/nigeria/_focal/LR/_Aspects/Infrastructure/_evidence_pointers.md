@@ -1,3 +1,0 @@
-# Nigeria — Infrastructure Evidence
-
-*stub*

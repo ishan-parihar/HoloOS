@@ -1,3 +1,0 @@
-# Liberalism — Emotional_Appeal 02_Models
-
-*stub*

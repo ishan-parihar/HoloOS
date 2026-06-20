@@ -1,3 +1,0 @@
-# Germany — Environment Evidence
-
-*stub*

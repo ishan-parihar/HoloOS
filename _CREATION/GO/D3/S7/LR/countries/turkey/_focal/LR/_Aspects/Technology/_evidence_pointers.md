@@ -1,3 +1,0 @@
-# Turkey — Technology Evidence
-
-*stub*

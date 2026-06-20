@@ -1,3 +1,0 @@
-# Tokyo — Environment Evidence
-
-*stub*

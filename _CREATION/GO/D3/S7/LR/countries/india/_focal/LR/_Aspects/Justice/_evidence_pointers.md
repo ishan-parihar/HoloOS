@@ -1,3 +1,0 @@
-# India — Justice Evidence
-
-*stub*

@@ -1,3 +1,0 @@
-# Bangalore — Housing Evidence
-
-*stub*

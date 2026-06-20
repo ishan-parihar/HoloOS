@@ -1,3 +1,0 @@
-# Canada — Technology Evidence
-
-*stub*

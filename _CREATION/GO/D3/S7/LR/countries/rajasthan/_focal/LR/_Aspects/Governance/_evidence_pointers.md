@@ -1,3 +1,0 @@
-# Rajasthan — Governance Evidence
-
-*stub*

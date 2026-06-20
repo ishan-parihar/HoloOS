@@ -1,3 +1,0 @@
-# Indonesia — Economics Evidence
-
-*stub*

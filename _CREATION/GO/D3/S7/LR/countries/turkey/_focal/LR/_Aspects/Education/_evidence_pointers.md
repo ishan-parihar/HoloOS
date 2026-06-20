@@ -1,3 +1,0 @@
-# Turkey — Education Evidence
-
-*stub*

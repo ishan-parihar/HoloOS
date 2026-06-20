@@ -1,0 +1,18 @@
+quadrant: LL
+label: Interior-Collective
+dimension: Interior
+octave: GO
+density: D3
+sub_density: 2
+holon_name: Qualitative Emergence / SD2 Differentiation / LL
+state: undetermined
+analysis:
+  primary_question: What does Qualitative Emergence / SD2 Differentiation / LL look like from the Interior-Collective perspective?
+  aspect_inventory: []
+  diagnosis: stub
+  synthesis: stub
+drive_vector:
+  eros: 0.35
+  agape: 0.35
+  agency: 0.35
+  communion: 0.35

@@ -1,3 +1,0 @@
-# Sino Sphere — UL at L5b_Green
-
-*stub*

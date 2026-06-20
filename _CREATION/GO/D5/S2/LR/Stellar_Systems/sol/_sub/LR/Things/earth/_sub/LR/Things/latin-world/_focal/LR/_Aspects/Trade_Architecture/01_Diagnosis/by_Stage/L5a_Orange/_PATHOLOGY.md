@@ -1,3 +1,0 @@
-# Latin World — Trade_Architecture L5a_Orange Pathology
-
-*stub*

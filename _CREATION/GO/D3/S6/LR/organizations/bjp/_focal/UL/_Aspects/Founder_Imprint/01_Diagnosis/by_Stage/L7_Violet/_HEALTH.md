@@ -1,3 +1,0 @@
-# Bharatiya Janata Party — Founder_Imprint L7_Violet Health
-
-*stub*

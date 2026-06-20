@@ -1,3 +1,0 @@
-# Ecosystems — Evolutionary_Drive L5b_Green Health
-
-*stub*

@@ -1,3 +1,0 @@
-# Turkey — Infrastructure Evidence
-
-*stub*

@@ -1,3 +1,0 @@
-# Texas — Infrastructure Evidence
-
-*stub*

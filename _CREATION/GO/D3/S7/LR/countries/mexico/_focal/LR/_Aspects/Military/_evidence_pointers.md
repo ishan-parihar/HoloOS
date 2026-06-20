@@ -1,3 +1,0 @@
-# Mexico — Military Evidence
-
-*stub*

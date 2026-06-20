@@ -1,3 +1,0 @@
-# Xi Jinping — Confluence_Zones L1_Infrared Pathology
-
-*stub*

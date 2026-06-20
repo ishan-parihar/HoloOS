@@ -1,3 +1,0 @@
-# France — Healthcare Evidence
-
-*stub*

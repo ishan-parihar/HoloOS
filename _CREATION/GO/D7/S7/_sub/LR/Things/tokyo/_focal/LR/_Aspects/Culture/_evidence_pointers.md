@@ -1,3 +1,0 @@
-# Tokyo — Culture Evidence
-
-*stub*

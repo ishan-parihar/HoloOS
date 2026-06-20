@@ -1,3 +1,0 @@
-# Germany — Military Evidence
-
-*stub*

@@ -1,3 +1,0 @@
-# Mars — Hydrological_Systems L6b_Turquoise Pathology
-
-*stub*

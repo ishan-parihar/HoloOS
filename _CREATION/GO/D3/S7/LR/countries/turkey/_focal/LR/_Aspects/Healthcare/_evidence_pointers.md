@@ -1,3 +1,0 @@
-# Turkey — Healthcare Evidence
-
-*stub*

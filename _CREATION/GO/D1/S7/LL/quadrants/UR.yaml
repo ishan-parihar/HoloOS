@@ -1,0 +1,18 @@
+quadrant: UR
+label: Exterior-Individual
+dimension: Exterior
+octave: GO
+density: D1
+sub_density: 7
+holon_name: Primordial Awareness / SD7 Bridge / LL
+state: undetermined
+analysis:
+  primary_question: What does Primordial Awareness / SD7 Bridge / LL look like from the Exterior-Individual perspective?
+  aspect_inventory: []
+  diagnosis: stub
+  synthesis: stub
+drive_vector:
+  eros: 0.15
+  agape: 0.15
+  agency: 0.15
+  communion: 0.15

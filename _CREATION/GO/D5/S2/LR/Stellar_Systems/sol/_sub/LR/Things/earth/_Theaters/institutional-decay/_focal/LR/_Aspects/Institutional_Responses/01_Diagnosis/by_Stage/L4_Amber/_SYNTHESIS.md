@@ -1,3 +1,0 @@
-# Institutional Decay — Institutional_Responses at L4_Amber
-
-*stub*

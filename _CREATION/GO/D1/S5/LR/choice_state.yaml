@@ -1,0 +1,19 @@
+role: Ch
+polarity: negative
+dimension: Exterior
+state: latent
+drives:
+  eros: 0.19
+  agape: 0.19
+  agency: 0.19
+  communion: 0.19
+shadows:
+  submergent_fractures: []
+  emergent_horizon: []
+currencies:
+  inflow: []
+  outflow: []
+boundaries:
+  horizontal: 1.0
+  vertical: 1.0
+  permeability: undetermined

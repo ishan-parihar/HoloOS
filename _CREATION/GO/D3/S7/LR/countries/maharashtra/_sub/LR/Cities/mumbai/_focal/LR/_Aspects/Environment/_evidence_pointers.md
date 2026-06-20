@@ -1,3 +1,0 @@
-# Mumbai — Environment Evidence
-
-*stub*

@@ -1,0 +1,18 @@
+quadrant: UR
+label: Exterior-Individual
+dimension: Exterior
+octave: SO
+density: D4
+sub_density: 3
+holon_name: Relational Coherence / SD3 Integration / LR
+state: undetermined
+analysis:
+  primary_question: What does Relational Coherence / SD3 Integration / LR look like from the Exterior-Individual perspective?
+  aspect_inventory: []
+  diagnosis: stub
+  synthesis: stub
+drive_vector:
+  eros: 0.45
+  agape: 0.45
+  agency: 0.45
+  communion: 0.45

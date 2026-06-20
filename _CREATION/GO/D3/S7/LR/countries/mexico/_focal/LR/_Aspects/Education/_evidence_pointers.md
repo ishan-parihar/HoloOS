@@ -1,3 +1,0 @@
-# Mexico — Education Evidence
-
-*stub*

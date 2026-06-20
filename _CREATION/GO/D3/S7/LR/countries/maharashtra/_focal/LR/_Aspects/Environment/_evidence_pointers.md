@@ -1,3 +1,0 @@
-# Maharashtra — Environment Evidence
-
-*stub*

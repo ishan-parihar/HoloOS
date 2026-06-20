@@ -1,3 +1,0 @@
-# India — Environment Evidence
-
-*stub*

@@ -1,0 +1,18 @@
+quadrant: UR
+label: Exterior-Individual
+dimension: Exterior
+octave: CO
+density: D7
+sub_density: 6
+holon_name: Unity Consciousness / SD6 Synthesis / UL
+state: undetermined
+analysis:
+  primary_question: What does Unity Consciousness / SD6 Synthesis / UL look like from the Exterior-Individual perspective?
+  aspect_inventory: []
+  diagnosis: stub
+  synthesis: stub
+drive_vector:
+  eros: 0.85
+  agape: 0.85
+  agency: 0.85
+  communion: 0.85

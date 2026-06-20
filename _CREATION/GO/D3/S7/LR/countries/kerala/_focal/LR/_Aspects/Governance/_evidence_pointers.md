@@ -1,3 +1,0 @@
-# Kerala — Governance Evidence
-
-*stub*

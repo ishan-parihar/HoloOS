@@ -1,3 +1,0 @@
-# Hindutva — Institutional_Vehicles L6b_Turquoise Health
-
-*stub*

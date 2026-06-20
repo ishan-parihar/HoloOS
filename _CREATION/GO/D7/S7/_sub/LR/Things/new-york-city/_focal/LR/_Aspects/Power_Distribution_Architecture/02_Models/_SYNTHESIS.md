@@ -1,3 +1,0 @@
-# New York City — Power_Distribution_Architecture 02_Models
-
-*stub*

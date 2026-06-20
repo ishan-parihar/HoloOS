@@ -1,0 +1,18 @@
+quadrant: LL
+label: Interior-Collective
+dimension: Interior
+octave: SO
+density: D2
+sub_density: 5
+holon_name: Proto-Quality / SD5 Crystallization / UL
+state: undetermined
+analysis:
+  primary_question: What does Proto-Quality / SD5 Crystallization / UL look like from the Interior-Collective perspective?
+  aspect_inventory: []
+  diagnosis: stub
+  synthesis: stub
+drive_vector:
+  eros: 0.25
+  agape: 0.25
+  agency: 0.25
+  communion: 0.25

@@ -1,3 +1,0 @@
-# Aadhaar — Architecture Evidence
-
-*stub*

@@ -1,3 +1,0 @@
-# Brazil — Infrastructure Evidence
-
-*stub*

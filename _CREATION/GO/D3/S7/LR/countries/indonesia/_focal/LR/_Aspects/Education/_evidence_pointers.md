@@ -1,3 +1,0 @@
-# Indonesia — Education Evidence
-
-*stub*

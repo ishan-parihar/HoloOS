@@ -1,3 +1,0 @@
-# Gender Dynamics — Symbolic_Battlegrounds L4_Amber Health
-
-*stub*

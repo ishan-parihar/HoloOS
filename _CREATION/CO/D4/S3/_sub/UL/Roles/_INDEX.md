@@ -1,3 +1,0 @@
-# Proto-Logical Quality — Roles (UL)
-
-Index of Roles under the UL quadrant.

@@ -1,3 +1,0 @@
-# Canada — Infrastructure Evidence
-
-*stub*

@@ -1,3 +1,0 @@
-# Russia — Education Evidence
-
-*stub*

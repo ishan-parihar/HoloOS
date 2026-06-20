@@ -1,3 +1,0 @@
-# California — Governance Evidence
-
-*stub*

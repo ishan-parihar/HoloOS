@@ -1,3 +1,0 @@
-# Karnataka — Education Evidence
-
-*stub*

@@ -1,3 +1,0 @@
-# United Kingdom — Resource_Allocation_Mechanisms at L6a_Teal
-
-*stub*

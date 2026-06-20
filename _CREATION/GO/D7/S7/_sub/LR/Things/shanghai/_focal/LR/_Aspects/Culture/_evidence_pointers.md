@@ -1,3 +1,0 @@
-# Shanghai — Culture Evidence
-
-*stub*

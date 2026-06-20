@@ -1,3 +1,0 @@
-# Spanish — Conceptual_Metaphors L4_Amber Health
-
-*stub*

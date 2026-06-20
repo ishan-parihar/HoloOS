@@ -1,3 +1,0 @@
-# Hinduism — Structural_Frame_Change_Status L5a_Orange Health
-
-*stub*

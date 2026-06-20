@@ -1,0 +1,16 @@
+quadrant: LL
+label: Interior-Collective
+dimension: Interior
+octave: XO
+holon_name: Gross Realm
+state: undetermined
+analysis:
+  primary_question: What does Gross Realm look like from the Interior-Collective perspective?
+  aspect_inventory: []
+  diagnosis: stub
+  synthesis: stub
+drive_vector:
+  eros: 0.5
+  agape: 0.5
+  agency: 0.5
+  communion: 0.5

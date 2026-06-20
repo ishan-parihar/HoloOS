@@ -1,3 +1,0 @@
-# Tamil Nadu — Mythological_Wound_Map L3_Red Pathology
-
-*stub*

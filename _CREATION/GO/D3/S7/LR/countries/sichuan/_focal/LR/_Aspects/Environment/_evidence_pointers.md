@@ -1,3 +1,0 @@
-# Sichuan — Environment Evidence
-
-*stub*

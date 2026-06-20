@@ -1,3 +1,0 @@
-# Maharashtra — Governance Evidence
-
-*stub*

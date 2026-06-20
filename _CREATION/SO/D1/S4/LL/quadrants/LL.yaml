@@ -1,0 +1,18 @@
+quadrant: LL
+label: Interior-Collective
+dimension: Interior
+octave: SO
+density: D1
+sub_density: 4
+holon_name: Primordial Awareness / SD4 Harmonization / LL
+state: undetermined
+analysis:
+  primary_question: What does Primordial Awareness / SD4 Harmonization / LL look like from the Interior-Collective perspective?
+  aspect_inventory: []
+  diagnosis: stub
+  synthesis: stub
+drive_vector:
+  eros: 0.15
+  agape: 0.15
+  agency: 0.15
+  communion: 0.15

@@ -1,0 +1,16 @@
+quadrant: UR
+label: Exterior-Individual
+dimension: Exterior
+octave: XO
+holon_name: The Logos
+state: undetermined
+analysis:
+  primary_question: What does The Logos look like from the Exterior-Individual perspective?
+  aspect_inventory: []
+  diagnosis: stub
+  synthesis: stub
+drive_vector:
+  eros: 0.5
+  agape: 0.5
+  agency: 0.5
+  communion: 0.5

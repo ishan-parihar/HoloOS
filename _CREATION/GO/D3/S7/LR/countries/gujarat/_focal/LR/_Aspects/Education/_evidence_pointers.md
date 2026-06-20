@@ -1,3 +1,0 @@
-# Gujarat — Education Evidence
-
-*stub*

@@ -1,3 +1,0 @@
-# Brazil — Environment Evidence
-
-*stub*

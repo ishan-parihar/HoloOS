@@ -1,3 +1,0 @@
-# Shanghai — Subcultures Evidence
-
-*stub*

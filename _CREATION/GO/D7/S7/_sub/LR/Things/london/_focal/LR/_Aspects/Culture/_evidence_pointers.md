@@ -1,3 +1,0 @@
-# London — Culture Evidence
-
-*stub*

@@ -1,3 +1,0 @@
-# Brazil — Economics Evidence
-
-*stub*

@@ -1,3 +1,0 @@
-# Nigeria — Military Evidence
-
-*stub*

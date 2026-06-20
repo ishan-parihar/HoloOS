@@ -1,3 +1,0 @@
-# Canada — Education Evidence
-
-*stub*

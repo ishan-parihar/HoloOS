@@ -1,3 +1,0 @@
-# Shanghai — Infrastructure Evidence
-
-*stub*

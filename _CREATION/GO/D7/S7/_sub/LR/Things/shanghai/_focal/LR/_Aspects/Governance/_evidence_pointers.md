@@ -1,3 +1,0 @@
-# Shanghai — Governance Evidence
-
-*stub*

@@ -1,3 +1,0 @@
-# Tokyo — Infrastructure Evidence
-
-*stub*

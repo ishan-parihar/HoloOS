@@ -1,0 +1,18 @@
+quadrant: LR
+label: Exterior-Collective
+dimension: Exterior
+octave: GO
+density: D3
+sub_density: 3
+holon_name: Qualitative Emergence / SD3 Integration / LL
+state: undetermined
+analysis:
+  primary_question: What does Qualitative Emergence / SD3 Integration / LL look like from the Exterior-Collective perspective?
+  aspect_inventory: []
+  diagnosis: stub
+  synthesis: stub
+drive_vector:
+  eros: 0.35
+  agape: 0.35
+  agency: 0.35
+  communion: 0.35

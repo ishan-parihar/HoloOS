@@ -1,3 +1,0 @@
-# New Delhi — Persistent_Self_Pattern L6a_Teal Health
-
-*stub*

@@ -1,3 +1,0 @@
-# Turkey — Environment Evidence
-
-*stub*

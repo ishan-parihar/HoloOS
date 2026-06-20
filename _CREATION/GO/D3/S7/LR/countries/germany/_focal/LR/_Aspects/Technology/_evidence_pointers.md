@@ -1,3 +1,0 @@
-# Germany — Technology Evidence
-
-*stub*

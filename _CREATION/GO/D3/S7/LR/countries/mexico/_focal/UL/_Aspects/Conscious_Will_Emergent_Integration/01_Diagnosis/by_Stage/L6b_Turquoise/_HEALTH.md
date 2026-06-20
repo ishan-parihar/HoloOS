@@ -1,3 +1,0 @@
-# Mexico — Conscious_Will_Emergent_Integration L6b_Turquoise Health
-
-*stub*

@@ -1,3 +1,0 @@
-# Delhi — Governance Evidence
-
-*stub*

@@ -1,3 +1,0 @@
-# Brazil — Healthcare Evidence
-
-*stub*

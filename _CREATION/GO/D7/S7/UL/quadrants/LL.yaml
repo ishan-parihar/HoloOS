@@ -1,0 +1,18 @@
+quadrant: LL
+label: Interior-Collective
+dimension: Interior
+octave: GO
+density: D7
+sub_density: 7
+holon_name: Unity Consciousness / SD7 Bridge / UL
+state: undetermined
+analysis:
+  primary_question: What does Unity Consciousness / SD7 Bridge / UL look like from the Interior-Collective perspective?
+  aspect_inventory: []
+  diagnosis: stub
+  synthesis: stub
+drive_vector:
+  eros: 0.85
+  agape: 0.85
+  agency: 0.85
+  communion: 0.85

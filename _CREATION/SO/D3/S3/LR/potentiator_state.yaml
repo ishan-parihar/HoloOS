@@ -1,0 +1,19 @@
+role: P
+polarity: negative
+dimension: Interior
+state: partial
+drives:
+  eros: 0.37
+  agape: 0.37
+  agency: 0.37
+  communion: 0.37
+shadows:
+  submergent_fractures: []
+  emergent_horizon: []
+currencies:
+  inflow: []
+  outflow: []
+boundaries:
+  horizontal: 1.0
+  vertical: 1.0
+  permeability: undetermined

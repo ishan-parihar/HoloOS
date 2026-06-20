@@ -1,3 +1,0 @@
-# Mexico — Healthcare Evidence
-
-*stub*

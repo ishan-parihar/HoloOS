@@ -1,3 +1,0 @@
-# Brazil — Technology Evidence
-
-*stub*

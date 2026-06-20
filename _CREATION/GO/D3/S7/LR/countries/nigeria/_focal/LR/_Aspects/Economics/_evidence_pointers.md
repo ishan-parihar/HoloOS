@@ -1,3 +1,0 @@
-# Nigeria — Economics Evidence
-
-*stub*

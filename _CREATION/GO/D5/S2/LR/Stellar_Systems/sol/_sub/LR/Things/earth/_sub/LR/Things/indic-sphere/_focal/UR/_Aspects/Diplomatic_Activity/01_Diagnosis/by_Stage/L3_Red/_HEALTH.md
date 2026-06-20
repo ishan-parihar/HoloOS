@@ -1,3 +1,0 @@
-# Indic Sphere — Diplomatic_Activity L3_Red Health
-
-*stub*

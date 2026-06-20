@@ -1,3 +1,0 @@
-# Mexico — Justice Evidence
-
-*stub*

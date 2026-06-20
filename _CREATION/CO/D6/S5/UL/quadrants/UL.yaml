@@ -1,0 +1,19 @@
+quadrant: UL
+label: Interior-Individual
+dimension: Interior
+octave: CO
+density: D6
+sub_density: 5
+holon_name: Transpersonal Integration / SD5 Crystallization / UL
+state: undetermined
+analysis:
+  primary_question: What does Transpersonal Integration / SD5 Crystallization / UL look like from the Interior-Individual
+    perspective?
+  aspect_inventory: []
+  diagnosis: stub
+  synthesis: stub
+drive_vector:
+  eros: 0.7
+  agape: 0.7
+  agency: 0.7
+  communion: 0.7

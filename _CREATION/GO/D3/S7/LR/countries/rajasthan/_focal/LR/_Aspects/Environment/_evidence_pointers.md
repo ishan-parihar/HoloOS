@@ -1,3 +1,0 @@
-# Rajasthan — Environment Evidence
-
-*stub*

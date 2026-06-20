@@ -1,3 +1,0 @@
-# Guangdong — Economics at L7_Violet
-
-*stub*

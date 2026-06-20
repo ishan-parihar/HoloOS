@@ -1,3 +1,0 @@
-# Japan — Justice Evidence
-
-*stub*

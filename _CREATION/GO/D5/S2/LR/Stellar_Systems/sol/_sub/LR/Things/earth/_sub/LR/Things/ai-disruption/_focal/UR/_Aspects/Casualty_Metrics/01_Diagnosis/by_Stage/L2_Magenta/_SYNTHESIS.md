@@ -1,3 +1,0 @@
-# AI Disruption — Casualty_Metrics at L2_Magenta
-
-*stub*

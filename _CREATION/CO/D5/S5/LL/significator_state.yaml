@@ -1,0 +1,19 @@
+role: S
+polarity: positive
+dimension: Interior
+state: emergent
+drives:
+  eros: 0.59
+  agape: 0.59
+  agency: 0.59
+  communion: 0.59
+shadows:
+  submergent_fractures: []
+  emergent_horizon: []
+currencies:
+  inflow: []
+  outflow: []
+boundaries:
+  horizontal: 1.0
+  vertical: 1.0
+  permeability: undetermined

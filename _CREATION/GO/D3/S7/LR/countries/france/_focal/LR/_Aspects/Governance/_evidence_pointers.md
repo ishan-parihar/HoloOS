@@ -1,3 +1,0 @@
-# France — Governance Evidence
-
-*stub*

@@ -1,3 +1,0 @@
-# Japan — Environment Evidence
-
-*stub*

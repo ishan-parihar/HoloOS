@@ -1,3 +1,0 @@
-# Canada — Environment Evidence
-
-*stub*

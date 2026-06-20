@@ -1,3 +1,0 @@
-# Tokyo — Housing Evidence
-
-*stub*

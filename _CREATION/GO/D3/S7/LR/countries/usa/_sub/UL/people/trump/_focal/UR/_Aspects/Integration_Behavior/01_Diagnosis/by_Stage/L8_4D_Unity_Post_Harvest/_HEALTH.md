@@ -1,3 +1,0 @@
-# Donald Trump — Integration_Behavior L8_4D_Unity_Post_Harvest Health
-
-*stub*

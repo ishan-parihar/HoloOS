@@ -1,3 +1,0 @@
-# France — Environment Evidence
-
-*stub*

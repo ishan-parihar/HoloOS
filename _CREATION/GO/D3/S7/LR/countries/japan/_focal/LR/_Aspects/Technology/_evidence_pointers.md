@@ -1,3 +1,0 @@
-# Japan — Technology Evidence
-
-*stub*

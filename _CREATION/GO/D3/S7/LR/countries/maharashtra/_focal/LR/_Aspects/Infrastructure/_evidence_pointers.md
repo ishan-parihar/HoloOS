@@ -1,3 +1,0 @@
-# Maharashtra — Infrastructure Evidence
-
-*stub*

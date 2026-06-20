@@ -1,3 +1,0 @@
-# Guangdong — Economics Evidence
-
-*stub*

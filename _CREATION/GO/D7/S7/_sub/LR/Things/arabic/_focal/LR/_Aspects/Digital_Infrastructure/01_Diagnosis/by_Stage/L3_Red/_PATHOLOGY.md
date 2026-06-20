@@ -1,3 +1,0 @@
-# Arabic — Digital_Infrastructure L3_Red Pathology
-
-*stub*

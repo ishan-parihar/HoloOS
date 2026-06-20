@@ -1,3 +1,0 @@
-# Texas — Governance Evidence
-
-*stub*

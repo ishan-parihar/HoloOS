@@ -1,3 +1,0 @@
-# Mars — Hydrological_Systems at L4_Amber
-
-*stub*

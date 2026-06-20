@@ -1,3 +1,0 @@
-# Aadhaar — Impact Evidence
-
-*stub*

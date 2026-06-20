@@ -1,3 +1,0 @@
-# Archetypal Law Consciousness — UL at L1_Infrared
-
-*stub*

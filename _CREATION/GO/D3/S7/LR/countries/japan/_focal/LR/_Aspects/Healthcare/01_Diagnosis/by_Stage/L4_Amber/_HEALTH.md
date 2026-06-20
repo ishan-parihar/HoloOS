@@ -1,3 +1,0 @@
-# Japan — Healthcare L4_Amber Health
-
-*stub*

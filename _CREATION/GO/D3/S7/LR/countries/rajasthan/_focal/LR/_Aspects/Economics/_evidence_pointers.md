@@ -1,3 +1,0 @@
-# Rajasthan — Economics Evidence
-
-*stub*

@@ -1,3 +1,0 @@
-# France — Education Evidence
-
-*stub*

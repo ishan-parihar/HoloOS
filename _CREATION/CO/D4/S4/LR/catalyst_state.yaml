@@ -1,0 +1,19 @@
+role: C
+polarity: positive
+dimension: Exterior
+state: undetermined
+drives:
+  eros: 0.48
+  agape: 0.48
+  agency: 0.48
+  communion: 0.48
+shadows:
+  submergent_fractures: []
+  emergent_horizon: []
+currencies:
+  inflow: []
+  outflow: []
+boundaries:
+  horizontal: 1.0
+  vertical: 1.0
+  permeability: undetermined

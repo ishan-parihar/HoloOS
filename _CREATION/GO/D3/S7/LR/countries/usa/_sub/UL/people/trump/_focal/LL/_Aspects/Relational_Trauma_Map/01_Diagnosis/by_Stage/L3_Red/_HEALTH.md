@@ -1,3 +1,0 @@
-# Donald Trump — Relational_Trauma_Map L3_Red Health
-
-*stub*

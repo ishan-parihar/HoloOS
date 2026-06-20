@@ -1,3 +1,0 @@
-# France — Infrastructure Evidence
-
-*stub*

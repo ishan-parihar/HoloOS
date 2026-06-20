@@ -1,3 +1,0 @@
-# Mars — Tectonic_Systems L6b_Turquoise Pathology
-
-*stub*

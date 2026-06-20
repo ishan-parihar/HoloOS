@@ -1,3 +1,0 @@
-# Germany — Healthcare Evidence
-
-*stub*

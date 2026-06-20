@@ -1,0 +1,18 @@
+quadrant: LL
+label: Interior-Collective
+dimension: Interior
+octave: CO
+density: D3
+sub_density: 6
+holon_name: Qualitative Emergence / SD6 Synthesis / UR
+state: undetermined
+analysis:
+  primary_question: What does Qualitative Emergence / SD6 Synthesis / UR look like from the Interior-Collective perspective?
+  aspect_inventory: []
+  diagnosis: stub
+  synthesis: stub
+drive_vector:
+  eros: 0.35
+  agape: 0.35
+  agency: 0.35
+  communion: 0.35

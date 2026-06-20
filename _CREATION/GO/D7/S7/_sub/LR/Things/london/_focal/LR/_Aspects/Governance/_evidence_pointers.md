@@ -1,3 +1,0 @@
-# London — Governance Evidence
-
-*stub*

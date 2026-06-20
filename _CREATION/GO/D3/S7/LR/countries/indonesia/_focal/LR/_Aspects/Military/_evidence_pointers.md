@@ -1,3 +1,0 @@
-# Indonesia — Military Evidence
-
-*stub*

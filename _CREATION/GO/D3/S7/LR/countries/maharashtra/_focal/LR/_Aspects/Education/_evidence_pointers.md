@@ -1,3 +1,0 @@
-# Maharashtra — Education Evidence
-
-*stub*

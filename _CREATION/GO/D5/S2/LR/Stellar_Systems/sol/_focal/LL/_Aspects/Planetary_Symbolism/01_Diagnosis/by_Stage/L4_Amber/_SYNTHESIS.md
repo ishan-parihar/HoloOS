@@ -1,3 +1,0 @@
-# Sol — Planetary_Symbolism at L4_Amber
-
-*stub*

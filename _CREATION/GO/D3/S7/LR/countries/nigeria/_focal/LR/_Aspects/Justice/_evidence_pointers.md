@@ -1,3 +1,0 @@
-# Nigeria — Justice Evidence
-
-*stub*

@@ -1,3 +1,0 @@
-# B.R. Ambedkar — Confluence_Zones at L5a_Orange
-
-*stub*

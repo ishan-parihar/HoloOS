@@ -1,3 +1,0 @@
-# Shanghai — Crime_Statistics at L5b_Green
-
-*stub*

@@ -1,3 +1,0 @@
-# Institutional Decay — Catalyst_Processing_Behavior L6a_Teal Health
-
-*stub*

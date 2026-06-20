@@ -1,0 +1,18 @@
+quadrant: LR
+label: Exterior-Collective
+dimension: Exterior
+octave: SO
+density: D2
+sub_density: 3
+holon_name: Proto-Quality / SD3 Integration / UR
+state: undetermined
+analysis:
+  primary_question: What does Proto-Quality / SD3 Integration / UR look like from the Exterior-Collective perspective?
+  aspect_inventory: []
+  diagnosis: stub
+  synthesis: stub
+drive_vector:
+  eros: 0.25
+  agape: 0.25
+  agency: 0.25
+  communion: 0.25

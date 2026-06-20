@@ -1,3 +1,0 @@
-# Marxism — Contradictions Evidence
-
-*stub*

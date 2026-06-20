@@ -1,3 +1,0 @@
-# Turkey — Economics Evidence
-
-*stub*

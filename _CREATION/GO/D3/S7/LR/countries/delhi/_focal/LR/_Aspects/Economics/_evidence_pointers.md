@@ -1,3 +1,0 @@
-# Delhi — Economics Evidence
-
-*stub*

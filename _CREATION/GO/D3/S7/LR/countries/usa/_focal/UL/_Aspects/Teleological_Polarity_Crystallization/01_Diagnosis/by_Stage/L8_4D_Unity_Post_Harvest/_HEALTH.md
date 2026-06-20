@@ -1,3 +1,0 @@
-# United States of America — Teleological_Polarity_Crystallization L8_4D_Unity_Post_Harvest Health
-
-*stub*

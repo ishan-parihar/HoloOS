@@ -1,3 +1,0 @@
-# Prokaryotic Cells — LL at L3_Red
-
-*stub*

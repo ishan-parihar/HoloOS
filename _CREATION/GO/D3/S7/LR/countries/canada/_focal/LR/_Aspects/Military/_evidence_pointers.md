@@ -1,3 +1,0 @@
-# Canada — Military Evidence
-
-*stub*

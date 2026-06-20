@@ -1,3 +1,0 @@
-# Japan — Infrastructure Evidence
-
-*stub*

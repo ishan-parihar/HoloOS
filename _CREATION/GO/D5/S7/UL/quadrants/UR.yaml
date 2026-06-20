@@ -1,0 +1,18 @@
+quadrant: UR
+label: Exterior-Individual
+dimension: Exterior
+octave: GO
+density: D5
+sub_density: 7
+holon_name: Reflective Consciousness / SD7 Bridge / UL
+state: undetermined
+analysis:
+  primary_question: What does Reflective Consciousness / SD7 Bridge / UL look like from the Exterior-Individual perspective?
+  aspect_inventory: []
+  diagnosis: stub
+  synthesis: stub
+drive_vector:
+  eros: 0.55
+  agape: 0.55
+  agency: 0.55
+  communion: 0.55

@@ -1,3 +1,0 @@
-# Shanghai — Environment Evidence
-
-*stub*

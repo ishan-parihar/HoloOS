@@ -1,3 +1,0 @@
-# Maharashtra — Economics Evidence
-
-*stub*

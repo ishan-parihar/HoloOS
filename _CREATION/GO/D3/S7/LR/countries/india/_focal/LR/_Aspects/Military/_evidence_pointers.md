@@ -1,3 +1,0 @@
-# India — Military Evidence
-
-*stub*

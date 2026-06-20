@@ -1,3 +1,0 @@
-# Chinese Communist Party — Organizational_Culture L7_Violet Health
-
-*stub*

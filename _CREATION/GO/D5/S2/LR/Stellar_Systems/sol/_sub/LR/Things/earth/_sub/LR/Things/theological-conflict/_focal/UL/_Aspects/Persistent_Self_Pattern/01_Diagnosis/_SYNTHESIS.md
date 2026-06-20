@@ -1,3 +1,0 @@
-# Theological Conflict — Persistent_Self_Pattern Diagnosis Synthesis
-
-*stub*

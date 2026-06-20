@@ -1,3 +1,0 @@
-# Demographic Transition — LL at L5b_Green
-
-*stub*

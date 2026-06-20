@@ -1,3 +1,0 @@
-# Karnataka — Governance Evidence
-
-*stub*

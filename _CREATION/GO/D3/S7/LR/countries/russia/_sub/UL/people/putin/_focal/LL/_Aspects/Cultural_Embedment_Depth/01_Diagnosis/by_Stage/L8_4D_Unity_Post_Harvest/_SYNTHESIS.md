@@ -1,3 +1,0 @@
-# Vladimir Putin — Cultural_Embedment_Depth at L8_4D_Unity_Post_Harvest
-
-*stub*

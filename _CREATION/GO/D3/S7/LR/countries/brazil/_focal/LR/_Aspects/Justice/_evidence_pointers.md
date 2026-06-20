@@ -1,3 +1,0 @@
-# Brazil — Justice Evidence
-
-*stub*

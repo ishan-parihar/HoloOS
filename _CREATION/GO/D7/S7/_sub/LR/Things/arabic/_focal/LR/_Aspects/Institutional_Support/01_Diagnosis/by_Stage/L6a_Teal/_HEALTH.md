@@ -1,3 +1,0 @@
-# Arabic — Institutional_Support L6a_Teal Health
-
-*stub*

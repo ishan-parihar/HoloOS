@@ -1,3 +1,0 @@
-# Japan — Governance Evidence
-
-*stub*

@@ -1,3 +1,0 @@
-# Brazil — Governance Evidence
-
-*stub*

@@ -1,3 +1,0 @@
-# Japan — Education Evidence
-
-*stub*

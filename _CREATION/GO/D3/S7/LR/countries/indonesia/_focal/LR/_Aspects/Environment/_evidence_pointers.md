@@ -1,3 +1,0 @@
-# Indonesia — Environment Evidence
-
-*stub*

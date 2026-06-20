@@ -1,3 +1,0 @@
-# United Kingdom — Persistent_Self_Pattern L6a_Teal Health
-
-*stub*

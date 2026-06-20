@@ -1,3 +1,0 @@
-# Bangalore — Infrastructure Evidence
-
-*stub*

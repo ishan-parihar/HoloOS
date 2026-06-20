@@ -1,3 +1,0 @@
-# Sichuan — Infrastructure Evidence
-
-*stub*

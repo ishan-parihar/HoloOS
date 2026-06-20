@@ -1,3 +1,0 @@
-# Indonesia — Governance Evidence
-
-*stub*

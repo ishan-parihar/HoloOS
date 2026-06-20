@@ -1,3 +1,0 @@
-# Marxism — Political_Capture at L8_4D_Unity_Post_Harvest
-
-*stub*

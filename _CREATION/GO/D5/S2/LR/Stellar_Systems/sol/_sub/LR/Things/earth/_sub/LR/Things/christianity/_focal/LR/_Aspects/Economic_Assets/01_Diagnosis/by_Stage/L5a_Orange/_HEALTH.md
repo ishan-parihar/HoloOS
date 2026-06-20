@@ -1,3 +1,0 @@
-# Christianity — Economic_Assets L5a_Orange Health
-
-*stub*

@@ -1,0 +1,18 @@
+quadrant: LL
+label: Interior-Collective
+dimension: Interior
+octave: CO
+density: D1
+sub_density: 6
+holon_name: Primordial Awareness / SD6 Synthesis / LR
+state: undetermined
+analysis:
+  primary_question: What does Primordial Awareness / SD6 Synthesis / LR look like from the Interior-Collective perspective?
+  aspect_inventory: []
+  diagnosis: stub
+  synthesis: stub
+drive_vector:
+  eros: 0.15
+  agape: 0.15
+  agency: 0.15
+  communion: 0.15

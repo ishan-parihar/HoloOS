@@ -1,3 +1,0 @@
-# Sichuan — Education Evidence
-
-*stub*

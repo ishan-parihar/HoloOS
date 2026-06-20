@@ -1,3 +1,0 @@
-# Indonesia — Infrastructure Evidence
-
-*stub*

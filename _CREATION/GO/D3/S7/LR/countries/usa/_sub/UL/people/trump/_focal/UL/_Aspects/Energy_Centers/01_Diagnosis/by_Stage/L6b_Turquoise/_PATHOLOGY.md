@@ -1,3 +1,0 @@
-# Donald Trump — Energy_Centers L6b_Turquoise Pathology
-
-*stub*

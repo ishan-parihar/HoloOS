@@ -1,3 +1,0 @@
-# Homo Erectus — UL at L6a_Teal
-
-*stub*

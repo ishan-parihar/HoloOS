@@ -1,3 +1,0 @@
-# Tata Group — UR at L2_Magenta
-
-*stub*

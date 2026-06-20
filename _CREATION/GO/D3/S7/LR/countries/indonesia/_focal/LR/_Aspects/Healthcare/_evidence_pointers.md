@@ -1,3 +1,0 @@
-# Indonesia — Healthcare Evidence
-
-*stub*

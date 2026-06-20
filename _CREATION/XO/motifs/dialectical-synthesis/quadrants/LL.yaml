@@ -1,0 +1,16 @@
+quadrant: LL
+label: Interior-Collective
+dimension: Interior
+octave: XO
+holon_name: Dialectical Synthesis
+state: undetermined
+analysis:
+  primary_question: What does Dialectical Synthesis look like from the Interior-Collective perspective?
+  aspect_inventory: []
+  diagnosis: stub
+  synthesis: stub
+drive_vector:
+  eros: 0.5
+  agape: 0.5
+  agency: 0.5
+  communion: 0.5

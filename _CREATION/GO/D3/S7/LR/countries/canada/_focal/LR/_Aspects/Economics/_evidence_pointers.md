@@ -1,3 +1,0 @@
-# Canada — Economics Evidence
-
-*stub*

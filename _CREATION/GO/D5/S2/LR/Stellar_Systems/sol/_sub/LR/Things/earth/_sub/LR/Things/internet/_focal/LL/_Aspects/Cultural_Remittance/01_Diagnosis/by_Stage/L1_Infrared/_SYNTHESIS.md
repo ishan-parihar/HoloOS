@@ -1,3 +1,0 @@
-# Internet — Cultural_Remittance at L1_Infrared
-
-*stub*

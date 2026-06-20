@@ -1,3 +1,0 @@
-# Mars — Noosphere Evidence
-
-*stub*

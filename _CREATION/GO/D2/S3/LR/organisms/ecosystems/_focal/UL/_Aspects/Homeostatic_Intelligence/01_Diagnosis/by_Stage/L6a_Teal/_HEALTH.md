@@ -1,3 +1,0 @@
-# Ecosystems — Homeostatic_Intelligence L6a_Teal Health
-
-*stub*

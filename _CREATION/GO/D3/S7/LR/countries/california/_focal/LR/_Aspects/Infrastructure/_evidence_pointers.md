@@ -1,3 +1,0 @@
-# California — Infrastructure Evidence
-
-*stub*

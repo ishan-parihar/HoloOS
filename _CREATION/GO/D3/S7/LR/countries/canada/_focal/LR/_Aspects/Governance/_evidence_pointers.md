@@ -1,3 +1,0 @@
-# Canada — Governance Evidence
-
-*stub*

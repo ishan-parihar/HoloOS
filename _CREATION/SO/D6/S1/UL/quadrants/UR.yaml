@@ -1,0 +1,18 @@
+quadrant: UR
+label: Exterior-Individual
+dimension: Exterior
+octave: SO
+density: D6
+sub_density: 1
+holon_name: Transpersonal Integration / SD1 Genesis / UL
+state: undetermined
+analysis:
+  primary_question: What does Transpersonal Integration / SD1 Genesis / UL look like from the Exterior-Individual perspective?
+  aspect_inventory: []
+  diagnosis: stub
+  synthesis: stub
+drive_vector:
+  eros: 0.7
+  agape: 0.7
+  agency: 0.7
+  communion: 0.7

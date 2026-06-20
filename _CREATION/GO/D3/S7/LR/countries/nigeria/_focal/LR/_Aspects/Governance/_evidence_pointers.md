@@ -1,3 +1,0 @@
-# Nigeria — Governance Evidence
-
-*stub*

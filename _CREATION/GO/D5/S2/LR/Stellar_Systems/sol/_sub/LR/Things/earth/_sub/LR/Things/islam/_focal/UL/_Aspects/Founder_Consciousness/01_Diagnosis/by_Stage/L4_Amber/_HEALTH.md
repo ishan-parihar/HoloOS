@@ -1,3 +1,0 @@
-# Islam — Founder_Consciousness L4_Amber Health
-
-*stub*

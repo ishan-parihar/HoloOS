@@ -1,3 +1,0 @@
-# Tokyo — Governance Evidence
-
-*stub*

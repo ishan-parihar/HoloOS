@@ -1,3 +1,0 @@
-# Canada — Healthcare Evidence
-
-*stub*

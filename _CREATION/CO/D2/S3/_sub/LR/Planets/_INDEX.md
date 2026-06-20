@@ -1,3 +1,0 @@
-# Triadic Quality-Field — Planets (LR)
-
-Index of Planets under the LR quadrant.

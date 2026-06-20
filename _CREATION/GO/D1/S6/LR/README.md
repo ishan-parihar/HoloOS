@@ -1,5 +1,0 @@
-# GO/D1/S6/LR
-
-**Exterior-Collective (Catalyst Field)**
-
-This level-position is scaffolded and ready for content.

@@ -1,3 +1,0 @@
-# China — Justice Evidence
-
-*stub*

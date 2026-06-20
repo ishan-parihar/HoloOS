@@ -1,47 +1,95 @@
 holon_id: H.S70.T36.transcend-and-include
-name: Transcend and Include
 slug: transcend-and-include
-holon_class: specific
+name: Transcend And Include
 holon_type: cross_domain_pattern
 type_code: T36
+holon_class: specific
 stage_of_complexity: S70
-scale_code: S70
-description: Higher-order structures embed lower-order ones without negating them.
-domains:
-- evolution
-- mathematics
-- development
-- AQAL
-exemplars:
-- Wilberian holarchic emergence
-- organic evolution (cells include molecules)
-- mathematical generalization (groups include semigroups)
-schema_version: v5
+framework_plugins:
+- integral
+- primordial
+octave: XO
+ontological_role: motif
+ontological_description: 'Trans-domain archetypal pattern: Transcend And Include'
+tetra_coordinates:
+  UL: '00'
+  UR: '00'
+  LL: '00'
+  LR: '00'
+cumulative_consciousness_index: 0.5
+holonic_integrity: 0.5
+balance_multiplier: 0.5
+aliases: []
 relations:
   vertical:
-    canonical_parent: null
-    canonical_path: _CREATION/_Motifs/transcend-and-include
-    superstrate: null
+    superstrate: H.S00.T00.logos
     general_parent: null
     substrates:
       interior: []
       exterior: []
-  horizontal: []
-  semantic:
-    bridges: []
-edges:
-  parent: H.S00.T20.universe
-  subjects:
-  - H.S00.T20.universe
+metabolic_dynamics:
+  conscious_will_matrix: undetermined
+  latent_emergent_potential: undetermined
+  environmental_inputs:
+    catalyst_ingestion_rate: undetermined
+    processing_quality: undetermined
+    integration_trajectory: undetermined
+  contact_boundary:
+    permeability_state: undetermined
+    distortion_mode: undetermined
+    dominant_unfinished_business: undetermined
+evolutionary_dynamics:
+  persistent_self_pattern:
+    description: undetermined
+    crystallization_degree: undetermined
+  structural_frame_change_status:
+    transition_state: undetermined
+    crucible_intensity: undetermined
+  macro_environmental_container:
+    parent_holon_id: H.S00.T00.logos
+    pestle_alignment:
+      political: undetermined
+      economic: undetermined
+      social: undetermined
+      technological: undetermined
+      legal: undetermined
+      environmental: undetermined
+  teleological_polarity:
+    dominant_orientation: undetermined
+    crystallization_ratio: 0.0
+  epistemological_veil_status: heavy
+drives_and_shadows:
+  drives:
+    primary_vector: undetermined
+    momentum: undetermined
+    inertia: undetermined
+    eros_agape_balance: undetermined
+    agency_communion_balance: undetermined
+    distortion_factors: []
+  shadows:
+    submergent_structural_fractures: []
+    emergent_potential_horizon: []
+    substitute_transcendence_mechanisms: []
+    actualization_resistance: []
+    projection_ecology:
+      dark_targets: []
+      golden_targets: []
+    quadrant_expressions:
+      UL: undetermined
+      UR: undetermined
+      LL: undetermined
+      LR: undetermined
 quantum_isomorphism:
-  boundary_depth_n: 19
-  symmetry_geometry_l: f
+  boundary_depth_n: 1
+  symmetry_geometry_l: s
   relational_alignment_ml: 0
-  polarity_ms: STO
+  polarity_ms: undetermined
   holonic_charge_z: 0
-  valence: 8
+  valence: 2
+  bonding_type: undetermined
+  active_bonds: []
 goldilocks_zone:
-  contact_boundary_coupling_cc: 0.7
+  contact_boundary_coupling_cc: 0.5
   environmental_catalyst_delta_phi: 0.5
   resonance_intensity_i_res: 0.5
   gamma_scaling_constant: 1.0
@@ -51,71 +99,9 @@ goldilocks_zone:
   scale_transition_status: stable
 kb:
   schema_version: '4.0'
-active_bonds:
-- target_holon_id: H.S00.T20.universe
-  bond_type: metallic
-  strength: 0.8
-drives_and_shadows:
-  drives:
-    primary_vector: agape
-    momentum: stagnant
-    inertia: extreme
-    eros_agape_balance: descending_dominant
-    agency_communion_balance: communion_dominant
-    distortion_factors:
-    - pattern_reification
-    - context_collapse
-  shadows:
-    submergent_structural_fractures: []
-    emergent_potential_horizon:
-    - id: meta_integration
-      target_stage: L5b
-      resistance_mechanism: undetermined
-      potential_capacity: Meta Integration
-    - id: universal_pattern_recognition
-      target_stage: L5b
-      resistance_mechanism: undetermined
-      potential_capacity: Universal Pattern Recognition
-    substitute_transcendence_mechanisms:
-    - pattern_fetishism
-    - abstraction_escapism
-    actualization_resistance:
-    - pattern_reification_defense
-    projection_ecology:
-      dark_targets: []
-      golden_targets: []
-    quadrant_expressions:
-      UL: abstraction_trap_and_detachment_from_embodiment
-      UR: pattern_matching_compulsion
-      LL: elite_discourse_capture
-      LR: application_failure_and_practical_irrelevance
-metabolic_dynamics:
-  conscious_will_matrix: clarified
-  latent_emergent_potential: partial
-  environmental_inputs:
-    catalyst_ingestion_rate: optimal
-    processing_quality: partial
-    integration_trajectory: heal_evolve
-  contact_boundary:
-    permeability_state: permeable
-    distortion_mode: isolation
-    dominant_unfinished_business: embodied_application_of_abstract_insights
-evolutionary_dynamics:
-  persistent_self_pattern:
-    description: meta_pattern_recognizer_identity
-    crystallization_degree: medium
-  structural_frame_change_status:
-    transition_state: stable
-    crucible_intensity: low
-  macro_environmental_container:
-    pestle_alignment:
-      political: neutral
-      economic: neutral
-      social: neutral
-      technological: neutral
-      legal: neutral
-      environmental: neutral
-  teleological_polarity:
-    dominant_orientation: cooperative_integration
-    crystallization_ratio: 0.3
-  epistemological_veil_status: translucent
+  created: 2026-06-20T23:39:34+0530
+  last_modified: 2026-06-20T23:39:34+0530
+  language: en
+  sensitivity: public
+  verification_status: ai-synthesized
+  trajectory_vector: undetermined

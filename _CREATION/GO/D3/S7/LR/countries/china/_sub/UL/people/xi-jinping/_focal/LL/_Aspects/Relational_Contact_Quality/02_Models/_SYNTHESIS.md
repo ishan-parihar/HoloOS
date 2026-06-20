@@ -1,3 +1,0 @@
-# Xi Jinping — Relational_Contact_Quality 02_Models
-
-*stub*

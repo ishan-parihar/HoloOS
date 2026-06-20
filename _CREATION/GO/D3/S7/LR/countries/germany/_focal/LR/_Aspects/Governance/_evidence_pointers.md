@@ -1,3 +1,0 @@
-# Germany — Governance Evidence
-
-*stub*

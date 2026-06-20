@@ -1,3 +1,0 @@
-# California — Education Evidence
-
-*stub*

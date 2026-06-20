@@ -1,3 +1,0 @@
-# Shanghai — Housing Evidence
-
-*stub*

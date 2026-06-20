@@ -1,3 +1,0 @@
-# Texas — Economics Evidence
-
-*stub*

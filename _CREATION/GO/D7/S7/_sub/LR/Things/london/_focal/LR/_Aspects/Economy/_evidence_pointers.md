@@ -1,3 +1,0 @@
-# London — Economy Evidence
-
-*stub*

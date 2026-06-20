@@ -1,3 +1,0 @@
-# Marxism — Contradictions L2_Magenta Pathology
-
-*stub*

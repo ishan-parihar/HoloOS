@@ -1,3 +1,0 @@
-# Japan — Economics Evidence
-
-*stub*

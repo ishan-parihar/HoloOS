@@ -1,3 +1,0 @@
-# B.R. Ambedkar — Actualization_Resistance L4_Amber Health
-
-*stub*

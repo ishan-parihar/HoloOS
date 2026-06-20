@@ -1,3 +1,0 @@
-# Guangdong — Education Evidence
-
-*stub*

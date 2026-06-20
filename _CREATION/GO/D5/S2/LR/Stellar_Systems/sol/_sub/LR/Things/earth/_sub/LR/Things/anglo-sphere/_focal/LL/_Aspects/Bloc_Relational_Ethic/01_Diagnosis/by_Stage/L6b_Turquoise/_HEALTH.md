@@ -1,3 +1,0 @@
-# Anglo Sphere — Bloc_Relational_Ethic L6b_Turquoise Health
-
-*stub*

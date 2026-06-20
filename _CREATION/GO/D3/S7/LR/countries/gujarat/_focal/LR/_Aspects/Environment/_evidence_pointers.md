@@ -1,3 +1,0 @@
-# Gujarat — Environment Evidence
-
-*stub*
