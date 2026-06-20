@@ -346,20 +346,23 @@ What we CANNOT know: specific content (we are within this octave).
 
 ## 7. The Complete Evolutionary Protocol
 
-Combining compartmentalization with the 8-step evolutionary protocol (doc 19):
-
-| Step | What happens |
-|---|---|
-| 1. Encounter | Holon encounters Catalyst at current resolution |
-| 2. Interference Detection | Detects incompatible catalyst classes ($G_z$ deficit) |
-| 3. Compartmentalization | Forms membranes separating incompatible pathways |
-| 4. Sub-holon Processing | Each compartment runs its own M·P·C·E |
-| 5. Parent Integration | Parent's greater-cycle integrates sub-holon Experience |
-| 6. Shadow Surfacing | Detects distortions, inefficiencies, unresolved Catalyst |
-| 7. Shadow Integration | Restructures, reorganizes, releases distorted components |
-| 8. Significator Update | Significator shifts valence — holon becomes something new |
-| 9. Transformation | Significator reaches critical mass → structural rewrite → ascends |
-| 10. Continuation | Same mechanism operates at new resolution level |
+> **RESOLUTION (2026-06-21, audit §5.2 / Doc 22 §M9).** The 10-step
+> protocol previously listed here has been **superseded** by the canonical
+> **8-step protocol** in
+> [`19_Universal_Evolutionary_Protocol.md`](../06_Evolutionary_Dynamics/19_Universal_Evolutionary_Protocol.md) §6.
+> The earlier 10-step version decomposed Steps 3 and 7 of the canonical
+> protocol into sub-steps that are now folded back into their parent steps:
+>
+> | Superseded 10-step # | Mapped to canonical 8-step | Nature of decomposition |
+> |---|---|---|
+> | 3a. Compartmentalization | **Step 3** (Cognition) — sub-step | Membrane formation is part of the Cognition phase |
+> | 3b. Sub-holon Processing | **Step 3** (Cognition) — sub-step | Sub-holon M·P·C·E runs within the Cognition phase |
+> | 7a. Shadow Surfacing | **Step 7** (Full Convergence) — sub-step | Shadow detection is part of the Convergence phase |
+> | 7b. Shadow Integration | **Step 7** (Full Convergence) — sub-step | Shadow restructuring is part of the Convergence phase |
+>
+> For the canonical 8-step protocol with full drive/shadow mappings at each
+> step, see
+> [`19_Universal_Evolutionary_Protocol.md`](../06_Evolutionary_Dynamics/19_Universal_Evolutionary_Protocol.md) §6.
 
 ---
 

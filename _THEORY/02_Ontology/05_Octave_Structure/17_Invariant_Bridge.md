@@ -27,7 +27,7 @@ related_documents:
 > → greater $\langle S,T,G\rangle$ → Choice), **not** a flat differentiation cascade.
 > 
 > **Legacy content in this file:**
-> - Section 2.5 (Shadows) uses the **5 static shadow types** (Submergent Structural Fractures, Emergent Potential Horizon, Substitute Transcendence, Actualization Resistance, Projection Ecology). This is a pre-canonical taxonomy.
+> - Section 2.5 (Shadows) has been **updated to the canonical 4-type model** (Dark-Addiction, Dark-Allergy, Golden-Addiction, Golden-Allergy) with cross-octave expressions. See Doc 06 §4.
 > - Section 2.8 (Goldilocks Zone) treats the [Goldilocks Zone](../02_Engine/06_Microcosmic_Metabolic_Architecture.md) as **external fine-tuning conditions** (physical constants). This is a pre-canonical framing.
 > 
 > **For the unified canon, see:** [`06_Microcosmic_Metabolic_Architecture.md`](../02_Engine/06_Microcosmic_Metabolic_Architecture.md) which reframes shadows as **digestive inefficiencies** (Dark-Addiction, Dark-Allergy, Golden-Addiction, Golden-Allergy) and the Goldilocks Zone as a **metric-derived equilibrium value** ($G_z$).
@@ -69,8 +69,8 @@ every depth:
 | Indigo (6th) | 2 | Individual: 95% → 100% |
 | Violet (7th) | 1 | Individual: 100% |
 
-This template recurs at every dimensional depth. Each octave's 19-level VIBGYOR arc is the
-SAME developmental structure, applied at a different ontological level.
+The invariant architecture (7^n × 4 per Doc 22 §1.3) recurs at every
+dimensional depth. The 19-level VIBGYOR arc is a Gross-octave decoration mapping of this invariant structure.
 
 ---
 

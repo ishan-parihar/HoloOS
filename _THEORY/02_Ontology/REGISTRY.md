@@ -298,7 +298,7 @@
 ### Doc 19: The Universal Evolutionary Protocol
 - **Path:** `06_Evolutionary_Dynamics/19_Universal_Evolutionary_Protocol.md`
 - **Status:** canonical (Rev 2026-06-18: §5 revised to symmetrical drive model)-hypothesis
-- **Core Thesis:** The 19 scales are sub-octaves of each other. Each scale level is the result of the 8-step protocol applied to the previous scale level through integrative transcendence — not dissolution. The metabolic core — 4 Drives as contact-boundary operators, 4-quadrant shadow matrix as digestive inefficiencies, and G_z equilibrium — is aligned with canon. Two boundary axes: Eros/Agape governs the lesser (Matrix⇄Potentiator) boundary; Agency/Communion governs the greater (Significator⇄Great Way) boundary.
+- **Core Thesis:** The 19 scales are sub-octaves of each other. Each scale level is the result of the 8-step protocol applied to the previous scale level through integrative transcendence — not dissolution. The metabolic core — 4 Drives as contact-boundary operators, 4-quadrant shadow matrix as digestive inefficiencies, and G_z equilibrium — is aligned with canon. All four drives (Agency, Communion, Eros, Agape) operate at both boundaries (lesser M↔P and greater S↔G), regulating currency flow.
 - **Anchor:** 06_Microcosmic_Metabolic_Architecture + 07_Macrocosmic_Metabolic_Architecture
 - **Read Order:** 19
 - **Related:** 06_Microcosmic_Metabolic_Architecture, 07_Macrocosmic_Metabolic_Architecture, 09d_Complexity_Differentiation, 10_Holonic_Typology_Derivator

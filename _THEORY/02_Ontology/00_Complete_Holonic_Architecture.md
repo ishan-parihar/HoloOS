@@ -221,7 +221,7 @@ Two **reservoirs** + two **currencies**, and nothing else (full spec: doc 06):
 - **Axiom:** *What Catalyst is to the Matrix, Experience is to the Potentiator.*
 - **Open, not closed:** it draws Catalyst from outside and **accumulates** Experience — the accumulation builds the Significator and pressurizes the ascent.
 - **Four shadows** = too-much/too-little of each currency in each reservoir (dark/golden × addiction/allergy).
-- **Boundary:** M⇄P, regulated chiefly by the **Eros↔Agape** (vertical) drive axis.
+- **Boundary:** M⇄P, regulated by all four drives (Agency, Communion, Eros, Agape). See Doc 06 §5 for the symmetrical drive model.
 
 ### 4.1 Component Differentiation: Mind / Body / Spirit
 
@@ -258,7 +258,7 @@ reservoir-pair (full spec: doc 07):
 - **Discontinuous/ratcheting:** Transformation fires when operating-environment pressure
   plus latent-state pull exceed the Significator's threshold; Choice sets the directional
   commitment; the restructured Significator rewrites the lesser cycles at the next octave.
-- **Boundary:** S⇄G, regulated chiefly by the **Agency↔Communion** (horizontal) drive axis.
+- **Boundary:** S⇄G, regulated by all four drives (Agency, Communion, Eros, Agape). See Doc 07 §4 for the symmetrical drive model.
 
 The Significator is the **bridge**: it encompasses the lesser cycle and acts within the
 greater. Thus the four Drives are exactly the two contact boundaries of the two cycles.
@@ -372,6 +372,8 @@ derives $G_z$ and $P_z$.
 > **Status.** $G_z$ is canonical (grounded in doc 06). $P_z$ and the four-drive model are
 > **proposed** — derived by mirroring, not yet validated. This section exists so those
 > joints can be accepted, fixed, or killed.
+>
+> **Source of truth:** These formulas are canonically specified in Doc 06 §5.1 and §6.2. This restatement is for validation convenience; Doc 06 is the single source of truth for metric formulations.
 
 > **Evolutionary coefficient bridge.** The proposed draft bridge
 > [`09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md`](./04_Specializations/09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md)

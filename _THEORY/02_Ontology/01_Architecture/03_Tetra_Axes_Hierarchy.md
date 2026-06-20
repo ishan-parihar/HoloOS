@@ -32,6 +32,17 @@ related_documents:
 
 **4 Axes × 19 Levels = 130,321 scale codes**
 
+> **STATUS NOTE (2026-06-21, per audit §2.1 / Doc 22 §1.3).** This 7×19
+> enumeration is the **Gross-octave decoration-level reference** — it maps the
+> 19 spectral levels of the Gross octave onto a VIBGYOR metaphor borrowed from
+> atomic physics. It is **not** the invariant coordinate system. The canonical
+> architecture is **7^n × 4** (fractal nesting of 7s with 4 quadrants at every
+> depth), as resolved in
+> [`22_Formal_Derivations_and_Gap_Resolutions.md`](../06_Evolutionary_Dynamics/22_Formal_Derivations_and_Gap_Resolutions.md) §C3.
+> The VIBGYOR 2-3-5-3-3-2-1 distribution and these 130,321 codes are retained as
+> a scale-local navigation aid for the Gross octave but do not generalize to the
+> Causal or Subtle octaves where the 7-fold nesting is the operative structure.
+
 Each axis represents an independent dimension:
 - **UL** = Interior × Individual (The Matrix — consciousness, subtle energy)
 - **UR** = Exterior × Individual (The Infrastructure — body, brain, technology)

@@ -180,8 +180,7 @@ Shadow = the specific configuration of M's contact boundary when either P is blo
 | **Primary Vector** | The aggregate direction of S as shaped by accumulated E across cycles |
 | **Momentum** | The rate and consistency of M-P-C-E cycling; how quickly C → E transformation occurs |
 | **Inertia** | Resistance to M-P-C-E cycling; the embedded unconscious' defense against change |
-| **Eros-Agape Balance** | The ratio of self-preserving (inward) to self-giving (outward) orientation in M |
-| **Agency-Communion Balance** | The ratio of independent (will) to relational (connection) expression in P |
+| **All Four Drives** | Agency, Communion, Eros, Agape — the dynamic boundary-control vectors derived from M-P-C-E system dynamics. All four operate at every boundary, regulating currency flow. See Doc 06 §5. |
 | **Distortion Factors** | Specific M-P boundary distortions (confluence, isolation, retroflection, projection) that skew cycling |
 
 Drives = the momentum characteristics of the M-P-C-E system as it operates over time. No drive exists independently of the cycling of these four elements.

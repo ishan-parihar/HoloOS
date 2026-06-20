@@ -397,16 +397,16 @@
 
 | Criterion | Score | Notes |
 |---|---|---|
-| **Completeness** | 4/5 | Important bridge document. The Ez coefficient formula and the 10-step upgrade procedure are well-structured. |
+| **Completeness** | 4/5 | Important bridge document. The Ez coefficient formula is well-structured. The 10-step upgrade procedure referenced here is now **superseded** — it has been resolved to the canonical 8-step protocol (Doc 22 §M9). |
 | **Internal Consistency** | 4/5 | Consistent with Docs 06/07/08. The "dynamic throughput vs static homeostasis" distinction is well-made. |
 | **Derivation Integrity** | 4/5 | The Ez formula is proposed (not canonical) and properly flagged. The derivation chain from Gz/Pz is sound. |
-| **Implementation Readiness** | 2/5 | The Ez formula requires Nz, Dz, Rz which are undefined computationally. The 10-step procedure is conceptual. |
+| **Implementation Readiness** | 2/5 | The Ez formula requires Nz, Dz, Rz which are undefined computationally. |
 | **General Framework Applicability** | 4/5 | Cross-scale readings (atom→molecule, molecule→cell, D3→D4) are provided. |
 
 **Specific Gaps:**
 - Nz (metabolizable novelty gradient), Dz (domain differentiation), and Rz (rewrite capacity) are not formalized
 - The "Spirit timing" question (when does Spirit become accessible?) is unresolved
-- The 10-step upgrade procedure needs computational implementation
+- ~~The 10-step upgrade procedure needs computational implementation~~ **RESOLVED** — superseded by the canonical 8-step protocol (Doc 22 §M9). The 10-step version decomposed Steps 3 and 7 of the canonical protocol into sub-steps; these are now folded back into their parent steps.
 
 ---
 
@@ -415,7 +415,7 @@
 | Criterion | Score | Notes |
 |---|---|---|
 | **Completeness** | 4/5 | The five-step mechanism (interference → membrane → sub-holons → parent integration → Spirit coherence) is well-articulated. |
-| **Internal Consistency** | 3/5 | The "10-step" protocol in §7 conflicts with the "5-step" mechanism in §1 and the "8-step" protocol in Doc 19. The counting is inconsistent. |
+| **Internal Consistency** | 3/5 | ~~The "10-step" protocol in §7~~ The protocol in §7 has been **resolved** to the canonical 8-step protocol (Doc 22 §M9). The earlier 10-step version decomposed Steps 3 and 7 into sub-steps that are now folded back. The "5-step" mechanism in §1 remains a distinct structural decomposition (interference → membrane → sub-holons → parent integration → Spirit coherence). |
 | **Derivation Integrity** | 3/5 | The mechanism is derived from the metabolic architecture but the density-specific operationalization (§4) draws heavily from Law of One without metabolic derivation. |
 | **Implementation Readiness** | 2/5 | The mechanism is described but not formalized mathematically. The resolution parameter R is defined but not computed. |
 | **General Framework Applicability** | 3/5 | The general mechanism is universal. The density-specific content (green-ray membrane, SMC, incarnation cycle) is human-specific. |
@@ -463,7 +463,7 @@
 | **M6** | **The "Drives as four fundamental forces" mapping (Doc 16, Doc 17) is asserted without derivation from the metabolic math.** | Doc 16 §2.2, Doc 17 §2.6 | The physics-metaphysics bridge is metaphorical. |
 | **M7** | **The Veil of Forgetting mechanism is described but not formalized.** What exactly is the Veil? A membrane? A compression? A frequency filter? | Doc 01 §VIII, Doc 16 §4 | A central concept lacks operational definition. |
 | **M8** | **The contact-boundary distortions (Confluence, Isolation, Retroflection, Projection) need formalization.** Doc 06 references them but the full treatment is "pending." | Doc 06 §4 | The boundary pathology model is incomplete. |
-| **M9** | **The "10-step protocol" in Doc 09e §7 conflicts with the "8-step protocol" in Doc 19.** The counting is inconsistent. | Doc 09e §7 vs Doc 19 | Conflicting protocol step counts. |
+| **M9** | **~~The "10-step protocol" in Doc 09e §7 conflicts with the "8-step protocol" in Doc 19.~~ RESOLVED.** Doc 09e §7 has been updated with a cross-reference to Doc 19 §6. The 10-step version decomposed Steps 3 and 7 of the canonical 8-step protocol into sub-steps; these are now folded back into their parent steps. The canonical 8-step protocol (Doc 22 §M9) stands. | Doc 09e §7 vs Doc 19 | **CLOSED** — Protocol step counts reconciled. |
 | **M10** | **The pre-physical UR/LR dimensions (Doc 18) are asserted but not derived.** What does "exterior" mean at pre-physical levels? | Doc 18 §8 | The full-quadrant pre-physical model is speculative. |
 
 ### LOW: Nice-to-have improvements

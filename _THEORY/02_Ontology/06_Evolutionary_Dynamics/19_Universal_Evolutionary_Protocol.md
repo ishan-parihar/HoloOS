@@ -21,10 +21,7 @@ related_documents:
 > as contact-boundary operators, the 4-quadrant shadow matrix as digestive inefficiencies,
 > and the $[G_z](../02_Engine/06_Microcosmic_Metabolic_Architecture.md)$ equilibrium — is **aligned with canon** and grounded in
 > [`06_Microcosmic_Metabolic_Architecture.md`](../02_Engine/06_Microcosmic_Metabolic_Architecture.md). Two refinements
-> from the current canon apply: (1) the 4 Drives resolve into **two boundary axes** —
-> Eros/Agape governs the lesser (Matrix⇄Potentiator) boundary, Agency/Communion governs the
-> greater (Significator⇄Great Way) boundary (see
-> [`07_Macrocosmic_Metabolic_Architecture.md`](../02_Engine/07_Macrocosmic_Metabolic_Architecture.md) §4);
+> from the current canon apply: (1) the 4 Drives operate at every boundary (lesser M↔P and greater S↔G), regulating currency flow. See Doc 06 §5 and Doc 07 §4 for the symmetrical drive model;
 > (2) any earlier orbital/shell-numerology language is retired in favor of the
 > metabolic typology in [`10_Holonic_Typology_Derivator.md`](../02_Engine/10_Holonic_Typology_Derivator.md).
 > (3) any scale-specific vocabulary in this protocol is an applied alias. For

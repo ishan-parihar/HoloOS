@@ -89,8 +89,8 @@ The dual metabolism has a perfectly symmetrical, mirrored structure:
 
 | Cycle Type | Reservoir A (Current / *What-is*) | Reservoir B (Latent / *What-could-be*) | Currency Ingested by A | Currency Generated Toward B | Boundary Operator Focus |
 |---|---|---|---|---|---|
-| **Lesser Cycle** (Metabolic Engine) | **Matrix ($M$)** (Active configuration) | **Potentiator ($P$)** (Possibility manifold) | **Catalyst ($C$)** (Perturbation) | **Experience ($E$)** (State-update) | **Vertical Axis** ($Er \leftrightarrow Agp$) |
-| **Greater Cycle** (Evolutionary Ascent) | **Significator ($S$)** (Identity-pattern) | **Great Way ($G$)** (Operating context) | **Transformation ($T$)** (Phase-change) | **Choice ($Ch$)** (Commitment) | **Horizontal Axis** ($Ag \leftrightarrow Cm$) |
+| **Lesser Cycle** (Metabolic Engine) | **Matrix ($M$)** (Active configuration) | **Potentiator ($P$)** (Possibility manifold) | **Catalyst ($C$)** (Perturbation) | **Experience ($E$)** (State-update) | **All four drives** ($Ag, Cm, Er, Agp$) |
+| **Greater Cycle** (Evolutionary Ascent) | **Significator ($S$)** (Identity-pattern) | **Great Way ($G$)** (Operating context) | **Transformation ($T$)** (Phase-change) | **Choice ($Ch$)** (Commitment) | **All four drives** ($Ag, Cm, Er, Agp$) |
 
 ---
 
