@@ -9,7 +9,7 @@
 | Phase | Documents | What they establish |
 |---|---|---|
 | **Origin** | 01 | Three primal distortions, involution, dual-octave framework |
-| **Coordinate System** | 02, 03, 04, 05 | 4 axes × 19 levels, scalar metric, intelligent infinity distribution |
+| **Coordinate System** | 02, 03, 04, 04a, 05 | 4 axes × 19 levels, scalar metric, cosmological octave structure, intelligent infinity distribution |
 | **Dual Metabolism** | 06, 07 | Lesser cycle (engine), greater cycle (ascent) — the trusted anchor |
 | **Archetype Anatomy** | 08, 08b | Universal archetype structure, 22 named archetypes |
 | **Component Differentiation** | 09d, 09a, 09b, 09c | Why mind/body/spirit emerge, and each complex's architecture |
@@ -82,6 +82,15 @@
 - **Anchor:** (none specified)
 - **Read Order:** 4
 - **Related:** 02_Tetra_Axes_Coordinate_System, 03_Tetra_Axes_Hierarchy, 05_Intelligent_Infinity_Distribution
+- **Open Joints:** None
+
+### Doc 04a: Cosmological Octave Structure — The Five Octaves
+- **Path:** `01_Architecture/04a_Cosmological_Octave_Structure.md`
+- **Status:** ai-draft
+- **Core Thesis:** Foundational document establishing the 5-octave structure derived from the cosmological creation sequence (Law of One, Sessions 15.21, 28.1–28.20). Supersedes the old 4-octave (CO/SO/GO/XO) framework. Each octave is holonic: it CONTAINS all previous octaves within it as nested dimensions of a single co-present reality. The 7^n × 4 invariant from Doc 22 applies to EACH octave independently.
+- **Anchor:** 04_Scalar_Metric.md (supersedes octave definitions only)
+- **Read Order:** 4a
+- **Related:** 01_Primordial_Architecture, 04_Scalar_Metric, 22_Formal_Derivations_and_Gap_Resolutions, 12_Causal_Realm_Octave, 13_Subtle_Realm_Octave, 14_Gross_Realm_Octave, 17_Invariant_Bridge, 00_Complete_Holonic_Architecture
 - **Open Joints:** None
 
 ### Doc 05: The Intelligent Infinity Distribution Hypothesis (v3)
@@ -249,26 +258,29 @@
 - **Related:** 03_Tetra_Axes_Hierarchy, 12_Causal_Realm_Octave, 13_Subtle_Realm_Octave
 - **Open Joints:** None
 
-### Doc 15: The Causal-Subtle Dimensional Interface
-- **Path:** `05_Octave_Structure/15_Causal_to_Subtle_Bridge.md`
+### Doc 15a: The Causal → Love Bridge
+- **Path:** `05_Octave_Structure/15a_Causal_to_Love_Bridge.md`
 - **Status:** ai-draft
-- **Core Thesis:** How the Causal dimension (formless qualities) and Subtle dimension (archetypal forms) interface within every holon. The interface is Logos-mediated: CR19 (complete quality-palette) → Logos focusing (M+P+Ch, Love) → SR01 (first archetypal seed). The only cross-dimensional interface that traverses the first modelable entity. Metabolically, it is the differentiation of the metabolism itself — from an undifferentiated quality-gradient into the first complete archetypal dual-cycle.
-- **Anchor:** (none specified)
-- **Read Order:** 15
-- **Related:** 12_Causal_Realm_Octave, 13_Subtle_Realm_Octave, 16_Subtle_to_Subatomic_Bridge, 17_Invariant_Bridge, 01_Primordial_Architecture, 06_Microcosmic_Metabolic_Architecture
-- **Open Joints:**
-  1. **Logos placement at the interface.** Whether the Logos is best modeled as *inside* the interface or as a distinct node the interface spans.
-  2. **Guna→archetype mapping.** The precise correspondence between the three gunas (UL Causal) and the differentiated archetypes (Subtle) is asserted structurally but not yet enumerated.
-  3. **The musical-handoff rule vs dimensional-coupling.** Reconciling the flat 8th=1st node rule with the Logos-mediated dimensional interface.
+- **Core Thesis:** The first inter-octave seam — how Free Will (First Distortion) transitions to Love (Second Distortion). The Logos emerges from choice: Free Will exercising itself on Intelligent Infinity becomes the act of choosing, which IS the Logos. The triune creative principle (M+P+Ch) crystallizes at this bridge.
+- **Related:** 01_Primordial_Architecture, 04a_Cosmological_Octave_Structure, 12_Causal_Realm_Octave, 15b_Love_to_Light_Bridge
 
-### Doc 16: The Subtle-Gross Dimensional Interface
-- **Path:** `05_Octave_Structure/16_Subtle_to_Subatomic_Bridge.md`
+### Doc 15b: The Love → Light Bridge
+- **Path:** `05_Octave_Structure/15b_Love_to_Light_Bridge.md`
 - **Status:** ai-draft
-- **Core Thesis:** How the Subtle dimension and Gross dimension interface within every holon. The Gross dimension is NOT a separate domain from the Subtle dimension — both are co-present. The subatomic realm is the same Holonic Architecture instantiated at the Gross dimension's minimum resolution. Resolves the quantum/classical mystery: QM and Newtonian physics are accurate descriptions of DIFFERENT DENSITIES within the same Gross dimension, separated by the Veil's crystallization at D2→D3.
-- **Anchor:** (none specified)
-- **Read Order:** 16
-- **Related:** (none in frontmatter)
-- **Open Joints:** None
+- **Core Thesis:** The second inter-octave seam — how Love (Second Distortion) transitions to Light (Third Distortion). The Logos radiates: creative intention becomes structured information. The five remaining archetypes (C, E, S, T, G) operationalize, completing the 8-role holonic template.
+- **Related:** 01_Primordial_Architecture, 04a_Cosmological_Octave_Structure, 15a_Causal_to_Love_Bridge, 15_Light_to_Subtle_Bridge
+
+### Doc 15: The Light → Subtle Bridge
+- **Path:** `05_Octave_Structure/15_Light_to_Subtle_Bridge.md`
+- **Status:** ai-draft
+- **Core Thesis:** The third inter-octave seam — how Light (Third Distortion) acquires dimensional structure (Subtle). Archetypal patterns get spatial/temporal coordinates. The Space/Time spectrum crystallizes. The Veil of Forgetting is a structural feature of this spectrum.
+- **Related:** 01_Primordial_Architecture, 04a_Cosmological_Octave_Structure, 13_Subtle_Realm_Octave, 15b_Love_to_Light_Bridge, 16_Subtle_to_Gross_Bridge
+
+### Doc 16: The Subtle → Gross Bridge
+- **Path:** `05_Octave_Structure/16_Subtle_to_Gross_Bridge.md`
+- **Status:** ai-draft
+- **Core Thesis:** The fourth and final inter-octave seam — how the Subtle Octave's dimensional framework condenses into the Gross Octave's physical manifestation. The Big Bang IS this condensation event. The Gross Octave begins at minimum viable selfhood — the holonic architecture at lowest resolution.
+- **Related:** 01_Primordial_Architecture, 04a_Cosmological_Octave_Structure, 14_Gross_Realm_Octave, 15_Light_to_Subtle_Bridge
 
 ### Doc 17: The Holonic Architecture as Invariant Bridge
 - **Path:** `05_Octave_Structure/17_Invariant_Bridge.md`
@@ -403,14 +415,22 @@ The following table maps the 8 functional roles (columns) against the ontologica
 
 ---
 
-*Registry generated from frontmatter extraction of 32 markdown files in `_THEORY/02_Ontology/`. Last updated: 2026-06-18.*
+*Registry generated from frontmatter extraction of 38 markdown files in `_THEORY/02_Ontology/` (9 archived docs moved to `_Meta/`). Last updated: 2026-06-21.*
 
-### Doc 21: Drive-Archetype Relationship Hypothesis (REVISED)
-- **Path:** `_THEORY/02_Ontology/06_Evolutionary_Dynamics/21_Drive_Archetype_Relationship_Hypothesis.md`
-- **Status:** ai-draft (revised — superseded asymmetric version)
-- **Core Thesis:** All four drives operate symmetrically at all boundaries. The drives regulate currency flow, not which currencies flow where. The sacred geometry is the fractal recursion of this same pattern at every scale.
-- **Anchor:** Doc 06 §5, §5.1, §6, §6.3 (drive mathematics + symmetry principle)
-- **Derivation Pattern:** structural-mirroring (greater cycle mirrors lesser cycle)
-- **Read Order:** 21
-- **Related:** [06, 07, 08]
-- **Open Joints:** J1 (symmetry validation), J2 (cosmological scope), J3 (fractal recursion of drives), J4 (shadow symmetry)
+### Archived Documents (in `_Meta/`)
+
+The following documents have been archived to `_THEORY/02_Ontology/_Meta/` — they are superseded, adopted by canon, or are audit/meta files:
+
+| File | Reason |
+|---|---|
+| `RD_Cosmological_Creation_Sequence_Mapping.md` | Superseded by Doc 04a |
+| `RD_Gap_Analysis_Causal_Subtle_Octaves.md` | Superseded by Doc 04a |
+| `RD_New_Octave_Proposal.md` | Superseded by Doc 04a |
+| `RD_Octave_Restructure_Analysis.md` | Superseded by Doc 04a |
+| `RD_Old_Octave_References_Audit.md` | Superseded by Doc 04a |
+| `21_Drive_Archetype_Relationship_Hypothesis.md` | Hypothesis adopted by canon (work complete) |
+| `AUDIT_Theory_Completeness_and_Redundancy.md` | Audit file |
+| `AUDIT_Theory_Gaps_and_Missing_Context.md` | Audit file |
+| `AUDIT_Directory_Structure_and_Organization.md` | Audit file |
+
+*Doc 21 (Drive-Archetype Relationship Hypothesis) has been archived to `_Meta/` — hypothesis adopted by canon.*

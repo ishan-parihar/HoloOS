@@ -148,7 +148,10 @@ The `02_Ontology/` documents are numbered in dependency/study order:
 | 10 | [`10_Holonic_Typology_Derivator`](./02_Engine/10_Holonic_Typology_Derivator.md) | Type = valence; the periodic-table-of-holons derivator |
 | 11 | [`11_Significator_Valence_and_Type_Derivation`](./02_Engine/11_Significator_Valence_and_Type_Derivation.md) | how lesser-cycle deficits become Significator valence → types |
 | 12–14 | [`12_Causal`](./05_Octave_Structure/12_Causal_Realm_Octave.md) / [`13_Subtle`](./05_Octave_Structure/13_Subtle_Realm_Octave.md) / [`14_Gross`](./05_Octave_Structure/14_Gross_Realm_Octave.md) `_Realm_Octave` | the three manifestation octaves |
-| 15–16 | [`15_Causal_to_Subtle_Bridge`](./05_Octave_Structure/15_Causal_to_Subtle_Bridge.md) / [`16_Subtle_to_Subatomic_Bridge`](./05_Octave_Structure/16_Subtle_to_Subatomic_Bridge.md) | the inter-octave seams |
+| 15a | [`15a_Causal_to_Love_Bridge`](./05_Octave_Structure/15a_Causal_to_Love_Bridge.md) | CO→LO: Free Will → Love (first inter-octave seam) |
+| 15b | [`15b_Love_to_Light_Bridge`](./05_Octave_Structure/15b_Love_to_Light_Bridge.md) | LO→LiO: Love → Light (second inter-octave seam) |
+| 15 | [`15_Light_to_Subtle_Bridge`](./05_Octave_Structure/15_Light_to_Subtle_Bridge.md) | LiO→SO: Light → Dimensions (third inter-octave seam) |
+| 16 | [`16_Subtle_to_Gross_Bridge`](./05_Octave_Structure/16_Subtle_to_Gross_Bridge.md) | SO→GO: Dimensions → Matter (fourth inter-octave seam) |
 | 17 | [`17_Invariant_Bridge`](./05_Octave_Structure/17_Invariant_Bridge.md) | the same architecture recurs at every octave |
 | 18 | [`18_Involution_Sequence`](./06_Evolutionary_Dynamics/18_Involution_Sequence.md) | the full involutionary descent |
 | 19 | [`19_Universal_Evolutionary_Protocol`](./06_Evolutionary_Dynamics/19_Universal_Evolutionary_Protocol.md) | **canonical-hypothesis** | the [8-step protocol](./06_Evolutionary_Dynamics/19_Universal_Evolutionary_Protocol.md) across scales |

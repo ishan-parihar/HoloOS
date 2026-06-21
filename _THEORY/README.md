@@ -91,8 +91,10 @@ Theory files are **referenced by** but never duplicated into holon directories. 
 | `02_Ontology/10_Holonic_Typology_Derivator.md` | **CANON** — [Typology derivator](./02_Ontology/02_Engine/10_Holonic_Typology_Derivator.md): [valence](./02_Ontology/02_Engine/11_Significator_Valence_and_Type_Derivation.md) as Significator↔Great-Way bonding-disposition; periodic-table-of-holons |
 | `02_Ontology/11_Significator_Valence_and_Type_Derivation.md` | **CANONICAL-HYPOTHESIS** — mechanism: how lesser cycles feed Significator valence → derive types per scale |
 | `02_Ontology/12_Causal_Realm_Octave.md` / `13_Subtle_Realm_Octave.md` / `14_Gross_Realm_Octave.md` | The three manifestation octaves |
-| `02_Ontology/15_Causal_to_Subtle_Bridge.md` | Inter-octave bridge 1: formless qualities → archetypal forms (Logos-mediated) |
-| `02_Ontology/16_Subtle_to_Subatomic_Bridge.md` | Inter-octave bridge 2: archetypal forms → physical structure |
+| `02_Ontology/15a_Causal_to_Love_Bridge.md` | CO→LO bridge: Free Will → Love (first inter-octave seam) |
+| `02_Ontology/15b_Love_to_Light_Bridge.md` | LO→LiO bridge: Love → Light (second inter-octave seam) |
+| `02_Ontology/15_Light_to_Subtle_Bridge.md` | LiO→SO bridge: Light → Dimensions (third inter-octave seam) |
+| `02_Ontology/16_Subtle_to_Gross_Bridge.md` | SO→GO bridge: Dimensions → Matter (fourth inter-octave seam) |
 | `02_Ontology/17_Invariant_Bridge.md` | Cross-octave invariance (the same architecture at every depth) |
 | `02_Ontology/18_Involution_Sequence.md` | Full involutionary descent |
 | `02_Ontology/19_Universal_Evolutionary_Protocol.md` | **CANONICAL-HYPOTHESIS** | 4 drives, 4-quadrant shadow matrix, 8-stage protocol |

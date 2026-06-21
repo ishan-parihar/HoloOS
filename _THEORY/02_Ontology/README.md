@@ -41,8 +41,10 @@ and so on — fractally.
     │   ├── 12_Causal_Realm_Octave
     │   ├── 13_Subtle_Realm_Octave
     │   ├── 14_Gross_Realm_Octave
-    │   ├── 15_Causal_to_Subtle_Bridge
-    │   ├── 16_Subtle_to_Subatomic_Bridge
+    │   ├── 15a_Causal_to_Love_Bridge
+    │   ├── 15b_Love_to_Light_Bridge
+    │   ├── 15_Light_to_Subtle_Bridge
+    │   ├── 16_Subtle_to_Gross_Bridge
     │   └── 17_Invariant_Bridge
     │
     ├── 06_Evolutionary_Dynamics/     ← The evolutionary dynamics (how holons evolve)

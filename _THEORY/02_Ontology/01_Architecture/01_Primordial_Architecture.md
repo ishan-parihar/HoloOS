@@ -25,12 +25,36 @@ It is the **Logos** — the formed, created principle — that is the first mode
 
 ## Part I: The Generative Sequence — Three Primal Distortions as Co-Present Dimensions
 
-The Absolute, in its first movement toward self-knowledge, generates what the Law of One calls the **Three Primal Distortions**. These are not sequential in time (there is no time before manifestation) and, crucially, they are not sequential in ontology either. They are **three co-present dimensions of every holon** — simultaneous faces of reality that appear sequential only from the limited perspective of temporal consciousness.
+The Absolute, in its first movement toward self-knowledge, generates what the Law of One calls the **Three Primal Distortions**. These are not sequential in time (there is no time before manifestation). They are **three co-present dimensions of every holon** — simultaneous faces of reality that are present simultaneously in every holon at every scale.
 
-The reframing is this: what was previously described as separate "octaves" (Causal Realm, Logos, Subtle Realm) or sequential "stages" of involution are in fact **dimensions** present within every holon at every scale. Every holon — from an atom to a galaxy to a human being — has all three dimensions simultaneously:
+**Sequential Emergence and Co-Presence Are Not Contradictory:**
+
+The Three Distortions EMERGE SEQUENTIALLY — Free Will first, then Love, then Light.
+Once emerged, they CO-EXIST within every holon. Each octave CONTAINS all previous
+octaves. This is how holonic development works at every scale — a child learns to
+walk before running, but once running, walking is still present. The sequential
+emergence is the developmental path; the co-presence is the structural reality.
+
+The 5-octave cosmological structure (Doc 04a) captures this:
+- CO (Causal Octave): Infinity → Intelligent Infinity → Free Will
+- LO (Love Octave): Intelligent Infinity → Logos/Love
+- LiO (Light Octave): Logos → Light
+- SO (Subtle Octave): Light → Space/Time/Dimensions
+- GO (Gross Octave): Dimensions → Physical Matter
+
+Each octave is both a stage of sequential emergence AND a co-present dimension
+within every holon. The Logos is the cross-dimensional organizing intelligence
+that holds all five dimensions in coherent relation.
+
+The reframing is this: what was previously described as separate "octaves" or
+sequential "stages" of involution are in fact **dimensions** present within every
+holon at every scale. Every holon — from an atom to a galaxy to a human being —
+has all five dimensions simultaneously:
 
 - A **Causal dimension** (formless quality palette — the principle of choice)
-- A **Subtle dimension** (interior-archetypal pattern library — structured informational medium)
+- A **Love dimension** (creative focusing — the Logos as organizing intelligence)
+- A **Light dimension** (structured informational medium — archetypal patterns)
+- A **Subtle dimension** (interior-archetypal pattern library — dimensional framework)
 - A **Gross dimension** (exterior-manifest expression — spacetime embodiment)
 
 The Logos is not a "stage" between Causal and Subtle; it is the **cross-dimensional organizing intelligence** that holds these three dimensions in coherent relation.
