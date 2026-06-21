@@ -1,6 +1,6 @@
 holon_id: H.S15.T04.causal-d1-s5-lr
 slug: causal-d1-s5-lr
-name: Primordial Awareness / SD5 Crystallization / LR
+name: Triadic Quality-Field / D1 S5 / LR
 holon_type: concept
 type_code: T04
 holon_class: specific
@@ -28,7 +28,7 @@ edges:
     interior: []
     exterior: []
 provenance_events:
-- timestamp: 2026-06-21T18:44:03+0530
+- timestamp: 2026-06-21T20:55:14+0530
   action: created
   agent: ai-synthesis
   description: Holon scaffolded by scaffold_full_kb.py
@@ -108,9 +108,19 @@ goldilocks_zone:
   scale_transition_status: stable
 kb:
   schema_version: '6.0'
-  created: 2026-06-21T18:44:03+0530
-  last_modified: 2026-06-21T18:44:03+0530
+  created: 2026-06-21T20:55:14+0530
+  last_modified: 2026-06-21T20:55:14+0530
   language: en
   sensitivity: public
   verification_status: ai-synthesized
   trajectory_vector: undetermined
+holon_class_data:
+  description: Three qualities stabilize — sattva/rajas/tamas, the Guna triad. The minimum structure for dynamic equilibrium.
+  archetype_focus:
+  - significator
+  - great_way
+  dominant_drives:
+    eros: 0.5
+    agape: 0.5
+    agency: 0.6
+    communion: 0.6

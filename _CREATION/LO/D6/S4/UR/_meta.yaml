@@ -1,6 +1,6 @@
 holon_id: H.S64.T02.love-d6-s4-ur
 slug: love-d6-s4-ur
-name: Transpersonal Integration / SD4 Harmonization / UR
+name: Universal Love Field / D6 S4 / UR
 holon_type: concept
 type_code: T02
 holon_class: specific
@@ -28,7 +28,7 @@ edges:
     interior: []
     exterior: []
 provenance_events:
-- timestamp: 2026-06-21T18:44:17+0530
+- timestamp: 2026-06-21T20:55:21+0530
   action: created
   agent: ai-synthesis
   description: Holon scaffolded by scaffold_full_kb.py
@@ -108,9 +108,19 @@ goldilocks_zone:
   scale_transition_status: stable
 kb:
   schema_version: '6.0'
-  created: 2026-06-21T18:44:17+0530
-  last_modified: 2026-06-21T18:44:17+0530
+  created: 2026-06-21T20:55:21+0530
+  last_modified: 2026-06-21T20:55:21+0530
   language: en
   sensitivity: public
   verification_status: ai-synthesized
   trajectory_vector: undetermined
+holon_class_data:
+  description: The love field extends without boundary — every point in space-time is touched by compassion. Omni-compassion.
+  archetype_focus:
+  - great_way
+  - experience
+  dominant_drives:
+    eros: 0.6
+    agape: 0.95
+    agency: 0.4
+    communion: 0.95

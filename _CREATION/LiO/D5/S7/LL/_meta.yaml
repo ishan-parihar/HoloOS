@@ -1,6 +1,6 @@
 holon_id: H.S57.T03.light-d5-s7-ll
 slug: light-d5-s7-ll
-name: Reflective Consciousness / SD7 Bridge / LL
+name: Bridge to Light Synthesis / D5 S7 / LL
 holon_type: concept
 type_code: T03
 holon_class: specific
@@ -28,7 +28,7 @@ edges:
     interior: []
     exterior: []
 provenance_events:
-- timestamp: 2026-06-21T18:44:21+0530
+- timestamp: 2026-06-21T20:55:25+0530
   action: created
   agent: ai-synthesis
   description: Holon scaffolded by scaffold_full_kb.py
@@ -108,9 +108,19 @@ goldilocks_zone:
   scale_transition_status: stable
 kb:
   schema_version: '6.0'
-  created: 2026-06-21T18:44:21+0530
-  last_modified: 2026-06-21T18:44:21+0530
+  created: 2026-06-21T20:55:25+0530
+  last_modified: 2026-06-21T20:55:25+0530
   language: en
   sensitivity: public
   verification_status: ai-synthesized
   trajectory_vector: undetermined
+holon_class_data:
+  description: Articulated light begins to synthesize — individual teachings merge into universal wisdom. Bridge to D6.
+  archetype_focus:
+  - choice
+  - matrix
+  dominant_drives:
+    eros: 0.6
+    agape: 0.7
+    agency: 0.6
+    communion: 0.8

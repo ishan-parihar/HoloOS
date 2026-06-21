@@ -1,6 +1,6 @@
 holon_id: H.S44.T04.subtle-d4-s4-lr
 slug: subtle-d4-s4-lr
-name: Relational Coherence / SD4 Harmonization / LR
+name: Ritual Technology / D4 S4 / LR
 holon_type: concept
 type_code: T04
 holon_class: specific
@@ -28,7 +28,7 @@ edges:
     interior: []
     exterior: []
 provenance_events:
-- timestamp: 2026-06-21T18:44:25+0530
+- timestamp: 2026-06-21T20:55:28+0530
   action: created
   agent: ai-synthesis
   description: Holon scaffolded by scaffold_full_kb.py
@@ -108,9 +108,19 @@ goldilocks_zone:
   scale_transition_status: stable
 kb:
   schema_version: '6.0'
-  created: 2026-06-21T18:44:25+0530
-  last_modified: 2026-06-21T18:44:25+0530
+  created: 2026-06-21T20:55:28+0530
+  last_modified: 2026-06-21T20:55:28+0530
   language: en
   sensitivity: public
   verification_status: ai-synthesized
   trajectory_vector: undetermined
+holon_class_data:
+  description: Formalized practices for archetypal engagement — ceremony, invocation, meditation techniques, energy work.
+  archetype_focus:
+  - catalyst
+  - transformation
+  dominant_drives:
+    eros: 0.5
+    agape: 0.5
+    agency: 0.7
+    communion: 0.6

@@ -1,6 +1,6 @@
 holon_id: H.S14.T01.love-d1-s4-ul
 slug: love-d1-s4-ul
-name: Primordial Awareness / SD4 Harmonization / UL
+name: Care-Giving Impulse / D1 S4 / UL
 holon_type: concept
 type_code: T01
 holon_class: specific
@@ -28,7 +28,7 @@ edges:
     interior: []
     exterior: []
 provenance_events:
-- timestamp: 2026-06-21T18:44:12+0530
+- timestamp: 2026-06-21T20:55:18+0530
   action: created
   agent: ai-synthesis
   description: Holon scaffolded by scaffold_full_kb.py
@@ -108,9 +108,19 @@ goldilocks_zone:
   scale_transition_status: stable
 kb:
   schema_version: '6.0'
-  created: 2026-06-21T18:44:12+0530
-  last_modified: 2026-06-21T18:44:12+0530
+  created: 2026-06-21T20:55:18+0530
+  last_modified: 2026-06-21T20:55:18+0530
   language: en
   sensitivity: public
   verification_status: ai-synthesized
   trajectory_vector: undetermined
+holon_class_data:
+  description: The spontaneous urge to nurture — agape as selfless giving, the maternal/paternal archetype activated.
+  archetype_focus:
+  - great_way
+  - significator
+  dominant_drives:
+    eros: 0.5
+    agape: 0.9
+    agency: 0.4
+    communion: 0.9

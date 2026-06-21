@@ -1,6 +1,6 @@
 holon_id: H.S76.T04.causal-d7-s6-lr
 slug: causal-d7-s6-lr
-name: Unity Consciousness / SD6 Synthesis / LR
+name: Causal Transcendence / D7 S6 / LR
 holon_type: concept
 type_code: T04
 holon_class: specific
@@ -28,7 +28,7 @@ edges:
     interior: []
     exterior: []
 provenance_events:
-- timestamp: 2026-06-21T18:44:12+0530
+- timestamp: 2026-06-21T20:55:17+0530
   action: created
   agent: ai-synthesis
   description: Holon scaffolded by scaffold_full_kb.py
@@ -108,9 +108,19 @@ goldilocks_zone:
   scale_transition_status: stable
 kb:
   schema_version: '6.0'
-  created: 2026-06-21T18:44:12+0530
-  last_modified: 2026-06-21T18:44:12+0530
+  created: 2026-06-21T20:55:17+0530
+  last_modified: 2026-06-21T20:55:17+0530
   language: en
   sensitivity: public
   verification_status: ai-synthesized
   trajectory_vector: undetermined
+holon_class_data:
+  description: The causal octave transcends itself — the Logos moves beyond causation while retaining causal capacity.
+  archetype_focus:
+  - great_way
+  - choice
+  dominant_drives:
+    eros: 0.7
+    agape: 0.8
+    agency: 0.7
+    communion: 0.9

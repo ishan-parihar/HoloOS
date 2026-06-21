@@ -1,6 +1,6 @@
 holon_id: H.S26.T01.love-d2-s6-ul
 slug: love-d2-s6-ul
-name: Proto-Quality / SD6 Synthesis / UL
+name: Love-Shadow Activation / D2 S6 / UL
 holon_type: concept
 type_code: T01
 holon_class: specific
@@ -28,7 +28,7 @@ edges:
     interior: []
     exterior: []
 provenance_events:
-- timestamp: 2026-06-21T18:44:14+0530
+- timestamp: 2026-06-21T20:55:19+0530
   action: created
   agent: ai-synthesis
   description: Holon scaffolded by scaffold_full_kb.py
@@ -108,9 +108,19 @@ goldilocks_zone:
   scale_transition_status: stable
 kb:
   schema_version: '6.0'
-  created: 2026-06-21T18:44:14+0530
-  last_modified: 2026-06-21T18:44:14+0530
+  created: 2026-06-21T20:55:19+0530
+  last_modified: 2026-06-21T20:55:19+0530
   language: en
   sensitivity: public
   verification_status: ai-synthesized
   trajectory_vector: undetermined
+holon_class_data:
+  description: Shadow forms of love arise — possessive eros, martyr agape, codependent silia. The first relational shadows.
+  archetype_focus:
+  - catalyst
+  - matrix
+  dominant_drives:
+    eros: 0.6
+    agape: 0.4
+    agency: 0.6
+    communion: 0.5

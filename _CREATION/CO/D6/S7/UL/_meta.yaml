@@ -1,6 +1,6 @@
 holon_id: H.S67.T01.causal-d6-s7-ul
 slug: causal-d6-s7-ul
-name: Transpersonal Integration / SD7 Bridge / UL
+name: Bridge to Causal Consummation / D6 S7 / UL
 holon_type: concept
 type_code: T01
 holon_class: specific
@@ -28,7 +28,7 @@ edges:
     interior: []
     exterior: []
 provenance_events:
-- timestamp: 2026-06-21T18:44:11+0530
+- timestamp: 2026-06-21T20:55:17+0530
   action: created
   agent: ai-synthesis
   description: Holon scaffolded by scaffold_full_kb.py
@@ -108,9 +108,19 @@ goldilocks_zone:
   scale_transition_status: stable
 kb:
   schema_version: '6.0'
-  created: 2026-06-21T18:44:11+0530
-  last_modified: 2026-06-21T18:44:11+0530
+  created: 2026-06-21T20:55:17+0530
+  last_modified: 2026-06-21T20:55:17+0530
   language: en
   sensitivity: public
   verification_status: ai-synthesized
   trajectory_vector: undetermined
+holon_class_data:
+  description: Relational synthesis prepares for final consummation — the causal octave readies completion. Bridge to D7.
+  archetype_focus:
+  - choice
+  - transformation
+  dominant_drives:
+    eros: 0.7
+    agape: 0.8
+    agency: 0.6
+    communion: 0.9

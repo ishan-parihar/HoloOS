@@ -1,6 +1,6 @@
 holon_id: H.S62.T03.light-d6-s2-ll
 slug: light-d6-s2-ll
-name: Transpersonal Integration / SD2 Differentiation / LL
+name: Wisdom Without Object / D6 S2 / LL
 holon_type: concept
 type_code: T03
 holon_class: specific
@@ -28,7 +28,7 @@ edges:
     interior: []
     exterior: []
 provenance_events:
-- timestamp: 2026-06-21T18:44:21+0530
+- timestamp: 2026-06-21T20:55:25+0530
   action: created
   agent: ai-synthesis
   description: Holon scaffolded by scaffold_full_kb.py
@@ -108,9 +108,19 @@ goldilocks_zone:
   scale_transition_status: stable
 kb:
   schema_version: '6.0'
-  created: 2026-06-21T18:44:21+0530
-  last_modified: 2026-06-21T18:44:21+0530
+  created: 2026-06-21T20:55:25+0530
+  last_modified: 2026-06-21T20:55:25+0530
   language: en
   sensitivity: public
   verification_status: ai-synthesized
   trajectory_vector: undetermined
+holon_class_data:
+  description: Objectless wisdom — knowing that has no 'about' but simply IS. The wisdom that is the nature of awareness.
+  archetype_focus:
+  - matrix
+  - significator
+  dominant_drives:
+    eros: 0.4
+    agape: 0.8
+    agency: 0.4
+    communion: 0.9

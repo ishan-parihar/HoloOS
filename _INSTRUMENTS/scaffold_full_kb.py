@@ -29,6 +29,23 @@ import sys
 from datetime import datetime, timezone, timedelta
 from pathlib import Path
 
+# ─── Holon class assignments (specific names per octave/density/sub_density)
+try:
+    import importlib.util
+    _hca_path = Path(__file__).resolve().parent / "holon_class_assignments.py"
+    if _hca_path.exists():
+        _spec = importlib.util.spec_from_file_location("holon_class_assignments", _hca_path)
+        if _spec and _spec.loader:
+            _hca_mod = importlib.util.module_from_spec(_spec)
+            _spec.loader.exec_module(_hca_mod)
+            get_holon_class = _hca_mod.get_holon_class
+        else:
+            get_holon_class = None
+    else:
+        get_holon_class = None
+except Exception:
+    get_holon_class = None
+
 # ─── YAML handling (standalone-safe) ─────────────────────────────
 try:
     import yaml
@@ -873,19 +890,21 @@ def scaffold_holon(holon_path: Path, meta: dict, archetype_states: dict,
 
 def build_octave_meta(octave: str, density_num: int, sub_density_num: int,
                        quadrant: str, scale_code: str, type_code: str,
-                       slug: str, name: str, parent_id: str) -> dict:
+                       slug: str, name: str, parent_id: str,
+                       description=None, archetype_focus=None,
+                       dominant_drives=None) -> dict:
     """Build a complete _meta.yaml dict for an octave holon."""
     d = DENSITIES[density_num]
     drive = d["drive_scale"]
     info = QUADRANT_INFO[quadrant]
 
-    return {
+    meta = {
         "holon_id": f"H.{scale_code}.{type_code}.{slug}",
         "slug": slug,
         "name": name,
         "holon_type": "concept",
         "type_code": type_code,
-        "holon_class": "specific",
+        "holon_class": "specific" if description else "generic",
         "stage_of_complexity": scale_code,
         "framework_plugins": ["integral", "primordial"],
         "octave": octave,
@@ -1005,7 +1024,14 @@ def build_octave_meta(octave: str, density_num: int, sub_density_num: int,
             "verification_status": "ai-synthesized",
             "trajectory_vector": "undetermined",
         },
+        # Holon class assignment data (from holon_class_assignments.py)
+        "holon_class_data": {
+            "description": description or "",
+            "archetype_focus": archetype_focus or [],
+            "dominant_drives": dominant_drives or {},
+        },
     }
+    return meta
 
 
 
@@ -1023,14 +1049,14 @@ def build_octave_meta(octave: str, density_num: int, sub_density_num: int,
 
 def scaffold_octave(octave: str, dry_run: bool = False) -> int:
     """Scaffold one octave (CO, LO, LiO, SO, or GO): 7×7×4 = 196 holons.
-
+    
     Returns total files created.
     """
     info = OCTAVES[octave]
     prefix = info["slug_prefix"]
     total_files = 0
     holon_count = 0
-
+    
     for d_num in range(1, 8):
         d_info = DENSITIES[d_num]
         for s_num in range(1, 8):
@@ -1041,27 +1067,35 @@ def scaffold_octave(octave: str, dry_run: bool = False) -> int:
                 # Type code for quadrant: UL→T01, UR→T02, LL→T03, LR→T04
                 q_idx = QUADRANT_NAMES.index(q) + 1
                 type_code = f"T{q_idx:02d}"
-
+    
                 slug = f"{prefix}-d{d_num}-s{s_num}-{q.lower()}"
-                name = f"{d_info['name']} / SD{s_num} {s_name} / {q}"
-
+                # Try to get specific holon class; fall back to generic name
+                holon_class = get_holon_class(octave, d_num, s_num) if get_holon_class else None
+                if holon_class:
+                    name = f"{holon_class.name} / D{d_num} S{s_num} / {q}"
+                else:
+                    name = f"{d_info['name']} / SD{s_num} {s_name} / {q}"
+    
                 holon_path = _VAULT / octave / f"D{d_num}" / f"S{s_num}" / q
-
+    
                 meta = build_octave_meta(
                     octave=octave, density_num=d_num, sub_density_num=s_num,
                     quadrant=q, scale_code=scale_code, type_code=type_code,
                     slug=slug, name=name,
                     parent_id=f"H.S{d_num}0.T00.{prefix}-realm",
+                    description=holon_class.description if holon_class else None,
+                    archetype_focus=holon_class.archetype_focus if holon_class else None,
+                    dominant_drives=holon_class.dominant_drives if holon_class else None,
                 )
                 archetype_states = _archetype_states(d_num, s_num, q)
                 quadrant_data = {qn: _quadrant_yaml(d_num, s_num, qn, octave, name)
                                  for qn in QUADRANT_NAMES}
-
+    
                 count = scaffold_holon(holon_path, meta, archetype_states,
                                        quadrant_data, dry_run=dry_run)
                 total_files += count
                 holon_count += 1
-
+    
     return total_files
 
 

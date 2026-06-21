@@ -1,6 +1,6 @@
 holon_id: H.S17.T02.gross-d1-s7-ur
 slug: gross-d1-s7-ur
-name: Primordial Awareness / SD7 Bridge / UR
+name: Photon Radiation / D1 S7 / UR
 holon_type: concept
 type_code: T02
 holon_class: specific
@@ -28,7 +28,7 @@ edges:
     interior: []
     exterior: []
 provenance_events:
-- timestamp: 2026-06-21T18:44:27+0530
+- timestamp: 2026-06-21T20:55:31+0530
   action: created
   agent: ai-synthesis
   description: Holon scaffolded by scaffold_full_kb.py
@@ -108,9 +108,20 @@ goldilocks_zone:
   scale_transition_status: stable
 kb:
   schema_version: '6.0'
-  created: 2026-06-21T18:44:27+0530
-  last_modified: 2026-06-21T18:44:27+0530
+  created: 2026-06-21T20:55:31+0530
+  last_modified: 2026-06-21T20:55:31+0530
   language: en
   sensitivity: public
   verification_status: ai-synthesized
   trajectory_vector: undetermined
+holon_class_data:
+  description: Massless electromagnetic quantum — the carrier of light, radiation, and all electromagnetic phenomena. Bridge
+    to atomic scale.
+  archetype_focus:
+  - great_way
+  - choice
+  dominant_drives:
+    eros: 0.6
+    agape: 0.7
+    agency: 0.3
+    communion: 0.8

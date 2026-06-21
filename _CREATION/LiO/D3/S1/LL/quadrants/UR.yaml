@@ -4,7 +4,7 @@ dimension: Body / Infrastructure / Behavior
 octave: LiO
 density: D3
 sub_density: 1
-holon_name: Qualitative Emergence / SD1 Genesis / LL
+holon_name: Philosophical Structure / D3 S1 / LL
 state: undetermined
 manifestation:
   description: How this holon's body expresses
@@ -37,7 +37,7 @@ metrics:
   structural_health: 0.44
   resource_throughput: 0.37
 analysis:
-  primary_question: What does Qualitative Emergence / SD1 Genesis / LL look like from the Exterior-Individual perspective?
+  primary_question: What does Philosophical Structure / D3 S1 / LL look like from the Exterior-Individual perspective?
   aspect_inventory: []
   diagnosis: stub
   synthesis: stub

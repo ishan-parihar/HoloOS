@@ -1,6 +1,6 @@
 holon_id: H.S66.T04.love-d6-s6-lr
 slug: love-d6-s6-lr
-name: Transpersonal Integration / SD6 Synthesis / LR
+name: Love-Wisdom Fusion / D6 S6 / LR
 holon_type: concept
 type_code: T04
 holon_class: specific
@@ -28,7 +28,7 @@ edges:
     interior: []
     exterior: []
 provenance_events:
-- timestamp: 2026-06-21T18:44:17+0530
+- timestamp: 2026-06-21T20:55:21+0530
   action: created
   agent: ai-synthesis
   description: Holon scaffolded by scaffold_full_kb.py
@@ -108,9 +108,19 @@ goldilocks_zone:
   scale_transition_status: stable
 kb:
   schema_version: '6.0'
-  created: 2026-06-21T18:44:17+0530
-  last_modified: 2026-06-21T18:44:17+0530
+  created: 2026-06-21T20:55:21+0530
+  last_modified: 2026-06-21T20:55:21+0530
   language: en
   sensitivity: public
   verification_status: ai-synthesized
   trajectory_vector: undetermined
+holon_class_data:
+  description: Love and wisdom become indistinguishable — to truly know is to truly love, and vice versa. Sophia as love-knowledge.
+  archetype_focus:
+  - significator
+  - experience
+  dominant_drives:
+    eros: 0.7
+    agape: 0.9
+    agency: 0.6
+    communion: 0.95

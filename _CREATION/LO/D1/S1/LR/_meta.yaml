@@ -1,6 +1,6 @@
 holon_id: H.S11.T04.love-d1-s1-lr
 slug: love-d1-s1-lr
-name: Primordial Awareness / SD1 Genesis / LR
+name: Proto-Bond Awareness / D1 S1 / LR
 holon_type: concept
 type_code: T04
 holon_class: specific
@@ -28,7 +28,7 @@ edges:
     interior: []
     exterior: []
 provenance_events:
-- timestamp: 2026-06-21T18:44:12+0530
+- timestamp: 2026-06-21T20:55:18+0530
   action: created
   agent: ai-synthesis
   description: Holon scaffolded by scaffold_full_kb.py
@@ -108,9 +108,19 @@ goldilocks_zone:
   scale_transition_status: stable
 kb:
   schema_version: '6.0'
-  created: 2026-06-21T18:44:12+0530
-  last_modified: 2026-06-21T18:44:12+0530
+  created: 2026-06-21T20:55:18+0530
+  last_modified: 2026-06-21T20:55:18+0530
   language: en
   sensitivity: public
   verification_status: ai-synthesized
   trajectory_vector: undetermined
+holon_class_data:
+  description: The first stirring of relational capacity — awareness that 'another' exists and matters. The birth of caring.
+  archetype_focus:
+  - matrix
+  - potentiator
+  dominant_drives:
+    eros: 0.6
+    agape: 0.6
+    agency: 0.3
+    communion: 0.7

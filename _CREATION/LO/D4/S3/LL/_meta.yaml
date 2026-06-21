@@ -1,6 +1,6 @@
 holon_id: H.S43.T03.love-d4-s3-ll
 slug: love-d4-s3-ll
-name: Relational Coherence / SD3 Integration / LL
+name: Relational Transparency / D4 S3 / LL
 holon_type: concept
 type_code: T03
 holon_class: specific
@@ -28,7 +28,7 @@ edges:
     interior: []
     exterior: []
 provenance_events:
-- timestamp: 2026-06-21T18:44:15+0530
+- timestamp: 2026-06-21T20:55:20+0530
   action: created
   agent: ai-synthesis
   description: Holon scaffolded by scaffold_full_kb.py
@@ -108,9 +108,19 @@ goldilocks_zone:
   scale_transition_status: stable
 kb:
   schema_version: '6.0'
-  created: 2026-06-21T18:44:15+0530
-  last_modified: 2026-06-21T18:44:15+0530
+  created: 2026-06-21T20:55:20+0530
+  last_modified: 2026-06-21T20:55:20+0530
   language: en
   sensitivity: public
   verification_status: ai-synthesized
   trajectory_vector: undetermined
+holon_class_data:
+  description: Complete openness between beings — no hidden agendas, no defensive postures. Love as radical vulnerability.
+  archetype_focus:
+  - significator
+  - great_way
+  dominant_drives:
+    eros: 0.6
+    agape: 0.8
+    agency: 0.4
+    communion: 0.9

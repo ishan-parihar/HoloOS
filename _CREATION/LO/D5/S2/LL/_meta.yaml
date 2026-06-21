@@ -1,6 +1,6 @@
 holon_id: H.S52.T03.love-d5-s2-ll
 slug: love-d5-s2-ll
-name: Reflective Consciousness / SD2 Differentiation / LL
+name: Moral Love Forms / D5 S2 / LL
 holon_type: concept
 type_code: T03
 holon_class: specific
@@ -28,7 +28,7 @@ edges:
     interior: []
     exterior: []
 provenance_events:
-- timestamp: 2026-06-21T18:44:16+0530
+- timestamp: 2026-06-21T20:55:20+0530
   action: created
   agent: ai-synthesis
   description: Holon scaffolded by scaffold_full_kb.py
@@ -108,9 +108,19 @@ goldilocks_zone:
   scale_transition_status: stable
 kb:
   schema_version: '6.0'
-  created: 2026-06-21T18:44:16+0530
-  last_modified: 2026-06-21T18:44:16+0530
+  created: 2026-06-21T20:55:20+0530
+  last_modified: 2026-06-21T20:55:20+0530
   language: en
   sensitivity: public
   verification_status: ai-synthesized
   trajectory_vector: undetermined
+holon_class_data:
+  description: Love crystallizes into moral principles — 'love thy neighbor', ahimsa, the golden rule. Love as ethical law.
+  archetype_focus:
+  - great_way
+  - significator
+  dominant_drives:
+    eros: 0.5
+    agape: 0.9
+    agency: 0.6
+    communion: 0.9

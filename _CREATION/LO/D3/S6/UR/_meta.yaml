@@ -1,6 +1,6 @@
 holon_id: H.S36.T02.love-d3-s6-ur
 slug: love-d3-s6-ur
-name: Qualitative Emergence / SD6 Synthesis / UR
+name: Relational Ethics / D3 S6 / UR
 holon_type: concept
 type_code: T02
 holon_class: specific
@@ -28,7 +28,7 @@ edges:
     interior: []
     exterior: []
 provenance_events:
-- timestamp: 2026-06-21T18:44:15+0530
+- timestamp: 2026-06-21T20:55:19+0530
   action: created
   agent: ai-synthesis
   description: Holon scaffolded by scaffold_full_kb.py
@@ -108,9 +108,19 @@ goldilocks_zone:
   scale_transition_status: stable
 kb:
   schema_version: '6.0'
-  created: 2026-06-21T18:44:15+0530
-  last_modified: 2026-06-21T18:44:15+0530
+  created: 2026-06-21T20:55:19+0530
+  last_modified: 2026-06-21T20:55:19+0530
   language: en
   sensitivity: public
   verification_status: ai-synthesized
   trajectory_vector: undetermined
+holon_class_data:
+  description: The moral architecture of love — how love generates ethical obligation, how ethics sustains love.
+  archetype_focus:
+  - significator
+  - great_way
+  dominant_drives:
+    eros: 0.5
+    agape: 0.8
+    agency: 0.6
+    communion: 0.8

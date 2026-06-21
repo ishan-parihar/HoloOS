@@ -1,6 +1,6 @@
 holon_id: H.S67.T04.subtle-d6-s7-lr
 slug: subtle-d6-s7-lr
-name: Transpersonal Integration / SD7 Bridge / LR
+name: Bridge to Subtle Consummation / D6 S7 / LR
 holon_type: concept
 type_code: T04
 holon_class: specific
@@ -28,7 +28,7 @@ edges:
     interior: []
     exterior: []
 provenance_events:
-- timestamp: 2026-06-21T18:44:26+0530
+- timestamp: 2026-06-21T20:55:30+0530
   action: created
   agent: ai-synthesis
   description: Holon scaffolded by scaffold_full_kb.py
@@ -108,9 +108,20 @@ goldilocks_zone:
   scale_transition_status: stable
 kb:
   schema_version: '6.0'
-  created: 2026-06-21T18:44:26+0530
-  last_modified: 2026-06-21T18:44:26+0530
+  created: 2026-06-21T20:55:30+0530
+  last_modified: 2026-06-21T20:55:30+0530
   language: en
   sensitivity: public
   verification_status: ai-synthesized
   trajectory_vector: undetermined
+holon_class_data:
+  description: The imaginal synthesis reaches completion — the subtle octave prepares to hand its accumulated wisdom to the
+    gross octave.
+  archetype_focus:
+  - great_way
+  - choice
+  dominant_drives:
+    eros: 0.7
+    agape: 0.8
+    agency: 0.6
+    communion: 0.9

@@ -1,6 +1,6 @@
 holon_id: H.S54.T03.subtle-d5-s4-ll
 slug: subtle-d5-s4-ll
-name: Reflective Consciousness / SD4 Harmonization / LL
+name: Crystallized Archetypal Templates / D5 S4 / LL
 holon_type: concept
 type_code: T03
 holon_class: specific
@@ -28,7 +28,7 @@ edges:
     interior: []
     exterior: []
 provenance_events:
-- timestamp: 2026-06-21T18:44:25+0530
+- timestamp: 2026-06-21T20:55:29+0530
   action: created
   agent: ai-synthesis
   description: Holon scaffolded by scaffold_full_kb.py
@@ -108,9 +108,19 @@ goldilocks_zone:
   scale_transition_status: stable
 kb:
   schema_version: '6.0'
-  created: 2026-06-21T18:44:25+0530
-  last_modified: 2026-06-21T18:44:25+0530
+  created: 2026-06-21T20:55:29+0530
+  last_modified: 2026-06-21T20:55:29+0530
   language: en
   sensitivity: public
   verification_status: ai-synthesized
   trajectory_vector: undetermined
+holon_class_data:
+  description: The 22 major arcana fully instantiated — each archetype a stable, accessible field of consciousness.
+  archetype_focus:
+  - significator
+  - matrix
+  dominant_drives:
+    eros: 0.6
+    agape: 0.7
+    agency: 0.5
+    communion: 0.8

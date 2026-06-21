@@ -4,7 +4,7 @@ dimension: Body / Infrastructure / Behavior
 octave: SO
 density: D2
 sub_density: 1
-holon_name: Proto-Quality / SD1 Genesis / LL
+holon_name: Positive Polarity Impulse / D2 S1 / LL
 state: undetermined
 manifestation:
   description: How this holon's body expresses
@@ -37,7 +37,7 @@ metrics:
   structural_health: 0.4
   resource_throughput: 0.34
 analysis:
-  primary_question: What does Proto-Quality / SD1 Genesis / LL look like from the Exterior-Individual perspective?
+  primary_question: What does Positive Polarity Impulse / D2 S1 / LL look like from the Exterior-Individual perspective?
   aspect_inventory: []
   diagnosis: stub
   synthesis: stub

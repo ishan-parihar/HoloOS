@@ -1,6 +1,6 @@
 holon_id: H.S11.T02.causal-d1-s1-ur
 slug: causal-d1-s1-ur
-name: Primordial Awareness / SD1 Genesis / UR
+name: Quantum Fluctuation of Awareness / D1 S1 / UR
 holon_type: concept
 type_code: T02
 holon_class: specific
@@ -28,7 +28,7 @@ edges:
     interior: []
     exterior: []
 provenance_events:
-- timestamp: 2026-06-21T18:44:02+0530
+- timestamp: 2026-06-21T20:55:13+0530
   action: created
   agent: ai-synthesis
   description: Holon scaffolded by scaffold_full_kb.py
@@ -108,9 +108,19 @@ goldilocks_zone:
   scale_transition_status: stable
 kb:
   schema_version: '6.0'
-  created: 2026-06-21T18:44:02+0530
-  last_modified: 2026-06-21T18:44:02+0530
+  created: 2026-06-21T20:55:13+0530
+  last_modified: 2026-06-21T20:55:13+0530
   language: en
   sensitivity: public
   verification_status: ai-synthesized
   trajectory_vector: undetermined
+holon_class_data:
+  description: The first ripple in the infinite — undifferentiated awareness disturbs itself. The barest crack in the Absolute.
+  archetype_focus:
+  - matrix
+  - catalyst
+  dominant_drives:
+    eros: 0.5
+    agape: 0.5
+    agency: 0.5
+    communion: 0.5

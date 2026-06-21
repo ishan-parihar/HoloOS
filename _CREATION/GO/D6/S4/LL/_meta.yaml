@@ -1,6 +1,6 @@
 holon_id: H.S64.T03.gross-d6-s4-ll
 slug: gross-d6-s4-ll
-name: Transpersonal Integration / SD4 Harmonization / LL
+name: Aerial Ecosystem / D6 S4 / LL
 holon_type: concept
 type_code: T03
 holon_class: specific
@@ -28,7 +28,7 @@ edges:
     interior: []
     exterior: []
 provenance_events:
-- timestamp: 2026-06-21T18:44:31+0530
+- timestamp: 2026-06-21T20:55:33+0530
   action: created
   agent: ai-synthesis
   description: Holon scaffolded by scaffold_full_kb.py
@@ -108,9 +108,19 @@ goldilocks_zone:
   scale_transition_status: stable
 kb:
   schema_version: '6.0'
-  created: 2026-06-21T18:44:31+0530
-  last_modified: 2026-06-21T18:44:31+0530
+  created: 2026-06-21T20:55:33+0530
+  last_modified: 2026-06-21T20:55:33+0530
   language: en
   sensitivity: public
   verification_status: ai-synthesized
   trajectory_vector: undetermined
+holon_class_data:
+  description: Atmospheric microbiota, migratory flyways, aerial plankton — wind-dispersed life, atmospheric chemistry interactions.
+  archetype_focus:
+  - catalyst
+  - transformation
+  dominant_drives:
+    eros: 0.5
+    agape: 0.4
+    agency: 0.7
+    communion: 0.5

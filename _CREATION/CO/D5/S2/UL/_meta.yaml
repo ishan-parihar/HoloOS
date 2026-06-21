@@ -1,6 +1,6 @@
 holon_id: H.S52.T01.causal-d5-s2-ul
 slug: causal-d5-s2-ul
-name: Reflective Consciousness / SD2 Differentiation / UL
+name: Significator Awakening / D5 S2 / UL
 holon_type: concept
 type_code: T01
 holon_class: specific
@@ -28,7 +28,7 @@ edges:
     interior: []
     exterior: []
 provenance_events:
-- timestamp: 2026-06-21T18:44:07+0530
+- timestamp: 2026-06-21T20:55:16+0530
   action: created
   agent: ai-synthesis
   description: Holon scaffolded by scaffold_full_kb.py
@@ -108,9 +108,19 @@ goldilocks_zone:
   scale_transition_status: stable
 kb:
   schema_version: '6.0'
-  created: 2026-06-21T18:44:07+0530
-  last_modified: 2026-06-21T18:44:07+0530
+  created: 2026-06-21T20:55:16+0530
+  last_modified: 2026-06-21T20:55:16+0530
   language: en
   sensitivity: public
   verification_status: ai-synthesized
   trajectory_vector: undetermined
+holon_class_data:
+  description: The Significator archetype awakens at causal level — the deep pattern that gives meaning to all experience.
+  archetype_focus:
+  - significator
+  - matrix
+  dominant_drives:
+    eros: 0.5
+    agape: 0.7
+    agency: 0.5
+    communion: 0.8

@@ -4,7 +4,7 @@ dimension: Body / Infrastructure / Behavior
 octave: GO
 density: D3
 sub_density: 7
-holon_name: Qualitative Emergence / SD7 Bridge / UR
+holon_name: DNA Double Helix / D3 S7 / UR
 state: undetermined
 manifestation:
   description: How this holon's body expresses
@@ -37,7 +37,7 @@ metrics:
   structural_health: 0.44
   resource_throughput: 0.37
 analysis:
-  primary_question: What does Qualitative Emergence / SD7 Bridge / UR look like from the Exterior-Individual perspective?
+  primary_question: What does DNA Double Helix / D3 S7 / UR look like from the Exterior-Individual perspective?
   aspect_inventory: []
   diagnosis: stub
   synthesis: stub

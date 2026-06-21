@@ -4,7 +4,7 @@ dimension: Body / Infrastructure / Behavior
 octave: CO
 density: D2
 sub_density: 5
-holon_name: Proto-Quality / SD5 Crystallization / LL
+holon_name: Quality-Norm Formation / D2 S5 / LL
 state: undetermined
 manifestation:
   description: How this holon's body expresses
@@ -37,7 +37,7 @@ metrics:
   structural_health: 0.4
   resource_throughput: 0.34
 analysis:
-  primary_question: What does Proto-Quality / SD5 Crystallization / LL look like from the Exterior-Individual perspective?
+  primary_question: What does Quality-Norm Formation / D2 S5 / LL look like from the Exterior-Individual perspective?
   aspect_inventory: []
   diagnosis: stub
   synthesis: stub

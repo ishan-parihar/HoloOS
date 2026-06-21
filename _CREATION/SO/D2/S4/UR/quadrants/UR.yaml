@@ -4,7 +4,7 @@ dimension: Body / Infrastructure / Behavior
 octave: SO
 density: D2
 sub_density: 4
-holon_name: Proto-Quality / SD4 Harmonization / UR
+holon_name: Solar System Configuration / D2 S4 / UR
 state: undetermined
 manifestation:
   description: How this holon's body expresses
@@ -37,7 +37,7 @@ metrics:
   structural_health: 0.4
   resource_throughput: 0.34
 analysis:
-  primary_question: What does Proto-Quality / SD4 Harmonization / UR look like from the Exterior-Individual perspective?
+  primary_question: What does Solar System Configuration / D2 S4 / UR look like from the Exterior-Individual perspective?
   aspect_inventory: []
   diagnosis: stub
   synthesis: stub

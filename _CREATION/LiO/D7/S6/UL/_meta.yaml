@@ -1,6 +1,6 @@
 holon_id: H.S76.T01.light-d7-s6-ul
 slug: light-d7-s6-ul
-name: Unity Consciousness / SD6 Synthesis / UL
+name: Light Transcendence / D7 S6 / UL
 holon_type: concept
 type_code: T01
 holon_class: specific
@@ -28,7 +28,7 @@ edges:
     interior: []
     exterior: []
 provenance_events:
-- timestamp: 2026-06-21T18:44:22+0530
+- timestamp: 2026-06-21T20:55:26+0530
   action: created
   agent: ai-synthesis
   description: Holon scaffolded by scaffold_full_kb.py
@@ -108,9 +108,19 @@ goldilocks_zone:
   scale_transition_status: stable
 kb:
   schema_version: '6.0'
-  created: 2026-06-21T18:44:22+0530
-  last_modified: 2026-06-21T18:44:22+0530
+  created: 2026-06-21T20:55:26+0530
+  last_modified: 2026-06-21T20:55:26+0530
   language: en
   sensitivity: public
   verification_status: ai-synthesized
   trajectory_vector: undetermined
+holon_class_data:
+  description: Light transcends itself — beyond knowing, beyond illumination, into the pure openness that light reveals.
+  archetype_focus:
+  - choice
+  - significator
+  dominant_drives:
+    eros: 0.5
+    agape: 0.8
+    agency: 0.6
+    communion: 0.9

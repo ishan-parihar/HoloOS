@@ -4,7 +4,7 @@ dimension: Body / Infrastructure / Behavior
 octave: CO
 density: D2
 sub_density: 6
-holon_name: Proto-Quality / SD6 Synthesis / UR
+holon_name: Stable Quality-Structure / D2 S6 / UR
 state: undetermined
 manifestation:
   description: How this holon's body expresses
@@ -37,7 +37,7 @@ metrics:
   structural_health: 0.4
   resource_throughput: 0.34
 analysis:
-  primary_question: What does Proto-Quality / SD6 Synthesis / UR look like from the Exterior-Individual perspective?
+  primary_question: What does Stable Quality-Structure / D2 S6 / UR look like from the Exterior-Individual perspective?
   aspect_inventory: []
   diagnosis: stub
   synthesis: stub

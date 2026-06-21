@@ -4,7 +4,7 @@ dimension: Body / Infrastructure / Behavior
 octave: SO
 density: D6
 sub_density: 2
-holon_name: Transpersonal Integration / SD2 Differentiation / LL
+holon_name: Archetypal Transcendence / D6 S2 / LL
 state: undetermined
 manifestation:
   description: How this holon's body expresses
@@ -37,8 +37,7 @@ metrics:
   structural_health: 0.58
   resource_throughput: 0.49
 analysis:
-  primary_question: What does Transpersonal Integration / SD2 Differentiation / LL look like from the Exterior-Individual
-    perspective?
+  primary_question: What does Archetypal Transcendence / D6 S2 / LL look like from the Exterior-Individual perspective?
   aspect_inventory: []
   diagnosis: stub
   synthesis: stub

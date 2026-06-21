@@ -1,6 +1,6 @@
 holon_id: H.S75.T02.love-d7-s5-ur
 slug: love-d7-s5-ur
-name: Unity Consciousness / SD5 Crystallization / UR
+name: Ecstatic Union / D7 S5 / UR
 holon_type: concept
 type_code: T02
 holon_class: specific
@@ -28,7 +28,7 @@ edges:
     interior: []
     exterior: []
 provenance_events:
-- timestamp: 2026-06-21T18:44:17+0530
+- timestamp: 2026-06-21T20:55:22+0530
   action: created
   agent: ai-synthesis
   description: Holon scaffolded by scaffold_full_kb.py
@@ -108,9 +108,19 @@ goldilocks_zone:
   scale_transition_status: stable
 kb:
   schema_version: '6.0'
-  created: 2026-06-21T18:44:17+0530
-  last_modified: 2026-06-21T18:44:17+0530
+  created: 2026-06-21T20:55:22+0530
+  last_modified: 2026-06-21T20:55:22+0530
   language: en
   sensitivity: public
   verification_status: ai-synthesized
   trajectory_vector: undetermined
+holon_class_data:
+  description: The peak experience of love-union — dissolution of separation, oceanic consciousness, samadhi of the heart.
+  archetype_focus:
+  - experience
+  - matrix
+  dominant_drives:
+    eros: 0.9
+    agape: 0.9
+    agency: 0.3
+    communion: 0.95

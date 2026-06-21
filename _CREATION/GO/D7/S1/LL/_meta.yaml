@@ -1,6 +1,6 @@
 holon_id: H.S71.T03.gross-d7-s1-ll
 slug: gross-d7-s1-ll
-name: Unity Consciousness / SD1 Genesis / LL
+name: Terrestrial Planet / D7 S1 / LL
 holon_type: concept
 type_code: T03
 holon_class: specific
@@ -28,7 +28,7 @@ edges:
     interior: []
     exterior: []
 provenance_events:
-- timestamp: 2026-06-21T18:44:31+0530
+- timestamp: 2026-06-21T20:55:34+0530
   action: created
   agent: ai-synthesis
   description: Holon scaffolded by scaffold_full_kb.py
@@ -108,9 +108,20 @@ goldilocks_zone:
   scale_transition_status: stable
 kb:
   schema_version: '6.0'
-  created: 2026-06-21T18:44:31+0530
-  last_modified: 2026-06-21T18:44:31+0530
+  created: 2026-06-21T20:55:34+0530
+  last_modified: 2026-06-21T20:55:34+0530
   language: en
   sensitivity: public
   verification_status: ai-synthesized
   trajectory_vector: undetermined
+holon_class_data:
+  description: Rocky worlds — Mercury, Venus, Earth, Mars. Core-mantle-crust differentiation, magnetic fields, geological
+    activity.
+  archetype_focus:
+  - matrix
+  - significator
+  dominant_drives:
+    eros: 0.4
+    agape: 0.4
+    agency: 0.7
+    communion: 0.5

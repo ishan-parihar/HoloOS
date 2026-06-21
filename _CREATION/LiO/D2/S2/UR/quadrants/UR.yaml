@@ -4,7 +4,7 @@ dimension: Body / Infrastructure / Behavior
 octave: LiO
 density: D2
 sub_density: 2
-holon_name: Proto-Quality / SD2 Differentiation / UR
+holon_name: Knowing Clarity / D2 S2 / UR
 state: undetermined
 manifestation:
   description: How this holon's body expresses
@@ -37,7 +37,7 @@ metrics:
   structural_health: 0.4
   resource_throughput: 0.34
 analysis:
-  primary_question: What does Proto-Quality / SD2 Differentiation / UR look like from the Exterior-Individual perspective?
+  primary_question: What does Knowing Clarity / D2 S2 / UR look like from the Exterior-Individual perspective?
   aspect_inventory: []
   diagnosis: stub
   synthesis: stub

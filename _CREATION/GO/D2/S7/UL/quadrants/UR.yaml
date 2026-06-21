@@ -4,7 +4,7 @@ dimension: Body / Infrastructure / Behavior
 octave: GO
 density: D2
 sub_density: 7
-holon_name: Proto-Quality / SD7 Bridge / UL
+holon_name: Carbon Foundation / D2 S7 / UL
 state: undetermined
 manifestation:
   description: How this holon's body expresses
@@ -37,7 +37,7 @@ metrics:
   structural_health: 0.4
   resource_throughput: 0.34
 analysis:
-  primary_question: What does Proto-Quality / SD7 Bridge / UL look like from the Exterior-Individual perspective?
+  primary_question: What does Carbon Foundation / D2 S7 / UL look like from the Exterior-Individual perspective?
   aspect_inventory: []
   diagnosis: stub
   synthesis: stub
