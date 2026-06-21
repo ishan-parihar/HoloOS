@@ -51,7 +51,7 @@ Where:
 | Symbol | Name | Domain | Description |
 |--------|------|--------|-------------|
 | S | Complete scale | — | The full scalar description of a holon's position |
-| Ω | Ontological depth | `{causal, subtle, gross, trans-gross, ...}` | Which octave the holon inhabits |
+| Ω | Ontological depth | `{CO, LO, LiO, SO, GO}` | Which cosmological octave the holon inhabits (see Doc 04a) |
 | δ | Density | `{1, 2, 3, 4, 5, 6, 7}` | Which density within that octave |
 | λ | Level | `{1, ..., 19}` | Which level within the density or octave |
 | T(λ) | Invariant template | → {ray, octave-position, II, Q} | Fixed structural properties at level λ |
@@ -65,8 +65,9 @@ The scalar function operates in two regimes depending on the octave:
 
 | Regime | Octaves | Description |
 |--------|---------|-------------|
-| **Simple** | Causal, Subtle | δ is a direct partition of the 19-level octave. No sub-octave structure. |
-| **Fractal** | Gross, Trans-Gross | Each δ contains its own complete 19-level sub-octave. The gross octave is 7 sub-octaves × 19 levels. |
+| **Simple** | CO, LO, LiO, SO | δ is a direct partition of the octave. Each has 7^n × 4 structure. |
+| **Fractal** | GO | Each δ contains its own complete sub-octave structure. The gross octave is 7 density sub-octaves × 7 sub-densities × 4 quadrants = 196 level-positions. |
+| **Holonic Overlap** | ALL | Each octave CONTAINS all previous octaves within it (Doc 04a §3). The scalar must account for nested containment. |
 
 This distinction is not a flaw in the metric — it reflects the increasing "ontological thickness" of lower octaves. The [gross realm](../05_Octave_Structure/14_Gross_Realm_Octave.md) is dense enough that each density expresses the full VIBGYOR template internally.
 
@@ -178,10 +179,11 @@ Each octave defines its own substrate domain:
 
 | Octave Ω | Substrate Domain | δ Interpretation |
 |----------|-----------------|------------------|
-| Causal | Qualities of consciousness, gunas, proto-awareness | 7 densities of the causal descent (primordial → archetypal seed) |
-| Subtle | Archetypal forms, imaginal structures, subtle energies | 7 densities of imaginal manifestation (archetypal → formative) |
-| Gross | Physical, biological, psychological, social reality | **7 density sub-octaves** (each δ has a full 19-level internal structure) |
-| Trans-Gross | Post-material, meta-cosmic, next-octave reality | Not yet derived |
+| **CO** (Causal) | Free Will, formless qualities, undifferentiated potential | 7 densities of causal differentiation (primordial → fully formed choice) |
+| **LO** (Love) | Logos, creative intention, M+P+Ch triune principle | 7 densities of love's realization (nascent impulse → fully realized Logos) |
+| **LiO** (Light) | Archetypal patterns, structured information, C/E/S/T/G | 7 densities of light's structuring (first ray → fully patterned medium) |
+| **SO** (Subtle) | Dimensional framework, Space/Time spectrum, archetypal forms | 7 densities of dimensional differentiation (first quality → fully formed subtle realms) |
+| **GO** (Gross) | Physical, biological, psychological, social reality | **7 density sub-octaves** (each δ has 7×7×4 internal structure = 196 level-positions) |
 
 ### 3.3 The Fractal Regime (Gross Octave)
 
@@ -210,9 +212,10 @@ Within each density sub-octave, the invariant template T(λ) applies recursively
 ### 4.1 Two Scale Classes
 
 | Class | Octaves | Tetra Behavior | Scale ID Format | Example |
-|-------|---------|---------------|-----------------|---------|
-| **Fixed-Tetra** | Causal (01), Subtle (03) | Tetra coordinates constant across all δ, λ | `{OCTAVE}.D{d}.L{λ:02d}` | `causal.D1.L07` |
-| **Variable-Tetra** | Gross (01–19), Trans-Gross | Tetra coordinates encode δ, λ | Tetra coordinate directly, or `{OCTAVE}.D{d}.L{λ:02d}` | `gross.D3.L11` |
+|-------|---------|---------------|-----------------|---------| 
+| **Fixed-Tetra** | CO, LO, LiO, SO | Tetra coordinates constant across all δ, λ | `{OCTAVE}.D{d}.L{λ:02d}` | `CO.D1.L07` |
+| **Variable-Tetra** | GO | Tetra coordinates encode δ, λ | Tetra coordinate directly, or `{OCTAVE}.D{d}.L{λ:02d}` | `GO.D3.L11` |
+| **Nested-Holonic** | ALL (holonic overlap) | Each octave contains all previous — may need nested Ω notation | `{OCTAVE}.D{d}.L{λ:02d}` with overlap annotation | `GO.D3.L11[CO⊂LO⊂LiO⊂SO⊂GO]` |
 
 ### 4.2 Scale Resolution
 
@@ -251,11 +254,13 @@ The canonical form for any holon's position:
 {octave_prefix}.D{density}.L{level}
 
 Examples:
-  causal.D1.L01     — Causal octave, 1st density, level 1
-  subtle.D3.L07     — Subtle octave, 3rd density, level 7
-  gross.D3.L11      — Gross octave, 3rd density (Yellow), sub-octave level 11
-  gross.D4.L01      — Gross octave, 4th density (Green), sub-octave level 1
-  gross.D7.L19      — Gross octave, 7th density (Violet), sub-octave level 19
+  CO.D1.L01          — Causal octave, 1st density, level 1 (Free Will)
+  LO.D3.L07          — Love octave, 3rd density, level 7 (Logos)
+  LiO.D5.L14         — Light octave, 5th density, level 14 (Light)
+  SO.D4.L11          — Subtle octave, 4th density, level 11 (Dimensions)
+  GO.D3.L11          — Gross octave, 3rd density (Yellow), sub-octave level 11
+  GO.D4.L01          — Gross octave, 4th density (Green), sub-octave level 1
+  GO.D7.L19          — Gross octave, 7th density (Violet), sub-octave level 19
 ```
 
 ---
@@ -336,11 +341,11 @@ IF λ₁ = λ₂ THEN:
 
 | Octave | Status | Scale Class |
 |--------|--------|-------------|
-| Causal | Existing document | Fixed-tetra |
-| Subtle | Existing document | Fixed-tetra |
-| Gross (old) | Existing tetra_axes_levels.yaml | Variable-tetra (needs remapping) |
-| Gross (new) | Documented in 14_Gross_Realm_Octave.md | Variable-tetra with density sub-octaves |
-| Trans-Gross | Not yet derived | Unknown |
+| **CO** (Causal) | Doc 12 — existing | Fixed-tetra |
+| **LO** (Love) | **To be created** (from Doc 01 Logos sections) | Fixed-tetra |
+| **LiO** (Light) | Extracted from old Doc 13 (Subtle Realm) | Fixed-tetra |
+| **SO** (Subtle) | Extracted from old Doc 13 (Subtle Realm) | Fixed-tetra |
+| **GO** (Gross) | Doc 14 — existing | Variable-tetra with density sub-octaves |
 
 ### 7.2 Backward Compatibility
 

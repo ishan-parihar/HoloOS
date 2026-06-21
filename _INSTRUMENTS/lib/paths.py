@@ -14,6 +14,25 @@ def find_repo_root(start: Path = None) -> Path:
 
 # ─── Quadrant names (short AQAL coordinates) ──────────────────
 QUADRANT_NAMES = ["UL", "UR", "LL", "LR"]
+# ─── Octave codes (5-octave _CREATION structure) ──────────────
+OCTAVE_CODES = ["CO", "LO", "LiO", "SO", "GO"]
+
+OCTAVE_NAMES = {
+    "CO":  "Causal Octave",
+    "LO":  "Love Octave",
+    "LiO": "Light Octave",
+    "SO":  "Subtle Octave",
+    "GO":  "Gross Octave",
+}
+
+OCTAVE_DESCRIPTIONS = {
+    "CO":  "Infinity → Free Will",
+    "LO":  "Intelligent Infinity → Logos",
+    "LiO": "Logos → Light",
+    "SO":  "Light → Space/Time",
+    "GO":  "Dimensions → Physical",
+}
+
 
 # ─── Dimension names (v4.0 — Interior/Exterior grouping) ──────
 DIMENSION_NAMES = ["Interior", "Exterior"]

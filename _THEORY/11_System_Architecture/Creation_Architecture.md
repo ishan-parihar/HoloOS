@@ -1,5 +1,5 @@
 ---
-synthesis_status: canonical
+synthesis_status: ai-draft
 generated_by: creation-architecture-design
 generated_at: 2026-06-18
 realm: system_architecture
@@ -11,7 +11,8 @@ status_note: >
   for every holon in _CREATION/. Grounded in the established ontology: Layer 1/2/3 model
   (Reservoirs/Currencies/Drives), symmetrical four-drive boundary regulation, and
   fractal holographic recursion. This is a SYSTEM ARCHITECTURE document — practical
-  and implementable, not theory.
+  and implementable, not theory. Revised 2026-06-21: Octave recursion updated to
+  5-octave structure (CO/LO/LiO/SO/GO). XO eliminated.
 related_documents:
   - _THEORY/02_Ontology/00_Complete_Holonic_Architecture.md
   - _THEORY/02_Ontology/01_Architecture/02_Tetra_Axes_Coordinate_System.md
@@ -894,12 +895,14 @@ This is the mathematical recursion from Doc 08 §7: every archetype has internal
 
 ### 8.3 Octave Recursion
 
-The same template recurs across density octaves (Causal → Subtle → Gross):
+The same template recurs across the five density octaves (Causal → Love → Light → Subtle → Gross):
 
 ```
-D7 (Causal)     →  H.UL-01.UR-01.LL-01.LR-01.logos/      (same template)
-D6 (Subtle)     →  H.UL01.UR01.LL01.LR01.subtle-realm/    (same template)
-D5-D1 (Gross)   →  H.UL07.UR08.LL08.LR07.some-holon/      (same template)
+D9 (Causal)    →  H.UL-01.UR-01.LL-01.LR-01.causal-realm/    (same template)
+D8 (Love)      →  H.UL00.UR00.LL00.LR00.logos/               (same template)
+D7 (Light)     →  H.UL01.UR01.LL01.LR01.light/               (same template)
+D6 (Subtle)    →  H.UL03.UR03.LL03.LR03.subtle-realm/        (same template)
+D5-D1 (Gross)  →  H.UL07.UR08.LL08.LR07.some-holon/          (same template)
 ```
 
 ### 8.4 The Invariant

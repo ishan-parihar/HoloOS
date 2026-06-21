@@ -5,9 +5,13 @@ Builds the full octave directory tree with archetype state files at every
 holon position. Schema version 6.0 with enriched archetype states, quadrant
 files, and structural directories.
 
-Structure:
-  CO/ SO/ GO/  → 7 densities × 7 sub-densities × 4 quadrants = 196 holons each
-  XO/           → structural holons (causal-realm, primary-logos, etc.)
+Structure (5-octave _CREATION):
+  CO/  Causal Octave       → 7 densities × 7 sub-densities × 4 quadrants = 196 holons
+  LO/  Love Octave          → 7 densities × 7 sub-densities × 4 quadrants = 196 holons
+  LiO/ Light Octave         → 7 densities × 7 sub-densities × 4 quadrants = 196 holons
+  SO/  Subtle Octave        → 7 densities × 7 sub-densities × 4 quadrants = 196 holons
+  GO/  Gross Octave         → 7 densities × 7 sub-densities × 4 quadrants = 196 holons
+  Total: 980 holons
 
 Each holon directory gets:
   _meta.yaml, _kb.yaml, 8 archetype state files, quadrants/ (UL/UR/LL/LR.yaml)
@@ -41,16 +45,34 @@ QUADRANT_NAMES = ["UL", "UR", "LL", "LR"]
 # ─── Octave definitions ──────────────────────────────────────────
 OCTAVES = {
     "CO": {
-        "label": "Cosmic Octave",
-        "slug_prefix": "cosmic",
+        "label": "Causal Octave",
+        "slug_prefix": "causal",
+        "description": "Infinity → Free Will",
+        "range": "Holon 1–196",
+    },
+    "LO": {
+        "label": "Love Octave",
+        "slug_prefix": "love",
+        "description": "Intelligent Infinity → Logos",
+        "range": "Holon 197–392",
+    },
+    "LiO": {
+        "label": "Light Octave",
+        "slug_prefix": "light",
+        "description": "Logos → Light",
+        "range": "Holon 393–588",
     },
     "SO": {
         "label": "Subtle Octave",
         "slug_prefix": "subtle",
+        "description": "Light → Space/Time",
+        "range": "Holon 589–784",
     },
     "GO": {
         "label": "Gross Octave",
         "slug_prefix": "gross",
+        "description": "Dimensions → Physical",
+        "range": "Holon 785–980",
     },
 }
 
@@ -292,47 +314,8 @@ CURRENCY_DEFAULTS = {
     },
 }
 
-# XO structural holons
-XO_HOLONS = [
-    {"slug": "causal-realm", "name": "Causal Realm",
-     "description": "First Distinction — the ground of pre-physical ontology.",
-     "octave": "XO", "scale_code": "S01", "type_code": "T00"},
-    {"slug": "primary-logos", "name": "Primary Logos",
-     "description": "Galactic-scale logos; all 22 archetypes fully differentiated.",
-     "octave": "XO", "scale_code": "S02", "type_code": "T00"},
-    {"slug": "sub-logos", "name": "Sub-Logos",
-     "description": "Solar-system-scale logos; archetypal domains polarize.",
-     "octave": "XO", "scale_code": "S03", "type_code": "T00"},
-    {"slug": "sub-sub-logos", "name": "Sub-Sub-Logos",
-     "description": "Individual entity holographic blueprints imprinted.",
-     "octave": "XO", "scale_code": "S04", "type_code": "T00"},
-    {"slug": "dimensional-emergence", "name": "Dimensional Emergence",
-     "description": "Transition from formless causal to structured dimensional expression.",
-     "octave": "XO", "scale_code": "S05", "type_code": "T00"},
-    {"slug": "logos", "name": "The Logos",
-     "description": "Infinite Intelligence organizing the Creation.",
-     "octave": "XO", "scale_code": "S00", "type_code": "T00"},
-    {"slug": "subtle-realm", "name": "Subtle Realm",
-     "description": "Archetypal, imaginal, energetic — bridge between causal and gross.",
-     "octave": "XO", "scale_code": "S03", "type_code": "T01"},
-    {"slug": "gross-realm", "name": "Gross Realm",
-     "description": "Physical, material, manifest — the veil of forgetfulness.",
-     "octave": "XO", "scale_code": "S19", "type_code": "T01"},
-]
-
-XO_MOTIFS = [
-    "attractor-basin",
-    "autocatalytic-loop",
-    "complementarity-pair",
-    "dialectical-synthesis",
-    "edge-of-chaos-emergence",
-    "emptiness-as-generative-ground",
-    "figure-ground-dynamics",
-    "fractal-recursion",
-    "heros-journey",
-    "transcend-and-include",
-    "veil-and-revelation",
-]
+# XO structural holons and motifs removed — XO octave replaced by the
+# 5-octave structure: CO, LO, LiO, SO, GO.
 
 
 # ═══════════════════════════════════════════════════════════════════
@@ -1012,251 +995,13 @@ def build_octave_meta(octave: str, density_num: int, sub_density_num: int,
     }
 
 
-def build_xo_meta(holon_info: dict) -> dict:
-    """Build _meta.yaml for an XO structural holon."""
-    return {
-        "holon_id": f"H.{holon_info['scale_code']}.{holon_info['type_code']}.{holon_info['slug']}",
-        "slug": holon_info["slug"],
-        "name": holon_info["name"],
-        "holon_type": "concept",
-        "type_code": holon_info["type_code"],
-        "holon_class": "specific",
-        "stage_of_complexity": holon_info["scale_code"],
-        "framework_plugins": ["integral", "primordial"],
-        "octave": "XO",
-        "ontological_role": "structural",
-        "ontological_description": holon_info.get("description", ""),
-        "tetra_coordinates": {"UL": "-01", "UR": "-01", "LL": "-01", "LR": "-01"},
-        "cumulative_consciousness_index": 0.5,
-        "holonic_integrity": 0.5,
-        "balance_multiplier": 0.5,
-        "aliases": [],
-        "canonical_path": f"_CREATION/XO/{holon_info['slug']}",
-        "edges": {
-            "parent": None,
-            "children": {
-                "interior": [],
-                "exterior": [],
-            },
-        },
-        "provenance_events": [{
-            "timestamp": _ts(),
-            "action": "created",
-            "agent": "ai-synthesis",
-            "description": "XO structural holon scaffolded",
-        }],
-        "evidence_coverage": {
-            "primary": 0,
-            "secondary": 0,
-            "datasets": 0,
-        },
-        "metabolic_dynamics": {
-            "conscious_will_matrix": "undetermined",
-            "latent_emergent_potential": "undetermined",
-            "environmental_inputs": {
-                "catalyst_ingestion_rate": "undetermined",
-                "processing_quality": "undetermined",
-                "integration_trajectory": "undetermined",
-            },
-            "contact_boundary": {
-                "permeability_state": "undetermined",
-                "distortion_mode": "undetermined",
-                "dominant_unfinished_business": "undetermined",
-            },
-        },
-        "evolutionary_dynamics": {
-            "persistent_self_pattern": {
-                "description": "undetermined",
-                "crystallization_degree": "undetermined",
-            },
-            "structural_frame_change_status": {
-                "transition_state": "undetermined",
-                "crucible_intensity": "undetermined",
-            },
-            "macro_environmental_container": {
-                "parent_holon_id": None,
-                "pestle_alignment": {
-                    "political": "undetermined", "economic": "undetermined",
-                    "social": "undetermined", "technological": "undetermined",
-                    "legal": "undetermined", "environmental": "undetermined",
-                },
-            },
-            "teleological_polarity": {
-                "dominant_orientation": "undetermined",
-                "crystallization_ratio": 0.0,
-            },
-            "epistemological_veil_status": "heavy",
-        },
-        "drives_and_shadows": {
-            "drives": {
-                "primary_vector": "undetermined",
-                "momentum": "undetermined",
-                "inertia": "undetermined",
-                "eros_agape_balance": "undetermined",
-                "agency_communion_balance": "undetermined",
-                "distortion_factors": [],
-            },
-            "shadows": {
-                "submergent_structural_fractures": [],
-                "emergent_potential_horizon": [],
-                "substitute_transcendence_mechanisms": [],
-                "actualization_resistance": [],
-                "projection_ecology": {
-                    "dark_targets": [], "golden_targets": [],
-                },
-                "quadrant_expressions": {
-                    "UL": "undetermined", "UR": "undetermined",
-                    "LL": "undetermined", "LR": "undetermined",
-                },
-            },
-        },
-        "quantum_isomorphism": {
-            "boundary_depth_n": 1,
-            "symmetry_geometry_l": "s",
-            "relational_alignment_ml": 0,
-            "polarity_ms": "undetermined",
-            "holonic_charge_z": 0,
-            "valence": 2,
-            "bonding_type": "undetermined",
-            "active_bonds": [],
-        },
-        "goldilocks_zone": {
-            "contact_boundary_coupling_cc": 0.5,
-            "environmental_catalyst_delta_phi": 0.5,
-            "resonance_intensity_i_res": 0.5,
-            "gamma_scaling_constant": 1.0,
-            "coupling_threshold_min": 0.2,
-            "coupling_threshold_max": 0.8,
-            "pathology_state": "undetermined",
-            "scale_transition_status": "stable",
-        },
-        "kb": {
-            "schema_version": "6.0",
-            "created": _ts(),
-            "last_modified": _ts(),
-            "language": "en",
-            "sensitivity": "public",
-            "verification_status": "ai-synthesized",
-            "trajectory_vector": "undetermined",
-        },
-    }
 
 
-def build_xo_archetype_states() -> dict:
-    """Enriched archetype states for XO holons (neutral / structural, schema 6.0)."""
-    def _drives(arch_name: str) -> dict:
-        role_label = ARCHETYPE_ROLE_LABELS[arch_name]
-        offsets = {
-            "matrix":       {"agency": -0.05, "communion":  0.03, "eros":  0.02, "agape": -0.01},
-            "potentiator":  {"agency": -0.02, "communion":  0.05, "eros":  0.04, "agape": -0.03},
-            "catalyst":     {"agency":  0.03, "communion": -0.04, "eros":  0.01, "agape": -0.05},
-            "experience":   {"agency": -0.03, "communion":  0.02, "eros": -0.02, "agape":  0.04},
-            "significator": {"agency":  0.04, "communion": -0.02, "eros": -0.01, "agape":  0.03},
-            "transformation": {"agency": 0.01, "communion": -0.05, "eros": 0.05, "agape": -0.02},
-            "great_way":    {"agency": -0.02, "communion":  0.04, "eros": -0.03, "agape":  0.02},
-            "choice":       {"agency":  0.05, "communion": -0.01, "eros": -0.04, "agape":  0.05},
-        }
-        off = offsets.get(arch_name, {"agency": 0, "communion": 0, "eros": 0, "agape": 0})
-        def _clamp(v):
-            return round(max(0.05, min(0.95, 0.5 + v)), 2)
-        return {
-            "agency": _clamp(off["agency"]), "communion": _clamp(off["communion"]),
-            "eros": _clamp(off["eros"]), "agape": _clamp(off["agape"]),
-        }
-
-    def _make(arch_name: str) -> dict:
-        role_label = ARCHETYPE_ROLE_LABELS[arch_name]
-        onto = ARCHETYPE_ONTOLOGY[arch_name]
-        shadows = SHADOW_TEMPLATES[arch_name]
-        currencies = CURRENCY_DEFAULTS[arch_name]
-        boundary_info = BOUNDARY_PAIRS[arch_name]
-        drives = _drives(arch_name)
-        drive_fns = _drive_function(arch_name, role_label)
-
-        return {
-            "role": arch_name,
-            "label": role_label,
-            "polarity": _polarity_for_role(arch_name),
-            "dimension": _dimension_for_role(arch_name),
-            "ontology": {
-                "layer": onto["layer"],
-                **({k: v for k, v in onto.items() if k != "layer"}),
-            },
-            "state": "undetermined",
-            "drives": {
-                drive_name: {
-                    "value": drives[drive_name],
-                    "function": drive_fns[drive_name],
-                    "metric": "derived",
-                }
-                for drive_name in ["agency", "communion", "eros", "agape"]
-            },
-            "shadows": {
-                "dark_addiction": shadows["dark_addiction"],
-                "dark_allergy": shadows["dark_allergy"],
-                "golden_addiction": shadows["golden_addiction"],
-                "golden_allergy": shadows["golden_allergy"],
-                "boundary_distortion": {"mode": "none", "severity": 0.0},
-            },
-            "currencies": {
-                "ingested": currencies["ingested"],
-                "generated": currencies["generated"],
-            },
-            "boundaries": {
-                "permeability": 0.5,
-                "distortion_mode": "none",
-                "contact_boundary_state": "undetermined",
-                "paired_archetype": boundary_info["pair"],
-                "boundary_type": boundary_info["boundary"],
-                "flow_direction": boundary_info["flow"],
-            },
-        }
-
-    return {arch: _make(arch) for arch in ARCHETYPE_ONTOLOGY}
 
 
-def _xo_quadrant_data(holon_name: str) -> dict:
-    """Build enriched quadrant data for XO holons."""
-    result = {}
-    for qn in QUADRANT_NAMES:
-        info = QUADRANT_INFO[qn]
-        result[qn] = {
-            "quadrant": qn,
-            "name": info["label"],
-            "dimension": info["dimension_desc"],
-            "octave": "XO",
-            "holon_name": holon_name,
-            "state": "undetermined",
-            "manifestation": {
-                "description": f"How {holon_name} expresses in {info['label']}",
-                "primary_archetypes": info["primary_archetypes"],
-                "ontological_level": 0,
-                "expression_quality": "undetermined",
-            },
-            "active_states": {
-                arch: {
-                    "state_summary": f"XO structural — {ARCHETYPE_ROLE_LABELS[arch]}",
-                    **({"efficiency": 0.5} if arch == "matrix" else {}),
-                    **({"openness": 0.5} if arch == "potentiator" else {}),
-                    **({"resonance": 0.5} if arch == "significator" else {}),
-                    **({"rate": 0.5} if arch in ("catalyst",) else {}),
-                    **({"container_quality": 0.5} if arch in ("great_way",) else {}),
-                    **({"crucible_intensity": 0.5} if arch in ("transformation",) else {}),
-                    **({"magnitude": 0.5} if arch in ("choice",) else {}),
-                    **({"integration_coherence": 0.5} if arch in ("experience",) else {}),
-                }
-                for arch in info["primary_archetypes"]
-            },
-            "dynamics": _quadrant_dynamics(qn, 0.5, 4),
-            "metrics": _quadrant_metrics(qn, 0.5, 4),
-            "analysis": {
-                "primary_question": f"What does {holon_name} look like from the {info['label']} perspective?",
-                "aspect_inventory": [],
-                "diagnosis": "stub",
-                "synthesis": "stub",
-            },
-        }
-    return result
+
+
+
 
 
 # ═══════════════════════════════════════════════════════════════════
@@ -1264,7 +1009,7 @@ def _xo_quadrant_data(holon_name: str) -> dict:
 # ═══════════════════════════════════════════════════════════════════
 
 def scaffold_octave(octave: str, dry_run: bool = False) -> int:
-    """Scaffold one octave (CO, SO, or GO): 7×7×4 = 196 holons.
+    """Scaffold one octave (CO, LO, LiO, SO, or GO): 7×7×4 = 196 holons.
 
     Returns total files created.
     """
@@ -1307,154 +1052,7 @@ def scaffold_octave(octave: str, dry_run: bool = False) -> int:
     return total_files
 
 
-def scaffold_xo(dry_run: bool = False) -> int:
-    """Scaffold the XO (Causal/Extra-Octave) structural holons.
 
-    Returns total files created.
-    """
-    total_files = 0
-
-    for holon_info in XO_HOLONS:
-        holon_path = _VAULT / "XO" / holon_info["slug"]
-        meta = build_xo_meta(holon_info)
-        archetype_states = build_xo_archetype_states()
-        quadrant_data = _xo_quadrant_data(holon_info["name"])
-
-        count = scaffold_holon(holon_path, meta, archetype_states,
-                               quadrant_data, dry_run=dry_run)
-        total_files += count
-
-    # Motifs directory
-    for motif_slug in XO_MOTIFS:
-        motif_path = _VAULT / "XO" / "motifs" / motif_slug
-        label = motif_slug.replace("-", " ").title()
-        meta = {
-            "holon_id": f"H.S70.T36.{motif_slug}",
-            "slug": motif_slug,
-            "name": label,
-            "holon_type": "cross_domain_pattern",
-            "type_code": "T36",
-            "holon_class": "specific",
-            "stage_of_complexity": "S70",
-            "framework_plugins": ["integral", "primordial"],
-            "octave": "XO",
-            "ontological_role": "motif",
-            "ontological_description": f"Trans-domain archetypal pattern: {label}",
-            "tetra_coordinates": {"UL": "00", "UR": "00", "LL": "00", "LR": "00"},
-            "cumulative_consciousness_index": 0.5,
-            "holonic_integrity": 0.5,
-            "balance_multiplier": 0.5,
-            "aliases": [],
-            "canonical_path": f"_CREATION/XO/motifs/{motif_slug}",
-            "edges": {
-                "parent": "H.S00.T00.logos",
-                "children": {"interior": [], "exterior": []},
-            },
-            "provenance_events": [{
-                "timestamp": _ts(),
-                "action": "created",
-                "agent": "ai-synthesis",
-                "description": "XO motif scaffolded",
-            }],
-            "evidence_coverage": {"primary": 0, "secondary": 0, "datasets": 0},
-            "metabolic_dynamics": {
-                "conscious_will_matrix": "undetermined",
-                "latent_emergent_potential": "undetermined",
-                "environmental_inputs": {
-                    "catalyst_ingestion_rate": "undetermined",
-                    "processing_quality": "undetermined",
-                    "integration_trajectory": "undetermined",
-                },
-                "contact_boundary": {
-                    "permeability_state": "undetermined",
-                    "distortion_mode": "undetermined",
-                    "dominant_unfinished_business": "undetermined",
-                },
-            },
-            "evolutionary_dynamics": {
-                "persistent_self_pattern": {
-                    "description": "undetermined",
-                    "crystallization_degree": "undetermined",
-                },
-                "structural_frame_change_status": {
-                    "transition_state": "undetermined",
-                    "crucible_intensity": "undetermined",
-                },
-                "macro_environmental_container": {
-                    "parent_holon_id": "H.S00.T00.logos",
-                    "pestle_alignment": {
-                        "political": "undetermined", "economic": "undetermined",
-                        "social": "undetermined", "technological": "undetermined",
-                        "legal": "undetermined", "environmental": "undetermined",
-                    },
-                },
-                "teleological_polarity": {
-                    "dominant_orientation": "undetermined",
-                    "crystallization_ratio": 0.0,
-                },
-                "epistemological_veil_status": "heavy",
-            },
-            "drives_and_shadows": {
-                "drives": {
-                    "primary_vector": "undetermined",
-                    "momentum": "undetermined",
-                    "inertia": "undetermined",
-                    "eros_agape_balance": "undetermined",
-                    "agency_communion_balance": "undetermined",
-                    "distortion_factors": [],
-                },
-                "shadows": {
-                    "submergent_structural_fractures": [],
-                    "emergent_potential_horizon": [],
-                    "substitute_transcendence_mechanisms": [],
-                    "actualization_resistance": [],
-                    "projection_ecology": {
-                        "dark_targets": [], "golden_targets": [],
-                    },
-                    "quadrant_expressions": {
-                        "UL": "undetermined", "UR": "undetermined",
-                        "LL": "undetermined", "LR": "undetermined",
-                    },
-                },
-            },
-            "quantum_isomorphism": {
-                "boundary_depth_n": 1,
-                "symmetry_geometry_l": "s",
-                "relational_alignment_ml": 0,
-                "polarity_ms": "undetermined",
-                "holonic_charge_z": 0,
-                "valence": 2,
-                "bonding_type": "undetermined",
-                "active_bonds": [],
-            },
-            "goldilocks_zone": {
-                "contact_boundary_coupling_cc": 0.5,
-                "environmental_catalyst_delta_phi": 0.5,
-                "resonance_intensity_i_res": 0.5,
-                "gamma_scaling_constant": 1.0,
-                "coupling_threshold_min": 0.2,
-                "coupling_threshold_max": 0.8,
-                "pathology_state": "undetermined",
-                "scale_transition_status": "stable",
-            },
-            "kb": {
-                "schema_version": "6.0",
-                "created": _ts(),
-                "last_modified": _ts(),
-                "language": "en",
-                "sensitivity": "public",
-                "verification_status": "ai-synthesized",
-                "trajectory_vector": "undetermined",
-            },
-        }
-        archetype_states = build_xo_archetype_states()
-        quadrant_data = _xo_quadrant_data(label)
-
-        count = scaffold_holon(motif_path, meta, archetype_states,
-                               quadrant_data, dry_run=dry_run)
-        total_files += count
-
-    return total_files
 
 
 # ═══════════════════════════════════════════════════════════════════
@@ -1481,31 +1079,25 @@ def main():
 
     grand_total = 0
 
-    # ── CO, SO, GO: 7×7×4 = 196 holons each ────────────────────
-    for octave in ["CO", "SO", "GO"]:
-        print(f"--- {octave} ({OCTAVES[octave]['label']}) ---")
+    # ── CO, LO, LiO, SO, GO: 7×7×4 = 196 holons each ──────────
+    octave_order = ["CO", "LO", "LiO", "SO", "GO"]
+    for octave in octave_order:
+        info = OCTAVES[octave]
+        print(f"--- {octave} ({info['label']}) — {info['description']} ---")
         _dir(_VAULT / octave)
         files = scaffold_octave(octave, dry_run=dry_run)
         holons = 7 * 7 * 4
         print(f"  {holons} holons × ~15 files = {files} files created")
         grand_total += files
         print()
-
-    # ── XO: structural holons + motifs ───────────────────────────
-    print(f"--- XO (Causal/Extra-Octave) ---")
-    _dir(_VAULT / "XO")
-    files = scaffold_xo(dry_run=dry_run)
-    xo_holons = len(XO_HOLONS) + len(XO_MOTIFS)
-    print(f"  {xo_holons} structural holons × ~15 files = {files} files created")
-    grand_total += files
     print()
 
     # ── Summary ──────────────────────────────────────────────────
-    total_holons = 7 * 7 * 4 * 3 + len(XO_HOLONS) + len(XO_MOTIFS)
+    total_holons = 7 * 7 * 4 * 5  # 5 octaves × 196 holons
     print("=" * 60)
     print(f"DONE. Total holons: {total_holons}")
-    print(f"  CO/SO/GO: {7*7*4*3} holons (7 densities × 7 sub-densities × 4 quadrants × 3 octaves)")
-    print(f"  XO: {len(XO_HOLONS)} structural + {len(XO_MOTIFS)} motifs = {xo_holons} holons")
+    print(f"  CO/LO/LiO/SO/GO: {total_holons} holons (7 densities × 7 sub-densities × 4 quadrants × 5 octaves)")
+    print(f"  XO: REMOVED (replaced by LO and LiO)")
     print(f"  Total files: {grand_total}")
     print(f"  Schema version: 6.0")
     print("=" * 60)

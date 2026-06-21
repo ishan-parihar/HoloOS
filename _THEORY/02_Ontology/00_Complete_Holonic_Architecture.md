@@ -7,7 +7,8 @@ holon_id: meta-theory-core
 read_order: 0
 related_documents:
   - _THEORY/01_Epistemology/0_Method_of_Holonic_Inquiry.md
-  - _THEORY/02_Ontology/01_Primordial_Architecture.md
+  - _THEORY/02_Ontology/01_Architecture/01_Primordial_Architecture.md
+  - _THEORY/02_Ontology/01_Architecture/04a_Cosmological_Octave_Structure.md
   - _THEORY/02_Ontology/06_Microcosmic_Metabolic_Architecture.md
   - _THEORY/02_Ontology/07_Macrocosmic_Metabolic_Architecture.md
   - _THEORY/02_Ontology/08_Universal_Archetype_Anatomy.md
@@ -26,15 +27,16 @@ subtitle: "The Master Map — Every Component of the Ontological Holonic Archite
 
 | Phase | Docs | What they establish |
 |---|---|---|
-| Origin | 01 | Three primal distortions, involution, dual-octave framework |
-| Coordinate System | 02–05 | 4 axes × 19 levels, scalar metric, infinity distribution |
+| Origin | 01 | Three primal distortions, involution, co-present dimensions |
+| Octave Architecture | 04a | 5 cosmological octaves (CO/LO/LiO/SO/GO) with holonic overlap |
+| Coordinate System | 02–05 | 4 axes × 7^n × 4 invariant, scalar metric, infinity distribution |
 | Dual Metabolism | 06, 07 | Lesser cycle (engine), greater cycle (ascent) — the trusted anchor |
 | Archetype Anatomy | 08, 08b | Universal structure, 22 named archetypes |
 | Component Differentiation | 09d → 09a, 09b, 09c | Why mind/body/spirit emerge, each complex's architecture |
 | Specialization Mechanism | 09e, 09f, 09g | HOW sub-holonic compartments emerge (catalytic interference → membrane → sub-holon); fractal nesting across all scales; D3→D7 density evolution (green-ray membrane, SMC, inner planes, incarnation cycle) |
 | Typology | 10, 11 | Periodic table of holons, valence → type derivation |
-| Octave Realizations | 12–14 | Causal, Subtle, Gross octaves |
-| Bridges | 15–17 | Inter-octave handoffs, cross-octave invariant |
+| Octave Realizations | 12–14, 04a | Causal, Love, Light, Subtle, Gross octaves (5-octave model) |
+| Bridges | 15–17 | Inter-octave handoffs (CO→LO→LiO→SO→GO), cross-octave invariant |
 | Dynamics | 18, 19 | Involution (descent), evolutionary protocol (ascent) |
 
 ---
@@ -130,6 +132,7 @@ The `02_Ontology/` documents are numbered in dependency/study order:
 |---|----------|-------------------|
 | 00 | **this document** | the master map + $G_z$/$P_z$ |
 | 01 | [`01_Primordial_Architecture`](./01_Architecture/01_Primordial_Architecture.md) | the Absolute → Logos → Three Distortions → involution; the modelable boundary |
+| 04a | [`04a_Cosmological_Octave_Structure`](./01_Architecture/04a_Cosmological_Octave_Structure.md) | **ai-draft** | 5 cosmological octaves (CO/LO/LiO/SO/GO) with holonic overlap |
 | 02 | [`02_Tetra_Axes_Coordinate_System`](./01_Architecture/02_Tetra_Axes_Coordinate_System.md) | the 4-quadrant × level coordinate-system principle |
 | 03 | [`03_Tetra_Axes_Hierarchy`](./01_Architecture/03_Tetra_Axes_Hierarchy.md) | the full 19-level × 4-axis reference table |
 | 04 | [`04_Scalar_Metric`](./01_Architecture/04_Scalar_Metric.md) | the coordinate function S(Ω,δ,λ) |
@@ -204,7 +207,8 @@ Every component of the architecture, and where it is specified or currently draf
 | **Contact boundaries** | M⇄P (lesser) and S⇄G (greater) — where drives operate | 06, 07 |
 | **Valence / Type** | the identity-pattern's bonding-disposition toward its operating environment | 10, 11 |
 | **$G_z$ / $P_z$** | Agape (integrative coherence) / Eros (transcendental tension) | §6 below; 06, 07, 08 |
-| **Octaves & bridges** | Causal/Subtle/Gross + inter-octave seams | 12–17 |
+| **5 Cosmological Octaves** | CO/LO/LiO/SO/GO, each CONTAINING all previous (holonic overlap) | 04a |
+| **Octaves & bridges** | CO→LO→LiO→SO→GO + inter-octave seams | 12–17, 04a |
 | **[Tetra-axes](./01_Architecture/02_Tetra_Axes_Coordinate_System.md) / scalar** | the [coordinate system](./01_Architecture/02_Tetra_Axes_Coordinate_System.md) locating any holon | 02–05 |
 | **Drives/Stages/Lines** | *derived dynamics* of the core cycles | 01, 19 |
 
@@ -385,7 +389,8 @@ derives $G_z$ and $P_z$.
 ## 7. Typology, Octaves, and the Fractal/Modelable Frame
 
 - **Typology (docs 10–11):** Type = the invariant **valence** the Significator presents to the Great Way — donor / acceptor / sharer / multivalent / noble. Valence = lesser-cycle deficits projected onto the identity-pattern ⇄ operating-environment boundary. The derivator emits a periodic-table-of-holons per scale; type-space is **bounded by (octave-depth, active-complexes)**, so it does not break at complex scales. Validation of a type assignment: [`../01_Epistemology/4_Type_Validation_Protocol.md`](../01_Epistemology/4_Type_Validation_Protocol.md).
-- **Octaves & bridges (docs 12–18):** the architecture recurs at Causal (formless qualities), Subtle (archetypal forms), and Gross (physical) depths, joined by Logos-mediated and direct inter-octave bridges; involution is the descent, evolution the ascent.
+- **5 Cosmological Octaves (doc 04a):** CO (Causal/Free Will) → LO (Love/Logos) → LiO (Light) → SO (Subtle/Dimensions) → GO (Gross/Matter). Each octave CONTAINS all previous octaves (holonic overlap). Each octave has 7^n × 4 structure (196 level-positions at depth 2). See [`04a_Cosmological_Octave_Structure.md`](./01_Architecture/04a_Cosmological_Octave_Structure.md).
+- **Octaves & bridges (docs 12–18):** the architecture recurs across all 5 octaves, joined by inter-octave bridges at each distortion transition; involution is the descent, evolution the ascent.
 - **Fractal (docs 06–07):** every archetype is itself a holon containing a full lesser cycle; the architecture is scale-free and depth-free.
 - **Modelable boundary (doc 01):** the Absolute is not modeled; the Logos is the first modelable entity; every finding is provisional (the epistemology's permanent-incompleteness principle).
 
@@ -397,8 +402,11 @@ derives $G_z$ and $P_z$.
                          THE ABSOLUTE (unmodelable)
                                  │  Three Distortions (doc 01)
                                  ▼
-        CAUSAL ──15──▶ SUBTLE ──16──▶ GROSS        (octaves 12–14, bridges 15–16, invariant 17)
-                                 │
+        CO ──bridge──▶ LO ──bridge──▶ LiO ──bridge──▶ SO ──bridge──▶ GO
+        (Free Will)    (Love)         (Light)          (Dimensions)   (Matter)
+        (doc 12)       (new)          (from doc 13)    (from doc 13)  (doc 14)
+        Each octave CONTAINS all previous octaves (holonic overlap, doc 04a)
+```
                                  ▼  every holon, every octave, runs:
    ┌─────────────────────────── ONE HOLON ───────────────────────────┐
    │                                                                  │

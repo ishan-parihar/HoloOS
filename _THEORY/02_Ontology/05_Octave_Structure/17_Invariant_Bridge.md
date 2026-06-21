@@ -7,6 +7,7 @@ ontology_levels: [causal_octave, subtle_octave, gross_octave]
 related_documents:
   - _THEORY/02_Ontology/02_Tetra_Axes_Coordinate_System.md
   - _THEORY/02_Ontology/01_Primordial_Architecture.md
+  - _THEORY/02_Ontology/01_Architecture/04a_Cosmological_Octave_Structure.md
   - _THEORY/02_Ontology/12_Causal_Realm_Octave.md
   - _THEORY/02_Ontology/13_Subtle_Realm_Octave.md
   - _THEORY/02_Ontology/18_Involution_Sequence.md
@@ -44,6 +45,13 @@ is NOT a set of concepts invented to describe human development. It is an **inva
 structural grammar** that operates at EVERY ontological depth. Each dimension (Causal, Subtle,
 Gross) is a complete instantiation of this grammar at its respective depth.
 Every holon contains all three dimensions simultaneously.
+
+**UPDATE (Doc 04a):** The architecture now operates across **FIVE cosmological octaves**
+(CO → LO → LiO → SO → GO), not three. The holonic overlap principle means each octave
+CONTAINS all previous octaves within it. The invariant grammar recurs at every octave
+depth, with different quadrant expressions per octave. See
+[`04a_Cosmological_Octave_Structure.md`](../01_Architecture/04a_Cosmological_Octave_Structure.md)
+for the complete 5-octave framework.
 
 The Subtle Realm Octave is the "big mystery" because it is the **bridge domain** — it is
 where the formless potentials of the [Causal Realm](./12_Causal_Realm_Octave.md) first crystallize into identifiable
@@ -645,25 +653,81 @@ dimensional depth coordinates.
 
 ### 4.2 Open Questions
 
-1. If the holonic architecture is invariant across octaves, does it continue infinitely in both directions? Above the Causal Octave (toward Logos) and below the Gross Octave (toward... what?)?
+1. **RESOLVED (Doc 04a):** The architecture operates across 5 cosmological octaves (CO→LO→LiO→SO→GO), derived from the Law of One creation sequence. The Absolute remains unmodelable; GO is the terminal octave.
 
-2. What is the exact TRANSITION MECHANISM between octaves? The Involution document posits a 5-stage sequence (Logos→Causal→Subtle→Etheric/Quantum→Gross), but the precise dynamics of the etheric-to-quantum transition remain speculative.
+2. What is the exact TRANSITION MECHANISM between each pair of adjacent octaves? Four bridges exist (CO→LO, LO→LiO, LiO→SO, SO→GO). The SO→GO bridge (the Veil at v=1) is the best understood. The other three bridges need formal specification.
 
-3. How does the 19-level Gross Octave scalar (scale_codes.yaml) relate to the 8-density octave? We have proposed a compression mapping (2+3+5+3+3+2+1 = 19), but this needs empirical validation against the existing tetra_axes_levels.yaml data.
+3. How does the 7^n × 4 invariant (196 level-positions per octave) map onto the 19-level VIBGYOR decoration within the Gross Octave? The "dimensional projection" function from decoration space to invariant space remains [OPEN].
 
 ### 4.3 Next Steps for HoloOS
 
-1. **Populate the Subtle Realm holon sub-levels** with proper edges.children, intra-octave relations, and synthesis content from the 13_Subtle_Realm_Octave.md document.
+1. **Populate all 5 octave holon sub-levels** (CO, LO, LiO, SO, GO) with proper edges.children, intra-octave relations, and synthesis content.
 
-2. **Formalize the 19-level ↔ 8-density mapping** as a schema or YAML file with explicit correspondences for each density's 19-level sub-structure.
+2. **Create the LO (Love Octave) document** — extract from Doc 01's Logos sections and formalize with 7×7×4 structure.
 
-3. **Create a dedicated_plugin synthesis layer** for the primordial framework that generates octave-bridge analyses.
+3. **Split the old Doc 13 (Subtle Realm)** into LiO (Light Octave) and SO (Subtle Octave) components.
 
-4. **Extend the comparison engine** to support cross-octave comparison (Causal→Subtle→Gross) using the invariant template.
+4. **Extend the comparison engine** to support cross-octave comparison (CO→LO→LiO→SO→GO) using the invariant template.
+
+5. **Formalize the 4 inter-octave bridges** (CO→LO, LO→LiO, LiO→SO, SO→GO) with explicit transition mechanics.
 
 ---
 
-## Appendix: Mapping the Holonic Architecture to the Subatomic Realm
+## 5. The Invariant Across Five Cosmological Octaves (Doc 04a Update)
+
+The invariant holonic architecture — M·P·C·E (lesser cycle), S·T·G·Ch (greater cycle), 4 Drives, 4 Shadows, 8 Functional Roles — recurs across ALL FIVE cosmological octaves, not just three. Each octave instantiates the same grammar with different quadrant expressions.
+
+### 5.1 The Five-Octave Invariant Table
+
+| Holonic Element | CO (Causal) | LO (Love) | LiO (Light) | SO (Subtle) | GO (Gross) |
+|----------------|-------------|-----------|-------------|-------------|------------|
+| **Matrix** | Undifferentiated awareness-field | Logos as conscious will (M) | Archetypal Ground | Dimensional ground field | Quantum field / Unified Field |
+| **Potentiator** | Tendency-to-differentiate | Logos as infinite potential (P) | Archetypal activation trigger | Dimensional activation | Vacuum fluctuation / ZPE |
+| **Catalyst** | Imperative-to-differentiate | Creative impulse pressure | Inter-archetypal tension | Dimensional perturbation | Particle interaction / scattering |
+| **Experience** | Direct quality-apprehension | Creative intention realized | Archetypal insight | Dimensional integration | Momentum/energy exchange |
+| **Significator** | Pure Witness (Sakshi) | Logos identity (I AM) | Archetypal Self | Dimensional self-reference | Observer / measurement context |
+| **Choice** | Primordial "this/not-that" | Logos polarity commitment | Archetypal selection | Dimensional orientation | Wave function collapse |
+| **Transformation** | Guna-transition | Creative metamorphosis | Archetypal metamorphosis | Dimensional phase shift | Phase transition / symmetry breaking |
+| **Great Way** | Causal 7-density arc | Love 7-density arc | Light 7-density arc | Subtle 7-density arc | Gross 8-density arc |
+| **4 Drives** | Quality-positing/integrating | Love-focusing/integrating | Pattern-forming/integrating | Dimension-forming/integrating | Force-balancing (4 fundamental forces) |
+| **4 Shadows** | Unmanifest latency | Blocked creative flow | Suppressed archetypes | Dimensional rigidity | Decohered information |
+| **Gz** | Guna balance | Creative coherence | Archetypal coherence | Dimensional stability | Fine-tuned physical constants |
+| **Pz** | Quality-gradient tension | Creative polarization | Archetypal polarization | Dimensional tension | Evolutionary potential gradient |
+
+### 5.2 Holonic Overlap and the Invariant
+
+The holonic overlap principle (Doc 04a §3) means the invariant operates with NESTED CONTAINMENT:
+
+```
+CO: [M·P·C·E, S·T·G·Ch] — pure, undifferentiated
+LO: [CO ⊂ LO] — Free Will is PRESENT within Love; choice grounds love
+LiO: [CO ⊂ LO ⊂ LiO] — Free Will + Love are PRESENT within Light; light carries love's choice
+SO: [CO ⊂ LO ⊂ LiO ⊂ SO] — All three are PRESENT within dimensions
+GO: [CO ⊂ LO ⊂ LiO ⊂ SO ⊂ GO] — ALL are PRESENT within physical matter
+```
+
+**Each octave's invariant architecture CONTAINS the invariant architectures of all previous octaves.** This means:
+- A holon in GO has the Gross-level M·P·C·E loop, BUT this loop is the terminal expression of the same loop that operates at CO, LO, LiO, and SO depths within it
+- The 4 Drives in GO (manifesting as the 4 fundamental forces) are the densest expression of the same Drives that operate at CO (quality-positing), LO (love-focusing), LiO (pattern-forming), and SO (dimension-forming) depths
+- Gz in GO (fine-tuned physical constants) is the most material expression of the same balance principle that operates at every octave depth
+
+### 5.3 Mathematical Structure Per Octave
+
+Each of the 5 octaves independently has:
+```
+7 densities × 7 sub-densities × 4 quadrants = 196 level-positions
+```
+
+Total structural holons: 5 × 196 = **980** + bridge holons at each inter-octave seam.
+
+The 7^n × 4 invariant (Doc 22 §1.3) applies uniformly. The VIBGYOR decoration (2+3+5+3+3+2+1) applies only within the Gross Octave as scale-local decoration.
+
+---
+
+## Appendix: Mapping the Holonic Architecture to the Subatomic Realm (Gross Octave)
+
+> **Note:** This appendix maps the invariant to the Gross Octave specifically.
+> For the full 5-octave mapping, see §5 above.
 
 | Holonic Element | Causal Octave | Subtle Octave | Gross Octave (Subatomic) |
 |----------------|---------------|---------------|-------------------------|

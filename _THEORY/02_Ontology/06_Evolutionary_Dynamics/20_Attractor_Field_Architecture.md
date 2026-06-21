@@ -1,11 +1,11 @@
 ---
-synthesis_status: canonical-hypothesis
+synthesis_status: ai-draft
 generated_by: attractor-field-architecture
 generated_at: 2026-06-17
 realm: ontological_architecture
 holon_id: meta-theory-core
 read_order: 20
-status_note: "Canonical-hypothesis unifying 7 fragmented attractor references into a single coherent attractor-field model. Fills the gap in 09e (zero attractor mentions). Connects the metabolic architecture to the topographic positioning of holons across the attractor landscape. Revised 2026-06-18: §5.3 Agape definition realigned with Doc 06 (Agape measures loop efficiency η_M·η_P, not coupling dampening). §3.4 drive operations table revised to reflect the symmetrical model — all four drives operate at all boundaries, regulating currency flow."
+status_note: "Canonical-hypothesis unifying 7 fragmented attractor references into a single coherent attractor-field model. Fills the gap in 09e (zero attractor mentions). Connects the metabolic architecture to the topographic positioning of holons across the attractor landscape. Revised 2026-06-18: §5.3 Agape definition realigned with Doc 06 (Agape measures loop efficiency η_M·η_P, not coupling dampening). §3.4 drive operations table revised to reflect the symmetrical model — all four drives operate at all boundaries, regulating currency flow. Revised 2026-06-21: Refactored to 5-octave structure (CO/LO/LiO/SO/GO). XO eliminated. All dimensional coordinates updated from 3-axis to 5-axis formalism."
 related_documents:
   - _THEORY/02_Ontology/02_Engine/06_Microcosmic_Metabolic_Architecture.md
   - _THEORY/02_Ontology/02_Engine/07_Macrocosmic_Metabolic_Architecture.md
@@ -137,13 +137,21 @@ $\mathcal{A}_G$ dominates at long timescales (evolutionary destiny).
 
 ### 1.4 Attractor Fields Are Not Octaves
 
-Clarification: the attractor field at each scale is NOT an octave. The octaves
-(Causal/Subtle/Gross) are the dimensional substrates within which attractor fields
-operate. Every holon contains all three dimensions simultaneously, and each dimension
-has its own attractor-field architecture layered over the others. The dimensional
-position is captured by $\Phi(holon) = \langle \theta_c, \theta_s, \theta_g \rangle$
+Clarification: the attractor field at each scale is NOT an octave. The five octaves
+(CO = Causal, LO = Love, LiO = Light, SO = Subtle, GO = Gross) are the dimensional
+substrates within which attractor fields operate. Every holon contains all five
+dimensions simultaneously, and each dimension has its own attractor-field architecture
+layered over the others. The dimensional
+position is captured by $\Phi(holon) = \langle \theta_{co}, \theta_{lo}, \theta_{lio}, \theta_s, \theta_g \rangle$
 (see Part II, from [`17_Invariant_Bridge.md`](../05_Octave_Structure/17_Invariant_Bridge.md)),
 and the attractor field at that position is $\mathcal{A}(\Phi)$.
+
+> **Octave structure (5-octave model):**
+> - **CO** (Causal Octave): Infinity → Intelligent Infinity → Free Will — formless-quality resolution
+> - **LO** (Love Octave): Intelligent Infinity → Logos/Love — cross-dimensional organizing intelligence
+> - **LiO** (Light Octave): Logos → Light — structured informational medium, radiation of the Logos
+> - **SO** (Subtle Octave): Light → Space/Time/Dimensions — archetypal-pattern resolution
+> - **GO** (Gross Octave): Dimensions → Physical Matter — physical-manifest expression
 
 ---
 
@@ -152,18 +160,20 @@ and the attractor field at that position is $\mathcal{A}(\Phi)$.
 ### 2.1 The Dimensional Coordinate
 
 Every holon sits at a specific topographic position defined by its depth in each of the
-three co-present dimensions. From Doc 17, the dimensional position is:
+five co-present dimensions. From Doc 17, the dimensional position is:
 
-$$\Phi(H) = \langle \theta_c, \theta_s, \theta_g \rangle$$
+$$\Phi(H) = \langle \theta_{co}, \theta_{lo}, \theta_{lio}, \theta_s, \theta_g \rangle$$
 
 Where:
-* $\theta_c \in [01..19]$ = depth within the Causal dimension (formless-quality resolution)
-* $\theta_s \in [01..19]$ = depth within the Subtle dimension (archetypal-pattern resolution)
-* $\theta_g \in [01..19]$ = depth within the Gross dimension (manifest-expression resolution)
+* $\theta_{co} \in [01..19]$ = depth within the Causal Octave (formless-quality resolution)
+* $\theta_{lo} \in [01..19]$ = depth within the Love Octave (Logos/cross-dimensional intelligence)
+* $\theta_{lio} \in [01..19]$ = depth within the Light Octave (structured informational medium)
+* $\theta_s \in [01..19]$ = depth within the Subtle Octave (archetypal-pattern resolution)
+* $\theta_g \in [01..19]$ = depth within the Gross Octave (physical-manifest expression)
 
-The holon's identity point (Logos) is at $\theta=00$, from which all three dimensions
+The holon's identity point (Logos) is at $\theta=00$, from which all five dimensions
 extend. The attractor field at any $\Phi$ is shaped by the intelligent infinity
-distribution across these three dimensions (from
+distribution across these five dimensions (from
 [`05_Intelligent_Infinity_Distribution.md`](../01_Architecture/05_Intelligent_Infinity_Distribution.md)).
 
 ### 2.2 The Tetra-Axes Position Within Each Dimension
@@ -317,11 +327,13 @@ it measures whether the drives are deforming the landscape in a coordinated way.
 
 ### 3.5 Cross-Octave Encompassment and Potentiation
 
-Every holon at any octave and any density exists simultaneously across all three dimensional octaves (Causal, Subtle, Gross). However, the actualization and potentiation status of these octaves follows a strict nested hierarchical progression:
+Every holon at any octave and any density exists simultaneously across all five dimensional octaves (Causal, Love, Light, Subtle, Gross). However, the actualization and potentiation status of these octaves follows a strict nested hierarchical progression:
 
-1. **Causal Octave ($CO$)**: The first octave, representing formless-quality resolution. When a holon operates at the Causal level, the Causal octave is active (being actualized), while the Subtle and Gross octaves remain in a state of pure potentiation (latent possibility).
-2. **Subtle Octave ($SO$)**: The second octave, representing archetypal-pattern resolution. When a holon ascends to or operates at the Subtle level, it **transcends and includes** the Causal octave. The Causal octave is now **fully actualized** and integrated as the formless substrate of its archetypal structure, the Subtle octave is the active domain of development, and the Gross octave remains in potentiation.
-3. **Gross Octave ($GO$)**: The third octave, representing physical-manifest expression. When a holon operates at the Gross level, **both the Causal and Subtle octaves are fully actualized** and integrated within its manifest structure (e.g., physical matter and biological organisms carry formless qualities and archetypal blueprints as fully integrated realities). The Gross octave is the active domain of manifest development.
+1. **Causal Octave ($CO$)**: The first octave — formless-quality resolution (Infinity → Intelligent Infinity → Free Will). When a holon operates at the Causal level, the Causal octave is active (being actualized), while all higher octaves remain in pure potentiation.
+2. **Love Octave ($LO$)**: The second octave — Logos/cross-dimensional intelligence (Intelligent Infinity → Logos/Love). When a holon ascends to the Love level, it **transcends and includes** the Causal octave (now fully actualized as formless substrate), the Love octave is the active domain, and Light, Subtle, and Gross octaves remain in potentiation.
+3. **Light Octave ($LiO$)**: The third octave — structured informational medium (Logos → Light). When a holon operates at the Light level, both CO and LO are fully actualized and integrated. LiO is the active domain of radiation and expression. SO and GO remain in potentiation.
+4. **Subtle Octave ($SO$)**: The fourth octave — archetypal-pattern resolution (Light → Space/Time/Dimensions). When a holon operates at the Subtle level, it **transcends and includes** the Causal, Love, and Light octaves as fully actualized substrates. The Subtle octave is the active domain of archetypal development, and GO remains in potentiation.
+5. **Gross Octave ($GO$)**: The fifth octave — physical-manifest expression (Dimensions → Physical Matter). When a holon operates at the Gross level, **all four preceding octaves are fully actualized** and integrated within its manifest structure. The Gross octave is the active domain of physical manifestation.
 
 Thus, any holon at a given octave-level **encompasses all its previous holons and octaves**. The lower dimensional coordinates are fully actualized/integrated, whereas the higher coordinates are held in potentiation. This preserves the holographic principle (where every portion contains the whole) while maintaining a clear evolutionary trajectory of progressive actualization.
 
@@ -625,7 +637,7 @@ second-order tensor. Not attempted. **Open.**
 
 ## Document Status
 
-This document is a `canonical-hypothesis`. It unifies 7 fragmented attractor
+This document is an `ai-draft` (refactored 2026-06-21 to 5-octave structure). It unifies 7 fragmented attractor
 references into a single coherent model and fills the gap in
 [`09e_Intra_Holonic_Specialization_and_Ascension_Mechanism.md`](../04_Specializations/09e_Intra_Holonic_Specialization_and_Ascension_Mechanism.md)
 (zero attractor mentions). The main validation joints are J1-J7 above. The four
@@ -636,6 +648,11 @@ The derivation follows from the metabolic architecture
 [`07_Macrocosmic_Metabolic_Architecture.md`](../02_Engine/07_Macrocosmic_Metabolic_Architecture.md))
 and the dimensional formalism
 ([`17_Invariant_Bridge.md`](../05_Octave_Structure/17_Invariant_Bridge.md)).
+
+> **5-octave refactoring note (2026-06-21):** The dimensional formalism has been updated
+> from the old 3-octave model ($\theta_c, \theta_s, \theta_g$) to the new 5-octave model
+> ($\theta_{co}, \theta_{lo}, \theta_{lio}, \theta_s, \theta_g$). XO is eliminated.
+> The old CO/SO/GO notation is superseded by CO/LO/LiO/SO/GO.
 
 **Reading order:** This document should be read after
 [`06_Microcosmic_Metabolic_Architecture.md`](../02_Engine/06_Microcosmic_Metabolic_Architecture.md),
