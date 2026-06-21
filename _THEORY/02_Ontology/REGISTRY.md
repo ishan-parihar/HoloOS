@@ -16,7 +16,7 @@
 | **Specialization Mechanism** | 09e, 09h, 09i, 09j | How holons parse intelligent infinity for reorganization; biological, cosmic, applied extensions |
 | **Typology** | 10, 11 | Periodic table of holons, Significator valence → type derivation |
 | **Octave Realizations** | 12, 13, 14 | Causal (formless), Subtle (archetypal), Gross (physical) |
-| **Bridges** | 15, 16, 17 | Causal→Subtle, Subtle→Subatomic, cross-octave invariant |
+| **Bridges** | 15a, 15b, 15, 16, 17 | CO→LO, LO→LiO, LiO→SO, SO→GO, cross-octave invariant |
 | **Dynamics** | 18, 19, 20 | Involution sequence (descent), evolutionary protocol (ascent), attractor-field topography |
 
 ---
