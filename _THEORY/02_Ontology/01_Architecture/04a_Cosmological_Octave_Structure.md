@@ -204,6 +204,12 @@ This follows directly from the cosmological creation sequence: each new distorti
 
 ### 3.2 The Nested Architecture
 
+> **Analogical Mapping Clarification:** This nested architecture is an
+> analogical mapping, not an identity claim. Free Will is an ontological
+> principle, not a physical mechanism. The nesting describes how each
+> cosmological distortion logically entails all prior distortions — it is
+> a dependency chain, not a physical containment relationship.
+
 ```
 CO (Causal Octave): [CO]
   Free Will, choice, undifferentiated potential

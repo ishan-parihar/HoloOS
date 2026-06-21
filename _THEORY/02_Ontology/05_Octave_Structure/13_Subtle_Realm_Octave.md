@@ -3,6 +3,8 @@ synthesis_status: ai-draft
 generated_by: Subtle_Realm_Octave_Derivation
 generated_at: 2026-06-17T00:00:00+0000
 status_note: >
+  This document has been split. Light Octave content is now in
+  13b_Light_Octave.md. This document now covers only the Subtle Octave (SO).
   The 7×7×4 architecture (196 level-positions per octave) is confirmed as
   consistent with the canonical 7^n × 4 invariant from Doc 22 §1.3 (C3).
   This document's structure is architecturally canonical — not decoration.
@@ -104,12 +106,12 @@ The II curve follows the universal convergence pattern, with the Subtle Realm's 
 
 | Ray | Individual | Collective | Subtle Realm Meaning |
 |-----|:----------:|:----------:|----------------------|
-| Red | ~1% | ~99% | Archetypes barely differentiated from collective imaginal field |
-| Orange | ~15% | ~85% | First archetypal individuation begins |
-| Yellow | ~40% | ~60% | Peak diversification; archetypes distinct but still deeply interwoven |
-| Green | ~60% | ~40% | Archetypal structures stabilize with clear individual identity |
-| Blue | ~80% | ~20% | Archetypal forms crystallize as independent templates |
-| Indigo | ~92.5% | ~7.5% | Archetypes achieve near-complete self-knowledge |
+| Red | ~0% | ~100% | Archetypes barely differentiated from collective imaginal field |
+| Orange | 15% | 85% | First archetypal individuation begins |
+| Yellow | 40% | 60% | Peak diversification; archetypes distinct but still deeply interwoven |
+| Green | 60% | 40% | Archetypal structures stabilize with clear individual identity |
+| Blue | 80% | 20% | Archetypal forms crystallize as independent templates |
+| Indigo | 92% | 8% | Archetypes achieve near-complete self-knowledge |
 | Violet | 100% | 0% | The subtle realm knows itself as a unified whole |
 
 ### Creation Flow — The Subtle Realm's Density Arc

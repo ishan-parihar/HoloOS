@@ -61,6 +61,14 @@ Where:
 
 ### 1.2 Two Regimes of Operation
 
+> **Clarification on "fractal" usage:** The term "fractal" here refers to
+> densities being frequency functions of consciousness, not physical scales.
+> The nesting of sub-octaves within each density is an ontological structure
+> (each density contains its own VIBGYOR developmental arc), not a physical
+> spatial nesting. See Doc 04 VIBGYOR_Density_Functions §0 for the foundational
+> principle: "Densities are NOT physical scales. They are frequency functions
+> of consciousness."
+
 The scalar function operates in two regimes depending on the octave:
 
 | Regime | Octaves | Description |
@@ -93,6 +101,11 @@ The 19 levels distribute across 7 rays in a fixed pattern:
 | **Violet** | 19 | 1 | 19 | Completion / Gateway |
 
 **Invariant:** 2 + 3 + 5 + 3 + 3 + 2 + 1 = 19. This holds at EVERY octave and every density sub-octave.
+
+> **Note on the 19-level distribution:** The 19-level distribution
+> (2+3+5+3+3+2+1) is the Gross-Octave-only VIBGYOR decoration. It does NOT
+> imply density hierarchy. All 7 densities are equal in ontological status.
+> The decoration is scale-local, not universal.
 
 ### 2.2 Architecture
 
@@ -131,7 +144,7 @@ The ratio of individual (actualized) to collective (potentiated) follows a fixed
 
 ### 2.4 Density Mapping
 
-Each ray maps to a density. An 8th "transition" density exists as the gateway between octaves:
+Each ray maps to a density. D7/Violet is the gateway — no 8th density exists.
 
 | Density | Ray | Levels | Name |
 |---------|-----|--------|------|
@@ -142,7 +155,7 @@ Each ray maps to a density. An 8th "transition" density exists as the gateway be
 | 5 | Blue | 14–16 | Wisdom / System |
 | 6 | Indigo | 17–18 | Unity / Transcendence |
 | 7 | Violet | 19 | Gateway / Completion |
-| 8 | — | — | Next-Octave Transition |
+
 
 ### 2.5 Quadrant Modalities
 
@@ -348,6 +361,12 @@ IF λ₁ = λ₂ THEN:
 | **GO** (Gross) | Doc 14 — existing | Variable-tetra with density sub-octaves |
 
 ### 7.2 Backward Compatibility
+
+> **⚠ DEPRECATED:** Legacy scale codes (S00–S19) are deprecated. Use
+> octave.D.L format instead (e.g., `GO.D3.L07` instead of `S10`). The legacy
+> S-codes conflate δ and λ into a single ordinal and do not distinguish between
+> octaves. All new references should use the canonical `{OCTAVE}.D{d}.L{λ:02d}`
+> format.
 
 The legacy S00–S19 scale codes remain valid as shorthand for the gross octave's legacy [tetra-axes](./02_Tetra_Axes_Coordinate_System.md) mapping. They resolve to canonical form via:
 

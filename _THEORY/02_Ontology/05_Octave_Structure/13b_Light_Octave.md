@@ -143,12 +143,12 @@ The II curve describes the ratio of individual-actualized to collective-potentia
 
 | Density | Individual (Actualized) | Collective (Potentiated) | Meaning in Light Context |
 |---------|:----------------------:|:------------------------:|--------------------------|
-| D1 | 0–2% | 100–98% | Barely differentiated from creative love ground |
-| D2 | 10–20% | 90–80% | First archetypal individuation begins |
-| D3 | 30–50% | 70–50% | Archetypes distinct but deeply interwoven |
-| D4 | 55–65% | 45–35% | Archetypal structures stabilize with clear identity |
-| D5 | 75–85% | 25–15% | Archetypal forms crystallize as independent templates |
-| D6 | 90–95% | 10–5% | Near-complete archetypal self-knowledge |
+| D1 | ~0% | ~100% | Barely differentiated from creative love ground |
+| D2 | 15% | 85% | First archetypal individuation begins |
+| D3 | 40% | 60% | Archetypes distinct but deeply interwoven |
+| D4 | 60% | 40% | Archetypal structures stabilize with clear identity |
+| D5 | 80% | 20% | Archetypal forms crystallize as independent templates |
+| D6 | 92% | 8% | Near-complete archetypal self-knowledge |
 | D7 | 100% | 0% | Light achieves complete self-knowledge |
 
 ### Creation Flow — The Light Octave's Density Arc

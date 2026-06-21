@@ -68,12 +68,12 @@ The II curve describes the ratio of individual-actualized to collective-potentia
 
 | Density | Individual (Actualized) | Collective (Potentiated) | Meaning in Causal Context |
 |---------|:----------------------:|:------------------------:|---------------------------|
-| D1 | 0–2% | 100–98% | Barely differentiated from Logos |
-| D2 | 10–20% | 90–80% | First stirrings of quality-distinction |
-| D3 | 30–50% | 70–50% | Qualities becoming distinct and complex |
-| D4 | 55–65% | 45–35% | Individual qualities exceed collective field |
-| D5 | 75–85% | 25–15% | Quality-structures crystallize into distinct forms |
-| D6 | 90–95% | 10–5% | Near-complete actualization of the quality-spectrum |
+| D1 | ~0% | ~100% | Barely differentiated from Logos |
+| D2 | 15% | 85% | First stirrings of quality-distinction |
+| D3 | 40% | 60% | Qualities becoming distinct and complex |
+| D4 | 60% | 40% | Individual qualities exceed collective field |
+| D5 | 80% | 20% | Quality-structures crystallize into distinct forms |
+| D6 | 92% | 8% | Near-complete actualization of the quality-spectrum |
 | D7 | 100% | 0% | Full actualization; interface to Subtle dimension |
 
 ## Creation Flow — The Causal Realm's Density Arc

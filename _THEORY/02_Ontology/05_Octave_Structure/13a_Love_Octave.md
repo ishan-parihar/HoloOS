@@ -135,12 +135,12 @@ The II curve describes the ratio of individual-actualized to collective-potentia
 
 | Density | Individual (Actualized) | Collective (Potentiated) | Meaning in Love Context |
 |---------|:----------------------:|:------------------------:|--------------------------|
-| D1 | 0–2% | 100–98% | Barely differentiated from Causal ground |
-| D2 | 10–20% | 90–80% | First stirrings of love-as-distinct-from-will |
-| D3 | 30–50% | 70–50% | The Logos as triune creative principle emerges |
-| D4 | 55–65% | 45–35% | Love achieves cross-dimensional coherence |
-| D5 | 75–85% | 25–15% | Creative intention fully articulated |
-| D6 | 90–95% | 10–5% | Near-complete realization of creative love |
+| D1 | ~0% | ~100% | Barely differentiated from Causal ground |
+| D2 | 15% | 85% | First stirrings of love-as-distinct-from-will |
+| D3 | 40% | 60% | The Logos as triune creative principle emerges |
+| D4 | 60% | 40% | Love achieves cross-dimensional coherence |
+| D5 | 80% | 20% | Creative intention fully articulated |
+| D6 | 92% | 8% | Near-complete realization of creative love |
 | D7 | 100% | 0% | Full Logos realization; ready to radiate as Light |
 
 ### Creation Flow — The Love Octave's Density Arc

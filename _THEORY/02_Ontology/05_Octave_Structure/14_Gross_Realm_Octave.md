@@ -46,11 +46,11 @@ Each density is characterized by its ray color and attractor field:
 | Density | Ray | Attractor Field | II Individual | II Collective |
 |---------|-----|-----------------|---------------|---------------|
 | D1 | Red | Elemental Awareness | 0–2% | 100–98% |
-| D2 | Orange | Growth/Life | 8–20% | 92–80% |
-| D3 | Yellow | Self-Conscious Choice | 20–50% | 80–50% |
-| D4 | Green | Love/Compassion | 55–65% | 45–35% |
-| D5 | Blue | Wisdom/Light | 75–85% | 25–15% |
-| D6 | Indigo | Unity/Love-Wisdom Synthesis | 90–95% | 10–5% |
+| D2 | Orange | Growth/Life | 15% | 85% |
+| D3 | Yellow | Self-Conscious Choice | 40% | 60% |
+| D4 | Green | Love/Compassion | 60% | 40% |
+| D5 | Blue | Wisdom/Light | 80% | 20% |
+| D6 | Indigo | Unity/Love-Wisdom Synthesis | 92% | 8% |
 | D7 | Violet | Gateway/Octave Completion | 100% | 0% |
 
 ---
@@ -106,7 +106,7 @@ Each density is characterized by its ray color and attractor field:
 
 ## D2: Growth/Life (Orange Ray)
 
-**Intelligent Infinity:** Individual ≈ 8–20%, Collective ≈ 92–80%
+**Intelligent Infinity:** Individual ≈ 15%, Collective ≈ 85%
 **Attractor Field:** Growth/Life — the pattern of metabolic self-organization
 
 The 2nd density is the **density of growth and life** — the transition from non-life to life, from chemistry to biology, from mere existence to responsive existence. Irritability and perception emerge. The being develops the first flickers of interiority.
@@ -782,7 +782,7 @@ D2 contains **7 stages**, each with **7 sub-sub-densities (SSDs)**. The 8th SSD 
 
 ## D3: Self-Conscious Choice (Yellow Ray)
 
-**Intelligent Infinity:** Individual ≈ 20–50%, Collective ≈ 80–50%
+**Intelligent Infinity:** Individual ≈ 40%, Collective ≈ 60%
 **Attractor Field:** Self-Conscious Choice — the pattern of individualized moral agency
 
 The 3rd density is the **density of choice** — where the veil of forgetting enables genuine free-will polarization. The being develops self-consciousness, language, culture, and moral agency.
@@ -1360,7 +1360,7 @@ D3 contains **7 stages**, each with **7 sub-sub-densities (SSDs)**. The 8th SSD 
 
 ## D4: Love/Compassion (Green Ray)
 
-**Intelligent Infinity:** Individual ≈ 55–65%, Collective ≈ 45–35%
+**Intelligent Infinity:** Individual ≈ 60%, Collective ≈ 40%
 **Attractor Field:** Love/Compassion — the pattern of telepathic group integration
 
 The 4th density is the **density of love** — not love as emotion, but as the fundamental mode of being where self and other are experienced as a unified field. The unit of consciousness shifts from the individual to the **Social Memory Complex (SMC)**.
@@ -1411,7 +1411,7 @@ The 4th density is the **density of love** — not love as emotion, but as the f
 
 ## D5: Wisdom/Light Mastery (Blue Ray)
 
-**Intelligent Infinity:** Individual ≈ 75–85%, Collective ≈ 25–15%
+**Intelligent Infinity:** Individual ≈ 80%, Collective ≈ 20%
 **Attractor Field:** Wisdom/Light — the pattern of archetypal recognition and transmission
 
 The 5th density is the **density of wisdom** — the mastery of light. Having integrated love (the unified field of self-other), the 5th-density being now perceives the archetypal patterns that structure reality. Service becomes teaching: the transmission of wisdom to lower densities.
@@ -1462,7 +1462,7 @@ The 5th density is the **density of wisdom** — the mastery of light. Having in
 
 ## D6: Unity/Love-Wisdom Synthesis (Indigo Ray)
 
-**Intelligent Infinity:** Individual ≈ 90–95%, Collective ≈ 10–5%
+**Intelligent Infinity:** Individual ≈ 92%, Collective ≈ 8%
 **Attractor Field:** Integration — the pattern of love-wisdom unity
 
 The 6th density is the **density of unity** — the synthesis of love (4th) and wisdom (5th). The being has fully integrated compassion and understanding. The polarity between service-to-others and service-to-self approaches reconciliation.

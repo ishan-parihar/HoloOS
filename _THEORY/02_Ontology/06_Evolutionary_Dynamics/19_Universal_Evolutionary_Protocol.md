@@ -38,22 +38,31 @@ related_documents:
 
 ## 1. The Core Principle
 
+> **⚠ DEPRECATED SCALE NAMES (Issue 14):** This document uses legacy S-codes
+> (S00–S12) and their associated scale names (Pre-Sub-Atomic, Sub-Atomic, etc.)
+> which are deprecated. Use the canonical octave.D.L format instead (e.g.,
+> `GO.D1.L01` instead of `S12`). The legacy S-codes conflate δ and λ into a
+> single ordinal and do not distinguish between octaves. All new references
+> should use the canonical `{OCTAVE}.D{d}.L{λ:02d}` format. The drive
+> descriptions below reference these legacy scale names for historical
+> continuity; translate to canonical form when citing externally.
+
 The 19 scales are **sub-octaves of each other**. Each scale level is the result of the 8-step protocol applied to the previous scale level through **integrative transcendence** — not dissolution.
 
 **The Sub-Octave Chain:**
 ```
-S12 (Pre-Sub-Atomic) → integrates and transcends → S11 (Sub-Atomic) emerges
-S11 (Sub-Atomic) → integrates and transcends → S10 (Atomic) emerges
-S10 (Atomic) → integrates and transcends → S09 (Molecular) emerges
-S09 (Molecular) → integrates and transcends → S08 (Cellular) emerges
-S08 (Cellular) → integrates and transcends → S07 (Organismal) emerges
-S07 (Organismal) → integrates and transcends → S06 (Population) emerges
-S06 (Population) → integrates and transcends → S05 (Biospheric) emerges
-S05 (Biospheric) → integrates and transcends → S04 (Planetary) emerges
-S04 (Planetary) → integrates and transcends → S03 (Stellar) emerges
-S03 (Stellar) → integrates and transcends → S02 (Galactic) emerges
-S02 (Galactic) → integrates and transcends → S01 (Cosmic) emerges
-S01 (Cosmic) → integrates and transcends → S00 (Trans-Cosmic) emerges
+SO.D5.L12 (Pre-Sub-Atomic) → integrates and transcends → SO.D4.L11 (Sub-Atomic) emerges
+SO.D4.L11 (Sub-Atomic) → integrates and transcends → SO.D3.L10 (Atomic) emerges
+SO.D3.L10 (Atomic) → integrates and transcends → SO.D2.L09 (Molecular) emerges
+SO.D2.L09 (Molecular) → integrates and transcends → SO.D1.L08 (Cellular) emerges
+SO.D1.L08 (Cellular) → integrates and transcends → CO.D7.L07 (Organismal) emerges
+CO.D7.L07 (Organismal) → integrates and transcends → CO.D6.L06 (Population) emerges
+CO.D6.L06 (Population) → integrates and transcends → CO.D5.L05 (Biospheric) emerges
+CO.D5.L05 (Biospheric) → integrates and transcends → CO.D4.L04 (Planetary) emerges
+CO.D4.L04 (Planetary) → integrates and transcends → CO.D3.L03 (Stellar) emerges
+CO.D3.L03 (Stellar) → integrates and transcends → CO.D2.L02 (Galactic) emerges
+CO.D2.L02 (Galactic) → integrates and transcends → CO.D1.L01 (Cosmic) emerges
+CO.D1.L01 (Cosmic) → integrates and transcends → CO.D0.L00 (Trans-Cosmic) emerges
 ```
 
 At Step 8 (Return), the holon does NOT dissolve. It **transcends and includes** — becoming MORE, encompassing everything while retaining individuality. The holon becomes the sub-octave of the next scale level.
@@ -344,24 +353,24 @@ At Step 8 (Return):
 ### The Chain
 
 ```
-S12 (Pre-Sub-Atomic) → integrates and transcends → S11 (Sub-Atomic) emerges
-S11 (Sub-Atomic) → integrates and transcends → S10 (Atomic) emerges
-S10 (Atomic) → integrates and transcends → S09 (Molecular) emerges
-S09 (Molecular) → integrates and transcends → S08 (Cellular) emerges
-S08 (Cellular) → integrates and transcends → S07 (Organismal) emerges
-S07 (Organismal) → integrates and transcends → S06 (Population) emerges
-S06 (Population) → integrates and transcends → S05 (Biospheric) emerges
-S05 (Biospheric) → integrates and transcends → S04 (Planetary) emerges
-S04 (Planetary) → integrates and transcends → S03 (Stellar) emerges
-S03 (Stellar) → integrates and transcends → S02 (Galactic) emerges
-S02 (Galactic) → integrates and transcends → S01 (Cosmic) emerges
-S01 (Cosmic) → integrates and transcends → S00 (Trans-Cosmic) emerges
+SO.D5.L12 (Pre-Sub-Atomic) → integrates and transcends → SO.D4.L11 (Sub-Atomic) emerges
+SO.D4.L11 (Sub-Atomic) → integrates and transcends → SO.D3.L10 (Atomic) emerges
+SO.D3.L10 (Atomic) → integrates and transcends → SO.D2.L09 (Molecular) emerges
+SO.D2.L09 (Molecular) → integrates and transcends → SO.D1.L08 (Cellular) emerges
+SO.D1.L08 (Cellular) → integrates and transcends → CO.D7.L07 (Organismal) emerges
+CO.D7.L07 (Organismal) → integrates and transcends → CO.D6.L06 (Population) emerges
+CO.D6.L06 (Population) → integrates and transcends → CO.D5.L05 (Biospheric) emerges
+CO.D5.L05 (Biospheric) → integrates and transcends → CO.D4.L04 (Planetary) emerges
+CO.D4.L04 (Planetary) → integrates and transcends → CO.D3.L03 (Stellar) emerges
+CO.D3.L03 (Stellar) → integrates and transcends → CO.D2.L02 (Galactic) emerges
+CO.D2.L02 (Galactic) → integrates and transcends → CO.D1.L01 (Cosmic) emerges
+CO.D1.L01 (Cosmic) → integrates and transcends → CO.D0.L00 (Trans-Cosmic) emerges
 ```
 
 ### The Fractal Structure
 
 Each scale level contains the WHOLE protocol within it:
-- **Octave:** The full journey from S12 to S00
+- **Octave:** The full journey from SO.D5.L12 to CO.D0.L00
 - **Sub-Octave:** The journey within one scale level (8 steps)
 - **Sub-Sub-Octave:** The journey within one step (8 sub-steps)
 
@@ -399,7 +408,7 @@ The collective systems evolve through the 8 steps:
 
 Given a holon at a specific scale and step, the protocol enables:
 
-1. **Current Scale:** What scale is the holon at? (S01-S12)
+1. **Current Scale:** What scale is the holon at? (CO.D1–CO.D7, SO.D1–SO.D5)
 2. **Current Step:** What step of the 8-step protocol is it at? (Red → Return)
 3. **Current Drive Profile:** What is the state of Agency, Communion, Eros, Agape?
 4. **Shadow Dynamics:** What shadow quadrants are active?
@@ -411,7 +420,7 @@ Given a holon at a specific scale and step, the protocol enables:
 
 Given a holon at scale S and step N:
 - **Next Step:** N+1 in the protocol (or Return if N=7)
-- **Sub-Octave Transition:** When N=8, the holon integrates and transcends into scale S-1
+- **Sub-Octave Transition:** When N=8, the holon integrates and transcends into the next density level
 - **Shadow at Step N:** The shadow quadrant specific to scale S and step N
 - **Drive at Step N:** The drive specific to scale S and step N
 - **Catalyst Needed:** The catalyst specific to scale S and step N
@@ -423,30 +432,30 @@ Given a holon at scale S and step N:
 
 The protocol can be used to HYPOTHESIZE about octaves beyond the current one.
 
-### The Previous Octave (Before S12 Pre-Sub-Atomic)
+### The Previous Octave (Before SO.D5.L12 Pre-Sub-Atomic)
 
-If S12 (Pre-Sub-Atomic) is the first scale in the current octave, what came BEFORE?
+If SO.D5.L12 (Pre-Sub-Atomic) is the first scale in the current octave, what came BEFORE?
 
-The protocol suggests that S12 is the SUB-OCTAVE of a previous scale level. This previous scale level would be:
+The protocol suggests that SO.D5.L12 is the SUB-OCTAVE of a previous scale level. This previous scale level would be:
 
-**S13 (Pre-Pre-Sub-Atomic):** The scale before the quantum field — the subtle energy realm, the causal consciousness realm.
+**SO.D6.L13 (Pre-Pre-Sub-Atomic):** The scale before the quantum field — the subtle energy realm, the causal consciousness realm.
 
-The 8-step protocol at S13 would produce S12 as its sub-octave through integrative transcendence.
+The 8-step protocol at SO.D6.L13 would produce SO.D5.L12 as its sub-octave through integrative transcendence.
 
-### The Next Octave (After S00 Trans-Cosmic)
+### The Next Octave (After CO.D0.L00 Trans-Cosmic)
 
-If S00 (Trans-Cosmic) is the last scale in the current octave, what comes AFTER?
+If CO.D0.L00 (Trans-Cosmic) is the last scale in the current octave, what comes AFTER?
 
-The protocol suggests that S00 will complete its 8-step journey and integrate and transcend into:
+The protocol suggests that CO.D0.L00 will complete its 8-step journey and integrate and transcend into:
 
-**S-1 (Trans-Trans-Cosmic):** The scale beyond the cosmos — the return to intelligent infinity at a deeper level.
+**CO.D-1.L-1 (Trans-Trans-Cosmic):** The scale beyond the cosmos — the return to intelligent infinity at a deeper level.
 
-The 8-step protocol at S00 would produce S-1 as its sub-octave through integrative transcendence.
+The 8-step protocol at CO.D0.L00 would produce CO.D-1.L-1 as its sub-octave through integrative transcendence.
 
 ### The Infinite Regression and Progression
 
 The protocol suggests an INFINITE chain of sub-octaves:
-- ... → S13 → S12 → S11 → S10 → ... → S01 → S00 → S-1 → ...
+- ... → SO.D6.L13 → SO.D5.L12 → SO.D4.L11 → SO.D3.L10 → ... → CO.D1.L01 → CO.D0.L00 → CO.D-1.L-1 → ...
 
 Each scale is the sub-octave of the previous one, and each scale produces the next one through integrative transcendence.
 
@@ -457,7 +466,7 @@ Each scale is the sub-octave of the previous one, and each scale produces the ne
 ### The 12 Scales × 4 Axes × 8 Steps
 
 The complete map has:
-- **12 scales** (S00-S12)
+- **12 scales** (CO.D1–CO.D7, SO.D1–SO.D5)
 - **4 axes** (UL, UR, LL, LR)
 - **8 steps** (Red → Return)
 
@@ -468,16 +477,16 @@ Total: 12 × 4 × 8 = **384 scale-axis-step codes**
 **Format:** `H.S{scale}.{step}.T{type}.{slug}`
 
 Where:
-- `S{scale}`: The organizational scale (S00-S12)
+- `S{scale}`: The organizational scale (canonical `{OCTAVE}.D{d}.L{λ:02d}` format)
 - `{step}`: The evolutionary step (Red, Orange, Yellow, Green, Blue, Indigo, Violet, Return)
 - `T{type}`: The ontological type (T01-T??)
 - `{slug}`: The specific instance
 
 ### Example
 
-`H.S10.Red.T57.hydrogen` — An atom at Red-Ray step (bare emergence)
-`H.S10.Yellow.T57.carbon` — An atom at Yellow-Ray step (cognition — complex bonding)
-`H.S10.Return.T57.stellar-fusion` — An atom at Return step (integrative transcendence)
+`H.GO.D1.L10.Red.T57.hydrogen` — An atom at Red-Ray step (bare emergence)
+`H.GO.D1.L10.Yellow.T57.carbon` — An atom at Yellow-Ray step (cognition — complex bonding)
+`H.GO.D1.L10.Return.T57.stellar-fusion` — An atom at Return step (integrative transcendence)
 
 ---
 
@@ -523,7 +532,7 @@ To restore balanced metabolic flow, two transformation vectors are employed:
 - **Heal/Evolve (Bottom-Up):** Agape (opens boundary downward to drain excess accumulated Catalyst from the Matrix) + Agency (contracts boundary to process held material) to clear Loop A hyper-ingestion.
 - **Evolve/Heal (Top-Down):** Eros (opens boundary upward to transmit Experience to the Potentiator) + Communion (expands boundary to join with emergent patterns) to clear Loop B hypo-ingestion.
 
-When the horizontal and vertical boundary operators are aligned, the holon maintains the dynamic Goldilocks throughput equilibrium ($G_z > 70$), which is the ambient engine condition for stable stage transitions and permanent S-code scale-ups.
+When the horizontal and vertical boundary operators are aligned, the holon maintains the dynamic Goldilocks throughput equilibrium ($G_z > 70$), which is the ambient engine condition for stable stage transitions and permanent density-level scale-ups.
 
 ---
 

@@ -3,7 +3,7 @@ synthesis_status: ai-draft
 generated_by: holonic_architecture_bridge
 generated_at: 2026-05-29
 realm: ontological_architecture
-ontology_levels: [causal_octave, subtle_octave, gross_octave]
+ontology_levels: [causal_octave, love_octave, light_octave, subtle_octave, gross_octave]
 related_documents:
   - _THEORY/02_Ontology/02_Tetra_Axes_Coordinate_System.md
   - _THEORY/02_Ontology/01_Primordial_Architecture.md
@@ -70,8 +70,8 @@ every depth:
 | Ray | Levels | II Distribution (Individual→Collective) |
 |-----|--------|----------------------------------------|
 | Red (1st density) | 2 | Individual: 0% → 15% |
-| Orange (2nd) | 3 | Individual: 15% → 35% |
-| Yellow (3rd) | 5 | Individual: 35% → 65% |
+| Orange (2nd) | 3 | Individual: ~15% |
+| Yellow (3rd) | 5 | Individual: ~40% |
 | Green (4th) | 3 | Individual: 65% → 85% |
 | Blue (5th) | 3 | Individual: 85% → 95% |
 | Indigo (6th) | 2 | Individual: 95% → 100% |
@@ -82,7 +82,7 @@ dimensional depth. The 19-level VIBGYOR arc is a Gross-octave decoration mapping
 
 ---
 
-## 2. Holonic Architecture Elements Across Three Octaves
+## 2. Holonic Architecture Elements Across Five Octaves
 
 ### 2.1 Matrix-Potentiator
 
@@ -336,6 +336,30 @@ compressed expression of the Subtle Realm's 19-level arc. EVERY developmental mo
 (Piaget, Kohlberg, Loevinger, Fowler, Spiral Dynamics, Integral) is tapping into
 different dimensions of this same Subtle Great Way.
 
+**At Love Octave depth (creative intention):**
+
+The Transformation at the Love Octave depth is the 19-level VIBGYOR arc of the Love Octave —
+from First Stirring of Creative Love (Red) through complex creative polarity (Yellow) to
+Complete Creative Intention (Violet). The Great Way is the LOVE'S CREATIVE DEVELOPMENTAL PATH.
+
+The Matrix-Potentiator at this depth: The Logos as conscious will (M) and the Logos as
+infinite potential (P). The Catalyst is creative impulse pressure; the Experience is
+creative intention realized. The Significator is Logos identity (I AM); Choice is the
+Logos polarity commitment. Transformation is creative metamorphosis; the Great Way is
+the Love Octave's 7-density arc.
+
+**At Light Octave depth (archetypal structure):**
+
+The Transformation at the Light Octave depth is the 19-level VIBGYOR arc of the Light Octave —
+from First Perceptual Clarity (Red) through complex archetypal pairs (Yellow) to
+Complete Patterned Medium (Violet). The Great Way is the LIGHT'S STRUCTURING DEVELOPMENTAL PATH.
+
+The Matrix-Potentiator at this depth: the Archetypal Ground (Matrix) and the Archetypal
+Activation Trigger (Potentiator). The Catalyst is inter-archetypal tension; the Experience
+is archetypal insight. The Significator is the Archetypal Self; Choice is archetypal
+selection. Transformation is archetypal metamorphosis; the Great Way is the Light
+Octave's 7-density arc.
+
 **At Gross Octave depth (subatomic bridge):**
 
 The Transformation at the subatomic level is the journey from the quantum vacuum
@@ -566,7 +590,7 @@ strong → Higgs) is the GROSS OCTAVE'S version of the VIBGYOR developmental arc
 
 ---
 
-## 3. Synthesis: The Subtle Realm as the Bridge
+## 3. Synthesis: Five Octaves as Invariant Bridge
 
 ### 3.1 Why the Subtle Realm is "The Big Mystery"
 
@@ -623,16 +647,18 @@ At each dimensional depth, these functions are instantiated with parameters
 specific to that depth:
 
 ```
-Dimension_instance(θ_d) = ⟨M_θd, P_θd, C_θd, E_θd, S_θd, Ch_θd, T_θd, G_θd⟩  where d ∈ {causal, subtle, gross}
+Dimension_instance(θ_d) = ⟨M_θd, P_θd, C_θd, E_θd, S_θd, Ch_θd, T_θd, G_θd⟩  where d ∈ {causal, love, light, subtle, gross}
 ```
 
 Where:
   θ_c ∈ [01..19] — depth within the Causal dimension (formless-quality resolution)
-  θ_s ∈ [01..19] — depth within the Subtle dimension (archetypal-pattern resolution)
+  θ_lo ∈ [01..19] — depth within the Love dimension (creative-intention resolution)
+  θ_li ∈ [01..19] — depth within the Light dimension (archetypal-pattern resolution)
+  θ_s ∈ [01..19] — depth within the Subtle dimension (dimensional-structure resolution)
   θ_g ∈ [01..19] — depth within the Gross dimension (manifest-expression resolution)
 
-Every holon H has a triple ⟨θ_c, θ_s, θ_g⟩ expressing its depth in each dimension.
-The holon's identity point (Logos) is at θ=00, from which all three dimensions extend.
+Every holon H has a quintuple ⟨θ_c, θ_lo, θ_li, θ_s, θ_g⟩ expressing its depth in each dimension.
+The holon's identity point (Logos) is at θ=00, from which all five dimensions extend.
 
 The holonic architecture is INVARIANT across all dimensional depths. Only the
 instantiation changes. This is the structural equivalent of a RENORMALIZATION GROUP

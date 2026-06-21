@@ -6,7 +6,18 @@
 
 ---
 
+> **Naming Convention:** The canonical density name uses the UNIVERSAL function
+> (e.g., 'Love/Understanding'). Octave-specific names (e.g., 'Causal Coherence')
+> are secondary and substrate-specific. When referencing a density, use the
+> universal function name.
+
 ## §0. Foundational Principle
+
+> **Terminology Clarification:** In this document, "ray" refers to the
+> density-level frequency (VIBGYOR). "Energy center" refers to the chakra
+> system within a density's UR quadrant. These are distinct but correlated
+> systems. The density-ray is the macro structure; the energy center is the
+> micro expression within each density.
 
 Densities are NOT physical scales (quantum→planetary). They are **frequency functions of consciousness** — the VIBGYOR spectrum of how the Creator organizes Itself into higher and higher degrees of sophistication. Each color/density has a **universal function** that operates identically across every octave (CO, LO, LiO, SO, GO).
 
@@ -15,6 +26,13 @@ The same function that makes D3 the density of Choice in the Gross Octave makes 
 ---
 
 ## §1. The Seven Density Functions (VIBGYOR)
+
+> **Scope Note:** VIBGYOR-as-color-metaphor applies to ALL octaves (universal).
+> VIBGYOR-as-19-level-decoration applies to Gross Octave ONLY (scale-local).
+> See Doc 04 Scalar Metric §2.1 for the decoration, and Doc 04a for the
+> octave model. The 7-ray VIBGYOR density functions (D1–D7) described below
+> are octave-agnostic; the 19-level VIBGYOR decoration (2+3+5+3+3+2+1) is
+> Gross-octave-specific only.
 
 ### D1 — RED RAY — Awareness
 
@@ -32,7 +50,7 @@ The same function that makes D3 the density of Choice in the Gross Octave makes 
 | **GO** | Awareness of physical matter — elements, minerals, basic substance |
 
 **Archetype Focus:** Matrix (the ground, the undifferentiated field)
-**Dominant Drive:** Agency (boundary preservation, the first boundary is between awareness and non-awareness)
+**Drive Character:** Agency emphasis (boundary preservation, the first boundary is between awareness and non-awareness). ALL FOUR drives (Agency, Communion, Eros, Agape) operate at ALL boundaries — see Doc 06/07/08 for the canonical symmetrical model.
 
 ---
 
@@ -52,7 +70,7 @@ The same function that makes D3 the density of Choice in the Gross Octave makes 
 | **GO** | Growth of biological life — plants, animals, increasing complexity |
 
 **Archetype Focus:** Matrix → Potentiator (the first pair emerges)
-**Dominant Drive:** Eros (the drive toward complexity, toward more)
+**Drive Character:** Eros emphasis (the drive toward complexity, toward more). ALL FOUR drives (Agency, Communion, Eros, Agape) operate at ALL boundaries — see Doc 06/07/08 for the canonical symmetrical model.
 
 ---
 
@@ -72,7 +90,7 @@ The same function that makes D3 the density of Choice in the Gross Octave makes 
 | **GO** | Human self-awareness — the Choice (STO/STS), the Veil of Forgetting |
 
 **Archetype Focus:** Significator (the entity becomes aware of its own significance)
-**Dominant Drive:** Communion (the entity must relate to others to choose)
+**Drive Character:** Communion emphasis (the entity must relate to others to choose). ALL FOUR drives (Agency, Communion, Eros, Agape) operate at ALL boundaries — see Doc 06/07/08 for the canonical symmetrical model.
 
 ---
 
@@ -92,7 +110,7 @@ The same function that makes D3 the density of Choice in the Gross Octave makes 
 | **GO** | Social memory complexes — groups share consciousness, love/understanding |
 
 **Archetype Focus:** Catalyst → Experience (the processing of experience becomes love)
-**Dominant Drive:** Agape (universal love, the organizing principle)
+**Drive Character:** Agape emphasis (universal love, the organizing principle). ALL FOUR drives (Agency, Communion, Eros, Agape) operate at ALL boundaries — see Doc 06/07/08 for the canonical symmetrical model.
 
 ---
 
@@ -112,7 +130,7 @@ The same function that makes D3 the density of Choice in the Gross Octave makes 
 | **GO** | Mastery of thought/physical form — entities consciously shape reality |
 
 **Archetype Focus:** Transformation (the entity transforms its own expression)
-**Dominant Drive:** Agency (individual mastery, self-directed creation)
+**Drive Character:** Agency emphasis (individual mastery, self-directed creation). ALL FOUR drives (Agency, Communion, Eros, Agape) operate at ALL boundaries — see Doc 06/07/08 for the canonical symmetrical model.
 
 ---
 
@@ -132,7 +150,7 @@ The same function that makes D3 the density of Choice in the Gross Octave makes 
 | **GO** | Love/wisdom unity — all paths reunite, negative dissolves |
 
 **Archetype Focus:** Great Way (the full trajectory becomes visible)
-**Dominant Drive:** Eros + Agape (the vertical drive reaches unity)
+**Drive Character:** Eros + Agape emphasis (the vertical drive reaches unity). ALL FOUR drives (Agency, Communion, Eros, Agape) operate at ALL boundaries — see Doc 06/07/08 for the canonical symmetrical model.
 
 ---
 
@@ -152,7 +170,7 @@ The same function that makes D3 the density of Choice in the Gross Octave makes 
 | **GO** | Gateway to next octave — physical completion, graduation |
 
 **Archetype Focus:** Choice (the final choice to return to unity)
-**Dominant Drive:** All four drives merge into undifferentiated unity
+**Drive Character:** All four drives merge into undifferentiated unity. ALL FOUR drives (Agency, Communion, Eros, Agape) operate at ALL boundaries — see Doc 06/07/08 for the canonical symmetrical model.
 
 ---
 
@@ -206,23 +224,22 @@ Each octave contains all 7 densities, but the SUBSTRATE of each density differs:
 
 ## §5. The Universal Drive Arc Across Densities
 
-The four drives (Agency, Communion, Eros, Agape) have a universal arc across densities:
-
-| Density | Dominant Drive | Secondary Drive | Function |
-|---------|---------------|-----------------|----------|
-| D1 | Agency | — | First boundary (awareness vs non-awareness) |
-| D2 | Eros | Agency | Growth toward complexity |
-| D3 | Communion | Eros | Self-awareness through relationship |
-| D4 | Agape | Communion | Love as organizing principle |
-| D5 | Agency | Agape | Individual mastery |
-| D6 | Eros + Agape | Agency + Communion | All drives merge toward unity |
-| D7 | All unified | — | Return to undifferentiated source |
+The four drives (Agency, Communion, Eros, Agape) have a universal arc across densities. ALL FOUR drives operate at ALL boundaries — the emphasis here indicates the QUALITATIVE CHARACTER of the density function, not which drives are active. See Doc 06/07/08 for the canonical symmetrical model.
+| Density | Characteristic Drive Emphasis | Function |
+|---------|------------------------------|----------|
+| D1 | Agency emphasis | First boundary (awareness vs non-awareness) |
+| D2 | Eros emphasis | Growth toward complexity |
+| D3 | Communion emphasis | Self-awareness through relationship |
+| D4 | Agape emphasis | Love as organizing principle |
+| D5 | Agency emphasis | Individual mastery |
+| D6 | Eros + Agape emphasis | All drives merge toward unity |
+| D7 | All unified | Return to undifferentiated source |
 
 ---
 
 ## §6. Open Joints
 
-1. **D8 as First of Next Octave:** How does D7→D8 transition work across octaves? Is D7 of one octave = D1 of the next?
+1. **D7→Next-Octave Transition:** How does D7 gateway work across octaves? D7/Violet is the gateway — no 8th density exists. The gateway completes the octave and the next octave begins at D1/Red.
 2. **Sub-Density Function:** What is the function of S1-S7 within each density? How do sub-densities refine the density function?
 3. **Cross-Octave Resonance:** Do densities resonate across octaves? (e.g., does CO D3 resonate with GO D3?)
 4. **Shadow Architecture Per Density:** What are the specific shadow patterns for each density function?
