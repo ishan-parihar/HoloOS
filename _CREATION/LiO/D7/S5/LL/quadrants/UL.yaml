@@ -1,0 +1,43 @@
+quadrant: UL
+name: Interior-Individual
+dimension: Consciousness / Subtle Energy
+octave: LiO
+density: D7
+sub_density: 5
+holon_name: Unity Consciousness / SD5 Crystallization / LL
+state: undetermined
+manifestation:
+  description: How this holon's consciousness expresses
+  primary_archetypes:
+  - matrix
+  - potentiator
+  - significator
+  ontological_level: 5
+  expression_quality: undetermined
+active_states:
+  matrix:
+    state_summary: Initial matrix state at density 7
+    efficiency: 0.72
+  potentiator:
+    state_summary: Initial potentiator state at density 7
+    openness: 0.72
+  significator:
+    state_summary: Initial significator state at density 7
+    resonance: 0.72
+dynamics:
+  consciousness_quality:
+    depth: 0.64
+    clarity: 0.61
+    coherence: 0.58
+  shadow_expression:
+    dark: undetermined
+    golden: undetermined
+metrics:
+  experience_quality: 0.64
+  integration_depth: 0.54
+  self_model_accuracy: 0.58
+analysis:
+  primary_question: What does Unity Consciousness / SD5 Crystallization / LL look like from the Interior-Individual perspective?
+  aspect_inventory: []
+  diagnosis: stub
+  synthesis: stub

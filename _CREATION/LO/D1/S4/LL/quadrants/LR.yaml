@@ -1,0 +1,43 @@
+quadrant: LR
+name: Exterior-Collective
+dimension: Systems / Institutions / Shared Structures
+octave: LO
+density: D1
+sub_density: 4
+holon_name: Primordial Awareness / SD4 Harmonization / LL
+state: undetermined
+manifestation:
+  description: How this holon's systems expresses
+  primary_archetypes:
+  - great_way
+  - transformation
+  - choice
+  ontological_level: 4
+  expression_quality: undetermined
+active_states:
+  great_way:
+    state_summary: Initial great way state at density 1
+    container_quality: 0.36
+  transformation:
+    state_summary: Initial transformation state at density 1
+    crucible_intensity: 0.06
+  choice:
+    state_summary: Initial choice state at density 1
+    magnitude: 0.0
+dynamics:
+  systemic_quality:
+    institutional_integration: 0.32
+    systemic_influence: 0.25
+    collective_output: 0.29
+  shadow_expression:
+    dark: undetermined
+    golden: undetermined
+metrics:
+  systemic_health: 0.32
+  collective_influence: 0.25
+  institutional_alignment: 0.31
+analysis:
+  primary_question: What does Primordial Awareness / SD4 Harmonization / LL look like from the Exterior-Collective perspective?
+  aspect_inventory: []
+  diagnosis: stub
+  synthesis: stub

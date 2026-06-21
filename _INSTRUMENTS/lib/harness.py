@@ -35,6 +35,8 @@ OCTAVE_TETRA_BASES: dict[str, Optional[dict]] = {
     "causal":       {"UL": "01", "UR": "01", "LL": "01", "LR": "01"},
     "subtle":       {"UL": "03", "UR": "03", "LL": "03", "LR": "03"},
     "gross":        None,  # Dynamic — varies per level
+    "love":         {"UL": "05", "UR": "05", "LL": "05", "LR": "05"},
+    "light":        {"UL": "07", "UR": "07", "LL": "07", "LR": "07"},
     "trans-gross":  None,  # Not yet derived
 }
 

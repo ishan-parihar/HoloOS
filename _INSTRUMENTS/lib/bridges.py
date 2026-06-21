@@ -29,11 +29,11 @@ def is_valid_bridge_type(bridge_type: str) -> bool:
 
 
 def motifs_root() -> Path:
-    return find_repo_root() / "_CREATION" / "XO" / "motifs"
+    return find_repo_root() / "_CREATION" / "motifs"
 
 
 def discover_motifs() -> list[Holon]:
-    """List all motif holons under _CREATION/XO/motifs/."""
+    """List all motif holons under _CREATION/motifs/."""
     root = motifs_root()
     motifs: list[Holon] = []
     if not root.exists():
@@ -201,7 +201,7 @@ def instantiate_motif(motif_id: str, holon_id: str, *, confidence: float = 0.5,
 
 def scaffold_motif(motif_slug: str, *, label: str = "", description: str = "",
                   domains: Optional[list[str]] = None, exemplars: Optional[list[str]] = None) -> tuple[bool, str]:
-    """Create a new motif holon under _CREATION/XO/motifs/<slug>/ from seed parameters."""
+    """Create a new motif holon under _CREATION/motifs/<slug>/ from seed parameters."""
     root = motifs_root()
     root.mkdir(parents=True, exist_ok=True)
     motif_dir = root / motif_slug

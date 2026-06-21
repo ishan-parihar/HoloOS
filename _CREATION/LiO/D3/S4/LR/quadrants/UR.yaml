@@ -1,0 +1,43 @@
+quadrant: UR
+name: Exterior-Individual
+dimension: Body / Infrastructure / Behavior
+octave: LiO
+density: D3
+sub_density: 4
+holon_name: Qualitative Emergence / SD4 Harmonization / LR
+state: undetermined
+manifestation:
+  description: How this holon's body expresses
+  primary_archetypes:
+  - matrix
+  - catalyst
+  - great_way
+  ontological_level: 4
+  expression_quality: undetermined
+active_states:
+  matrix:
+    state_summary: Initial matrix state at density 3
+    efficiency: 0.47
+  catalyst:
+    state_summary: Initial catalyst state at density 3
+    rate: 0.24
+  great_way:
+    state_summary: Initial great way state at density 3
+    container_quality: 0.44
+dynamics:
+  body_quality:
+    structural_integrity: 0.44
+    functional_capacity: 0.42
+    adaptability: 0.37
+  shadow_expression:
+    dark: undetermined
+    golden: undetermined
+metrics:
+  behavioral_coherence: 0.4
+  structural_health: 0.44
+  resource_throughput: 0.37
+analysis:
+  primary_question: What does Qualitative Emergence / SD4 Harmonization / LR look like from the Exterior-Individual perspective?
+  aspect_inventory: []
+  diagnosis: stub
+  synthesis: stub

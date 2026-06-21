@@ -1,0 +1,43 @@
+quadrant: UR
+name: Exterior-Individual
+dimension: Body / Infrastructure / Behavior
+octave: LO
+density: D2
+sub_density: 3
+holon_name: Proto-Quality / SD3 Integration / UL
+state: undetermined
+manifestation:
+  description: How this holon's body expresses
+  primary_archetypes:
+  - matrix
+  - catalyst
+  - great_way
+  ontological_level: 3
+  expression_quality: undetermined
+active_states:
+  matrix:
+    state_summary: Initial matrix state at density 2
+    efficiency: 0.42
+  catalyst:
+    state_summary: Initial catalyst state at density 2
+    rate: 0.17
+  great_way:
+    state_summary: Initial great way state at density 2
+    container_quality: 0.4
+dynamics:
+  body_quality:
+    structural_integrity: 0.4
+    functional_capacity: 0.38
+    adaptability: 0.34
+  shadow_expression:
+    dark: undetermined
+    golden: undetermined
+metrics:
+  behavioral_coherence: 0.36
+  structural_health: 0.4
+  resource_throughput: 0.34
+analysis:
+  primary_question: What does Proto-Quality / SD3 Integration / UL look like from the Exterior-Individual perspective?
+  aspect_inventory: []
+  diagnosis: stub
+  synthesis: stub

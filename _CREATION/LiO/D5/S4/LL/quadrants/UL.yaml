@@ -1,0 +1,43 @@
+quadrant: UL
+name: Interior-Individual
+dimension: Consciousness / Subtle Energy
+octave: LiO
+density: D5
+sub_density: 4
+holon_name: Reflective Consciousness / SD4 Harmonization / LL
+state: undetermined
+manifestation:
+  description: How this holon's consciousness expresses
+  primary_archetypes:
+  - matrix
+  - potentiator
+  - significator
+  ontological_level: 4
+  expression_quality: undetermined
+active_states:
+  matrix:
+    state_summary: Initial matrix state at density 5
+    efficiency: 0.57
+  potentiator:
+    state_summary: Initial potentiator state at density 5
+    openness: 0.57
+  significator:
+    state_summary: Initial significator state at density 5
+    resonance: 0.57
+dynamics:
+  consciousness_quality:
+    depth: 0.52
+    clarity: 0.49
+    coherence: 0.47
+  shadow_expression:
+    dark: undetermined
+    golden: undetermined
+metrics:
+  experience_quality: 0.52
+  integration_depth: 0.44
+  self_model_accuracy: 0.47
+analysis:
+  primary_question: What does Reflective Consciousness / SD4 Harmonization / LL look like from the Interior-Individual perspective?
+  aspect_inventory: []
+  diagnosis: stub
+  synthesis: stub

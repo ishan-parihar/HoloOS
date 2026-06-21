@@ -1,6 +1,6 @@
 schema_version: '6.0'
-created: 2026-06-21T03:03:03+0530
-last_modified: 2026-06-21T03:03:03+0530
+created: 2026-06-21T18:44:05+0530
+last_modified: 2026-06-21T18:44:05+0530
 language: en
 sensitivity: public
 verification_status: ai-synthesized
@@ -11,14 +11,14 @@ evidence_coverage:
   ai_generated: 1
 synthesis_state:
   last_synthesized:
-    lesser_cycle: 2026-06-21T03:03:03+0530
-    greater_cycle: 2026-06-21T03:03:03+0530
+    lesser_cycle: 2026-06-21T18:44:05+0530
+    greater_cycle: 2026-06-21T18:44:05+0530
   pending_layers: []
 research_questions_open: 0
 research_questions_resolved: 0
 trajectory_vector: undetermined
 provenance_events:
-- timestamp: 2026-06-21T03:03:03+0530
+- timestamp: 2026-06-21T18:44:05+0530
   action: created
   agent: ai-synthesis
   description: Initial archetype state population

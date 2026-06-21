@@ -1,5 +1,5 @@
-holon_id: H.S14.T04.cosmic-d1-s4-lr
-slug: cosmic-d1-s4-lr
+holon_id: H.S14.T04.causal-d1-s4-lr
+slug: causal-d1-s4-lr
 name: Primordial Awareness / SD4 Harmonization / LR
 holon_type: concept
 type_code: T04
@@ -23,12 +23,12 @@ balance_multiplier: 0.5
 aliases: []
 canonical_path: _CREATION/CO/D1/S4/LR
 edges:
-  parent: H.S10.T00.cosmic-realm
+  parent: H.S10.T00.causal-realm
   children:
     interior: []
     exterior: []
 provenance_events:
-- timestamp: 2026-06-21T03:03:02+0530
+- timestamp: 2026-06-21T18:44:02+0530
   action: created
   agent: ai-synthesis
   description: Holon scaffolded by scaffold_full_kb.py
@@ -55,7 +55,7 @@ evolutionary_dynamics:
     transition_state: undetermined
     crucible_intensity: undetermined
   macro_environmental_container:
-    parent_holon_id: H.S10.T00.cosmic-realm
+    parent_holon_id: H.S10.T00.causal-realm
     pestle_alignment:
       political: undetermined
       economic: undetermined
@@ -108,8 +108,8 @@ goldilocks_zone:
   scale_transition_status: stable
 kb:
   schema_version: '6.0'
-  created: 2026-06-21T03:03:02+0530
-  last_modified: 2026-06-21T03:03:02+0530
+  created: 2026-06-21T18:44:02+0530
+  last_modified: 2026-06-21T18:44:02+0530
   language: en
   sensitivity: public
   verification_status: ai-synthesized

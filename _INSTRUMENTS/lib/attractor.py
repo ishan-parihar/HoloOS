@@ -17,7 +17,7 @@ import yaml
 # ── default factories ─────────────────────────────────────────
 
 def _default_depth() -> dict[str, int]:
-    return {"causal": 1, "subtle": 1, "gross": 1}
+    return {"causal": 1, "subtle": 1, "gross": 1, "love": 1, "light": 1}
 
 
 def _default_drives() -> dict[str, float]:
@@ -35,7 +35,7 @@ class AttractorField:
         attractor_basin: Current position label, e.g. ``"D3-S2-UL"``.
         resonance_strength: Overall resonance 0.0-1.0 (computed).
         actualized_depth: Per-dimension depth already traversed
-            (causal, subtle, gross).
+            (causal, subtle, gross, love, light).
         potentiated_target: Next position the holon is moving toward.
         drives: Normalised drive strengths (0.0-1.0) for the four
             universal drives: eros, agape, agency, communion.
@@ -111,8 +111,8 @@ def compute_resonance(field: AttractorField) -> float:
     depth_max = 19.0
     depth_mean = sum(
         min(max(float(depth.get(dim, 1)), 1.0), depth_max) / depth_max
-        for dim in ("causal", "subtle", "gross")
-    ) / 3.0
+        for dim in ("causal", "subtle", "gross", "love", "light")
+    ) / 5.0
 
     resonance = (drive_mean * 0.6) + (depth_mean * 0.4)
     return max(0.0, min(resonance, 1.0))
@@ -138,18 +138,17 @@ def default_attractor_from_meta(meta: dict) -> AttractorField:
 
     # Derive attractor basin from tetra / octave
     ul = str(tetra.get("UL", "00"))
-    ray_map = {"causal": "D7", "subtle": "D5", "gross": f"D{min(max(octave_level, 1), 7)}"}
+    ray_map = {
+        "causal": "D7", "subtle": "D5", "gross": f"D{min(max(octave_level, 1), 7)}",
+        "love": f"D{min(max(octave_level, 1), 7)}", "light": f"D{min(max(octave_level, 1), 7)}",
+    }
     density_label = ray_map.get(octave_id, f"D{min(max(octave_level, 1), 7)}")
     attractor_basin = f"{density_label}-S{min(max(octave_level, 1), 7)}-{tetra.get('UL', 'UL')}"
 
     # Actualized depth
-    actualized_depth: dict[str, int] = {"causal": 1, "subtle": 1, "gross": 1}
-    if octave_id == "causal":
-        actualized_depth["causal"] = min(octave_level, 19)
-    elif octave_id == "subtle":
-        actualized_depth["subtle"] = min(octave_level, 19)
-    elif octave_id == "gross":
-        actualized_depth["gross"] = min(octave_level, 19)
+    actualized_depth: dict[str, int] = {"causal": 1, "subtle": 1, "gross": 1, "love": 1, "light": 1}
+    if octave_id in actualized_depth:
+        actualized_depth[octave_id] = min(octave_level, 19)
 
     # Drives from meta
     drives_block = meta.get("archetypal_mind", {}).get("drives", {}) or {}
@@ -203,6 +202,8 @@ def summarize_attractor(field: AttractorField) -> str:
         f"    Causal:  {depth.get('causal', 1)} / 19",
         f"    Subtle:  {depth.get('subtle', 1)} / 19",
         f"    Gross:   {depth.get('gross', 1)} / 19",
+        f"    Love:    {depth.get('love', 1)} / 19",
+        f"    Light:   {depth.get('light', 1)} / 19",
     ]
     if field.potentiated_target:
         lines.append(f"  Potentiated target:  {field.potentiated_target}")

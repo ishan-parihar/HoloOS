@@ -1,0 +1,43 @@
+quadrant: UL
+name: Interior-Individual
+dimension: Consciousness / Subtle Energy
+octave: LiO
+density: D1
+sub_density: 2
+holon_name: Primordial Awareness / SD2 Differentiation / LR
+state: undetermined
+manifestation:
+  description: How this holon's consciousness expresses
+  primary_archetypes:
+  - matrix
+  - potentiator
+  - significator
+  ontological_level: 2
+  expression_quality: undetermined
+active_states:
+  matrix:
+    state_summary: Initial matrix state at density 1
+    efficiency: 0.38
+  potentiator:
+    state_summary: Initial potentiator state at density 1
+    openness: 0.38
+  significator:
+    state_summary: Initial significator state at density 1
+    resonance: 0.38
+dynamics:
+  consciousness_quality:
+    depth: 0.36
+    clarity: 0.34
+    coherence: 0.32
+  shadow_expression:
+    dark: undetermined
+    golden: undetermined
+metrics:
+  experience_quality: 0.36
+  integration_depth: 0.31
+  self_model_accuracy: 0.32
+analysis:
+  primary_question: What does Primordial Awareness / SD2 Differentiation / LR look like from the Interior-Individual perspective?
+  aspect_inventory: []
+  diagnosis: stub
+  synthesis: stub

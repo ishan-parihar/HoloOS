@@ -21,6 +21,7 @@ Holon ID format:  H.{scale_code}.{type_code}.{slug}
 Usage:
     python3 _INSTRUMENTS/scaffold_full_kb.py
     python3 _INSTRUMENTS/scaffold_full_kb.py --dry-run
+    python3 _INSTRUMENTS/scaffold_full_kb.py --fresh
 """
 
 import argparse
@@ -38,6 +39,18 @@ except ImportError:
 # ─── Try importing existing modules; fall back to inline impls ───
 _REPO_ROOT = Path(__file__).resolve().parent.parent
 _VAULT = _REPO_ROOT / "_CREATION"
+
+def fresh():
+    """Delete _CREATION and any stale XO directory for a clean rebuild."""
+    import shutil
+    if _VAULT.exists():
+        shutil.rmtree(_VAULT)
+        print(f"Removed {_VAULT}")
+    # Also remove stale XO if it exists outside _CREATION
+    stale_xo = _REPO_ROOT / "XO"
+    if stale_xo.exists():
+        shutil.rmtree(stale_xo)
+        print(f"Removed stale {stale_xo}")
 
 # Quadrant names
 QUADRANT_NAMES = ["UL", "UR", "LL", "LR"]
@@ -1065,9 +1078,16 @@ def main():
     )
     parser.add_argument("--dry-run", action="store_true",
                         help="Report what would be created without writing files.")
+    parser.add_argument("--fresh", action="store_true",
+                        help="Delete _CREATION and rebuild from scratch.")
     args = parser.parse_args()
 
     dry_run = args.dry_run
+    if args.fresh:
+        if dry_run:
+            print("=== --fresh mode: would delete _CREATION and rebuild ===")
+        else:
+            fresh()
 
     if dry_run:
         print("=== DRY RUN — no files will be written ===\n")

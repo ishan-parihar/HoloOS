@@ -4,7 +4,7 @@ Each octave has 7 Densities, each Density has 7 Sub-Densities,
 each Sub-Density has 4 Quadrants (UL, UR, LL, LR).
 
 Total per octave: 7 × 7 × 4 = 196 level-positions.
-Total across 3 octaves: 588 level-positions.
+Total across 5 octaves: 980 level-positions.
 """
 
 from pathlib import Path
@@ -313,6 +313,198 @@ GROSS_DENSITIES = {
     },
 }
 
+# ─── Love Realm Octave: 7 Densities × 7 Sub-Densities ──────────
+
+LOVE_DENSITIES = {
+    "D1": {
+        "name": "Love — Foundation",
+        "description": "First stirring of love; relational capacity awakens",
+        "sub_densities": [
+            (1, "Relational Awareness — proto-bond"),
+            (2, "Empathic Resonance — felt sympathy"),
+            (3, "HYPOTHESIS — TO BE RESEARCHED"),
+            (4, "HYPOTHESIS — TO BE RESEARCHED"),
+            (5, "HYPOTHESIS — TO BE RESEARCHED"),
+            (6, "HYPOTHESIS — TO BE RESEARCHED"),
+            (7, "Bridge to D2"),
+        ],
+    },
+    "D2": {
+        "name": "Love — Polarization",
+        "description": "Love polarizes into eros/agape/silia threads",
+        "sub_densities": [
+            (1, "Eros-intensity — desire-driven care"),
+            (2, "Agape-grace — unconditional giving"),
+            (3, "Silia-bond — kinship love"),
+            (4, "HYPOTHESIS — TO BE RESEARCHED"),
+            (5, "HYPOTHESIS — TO BE RESEARCHED"),
+            (6, "HYPOTHESIS — TO BE RESEARCHED"),
+            (7, "Bridge to D3"),
+        ],
+    },
+    "D3": {
+        "name": "Love — Architecture",
+        "description": "Love-systems formalize: devotion, compassion, solidarity",
+        "sub_densities": [
+            (1, "Devotion-structure — committed bonds"),
+            (2, "Compassion-matrix — active care"),
+            (3, "Solidarity-network — communal love"),
+            (4, "HYPOTHESIS — TO BE RESEARCHED"),
+            (5, "HYPOTHESIS — TO BE RESEARCHED"),
+            (6, "HYPOTHESIS — TO BE RESEARCHED"),
+            (7, "Bridge to D4"),
+        ],
+    },
+    "D4": {
+        "name": "Love — Coherence",
+        "description": "Love unifies relational fields; boundaries dissolve",
+        "sub_densities": [
+            (1, "HYPOTHESIS — TO BE RESEARCHED"),
+            (2, "HYPOTHESIS — TO BE RESEARCHED"),
+            (3, "HYPOTHESIS — TO BE RESEARCHED"),
+            (4, "HYPOTHESIS — TO BE RESEARCHED"),
+            (5, "HYPOTHESIS — TO BE RESEARCHED"),
+            (6, "HYPOTHESIS — TO BE RESEARCHED"),
+            (7, "Bridge to D5"),
+        ],
+    },
+    "D5": {
+        "name": "Love — Articulation",
+        "description": "Love expresses through creative and moral forms",
+        "sub_densities": [
+            (1, "HYPOTHESIS — TO BE RESEARCHED"),
+            (2, "HYPOTHESIS — TO BE RESEARCHED"),
+            (3, "HYPOTHESIS — TO BE RESEARCHED"),
+            (4, "HYPOTHESIS — TO BE RESEARCHED"),
+            (5, "HYPOTHESIS — TO BE RESEARCHED"),
+            (6, "HYPOTHESIS — TO BE RESEARCHED"),
+            (7, "Bridge to D6"),
+        ],
+    },
+    "D6": {
+        "name": "Love — Synthesis",
+        "description": "Love transcends individual form; universal compassion",
+        "sub_densities": [
+            (1, "HYPOTHESIS — TO BE RESEARCHED"),
+            (2, "HYPOTHESIS — TO BE RESEARCHED"),
+            (3, "HYPOTHESIS — TO BE RESEARCHED"),
+            (4, "HYPOTHESIS — TO BE RESEARCHED"),
+            (5, "HYPOTHESIS — TO BE RESEARCHED"),
+            (6, "HYPOTHESIS — TO BE RESEARCHED"),
+            (7, "Bridge to D7"),
+        ],
+    },
+    "D7": {
+        "name": "Love — Consummation",
+        "description": "Complete love-integration; bridge to Light realm",
+        "sub_densities": [
+            (1, "HYPOTHESIS — TO BE RESEARCHED"),
+            (2, "HYPOTHESIS — TO BE RESEARCHED"),
+            (3, "HYPOTHESIS — TO BE RESEARCHED"),
+            (4, "HYPOTHESIS — TO BE RESEARCHED"),
+            (5, "HYPOTHESIS — TO BE RESEARCHED"),
+            (6, "HYPOTHESIS — TO BE RESEARCHED"),
+            (7, "Bridge to Light Realm Octave"),
+        ],
+    },
+}
+
+# ─── Light Realm Octave: 7 Densities × 7 Sub-Densities ─────────
+
+LIGHT_DENSITIES = {
+    "D1": {
+        "name": "Light — Foundation",
+        "description": "First light-insight; clarity of awareness dawns",
+        "sub_densities": [
+            (1, "Perceptual clarity — raw seeing"),
+            (2, "Conceptual illumination — insight"),
+            (3, "HYPOTHESIS — TO BE RESEARCHED"),
+            (4, "HYPOTHESIS — TO BE RESEARCHED"),
+            (5, "HYPOTHESIS — TO BE RESEARCHED"),
+            (6, "HYPOTHESIS — TO BE RESEARCHED"),
+            (7, "Bridge to D2"),
+        ],
+    },
+    "D2": {
+        "name": "Light — Polarization",
+        "description": "Light polarizes into wisdom/knowing/discernment threads",
+        "sub_densities": [
+            (1, "Wisdom-depth — contemplative knowing"),
+            (2, "Knowing-clarity — direct apprehension"),
+            (3, "Discernment-skill — discriminative insight"),
+            (4, "HYPOTHESIS — TO BE RESEARCHED"),
+            (5, "HYPOTHESIS — TO BE RESEARCHED"),
+            (6, "HYPOTHESIS — TO BE RESEARCHED"),
+            (7, "Bridge to D3"),
+        ],
+    },
+    "D3": {
+        "name": "Light — Architecture",
+        "description": "Light-systems formalize: philosophy, science, revelation",
+        "sub_densities": [
+            (1, "Philosophical structure — rational light"),
+            (2, "Scientific framework — empirical light"),
+            (3, "Revelatory channel — intuitive light"),
+            (4, "HYPOTHESIS — TO BE RESEARCHED"),
+            (5, "HYPOTHESIS — TO BE RESEARCHED"),
+            (6, "HYPOTHESIS — TO BE RESEARCHED"),
+            (7, "Bridge to D4"),
+        ],
+    },
+    "D4": {
+        "name": "Light — Coherence",
+        "description": "Light unifies knowing fields; ignorance dissolves",
+        "sub_densities": [
+            (1, "HYPOTHESIS — TO BE RESEARCHED"),
+            (2, "HYPOTHESIS — TO BE RESEARCHED"),
+            (3, "HYPOTHESIS — TO BE RESEARCHED"),
+            (4, "HYPOTHESIS — TO BE RESEARCHED"),
+            (5, "HYPOTHESIS — TO BE RESEARCHED"),
+            (6, "HYPOTHESIS — TO BE RESEARCHED"),
+            (7, "Bridge to D5"),
+        ],
+    },
+    "D5": {
+        "name": "Light — Articulation",
+        "description": "Light expresses through revelation, teaching, invention",
+        "sub_densities": [
+            (1, "HYPOTHESIS — TO BE RESEARCHED"),
+            (2, "HYPOTHESIS — TO BE RESEARCHED"),
+            (3, "HYPOTHESIS — TO BE RESEARCHED"),
+            (4, "HYPOTHESIS — TO BE RESEARCHED"),
+            (5, "HYPOTHESIS — TO BE RESEARCHED"),
+            (6, "HYPOTHESIS — TO BE RESEARCHED"),
+            (7, "Bridge to D6"),
+        ],
+    },
+    "D6": {
+        "name": "Light — Synthesis",
+        "description": "Light transcends individual knowing; universal illumination",
+        "sub_densities": [
+            (1, "HYPOTHESIS — TO BE RESEARCHED"),
+            (2, "HYPOTHESIS — TO BE RESEARCHED"),
+            (3, "HYPOTHESIS — TO BE RESEARCHED"),
+            (4, "HYPOTHESIS — TO BE RESEARCHED"),
+            (5, "HYPOTHESIS — TO BE RESEARCHED"),
+            (6, "HYPOTHESIS — TO BE RESEARCHED"),
+            (7, "Bridge to D7"),
+        ],
+    },
+    "D7": {
+        "name": "Light — Consummation",
+        "description": "Complete light-integration; octave closure",
+        "sub_densities": [
+            (1, "HYPOTHESIS — TO BE RESEARCHED"),
+            (2, "HYPOTHESIS — TO BE RESEARCHED"),
+            (3, "HYPOTHESIS — TO BE RESEARCHED"),
+            (4, "HYPOTHESIS — TO BE RESEARCHED"),
+            (5, "HYPOTHESIS — TO BE RESEARCHED"),
+            (6, "HYPOTHESIS — TO BE RESEARCHED"),
+            (7, "Bridge to next Octave"),
+        ],
+    },
+}
+
 # ─── Octave definitions ─────────────────────────────────────────
 
 OCTAVE_DEFS = {
@@ -346,6 +538,26 @@ OCTAVE_DEFS = {
         "framework_plugins": ["integral", "primordial"],
         "realm_slug": "gross-realm",
     },
+    "love": {
+        "densities": LOVE_DENSITIES,
+        "slug_prefix": "love",
+        "holon_type": "concept",
+        "type_code": "T00",
+        "tetra_base": {"UL": "05", "UR": "05", "LL": "05", "LR": "05"},
+        "parent_holon_id": "H.S00.T00.love-realm",
+        "framework_plugins": ["integral", "primordial"],
+        "realm_slug": "love-realm",
+    },
+    "light": {
+        "densities": LIGHT_DENSITIES,
+        "slug_prefix": "light",
+        "holon_type": "concept",
+        "type_code": "T00",
+        "tetra_base": {"UL": "07", "UR": "07", "LL": "07", "LR": "07"},
+        "parent_holon_id": "H.S00.T00.light-realm",
+        "framework_plugins": ["integral", "primordial"],
+        "realm_slug": "light-realm",
+    },
 }
 
 QUADRANTS = ["UL", "UR", "LL", "LR"]
@@ -360,7 +572,7 @@ def scaffold_octave(
     """Scaffold an octave using the 7×7×4 architecture.
 
     Args:
-        octave_name: "causal", "subtle", or "gross"
+        octave_name: "causal", "subtle", "gross", "love", or "light"
         repo_root: Repository root path
         dry_run: If True, report what would be created without writing
         densities_filter: Optional list of density names to scaffold (e.g. ["D1", "D2", "D3"])
@@ -414,10 +626,20 @@ def scaffold_gross_octave(repo_root: Path | None = None, dry_run: bool = False) 
     return scaffold_octave("gross", repo_root, dry_run)
 
 
+def scaffold_love_octave(repo_root: Path | None = None, dry_run: bool = False) -> list[dict]:
+    return scaffold_octave("love", repo_root, dry_run)
+
+
+def scaffold_light_octave(repo_root: Path | None = None, dry_run: bool = False) -> list[dict]:
+    return scaffold_octave("light", repo_root, dry_run)
+
+
 def scaffold_all_octaves(repo_root: Path | None = None, dry_run: bool = False) -> list[dict]:
     results = scaffold_causal_octave(repo_root, dry_run)
     results += scaffold_subtle_octave(repo_root, dry_run)
     results += scaffold_gross_octave(repo_root, dry_run)
+    results += scaffold_love_octave(repo_root, dry_run)
+    results += scaffold_light_octave(repo_root, dry_run)
     return results
 
 

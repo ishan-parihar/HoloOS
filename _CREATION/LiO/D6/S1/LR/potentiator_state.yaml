@@ -1,0 +1,74 @@
+role: potentiator
+label: Potentiator
+polarity: negative
+dimension: Interior
+ontology:
+  layer: 1
+  reservoir_type: latent
+  cycle_membership: lesser
+state:
+  state_label: blocked
+  conductance_efficiency: 0.65
+  possibility_space:
+    description: Latent evolutionary attractors
+    openness: high
+    diversity: 0.56
+  catalyst_generation:
+    current_output: 0.35
+    precision: 0.58
+  blocked_horizons: []
+drives:
+  agency:
+    value: 0.67
+    function: Preserves Potentiator boundary integrity
+    metric: derived
+  communion:
+    value: 0.78
+    function: Opens Potentiator boundary for exchange
+    metric: derived
+  eros:
+    value: 0.76
+    function: Directs Potentiator output toward higher potential
+    metric: derived
+  agape:
+    value: 0.65
+    function: Grounds Potentiator input into stable organization
+    metric: derived
+shadows:
+  dark_addiction:
+    type: dark
+    intensity: 0.0
+    manifestation: Excess Experience — flooding with unprocessed content
+  dark_allergy:
+    type: dark
+    intensity: 0.0
+    manifestation: Blocked Experience — psychic numbing, dissociation
+  golden_addiction:
+    type: golden
+    intensity: 0.0
+    manifestation: Over-attachment to latent potential
+  golden_allergy:
+    type: golden
+    intensity: 0.0
+    manifestation: Premature Actualization — forcing emergence
+  boundary_distortion:
+    mode: none
+    severity: 0.0
+currencies:
+  ingested:
+  - name: E
+    source: experience
+    rate: 0.5
+    quality: absent
+  generated:
+  - name: C
+    target: catalyst
+    rate: 0.5
+    quality: absent
+boundaries:
+  permeability: 0.5
+  distortion_mode: none
+  contact_boundary_state: undetermined
+  paired_archetype: matrix
+  boundary_type: lesser
+  flow_direction: C→M, M→E

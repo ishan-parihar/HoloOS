@@ -1,5 +1,5 @@
-holon_id: H.S42.T01.cosmic-d4-s2-ul
-slug: cosmic-d4-s2-ul
+holon_id: H.S42.T01.causal-d4-s2-ul
+slug: causal-d4-s2-ul
 name: Relational Coherence / SD2 Differentiation / UL
 holon_type: concept
 type_code: T01
@@ -23,12 +23,12 @@ balance_multiplier: 0.5
 aliases: []
 canonical_path: _CREATION/CO/D4/S2/UL
 edges:
-  parent: H.S40.T00.cosmic-realm
+  parent: H.S40.T00.causal-realm
   children:
     interior: []
     exterior: []
 provenance_events:
-- timestamp: 2026-06-21T03:03:03+0530
+- timestamp: 2026-06-21T18:44:06+0530
   action: created
   agent: ai-synthesis
   description: Holon scaffolded by scaffold_full_kb.py
@@ -55,7 +55,7 @@ evolutionary_dynamics:
     transition_state: undetermined
     crucible_intensity: undetermined
   macro_environmental_container:
-    parent_holon_id: H.S40.T00.cosmic-realm
+    parent_holon_id: H.S40.T00.causal-realm
     pestle_alignment:
       political: undetermined
       economic: undetermined
@@ -108,8 +108,8 @@ goldilocks_zone:
   scale_transition_status: stable
 kb:
   schema_version: '6.0'
-  created: 2026-06-21T03:03:03+0530
-  last_modified: 2026-06-21T03:03:03+0530
+  created: 2026-06-21T18:44:06+0530
+  last_modified: 2026-06-21T18:44:06+0530
   language: en
   sensitivity: public
   verification_status: ai-synthesized

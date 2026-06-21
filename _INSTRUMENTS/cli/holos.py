@@ -3737,17 +3737,16 @@ def cmd_scaffold_octave(args):
         octaves = osf.list_octaves()
         print(cyan(f"Registered octaves ({len(octaves)}):"))
         for o in octaves:
-            coords = f"{o['tetra_coordinates']['UL']}:{o['tetra_coordinates']['UR']}:{o['tetra_coordinates']['LL']}:{o['tetra_coordinates']['LR']}"
-            print(f"  {bold(o['name'])} — {o['levels']} levels, realm={o['realm']}, tetra={coords}")
+            print(f"  {bold(o['name'])} — {o['densities']} densities, {o['sub_densities']} sub-densities, {o['level_positions']} positions, realm={o['realm']}")
         return 0
 
     available = list(osf.OCTAVE_DEFS.keys())
-    if octave not in available and octave != "both":
-        print(red(f"Unknown octave: '{octave}'. Choose from: {available + ['both']}"))
+    if octave not in available and octave != "all":
+        print(red(f"Unknown octave: '{octave}'. Choose from: {available + ['all']}"))
         return 1
 
-    if octave == "both":
-        results = osf.scaffold_both_octaves(repo_root, dry_run)
+    if octave == "all":
+        results = osf.scaffold_all_octaves(repo_root, dry_run)
     else:
         results = osf.scaffold_octave(octave, repo_root, dry_run)
 
@@ -5483,7 +5482,7 @@ def main():
 
     so = scfsub.add_parser("octave", help="Scaffold octave sub-levels within a primordial realm")
     so.add_argument("octave", nargs="?", default="list",
-                    help="Octave name: causal, subtle, both, or 'list' to show available")
+                    help="Octave code: CO, LO, LiO, SO, GO — or 'all' for every registered octave, or 'list' (default) to show available")
     so.add_argument("--dry-run", action="store_true", help="Preview without writing")
     so.set_defaults(func=cmd_scaffold_octave)
 

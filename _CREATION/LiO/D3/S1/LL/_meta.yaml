@@ -1,0 +1,116 @@
+holon_id: H.S31.T03.light-d3-s1-ll
+slug: light-d3-s1-ll
+name: Qualitative Emergence / SD1 Genesis / LL
+holon_type: concept
+type_code: T03
+holon_class: specific
+stage_of_complexity: S31
+framework_plugins:
+- integral
+- primordial
+octave: LiO
+density: D3
+sub_density: 1
+quadrant: LL
+tetra_coordinates:
+  UL: '1'
+  UR: '1'
+  LL: '1'
+  LR: '1'
+cumulative_consciousness_index: 0.35
+holonic_integrity: 0.5
+balance_multiplier: 0.5
+aliases: []
+canonical_path: _CREATION/LiO/D3/S1/LL
+edges:
+  parent: H.S30.T00.light-realm
+  children:
+    interior: []
+    exterior: []
+provenance_events:
+- timestamp: 2026-06-21T18:44:19+0530
+  action: created
+  agent: ai-synthesis
+  description: Holon scaffolded by scaffold_full_kb.py
+evidence_coverage:
+  primary: 0
+  secondary: 0
+  datasets: 0
+metabolic_dynamics:
+  conscious_will_matrix: conditioned
+  latent_emergent_potential: partial
+  environmental_inputs:
+    catalyst_ingestion_rate: undetermined
+    processing_quality: undetermined
+    integration_trajectory: undetermined
+  contact_boundary:
+    permeability_state: undetermined
+    distortion_mode: undetermined
+    dominant_unfinished_business: undetermined
+evolutionary_dynamics:
+  persistent_self_pattern:
+    description: undetermined
+    crystallization_degree: undetermined
+  structural_frame_change_status:
+    transition_state: undetermined
+    crucible_intensity: undetermined
+  macro_environmental_container:
+    parent_holon_id: H.S30.T00.light-realm
+    pestle_alignment:
+      political: undetermined
+      economic: undetermined
+      social: undetermined
+      technological: undetermined
+      legal: undetermined
+      environmental: undetermined
+  teleological_polarity:
+    dominant_orientation: undetermined
+    crystallization_ratio: 0.0
+  epistemological_veil_status: heavy
+drives_and_shadows:
+  drives:
+    primary_vector: undetermined
+    momentum: undetermined
+    inertia: undetermined
+    eros_agape_balance: undetermined
+    agency_communion_balance: undetermined
+    distortion_factors: []
+  shadows:
+    submergent_structural_fractures: []
+    emergent_potential_horizon: []
+    substitute_transcendence_mechanisms: []
+    actualization_resistance: []
+    projection_ecology:
+      dark_targets: []
+      golden_targets: []
+    quadrant_expressions:
+      UL: undetermined
+      UR: undetermined
+      LL: undetermined
+      LR: undetermined
+quantum_isomorphism:
+  boundary_depth_n: 1
+  symmetry_geometry_l: s
+  relational_alignment_ml: 0
+  polarity_ms: undetermined
+  holonic_charge_z: 0
+  valence: 2
+  bonding_type: undetermined
+  active_bonds: []
+goldilocks_zone:
+  contact_boundary_coupling_cc: 0.5
+  environmental_catalyst_delta_phi: 0.5
+  resonance_intensity_i_res: 0.5
+  gamma_scaling_constant: 1.0
+  coupling_threshold_min: 0.2
+  coupling_threshold_max: 0.8
+  pathology_state: undetermined
+  scale_transition_status: stable
+kb:
+  schema_version: '6.0'
+  created: 2026-06-21T18:44:19+0530
+  last_modified: 2026-06-21T18:44:19+0530
+  language: en
+  sensitivity: public
+  verification_status: ai-synthesized
+  trajectory_vector: undetermined

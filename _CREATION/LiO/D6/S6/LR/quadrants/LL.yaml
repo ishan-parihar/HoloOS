@@ -1,0 +1,43 @@
+quadrant: LL
+name: Interior-Collective
+dimension: Shared Meaning / Cultural Field
+octave: LiO
+density: D6
+sub_density: 6
+holon_name: Transpersonal Integration / SD6 Synthesis / LR
+state: undetermined
+manifestation:
+  description: How this holon's shared meaning expresses
+  primary_archetypes:
+  - potentiator
+  - significator
+  - experience
+  ontological_level: 6
+  expression_quality: undetermined
+active_states:
+  potentiator:
+    state_summary: Initial potentiator state at density 6
+    openness: 0.65
+  significator:
+    state_summary: Initial significator state at density 6
+    resonance: 0.65
+  experience:
+    state_summary: Initial experience state at density 6
+    integration_coherence: 0.58
+dynamics:
+  collective_field_quality:
+    cultural_coherence: 0.46
+    shared_meaning_depth: 0.49
+    field_resonance: 0.43
+  shadow_expression:
+    dark: undetermined
+    golden: undetermined
+metrics:
+  collective_resonance: 0.46
+  cultural_integration: 0.41
+  field_clarity: 0.43
+analysis:
+  primary_question: What does Transpersonal Integration / SD6 Synthesis / LR look like from the Interior-Collective perspective?
+  aspect_inventory: []
+  diagnosis: stub
+  synthesis: stub
