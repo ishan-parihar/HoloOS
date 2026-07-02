@@ -115,8 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: 'Single-celled life — bacteria, archaea, protists. Complete autonomy in one cell: metabolism, reproduction,
-    response.'
+  description: 'Single-celled life — bacteria, archaea, protists. Complete autonomy
+    in one cell: metabolism, reproduction, response.'
   archetype_focus:
   - matrix
   - catalyst

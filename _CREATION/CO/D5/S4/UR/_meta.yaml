@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Meaning-field generation — the Logos creates semantic space where every configuration has significance.
+  description: Meaning-field generation — the Logos creates semantic space where every
+    configuration has significance.
   archetype_focus:
   - transformation
   - significator

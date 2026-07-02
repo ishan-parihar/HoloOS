@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Causal influence propagates through the field — intention creates ripples that shape all subsequent manifestation.
+  description: Causal influence propagates through the field — intention creates ripples
+    that shape all subsequent manifestation.
   archetype_focus:
   - potentiator
   - matrix

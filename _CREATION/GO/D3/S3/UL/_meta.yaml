@@ -115,8 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: CH₄ — simplest alkane, product of methanogenic archaea, potent greenhouse gas. First organic molecule in prebiotic
-    chemistry.
+  description: CH₄ — simplest alkane, product of methanogenic archaea, potent greenhouse
+    gas. First organic molecule in prebiotic chemistry.
   archetype_focus:
   - potentiator
   - matrix

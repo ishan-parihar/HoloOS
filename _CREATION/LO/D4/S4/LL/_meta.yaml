@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: The entity's identity becomes love-defined — 'I am that which loves' replaces 'I am that which knows'.
+  description: The entity's identity becomes love-defined — 'I am that which loves'
+    replaces 'I am that which knows'.
   archetype_focus:
   - significator
   - matrix

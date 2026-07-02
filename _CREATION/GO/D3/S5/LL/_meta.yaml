@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Polypeptide tertiary structures — alpha-helices, beta-sheets, chaperone-guided collapse into functional conformations.
+  description: Polypeptide tertiary structures — alpha-helices, beta-sheets, chaperone-guided
+    collapse into functional conformations.
   archetype_focus:
   - transformation
   - great_way

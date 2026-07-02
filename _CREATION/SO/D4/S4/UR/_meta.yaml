@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Formalized practices for archetypal engagement — ceremony, invocation, meditation techniques, energy work.
+  description: Formalized practices for archetypal engagement — ceremony, invocation,
+    meditation techniques, energy work.
   archetype_focus:
   - catalyst
   - transformation

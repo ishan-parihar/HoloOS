@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Arthropods, mollusks, vertebrates — organ systems, centralized nervous system, advanced behavior and learning.
+  description: Arthropods, mollusks, vertebrates — organ systems, centralized nervous
+    system, advanced behavior and learning.
   archetype_focus:
   - significator
   - great_way

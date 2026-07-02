@@ -115,8 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Understanding of the Logos-level laws governing archetypal interaction — free will, confusion, polarization,
-    harvest.
+  description: Understanding of the Logos-level laws governing archetypal interaction
+    — free will, confusion, polarization, harvest.
   archetype_focus:
   - great_way
   - transformation

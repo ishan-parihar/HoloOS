@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: The mind becomes transparent to its own processes — no hidden biases, no unconscious distortions. Perfect clarity.
+  description: The mind becomes transparent to its own processes — no hidden biases,
+    no unconscious distortions. Perfect clarity.
   archetype_focus:
   - significator
   - matrix

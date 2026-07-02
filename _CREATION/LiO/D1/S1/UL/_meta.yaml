@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Raw seeing — the first undistorted perception of what-is. The eye opens without judgment or interpretation.
+  description: Raw seeing — the first undistorted perception of what-is. The eye opens
+    without judgment or interpretation.
   archetype_focus:
   - matrix
   - catalyst

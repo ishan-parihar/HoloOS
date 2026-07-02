@@ -115,8 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Actinide series capstone — heavy, radioactive, fissionable. Embodies deep-time decay chains and nuclear energy
-    potential.
+  description: Actinide series capstone — heavy, radioactive, fissionable. Embodies
+    deep-time decay chains and nuclear energy potential.
   archetype_focus:
   - transformation
   - choice

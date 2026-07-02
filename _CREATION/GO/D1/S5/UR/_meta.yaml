@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Quark-antiquark pairs — pions, kaons, rho mesons — serving as virtual exchange particles in nuclear force propagation.
+  description: Quark-antiquark pairs — pions, kaons, rho mesons — serving as virtual
+    exchange particles in nuclear force propagation.
   archetype_focus:
   - potentiator
   - catalyst

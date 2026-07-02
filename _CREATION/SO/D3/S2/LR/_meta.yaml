@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Hierarchical ordering — Lesser Cycle vs Greater Cycle, reservoir vs currency archetypes, layer 1 vs layer 2.
+  description: Hierarchical ordering — Lesser Cycle vs Greater Cycle, reservoir vs
+    currency archetypes, layer 1 vs layer 2.
   archetype_focus:
   - great_way
   - significator

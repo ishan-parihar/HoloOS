@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: The 22 major arcana crystallize into functional roles — Magician, High Priestess, Empress, Emperor, etc.
+  description: The 22 major arcana crystallize into functional roles — Magician, High
+    Priestess, Empress, Emperor, etc.
   archetype_focus:
   - significator
   - transformation

@@ -115,8 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Nucleus-bearing cell — endosymbiotic mitochondria, endoplasmic reticulum, Golgi apparatus. The unit of complex
-    life.
+  description: Nucleus-bearing cell — endosymbiotic mitochondria, endoplasmic reticulum,
+    Golgi apparatus. The unit of complex life.
   archetype_focus:
   - significator
   - great_way

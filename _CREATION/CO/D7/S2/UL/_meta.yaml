@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: The Logos completes its own self-knowledge — it knows itself in totality, without remainder.
+  description: The Logos completes its own self-knowledge — it knows itself in totality,
+    without remainder.
   archetype_focus:
   - significator
   - matrix

@@ -115,8 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Main-sequence stars — hydrogen fusion, spectral classes O-M, stellar nucleosynthesis forging elements up to
-    iron.
+  description: Main-sequence stars — hydrogen fusion, spectral classes O-M, stellar
+    nucleosynthesis forging elements up to iron.
   archetype_focus:
   - potentiator
   - transformation

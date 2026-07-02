@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Formalized knowing-techniques — meditation, study, contemplation, prayer. The pedagogy of light.
+  description: Formalized knowing-techniques — meditation, study, contemplation, prayer.
+    The pedagogy of light.
   archetype_focus:
   - matrix
   - great_way

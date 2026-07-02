@@ -115,8 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Rocky worlds — Mercury, Venus, Earth, Mars. Core-mantle-crust differentiation, magnetic fields, geological
-    activity.
+  description: Rocky worlds — Mercury, Venus, Earth, Mars. Core-mantle-crust differentiation,
+    magnetic fields, geological activity.
   archetype_focus:
   - matrix
   - significator

@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Complete knowledge of all archetypal patterns and their interactions — the cosmic Tarot read in full.
+  description: Complete knowledge of all archetypal patterns and their interactions
+    — the cosmic Tarot read in full.
   archetype_focus:
   - significator
   - matrix

@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Discriminative insight — the ability to distinguish true from false, real from illusory. Viveka, discernment.
+  description: Discriminative insight — the ability to distinguish true from false,
+    real from illusory. Viveka, discernment.
   archetype_focus:
   - catalyst
   - choice

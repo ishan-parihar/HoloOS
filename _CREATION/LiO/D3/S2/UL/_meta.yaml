@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Empirical light — observation, hypothesis, experiment, theory. The scientific method as organized seeing.
+  description: Empirical light — observation, hypothesis, experiment, theory. The
+    scientific method as organized seeing.
   archetype_focus:
   - catalyst
   - matrix

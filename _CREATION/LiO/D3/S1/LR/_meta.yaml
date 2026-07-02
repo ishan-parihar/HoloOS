@@ -115,8 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Rational light — the systematic organization of knowledge through reason. Aristotle, Kant, the architecture
-    of logic.
+  description: Rational light — the systematic organization of knowledge through reason.
+    Aristotle, Kant, the architecture of logic.
   archetype_focus:
   - significator
   - great_way

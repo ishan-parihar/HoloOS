@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: The full causal spectrum is realized — every possible causal pattern has been instantiated and integrated.
+  description: The full causal spectrum is realized — every possible causal pattern
+    has been instantiated and integrated.
   archetype_focus:
   - matrix
   - significator

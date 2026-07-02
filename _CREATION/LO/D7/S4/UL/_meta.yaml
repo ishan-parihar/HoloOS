@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: The love octave interfaces with the light octave — love becomes illumination, compassion becomes wisdom.
+  description: The love octave interfaces with the light octave — love becomes illumination,
+    compassion becomes wisdom.
   archetype_focus:
   - catalyst
   - potentiator

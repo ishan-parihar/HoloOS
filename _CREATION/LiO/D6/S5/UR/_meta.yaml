@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Light transcends all categories — it cannot be named, only experienced. The apophatic light beyond light.
+  description: Light transcends all categories — it cannot be named, only experienced.
+    The apophatic light beyond light.
   archetype_focus:
   - significator
   - matrix

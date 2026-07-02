@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Twenty proteinogenic amino acids — chirality, peptide bond formation, the alphabetic code of biological information.
+  description: Twenty proteinogenic amino acids — chirality, peptide bond formation,
+    the alphabetic code of biological information.
   archetype_focus:
   - significator
   - catalyst

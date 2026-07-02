@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: The terminal element of stellar fusion — peak binding energy per nucleon. Iron-core collapse triggers supernovae.
+  description: The terminal element of stellar fusion — peak binding energy per nucleon.
+    Iron-core collapse triggers supernovae.
   archetype_focus:
   - significator
   - transformation

@@ -115,8 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Eusocial insects, wolf packs, chimpanzee troops — division of labor, collective intelligence, kin selection,
-    altruism.
+  description: Eusocial insects, wolf packs, chimpanzee troops — division of labor,
+    collective intelligence, kin selection, altruism.
   archetype_focus:
   - experience
   - great_way

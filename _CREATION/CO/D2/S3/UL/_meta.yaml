@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Quality becomes proto-symbolic — the quality 'points to' something beyond itself. The birth of reference.
+  description: Quality becomes proto-symbolic — the quality 'points to' something
+    beyond itself. The birth of reference.
   archetype_focus:
   - catalyst
   - great_way

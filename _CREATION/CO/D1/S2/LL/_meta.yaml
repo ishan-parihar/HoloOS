@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: The first 'inside' — awareness becomes aware of itself as having interiority. The birth of subjective experience.
+  description: The first 'inside' — awareness becomes aware of itself as having interiority.
+    The birth of subjective experience.
   archetype_focus:
   - significator
   - matrix

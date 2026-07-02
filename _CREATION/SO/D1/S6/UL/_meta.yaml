@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: First accumulation of catalyst-residue — karma as archetypal imprint. Sets the trajectory for future incarnations.
+  description: First accumulation of catalyst-residue — karma as archetypal imprint.
+    Sets the trajectory for future incarnations.
   archetype_focus:
   - transformation
   - catalyst

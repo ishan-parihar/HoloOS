@@ -115,8 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Bacteria and archaea — membrane-bound, no nucleus, circular DNA, binary fission. Earth's oldest and most abundant
-    life form.
+  description: Bacteria and archaea — membrane-bound, no nucleus, circular DNA, binary
+    fission. Earth's oldest and most abundant life form.
   archetype_focus:
   - matrix
   - catalyst

@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Objectless compassion — love that has no 'for whom' but simply IS. The love that is the nature of awareness.
+  description: Objectless compassion — love that has no 'for whom' but simply IS.
+    The love that is the nature of awareness.
   archetype_focus:
   - matrix
   - significator

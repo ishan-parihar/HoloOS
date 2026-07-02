@@ -115,8 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Biofilm communities — quorum sensing, horizontal gene transfer, collective antibiotic resistance. Emergent
-    superorganism behavior.
+  description: Biofilm communities — quorum sensing, horizontal gene transfer, collective
+    antibiotic resistance. Emergent superorganism behavior.
   archetype_focus:
   - experience
   - significator

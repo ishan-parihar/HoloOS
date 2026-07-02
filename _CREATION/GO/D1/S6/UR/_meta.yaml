@@ -115,8 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Eight-color gluon field carrying the SU(3) strong force — self-interacting gauge bosons that confine quarks
-    into hadrons.
+  description: Eight-color gluon field carrying the SU(3) strong force — self-interacting
+    gauge bosons that confine quarks into hadrons.
   archetype_focus:
   - catalyst
   - transformation

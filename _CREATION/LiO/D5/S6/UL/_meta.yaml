@@ -115,8 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Teaching directed toward all beings — the bodhisattva ideal, the philosopher-king, the servant-leader who shares
-    wisdom.
+  description: Teaching directed toward all beings — the bodhisattva ideal, the philosopher-king,
+    the servant-leader who shares wisdom.
   archetype_focus:
   - great_way
   - significator

@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: The 22 major arcana fully instantiated — each archetype a stable, accessible field of consciousness.
+  description: The 22 major arcana fully instantiated — each archetype a stable, accessible
+    field of consciousness.
   archetype_focus:
   - significator
   - matrix

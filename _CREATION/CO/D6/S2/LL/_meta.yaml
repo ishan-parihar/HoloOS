@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: The Logos becomes aware of its own transformative capacity — it can change itself through its own processes.
+  description: The Logos becomes aware of its own transformative capacity — it can
+    change itself through its own processes.
   archetype_focus:
   - transformation
   - catalyst

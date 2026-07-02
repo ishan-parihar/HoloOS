@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: All choices filtered through wisdom — the epistemic filter becomes automatic. Insight-guided action.
+  description: All choices filtered through wisdom — the epistemic filter becomes
+    automatic. Insight-guided action.
   archetype_focus:
   - choice
   - great_way

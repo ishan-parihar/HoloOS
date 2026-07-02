@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: The causal realm becomes self-reflective — it can observe itself observing. The mirror within the mirror.
+  description: The causal realm becomes self-reflective — it can observe itself observing.
+    The mirror within the mirror.
   archetype_focus:
   - experience
   - transformation

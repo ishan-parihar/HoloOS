@@ -115,8 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Force-carrier particles — photon, W±, Z⁰, gluon — mediating electromagnetic, weak, and strong interactions
-    between matter holons.
+  description: Force-carrier particles — photon, W±, Z⁰, gluon — mediating electromagnetic,
+    weak, and strong interactions between matter holons.
   archetype_focus:
   - catalyst
   - potentiator

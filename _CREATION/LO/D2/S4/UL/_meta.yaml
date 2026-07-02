@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: How eros, agape, and silia interact — passionate love tempered by grace, kinship deepened by desire.
+  description: How eros, agape, and silia interact — passionate love tempered by grace,
+    kinship deepened by desire.
   archetype_focus:
   - catalyst
   - transformation

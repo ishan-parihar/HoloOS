@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Phospholipid membranes — self-assembling amphiphilic boundaries that create the first cell compartment.
+  description: Phospholipid membranes — self-assembling amphiphilic boundaries that
+    create the first cell compartment.
   archetype_focus:
   - great_way
   - matrix

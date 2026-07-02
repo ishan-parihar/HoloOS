@@ -115,8 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: The entity's archetypal configuration reaches harvest-threshold — polarity sufficiently crystallized for dimensional
-    transition.
+  description: The entity's archetypal configuration reaches harvest-threshold — polarity
+    sufficiently crystallized for dimensional transition.
   archetype_focus:
   - significator
   - choice

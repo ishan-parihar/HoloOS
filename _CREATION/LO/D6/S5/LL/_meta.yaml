@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Love transcends all categories — it cannot be named, only experienced. The apophatic love beyond love.
+  description: Love transcends all categories — it cannot be named, only experienced.
+    The apophatic love beyond love.
   archetype_focus:
   - significator
   - matrix

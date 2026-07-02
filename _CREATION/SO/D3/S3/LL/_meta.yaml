@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: The Hero's Journey, the alchemical opus, the Rosy Cross — archetypes tell stories through sequential activation.
+  description: The Hero's Journey, the alchemical opus, the Rosy Cross — archetypes
+    tell stories through sequential activation.
   archetype_focus:
   - transformation
   - experience

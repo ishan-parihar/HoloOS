@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Light expressed through systematic thought — treatises, dialogues, the architecture of understanding.
+  description: Light expressed through systematic thought — treatises, dialogues,
+    the architecture of understanding.
   archetype_focus:
   - significator
   - great_way

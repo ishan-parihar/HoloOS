@@ -115,8 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Proton and neutron composite structures — three-quark baryons held by residual strong force. The nuclear binding
-    threshold.
+  description: Proton and neutron composite structures — three-quark baryons held
+    by residual strong force. The nuclear binding threshold.
   archetype_focus:
   - matrix
   - great_way

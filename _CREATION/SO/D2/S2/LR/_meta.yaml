@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Service-to-self orientation — the archetypal gradient toward control, hierarchy, and self-accumulation.
+  description: Service-to-self orientation — the archetypal gradient toward control,
+    hierarchy, and self-accumulation.
   archetype_focus:
   - matrix
   - catalyst

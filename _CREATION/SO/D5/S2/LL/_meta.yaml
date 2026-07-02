@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Living archetypes through personality — the Magician as healer, the Empress as nurturer, the Tower as destroyer-renewer.
+  description: Living archetypes through personality — the Magician as healer, the
+    Empress as nurturer, the Tower as destroyer-renewer.
   archetype_focus:
   - significator
   - catalyst

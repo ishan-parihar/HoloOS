@@ -115,8 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Chitinous-walled decomposer — hyphal networks, absorptive nutrition, mycorrhizal symbiosis. The underground
-    internet.
+  description: Chitinous-walled decomposer — hyphal networks, absorptive nutrition,
+    mycorrhizal symbiosis. The underground internet.
   archetype_focus:
   - matrix
   - great_way

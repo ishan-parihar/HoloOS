@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Formalized love-techniques — prayer, metta meditation, love-kindness practice, ceremony of union.
+  description: Formalized love-techniques — prayer, metta meditation, love-kindness
+    practice, ceremony of union.
   archetype_focus:
   - catalyst
   - matrix

@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: The perceptual field achieves perfect resonance — seeing without distortion, hearing without projection.
+  description: The perceptual field achieves perfect resonance — seeing without distortion,
+    hearing without projection.
   archetype_focus:
   - experience
   - catalyst

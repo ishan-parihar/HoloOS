@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Awareness of the quality-system as a whole — the Logos becomes conscious of its own architecture.
+  description: Awareness of the quality-system as a whole — the Logos becomes conscious
+    of its own architecture.
   archetype_focus:
   - significator
   - experience

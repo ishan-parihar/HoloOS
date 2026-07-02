@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: How civilizations integrate archetypal patterns — founding myths, national narratives, cultural shadow work.
+  description: How civilizations integrate archetypal patterns — founding myths, national
+    narratives, cultural shadow work.
   archetype_focus:
   - great_way
   - significator

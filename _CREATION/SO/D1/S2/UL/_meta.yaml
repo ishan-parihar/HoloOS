@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: The first named role — seed of all 22 major arcana. A proto-image around which the subtle body organizes.
+  description: The first named role — seed of all 22 major arcana. A proto-image around
+    which the subtle body organizes.
   archetype_focus:
   - significator
   - matrix

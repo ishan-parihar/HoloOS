@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Mycorrhizal webs, lichen partnerships, coral-zooxanthellae — obligate and facultative mutualism across taxa.
+  description: Mycorrhizal webs, lichen partnerships, coral-zooxanthellae — obligate
+    and facultative mutualism across taxa.
   archetype_focus:
   - experience
   - matrix

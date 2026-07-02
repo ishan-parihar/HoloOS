@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Transition from systematic knowledge to living communion with the archetypal field. Theoretical → experiential.
+  description: Transition from systematic knowledge to living communion with the archetypal
+    field. Theoretical → experiential.
   archetype_focus:
   - choice
   - experience

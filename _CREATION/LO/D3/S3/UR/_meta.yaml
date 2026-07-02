@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Communal love — the bonds that hold communities together, the love of shared struggle and shared joy.
+  description: Communal love — the bonds that hold communities together, the love
+    of shared struggle and shared joy.
   archetype_focus:
   - great_way
   - significator

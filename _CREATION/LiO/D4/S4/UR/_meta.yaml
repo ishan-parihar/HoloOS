@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: The entity's identity becomes light-defined — 'I am that which sees' replaces 'I am that which loves'.
+  description: The entity's identity becomes light-defined — 'I am that which sees'
+    replaces 'I am that which loves'.
   archetype_focus:
   - significator
   - great_way

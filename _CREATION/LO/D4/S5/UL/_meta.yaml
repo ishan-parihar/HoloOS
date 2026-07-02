@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: The empathic field achieves perfect resonance — feeling others' states without distortion or projection.
+  description: The empathic field achieves perfect resonance — feeling others' states
+    without distortion or projection.
   archetype_focus:
   - experience
   - catalyst

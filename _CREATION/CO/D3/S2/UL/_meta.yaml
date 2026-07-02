@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Qualities organize into formal systems — axioms, theorems, derivations. The mathematical Logos takes shape.
+  description: Qualities organize into formal systems — axioms, theorems, derivations.
+    The mathematical Logos takes shape.
   archetype_focus:
   - great_way
   - significator

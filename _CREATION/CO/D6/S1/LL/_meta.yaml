@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: The Logos recognizes itself in its own qualities — the mirror-stage of causal consciousness.
+  description: The Logos recognizes itself in its own qualities — the mirror-stage
+    of causal consciousness.
   archetype_focus:
   - significator
   - matrix

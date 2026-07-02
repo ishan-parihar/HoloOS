@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Two qualities arise in relation — the first polarity. Light/dark, form/formless, being/non-being.
+  description: Two qualities arise in relation — the first polarity. Light/dark, form/formless,
+    being/non-being.
   archetype_focus:
   - catalyst
   - choice

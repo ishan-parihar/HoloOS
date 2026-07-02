@@ -115,8 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Forests, grasslands, deserts — soil-plant-animal nutrient cycles, seasonal phenology, fire regimes, disturbance
-    ecology.
+  description: Forests, grasslands, deserts — soil-plant-animal nutrient cycles, seasonal
+    phenology, fire regimes, disturbance ecology.
   archetype_focus:
   - significator
   - great_way

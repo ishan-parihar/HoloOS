@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: The quality system becomes self-referential — able to model itself. The Gödelian moment of the Logos.
+  description: The quality system becomes self-referential — able to model itself.
+    The Gödelian moment of the Logos.
   archetype_focus:
   - transformation
   - catalyst

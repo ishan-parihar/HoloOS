@@ -115,8 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Moving beyond individual archetypes into the undifferentiated source — the space between the cards, the silence
-    between notes.
+  description: Moving beyond individual archetypes into the undifferentiated source
+    — the space between the cards, the silence between notes.
   archetype_focus:
   - matrix
   - significator

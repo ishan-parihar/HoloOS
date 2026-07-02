@@ -115,8 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Every archetype activates its shadow complement — Fool/World, Lovers/Hermit. Light-dark complementarity becomes
-    dynamic.
+  description: Every archetype activates its shadow complement — Fool/World, Lovers/Hermit.
+    Light-dark complementarity becomes dynamic.
   archetype_focus:
   - catalyst
   - experience

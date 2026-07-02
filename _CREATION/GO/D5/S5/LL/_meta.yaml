@@ -115,8 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Cetaceans, primates, corvids — tool use, culture transmission, self-recognition, theory of mind, recursive
-    planning.
+  description: Cetaceans, primates, corvids — tool use, culture transmission, self-recognition,
+    theory of mind, recursive planning.
   archetype_focus:
   - transformation
   - significator

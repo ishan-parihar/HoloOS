@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Sponges, cnidarians, flatworms — tissue-level organization, radial or bilateral symmetry, minimal cephalization.
+  description: Sponges, cnidarians, flatworms — tissue-level organization, radial
+    or bilateral symmetry, minimal cephalization.
   archetype_focus:
   - catalyst
   - experience

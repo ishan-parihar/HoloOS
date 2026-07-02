@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Atmospheric microbiota, migratory flyways, aerial plankton — wind-dispersed life, atmospheric chemistry interactions.
+  description: Atmospheric microbiota, migratory flyways, aerial plankton — wind-dispersed
+    life, atmospheric chemistry interactions.
   archetype_focus:
   - catalyst
   - transformation

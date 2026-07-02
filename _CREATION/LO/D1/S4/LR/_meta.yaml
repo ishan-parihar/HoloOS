@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: The spontaneous urge to nurture — agape as selfless giving, the maternal/paternal archetype activated.
+  description: The spontaneous urge to nurture — agape as selfless giving, the maternal/paternal
+    archetype activated.
   archetype_focus:
   - great_way
   - significator

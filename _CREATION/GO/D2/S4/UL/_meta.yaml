@@ -115,8 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Noble gas with full outer shell — glows red-orange in discharge tubes. Symbol of artificial illumination and
-    sign technology.
+  description: Noble gas with full outer shell — glows red-orange in discharge tubes.
+    Symbol of artificial illumination and sign technology.
   archetype_focus:
   - potentiator
   - experience

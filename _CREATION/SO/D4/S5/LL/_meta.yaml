@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: The shared morphic field of archetypal resonance — how group practice amplifies individual archetypal contact.
+  description: The shared morphic field of archetypal resonance — how group practice
+    amplifies individual archetypal contact.
   archetype_focus:
   - significator
   - experience

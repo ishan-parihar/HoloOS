@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: The complete causal matrix achieves synthesis — every cause-effect chain integrated into unified awareness.
+  description: The complete causal matrix achieves synthesis — every cause-effect
+    chain integrated into unified awareness.
   archetype_focus:
   - significator
   - great_way

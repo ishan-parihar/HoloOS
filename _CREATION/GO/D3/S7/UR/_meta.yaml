@@ -115,8 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Deoxyribonucleic acid — complementary base-pairing, semi-conservative replication, the hereditary molecule.
-    Bridge to cellular scale.
+  description: Deoxyribonucleic acid — complementary base-pairing, semi-conservative
+    replication, the hereditary molecule. Bridge to cellular scale.
   archetype_focus:
   - significator
   - choice

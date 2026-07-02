@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: All choices filtered through love — the ethical filter becomes automatic. Compassion-guided action.
+  description: All choices filtered through love — the ethical filter becomes automatic.
+    Compassion-guided action.
   archetype_focus:
   - choice
   - great_way

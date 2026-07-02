@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: H₂O — universal solvent, hydrogen-bonded network, anomalous density curve. The medium of all known life.
+  description: H₂O — universal solvent, hydrogen-bonded network, anomalous density
+    curve. The medium of all known life.
   archetype_focus:
   - matrix
   - potentiator

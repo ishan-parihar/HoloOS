@@ -115,8 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Acellular obligate parasite — capsid, genome, no metabolism. Exists at the boundary of living and non-living.
-    Bridge to organismic scale.
+  description: Acellular obligate parasite — capsid, genome, no metabolism. Exists
+    at the boundary of living and non-living. Bridge to organismic scale.
   archetype_focus:
   - choice
   - transformation

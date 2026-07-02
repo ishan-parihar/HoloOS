@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Cosmic web filaments — hot gas between galaxies, voids, large-scale structure from primordial density fluctuations.
+  description: Cosmic web filaments — hot gas between galaxies, voids, large-scale
+    structure from primordial density fluctuations.
   archetype_focus:
   - experience
   - matrix

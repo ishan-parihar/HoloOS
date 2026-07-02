@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Sub-Logos scale — archetypal domains map to planetary bodies. Sun=Mars/Venus polarity, Saturn=limitation, Jupiter=expansion.
+  description: Sub-Logos scale — archetypal domains map to planetary bodies. Sun=Mars/Venus
+    polarity, Saturn=limitation, Jupiter=expansion.
   archetype_focus:
   - great_way
   - matrix

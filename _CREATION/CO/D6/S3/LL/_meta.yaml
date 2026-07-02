@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: The 'Great Way' archetype activates at causal level — the path through the cosmos becomes visible.
+  description: The 'Great Way' archetype activates at causal level — the path through
+    the cosmos becomes visible.
   archetype_focus:
   - great_way
   - significator

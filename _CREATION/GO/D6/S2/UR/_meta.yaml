@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Coral reefs, kelp forests, freshwater lakes — aquatic food webs, thermal stratification, dissolved gas cycling.
+  description: Coral reefs, kelp forests, freshwater lakes — aquatic food webs, thermal
+    stratification, dissolved gas cycling.
   archetype_focus:
   - potentiator
   - experience

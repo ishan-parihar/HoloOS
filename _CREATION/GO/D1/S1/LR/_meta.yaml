@@ -115,8 +115,9 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: The six-flavor quark field — up, down, charm, strange, top, bottom — confined by gluon exchange within hadronic
-    boundaries. First discrete matter-holon in the Gross Octave.
+  description: The six-flavor quark field — up, down, charm, strange, top, bottom
+    — confined by gluon exchange within hadronic boundaries. First discrete matter-holon
+    in the Gross Octave.
   archetype_focus:
   - matrix
   - catalyst

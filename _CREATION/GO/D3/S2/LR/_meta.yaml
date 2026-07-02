@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: CO₂ — photosynthetic substrate, greenhouse gas, carbon-cycle pivot. Mediates atmosphere-biosphere energy exchange.
+  description: CO₂ — photosynthetic substrate, greenhouse gas, carbon-cycle pivot.
+    Mediates atmosphere-biosphere energy exchange.
   archetype_focus:
   - catalyst
   - experience

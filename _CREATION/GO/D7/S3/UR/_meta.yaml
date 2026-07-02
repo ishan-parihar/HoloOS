@@ -115,8 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Spiral and elliptical galaxies — 100-400 billion stars, dark matter halos, supermassive black holes, spiral
-    arms.
+  description: Spiral and elliptical galaxies — 100-400 billion stars, dark matter
+    halos, supermassive black holes, spiral arms.
   archetype_focus:
   - catalyst
   - great_way

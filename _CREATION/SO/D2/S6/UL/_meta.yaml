@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: How archetypes relate to each other — the Tree of Life, Tarot spreads, astrological aspects. Relational web.
+  description: How archetypes relate to each other — the Tree of Life, Tarot spreads,
+    astrological aspects. Relational web.
   archetype_focus:
   - experience
   - significator

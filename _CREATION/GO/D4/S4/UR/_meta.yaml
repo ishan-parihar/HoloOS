@@ -115,8 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Heterotrophic motile cell — centrioles, lysosomes, no cell wall. Consumes, moves, sends signals. Precursor
-    to nervous tissue.
+  description: Heterotrophic motile cell — centrioles, lysosomes, no cell wall. Consumes,
+    moves, sends signals. Precursor to nervous tissue.
   archetype_focus:
   - catalyst
   - transformation

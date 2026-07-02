@@ -115,8 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Biomes at continental scale — taiga, tropical rainforest, tundra. Climate-vegetation-soil feedback loops over
-    millennia.
+  description: Biomes at continental scale — taiga, tropical rainforest, tundra. Climate-vegetation-soil
+    feedback loops over millennia.
   archetype_focus:
   - significator
   - great_way

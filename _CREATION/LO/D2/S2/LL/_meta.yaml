@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Unconditional giving — love without expectation, selfless care, the love that asks nothing in return.
+  description: Unconditional giving — love without expectation, selfless care, the
+    love that asks nothing in return.
   archetype_focus:
   - great_way
   - significator

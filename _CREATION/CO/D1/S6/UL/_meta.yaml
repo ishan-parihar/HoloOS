@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: The four fundamental drives crystallize — eros, agape, agency, communion. The energetic skeleton of all becoming.
+  description: The four fundamental drives crystallize — eros, agape, agency, communion.
+    The energetic skeleton of all becoming.
   archetype_focus:
   - transformation
   - matrix

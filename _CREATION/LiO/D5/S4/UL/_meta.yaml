@@ -115,8 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Light expressed through empirical investigation — the joy of discovery, the beauty of explanation, the power
-    of prediction.
+  description: Light expressed through empirical investigation — the joy of discovery,
+    the beauty of explanation, the power of prediction.
   archetype_focus:
   - catalyst
   - transformation

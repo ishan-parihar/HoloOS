@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Compassion without limit — extending to every being in every realm, without exception or hesitation.
+  description: Compassion without limit — extending to every being in every realm,
+    without exception or hesitation.
   archetype_focus:
   - great_way
   - experience

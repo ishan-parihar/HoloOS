@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Service-to-others orientation — the archetypal gradient toward communion, empathy, and self-transcendence.
+  description: Service-to-others orientation — the archetypal gradient toward communion,
+    empathy, and self-transcendence.
   archetype_focus:
   - great_way
   - choice

@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Love crystallizes into moral principles — 'love thy neighbor', ahimsa, the golden rule. Love as ethical law.
+  description: Love crystallizes into moral principles — 'love thy neighbor', ahimsa,
+    the golden rule. Love as ethical law.
   archetype_focus:
   - great_way
   - significator

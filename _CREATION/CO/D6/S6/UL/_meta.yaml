@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: The causal realm achieves infinite self-reflection — it can contain itself as its own content.
+  description: The causal realm achieves infinite self-reflection — it can contain
+    itself as its own content.
   archetype_focus:
   - transformation
   - choice

@@ -115,8 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Closed-shell noble gas — two protons, two neutrons, two electrons. Inert, photophobic, second-most-abundant
-    element in the cosmos.
+  description: Closed-shell noble gas — two protons, two neutrons, two electrons.
+    Inert, photophobic, second-most-abundant element in the cosmos.
   archetype_focus:
   - significator
   - great_way

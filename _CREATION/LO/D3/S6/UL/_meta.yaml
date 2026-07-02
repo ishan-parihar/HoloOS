@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: The moral architecture of love — how love generates ethical obligation, how ethics sustains love.
+  description: The moral architecture of love — how love generates ethical obligation,
+    how ethics sustains love.
   archetype_focus:
   - significator
   - great_way

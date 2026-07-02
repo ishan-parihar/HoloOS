@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: How wisdom and discernment interact — knowing when to act and when to wait, seeing and selecting.
+  description: How wisdom and discernment interact — knowing when to act and when
+    to wait, seeing and selecting.
   archetype_focus:
   - transformation
   - great_way

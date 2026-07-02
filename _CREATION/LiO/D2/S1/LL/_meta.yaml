@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Contemplative knowing — deep, slow, accumulated understanding. The patience of the sage, the depth of the well.
+  description: Contemplative knowing — deep, slow, accumulated understanding. The
+    patience of the sage, the depth of the well.
   archetype_focus:
   - significator
   - matrix

@@ -115,8 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Dynamics of positive/negative polarity across 7 density levels — harvest threshold, service gradients, veil
-    mechanics.
+  description: Dynamics of positive/negative polarity across 7 density levels — harvest
+    threshold, service gradients, veil mechanics.
   archetype_focus:
   - catalyst
   - choice

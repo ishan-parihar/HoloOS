@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Awareness that contains all archetypes without being any — the mirror that reflects all faces. Universal observer.
+  description: Awareness that contains all archetypes without being any — the mirror
+    that reflects all faces. Universal observer.
   archetype_focus:
   - significator
   - experience

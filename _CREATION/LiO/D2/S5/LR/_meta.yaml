@@ -115,8 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: The qualitative texture of different knowing-types — the warmth of wisdom, the clarity of gnosis, the precision
-    of discernment.
+  description: The qualitative texture of different knowing-types — the warmth of
+    wisdom, the clarity of gnosis, the precision of discernment.
   archetype_focus:
   - experience
   - significator

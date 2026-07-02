@@ -115,8 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Alkali metal — the lightest solid element. Highly reactive, electropositive, bridging inert gases and reactive
-    metals.
+  description: Alkali metal — the lightest solid element. Highly reactive, electropositive,
+    bridging inert gases and reactive metals.
   archetype_focus:
   - catalyst
   - matrix

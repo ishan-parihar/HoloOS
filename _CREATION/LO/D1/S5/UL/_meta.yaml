@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Direct experience of being connected — the felt sense of communion that precedes all conceptual models.
+  description: Direct experience of being connected — the felt sense of communion
+    that precedes all conceptual models.
   archetype_focus:
   - experience
   - matrix

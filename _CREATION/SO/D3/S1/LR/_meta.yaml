@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Recognition of family resemblances among archetypes — the 8-fold classification (M, P, C, E, S, T, G, Ch).
+  description: Recognition of family resemblances among archetypes — the 8-fold classification
+    (M, P, C, E, S, T, G, Ch).
   archetype_focus:
   - significator
   - matrix

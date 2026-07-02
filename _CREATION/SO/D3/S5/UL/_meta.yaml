@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: The entity knows its own archetype configuration — significator crystallized, full self-model operational.
+  description: The entity knows its own archetype configuration — significator crystallized,
+    full self-model operational.
   archetype_focus:
   - significator
   - matrix

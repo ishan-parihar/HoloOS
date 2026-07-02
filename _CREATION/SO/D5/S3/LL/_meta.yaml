@@ -115,8 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: 'Archetypal transmutation of catalyst — alchemical prima materia transformed through initiatic stages: calcination
-    to coagulation.'
+  description: 'Archetypal transmutation of catalyst — alchemical prima materia transformed
+    through initiatic stages: calcination to coagulation.'
   archetype_focus:
   - transformation
   - potentiator

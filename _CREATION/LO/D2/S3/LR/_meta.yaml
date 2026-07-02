@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Kinship love — friendship, familial love, the bond between those who share history and belonging.
+  description: Kinship love — friendship, familial love, the bond between those who
+    share history and belonging.
   archetype_focus:
   - matrix
   - experience

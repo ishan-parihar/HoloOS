@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Qualities acquire depth — layers of interiority within interiority. The first nesting of subjective states.
+  description: Qualities acquire depth — layers of interiority within interiority.
+    The first nesting of subjective states.
   archetype_focus:
   - matrix
   - significator

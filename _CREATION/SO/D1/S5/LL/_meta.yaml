@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: The field in which archetypal images vibrate — sympathetic resonance between entity template and cosmic patterns.
+  description: The field in which archetypal images vibrate — sympathetic resonance
+    between entity template and cosmic patterns.
   archetype_focus:
   - potentiator
   - experience

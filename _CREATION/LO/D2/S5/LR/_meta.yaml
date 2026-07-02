@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: The qualitative texture of different love-types — the warmth of silia, the fire of eros, the peace of agape.
+  description: The qualitative texture of different love-types — the warmth of silia,
+    the fire of eros, the peace of agape.
   archetype_focus:
   - significator
   - experience

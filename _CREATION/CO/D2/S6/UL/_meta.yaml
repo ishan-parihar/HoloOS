@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Quality structures stabilize into recurring patterns — proto-archetypes emerge from quality matrices.
+  description: Quality structures stabilize into recurring patterns — proto-archetypes
+    emerge from quality matrices.
   archetype_focus:
   - great_way
   - matrix

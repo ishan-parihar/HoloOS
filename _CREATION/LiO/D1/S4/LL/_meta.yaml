@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: The capacity to reflect on one's own knowing — metacognition, the awareness of awareness. The mirror mind.
+  description: The capacity to reflect on one's own knowing — metacognition, the awareness
+    of awareness. The mirror mind.
   archetype_focus:
   - experience
   - significator

@@ -115,8 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Electron, muon, tau and their neutrinos — the lightweight fermion family. Carries charge and weak-isospin identity
-    through the electroweak field.
+  description: Electron, muon, tau and their neutrinos — the lightweight fermion family.
+    Carries charge and weak-isospin identity through the electroweak field.
   archetype_focus:
   - significator
   - matrix

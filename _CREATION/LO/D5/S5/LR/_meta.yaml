@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: The willingness to give all for love — martyrdom, self-offering, the ultimate expression of agape.
+  description: The willingness to give all for love — martyrdom, self-offering, the
+    ultimate expression of agape.
   archetype_focus:
   - significator
   - choice

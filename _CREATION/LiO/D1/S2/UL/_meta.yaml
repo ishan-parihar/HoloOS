@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Insight — the flash of understanding that illuminates. Theureka, the 'aha' moment, sudden knowing.
+  description: Insight — the flash of understanding that illuminates. Theureka, the
+    'aha' moment, sudden knowing.
   archetype_focus:
   - potentiator
   - experience

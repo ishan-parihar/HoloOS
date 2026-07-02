@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Deep-sea vents, soil microbiomes, gut flora — chemosynthetic and fermentative networks. Earth's oldest ecosystems.
+  description: Deep-sea vents, soil microbiomes, gut flora — chemosynthetic and fermentative
+    networks. Earth's oldest ecosystems.
   archetype_focus:
   - matrix
   - catalyst

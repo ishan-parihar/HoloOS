@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: The creative urge of the Logos — the desire to manifest, to express, to share being with itself as other.
+  description: The creative urge of the Logos — the desire to manifest, to express,
+    to share being with itself as other.
   archetype_focus:
   - potentiator
   - choice

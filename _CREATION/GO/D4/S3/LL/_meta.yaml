@@ -115,8 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Chloroplast-bearing autotroph — cell wall, central vacuole, photosynthetic thylakoid membranes. Solar energy
-    transducer.
+  description: Chloroplast-bearing autotroph — cell wall, central vacuole, photosynthetic
+    thylakoid membranes. Solar energy transducer.
   archetype_focus:
   - potentiator
   - experience

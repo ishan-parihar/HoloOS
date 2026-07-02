@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Archetypal structures crystallize into stable institutions — mystery schools, religious orders, guild systems.
+  description: Archetypal structures crystallize into stable institutions — mystery
+    schools, religious orders, guild systems.
   archetype_focus:
   - great_way
   - matrix

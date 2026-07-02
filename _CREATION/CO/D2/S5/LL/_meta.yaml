@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Qualities organize into normative patterns — 'this way' vs 'that way'. The birth of value, preference, aesthetic.
+  description: Qualities organize into normative patterns — 'this way' vs 'that way'.
+    The birth of value, preference, aesthetic.
   archetype_focus:
   - significator
   - choice

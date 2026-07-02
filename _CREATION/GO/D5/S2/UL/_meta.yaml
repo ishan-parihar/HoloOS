@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Volvox, slime molds, siphonophores — cells loosely cooperating without full differentiation. Proto-social organization.
+  description: Volvox, slime molds, siphonophores — cells loosely cooperating without
+    full differentiation. Proto-social organization.
   archetype_focus:
   - potentiator
   - matrix

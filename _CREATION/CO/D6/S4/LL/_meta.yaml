@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: All causal elements are recognized as interrelated — the web of causation becomes transparent to the Logos.
+  description: All causal elements are recognized as interrelated — the web of causation
+    becomes transparent to the Logos.
   archetype_focus:
   - experience
   - matrix

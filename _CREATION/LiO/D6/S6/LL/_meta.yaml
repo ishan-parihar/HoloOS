@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Light and love become indistinguishable — to truly see is to truly love, and vice versa. Compassionate wisdom.
+  description: Light and love become indistinguishable — to truly see is to truly
+    love, and vice versa. Compassionate wisdom.
   archetype_focus:
   - significator
   - experience

@@ -115,8 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: 'Gaia — the integrated Earth system: atmosphere, hydrosphere, lithosphere, biosphere co-regulating homeostasis.
-    Bridge to planetary scale.'
+  description: 'Gaia — the integrated Earth system: atmosphere, hydrosphere, lithosphere,
+    biosphere co-regulating homeostasis. Bridge to planetary scale.'
   archetype_focus:
   - choice
   - transformation

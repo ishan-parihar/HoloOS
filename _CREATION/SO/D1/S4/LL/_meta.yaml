@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Individual entity holographic template — the soul's configuration matrix. Governs incarnation pattern.
+  description: Individual entity holographic template — the soul's configuration matrix.
+    Governs incarnation pattern.
   archetype_focus:
   - matrix
   - great_way

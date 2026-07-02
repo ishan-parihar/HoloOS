@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Crystallization opens into imaginal synthesis — the rigid structure becomes fluid, alive, creative.
+  description: Crystallization opens into imaginal synthesis — the rigid structure
+    becomes fluid, alive, creative.
   archetype_focus:
   - catalyst
   - experience

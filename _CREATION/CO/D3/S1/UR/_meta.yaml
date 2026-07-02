@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: The first logical relation — quality A implies quality B. The birth of reason, the first structure of the Logos.
+  description: The first logical relation — quality A implies quality B. The birth
+    of reason, the first structure of the Logos.
   archetype_focus:
   - significator
   - matrix

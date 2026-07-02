@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: The primordial element — one proton, one electron. 75% of baryonic matter; fusion fuel for all stellar nucleosynthesis.
+  description: The primordial element — one proton, one electron. 75% of baryonic
+    matter; fusion fuel for all stellar nucleosynthesis.
   archetype_focus:
   - matrix
   - potentiator

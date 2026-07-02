@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: The moral architecture of knowing — how truth-telling sustains community, how knowledge creates responsibility.
+  description: The moral architecture of knowing — how truth-telling sustains community,
+    how knowledge creates responsibility.
   archetype_focus:
   - significator
   - choice

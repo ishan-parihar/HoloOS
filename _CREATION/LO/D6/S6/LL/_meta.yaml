@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Love and wisdom become indistinguishable — to truly know is to truly love, and vice versa. Sophia as love-knowledge.
+  description: Love and wisdom become indistinguishable — to truly know is to truly
+    love, and vice versa. Sophia as love-knowledge.
   archetype_focus:
   - significator
   - experience

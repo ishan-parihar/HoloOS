@@ -115,8 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: Tetravalent backbone of organic chemistry — four covalent bonds, allotropes from diamond to graphene. Bridge
-    to molecular scale.
+  description: Tetravalent backbone of organic chemistry — four covalent bonds, allotropes
+    from diamond to graphene. Bridge to molecular scale.
   archetype_focus:
   - matrix
   - great_way

@@ -115,7 +115,8 @@ kb:
   verification_status: ai-synthesized
   trajectory_vector: undetermined
 holon_class_data:
-  description: The Significator archetype awakens at causal level — the deep pattern that gives meaning to all experience.
+  description: The Significator archetype awakens at causal level — the deep pattern
+    that gives meaning to all experience.
   archetype_focus:
   - significator
   - matrix
