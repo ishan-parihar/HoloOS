@@ -13,7 +13,7 @@ related_documents:
   - _THEORY/02_Ontology/05_Octave_Structure/13_Subtle_Realm_Octave.md
   - _THEORY/02_Ontology/05_Octave_Structure/14_Gross_Realm_Octave.md
 subtitle: "Involution = The Chain of Previous Octaves — The Cross-Octave Greater-Cycle Lineage That Forms the Basis of Our Octave and Its 3rd Density"
-validation_status: "canonical-hypothesis — derived from the dual metabolism via fractal recursion; the cross-octave reading is structurally forced; the count of 3-4 prior octaves is a hypothesis (J-INV-1)"
+validation_status: "canonical-hypothesis — derived from the dual metabolism via fractal recursion; the cross-octave reading is structurally forced; the count of 4 prior octaves is a hypothesis (J-INV-1), articulated in Doc 09i §3.5"
 supersedes_framing: "The prior framing of this document (pre-2026-07-03) treated involution as a 'descent from Source through realms' (Logos → Causal → Subtle → Etheric → Gross). That framing conflated the dimensional architecture of a single octave (causal/subtle/gross realms, Docs 12-14) with the cross-octave involution chain. This correction unifies involution with the previous-octaves concept (Doc 09i)."
 ---
 
@@ -21,7 +21,7 @@ supersedes_framing: "The prior framing of this document (pre-2026-07-03) treated
 
 > **Canonical correction (2026-07-03).** This document was previously framed as a
 > "descent from Source through realms" — a within-octave realm-descent. That framing
-> was a conflation. **Involution IS the chain of 3-4 previous octaves.** They are the
+> was a conflation. **Involution IS the chain of 4 previous octaves.** They are the
 > same thing. The causal/subtle/gross realms are the *dimensional architecture of a
 > single octave* (Docs 12-14), not the involution sequence. This correction unifies
 > Doc 18 with Doc 09i (Previous Octaves) — they describe one ontological structure,
@@ -32,7 +32,7 @@ supersedes_framing: "The prior framing of this document (pre-2026-07-03) treated
 ## 0. Status and Place in Canon
 
 This document specifies what involution **is**: the cross-octave greater-cycle lineage —
-the chain of 3-4 previous octaves whose accumulated Experience (harvest) forms the basis of
+the chain of 4 previous octaves whose accumulated Experience (harvest) forms the basis of
 our current octave and, specifically, of our octave's 3rd density (the density of choice).
 
 Its detailed expansion — the structure of those previous octaves, the chain of transmission,
@@ -47,13 +47,13 @@ split across two documents for navigational clarity**. They are not separate str
 > ([`3_Derivation_Patterns.md`](../../01_Epistemology/3_Derivation_Patterns.md) Pattern 1).
 > The octave is a holon; its greater cycle relates it to the next octave; therefore the
 > "involution" of our octave = the previous octaves' greater-cycle outputs. This is the
-> structural fact; the count of 3-4 is a hypothesis (J-INV-1).
+> structural fact; the count of 4 is a hypothesis (J-INV-1), fully articulated in [Doc 09i §3.5](../07_Derived_Knowledge/09i_Previous_Octaves.md#35-the-four-previous-octaves-a-law-of-one-articulation).
 
 ---
 
 ## 1. What Involution IS
 
-**Involution = the chain of 3-4 previous octaves.**
+**Involution = the chain of 4 previous octaves.**
 
 ```
 Octave N-4         Octave N-3         Octave N-2         Octave N-1         Octave N (ours)
@@ -331,7 +331,7 @@ The `_meta.yaml` field `involution_stage` (proposed in the prior framing) should
 
 ## 9. Summary
 
-1. **Involution = the chain of 3-4 previous octaves.** They are the same thing. Doc 18 (mechanism)
+1. **Involution = the chain of 4 previous octaves.** They are the same thing. Doc 18 (mechanism)
    and Doc 09i (content) are one topic.
 2. **Derived from the trusted anchor** by fractal recursion: the octave is a holon; its greater
    cycle relates it to the next octave; therefore involution = prior octaves' greater-cycle outputs.

@@ -568,7 +568,7 @@ previous. Read in this sequence:
 | 11 | `11_Significator_Valence_*.md` | Valence → type mechanism | canonical-hypothesis |
 | 12–14 | `12/13/14_*_Realm_Octave.md` | Causal, Subtle, Gross octaves | ai-draft / canonical-hypothesis |
 | 15–17 | `15/16/17_*_Bridge.md` | Inter-octave bridges + invariant | ai-draft |
-| 18 | `18_Involution_Sequence.md` | **Involution = the chain of 3-4 previous octaves** (NOT a realm-descent; see Doc 18 §3 for the correction). Paired with Doc 09i. | canonical-hypothesis |
+| 18 | `18_Involution_Sequence.md` | **Involution = the chain of 4 previous octaves** (NOT a realm-descent; see Doc 18 §3). Paired with Doc 09i §3.5 (full 4-octave articulation). | canonical-hypothesis |
 | 19 | `19_Universal_Evolutionary_Protocol.md` | 8-step evolutionary protocol | canonical-hypothesis |
 | 20 | `20_Attractor_Field_Model.md` | A(H) = ⟨A_M, A_P, A_G, Γ⟩ — unified field | canonical-hypothesis |
 
@@ -755,7 +755,7 @@ The active R&D surface. 11 of 29 ontology docs have ZERO CLI implementation. Pri
 2. **Doc 01 (Primordial Architecture)** — model the origin sequence. CLI: `holos origin <holon_id>`.
 3. **Doc 05 (Intelligent Infinity Distribution)** — compute II distribution. CLI: `holos infinity <holon_id>`.
 4. **Docs 15, 16, 17 (Realm Bridges)** — model realm transitions. CLI: `holos bridge-realm`.
-5. **Doc 18 (Involution Sequence)** — trace the cross-octave chain of 3-4 previous octaves (NOT a realm-descent; see Doc 18 §3). CLI: `holos involution <holon_id>`. **Note:** Involution = Previous Octaves (Doc 09i) — they are ONE topic. The realms (causal/subtle/gross, Docs 12-14) are the dimensional architecture WITHIN an octave, NOT the involution chain.
+5. **Doc 18 (Involution Sequence)** — trace the cross-octave chain of 4 previous octaves (NOT a realm-descent; see Doc 18 §3). CLI: `holos involution <holon_id>`. **Note:** Involution = Previous Octaves (Doc 09i) — they are ONE topic. The 4 octaves are articulated in Doc 09i §3.5: N-4 (Foundational), N-3 (Refinement), N-2 (Specialization), N-1 (Immediate Predecessor). The realms (causal/subtle/gross, Docs 12-14) are the dimensional architecture WITHIN an octave, NOT the involution chain. **Stage = Density** (interchangeable terms, Doc 04 §2.5.1); higher density = more substrate-holons integrated (holonic-density, Doc 04 §2.5.3).
 6. **Docs 09h, 09i, 09j (Derived Knowledge)** — biological compartmentalization, previous
    octaves, applied holonics.
 7. **Cross-octave awareness** — branch all analysis modules on `octave_id`.

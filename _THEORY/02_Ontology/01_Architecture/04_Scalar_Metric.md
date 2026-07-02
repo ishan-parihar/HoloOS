@@ -122,6 +122,139 @@ Each ray maps to a density. An 8th "transition" density exists as the gateway be
 | 7 | Violet | 19 | Gateway / Completion |
 | 8 | — | — | Next-Octave Transition |
 
+### 2.5.1 Stage–Density Equivalence (Canonical Definition)
+
+> **"Stage" and "density" are interchangeable terms.** They refer to the same ontological
+> coordinate: the position of a holon within an octave's 7-fold evolutionary arc. "Density" is
+> the Law of One term (Ra Material); "stage" is the HoloOS developmental-psychology term
+> (Spiral Dynamics, Integral Theory). Both name the same axis.
+
+**Why two terms exist.** The Law of One speaks of "densities" (1st through 7th, plus the 8th
+as the octave-closure); developmental psychology speaks of "stages" (L1 through L8). The
+vocabularies come from different witnesses (Grounding Rule 3: witnesses, not sources). The
+*structure* they witness is the same: a 7-step evolutionary arc with an 8th step that closes
+the octave and opens the next. HoloOS treats them as one coordinate.
+
+**Formal equivalence:**
+
+```
+Stage L_n  ≡  Density D_n     for n ∈ {1, 2, 3, 4, 5, 6, 7}
+Stage L8   ≡  Density 8       = the octave-closure = D1 of the next octave
+```
+
+The `stage_codes.yaml` (L1–L8) and the density numbering (D1–D7 + D8 transition) are the same
+axis. A holon at "3rd density" is at "stage L3." A holon at "stage L8" is at the 8th-density
+transition into the next octave.
+
+### 2.5.2 The Octave-Closure Principle: 8th = 1st of Next
+
+> **The 8th stage/density of any octave or sub-octave IS the 1st stage/density of the next
+> octave or sub-octave.** They are not two events; they are one event viewed from two sides.
+
+This is the Law of One's octave-closure, grounded in the trusted anchor (Doc 06/07) by
+fractal recursion:
+
+1. **The octave is a holon** (fractal recursion, Doc 3 Pattern 1) — it runs the dual metabolism.
+2. **The octave's greater cycle** (Doc 07) has a Transformation (T) — the phase-change that
+   reorganizes the holon at harvest.
+3. **The octave's D7 completion** is the Significator reaching critical mass → Transformation
+   fires → the octave reorganizes into the next octave.
+4. **The 8th density** is that Transformation event: it is *simultaneously* the completion of
+   octave N (D7→D8 closure) and the birth of octave N+1 (D1 of the next octave).
+
+```
+Octave N                                    Octave N+1
+D1 → D2 → D3 → D4 → D5 → D6 → D7 → D8 ═══ D1 → D2 → D3 → ...
+│                                   │   │
+│              7 stages             │   │
+│                                   │   │
+└────────────── octave N ───────────┘   │
+                                        │
+                          8th = 1st of next (one event, two sides)
+```
+
+**This holds at every scale** (fractal nesting):
+
+| Level | Octave-closure |
+|---|---|
+| **Cosmic octave** | D8 of Octave N = D1 of Octave N+1 (the harvest → next octave's intelligent infinity) |
+| **Density sub-octave** | D8 of 3rd-density sub-octave = D1 of 4th-density sub-octave (yellow→green transition) |
+| **Sub-sub-density** | D8 of sub-sub-octave = D1 of next sub-sub-octave |
+
+The `scalar_fractal.yaml` validation rule `ray_sum_check: 19` (2+3+5+3+3+2+1) encodes this:
+the 7 rays sum to 19 levels, and the 8th (the closure) is the 1st of the next iteration —
+not an additional level, but the *same level seen from the next octave*.
+
+### 2.5.3 Why "Higher Density" — The Holonic-Density Definition
+
+> **A holon's "density" is the count of substrate-holons it has integrated into itself.**
+> Higher density = more substrate-holons integrated = a "denser" holon. The term "density"
+> is literal, not metaphorical: it refers to the **holonic-density** — the number of
+> sub-holons composing the focal holon.
+
+**The definition (grounded in Doc 06 lesser cycle + Doc 09e specialization):**
+
+A holon at density $n$ has integrated $n$ layers of substrate-holons through the
+specialization mechanism (Doc 09e):
+
+| Density | What the focal holon has integrated | Holonic-density |
+|---|---|---|
+| **D1** (Red) | Elemental substrate (1 layer) | 1 — minimal density |
+| **D2** (Orange) | Elemental + growth substrate (2 layers) | 2 — low density |
+| **D3** (Yellow) | + self-conscious substrate (3 layers) | 3 — choice density |
+| **D4** (Green) | + social-memory substrate (4 layers) | 4 — love density |
+| **D5** (Blue) | + archetypal substrate (5 layers) | 5 — wisdom density |
+| **D6** (Indigo) | + unity substrate (6 layers) | 6 — unity density |
+| **D7** (Violet) | + totality substrate (7 layers) | 7 — completion density |
+| **D8** | All 7 + the octave-closure (becomes D1 of next) | → next octave's D1 |
+
+**Why this is called "density":**
+
+1. **Compositionally denser.** A D5 holon (e.g., a wisdom-stage civilization) contains within
+   it all the substrate-holons of D1 through D4 (elemental, biological, self-conscious,
+   social-memory layers) PLUS its own D5 archetypal layer. It is literally composed of more
+   holons than a D3 holon. *More parts per focal whole = higher density.*
+
+2. **Metabolically denser.** Each integrated substrate-layer runs its own M·P·C·E lesser
+   cycle (Doc 09e Step 3). A D5 holon runs 5 concurrent lesser cycles (one per integrated
+   density-layer). The $G_z$ integrative load is higher — the holon must integrate more
+   Experience streams. *More metabolic throughput = higher density.*
+
+3. **Informationally denser.** The Significator (Doc 07) accumulates Experience from all
+   integrated substrate-layers. A D7 holon's Significator contains the entire octave's
+   Experience. *More accumulated identity = higher density.*
+
+4. **Holographically denser.** Per Law of One (Cosmology.json key concept): "Each entity
+   contains within it all densities and sub-densities of the octave." A higher-density holon
+   has *actualized* more of the holographic potential — it contains more of the whole. *More
+   of the whole actualized = higher density.*
+
+**The focal-holon / substrate-holon relationship (Doc 09e):**
+
+```
+Focal Holon (D5, Blue-ray civilization)
+├── Substrate layer 5 (D5 archetypal) — own M·P·C·E
+├── Substrate layer 4 (D4 social-memory) — own M·P·C·E
+├── Substrate layer 3 (D3 self-conscious) — own M·P·C·E
+├── Substrate layer 2 (D2 growth) — own M·P·C·E
+└── Substrate layer 1 (D1 elemental) — own M·P·C·E
+
+Holonic-density = 5 (five substrate-layers integrated)
+```
+
+This is why "higher density" is not a value judgment (higher = better) but a **structural
+description**: the holon has integrated more substrate-layers. A D3 holon is not "less than"
+a D5 holon — it is *less dense* (fewer integrated layers), which means it has *fewer
+constraints* and *more degrees of freedom* (the D3 choice is genuinely open; the D5 holon's
+path is more determined by its accumulated integration).
+
+**Implication for 3rd density (our ground reality):** 3rd density (D3, Yellow-ray) is the
+density where the focal holon has integrated exactly 3 substrate-layers (elemental, growth,
+self-conscious) and faces the Choice (STO/STS) that will determine its further integration.
+It is the *minimum density at which genuine choice is possible* — D1 and D2 do not have
+enough integrated substrate to support self-conscious choice; D4+ have already committed to
+a polarity. D3 is the fulcrum. (See Doc 18 §4 for the involution-depth grounding of this.)
+
 ### 2.5 Quadrant Modalities
 
 At every level λ, the template T(λ) has four quadrant-specific expressions:
