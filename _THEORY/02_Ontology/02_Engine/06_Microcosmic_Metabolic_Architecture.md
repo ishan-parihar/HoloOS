@@ -347,6 +347,13 @@ architecture at every scale.
 
 ### 6.2 Vertical Drive Metrics
 
+> **See [Doc 22 — G_z and P_z Deepened Articulation](./22_Gz_Pz_Deepened_Articulation.md)**
+> for the full mechanism: $G_z$ as polarity-reconciliation (negating aspects not needed at
+> the current density), $P_z$ as Choice-driven catalyst-trajectory (the dominant-modal
+> shaping the Great-Way → Potentiator → Catalyst → Matrix flow), and the Matrix↔Significator
+> feedback loop that couples them. The formulas below are canonical; Doc 22 specifies what
+> the formulas *mean*.
+
 #### Agape ($G_z$ — Goldilocks Coherence)
 
 Agape measures the **integrative capacity** of the metabolic loop — the overall efficiency

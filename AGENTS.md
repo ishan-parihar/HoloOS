@@ -572,8 +572,9 @@ previous. Read in this sequence:
 | 19 | `19_Universal_Evolutionary_Protocol.md` | 8-step evolutionary protocol | canonical-hypothesis |
 | 20 | `20_Attractor_Field_Model.md` | A(H) = ⟨A_M, A_P, A_G, Γ⟩ — unified field | canonical-hypothesis |
 | 21 | `21_Vibrational_Frequency_Ontology.md` | VIBGYOR-octave correspondence, between-stage transmutation (6-phase cycle), within-stage sub-densities, tracing backward/forward | canonical-hypothesis |
+| 22 | `22_Gz_Pz_Deepened_Articulation.md` | G_z as polarity-reconciliation (negation), P_z as Choice-driven catalyst-trajectory, Matrix↔Significator flow, consciousness-as-building-block | canonical-hypothesis |
 
-**Rule:** Read `00` first for orientation, then `01`→`21` in sequence, then `00` again for
+**Rule:** Read `00` first for orientation, then `01`→`22` in sequence, then `00` again for
 integration. Read `_THEORY/01_Epistemology/` (all 5 docs) BEFORE touching ontology.
 
 ---
