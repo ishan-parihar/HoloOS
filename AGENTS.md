@@ -322,7 +322,7 @@ ContextPack:
     resonances: [(holon_id, R_score)] # top-N (J2)
 
   extra:                              # EXTRA-holonic (Great Way context)
-    parent_chain: [Holon]             # Doc 18 involution lineage
+    parent_chain: [Holon]             # Doc 18 involution lineage (cross-octave chain of previous octaves)
     sub_holons: [Holon]               # Doc 09e compartments
     great_way: {trajectory_vector, harvest_readiness, polarity_commitment}
 
@@ -552,7 +552,7 @@ previous. Read in this sequence:
 | # | Document | What it establishes | Status |
 |---|---|---|---|
 | 00 | `00_Complete_Holonic_Architecture.md` | **Read first** — master overview | canonical |
-| 01 | `01_Primordial_Architecture.md` | Origin: three primal distortions, involution | ai-draft |
+| 01 | `01_Primordial_Architecture.md` | Origin: three primal distortions, involution (⚠️ Part V "8-stage descent" framing superseded by Doc 18 — see correction notice) | ai-draft |
 | 02 | `02_Tetra_Axes_Coordinate_System.md` | 4 axes × 19 levels, dual-use principle | canonical |
 | 03 | `03_Tetra_Axes_Hierarchy.md` | 130,321 scale codes (reference) | canonical |
 | 04 | `04_Scalar_Metric.md` | Universal scalar function T(λ) | canonical |
@@ -568,7 +568,7 @@ previous. Read in this sequence:
 | 11 | `11_Significator_Valence_*.md` | Valence → type mechanism | canonical-hypothesis |
 | 12–14 | `12/13/14_*_Realm_Octave.md` | Causal, Subtle, Gross octaves | ai-draft / canonical-hypothesis |
 | 15–17 | `15/16/17_*_Bridge.md` | Inter-octave bridges + invariant | ai-draft |
-| 18 | `18_Involution_Sequence.md` | Descent from Source | canonical-hypothesis |
+| 18 | `18_Involution_Sequence.md` | **Involution = the chain of 3-4 previous octaves** (NOT a realm-descent; see Doc 18 §3 for the correction). Paired with Doc 09i. | canonical-hypothesis |
 | 19 | `19_Universal_Evolutionary_Protocol.md` | 8-step evolutionary protocol | canonical-hypothesis |
 | 20 | `20_Attractor_Field_Model.md` | A(H) = ⟨A_M, A_P, A_G, Γ⟩ — unified field | canonical-hypothesis |
 
@@ -755,7 +755,7 @@ The active R&D surface. 11 of 29 ontology docs have ZERO CLI implementation. Pri
 2. **Doc 01 (Primordial Architecture)** — model the origin sequence. CLI: `holos origin <holon_id>`.
 3. **Doc 05 (Intelligent Infinity Distribution)** — compute II distribution. CLI: `holos infinity <holon_id>`.
 4. **Docs 15, 16, 17 (Realm Bridges)** — model realm transitions. CLI: `holos bridge-realm`.
-5. **Doc 18 (Involution Sequence)** — trace lineage to Source. CLI: `holos involution <holon_id>`.
+5. **Doc 18 (Involution Sequence)** — trace the cross-octave chain of 3-4 previous octaves (NOT a realm-descent; see Doc 18 §3). CLI: `holos involution <holon_id>`. **Note:** Involution = Previous Octaves (Doc 09i) — they are ONE topic. The realms (causal/subtle/gross, Docs 12-14) are the dimensional architecture WITHIN an octave, NOT the involution chain.
 6. **Docs 09h, 09i, 09j (Derived Knowledge)** — biological compartmentalization, previous
    octaves, applied holonics.
 7. **Cross-octave awareness** — branch all analysis modules on `octave_id`.

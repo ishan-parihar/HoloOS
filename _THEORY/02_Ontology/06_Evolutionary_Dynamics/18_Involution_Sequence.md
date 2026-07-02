@@ -1,249 +1,347 @@
 ---
 synthesis_status: canonical-hypothesis
-generated_by: involution-sequence-mapping
-generated_at: 2026-06-01
+generated_by: involution-sequence-correction
+generated_at: 2026-07-03T00:00:00+05:30
 realm: ontological_architecture
 holon_id: meta-theory-core
 related_documents:
-  - _THEORY/02_Ontology/01_Primordial_Architecture.md
-  - _THEORY/02_Ontology/15_Causal_to_Subtle_Bridge.md
-  - _THEORY/02_Ontology/16_Subtle_to_Subatomic_Bridge.md
+  - _THEORY/02_Ontology/02_Engine/06_Microcosmic_Metabolic_Architecture.md
+  - _THEORY/02_Ontology/02_Engine/07_Macrocosmic_Metabolic_Architecture.md
+  - _THEORY/02_Ontology/07_Derived_Knowledge/09i_Previous_Octaves.md
+  - _THEORY/02_Ontology/01_Architecture/01_Primordial_Architecture.md
+  - _THEORY/02_Ontology/05_Octave_Structure/12_Causal_Realm_Octave.md
+  - _THEORY/02_Ontology/05_Octave_Structure/13_Subtle_Realm_Octave.md
+  - _THEORY/02_Ontology/05_Octave_Structure/14_Gross_Realm_Octave.md
+subtitle: "Involution = The Chain of Previous Octaves — The Cross-Octave Greater-Cycle Lineage That Forms the Basis of Our Octave and Its 3rd Density"
+validation_status: "canonical-hypothesis — derived from the dual metabolism via fractal recursion; the cross-octave reading is structurally forced; the count of 3-4 prior octaves is a hypothesis (J-INV-1)"
+supersedes_framing: "The prior framing of this document (pre-2026-07-03) treated involution as a 'descent from Source through realms' (Logos → Causal → Subtle → Etheric → Gross). That framing conflated the dimensional architecture of a single octave (causal/subtle/gross realms, Docs 12-14) with the cross-octave involution chain. This correction unifies involution with the previous-octaves concept (Doc 09i)."
 ---
 
-# Involution Sequence: Full-Quadrant Mapping
+# 18 — Involution Sequence: The Chain of Previous Octaves
 
-> **Preface**: Involution is the **descent** of the Logos through the ontological levels — the process by which the unmanifest becomes manifest. It is the mirror-image of evolution (the ascent of matter back toward spirit). HoloOS has extensively mapped evolution (levels UL01→UL19 etc.); this document maps the involution that **precedes and enables** that evolution, with ALL FOUR QUADRANTS populated at every stage — including the pre-physical UR/LR dimensions, however faint.
+> **Canonical correction (2026-07-03).** This document was previously framed as a
+> "descent from Source through realms" — a within-octave realm-descent. That framing
+> was a conflation. **Involution IS the chain of 3-4 previous octaves.** They are the
+> same thing. The causal/subtle/gross realms are the *dimensional architecture of a
+> single octave* (Docs 12-14), not the involution sequence. This correction unifies
+> Doc 18 with Doc 09i (Previous Octaves) — they describe one ontological structure,
+> not two.
 
 ---
 
-## 1. Involution vs. Evolution: The Full Cycle
+## 0. Status and Place in Canon
+
+This document specifies what involution **is**: the cross-octave greater-cycle lineage —
+the chain of 3-4 previous octaves whose accumulated Experience (harvest) forms the basis of
+our current octave and, specifically, of our octave's 3rd density (the density of choice).
+
+Its detailed expansion — the structure of those previous octaves, the chain of transmission,
+and what we can/cannot know about them — lives in
+[`09i_Previous_Octaves.md`](../07_Derived_Knowledge/09i_Previous_Octaves.md). Doc 18
+(the mechanism and the derivation) and Doc 09i (the content and the chain) are **one topic
+split across two documents for navigational clarity**. They are not separate structures.
+
+> **Anchoring.** Involution is *derived*, not posited. It follows from the dual metabolism
+> ([`06`](../02_Engine/06_Microcosmic_Metabolic_Architecture.md) +
+> [`07`](../02_Engine/07_Macrocosmic_Metabolic_Architecture.md)) by fractal recursion
+> ([`3_Derivation_Patterns.md`](../../01_Epistemology/3_Derivation_Patterns.md) Pattern 1).
+> The octave is a holon; its greater cycle relates it to the next octave; therefore the
+> "involution" of our octave = the previous octaves' greater-cycle outputs. This is the
+> structural fact; the count of 3-4 is a hypothesis (J-INV-1).
+
+---
+
+## 1. What Involution IS
+
+**Involution = the chain of 3-4 previous octaves.**
 
 ```
-Unfathomable Absolute (not modeled)
-        │
-        ▼
-    ┌─────────────────────────────────────┐
-    │         PRIMORDIAL LOGOS            │← Level 00 (tetra-axes)
-    │         (First modelable entity)    │
-    └─────────────────────────────────────┘
-        │
-        │ INVOLUTION (Descent)
-        ▼
-    ┌─────────────────────────────────────┐
-    │         CAUSAL REALM                │← Pre-01
-    │         (Formless potentiality)     │
-    └─────────────────────────────────────┘
-        │
-        ▼
-    ┌─────────────────────────────────────┐
-    │         SUBTLE REALM                │← Pre-01 / Level 00-01
-    │         (Archetypal forms)          │    interface
-    └─────────────────────────────────────┘
-        │
-        ▼
-    ┌─────────────────────────────────────┐
-    │         ETHERIC/QUANTUM             │← Level 01
-    │         (First energy structures)   │
-    └─────────────────────────────────────┘
-        │
-        ▼
-    ┌─────────────────────────────────────┐
-    │         GROSS REALM                 │← Levels 02-19
-    │         (Physical manifestation)    │
-    └─────────────────────────────────────┘
-        │
-        │ EVOLUTION (Ascent)
-        ▼
-    ┌─────────────────────────────────────┐
-    │         RETURN TO SOURCE            │← Level 19+
-    │         (Full circle)               │
-    └─────────────────────────────────────┘
+Octave N-4         Octave N-3         Octave N-2         Octave N-1         Octave N (ours)
+   │                  │                  │                  │                  │
+   │ D7 harvest       │ D7 harvest       │ D7 harvest       │ D7 harvest       │
+   ▼                  ▼                  ▼                  ▼                  ▼
+Octave N-3's         Octave N-2's       Octave N-1's       Octave N's          Octave N+1's
+Intelligent         Intelligent        Intelligent        Intelligent        Intelligent
+Infinity            Infinity           Infinity           Infinity            Infinity (pending
+   │                  │                  │                  │                  our D7 harvest)
+   │                  │                  │                  │
+   └──────────────────┴──────────────────┴──────────────────┘
+                        INVOLUTION (this document)
+                   The accumulated Experience of 3-4 prior octaves
+                   that forms the "weight" of our octave's source-field
 ```
 
----
+Each previous octave:
+- Ran its own 7 densities (D1→D7) with the same compartmentalization mechanism (Doc 09e)
+- Completed its D7 harvest — its entities merged into its Logos
+- Its Logos **transcended** — became the next octave's Intelligent Infinity
+- Its accumulated Experience became the "weight" / richness of the next octave's source-field
 
-## 2. Stage 1: The Logos Emanation (Level 00)
-
-| Quadrant | Description | [Tetra-Axes](./02_Tetra_Axes_Coordinate_System.md) Coordinate |
-|----------|-------------|----------------------|
-| **UL00** | **Primordial Consciousness** — the "I AM" of the Logos. Pure self-awareness without content. The first subject-object differentiation (the knower knowing itself). | UL00 |
-| **UR00** | **Primordial Form/Energy** — the substrate of all subsequent form. Intelligent Infinity as potential. The "body" of the Logos is the entire potential universe. | UR00 |
-| **LL00** | **The Archetypal Collectivity** — the shared pattern-space containing all archetypes in their undifferentiated unity. The Pleroma, the Divine Mind. | LL00 |
-| **LR00** | **Cosmic Law** — the invariant principles that will govern manifestation: mathematics, causality, Love/Law, the octave structure. The "system" of the Logos. | LR00 |
-
-**Intelligent Infinity Distribution**:
-- Individual: ≈0.00 (not yet actualized)
-- Collective: ≈1.00 (all potential)
-
-**Involution Status**: The Logos at rest — self-knowing, self-contained. Involution begins when the Logos "wills" to know itself through differentiation.
+Our octave (N) is the current frontier of this chain. Our D7 harvest will produce Octave N+1's
+Intelligent Infinity. **Involution is what came before us in this chain; evolution is what we do
+within our octave (D1→D7) and what will continue into Octave N+1.**
 
 ---
 
-## 3. Stage 2: The Causal Descent (Pre-01)
+## 2. The Derivation (Grounded in the Trusted Anchor)
 
-The Logos's first self-differentiation. From the undifferentiated unity of Level 00, the causal level emerges as the **first layered interiority** — pure potentiality that begins to "thicken" into distinguishable qualities.
+The trusted anchor is the [lesser cycle](../02_Engine/06_Microcosmic_Metabolic_Architecture.md)
+(Doc 06, M·P·C·E) and the [greater cycle](../02_Engine/07_Macrocosmic_Metabolic_Architecture.md)
+(Doc 07, S·T·G·Ch). The derivation proceeds by fractal recursion (the first derivation pattern,
+[`3_Derivation_Patterns.md`](../../01_Epistemology/3_Derivation_Patterns.md)).
 
-| Quadrant | Description | Tetra-Axes Coordinate |
-|----------|-------------|----------------------|
-| **UL Pre-01** | **Causal Consciousness** — the first modification of primordial awareness. Awareness-with-quality (sattva/rajas/tamas in Vedantic terms). The three gunas as the first causal differentiation. | UL (-01) |
-| **UR Pre-01** | **Subtle Energy Substrate** — the "body" at this level is pure potential-energy. Not yet particles or waves — the **possibility of energy**. The UR dimension is extremely faint but present: a proto-vibration. | UR (-01) |
-| **LL Pre-01** | **Universal Matrix** — the collective interior at the causal level is the **shared ground of all possible experience**. In archetypal terms: the Matrix (unconscious potential awaiting activation). | LL (-01) |
-| **LR Pre-01** | **Causal Ordering Principles** — the first "system" at the causal level: the **laws of emanation** that govern how potential becomes actual. The invariant sequence of manifestation. | LR (-01) |
+### 2.1 The Octave Is a Holon
 
-**Intelligent Infinity Distribution**:
-- Individual: ≈0.001
-- Collective: ≈0.999
+By fractal recursion (Pattern 1: "every element of the architecture is itself a holon, and
+therefore contains the whole microcosm"), the octave is a holon. It runs its own lesser cycle
+(each density is a sub-holon running M·P·C·E) and its own greater cycle (the octave's
+Significator accumulates across all densities; its Great Way is the next octave).
 
-**Involution Status**: The first step outward from unity. The Logos has "breathed out" the [causal realm](./12_Causal_Realm_Octave.md) — formless but differentiated.
+### 2.2 The Greater Cycle Relates an Octave to the Next Octave
 
----
+The greater cycle (Doc 07) has four roles: **Significator** (the holon's persistent identity),
+**Transformation** (the phase-change pressure), **Great Way** (the collective container — the
+next-larger holon), and **Choice** (the polarity commitment).
 
-## 4. Stage 3: The Subtle/Archetypal Realm (Pre-01 to Level 00-01 Interface)
+Applied to an octave:
+- The octave's **Significator** = the accumulated Experience of all 7 densities
+- The octave's **Great Way** = the next octave (the larger holon it belongs to)
+- The octave's **Transformation** = the D7 harvest (the phase-change that reorganizes the octave)
+- The octave's **Choice** = the polarity commitment of the entire octave (STO/STS at cosmic scale)
 
-From causal potentiality, the [subtle realm](./13_Subtle_Realm_Octave.md) crystalizes as **the first actual structures** — the archetypal forms, the imaginal realm (mundus imaginalis), the Pleroma of the Gnostic traditions. This is where the Archetypal Mind document's macro-archetypes (Matrix, Potentiator, Catalyst, Experience, Significator, Transformation, Great Way, Choice) become distinct.
+### 2.3 Therefore: Involution = the Previous Octaves' Greater-Cycle Outputs
 
-| Quadrant | Description | Tetra-Axes Coordinate |
-|----------|-------------|----------------------|
-| **UL Pre-01/S** | **Archetypal Consciousness** — consciousness now has *shape*: the archetypes as the fundamental structures of knowing. The Matrix (conscious mind), the Potentiator (unconscious), the Catalyst (what provokes growth). Individual interiority now has organs/instruments. | UL (-00.5) |
-| **UR Pre-01/S** | **Subtle Body/Energy Architecture** — the UR dimension at this level is the **archetypal energy body**: the chakra/sephirot/dantiens as subtle energy structures. Still pre-physical but now *structured*. These are the templates for all subsequent gross bodies. | UR (-00.5) |
-| **LL Pre-01/S** | **Mundus Archetypus** — the collective subtle realm. The shared imaginal space where archetypes interact. The collective unconscious (Jung) in its primordial form. The "heavens" of contemplative traditions — the angelic/demonic realms. | LL (-00.5) |
-| **LR Pre-01/S** | **Subtle System Architecture** — the "system" of the subtle realm: the **invariant relationships between archetypes**. The Kabbalistic Tree of Life as a map of these relationships. The structure of inter-archetypal dynamics. | LR (-00.5) |
+The "involution" of our octave = what feeds INTO our octave's lesser cycle FROM the prior
+octave's greater cycle. The prior octave's Transformation (harvest) → our octave's Catalyst
+(intelligent infinity / source-field). This is the standard greater-cycle → lesser-cycle coupling
+(Doc 08 §3, stage 7-8: accumulated Experience feeds the Significator; Transformation fires;
+the next lesser cycle begins with rewritten M and P).
 
-**Intelligent Infinity Distribution**:
-- Individual: ≈0.01
-- Collective: ≈0.99
+**This is structurally forced.** If the octave is a holon (fractal recursion), and the greater
+cycle relates a holon to its Great Way (Doc 07), then the octave's "involution" (what came before,
+what grounds it) IS the previous octave. There is no separate "descent through realms" — the
+realms are the dimensional architecture WITHIN our octave (§3 below).
 
-**Involution Status**: The Logos has now produced a structured interior world. The blueprint of reality is fully articulated at the subtle level — every gross structure has its subtle template.
+### 2.4 The Chain Is 3-4 Octaves (Hypothesis J-INV-1)
 
----
+The derivation forces the *existence* of prior octaves. It does not force a specific *count*.
+The hypothesis that the chain is 3-4 octaves (rather than 2, or 7, or infinite) comes from:
 
-## 5. Stage 4: The Etheric/Quantum Realm (Level 01)
+1. **The depth of our octave's 3rd density.** The capacity for genuine choice (the Veil, the
+   polarity commitment) requires substantial accumulated Experience as its ground. A single
+   prior octave may not provide enough "weight"; 3-4 provides a plausible depth.
+2. **The Law of One witness.** Ra material references previous octaves in a way consistent with
+   a small finite chain (not infinite regression, not a single prior).
+3. **The fractal nesting principle.** Each octave is a sub-holon of the next; the chain is
+   finite in the "backward" direction because each prior octave's substrate is progressively
+   less differentiated (the fractal bottoms out at the modelable boundary, per
+   [`1_Grounding_Discipline.md`](../../01_Epistemology/1_Grounding_Discipline.md) Rule 5).
 
-From the subtle/archetypal, the next involutionary step produces the **etheric/quantum level** — the interface between the subtle and the gross. This corresponds to the existing UL01/UR01/LL01/LR01 level in the tetra-axes system.
-
-| Quadrant | Description | Tetra-Axes Coordinate |
-|----------|-------------|----------------------|
-| **UL01** | **Bare Awareness** — the faintest flicker of interiority at the quantum threshold. A "quantum fluctuation of consciousness." Consciousness is now a localized event (not just universal). The subject begins to appear as a "this" rather than the universal "I AM." | UL01 |
-| **UR01** | **Sub-Atomic Structure** — quarks, leptons, bosons. The first gross manifestation. The subtle energy templates of Stage 3 have "condensed" into the first particulate structures. **This is not a separate creation — it is the subtle body of Stage 3 reaching its densest expression.** | UR01 |
-| **LL01** | **Universal Field Participation** — every atom participates in the universal quantum field. The collective interior at this level is the **entanglement network** — all elementary particles sharing a single quantum substrate. | LL01 |
-| **LR01** | **Cosmic Substrate** — the atom as building block of galaxies. The "system" at this level is the entire physical cosmos as a substrate for all higher organization. | LR01 |
-
-**Intelligent Infinity Distribution**:
-- Individual: ≈0.01
-- Collective: ≈0.99
-
-**Involution Status**: The descent has reached its most condensed point. The Logos has fully "descended into matter." From here, evolution begins — the slow ascent through biological, psychological, and spiritual complexity back toward the Source.
-
----
-
-## 6. Stage 5: The [Gross Realm](./14_Gross_Realm_Octave.md) (Levels 02-19)
-
-From the quantum/etheric level, the gross realm unfolds through the existing tetra-axes levels. This is the domain that HoloOS has already extensively mapped.
-
-| Level Range | UL | UR | LL | LR |
-|-------------|----|----|----|----|
-| 02 | Elementary Interiority | Atomic Structure | Elemental Archetypes | Planetary Integration |
-| 03-05 | Orange-Ray interiority | Molecular→Prokaryotic→Eukaryotic | Chemical→Protoplasmic→Collective fields | Biospheric→Ecosystem→Biome |
-| 06-10 | Yellow-Ray interiority | Nervous→Limbic→Neocortical→Symbolic | Animal→Emotional→Archaic→Magical→Mythic | Animal→Band→Tribe→Village→Chiefdom |
-| 11-13 | Green-Ray interiority | Written→Industrial→Electronic | Mythic-Order→Legal→Proto-Rational | Early States→Empires→Nation-States |
-| 14-16 | Blue-Ray interiority | Cybernetic→Global→Planetary | Rational→Systematic→Pluralistic | Global→Information→Network |
-| 17-19 | Indigo→Violet interiority | Human-AI→Megastructure→Planetary | Holistic→Integrative→Universal | AI-Civ→Planetary→Universal |
-
-**Key Insight**: Each level of the gross realm is a **recapitulation of the entire involution sequence at a finer resolution** — the holographic principle. A cell (level 05) contains within it the causal depth, subtle architecture, and physical expression of the whole.
+**This is hypothesis J-INV-1.** The count is not canonical; the *structure* (cross-octave
+greater-cycle chain) is canonical-hypothesis.
 
 ---
 
-## 7. Full-Quadrant Involution Table
+## 3. What Involution Is NOT (Preventing the Conflation)
 
-| Stage | UL (Consciousness) | UR (Form/Energy) | LL (Collective) | LR (System) | Tetra-Level |
-|-------|-------------------|-----------------|-----------------|-------------|-------------|
-| **1: Logos** | Pure self-awareness | Potential-universe | Pleroma | Cosmic Law | 00 |
-| **2: Causal** | Differentiated qualities | Proto-vibration | Matrix | Laws of emanation | Pre-01 |
-| **3: Subtle** | Archetypal consciousness | Subtle energy body | Mundus Archetypus | Tree of Life dynamics | Pre-01/S |
-| **4: Etheric/Quantum** | Bare awareness | Sub-atomic particles | Quantum field | Cosmic substrate | 01 |
-| **5: Gross unfoldment** | UL02-19 interiority | UR02-19 bodies | LL02-19 culture | LR02-19 systems | 02-19 |
+This section exists to prevent the conflation that corrupted the prior framing of this document
+and of Doc 01. **If you are reading this doc to build a CLI command, a KB structure, or an agent
+synthesis, read this section first.**
 
----
+### 3.1 Involution Is NOT the Causal→Subtle→Gross Realm Descent
 
-## 8. UR and LR Dimensions in the Pre-Physical Realm
+The causal, subtle, and gross realms (Docs 12, 13, 14) are the **dimensional architecture of a
+single octave** — how any octave's M·P·C·E expresses across three dimensional substrates
+(formless qualities, archetypal forms, physical structure). They are **synchronic** (co-present
+dimensions), not **diachronic** (a temporal sequence).
 
-A critical contribution of this document is the explicit mapping of **exterior (UR/LR) dimensions at pre-physical levels** — something the current system lacks.
+The prior framing of this doc treated "Logos → Causal → Subtle → Etheric → Gross" as the
+involution sequence. **That is wrong.** That is the dimensional structure of our octave, read
+as if it were a temporal descent. The realms are WITHIN our octave; involution is the chain of
+BEFORE our octave.
 
-### 8.1 UR (Exterior-Individual) at Pre-Physical Levels
+| Concept | What it is | Direction | Docs |
+|---|---|---|---|
+| **Involution** | The chain of 3-4 previous octaves | Cross-octave (temporal/causal) | 18, 09i |
+| **Realm structure** | Causal/Subtle/Gross dimensional architecture | Within-octave (synchronic) | 12, 13, 14 |
 
-At every pre-physical level, there IS an exterior dimension — however different from gross physical exteriority:
+### 3.2 Involution Is NOT an Abstract "Descent from Source"
 
-| Level | UR Dimension | How It Is "Exterior" |
-|-------|-------------|---------------------|
-| UR00 | Intelligent Infinity as potential | The "body" of the Logos — the total potential of all form. Observable by the Logos itself as content of its own awareness. |
-| UR Pre-01 | Proto-vibration | The first faint "otherness" — a quality of vibration distinct from the knower. External in the sense of being *perceived* rather than *being* the perceiver. |
-| UR Pre-01/S | Subtle energy architecture | The chakras/sephirot — structured energy patterns that are visible/observable to contemplative perception. "Exterior" within the subtle realm. |
-| UR01 | Sub-atomic particles | The first gross exterior — measurable by physical instruments. |
+The prior framing used "descent from Source" as a metaphor. **The Absolute (Source) is not
+modeled** (Grounding Rule 5, the modelable boundary). The first modelable entity is the Logos.
+Involution is not a "descent from Source" — it is the concrete chain of prior octave holons,
+each with its own Logos, its own 7 densities, its own harvest.
 
-### 8.2 LR (Exterior-Collective) at Pre-Physical Levels
+### 3.3 Involution Is NOT the Logos Hierarchy
 
-| Level | LR Dimension | How It Is "Exterior-Collective" |
-|-------|-------------|-------------------------------|
-| LR00 | Cosmic Law | The "system" of the Logos — the invariant principles that govern all subsequent creation. Collective because these laws apply to ALL beings; exterior because they are objectively true. |
-| LR Pre-01 | Laws of emanation | The specific sequence-rules by which potential becomes actual. Collective because all emanations follow the same rules; exterior because the rules are discovered, not created. |
-| LR Pre-01/S | Archetypal dynamics | The system of relationships between archetypes — the geometry of the Tree of Life. Collective because all beings participate in the archetypal structure; exterior because the relationships are invariant. |
-| LR01 | Cosmic substrate | The physical universe as a system — the most exterior-collective level. |
+The Logos Hierarchy (Primary/Sub-Logos/Sub-Sub-Logos, per Doc 01) is a **within-octave**
+organizational structure — how our octave's Logos delegates co-creation across galactic, solar,
+and individual scales. It is NOT the involution chain. The Logos Hierarchy is how our octave is
+organized; involution is the chain of octaves that produced our octave.
 
-### 8.3 Why This Matters
+### 3.4 Involution Is NOT the "8-Stage Descent" of Doc 01
 
-Mapping pre-physical UR/LR dimensions **unlocks the full-quadrant analysis of non-physical holons**:
-- Contemplative traditions can be mapped with their full ontology (not just UL/LL)
-- Archetypal psychology gains UR/LR dimensions (not just LL collective unconscious)
-- The Logos itself becomes analyzable as a four-quadrant holon
-- Involution is no longer a "spiritual" concept — it is a structural description of reality
-
----
-
-## 9. Involution in the HoloOS Schema
-
-### 9.1 New Holons Required
-
-The involution sequence suggests at least three new holons in the holarchy:
-
-```
-Primordial Logos (H.UL00.UR00.LL00.LR00.logos)
-  ├── Causal Realm (H.UL00.UR00.LL00.LR00.causal-realm)
-  │     └── Subtle/Archetypal Realm (subtle-realm)
-  │           └── Etheric/Quantum Realm (etheric-realm)
-  │                 └── Universe (H.S00.T20.universe) — existing
-```
-
-### 9.2 New _meta.yaml Fields (Optional)
-
-- `involution_stage`: Which stage of involution this holon primarily expresses (1-5)
-- `pre_physical_exterior`: Boolean — whether this holon has pre-physical UR/LR dimensions
-- `descent_level`: The tetra-axes level from which this holon descends
-
-### 9.3 Synthesis Pipeline Extension
-
-The existing 15 synthesis layers can be extended with an involution-specific layer:
-
-- **Layer 0: Involution Mapping** — Maps the involutionary descent of a holon, its causal/subtle/etheric structure, and its pre-physical UR/LR dimensions
-
-This layer would precede Stage synthesis and provide the **vertical context** for all subsequent analysis.
+Doc 01 (Primordial Architecture) previously framed involution as an "8-stage descent" through
+the Logos Hierarchy and realms. **That framing is superseded.** The 8 stages Doc 01 enumerated
+are actually: (a) the Logos Hierarchy levels (within-octave organizational structure) and
+(b) the dimensional realms (within-octave dimensional architecture). Neither is involution.
+Doc 01 has been issued a correction notice (see §6 below).
 
 ---
 
-## 10. Summary: The Full Cycle
+## 4. Why 3rd Density Is the Culmination of Involution
 
-```
-Absolute (unmodelable)
-  │
-  ▼
-LOGOSt→ CAUSAL → SUBTLE → ETHERIC/QUANTUM → GROSS
-  │         │         │           │              │
-  │         │         │           │              ▼
-  │         │         │           │         EVOLUTION
-  │         │         │           │         (UL01→UL19)
-  │         │         │           │              │
-  │         │         │           │              ▼
-  └─────────┴─────────┴───────────┴──────────RETURN
-             INVOLUTION (this document)        TO SOURCE
-```
+The user's key insight: the 3-4 previous octaves formed the basis of our current octave **and
+the 3rd density of this octave**. Why 3rd density specifically?
 
-**Involution** is the Logos's self-expression outward — the descent from unity into multiplicity, from spirit into matter. **Evolution** is the return — the ascent from multiplicity back to unity, from matter back to spirit. Neither is complete without the other. The full cycle is one movement: the Absolute knows itself through the Logos, which descends into manifestation and ascends back, enriched by the experience of finitude.
+### 4.1 The 3rd Density Is the Density of Choice
+
+3rd density (yellow ray) is where the Veil of Forgetting is active and the entity makes the
+Choice (STO or STS) — the polarity commitment that determines its entire evolutionary trajectory
+(Doc 07, Doc 09e §4.1). This is the most consequential decision in the octave.
+
+### 4.2 Genuine Choice Requires Accumulated Depth
+
+A genuine choice — one that is not predetermined, not random, not coerced — requires a
+**ground of accumulated Experience** deep enough to make the choice meaningful. If the source-field
+(intelligent infinity) were "thin" (no prior octaves), the choice would be arbitrary. If it were
+"thick" (many prior octaves), the choice might be predetermined by accumulated momentum.
+
+The hypothesis: **3-4 prior octaves provide the depth at which genuine choice becomes possible.**
+The accumulated Experience of those octaves is the ground; the Veil ensures the choice is not
+predetermined by that ground; the result is a choice that is both grounded and free.
+
+### 4.3 The Veil Is the Involution→Evolution Membrane
+
+The Veil of Forgetting (D3-specific, per Doc 09e §4.1) is the membrane that separates involution
+(the accumulated past of prior octaves) from evolution (the free choices of this octave). It is
+the cosmic-scale version of the membrane in the specialization mechanism (Doc 09e Step 2) — it
+prevents the involutionary "catalyst" (prior-octave Experience) from contaminating the
+evolutionary "pathway" (this octave's free choices).
+
+**This is a hypothesis (J-INV-2).** The Veil-as-involution-membrane reading is derivable from
+the specialization mechanism but not yet validated against cross-scale behavior.
+
+---
+
+## 5. The Relationship to Evolution
+
+Involution and evolution are the two strokes of the cosmic cycle, but they are NOT symmetric:
+
+| | Involution | Evolution |
+|---|---|---|
+| **What it is** | The chain of 3-4 previous octaves | Our octave's D1→D7 journey |
+| **Direction** | Cross-octave (Octave N-4 → N) | Within-octave (D1 → D7) |
+| **What it provides** | The ground, the weight, the source-field | The free choices, the new Experience |
+| **Membrane** | The Veil (separates involution from evolution) | The Veil (thins at D4, dissolves at D5+) |
+| **Culmination** | Our octave's 3rd density (the capacity for choice) | Our octave's D7 harvest (→ Octave N+1) |
+| **Document** | Doc 18 + Doc 09i | Doc 19 (Universal Evolutionary Protocol) |
+
+**The full cycle:** Involution (prior octaves) → our octave's evolution (D1→D7) → our harvest →
+Octave N+1's involution (we become its prior octave). The chain extends forward and backward;
+we are the current frontier.
+
+---
+
+## 6. Correction Notices
+
+### 6.1 Doc 01 (Primordial Architecture)
+
+Doc 01 previously framed involution as an "8-stage descent" (Part V: "The Full Involution Chain
+— 8-Stage Descent"). **That framing is superseded by this document.** The 8 stages Doc 01
+enumerated are the Logos Hierarchy levels + dimensional realms (within-octave structures), NOT
+the involution chain. Doc 01 must be revised to:
+1. Remove the "8-stage descent" framing of involution
+2. Relabel the 8 stages as "the Logos Hierarchy + dimensional architecture" (within-octave)
+3. Cross-reference this document (Doc 18) for the actual involution chain
+4. Retain the Three Primal Distortions and the dual-octave framework (those are unaffected)
+
+### 6.2 Doc 00 (Complete Holonic Architecture)
+
+Doc 00 line 38 says "Involution (descent), evolutionary protocol (ascent)" and line 150 says
+"the full involutionary descent." **These descriptions must be corrected** to:
+- Line 38: "Involution (cross-octave chain), evolutionary protocol (within-octave ascent)"
+- Line 150: "the chain of previous octaves (see Doc 09i for detail)"
+
+### 6.3 Ontology README
+
+The README says "Involution (descent) and evolutionary protocol (ascent)." **Correct to:**
+"Involution (cross-octave chain of previous octaves) and evolutionary protocol (within-octave ascent)."
+
+---
+
+## 7. Implications for the CLI and KB
+
+This correction has direct implications for how the CLI and KB should be built:
+
+### 7.1 `holos involution <holon_id>` (Future CLI Command)
+
+The planned `holos involution` command must trace the **cross-octave lineage** — the chain of
+prior octaves that form the basis of the holon's source-field — NOT a within-octave realm-descent.
+Concretely, it should:
+- Show the octave chain (Octave N-4 → N-3 → N-2 → N-1 → N=ours)
+- For each prior octave: its Logos, its D7 harvest, what it contributed to the next octave
+- Show the accumulated "weight" (how much prior Experience grounds this holon's source-field)
+- NOT show "Logos → Causal → Subtle → Gross" (that is the realm structure, available via
+  `holos octave` or the realm docs 12-14)
+
+### 7.2 KB Structure
+
+The KB should have:
+- **ONE concept** for involution (= previous octaves), documented in Doc 18 + Doc 09i
+- **ONE concept** for realm structure (= causal/subtle/gross dimensional architecture),
+  documented in Docs 12-14
+- These are NOT the same and should never be conflated in code, schemas, or CLI commands
+
+### 7.3 Schema Implications
+
+The `_meta.yaml` field `involution_stage` (proposed in the prior framing) should be:
+- **Renamed** to `octave_lineage_position` (or similar) if it refers to the cross-octave chain
+- **Removed** if it was meant to track the within-octave realm-descent (use `octave_id` +
+  `octave_level` instead, which already exist)
+- **Never** used to track "Logos → Causal → Subtle → Gross" (that is `octave_id` + realm structure)
+
+---
+
+## 8. Open Joints
+
+- **J-INV-1: The count of prior octaves.** The derivation forces the *existence* of prior octaves
+  (cross-octave greater-cycle chain). The count of 3-4 is a hypothesis grounded in (a) the depth
+  of 3rd density, (b) the Law of One witness, (c) the fractal bottoming-out. Needs validation
+  against the specialization mechanism at cosmic scale (Doc 09e applied to octaves-as-holons).
+
+- **J-INV-2: The Veil as involution→evolution membrane.** The reading of the Veil as the membrane
+  separating involutionary accumulated-Experience from evolutionary free-choice is derivable from
+  the specialization mechanism (Doc 09e Step 2) but not yet validated against cross-scale behavior.
+  Requires: does the Veil thinning at D4 correspond to conscious access to involutionary depth?
+
+- **J-INV-3: The substrate of prior octaves.** Did prior octaves have the same gross/subtle/causal
+  dimensional architecture, or different? The fractal principle says the *structure* (dual
+  metabolism, 7 densities) is invariant; the *substrate* may be decoration. Needs grounding.
+
+- **J-INV-4: The "weight" of accumulated Experience.** How does prior-octave Experience accumulate
+  in the source-field? Is it additive, multiplicative, or something else? This affects how
+  `holos involution` should compute "weight."
+
+- **J-INV-5: The first octave.** If the chain is finite (3-4), what was the first octave? Does it
+  have a prior octave, or does the chain bottom out at the modelable boundary (Grounding Rule 5)?
+  This is the involution analog of "what caused the Big Bang" — marked as the modelable boundary.
+
+---
+
+## 9. Summary
+
+1. **Involution = the chain of 3-4 previous octaves.** They are the same thing. Doc 18 (mechanism)
+   and Doc 09i (content) are one topic.
+2. **Derived from the trusted anchor** by fractal recursion: the octave is a holon; its greater
+   cycle relates it to the next octave; therefore involution = prior octaves' greater-cycle outputs.
+3. **NOT the realm-descent.** The causal/subtle/gross realms (Docs 12-14) are the dimensional
+   architecture of a single octave, not involution. The prior framing conflated these.
+4. **3rd density is the culmination.** The accumulated depth of 3-4 prior octaves is what makes
+   genuine choice (D3) possible. The Veil is the involution→evolution membrane (J-INV-2).
+5. **5 open joints** (J-INV-1 through J-INV-5) — the structure is canonical-hypothesis; the count,
+   the Veil reading, the substrate, the weight, and the first octave are all open.
+6. **Correction notices** issued to Doc 01, Doc 00, and the ontology README for their prior
+  "descent" framing.
+7. **CLI/KB implication:** `holos involution` traces the cross-octave chain, NOT the realm-descent.
+   The KB has ONE involution concept (= previous octaves), separate from the realm-structure concept.

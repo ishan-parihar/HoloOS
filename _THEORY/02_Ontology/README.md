@@ -69,8 +69,8 @@ Then follow the derivation sequence:
 | **Archetypes** | `03_Archetypal_Anatomy/` | Universal archetype structure, 22 named archetypes |
 | **Specialization** | `04_Specializations/` | Why/how holons differentiate. **09e is the general template.** Mind/body/spirit is a 3rd-density specialization. |
 | **Octaves** | `05_Octave_Structure/` | Causal, subtle, gross realms and bridges between them |
-| **Evolution** | `06_Evolutionary_Dynamics/` | Involution (descent) and evolutionary protocol (ascent) |
-| **Applications** | `07_Derived_Knowledge/` | Biology, previous octaves, technology/medicine/physics |
+| **Evolution** | `06_Evolutionary_Dynamics/` | Involution (cross-octave chain of previous octaves — NOT a realm-descent) and evolutionary protocol (within-octave ascent) |
+| **Applications** | `07_Derived_Knowledge/` | Biology, previous octaves (= involution, see Doc 18), technology/medicine/physics |
 
 ## The General Holonic Template (Doc 09e)
 

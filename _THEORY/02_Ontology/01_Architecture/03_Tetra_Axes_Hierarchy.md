@@ -68,7 +68,17 @@ At each step, the holon becomes MORE, not less. It encompasses everything from t
 
 ## The Condensation of Intelligent Infinity into Physical Matter
 
-Before the 19 levels of the density octave, there is the **involutionary descent** — the process by which intelligent infinity (causal energy) condenses into subtle energy and then into gross sub-atomic elements.
+> **⚠️ Terminology note (2026-07-03).** The section below uses "involutionary descent" to
+> describe the causal→subtle→gross condensation. **That is the dimensional architecture of a
+> single octave, NOT involution.** Involution = the cross-octave chain of 3-4 previous octaves
+> (see [`18_Involution_Sequence.md`](../06_Evolutionary_Dynamics/18_Involution_Sequence.md) §3).
+> Read "involutionary descent" below as "realm condensation" (within-octave dimensional
+> architecture, Docs 12-14). This terminology will be corrected in a future edit.
+
+Before the 19 levels of the density octave, there is the **realm condensation** (formerly called
+"involutionary descent") — the process by which intelligent infinity (causal energy) condenses
+into subtle energy and then into gross sub-atomic elements. **This is the dimensional architecture
+WITHIN our octave, not the cross-octave involution chain (Doc 18).**
 
 ### The Involutionary Descent (Causal → Subtle → Gross)
 

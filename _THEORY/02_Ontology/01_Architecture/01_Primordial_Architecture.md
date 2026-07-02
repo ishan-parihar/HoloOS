@@ -5,9 +5,18 @@ generated_at: 2026-05-30
 holon_id: H.S00.T00.logos
 ontology_version: 2.0
 supersedes: The_Primordial_Logos.md
+correction_notice: "2026-07-03: The involution framing in Part V ('The Full Involution Chain — 8-Stage Descent') is SUPERSEDED by Doc 18 (Involution Sequence). Involution = the chain of 3-4 previous octaves, NOT a within-octave realm-descent. The 8 stages enumerated in Part V are the Logos Hierarchy levels + dimensional realms (within-octave structures), NOT the involution chain. See Doc 18 §3 ('What Involution Is NOT') for the full correction. Part V must be revised in a future edit; until then, read Part V as 'the Logos Hierarchy + dimensional architecture' (within-octave), NOT as involution."
 ---
 
 # Primordial Architecture: Involution, Logos, and the Dual-Octave Framework
+
+> **⚠️ CORRECTION NOTICE (2026-07-03).** This document's framing of involution as an "8-stage
+> descent" (Part V) is **superseded** by
+> [`18_Involution_Sequence.md`](../06_Evolutionary_Dynamics/18_Involution_Sequence.md).
+> **Involution = the chain of 3-4 previous octaves** (cross-octave), NOT a within-octave
+> realm-descent. The 8 stages in Part V are the Logos Hierarchy levels + dimensional realms
+> (within-octave structures). Until Part V is revised, read it as "the Logos Hierarchy +
+> dimensional architecture," NOT as involution. See Doc 18 §3 for the full correction.
 
 > *"The first thing we understand is that there is Infinity. Infinity created everything that is, in one principle: Free Will."* — Law of One, Session 13
 

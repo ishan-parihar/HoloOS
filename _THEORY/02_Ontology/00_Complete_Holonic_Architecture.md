@@ -35,7 +35,7 @@ subtitle: "The Master Map — Every Component of the Ontological Holonic Archite
 | Typology | 10, 11 | Periodic table of holons, valence → type derivation |
 | Octave Realizations | 12–14 | Causal, Subtle, Gross octaves |
 | Bridges | 15–17 | Inter-octave handoffs, cross-octave invariant |
-| Dynamics | 18, 19 | Involution (descent), evolutionary protocol (ascent) |
+| Dynamics | 18, 19 | Involution (cross-octave chain of previous octaves), evolutionary protocol (within-octave ascent) |
 
 ---
 ---
@@ -147,7 +147,7 @@ The `02_Ontology/` documents are numbered in dependency/study order:
 | 12–14 | [`12_Causal`](./12_Causal_Realm_Octave.md) / [`13_Subtle`](./13_Subtle_Realm_Octave.md) / [`14_Gross`](./14_Gross_Realm_Octave.md) `_Realm_Octave` | the three manifestation octaves |
 | 15–16 | [`15_Causal_to_Subtle_Bridge`](./15_Causal_to_Subtle_Bridge.md) / [`16_Subtle_to_Subatomic_Bridge`](./16_Subtle_to_Subatomic_Bridge.md) | the inter-octave seams |
 | 17 | [`17_Invariant_Bridge`](./17_Invariant_Bridge.md) | the same architecture recurs at every octave |
-| 18 | [`18_Involution_Sequence`](./18_Involution_Sequence.md) | the full involutionary descent |
+| 18 | [`18_Involution_Sequence`](./06_Evolutionary_Dynamics/18_Involution_Sequence.md) | **the chain of 3-4 previous octaves** (= involution; NOT a realm-descent — see Doc 18 §3 for the correction) |
 | 19 | [`19_Universal_Evolutionary_Protocol`](./19_Universal_Evolutionary_Protocol.md) | **canonical-hypothesis** | the [8-step protocol](./19_Universal_Evolutionary_Protocol.md) across scales |
 
 ---
@@ -383,7 +383,7 @@ derives $G_z$ and $P_z$.
 ## 7. Typology, Octaves, and the Fractal/Modelable Frame
 
 - **Typology (docs 10–11):** Type = the invariant **valence** the Significator presents to the Great Way — donor / acceptor / sharer / multivalent / noble. Valence = lesser-cycle deficits projected onto the identity-pattern ⇄ operating-environment boundary. The derivator emits a periodic-table-of-holons per scale; type-space is **bounded by (octave-depth, active-complexes)**, so it does not break at complex scales. Validation of a type assignment: [`../01_Epistemology/4_Type_Validation_Protocol.md`](../01_Epistemology/4_Type_Validation_Protocol.md).
-- **Octaves & bridges (docs 12–18):** the architecture recurs at Causal (formless qualities), Subtle (archetypal forms), and Gross (physical) depths, joined by Logos-mediated and direct inter-octave bridges; involution is the descent, evolution the ascent.
+- **Octaves & bridges (docs 12–18):** the architecture recurs at Causal (formless qualities), Subtle (archetypal forms), and Gross (physical) depths — these are the *dimensional architecture of a single octave*, joined by Logos-mediated and direct inter-realm bridges. **Involution (Doc 18) is the cross-octave chain of 3-4 previous octaves** — NOT the realm descent; evolution (Doc 19) is the within-octave ascent (D1→D7). See Doc 18 §3 for the correction of the prior conflation.
 - **Fractal (docs 06–07):** every archetype is itself a holon containing a full lesser cycle; the architecture is scale-free and depth-free.
 - **Modelable boundary (doc 01):** the Absolute is not modeled; the Logos is the first modelable entity; every finding is provisional (the epistemology's permanent-incompleteness principle).
 
