@@ -9,6 +9,21 @@ related_documents:
   - _THEORY/02_Ontology/12_Causal_Realm_Octave.md
   - _THEORY/02_Ontology/13_Subtle_Realm_Octave.md
 ---
+> **⚠️ TERMINOLOGY CORRECTION NOTICE (2026-07-03).** This document uses "involution" and
+> "involutionary descent" to describe the Causal→Subtle→Gross realm condensation. **That is
+> the DIMENSIONAL ARCHITECTURE of a single octave, NOT involution.** Per
+> [`18_Involution_Sequence.md`](../06_Evolutionary_Dynamics/18_Involution_Sequence.md) §3
+> (corrected 2026-07-03), **involution = the cross-octave chain of 4 previous octaves** —
+> a completely different concept. Read "involutionary descent" / "involution" in this
+> document as **"realm condensation"** (the within-octave dimensional architecture,
+> [`04_Scalar_Metric.md`](../01_Architecture/04_Scalar_Metric.md) §2.5.3). The realms
+> (Causal/Subtle/Gross) are the dimensional architecture WITHIN our octave; involution is
+> the chain of prior octaves that formed our octave's source-field. These must not be
+> conflated. See also [`21_Vibrational_Frequency_Ontology.md`](../02_Engine/21_Vibrational_Frequency_Ontology.md)
+> for the VIBGYOR-octave correspondence and [`22_Gz_Pz_Deepened_Articulation.md`](../02_Engine/22_Gz_Pz_Deepened_Articulation.md)
+> for the consciousness-as-building-block principle.
+
+
 
 # The Gross Realm Octave
 ## 19-Level × 4-Quadrant Architecture & Density Sub-Octaves

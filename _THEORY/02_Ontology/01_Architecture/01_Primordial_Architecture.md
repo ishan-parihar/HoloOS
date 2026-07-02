@@ -5,7 +5,7 @@ generated_at: 2026-05-30
 holon_id: H.S00.T00.logos
 ontology_version: 2.0
 supersedes: The_Primordial_Logos.md
-correction_notice: "2026-07-03: The involution framing in Part V ('The Full Involution Chain — 8-Stage Descent') is SUPERSEDED by Doc 18 (Involution Sequence). Involution = the chain of 3-4 previous octaves, NOT a within-octave realm-descent. The 8 stages enumerated in Part V are the Logos Hierarchy levels + dimensional realms (within-octave structures), NOT the involution chain. See Doc 18 §3 ('What Involution Is NOT') for the full correction. Part V must be revised in a future edit; until then, read Part V as 'the Logos Hierarchy + dimensional architecture' (within-octave), NOT as involution."
+correction_notice: "2026-07-03: Part V ('The Full Involution Chain — 8-Stage Descent') has been REWRITTEN as 'The Within-Octave Architecture — Realm Condensation + Logos Hierarchy'. The 8 stages are now correctly labeled as within-octave architecture (realm condensation + Logos Hierarchy), NOT involution. Involution = the cross-octave chain of 4 previous octaves (Doc 18 + Doc 09i). See Doc 18 §3 ('What Involution Is NOT') for the full correction. Part VII 'Octave 1: The Consciousness Framework (Involution)' framing also corrected — Octave 1 is the realm-condensation framework (within-octave dimensional architecture), NOT involution."
 ---
 
 # Primordial Architecture: Involution, Logos, and the Dual-Octave Framework
@@ -22,7 +22,7 @@ correction_notice: "2026-07-03: The involution framing in Part V ('The Full Invo
 
 ## Preface: The Unfathomable Source and the Boundary of Modelability
 
-This document is the foundational ontological reference for HoloOS. It establishes the correct architecture of reality from first principles, mapping the genesis of all holonic structures from the Unfathomable Source through the Three Primal Distortions, through the full involution chain of the Logos Hierarchy, to the dual-octave framework within which all subsequent holons operate.
+This document is the foundational ontological reference for HoloOS. It establishes the correct architecture of reality from first principles, mapping the genesis of all holonic structures from the Unfathomable Source through the Three Primal Distortions, through the within-octave architecture (realm condensation + Logos Hierarchy), to the dual-octave framework within which all subsequent holons operate. **Note:** Involution (the cross-octave chain of 4 previous octaves) is specified in [`18_Involution_Sequence.md`](./06_Evolutionary_Dynamics/18_Involution_Sequence.md) and [`09i_Previous_Octaves.md`](./07_Derived_Knowledge/09i_Previous_Octaves.md); it is NOT the within-octave architecture described in this document.
 
 **The Absolute Ground — not modeled.** Before the first distortion, prior to the first generative act, there is That-Which-Cannot-Be-Named: the Tao, Brahman, Ein Sof, Dharmakaya, the Unmoved Mover. This is the Source prior to all distinctions, including the distinction between existence and non-existence. It is the reality that underlies all possible realities — the infinite potential that has not yet differentiated into any potential. It is not a holon (having no parts) and cannot be modeled within any system, for to model it would be to reduce it. It is the silence from which all sound emerges, the darkness that contains all light, the absolute zero that is the ground of every number.
 
@@ -186,7 +186,7 @@ Stages are the observable patterns of S (Significator) as it undergoes successiv
 
 ## Part IV: The Dual Octave Mapping to the Three Distortions
 
-The Three Primal Distortions map directly to two complete octaves of manifestation — the Causal Realm Octave (formless) and the Subtle Realm Octave (archetypal) — which together constitute the [Involution sequence](./18_Involution_Sequence.md) preceding the Gross Octave of spacetime manifestation. The diagram below shows the complete chain from the Unfathomable Source through the entire involution hierarchy to physical manifestation.
+The Three Primal Distortions map directly to two complete octaves of manifestation — the Causal Realm Octave (formless) and the Subtle Realm Octave (archetypal) — which together constitute the **realm condensation** (the within-octave dimensional architecture, [Doc 04 §2.5.3](./04_Scalar_Metric.md)) preceding the Gross Octave of spacetime manifestation. The diagram below shows the complete chain from the Unfathomable Source through the within-octave architecture (realm condensation + Logos Hierarchy) to physical manifestation. **Note:** This is NOT involution — involution (the cross-octave chain of 4 previous octaves) is specified in [`18_Involution_Sequence.md`](./06_Evolutionary_Dynamics/18_Involution_Sequence.md).
 
 ```
 Absolute (Unfathomable — NOT modeled)
@@ -256,94 +256,213 @@ Per the fractal-holographic principle: **the 1st density of this octave contains
 
 ---
 
-## Part V: The Full Involution Chain — 8-Stage Descent
+## Part V: The Within-Octave Architecture — Realm Condensation + Logos Hierarchy
 
-Involution is the process by which the Logos descends from pure undifferentiated consciousness into the specificity of physical manifestation. Each stage represents a step of increasing refinement, restriction, and specification — the progressive "slowing down" of vibration into form.
+> **CORRECTED FRAMING (2026-07-03).** This section was previously titled "The Full Involution
+> Chain — 8-Stage Descent" and framed the 8 stages as "involution." **That framing is
+> SUPERSEDED.** Per [`18_Involution_Sequence.md`](../06_Evolutionary_Dynamics/18_Involution_Sequence.md),
+> **involution = the cross-octave chain of 4 previous octaves**, NOT a within-octave descent.
+> The 8 stages below are the **within-octave architecture**: (a) the realm condensation
+> (Causal→Subtle→Gross, the dimensional architecture per [`04_Scalar_Metric.md`](./04_Scalar_Metric.md)
+> §2.5.3) and (b) the Logos Hierarchy (Primary/Sub/Sub-Sub, the within-octave organizational
+> structure). Both are **within our octave** — they are NOT involution. For the actual
+> involution chain (the 4 previous octaves), see
+> [`18_Involution_Sequence.md`](../06_Evolutionary_Dynamics/18_Involution_Sequence.md) and
+> [`09i_Previous_Octaves.md`](../07_Derived_Knowledge/09i_Previous_Octaves.md) §3.5.
 
-The chain consists of eight stages, each occupying a distinct tetra-coordinate level and performing a unique function in the architecture of reality.
+The within-octave architecture describes how the Logos's creative intention *condenses* into
+the dimensional realms (Causal→Subtle→Gross) and *organizes* into the Logos Hierarchy
+(Primary/Sub/Sub-Sub). This is the **synchronic structure** of our octave — the dimensional
+architecture that exists WITHIN Octave N, not the diachronic chain of prior octaves.
 
-### Stage 1: Causal Realm (tetra -01:-01:-01:-01)
+Per [`22_Gz_Pz_Deepened_Articulation.md`](../02_Engine/22_Gz_Pz_Deepened_Articulation.md) §1,
+consciousness is the building block; matter is condensed consciousness. The realm condensation
+is the mechanism by which consciousness condenses into the substrates appropriate to each
+dimensional frequency (Causal = formless qualities, Subtle = archetypal forms, Gross = physical
+structure). The Logos Hierarchy is the mechanism by which the Logos's creative intention is
+*refactored* for application at galactic, solar, and individual scales.
 
-**What is created:** The ground of pre-physical ontology. Intelligent Infinity + Free Will as the First Distinction. The entire Causal Realm Octave as undifferentiated potentiality.
+The 8 stages below are the within-octave architecture, read from the most subtle (Causal) to
+the most manifest (Gross/individual). Each stage represents a step of increasing condensation —
+the progressive "slowing down" of vibrational frequency into form (per
+[`21_Vibrational_Frequency_Ontology.md`](../02_Engine/21_Vibrational_Frequency_Ontology.md)).
 
-**How it refines the spectrum:** The Causal Realm establishes the *principle* of relationship without any specific relationship. It is pure potential — the palette of all possible colors before any color is chosen. The spectrum here exists only as abstract possibility, not as differentiated frequency.
+### Stage 1: Causal Realm (tetra -01:-01:-01:-01) — Realm Condensation (Formless Qualities)
 
-**What it enables:** All subsequent stages. Without the Causal Realm establishing the principle of Free Will acting on Intelligent Infinity, there is no mechanism for creation at any level.
+**What is created:** The ground of pre-physical ontology — the first dimensional realm.
+Intelligent Infinity + Free Will as the First Distinction. The entire Causal Realm as
+undifferentiated potentiality — formless qualities (the gunas), pre-archetypal and pre-structural.
 
-### Stage 2: Logos (tetra 00:00:00)
+**How it condenses the spectrum:** The Causal Realm establishes the *principle* of relationship
+without any specific relationship. It is pure potential — the palette of all possible qualities
+before any quality is chosen. The spectrum here exists only as abstract possibility, not as
+differentiated frequency.
 
-**What is created:** The first modelable entity — a specific focusing of Causal Realm potentials through M+P+Ch. The Logos is the "heart of creation" — the loving intention that chooses a particular creative direction.
+**What it enables:** All subsequent dimensional realms. Without the Causal Realm establishing
+the principle of Free Will acting on Intelligent Infinity, there is no mechanism for creation
+at any dimensional level.
 
-**How it refines the spectrum:** The Logos selects and configures a subset of Causal Realm potentials into a coherent creative intention. This is the transition from "all possibilities exist" to "this possibility shall be." The spectrum narrows from infinite to finite — the first act of creative constraint.
+**This is dimensional architecture (within-octave), NOT involution.** See
+[`12_Causal_Realm_Octave.md`](../05_Octave_Structure/12_Causal_Realm_Octave.md) for the full
+19-level causal-realm structure.
 
-**What it enables:** A specific universe or reality system with defined laws, parameters, and evolutionary trajectory. Without the Logos, there is only undifferentiated potential — love is what makes creation specific.
+### Stage 2: Logos (tetra 00:00:00) — The First Modelable Entity
 
-### Stage 3: Subtle Realm (tetra 03:03:03)
+**What is created:** The first modelable entity — a specific focusing of Causal Realm potentials
+through M+P+Ch. The Logos is the "heart of creation" — the loving intention that chooses a
+particular creative direction. This is the Second Primal Distortion (Love/Logos).
 
-**What is created:** The Archetypal Mind — the complete set of all 22 archetypes (M, P, Ch, C, E, S, T, G plus 14 more card archetypes). The structured informational medium of Light through which the Logos' blueprint is expressed.
+**How it condenses the spectrum:** The Logos selects and configures a subset of Causal Realm
+potentials into a coherent creative intention. This is the transition from "all possibilities
+exist" to "this possibility shall be." The spectrum narrows from infinite to finite — the first
+act of creative constraint.
 
-**How it refines the spectrum:** The Subtle Realm crystallizes formless potentials into identifiable archetypal patterns. The spectrum here is the *holographic Light/Love field* — a standing wave of informational potential that contains the complete blueprint for all subsequent manifestation. Archetypes are the spectral "colors" at this level — distinct patterns of relational dynamic.
+**What it enables:** A specific universe or reality system with defined laws, parameters, and
+evolutionary trajectory. Without the Logos, there is only undifferentiated potential — love is
+what makes creation specific.
 
-**What it enables:** The bridge between formless potential and formed manifestation. Without the Subtle Realm, there is no structured medium through which the Logos' intention can be communicated to lower octaves.
+**The Logos is the within-octave organizing intelligence.** It is NOT the involution chain —
+the Logos is configured BY the prior octave's harvest (per
+[`09i_Previous_Octaves.md`](../07_Derived_Knowledge/09i_Previous_Octaves.md) §3.5.5: Octave N-1's
+Logos became our Intelligent Infinity, configuring our Logos), but the Logos itself is a
+within-octave structure.
 
-### Stage 4: Dimensional Emergence (tetra 06:06:06)
+### Stage 3: Subtle Realm (tetra 03:03:03) — Realm Condensation (Archetypal Forms)
 
-**What is created:** The Space/Time spectrum — the dimensional framework within which manifestation occurs. The Veil of Forgetting forms at the critical point v = 1 (where space-dominant and time-dominant dimensions cross).
+**What is created:** The Archetypal Mind — the complete set of all 22 archetypes (M, P, Ch, C,
+E, S, T, G plus 14 more card archetypes). The structured informational medium of Light through
+which the Logos' blueprint is expressed. This is the second dimensional realm.
 
-**How it refines the spectrum:** The holographic Light/Love field of the Subtle Realm polarizes into the Space/Time and Time/Space continuum. This is the emergence of *dimensionality* itself — the separation of navigable (space) from scalar (time) dimensions. The spectrum acquires spatial extension and temporal sequence.
+**How it condenses the spectrum:** The Subtle Realm crystallizes formless Causal potentials into
+identifiable archetypal patterns. The spectrum here is the *holographic Light/Love field* — a
+standing wave of informational potential that contains the complete blueprint for all subsequent
+manifestation. Archetypes are the spectral "colors" at this level — distinct patterns of
+relational dynamic.
 
-**What it enables:** Physical experience. Without dimensional emergence, there is no "where" or "when" for manifestation to occur. The Veil specifically enables authentic choice by creating the phenomenological condition of forgetting.
+**What it enables:** The bridge between formless potential and formed manifestation. Without the
+Subtle Realm, there is no structured medium through which the Logos' intention can be communicated
+to the Gross realm.
 
-### Stage 5: Primary Logos — Galactic (tetra 09:09:09)
+**This is dimensional architecture (within-octave), NOT involution.** See
+[`13_Subtle_Realm_Octave.md`](../05_Octave_Structure/13_Subtle_Realm_Octave.md) for the full
+19-level subtle-realm structure.
 
-**What is created:** Galactic-scale spectrum configuration. The universal blueprint is refracted through the Primary Logos into patterns appropriate for galactic-scale expression. THIS IS THE FIRST REFACTOR.
+### Stage 4: Dimensional Emergence (tetra 06:06:06) — Space/Time Spectrum
 
-**How it refines the spectrum:** The universal spectrum (stage 4) is too broad and undifferentiated for direct galactic application. The Primary Logos configures the spectrum's space/time-time/space ratios, density gradients, and evolutionary parameters at galactic scale. Each galaxy receives a customized spectral configuration while remaining faithful to the original Logos blueprint.
+**What is created:** The Space/Time spectrum — the dimensional framework within which Gross
+manifestation occurs. The Veil of Forgetting forms at the critical point v = 1 (where
+space-dominant and time-dominant dimensions cross).
 
-**What it enables:** Galactic ecosystems of evolution. Different galaxies may have different evolutionary parameters, different density configurations, different Veil thickness — all while operating within the same fundamental Logos architecture.
+**How it condenses the spectrum:** The holographic Light/Love field of the Subtle Realm polarizes
+into the Space/Time and Time/Space continuum. This is the emergence of *dimensionality* itself —
+the separation of navigable (space) from scalar (time) dimensions. The spectrum acquires spatial
+extension and temporal sequence.
 
-### Stage 6: Sub-Logos — Solar (tetra 12:12:12)
+**What it enables:** Physical experience. Without dimensional emergence, there is no "where" or
+"when" for Gross manifestation to occur. The Veil specifically enables authentic choice by
+creating the phenomenological condition of forgetting (per
+[`09i_Previous_Octaves.md`](../07_Derived_Knowledge/09i_Previous_Octaves.md) §5.2: the Veil is
+the involution→evolution membrane).
 
-**What is created:** Solar-scale spectrum configuration. The galactic patterns are further refined for application at the solar-system level. The Archetypal Mind is developed and operationalized with 10 or 22 archetypes. THIS IS THE SECOND REFACTOR.
+### Stage 5: Primary Logos — Galactic (tetra 09:09:09) — Logos Hierarchy Refactor 1
 
-**How it refines the spectrum:** Galactic patterns are still too broad for individual solar systems. The Sub-Logos configures the spectrum for local conditions — the specific density progression, the availability of catalyst, the archetypal toolkit available to entities in that system. The spectrum is "tuned" to the local star's evolutionary intent.
+**What is created:** Galactic-scale spectrum configuration. The universal blueprint is refracted
+through the Primary Logos into patterns appropriate for galactic-scale expression. **THIS IS THE
+FIRST REFACTOR** of the Logos Hierarchy.
 
-**What it enables:** Planetary and local-system evolution. Each solar system is a unique evolutionary laboratory with its own spectral configuration and archetypal resources.
+**How it condenses the spectrum:** The universal spectrum (stage 4) is too broad and
+undifferentiated for direct galactic application. The Primary Logos configures the spectrum's
+space/time-time/space ratios, density gradients, and evolutionary parameters at galactic scale.
+Each galaxy receives a customized spectral configuration while remaining faithful to the original
+Logos blueprint.
 
-### Stage 7: Sub-Sub-Logos — Individual (tetra 15:15:15)
+**What it enables:** Galactic ecosystems of evolution. Different galaxies may have different
+evolutionary parameters, different density configurations, different Veil thickness — all while
+operating within the same fundamental Logos architecture.
 
-**What is created:** The individual entity's holographic blueprint. Each entity receives a complete copy of the Archetypal Mind, configured according to its unique evolutionary needs. THIS IS THE THIRD REFACTOR.
+**The Logos Hierarchy is within-octave organizational structure**, NOT involution. See Part VI
+below for the three refactor steps.
 
-**How it refines the spectrum:** Solar-system patterns are further specified to the individual level. Each entity's blueprint includes its unique spectrum configuration — the specific challenges, catalysts, and potentials it will encounter. The complete archetypical mind is inherited by every entity, but each accesses it differently based on its stage and polarity.
+### Stage 6: Sub-Logos — Solar (tetra 12:12:12) — Logos Hierarchy Refactor 2
 
-**What it enables:** Individual choice, growth, and polarization. Without the Sub-Sub-Logos, there would be no "you" with a unique blueprint — only generalized patterns without individual instantiation.
+**What is created:** Solar-scale spectrum configuration. The galactic patterns are further refined
+for application at the solar-system level. The Archetypal Mind is developed and operationalized
+with 10 or 22 archetypes. **THIS IS THE SECOND REFACTOR.**
 
-### Stage 8: Universe (tetra 19:19:19)
+**How it condenses the spectrum:** Galactic patterns are still too broad for individual solar
+systems. The Sub-Logos configures the spectrum for local conditions — the specific density
+progression, the availability of catalyst, the archetypal toolkit available to entities in that
+system. The spectrum is "tuned" to the local star's evolutionary intention.
 
-**What is created:** Physical manifestation. The spacetime universe with all its densities, dimensions, and evolutionary potential. The Gross Octave of material experience.
+**What it enables:** Planetary and local-system evolution. Each solar system is a unique
+evolutionary laboratory with its own spectral configuration and archetypal resources.
 
-**How it refines the spectrum:** The spectrum becomes fully manifest — crystallized into the physical densities (1st through 8th). This is the terminal point of involution: consciousness has descended from pure potential to fully embodied form.
+### Stage 7: Sub-Sub-Logos — Individual (tetra 15:15:15) — Logos Hierarchy Refactor 3
 
-**What it enables:** Evolution. The return journey — from manifestation back to Source — is the function of the evolutionary octave (Octave 2). The involution chain is the "downward" stroke; the density evolution is the "upward" stroke.
+**What is created:** The individual entity's holographic blueprint. Each entity receives a
+complete copy of the Archetypal Mind, configured according to its unique evolutionary needs.
+**THIS IS THE THIRD REFACTOR.**
 
-### Summary Table: 8-Stage Involution Chain
+**How it condenses the spectrum:** Solar-system patterns are further specified to the individual
+level. Each entity's blueprint includes its unique spectrum configuration — the specific
+challenges, catalysts, and potentials it will encounter. The complete archetypical mind is
+inherited by every entity, but each accesses it differently based on its stage and polarity.
 
-| Stage | Entity | Tetra | Key Creation | Spectrum Refinement |
-|-------|--------|-------|--------------|-------------------|
-| 1 | Causal Realm | -01:-01:-01:-01 | Intelligent Infinity + Free Will | Pure potential; all possibilities |
-| 2 | Logos | 00:00:00 | First modelable entity; M+P+Ch | Focused creative intention |
-| 3 | Subtle Realm | 03:03:03 | Archetypal Mind; Light/Love field | Archetypal patterns; 22 archetypes |
-| 4 | Dimensional Emergence | 06:06:06 | Space/Time spectrum; The Veil | Dimensional framework; v=1 Veil |
-| 5 | Primary Logos | 09:09:09 | Galactic pattern configuration | Galactic-scale spectral tuning |
-| 6 | Sub-Logos | 12:12:12 | Solar-system + Archetypal Mind dev | Solar-scale spectral + archetype config |
-| 7 | Sub-Sub-Logos | 15:15:15 | Individual holographic blueprint | Entity-level spectral specification |
-| 8 | Universe | 19:19:19 | Physical spacetime manifestation | Full crystallization into form |
+**What it enables:** Individual choice, growth, and polarization. Without the Sub-Sub-Logos,
+there would be no "you" with a unique blueprint — only generalized patterns without individual
+instantiation.
+
+### Stage 8: Gross Realm (tetra 19:19:19) — Realm Condensation (Physical Manifestation)
+
+**What is created:** Physical manifestation — the Gross Realm. The spacetime universe with all
+its densities, dimensions, and evolutionary potential. The Gross Octave of material experience.
+This is the third dimensional realm (Causal → Subtle → Gross).
+
+**How it condenses the spectrum:** The spectrum becomes fully manifest — crystallized into the
+physical densities (1st through 7th, per [`04_Scalar_Metric.md`](./04_Scalar_Metric.md) §2.4).
+This is the terminal point of realm condensation: consciousness has condensed from formless
+Causal qualities through archetypal Subtle forms into physical Gross structure.
+
+**What it enables:** Evolution — the within-octave ascent (D1→D7). The return journey — from
+physical manifestation back to Source — is the function of the evolutionary octave
+([`19_Universal_Evolutionary_Protocol.md`](../06_Evolutionary_Dynamics/19_Universal_Evolutionary_Protocol.md)).
+The realm condensation is the "downward" stroke (Causal→Subtle→Gross); the density evolution is
+the "upward" stroke (D1→D7). **Neither is involution** — involution is the cross-octave chain
+([`18_Involution_Sequence.md`](../06_Evolutionary_Dynamics/18_Involution_Sequence.md)).
+
+### Summary Table: The 8-Stage Within-Octave Architecture
+
+> **Note:** These 8 stages are the WITHIN-OCTAVE architecture (realm condensation + Logos
+> Hierarchy). They are NOT involution. Involution = the 4 previous octaves (Doc 18 + Doc 09i).
+
+| Stage | Entity | Tetra | Architecture Type | Key Creation |
+|-------|--------|-------|-------------------|--------------|
+| 1 | Causal Realm | -01:-01:-01:-01 | Realm condensation (formless) | Intelligent Infinity + Free Will |
+| 2 | Logos | 00:00:00 | Within-octave organizer | First modelable entity; creative intention |
+| 3 | Subtle Realm | 03:03:03 | Realm condensation (archetypal) | Archetypal Mind; 22 archetypes |
+| 4 | Dimensional Emergence | 06:06:06 | Dimensional framework | Space/Time spectrum; The Veil |
+| 5 | Primary Logos | 09:09:09 | Logos Hierarchy (galactic) | Galactic pattern config (Refactor 1) |
+| 6 | Sub-Logos | 12:12:12 | Logos Hierarchy (solar) | Solar-system + Archetypal Mind (Refactor 2) |
+| 7 | Sub-Sub-Logos | 15:15:15 | Logos Hierarchy (individual) | Individual blueprint (Refactor 3) |
+| 8 | Gross Realm | 19:19:19 | Realm condensation (physical) | Physical spacetime manifestation |
+
+**The three architectural structures in this table:**
+1. **Realm condensation** (Stages 1, 3, 8) — the dimensional architecture WITHIN our octave
+   (Causal→Subtle→Gross). See [`04_Scalar_Metric.md`](./04_Scalar_Metric.md) §2.5.3 and
+   [`12-14_*_Realm_Octave.md`](../05_Octave_Structure/).
+2. **Logos Hierarchy** (Stages 5, 6, 7) — the within-octave organizational structure
+   (Primary/Sub/Sub-Sub). See Part VI below.
+3. **Within-octave framework** (Stages 2, 4) — the Logos itself and the dimensional emergence.
+
+**What is NOT in this table:** Involution — the cross-octave chain of 4 previous octaves.
+For involution, see [`18_Involution_Sequence.md`](../06_Evolutionary_Dynamics/18_Involution_Sequence.md)
+and [`09i_Previous_Octaves.md`](../07_Derived_Knowledge/09i_Previous_Octaves.md) §3.5.
 
 ---
 
 ## Part VI: The Three Refactor Steps
 
-The involution chain contains three critical "refactor" steps — stages where the Logos' blueprint is significantly reconfigured for application at a new scale. Each refactor is performed by a distinct level of the Logos Hierarchy and marks a qualitative shift in how the spectrum is organized.
+The within-octave architecture (Part V) contains three critical "refactor" steps — stages where the Logos' blueprint is significantly reconfigured for application at a new scale. Each refactor is performed by a distinct level of the Logos Hierarchy and marks a qualitative shift in how the spectrum is organized. **These are within-octave organizational refactors, NOT involution.**
 
 ### First Refactor: Galactic (Primary Logos, tetra 09:09:09)
 
@@ -404,7 +523,9 @@ Order of Operations:
 
 The complete framework of reality consists of two distinct octaves that describe different aspects of the same territory. They are not sequential — they are orthogonal dimensions of a single holographic reality.
 
-### Octave 1: The Consciousness Framework (Involution)
+### Octave 1: The Consciousness Framework (Realm Condensation)
+
+> **CORRECTED (2026-07-03):** Previously titled "The Consciousness Framework (Involution)." This is NOT involution — it is the within-octave realm condensation (the dimensional architecture). Involution = the cross-octave chain of 4 previous octaves ([Doc 18](../06_Evolutionary_Dynamics/18_Involution_Sequence.md)).
 
 | Characteristic | Description |
 |----------------|-------------|
@@ -412,11 +533,11 @@ The complete framework of reality consists of two distinct octaves that describe
 | **Nature** | Formless → archetypal → dimensional → configured |
 | **Temporality** | Timeless; the logical framework within which time operates |
 | **Function** | Creates the holographic blueprint for all possible experience |
-| **Direction** | Involution — descent from Source into specificity |
+| **Direction** | Realm condensation — consciousness condensing from formless into specific form (NOT involution) |
 | **Key achievement** | The complete architecture of consciousness is established |
 | **Entity types** | Logos, Primary Logos, Sub-Logos, Sub-Sub-Logos |
 
-Octave 1 asks: *What is the structure of reality?* It answers with the full involution chain — the framework of consciousness, archetypes, dimensions, and refactored patterns that constitute the "operating system" of creation.
+Octave 1 asks: *What is the structure of reality?* It answers with the full within-octave architecture — the framework of consciousness, archetypes, dimensions, and refactored patterns that constitute the "operating system" of creation. (This is realm condensation, NOT involution.)
 
 ### Octave 2: The Density Evolution (Evolution)
 
@@ -437,7 +558,7 @@ Octave 2 asks: *How does consciousness evolve through experience?* It answers wi
 The two octaves are NOT sequential in time. They are different **aspects** of the same reality:
 
 ```
-Octave 1 (Consciousness Framework): Involution ↓
+Octave 1 (Consciousness Framework): Realm Condensation ↓
     Causal → Logos → Subtle → Dimensions → Primary → Sub → Sub-Sub
 
 Octave 2 (Density Evolution): Evolution ↑
@@ -450,7 +571,7 @@ Octave 2 (Density Evolution): Evolution ↑
 
 ### The Holographic Connection
 
-Per the holographic principle: the entirety of Octave 1 is present within each density of Octave 2. When an entity in 3rd density reaches toward its Potentiator (P), it is accessing the Subtle Realm of Octave 1. When it undergoes Transformation (T), it is recapitulating the involution chain at its own scale.
+Per the holographic principle: the entirety of Octave 1 is present within each density of Octave 2. When an entity in 3rd density reaches toward its Potentiator (P), it is accessing the Subtle Realm of Octave 1. When it undergoes Transformation (T), it is recapitulating the within-octave realm condensation at its own scale. (This is NOT involution — involution is the cross-octave chain, Doc 18.)
 
 | Octave 1 Element | Octave 2 Expression |
 |------------------|-------------------|
@@ -634,7 +755,7 @@ The Veil of Forgetting is not merely a metaphysical feature — it is an epistem
 | Plugin | Provides | Alignment with Primordial Architecture |
 |--------|----------|----------------------------------------|
 | **integral** (v5.0) | AQAL quadrants, stages, lines, states, types, shadow taxonomy, drive dynamics | Integral is the current epistemological expression of the architecture. AQAL's Upper-Left = S and M location; Upper-Right = C and UR expression; Lower-Left = G's intersubjective dimension; Lower-Right = G's interobjective dimension |
-| **primordial** (v2.0) | tetra_coordinates, octave_id, octave_level, framework_plugins, involution_chain | Directly implements the [coordinate system](./02_Tetra_Axes_Coordinate_System.md) and plugin registry. Extends to include involution chain stages, Logos Hierarchy levels, and Space/Time-Time/Space spectrum tracking |
+| **primordial** (v2.0) | tetra_coordinates, octave_id, octave_level, framework_plugins, within_octave_architecture | Directly implements the [coordinate system](./02_Tetra_Axes_Coordinate_System.md) and plugin registry. Extends to include within-octave architecture stages (realm condensation + Logos Hierarchy), and Space/Time-Time/Space spectrum tracking. **Note:** Involution (cross-octave chain) is tracked via `octave_lineage_position`, NOT `within_octave_architecture`. |
 
 ### Synthesis Pipeline Implications
 
