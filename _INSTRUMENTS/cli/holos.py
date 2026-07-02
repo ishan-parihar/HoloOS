@@ -503,6 +503,11 @@ def cmd_refresh(args):
     from lib.validate import parse_frontmatter
     n = 0
     db_path = str(find_repo_root() / ".holos_index.db")
+    try:
+        from lib.embeddings import embed_query, dimensions
+        has_embeddings = True
+    except ImportError:
+        has_embeddings = False
     with SearchIndex(db_path) as index:
         for h in discover_holons():
             m = dict(h.meta)
@@ -514,20 +519,57 @@ def cmd_refresh(args):
                 m["holon_id"] = derive_holon_id(m["scale_code"], m["type_code"], m["slug"], p.get("quadrant"))
             write_meta(h.path, m)
             update_stage_heatmaps(h)
+            
             content_parts = []
-            profile_path = h.path / "_PROFILE.md"
-            if profile_path.exists():
-                _, content = parse_frontmatter(profile_path)
-                content_parts.append(content)
-            for q in QUADRANT_NAMES:
-                q_ov = h.path / q / "_focal" / "_OVERVIEW.md"
-                if q_ov.exists():
-                    _, content = parse_frontmatter(q_ov)
-                    content_parts.append(content)
+            for state_file in ["matrix_state.yaml", "potentiator_state.yaml", "catalyst_state.yaml", 
+                               "experience_state.yaml", "significator_state.yaml", "transformation_state.yaml",
+                               "great_way_state.yaml", "choice_state.yaml"]:
+                sf = h.path / state_file
+                if sf.exists():
+                    try:
+                        with open(sf) as f:
+                            data = yaml.safe_load(f)
+                        if isinstance(data, dict):
+                            for key in ["description", "state_label", "function", "label"]:
+                                if key in data and isinstance(data[key], str) and len(data[key]) > 10:
+                                    content_parts.append(data[key])
+                            for v in data.values():
+                                if isinstance(v, dict) and "description" in v and isinstance(v["description"], str) and len(v["description"]) > 10:
+                                    content_parts.append(v["description"])
+                    except Exception:
+                        pass
+            
             if content_parts:
-                index.add_document(h.holon_id, "\n\n".join(content_parts))
+                full_content = "\n\n".join(content_parts)
+                embedding = None
+                if has_embeddings:
+                    try:
+                        embedding = embed_query(full_content[:8192])
+                    except Exception:
+                        pass
+                index.add_document(h.holon_id, full_content, embedding=embedding)
             n += 1
-    print(green(f"✅ {n} holons refreshed"))
+        
+        theory_dir = find_repo_root() / "_THEORY"
+        if theory_dir.exists():
+            for md_file in theory_dir.rglob("*.md"):
+                try:
+                    content = md_file.read_text()
+                    if content.startswith("---"):
+                        _, content = content.split("---", 2)[1:]
+                    rel_path = md_file.relative_to(find_repo_root())
+                    doc_id = f"THEORY/{rel_path.with_suffix('').as_posix()}"
+                    embedding = None
+                    if has_embeddings:
+                        try:
+                            embedding = embed_query(content[:8192])
+                        except Exception:
+                            pass
+                    index.add_document(doc_id, content, embedding=embedding)
+                except Exception:
+                    pass
+        
+        print(green(f"✅ {n} holons refreshed"))
 
 # ─── check (all-in-one) ───────────────────────────────────────
 def cmd_check(args):
@@ -2841,8 +2883,23 @@ def cmd_search(args):
     with SearchIndex.open_readonly(db_path) as index:
         query = args.query
         limit = args.limit or 20
+        use_semantic = getattr(args, "semantic", False)
+        use_hybrid = getattr(args, "hybrid", False)
 
-        results = index.search_keyword(query, top_k=limit)
+        if use_semantic or use_hybrid:
+            try:
+                from lib.embeddings import embed_query
+                query_vector = embed_query(query)
+                alpha = 0.3 if use_semantic else 0.5
+                results = index.search_hybrid(query, query_vector=query_vector, top_k=limit, alpha=alpha)
+            except ImportError:
+                print(yellow("⚠️ Embeddings not installed. Falling back to keyword search."))
+                results = index.search_keyword(query, top_k=limit)
+            except Exception as e:
+                print(yellow(f"⚠️ Embedding failed: {e}. Falling back to keyword search."))
+                results = index.search_keyword(query, top_k=limit)
+        else:
+            results = index.search_keyword(query, top_k=limit)
 
         if args.json:
             out(results, as_json=True)
@@ -2855,9 +2912,14 @@ def cmd_search(args):
         import re
         terms = query.split()
         print(bold(f"\n🔍  Search Results for '{query}' ({len(results)} matches):\n"))
-        for r in results:
+        for i, r in enumerate(results, 1):
             print(cyan(f"  {r['holon_id']}"))
-            print(dim(f"    Score: {r['score']} | Rank: {r['rank']}"))
+            score_line = f"    Score: {r['score']}"
+            if "keyword_score" in r:
+                score_line += f" | KW: {r['keyword_score']} | Sem: {r['semantic_score']}"
+            else:
+                score_line += f" | Rank: {r.get('rank', i)}"
+            print(dim(score_line))
             content = r.get("content", "")
             match_idx = 0
             content_lower = content.lower()

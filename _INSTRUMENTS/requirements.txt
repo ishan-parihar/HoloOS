@@ -1,0 +1,15 @@
+# HoloOS Instruments — Python dependencies
+#
+# Core: numpy, pyyaml, networkx, matplotlib, seaborn, rich
+# Semantic search: onnxruntime, transformers, huggingface-hub
+#
+# Install with:
+#   pip install -r requirements.txt
+#
+# Or add to your venv:
+#   pip install onnxruntime transformers huggingface-hub
+
+# Semantic search (EmbeddingGemma ONNX)
+onnxruntime
+transformers
+huggingface-hub
