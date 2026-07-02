@@ -58,12 +58,12 @@ HoloOS/
 │   │   └── 08.x  Synthesis                       ← Unified models (Docs 08.1–08.3)
 │   │
 │   ├── 03_Derivative_Applications/   ← Applied ontology (civilization assessment templates)
-│   ├── 03_Octave_Research/           ← Cross-octave research (N, N-1, N-2 + CLI gap analysis)
+│   ├── 04_Octave_Research/           ← Cross-octave research (N, N-1, N-2 + CLI gap analysis)
 │   ├── 05_Collective_Interior/       ← LL-quadrant witnesses (mimetic warfare, elite capture, etc.)
 │   ├── 06_Stage_Theory/              ← Integrated stage model (single file)
-│   ├── 10_Cross_Domain_Integration/  ← Cross-stream synthesis (⚠️ references stale "CivilizationOS" name)
-│   ├── 11_System_Architecture/       ← HoloOS structural design + audit plans + presentation strategy
-│   └── 12_Thermodynamic_Framework/   ← Phase-transition synthesis (single file, ai-draft)
+│   ├── 07_Cross_Domain_Integration/  ← Cross-stream synthesis (⚠️ references stale "CivilizationOS" name)
+│   ├── 08_System_Architecture/       ← HoloOS structural design + audit plans + presentation strategy
+│   └── 09_Thermodynamic_Framework/   ← Phase-transition synthesis (single file, ai-draft)
 │
 ├── _INSTRUMENTS/                     ← THE TOOLS (use this to work)
 │   ├── cli/holos.py                  ← The `holos` CLI (103+ subcommands) — your primary interface
@@ -113,7 +113,7 @@ HoloOS/
 3. **To do R&D:** Follow [The R&D Process](#the-rd-process). Never create files by hand —
    use the CLI.
 4. **To understand the infrastructure plan:** Read
-   `_THEORY/11_System_Architecture/Infrastructure_Audit_and_Upgrade_Plan.md`.
+   `_THEORY/08_System_Architecture/Infrastructure_Audit_and_Upgrade_Plan.md`.
 
 ---
 
@@ -642,7 +642,7 @@ your own outputs.**
 ## The 5-Gate Validation
 
 Every agent synthesis MUST pass 5 gates before elevation (per
-`_THEORY/11_System_Architecture/Infrastructure_Audit_and_Upgrade_Plan.md` §3.7). Implemented
+`_THEORY/08_System_Architecture/Infrastructure_Audit_and_Upgrade_Plan.md` §3.7). Implemented
 in `lib/validation_gate.py`.
 
 | Gate | What it checks | Failure means |
@@ -760,7 +760,7 @@ Stage Summary:
 ## Theory Completion (Phase 6)
 
 The active R&D surface. 11 of 29 ontology docs have ZERO CLI implementation. Priority order
-(see [Infrastructure Audit & Upgrade Plan](_THEORY/11_System_Architecture/Infrastructure_Audit_and_Upgrade_Plan.md) §4 Phase 6):
+(see [Infrastructure Audit & Upgrade Plan](_THEORY/08_System_Architecture/Infrastructure_Audit_and_Upgrade_Plan.md) §4 Phase 6):
 
 1. **Doc 01.4.2 (General Specialization Template)** — HIGHEST PRIORITY. The central research
    question. Implement catalytic interference → membrane formation → sub-holonic compartments
@@ -778,7 +778,7 @@ The active R&D surface. 11 of 29 ontology docs have ZERO CLI implementation. Pri
 
 ### How to Contribute to Theory Completion
 
-1. Read the [Infrastructure Audit & Upgrade Plan](_THEORY/11_System_Architecture/Infrastructure_Audit_and_Upgrade_Plan.md)
+1. Read the [Infrastructure Audit & Upgrade Plan](_THEORY/08_System_Architecture/Infrastructure_Audit_and_Upgrade_Plan.md)
 2. Pick a doc from the priority list above
 3. Follow [The R&D Process](#the-rd-process)
 4. Submit your synthesis via `holos submit-synthesis`
@@ -796,7 +796,7 @@ The active R&D surface. 11 of 29 ontology docs have ZERO CLI implementation. Pri
 - **Ontology docs:** 29 (7 canonical, 7 canonical-hypothesis, 15 ai-draft)
 - **Phases 0–5 complete;** Phase 6 (theory completion) is the active R&D surface
 
-For the full audit: read `_THEORY/11_System_Architecture/Infrastructure_Audit_and_Upgrade_Plan.md`.
+For the full audit: read `_THEORY/08_System_Architecture/Infrastructure_Audit_and_Upgrade_Plan.md`.
 
 ---
 
@@ -815,7 +815,7 @@ For the full audit: read `_THEORY/11_System_Architecture/Infrastructure_Audit_an
 | Trace a holon's provenance | `holos provenance <id>` or `HoloOS.provenance(id)` |
 | Read the epistemology | `_THEORY/01_Epistemology/0_Method_of_Holonic_Inquiry.md` |
 | Read the ontology overview | `_THEORY/02_Ontology/00.md` |
-| Read the infrastructure plan | `_THEORY/11_System_Architecture/Infrastructure_Audit_and_Upgrade_Plan.md` |
+| Read the infrastructure plan | `_THEORY/08_System_Architecture/Infrastructure_Audit_and_Upgrade_Plan.md` |
 | Start the MCP server | `python3 _INSTRUMENTS/mcp_server.py` |
 
 ---

@@ -93,10 +93,10 @@ HoloOS/
 ├── _THEORY/                          ← The research foundation (the "what is")
 │   ├── 01_Epistemology/              ← How we know: grounding discipline, red-team protocol, derivation patterns
 │   ├── 02_Ontology/                  ← What is: the 29 canonical ontology docs (00–20)
-│   ├── 03_Octave_Research/           ← Cross-octave research (N, N-1, N-2)
+│   ├── 04_Octave_Research/           ← Cross-octave research (N, N-1, N-2)
 │   ├── 05_Collective_Interior/       ← Cultural-pattern witnesses
-│   ├── 11_System_Architecture/       ← Infrastructure audit & upgrade plan
-│   └── 12_Thermodynamic_Framework/   ← Phase-transition synthesis
+│   ├── 08_System_Architecture/       ← Infrastructure audit & upgrade plan
+│   └── 09_Thermodynamic_Framework/   ← Phase-transition synthesis
 │
 ├── _INSTRUMENTS/                     ← The tools (the "how to work")
 │   ├── cli/holos.py                  ← The `holos` CLI (103+ subcommands)
@@ -259,7 +259,7 @@ Full CLI/MCP usage guide: see [AGENTS.md → Using the CLI](AGENTS.md#using-the-
 - **Ontology:** 29 docs (7 canonical, 7 canonical-hypothesis, 15 ai-draft) — see
   [AGENTS.md → Theory Completion](AGENTS.md#theory-completion-phase-6) for the roadmap
 - **Infrastructure:** Phases 0–5 of the
-  [Infrastructure Audit & Upgrade Plan](_THEORY/11_System_Architecture/Infrastructure_Audit_and_Upgrade_Plan.md)
+  [Infrastructure Audit & Upgrade Plan](_THEORY/08_System_Architecture/Infrastructure_Audit_and_Upgrade_Plan.md)
   are complete; Phase 6 (theory completion) is the active R&D surface
 - **Agent capability:** 10+ of 12 agent operations fully supported (up from 1 of 12 pre-upgrade)
 

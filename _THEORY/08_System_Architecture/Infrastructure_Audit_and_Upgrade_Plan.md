@@ -13,7 +13,7 @@ related_documents:
   - _THEORY/01_Epistemology/4_Type_Validation_Protocol.md
   - _THEORY/02_Ontology/00_Complete_Holonic_Architecture.md
   - _THEORY/02_Ontology/02_Engine/20_Attractor_Field_Model.md
-  - _THEORY/03_Octave_Research/Cross_Octave/CLI_Gap_Analysis.md
+  - _THEORY/04_Octave_Research/Cross_Octave/CLI_Gap_Analysis.md
   - implementation_plan.md
 subtitle: "A File-by-File Audit of the HoloOS Infrastructure Against the Epistemological Method, and a Phased Roadmap to Enable AI-Agent Operations at Full Capability"
 ---
@@ -22,7 +22,7 @@ subtitle: "A File-by-File Audit of the HoloOS Infrastructure Against the Epistem
 
 > **Read alongside:** [`01_Epistemology/`](../01_Epistemology/0_Method_of_Holonic_Inquiry.md) (the
 > standard), [`implementation_plan.md`](../../implementation_plan.md) (the v4.0 design intent), and
-> [`03_Octave_Research/Cross_Octave/CLI_Gap_Analysis.md`](../03_Octave_Research/Cross_Octave/CLI_Gap_Analysis.md)
+> [`04_Octave_Research/Cross_Octave/CLI_Gap_Analysis.md`](../04_Octave_Research/Cross_Octave/CLI_Gap_Analysis.md)
 > (the prior gap analysis — this document supersedes it).
 
 ---
@@ -1194,6 +1194,6 @@ this document focused on the synthesis and plan. To inspect the raw audit data, 
     own derivation trail per the epistemology.
   - J-PLAN-4: The $G_z$/$P_z$ computation (Phase 1) depends on Doc 06 §6 and Doc 07 formulas that
     are themselves `canonical` but whose "joints" (thresholds, weighting) are still `proposed`.
-- **Supersedes:** `03_Octave_Research/Cross_Octave/CLI_Gap_Analysis.md` (this audit is more
+- **Supersedes:** `04_Octave_Research/Cross_Octave/CLI_Gap_Analysis.md` (this audit is more
   comprehensive and supersedes the prior gap analysis for all docs except where that doc covers
   octave-specific details not addressed here).

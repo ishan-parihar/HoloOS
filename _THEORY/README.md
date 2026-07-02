@@ -25,17 +25,17 @@ _THEORY/
 ├── 01_Epistemology/               ← How we know: the METHOD OF INQUIRY (closed loop) — grounding discipline, red-team protocol, derivation patterns, type-validation, provenance
 ├── 02_Ontology/                   ← What is: the 31 ontology docs (flat hierarchical numbering 00–08.x) — primordial architecture, dual metabolism, typology, archetypal anatomy, specialization, octave structure, involution/evolution, synthesis
 ├── 03_Derivative_Applications/    ← Applied ontology: civilization_assessment/ (CAT, LSAP, AQAL-applied, Barrett, leadership, research prompts)
-├── 03_Octave_Research/            ← Cross-octave research (N, N-1, N-2 + Cross_Octave/CLI_Gap_Analysis)
+├── 04_Octave_Research/            ← Cross-octave research (N, N-1, N-2 + Cross_Octave/CLI_Gap_Analysis)
 ├── 05_Collective_Interior/        ← LL quadrant witnesses: cultural gravity, mimetic warfare, elite capture, weaponized trauma
 ├── 06_Stage_Theory/               ← Integrated stage model: 13-stage/7-Ray/Integral-Stage matrix (single file)
-├── 10_Cross_Domain_Integration/   ← How domains interact, synergize, and co-evolve
-├── 11_System_Architecture/        ← HoloOS structural design: holonic anatomy, quadrant rules, plugin architecture, infrastructure audit, ontology reorganization plan, presentation strategy
-└── 12_Thermodynamic_Framework/    ← Phase transitions, thermodynamic constraints on holonic evolution
+├── 07_Cross_Domain_Integration/   ← How domains interact, synergize, and co-evolve
+├── 08_System_Architecture/        ← HoloOS structural design: holonic anatomy, quadrant rules, plugin architecture, infrastructure audit, ontology reorganization plan, presentation strategy
+└── 09_Thermodynamic_Framework/    ← Phase transitions, thermodynamic constraints on holonic evolution
 ```
 
 > **Note on numbering:** The directory numbering (01-12) is non-contiguous due to historical
 > evolution. A reorganization to contiguous numbering (01-09) is proposed in
-> [`11_System_Architecture/Theory_Directory_Audit.md`](./11_System_Architecture/Theory_Directory_Audit.md).
+> [`08_System_Architecture/Theory_Directory_Audit.md`](./08_System_Architecture/Theory_Directory_Audit.md).
 
 ---
 
@@ -83,7 +83,7 @@ Key docs: `00.md` (master overview), `02.1` (trusted anchor — lesser cycle), `
 | `civilization_assessment/Leadership_Complexity_Matching.md` | Leadership complexity matching |
 | `civilization_assessment/Research_Prompts_Master.md` | Research prompts |
 
-### 03_Octave_Research/ — Cross-Octave Research
+### 04_Octave_Research/ — Cross-Octave Research
 
 | File | What it is |
 |---|---|
@@ -108,7 +108,7 @@ Key docs: `00.md` (master overview), `02.1` (trusted anchor — lesser cycle), `
 |---|---|
 | `Integrated_Stage_Theory.md` | Unified 13-stage/7-Ray/Integral-Stage matrix |
 
-### 10_Cross_Domain_Integration/ — Cross-Domain Synthesis
+### 07_Cross_Domain_Integration/ — Cross-Domain Synthesis
 
 > **Note:** These files reference "CivilizationOS" (the project's former name). Content review
 > and updating to "HoloOS" is pending.
@@ -117,7 +117,7 @@ Key docs: `00.md` (master overview), `02.1` (trusted anchor — lesser cycle), `
 |---|---|
 | `01_Overview.md` through `06_Cross_Stream_Integration.md` | Cross-domain integration coordination, metrics, pathways |
 
-### 11_System_Architecture/ — HoloOS Structural Design
+### 08_System_Architecture/ — HoloOS Structural Design
 
 | File | What it is |
 |---|---|
@@ -130,7 +130,7 @@ Key docs: `00.md` (master overview), `02.1` (trusted anchor — lesser cycle), `
 | `System_Design_Refinements.md` | System design refinements |
 | `Presentation-Strategy-Report.md` | Presentation strategy (moved from _THEORY/ root) |
 
-### 12_Thermodynamic_Framework/ — Phase Transitions
+### 09_Thermodynamic_Framework/ — Phase Transitions
 
 | File | What it is |
 |---|---|

@@ -38,7 +38,7 @@ _THEORY/
 ├── 03_Derivative_Applications/                  ← 0 files at root, 6 in subdirectory
 │   └── civilization_assessment/                  ← 6 files (CAT, LSAP, AQAL, Barrett, Leadership, Research)
 │
-├── 03_Octave_Research/                          ← NUMBERING COLLISION with 03_Derivative_Applications
+├── 04_Octave_Research/                          ← NUMBERING COLLISION with 03_Derivative_Applications
 │   ├── README.md
 │   └── Cross_Octave/CLI_Gap_Analysis.md
 │
@@ -51,10 +51,10 @@ _THEORY/
 ├── 06_Stage_Theory/                             ← 1 file
 │   └── Integrated_Stage_Theory.md               (225 lines)
 │
-├── 10_Cross_Domain_Integration/                 ← 6 files, STALE (references "CivilizationOS")
+├── 07_Cross_Domain_Integration/                 ← 6 files, STALE (references "CivilizationOS")
 │   ├── 01_Overview.md through 06_Cross_Stream_Integration.md
 │
-├── 11_System_Architecture/                      ← 6 files — ACTIVE (audit plans live here)
+├── 08_System_Architecture/                      ← 6 files — ACTIVE (audit plans live here)
 │   ├── Holonic_ID_Taxonomy.md
 │   ├── Infrastructure_Audit_and_Upgrade_Plan.md
 │   ├── Ontology_Structural_Audit_and_Reorganization_Plan.md
@@ -62,7 +62,7 @@ _THEORY/
 │   ├── README.md
 │   └── System_Design_Refinements.md
 │
-└── 12_Thermodynamic_Framework/                  ← 1 file
+└── 09_Thermodynamic_Framework/                  ← 1 file
     └── 01_Phase_Transition_Model_Synthesis.md   (432 lines, ai-draft)
 ```
 
@@ -74,7 +74,7 @@ _THEORY/
 
 | # | Issue | Files | Severity | Recommendation |
 |---|---|---|---|---|
-| T1 | **Duplicate Presentation Strategy files** — one with space (137 lines), one with hyphen (1819 lines) | `Presentation Strategy Report.md` + `Presentation-Strategy-Report.md` | **HIGH** | Delete the 137-line version (space filename); keep the 1819-line version. Move to `11_System_Architecture/` or `99_ARCHIVE/` |
+| T1 | **Duplicate Presentation Strategy files** — one with space (137 lines), one with hyphen (1819 lines) | `Presentation Strategy Report.md` + `Presentation-Strategy-Report.md` | **HIGH** | Delete the 137-line version (space filename); keep the 1819-line version. Move to `08_System_Architecture/` or `99_ARCHIVE/` |
 | T2 | **topological_risk_diagnostics_whitepaper.md at root** — flagged as "borrowed rigor" in Infrastructure Audit §2.2 (implements external whitepaper not derived from the anchor) | `topological_risk_diagnostics_whitepaper.md` | **HIGH** | Move to `99_ARCHIVE/` (quarantined per epistemology obligation 5) |
 | T3 | **_THEORY/README.md is heavily stale** — references old ontology filenames (09b, 09c, 08b), references non-existent `07_Archetypal_Mind/` directory, uses "CivilizationOS" name, references "00→19" numbering | `_THEORY/README.md` | **HIGH** | Rewrite to reflect current structure (02_Ontology flat numbering, no 07_Archetypal_Mind/, HoloOS not CivilizationOS) |
 
@@ -82,24 +82,24 @@ _THEORY/
 
 | # | Issue | Severity | Recommendation |
 |---|---|---|---|
-| T4 | **Directory numbering collision** — two `03_` directories: `03_Derivative_Applications/` and `03_Octave_Research/` | **HIGH** | Renumber to avoid collision (see §3 below) |
+| T4 | **Directory numbering collision** — two `03_` directories: `03_Derivative_Applications/` and `04_Octave_Research/` | **HIGH** | Renumber to avoid collision (see §3 below) |
 | T5 | **Directory numbering gaps** — missing 04, 07, 08, 09 (jumps from 03 to 05, then to 10) | **HIGH** | Renumber to be contiguous or use meaningful non-sequential numbering with explicit rationale |
-| T6 | **10_Cross_Domain_Integration/ uses stale "CivilizationOS" name** — the repo is HoloOS, not CivilizationOS | **HIGH** | Either rename/update content OR move to 99_ARCHIVE if the content is from a prior project phase |
+| T6 | **07_Cross_Domain_Integration/ uses stale "CivilizationOS" name** — the repo is HoloOS, not CivilizationOS | **HIGH** | Either rename/update content OR move to 99_ARCHIVE if the content is from a prior project phase |
 
 ### 2.3 Sparse Directory Issues (4 issues, MEDIUM)
 
 | # | Issue | Directory | Severity | Recommendation |
 |---|---|---|---|---|
 | T7 | **03_Derivative_Applications/ has 0 files at root** — only a subdirectory `civilization_assessment/` | `03_Derivative_Applications/` | MEDIUM | Add a README at root, OR flatten the subdirectory into the parent |
-| T8 | **03_Octave_Research/ is very sparse** — just 1 README + 1 file in Cross_Octave/ | `03_Octave_Research/` | MEDIUM | Either expand or fold into 02_Ontology (the octave research IS ontology) |
+| T8 | **04_Octave_Research/ is very sparse** — just 1 README + 1 file in Cross_Octave/ | `04_Octave_Research/` | MEDIUM | Either expand or fold into 02_Ontology (the octave research IS ontology) |
 | T9 | **05_Collective_Interior/ has no README, no numbering** — 4 pattern files with no navigation | `05_Collective_Interior/` | MEDIUM | Add README + numbered filenames (01_Pattern_Cultural_Gravity, etc.) |
-| T10 | **06_Stage_Theory/ and 12_Thermodynamic_Framework/ are single-file directories** | `06_Stage_Theory/`, `12_Thermodynamic_Framework/` | MEDIUM | Either expand or fold into 02_Ontology or 11_System_Architecture |
+| T10 | **06_Stage_Theory/ and 09_Thermodynamic_Framework/ are single-file directories** | `06_Stage_Theory/`, `09_Thermodynamic_Framework/` | MEDIUM | Either expand or fold into 02_Ontology or 08_System_Architecture |
 
 ### 2.4 Content Issues (2 issues, MEDIUM)
 
 | # | Issue | Files | Severity | Recommendation |
 |---|---|---|---|---|
-| T11 | **10_Cross_Domain_Integration/ content is stale** — 6 large files (~7000 lines) referencing "CivilizationOS" and dated January 2026; may be from a prior project phase | `10_Cross_Domain_Integration/01-06` | MEDIUM | Review: if still active, update "CivilizationOS" → "HoloOS"; if stale, move to 99_ARCHIVE |
+| T11 | **07_Cross_Domain_Integration/ content is stale** — 6 large files (~7000 lines) referencing "CivilizationOS" and dated January 2026; may be from a prior project phase | `07_Cross_Domain_Integration/01-06` | MEDIUM | Review: if still active, update "CivilizationOS" → "HoloOS"; if stale, move to 99_ARCHIVE |
 | T12 | **05_Collective_Interior/ patterns are witness material** — cultural gravity, mimetic warfare, elite capture, weaponized trauma are patterns observed in the LL quadrant; they are witnesses (Grounding Rule 3), not derived ontology | `05_Collective_Interior/Pattern_*.md` | MEDIUM | Keep as witness material but label clearly; add README noting these are LL-quadrant witnesses, not derived ontology |
 
 ---
@@ -128,7 +128,7 @@ _THEORY/
 │   ├── README.md                                ← ADD (navigation)
 │   └── civilization_assessment/                  ← KEEP (6 files)
 │
-├── 04_Octave_Research/                          ← RENUMBER (was 03_Octave_Research, collision fix)
+├── 04_Octave_Research/                          ← RENUMBER (was 04_Octave_Research, collision fix)
 │   ├── README.md
 │   └── Cross_Octave/CLI_Gap_Analysis.md
 │
@@ -170,7 +170,7 @@ _THEORY/
 | **Delete** | 1 | `Presentation Strategy Report.md` (137-line duplicate) |
 | **Move to 99_ARCHIVE/** | 1 | `topological_risk_diagnostics_whitepaper.md` (borrowed rigor) |
 | **Move to subdir** | 1 | `Presentation-Strategy-Report.md` → `08_System_Architecture/` |
-| **Renumber directory** | 4 | `03_Octave_Research` → `04_`; `10_Cross_Domain` → `07_`; `11_System_Architecture` → `08_`; `12_Thermodynamic` → `09_` |
+| **Renumber directory** | 4 | `04_Octave_Research` → `04_`; `10_Cross_Domain` → `07_`; `08_System_Architecture` → `08_`; `12_Thermodynamic` → `09_` |
 | **Add README** | 2 | `03_Derivative_Applications/README.md`; `05_Collective_Interior/README.md` |
 | **Number files** | 4 | `05_Collective_Interior/Pattern_*.md` → `01-04_Pattern_*.md` |
 | **Rewrite** | 1 | `_THEORY/README.md` (stale references) |
@@ -197,13 +197,13 @@ _THEORY/
 
 1. **Immediate (HIGH):** Delete duplicate Presentation Strategy file (T1); move topological_risk whitepaper to 99_ARCHIVE (T2); rewrite _THEORY/README.md (T3)
 2. **High:** Renumber directories to fix collision + gaps (T4, T5); update all cross-references after renumbering
-3. **Medium:** Add READMEs to sparse directories (T7, T9); number the Collective Interior pattern files (T9); review 10_Cross_Domain_Integration content (T11)
+3. **Medium:** Add READMEs to sparse directories (T7, T9); number the Collective Interior pattern files (T9); review 07_Cross_Domain_Integration content (T11)
 4. **Low:** Consider folding single-file directories (T10) — but only if the content naturally belongs elsewhere
 
 ---
 
 ## 5. Open Questions
 
-- **Q1: Is 10_Cross_Domain_Integration/ still active?** Its 6 files (~7000 lines) reference "CivilizationOS" and are dated January 2026. If this is from a prior project phase, it should be archived. If still active, the "CivilizationOS" references should be updated to "HoloOS."
-- **Q2: Should 03_Octave_Research/ be folded into 02_Ontology/?** The octave research IS ontology — the CLI_Gap_Analysis.md is the only unique content, and it has been substantially superseded by the Infrastructure Audit. Consider archiving the CLI_Gap_Analysis and removing the directory.
+- **Q1: Is 07_Cross_Domain_Integration/ still active?** Its 6 files (~7000 lines) reference "CivilizationOS" and are dated January 2026. If this is from a prior project phase, it should be archived. If still active, the "CivilizationOS" references should be updated to "HoloOS."
+- **Q2: Should 04_Octave_Research/ be folded into 02_Ontology/?** The octave research IS ontology — the CLI_Gap_Analysis.md is the only unique content, and it has been substantially superseded by the Infrastructure Audit. Consider archiving the CLI_Gap_Analysis and removing the directory.
 - **Q3: Should 06_Stage_Theory/ and 09_Thermodynamic_Framework/ be folded into 02_Ontology/?** Both are single files. The Integrated Stage Theory is a synthesis doc; the Thermodynamic Framework is an ai-draft. They could become 08.4 and 08.5 in the ontology synthesis tier, OR stay as independent research streams.

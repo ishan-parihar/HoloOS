@@ -8,7 +8,7 @@ subtitle: "The Ponytail Pass — A Complete Structural Audit of _THEORY/02_Ontol
 related_documents:
   - _THEORY/02_Ontology/README.md
   - _THEORY/02_Ontology/00_Complete_Holonic_Architecture.md
-  - _THEORY/11_System_Architecture/Infrastructure_Audit_and_Upgrade_Plan.md
+  - _THEORY/08_System_Architecture/Infrastructure_Audit_and_Upgrade_Plan.md
 ---
 
 # Ontology Structural Audit & Reorganization Plan

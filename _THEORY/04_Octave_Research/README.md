@@ -1,4 +1,4 @@
-# 03_Octave_Research — The Holonic-Architectural Development Across Octaves
+# 04_Octave_Research — The Holonic-Architectural Development Across Octaves
 
 ## Purpose
 
@@ -12,7 +12,7 @@ studying how the invariant manifests (and varies) across the cosmic chain.
 ## Directory Structure (Holonically-Hierarchical)
 
 ```
-03_Octave_Research/
+04_Octave_Research/
 ├── README.md                          ← YOU ARE HERE
 │
 ├── Octave_N_Current/                  ← OUR OCTAVE (where co-creators emerge)
