@@ -37,6 +37,7 @@ interfaces to the KB.
 HoloOS/
 │
 ├── _THEORY/                          ← THE RESEARCH FOUNDATION (read this to understand the science)
+│   ├── README.md                                 ← Theory directory navigation (rewritten 2026-07-03)
 │   ├── 01_Epistemology/              ← How we know: the method that governs all ontology
 │   │   ├── 0_Method_of_Holonic_Inquiry.md       ← READ FIRST — the master frame
 │   │   ├── 1_Grounding_Discipline.md             ← The 5 rules for what may enter ontology
@@ -45,7 +46,7 @@ HoloOS/
 │   │   ├── 4_Type_Validation_Protocol.md         ← T1/T2/T3 tests for type assignments
 │   │   └── provenance/                            ← Case studies (e.g. QIM excision)
 │   │
-│   ├── 02_Ontology/                  ← What is: the 31 ontology docs (flat hierarchical numbering 00–08.x)
+│   ├── 02_Ontology/                  ← What is: 31 ontology docs (flat hierarchical numbering 00–08.x)
 │   │   ├── 00.md   ← READ FIRST — the master overview
 │   │   ├── 01.x  Origin & Architecture           ← Foundational principles (Docs 01.1–01.5)
 │   │   ├── 02.x  The Engine                      ← Metabolic engine (Docs 02.1–02.4) ← TRUSTED ANCHOR
@@ -56,11 +57,13 @@ HoloOS/
 │   │   ├── 07.x  Derived Knowledge               ← Applications (Doc 07.1)
 │   │   └── 08.x  Synthesis                       ← Unified models (Docs 08.1–08.3)
 │   │
-│   ├── 03_Octave_Research/           ← Cross-octave research (N, N-1, N-2 + Cross_Octave)
-│   ├── 05_Collective_Interior/       ← Cultural-pattern witnesses (mimetic warfare, elite capture, etc.)
-│   ├── 10_Cross_Domain_Integration/  ← Cross-stream synthesis
-│   ├── 11_System_Architecture/       ← Infrastructure Audit & Upgrade Plan (the roadmap)
-│   └── 12_Thermodynamic_Framework/   ← Phase-transition synthesis
+│   ├── 03_Derivative_Applications/   ← Applied ontology (civilization assessment templates)
+│   ├── 03_Octave_Research/           ← Cross-octave research (N, N-1, N-2 + CLI gap analysis)
+│   ├── 05_Collective_Interior/       ← LL-quadrant witnesses (mimetic warfare, elite capture, etc.)
+│   ├── 06_Stage_Theory/              ← Integrated stage model (single file)
+│   ├── 10_Cross_Domain_Integration/  ← Cross-stream synthesis (⚠️ references stale "CivilizationOS" name)
+│   ├── 11_System_Architecture/       ← HoloOS structural design + audit plans + presentation strategy
+│   └── 12_Thermodynamic_Framework/   ← Phase-transition synthesis (single file, ai-draft)
 │
 ├── _INSTRUMENTS/                     ← THE TOOLS (use this to work)
 │   ├── cli/holos.py                  ← The `holos` CLI (103+ subcommands) — your primary interface

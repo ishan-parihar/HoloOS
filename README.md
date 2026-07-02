@@ -130,7 +130,7 @@ HoloOS rests on three pillars. Each has a canonical home in the repo:
 
 ### Pillar 1: `_THEORY/` — The Ontological Foundation
 
-29 ontology documents (numbered 00–20) derived in sequence from the trusted anchor.
+31 ontology documents (flat hierarchical numbering 00–08.x) derived in sequence from the trusted anchor.
 The [epistemological method](AGENTS.md#the-epistemological-standard) (`_THEORY/01_Epistemology/`)
 governs what may enter the ontology and how. The [ontological architecture](AGENTS.md#the-ontological-architecture)
 (`_THEORY/02_Ontology/`) specifies the invariant structure of reality. See
