@@ -1,6 +1,6 @@
 # 02 Ontology — The Invariant Architecture
 
-> **What is,** as derived from how we know (`../01_Epistemology/`). This is the map;
+> **What is,** as derived from how we know (`.`). This is the map;
 > the epistemology is how we earned the right to draw it.
 
 ## The Knowledge-Base Is Holonically-Hierarchical

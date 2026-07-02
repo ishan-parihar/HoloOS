@@ -45,7 +45,7 @@ HoloOS/
 │   │   ├── 4_Type_Validation_Protocol.md         ← T1/T2/T3 tests for type assignments
 │   │   └── provenance/                            ← Case studies (e.g. QIM excision)
 │   │
-│   ├── 02_Ontology/                  ← What is: the 29 canonical ontology docs (00–20)
+│   ├── 02_Ontology/                  ← What is: the 31 ontology docs (flat hierarchical numbering 00–08.x)
 │   │   ├── 00.md   ← READ FIRST — the master overview
 │   │   ├── 01.x  Origin & Architecture           ← Foundational principles (Docs 01.1–01.5)
 │   │   ├── 02.x  The Engine                      ← Metabolic engine (Docs 02.1–02.4) ← TRUSTED ANCHOR
