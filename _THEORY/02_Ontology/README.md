@@ -56,7 +56,9 @@ sub-component of the 2nd component of the 4th holon).
     └── 08.x  Synthesis                 ← The unified models (tie everything together)
         ├── 08.1  Attractor Field Model (A(H) = ⟨A_M, A_P, A_G, Γ⟩)
         ├── 08.2  Vibrational Frequency Ontology (VIBGYOR-octave, 6-phase transmutation)
-        └── 08.3  G_z/P_z Deepened Articulation (consciousness-as-building-block, mechanism)
+        ├── 08.3  G_z/P_z Deepened Articulation (consciousness-as-building-block, mechanism)
+        ├── 08.4  Polarity Asymmetry Audit (all 13 polarity pairs; extra-holonic gap)
+        └── 08.5  Extra-Holonic Deepening (Great Way, shadows→specialization, drives→Γ)
 ```
 
 ## Reading Order

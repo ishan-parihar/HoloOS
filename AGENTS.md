@@ -584,8 +584,10 @@ previous. Read in this sequence:
 | 08.1 | `08.1_Attractor_Field_Model.md` | A(H) = ⟨A_M, A_P, A_G, Γ⟩ — unified field | canonical-hypothesis |
 | 08.2 | `08.2_Vibrational_Frequency_Ontology.md` | VIBGYOR-octave, 6-phase transmutation, tracing backward/forward | canonical-hypothesis |
 | 08.3 | `08.3_Gz_Pz_Deepened_Articulation.md` | G_z as polarity-reconciliation, P_z as Choice-driven catalyst-trajectory, consciousness-as-building-block | canonical-hypothesis |
+| 08.4 | `08.4_Polarity_Asymmetry_Audit.md` | Audit of all 13 polarity pairs; identifies extra-holonic gap as root cause | canonical-hypothesis |
+| 08.5 | `08.5_Extra_Holonic_Deepening.md` | Great Way full dynamics, shadow→specialization→attractor-field chain, drive→Γ configuration, consolidated extra-holonic flow | canonical-hypothesis |
 
-**Rule:** Read `00` first for orientation, then `01.1`→`08.3` in sequence, then `00` again for
+**Rule:** Read `00` first for orientation, then `01.1`→`08.5` in sequence, then `00` again for
 integration. Read `_THEORY/01_Epistemology/` (all 5 docs) BEFORE touching ontology.
 
 ---
