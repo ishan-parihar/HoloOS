@@ -191,6 +191,10 @@ not an additional level, but the *same level seen from the next octave*.
 > Higher density = more substrate-holons integrated = a "denser" holon. The term "density"
 > is literal, not metaphorical: it refers to the **holonic-density** — the number of
 > sub-holons composing the focal holon.
+>
+> **See [Doc 21 — Vibrational-Frequency Ontology](../02_Engine/21_Vibrational_Frequency_Ontology.md)**
+> for the full articulation of what vibrational frequency means, the generic between-stage
+> transmutation mechanism (6-phase cycle), and the within-stage sub-density pattern.
 
 **The definition (grounded in Doc 06 lesser cycle + Doc 09e specialization):**
 

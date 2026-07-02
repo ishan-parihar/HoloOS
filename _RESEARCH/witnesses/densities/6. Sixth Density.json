@@ -1,0 +1,59 @@
+{
+  "metadata": {
+    "concept_id": "DENSITY-6",
+    "concept_name": "Sixth Density",
+    "density_number": 6,
+    "primary_energy_center": "indigo_ray"
+  },
+  "definition": {
+    "primary_definition": "The cycle of unity, the Law of One, where love and wisdom are blended and balanced, and the polarity of positive and negative dissolves.",
+    "scope": "Planes of unity, Ra's density"
+  },
+  "characteristics": {
+    "key_attributes": [
+      "Unity (Love/Wisdom balanced)",
+      "Dissolution of polarity (Negative path abandons polarity here)",
+      "Golden Light",
+      "Service to Others is the only remaining path eventually",
+      "Social Memory Complexes of vast scale"
+    ],
+    "duration": "75 million years",
+    "consciousness_level": "Unified consciousness, awareness of the One, paradox resolution"
+  },
+  "mechanism": {
+    "evolutionary_process": [
+      "Balancing Love (4th) and Wisdom (5th)",
+      "Realizing the Law of One",
+      "Dropping the 'self' entirely",
+      "Preparing for the gateway to intelligent infinity"
+    ],
+    "state": "Entities exist as light beings, often appearing as golden light"
+  },
+  "relationships": [
+    {
+      "target_concept_id": "DENSITY-5",
+      "relationship_type": "evolves_from",
+      "description": "Evolves from the wisdom of fifth density"
+    },
+    {
+      "target_concept_id": "DENSITY-7",
+      "relationship_type": "evolves_into",
+      "description": "Evolves into the gateway density"
+    },
+    {
+      "target_concept_id": "RAY-INDIGO",
+      "relationship_type": "associated_with",
+      "description": "Primary ray of sixth density (third eye, intuition, gateway)"
+    }
+  ],
+  "notes": [
+    {
+      "note_type": "identification",
+      "content": "The social memory complex 'Ra' identifies as a sixth-density entity."
+    },
+    {
+      "note_type": "polarity_end",
+      "content": "At mid-sixth density, the negative path must switch to positive (unity) to proceed, as negativity requires separation which is impossible in unity."
+    }
+  ]
+}
