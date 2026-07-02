@@ -1,417 +1,811 @@
-# Holonic Science — Foundational Bedrock
+# AGENTS.md — Operational Guide for AI Agents
 
-> **Discipline:** Holonic Science — the study of the one-infinite-creator and its
-> creation across the entire holarchy.
+> **You are an AI agent working in the HoloOS research knowledge base.** This document is
+> your operating manual. It tells you how to navigate the repo, use the tools, read the
+> theory, do the R&D, and follow the epistemological rules that govern all work here.
 >
-> **Current Phase:** Ontological architecture refinement, grounded in epistemology.
->
-> The theoretical foundation (`_THEORY/`) is the active R&D surface. This document
-> tracks what we know, what's next, and what needs attention.
+> **Start here.** Then read [README.md](README.md) only if you need project-level orientation
+> (what HoloOS is, why it exists). This document is the "how"; README is the "what".
 
 ---
 
-## What Is Holonic Science?
+## Orientation
 
-Holonic Science is the foundational discipline for understanding the one-infinite-creator
-and its creation. It asks: **What is the general holonic template that allows holons
-across all scales to parse intelligent infinity for their evolutionary trajectory?**
+HoloOS is a holonic-science research knowledge base. Your job as an agent is to:
 
-Intelligent infinity is the source-energy emanating from beyond the causal-realm-octave —
-the pulsation that drives everything. It is why molecules organize themselves into DNA/RNA
-structures, why cells differentiate into tissues, why societies develop institutions. The
-holon doesn't reorganize itself — it parses the source-energy and structures itself in
-response.
+1. **Fetch** holonic-adjacent context (intra-holonic, inter-holonic, extra-holonic)
+2. **Aggregate** across relationships and domains
+3. **Synthesize** cross-domain findings grounded in factual ontology
+4. **Validate** your syntheses against the epistemological status ladder
+5. **Submit** your work with full provenance for human elevation
 
-Our task is to articulate the **general evolutionary pattern of holonic reorganization**
-that is enabled by the holonic architecture — the invariant template that every holon
-uses to parse this source-energy and build itself through it.
+Everything you produce starts as `ai-draft` and cannot become `canonical` without human
+review. The [epistemological method](#the-epistemological-standard) is the standard you are
+audited against. The [CLI](#using-the-cli) and [MCP server](#using-the-mcp-server) are your
+interfaces to the KB.
 
-### Foundational Axioms
-
-1. **All is One.** Every holon is a portion of the one-infinite-creator. The creation
-   is holographic — any portion contains the whole.
-2. **Free Will is the First Distortion.** The Creator's choice to know Itself through
-   diversity and experience makes all subsequent structure possible.
-3. **Love is the Second Distortion.** The focusing of infinite potential into specific
-   creative intention — the Logos, the great activator and primal co-Creator.
-4. **Light is the Third Distortion.** Love made visible; the structured informational
-   medium through which the Logos' blueprint manifests.
-5. **Intelligent Infinity is the Source.** The undistorted unity of all that is, existing
-   as potential (unmanifest) and kinetic (intelligent energy). Every holonic reorganization
-   is driven by this source-field.
-6. **The Hierarchy is Holographic.** Logos → Sub-Logos → Sub-Sub-Logos. Every portion
-   contains the whole. All creation is alive.
+**If you read nothing else, read:**
+- [The Epistemological Standard](#the-epistemological-standard) — the 7 obligations you must meet
+- [The R&D Process](#the-rd-process) — the 5-step loop for doing research
+- [Standing Rules](#standing-rules) — the 10 non-negotiable rules
 
 ---
 
-## Current Status
+## Directory Structure Deep-Dive
 
-**Primary work:** Refining the ontological architecture in `_THEORY/02_Ontology/` — the
-invariant structure of reality as derived from the epistemological method in
-`_THEORY/01_Epistemology/`.
+```
+HoloOS/
+│
+├── _THEORY/                          ← THE RESEARCH FOUNDATION (read this to understand the science)
+│   ├── 01_Epistemology/              ← How we know: the method that governs all ontology
+│   │   ├── 0_Method_of_Holonic_Inquiry.md       ← READ FIRST — the master frame
+│   │   ├── 1_Grounding_Discipline.md             ← The 5 rules for what may enter ontology
+│   │   ├── 2_Red_Team_Protocol.md                ← Detecting fabrication, gating admission
+│   │   ├── 3_Derivation_Patterns.md              ← Fractal recursion, structural mirroring, invariant vs decoration
+│   │   ├── 4_Type_Validation_Protocol.md         ← T1/T2/T3 tests for type assignments
+│   │   └── provenance/                            ← Case studies (e.g. QIM excision)
+│   │
+│   ├── 02_Ontology/                  ← What is: the 29 canonical ontology docs (00–20)
+│   │   ├── 00_Complete_Holonic_Architecture.md   ← READ FIRST — the master overview
+│   │   ├── 01_Architecture/                      ← Foundational principles (Docs 01–05)
+│   │   ├── 02_Engine/                            ← The metabolic engine (Docs 06, 07, 10, 11, 20)
+│   │   ├── 03_Archetypal_Anatomy/                ← Archetype structure (Docs 08, 08b)
+│   │   ├── 04_Specializations/                   ← How the engine specializes (Docs 09a–09e)
+│   │   ├── 05_Octave_Structure/                  ← Causal/Subtle/Gross octaves (Docs 12–17)
+│   │   ├── 06_Evolutionary_Dynamics/             ← Involution + evolutionary protocol (Docs 18, 19)
+│   │   ├── 07_Derived_Knowledge/                 ← Applied holonics (Docs 09h, 09i, 09j)
+│   │   └── 08_Appendices/                        ← Reference material
+│   │
+│   ├── 03_Octave_Research/           ← Cross-octave research (N, N-1, N-2 + Cross_Octave)
+│   ├── 05_Collective_Interior/       ← Cultural-pattern witnesses (mimetic warfare, elite capture, etc.)
+│   ├── 10_Cross_Domain_Integration/  ← Cross-stream synthesis
+│   ├── 11_System_Architecture/       ← Infrastructure Audit & Upgrade Plan (the roadmap)
+│   └── 12_Thermodynamic_Framework/   ← Phase-transition synthesis
+│
+├── _INSTRUMENTS/                     ← THE TOOLS (use this to work)
+│   ├── cli/holos.py                  ← The `holos` CLI (103+ subcommands) — your primary interface
+│   ├── lib/                          ← 47 Python modules — the computational core
+│   │   ├── agent_api.py              ← THE FAÇADE — HoloOS class with 15 methods (start here)
+│   │   ├── holon.py                  ← Holon dataclass + discovery + I/O
+│   │   ├── attractor.py              ← Attractor field A(H) = ⟨A_M, A_P, A_G, Γ⟩ (Doc 20)
+│   │   ├── archetype.py              ← 8-role M·P·C·E·S·T·G·Ch anatomy (Doc 08)
+│   │   ├── health.py                 ← G_z/P_z metrics (Doc 06/07 §6)
+│   │   ├── query_graph.py            ← Fluent relationship-graph query API
+│   │   ├── validation_gate.py        ← 5-gate validation for agent syntheses
+│   │   ├── kb.py                     ← Provenance (_kb.yaml + _kb_events.jsonl)
+│   │   ├── synthesis.py              ← Synthesis readiness + content collection
+│   │   ├── state_machine.py          ← Lesser/greater cycle phase tracking
+│   │   ├── bridges.py                ← Cross-domain bridges + motifs
+│   │   ├── edges.py                  ← Edge data model (parent/children/semantic/bridges)
+│   │   └── ... (35 more modules)
+│   ├── schemas/                      ← JSON Schemas + YAML taxonomies (data contracts)
+│   │   ├── holon_meta.schema.json    ← The master schema (v5.0: attractor_field, provenance, etc.)
+│   │   ├── provenance.schema.json    ← _provenance sidecar for agent syntheses
+│   │   └── taxonomy/                 ← 24 YAML files (scale_codes, type_codes, etc.)
+│   ├── templates/                    ← Jinja2 templates for holon scaffolding
+│   ├── manifests/                    ← Declarative YAML for bulk holon creation
+│   ├── tests/                        ← Test suite (276 passing)
+│   └── mcp_server.py                 ← MCP server (16 tools for AI agents)
+│
+├── _RESEARCH/                        ← Active investigations, briefings, stage-slices
+├── _CREATION/                        ← (Target) Holon content tree — populated by R&D
+├── 99_ARCHIVE/                       ← Historical snapshots, migration artifacts (DO NOT EDIT)
+│
+├── AGENTS.md                         ← THIS FILE — your operational guide
+├── README.md                         ← Project definition & overview (read if new)
+├── HOLOOS.md                         ← Legacy project brief
+├── _MANIFEST.md                      ← KB manifest
+├── _COVERAGE.md                      ← Coverage report (auto-generated by `holos audit`)
+├── implementation_plan.md            ← v4.0 design intent (CCI architecture, _Lines/)
+└── worklog.md (in /home/z/my-project/) ← Multi-agent work log (append-only, shared)
+```
 
-**Key insight:** The lesser-cycle has a generic architecture (Matrix·Potentiator·
-Catalyst·Experience), but as holons access more dimensions, the sub-components
-differentiate into domain-specific complexes. At the humanistic scale this produces the
-mind/body/spirit trichotomy — each a complete lesser-cycle running on a different
-substrate face (body = exterior-extreme/gross, mind = interior-extreme/causal, spirit =
-emergent channel between the two, accessible only when both body and mind are developed
-and integrated).
+### Navigation Principles
 
-**187 holons** scaffolded across the holarchical tree (Universe → Person), organized by
-scale (S00–S80) and type.
+1. **To understand the science:** Read `_THEORY/01_Epistemology/` first (the method), then
+   `_THEORY/02_Ontology/00_Complete_Holonic_Architecture.md` (the master overview), then
+   follow the [Reading Order](#reading-order).
+2. **To use the tools:** Start with `lib/agent_api.py` (the `HoloOS` façade). The CLI is a
+   thin wrapper over it. The MCP server exposes it as tools.
+3. **To do R&D:** Follow [The R&D Process](#the-rd-process). Never create files by hand —
+   use the CLI.
+4. **To understand the infrastructure plan:** Read
+   `_THEORY/11_System_Architecture/Infrastructure_Audit_and_Upgrade_Plan.md`.
 
 ---
 
-## The Law of One Correspondence
+## The Epistemological Standard
 
-The Law of One (Ra Material) provides the cosmological framework that our ontology
-formalizes. The correspondence is exact:
+**This is the standard you are audited against.** Every ontological claim, every agent
+synthesis, every CLI output must serve it. The epistemology (`_THEORY/01_Epistemology/`) is
+`canonical` — the most trusted layer in the KB.
 
-| Law of One Concept | HoloOS Ontology |
-|---|---|
-| **Logos → Sub-Logos → Sub-Sub-Logos** | Holarchical tree (Universe → Person) |
-| **Seven Densities** | Seven scales of the holarchical tree |
-| **22 Archetypes** (Mind 1-7, Body 8-14, Spirit 15-21, Choice 22) | 8 functional roles (M·P·C·E·S·T·G·Ch) across 3 complexes + meta-pivot |
-| **M·P·C·E (Mind cycle)** | Lesser Cycle (Doc 06) |
-| **S·T·G·Ch (Spirit cycle)** | Greater Cycle (Doc 07) |
-| **Seven Ray Centers** | Energy flow through the holon (red → violet) |
-| **The Choice** | Harvest/graduation mechanism |
-| **Veil of Forgetting** | D3-specific feature enabling genuine choice |
-| **Social Memory Complex** | D4+ formation (group consciousness) |
-| **Intelligent Infinity** | Source-energy beyond the causal-realm-octave |
-| **Intelligent Energy** | Kinetic expression of intelligent infinity |
-| **Harvest** | Quantum-leap density transition |
-| **Octave** | Complete cycle (D1→D7 → next octave) |
+### The 7 Standing Obligations (Doc 0 §6)
 
-### Key Law of One Insights for the Ontology
+Before writing or revising ontology — or producing any agent synthesis — you must:
 
-1. **The Creative Sequence:** Infinity → Awareness → Logos (Love) → Light →
-   Dimensions/Universes → Co-Creators. Our Primordial Architecture (01) formalizes
-   this as Three Primal Distortions → Involution → Dual-Octave Framework.
+1. **Name its anchor.** From what trusted articulation is this derived? (Default: Doc 06,
+   the lesser-cycle metabolism)
+2. **Show the derivation.** By which pattern (structural-mirroring, fractal-recursion,
+   invariant-vs-decoration) does it follow?
+3. **Separate invariant from decoration.** What here is universal (scale-free), and what is
+   scale-local illustration?
+4. **Expose its joints.** Which load-bearing claims require validation? What is their status
+   (validated / proposed / rejected)?
+5. **Refuse borrowed rigor.** No imported formalism unless it is *earned* from the anchor.
+   (This is why `topological_risk.py` was red-teamed — see Infrastructure Audit §2.2.)
+6. **Stay cosmological.** The claim must hold across all scales — atoms AND galaxies. Reject
+   humanistic-only framings.
+7. **Mark the unmodelable.** The Absolute is not modeled; every finding is provisional.
+   Nothing claims finality.
 
-2. **Densities are Quantum Leaps.** Not gradual evolution but discrete jumps in
-   vibration and consciousness. Each density corresponds to a ray center activation.
-   This maps to our membrane-formation mechanism (09e).
+### The 3 Acts of Inquiry (Doc 0 §3)
 
-3. **The 22-Archetype System.** The system of sevens (Mind·Body·Spirit) plus The
-   Choice is the most articulated system used by any Logos. Our 8 functional roles
-   (M·P·C·E·S·T·G·Ch) are the abstract operators; the 22 named archetypes are the
-   domain elaborations across three complexes.
+Every ontological advance passes through:
 
-4. **Each Density Contains Seven Sub-Densities.** Fractal nesting at every scale.
-   This maps to our tetra-axes hierarchy (130,321 scale codes).
+1. **Grounding** — reduce the question to the trusted anchor; refuse un-derivable structure
+2. **Construction** — build from the anchor using disciplined derivation patterns
+3. **Validation** — red-team against fabrication failure-modes; gate joint-by-joint
 
-5. **The Violet Ray is Constant.** It represents the total expression of the entity's
-   vibratory complex — the sum of mind/body/spirit. It cannot be manipulated; it gives
-   and takes in its own balance. This is the holon's identity signature.
+### The 5 Grounding Rules (Doc 1)
 
-6. **Energy Transfer Requires Polarization.** Circuit model: energy flows from red ray
-   upward through centers. Crystallized centers = higher voltage capacity. Green ray
-   crystallization = prerequisite for higher transfers.
+1. **The Trusted Anchor** — reduce every question to the lesser-cycle metabolism (Doc 06)
+2. **Derive, Don't Borrow** — every structure must be earned from the anchor
+3. **Witnesses, Not Sources** — external correspondences corroborate; they must not be premises
+4. **Cosmological Scope** — every claim must hold for atoms AND galaxies
+5. **The Modelable Boundary** — the Absolute is not modeled; every finding is provisional
 
-7. **The Choice is the Culmination.** The 22nd archetype — relatively fixed and single
-   among all archetypes. Required for harvestability from D3. Faith aspect: walking
-   into space without regard for what is to come next.
+### The 5 Failure-Modes (Doc 2 §2)
 
----
+Every candidate ontology is tested against the 5 ways the QIM (Quantum Isomorphic Model)
+fabricated. Any hit is grounds for rejection or re-derivation:
 
-## Reading Order (The Derived Sequence)
+1. **Misplaced invariant** — load-bearing structure attached to the wrong feature?
+2. **Orthogonality violation** — Type derived from Stage (or vice versa)?
+3. **Numerology, not isomorphism** — matched cardinalities passed off as shared structure?
+4. **Borrowed rigor** — imported formalism doing unearned load-bearing work?
+5. **Unexamined flagship analogy** — central analogy assumed rather than tested at breaking points?
 
-The ontology documents are numbered to reflect their derivation order. Each builds on
-the previous. Read in this sequence:
+Plus the cross-cutting 6th check: **humanistic reduction** — has a cosmological function been
+collapsed into a human-psychological feature?
 
-| # | Document | What it establishes |
+### The Status Ladder
+
+Every artifact carries a `synthesis_status`. You MUST respect this ladder:
+
+| Status | Meaning | Admission test |
 |---|---|---|
-| 00 | `00_Complete_Holonic_Architecture.md` | **Read first** — the master overview. Names every concept, links to canonical documents, states both $G_z$ and $P_z$ metrics. |
-| 01 | `01_Primordial_Architecture.md` | The origin: three primal distortions (Free Will → Love → Light), involution, the dual-octave framework. The anchor from which everything else is derived. |
-| 02 | `02_Tetra_Axes_Coordinate_System.md` | The coordinate system: 4 axes × 19 levels, dual-use principle (inter-holonic + intra-holonic), three epistemological dimensions. |
-| 03 | `03_Tetra_Axes_Hierarchy.md` | The full enumeration: 130,321 scale codes, per-level content and drives. Reference table, not a reading. |
-| 04 | `04_Scalar_Metric.md` | The universal scalar function T(λ): VIBGYOR distribution, substrate function, fractal nesting rules. |
-| 05 | `05_Intelligent_Infinity_Distribution.md` | How intelligent infinity distributes across the 4 dimensions at each scale. The convergence curve. |
-| 06 | `06_Microcosmic_Metabolic_Architecture.md` | **The Lesser Cycle** — the canonical intra-holonic engine. M·P·C·E, four drives, four shadows, the $G_z$ metric. This is the trusted anchor for all derivation. |
-| 07 | `07_Macrocosmic_Metabolic_Architecture.md` | **The Greater Cycle** — the inter-holarchic ascent. Derived by structural mirroring of the lesser cycle. S·T·G·Ch, polarization (not balance), the $P_z$ metric. |
-| 08 | `08_Universal_Archetype_Anatomy.md` | The universal archetype anatomy: how the 8 archetypes (M,P,C,E,S,T,G,Ch) compose, their balance constraints, and the source-derived rules. |
-| 08b | `08b_22_Named_Archetypes_Index.md` | Cross-reference index of all 22 named archetypes across Mind, Body, Spirit, and Choice. Navigational aid. |
-| 09d | `09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md` | **Why mind/body/spirit emerge:** complexity pressure forces the undifferentiated lesser cycle to split into three domain-specific complexes. Each preserves the same archetypal topology on a different substrate face. |
-| 09a | `09a_Mind_Complex_Archetype_Architecture.md` | Mind complex: interior model, 7 mind archetypes, intra-holonic mind dynamics, shadow dynamics. |
-| 09b | `09b_Body_Complex_Archetype_Architecture.md` | Body complex: operational substrate, 7 body archetypes, intra-holonic body dynamics, shadow dynamics. |
-| 09c | `09c_Spirit_Complex_Archetype_Architecture.md` | Spirit complex: emergent channel (individual↔collective), 7 spirit archetypes, gateway to intelligent infinity. |
-| 10 | `10_Holonic_Typology_Derivator.md` | The periodic table of holons: derived metabolically from the dual metabolism, not from atomic numerology. |
-| 11 | `11_Significator_Valence_and_Type_Derivation.md` | The mechanism: how lesser-cycle deficits become Significator valence, which becomes bonding demands (type). |
-| 12 | `12_Causal_Realm_Octave.md` | Causal octave: formless qualities, 19 levels × 4 quadrants. The "overtones" preceding physical manifestation. |
-| 13 | `13_Subtle_Realm_Octave.md` | Subtle octave: archetypal forms, 19 levels × 4 quadrants. The imaginal cosmos. |
-| 14 | `14_Gross_Realm_Octave.md` | Gross octave: physical structure, 19 levels × 4 quadrants. Spacetime manifestation. |
-| 15 | `15_Causal_to_Subtle_Bridge.md` | Bridge: how formless qualities hand off to archetypal forms (Logos-mediated). |
-| 16 | `16_Subtle_to_Subatomic_Bridge.md` | Bridge: how archetypal forms condense into quantum/subatomic structure. |
-| 17 | `17_Invariant_Bridge.md` | Cross-octave invariant: the same architecture recurs at every depth. |
-| 18 | `18_Involution_Sequence.md` | Full-quadrant involution mapping: descent from Source through all octaves to physical manifestation. |
-| 19 | `19_Universal_Evolutionary_Protocol.md` | The 8-step evolutionary protocol: how holons evolve through drives, shadows, and transformation vectors. |
-| 20 | `20_Attractor_Field_Model.md` | The unified attractor-field $A(H) = \langle A_M, A_P, A_G, \Gamma \rangle$ — the operational object tying metabolism, archetype anatomy, and typology into one computable field. CLI: `holos attractor`, `holos archetype`. |
-| 00 | `00_Complete_Holonic_Architecture.md` | **Read first** — the master overview. Names every concept, links to canonical documents, states both $G_z$ and $P_z$ metrics. |
+| `ai-draft` | Constructed but not red-teamed | none yet — **this is where YOUR outputs start** |
+| `canonical-hypothesis` | Derived from anchor, internally consistent, joints unvalidated | passes grounding + construction |
+| `canonical` | Derived, red-teamed, joints validated | passes all three acts — **human-only elevation** |
+| `superseded` | Retired; tombstone for provenance | replaced by a derived successor |
 
-**Rule:** Read `00` first for orientation, then `01`→`20` in sequence, then `00` again
-for integration.
+**Your syntheses are `ai-draft` by default.** The [5-gate validation](#the-5-gate-validation)
+checks structural soundness, but elevation above `ai-draft` is human-only. Never claim
+`canonical` status for your own outputs.
 
 ---
 
-## Document Structure (Holonically-Hierarchical)
+## The Trusted Anchor
 
-The knowledge-base itself mirrors the holonic architecture. Each level contains the
-primary components of the level above.
+The **lesser-cycle metabolism** (Doc 06, `_THEORY/02_Ontology/02_Engine/06_Microcosmic_Metabolic_Architecture.md`)
+is the single most undistorted articulation available. It is `canonical` and the ground for
+all derivation.
 
-### `00_Complete_Holonic_Architecture.md` — READ FIRST
-The master overview. Names every concept, links to canonical documents.
+The lesser cycle has four roles — **M·P·C·E** (Matrix, Potentiator, Catalyst, Experience) —
+running continuously in the holon's unconscious. It is mirrored (structurally) into the
+greater cycle (Doc 07) with four roles — **S·T·G·Ch** (Significator, Transformation, Great
+Way, Choice). Together they form the dual metabolism.
 
-### `01_Architecture/` — The Foundational Principles
-- `01_Primordial_Architecture.md` — Origin: three primal distortions, involution
-- `02_Tetra_Axes_Coordinate_System.md` — 4 axes × 19 levels, dual-use principle
-- `03_Tetra_Axes_Hierarchy.md` — 130,321 scale codes (reference)
-- `04_Scalar_Metric.md` — Universal scalar function T(λ)
-- `05_Intelligent_Infinity_Distribution.md` — Infinity distribution across dimensions
-
-### `02_Engine/` — The Metabolic Engine
-- `06_Microcosmic_Metabolic_Architecture.md` — **Lesser Cycle:** M·P·C·E, drives, shadows, $G_z$
-- `07_Macrocosmic_Metabolic_Architecture.md` — **Greater Cycle:** S·T·G·Ch, polarization, $P_z$
-- `10_Holonic_Typology_Derivator.md` — Periodic table of holons
-- `11_Significator_Valence_and_Type_Derivation.md` — Valence → type mechanism
-
-### `03_Archetypal_Anatomy/` — The Archetypal Structure
-- `08_Universal_Archetype_Anatomy.md` — Universal archetype structure, 22 archetypes
-- `08b_22_Named_Archetypes_Index.md` — Cross-reference index
-
-### `04_Specializations/` — How the Engine Specializes
-- `09d_Complexity_Differentiation_and_Evolutionary_Coefficient.md` — Why differentiation happens
-- **`09e_Intra_Holonic_Specialization_and_Ascension_Mechanism.md`** — **THE GENERAL TEMPLATE:**
-  compartmentalization → membrane → sub-holonic lesser-cycles → parent greater-cycle →
-  Spirit coherence. Fractal nesting across all scales. D3→D7 density evolution.
-- `04a_3rd_Density_Complexes/` — 3rd-density specialization (mind/body/spirit):
-  - `09a_Mind_Complex_Archetype_Architecture.md` — Mind: interior model, 7 archetypes
-  - `09b_Body_Complex_Archetype_Architecture.md` — Body: operational substrate, 7 archetypes
-  - `09c_Spirit_Complex_Archetype_Architecture.md` — Spirit: emergent channel, 7 archetypes
-
-### `05_Octave_Structure/` — The Octave Structure
-- `12_Causal_Realm_Octave.md` — Causal realm: formless qualities
-- `13_Subtle_Realm_Octave.md` — Subtle realm: archetypal forms
-- `14_Gross_Realm_Octave.md` — Gross realm: physical structure
-- `15_Causal_to_Subtle_Bridge.md` — Quality → form transition
-- `16_Subtle_to_Subatomic_Bridge.md` — Archetypal → quantum transition
-- `17_Invariant_Bridge.md` — Cross-octave invariants
-
-### `06_Evolutionary_Dynamics/` — The Evolutionary Dynamics
-- `18_Involution_Sequence.md` — Descent from Source
-- `19_Universal_Evolutionary_Protocol.md` — 8-step evolutionary protocol
-
-### `07_Derived_Knowledge/` — Applied and Historical Knowledge
-- `09h_Biological_Compartmentalization.md` — Genetic branching, speciation, non-carbon life, sentient matter
-- `09i_Previous_Octaves.md` — Previous octaves, foundation of the co-creators, chain of transmission
-- `09j_Applied_Holonics.md` — Technology, medicine, physics applications
-
-### `03_Octave_Research/` — The Orthogonal Branch (Cross-Octave Research)
-- **See `_THEORY/03_Octave_Research/README.md` for full structure**
-- `Octave_N_Current/` — Our octave (where co-creators emerge) with D1-D7 density research
-- `Octave_N_Minus_1/` — Previous octave (seed of our creation) with D1-D7 density research
-- `Octave_N_Minus_2/` — Two octaves back (foundation of foundation) with D1-D7 density research
-- `Cross_Octave/` — Cross-octave research: chain of transmission, Logos transition, harvest mechanics
+**When you derive anything, name Doc 06 (or Doc 07) as your anchor.** If you cannot trace
+your claim to the lesser cycle, it is suspect.
 
 ---
 
-## The Holonic Architecture: Unified Model
+## The Attractor Field A(H)
 
-The holonic architecture has **two symmetrical but inverted metabolic cycles** operating
-in the unconscious, and **two perspectives** (current-stage and all-stage) sharing the
-same structures through a common contact-boundary.
+The attractor field (Doc 20) is the unified operational object tying together the metabolic
+engine, the archetype anatomy, and the typology derivator. It is `canonical-hypothesis`
+(open joints J1–J7 unvalidated).
 
-### The Two Inverted Cycles
+$$A(H) = \langle A_M, A_P, A_G, \Gamma \rangle$$
 
-- **Matrix (submergent-unconscious, intra-holonic, past):** processes Catalyst → stores
-  Experience → generates Catalyst → sends through contact-boundary
-- **Potentiator (emergent-unconscious, extra-holonic, future):** processes Experience →
-  stores Catalyst → generates Experience → sends through contact-boundary
-- **Inversion:** Matrix processes C, stores E. Potentiator processes E, stores C.
-- **Symmetry:** Both receive → process → store → generate → send.
+| Component | What it encodes |
+|---|---|
+| **A_M** (Matrix attractor) | The holon's current homeostatic basin |
+| **A_P** (Potentiator attractor) | The holon's latent-state basin (reachable configs) |
+| **A_G** (Great-Way attractor) | The environmental basin the holon can couple with |
+| **Γ** (Coupling tensor) | The drive-vector (Ag, Cm, Er, Agp) on the 2-torus |
 
-### The Two Perspectives
+**Compute it:** `holos attractor show <id>` or `HoloOS.attractor_field(id)` (MCP: `holos_attractor`)
 
-- **Current-stage (Doc 06):** Matrix ↔ Potentiator, exchanging Catalyst (extra→intra) and
-  Experience (intra→extra) through the shared contact-boundary (Transformation)
-- **All-stage (Doc 07):** Significator ↔ Great Way, exchanging the SAME bridges through
-  the SAME contact-boundary, at a different scale
+**Read-out:** The polarity disposition π ∈ [-1, +1] predicts bonding behavior and maps to
+type-classes (`strong-donor-sto`, `sharer-sto`, `noble-graduated`, etc.).
 
-### The Overlap
-
-- Matrix ≈ Significator (same intra-holonic structure, different scales)
-- Potentiator ≈ Great Way (same extra-holonic structure, different scales)
-- Catalyst and Experience are universal bridges flowing in opposite directions
-- Transformation is the contact-boundary itself (the shared membrane)
-
-### Layer 1: The Metabolic Axis (Docs 06, 07)
-- **Current-stage perspective (Doc 06):** Matrix ↔ Potentiator — the holon's moment-to-moment
-  metabolic processing. **All-stage perspective (Doc 07):** Significator ↔ Great Way — the
-  holon's long-term evolutionary trajectory.
-- **Universal drives:** Agency (horizontal, boundary preservation), Communion (horizontal,
-  field coupling), Agape (vertical, integrative coherence / $G_z$), Eros (vertical,
-  transcendental tension / $P_z$).
-- **Universal metrics:** $G_z$ (integrative efficiency) and $P_z$ (transcendental tension)
-  are dual aspects of the SAME universal metabolic architecture (M → E → P → C → M).
-  Both operate on BOTH perspectives through the shared contact-boundary (Transformation).
-
-### Layer 2: The Specialization Mechanism (Doc 09e)
-- **Catalytic interference** (incompatible catalyst classes) triggers **membrane formation**
-  (structural boundaries separating pathways).
-- **Sub-holonic compartments** emerge, each running its own metabolic axis on a
-  specialized substrate.
-- **Parent trajectory** integrates sub-holon Experience into its Significator.
-- **Spirit complex** channels intelligent infinity to prevent fragmentation.
-- This mechanism is **fractal** — it operates at every scale and nests recursively.
-
-### Layer 3: The Density Evolution Path (Docs 09a–09d, 09e, 12–14)
-- **D1:** Elemental consciousness. Red ray. Awareness without self-awareness.
-- **D2:** Growth and movement. Orange ray. Plant/animal consciousness, group souls.
-- **D3:** Self-conscious choice. Yellow ray. The Veil of Forgetting. The Choice (STO/STS).
-- **D4:** Love/understanding. Green ray. Social Memory Complexes. Veil lifted.
-- **D5:** Wisdom/light. Blue ray. Intense individualization, mastery of thought.
-- **D6:** Unity. Indigo ray. Love/wisdom balance. Negative path dissolves.
-- **D7:** Completion. Violet ray. Gateway to next octave. "Foreverness."
-
-**The general pattern:** At each scale, the holon encounters catalyst → detects interference
-→ forms membranes → differentiates sub-holons → integrates via trajectory → Spirit
-coherence maintains unity → Transformation fires → ascends to next scale → pattern repeats.
+**IMPORTANT:** type_class is `canonical-hypothesis`. Treat attractor-derived outputs as
+hypothesis-graded, never as canonical fact.
 
 ---
 
-## What's Next
+## Health Metrics: G_z / P_z
 
-### Active: The General Holonic Template
+The trusted anchor's quantitative read-out (Doc 06 §6, Doc 07 §6). Computed by
+`lib/health.py`:
 
-The central research question: **What is the general evolutionary pattern of holonic
-reorganization enabled by the holonic architecture?**
+- **G_z (Agape / integrative efficiency)** — how well the holon maintains scale-coherence.
+  Formula: $G_z = 100 \cdot (A_z/100 \cdot C_z/100 \cdot B_H \cdot B_V)^{1/4}$
+- **P_z (Eros / transcendental tension)** — how strongly the holon is polarized toward
+  evolutionary restructuring. Formula: $P_z = 100 \cdot \nabla\Psi \cdot \cos(\theta_{alignment})$
 
-Current progress:
-- ✓ Metabolic engine (lesser + greater cycles) — canonical
-- ✓ Compartmentalization mechanism (09e) — consolidated from 3 docs → 1
-- ✓ Density evolution path (D3→D7) — ai-draft
-- ✓ Biological compartmentalization (09h) — ai-draft
-- ✓ Previous octaves (09i) — ai-draft
-- ✓ Applied holonics (09j) — ai-draft
-- ✓ Law of One cross-reference enrichment — integrated into 09i
-- ✓ Octave research directory (03_Octave_Research/) — STRUCTURED
-- ✓ CLI gap analysis — IDENTIFIED (see 03_Octave_Research/Cross_Octave/CLI_Gap_Analysis.md)
-- ✗ CLI upgrade for octave research — PENDING
-- ✗ Sentient matter (what makes matter "alive") — needs deepening
+| G_z state | Range | Meaning |
+|---|---|---|
+| optimal | > 70 | Dynamic Goldilocks throughput |
+| sub-optimal | 30–70 | Active addictions/allergies |
+| collapse | < 30 | Severe boundary distortion |
 
-### CLI Upgrade Priority (from Gap Analysis)
+| P_z state | Range | Meaning |
+|---|---|---|
+| optimal | > 50 | High evolutionary tension |
+| moderate | 10–50 | Building |
+| stagnation | < 10 | Sinkhole of indifference |
 
-**Phase 1: Core Architecture** (blocks everything else)
-1. Implement Doc 01 (Primordial Architecture) — model the origin sequence
-2. Implement Doc 05 (Intelligent Infinity Distribution) — compute the distribution
-3. Implement Doc 04 (Scalar Metric) — compute T(λ) fully
+**Compute it:** `holos health <id>` or `HoloOS.health(id)` (MCP: `holos_health`)
 
-**Phase 2: Octave Research** (the orthogonal branch)
-4. Implement Doc 17 (Invariant Bridge) — verify invariance across scales
-5. Implement Docs 15, 16 (Realm Bridges) — model realm transitions
-6. Implement Doc 09i (Previous Octaves) — cross-octave research tools
+**IMPORTANT:** `canonical-hypothesis` — the formula joints (thresholds, weighting) are
+unvalidated.
 
-**Phase 3: Specialization Mechanism** (the general template)
-7. Implement Doc 09e (Intra-Holonic Specialization) — model the general template
-8. Implement Doc 09d (Complexity Differentiation) — model differentiation events
-9. Implement Docs 09a-09c (Mind/Body/Spirit) — domain-specific archetypal architecture
+---
 
-**Phase 4: Derived Knowledge** (applied research)
-10. ✓ Implement Doc 10 (Holonic Typology) — derive types from metabolism — **DONE via `holos attractor`** (Doc 20)
-11. ✓ Implement Doc 11 (Significator Valence) — compute valence — **DONE via `lib/attractor.py`** (AttractorField.compute)
-12. Implement Doc 19 (Evolutionary Protocol) — full protocol
+## The HoloOS Façade
 
-**Phase 5: Attractor-Field + Archetype Module** (NEW — completed 2026-07-03)
-13. ✓ Doc 20 (Attractor-Field Model) — canonical theory doc with $A(H) = \langle A_M, A_P, A_G, \Gamma \rangle$
-14. ✓ `lib/attractor.py` — AttractorField dataclass, compute(), resonance(), basin_topology()
-15. ✓ `lib/archetype.py` — 8-role M·P·C·E·S·T·G·Ch configuration, Loop A/B status, 22 named archetypes
-16. ✓ `holos attractor {show,compute,compare,basin,list}` — 5 subcommands
-17. ✓ `holos archetype {show,loop,balance,named,coupling}` — 5 subcommands
-18. ✓ Schema v5.0 — `attractor_field` property in `holon_meta.schema.json`
-19. ✓ 78 tests (test_attractor.py + test_archetype.py) — all passing
-20. Open joints J1-J7 stated as hypotheses in Doc 20 §12 (STO/STS basins, resonance, chakras, etc.)
+`lib/agent_api.py` defines the `HoloOS` class — the stable Python API for agents. All CLI
+commands and MCP tools wrap this façade. **If you are writing Python code in this repo,
+call the façade, not the underlying lib modules directly.**
 
-### Documentation Refinements
+### Method Inventory (15 methods)
 
-1. **Cross-reference** Law of One insights into existing docs (especially 01, 06, 08, 09e)
-2. **Deepen** 09i (Previous Octaves) with D7 → next octave mechanics from Law of One
-3. **Enrich** 08 (Archetype Anatomy) with the 22-archetype system details from Ra
-4. **Clarify** harvest mechanism in 09e with harvest criteria from Law of One
+| Method | What it does | CLI equivalent |
+|---|---|---|
+| `get(holon_id)` | Get a holon reference | `holos get` (via `holos info`) |
+| `find(scale, type_code, type_class, stage)` | Find holons by attributes | `holos find` / `holos query` |
+| `tree(root, depth)` | Holarchy tree | `holos tree` |
+| `parents(holon_id, depth)` | Ancestor chain | — |
+| `children(holon_id, depth)` | Descendants | — |
+| `fetch_context(holon_id, scope, depth)` | **THE WORKHORSE** — ContextPack | `holos context` |
+| `aggregate(type_class, scale, stage)` | Aggregate by criteria | — |
+| `attractor_field(holon_id)` | A(H) | `holos attractor show` |
+| `resonance(h1, h2)` | R(H1, H2) | `holos attractor compare` |
+| `basin(type_class)` | All holons in a type-basin | `holos attractor list` |
+| `health(holon_id)` | G_z / P_z | `holos health` |
+| `provenance(holon_id, since)` | Provenance event log | `holos provenance` |
+| `submit_synthesis(id, content, provenance)` | Submit agent synthesis (5-gate) | `holos submit-synthesis` |
+| `validate(synthesis_id)` | Re-run validation | `holos validate` |
+| `elevate(synthesis_id, to_status)` | Check elevation validity (human-only) | `holos elevate` |
 
-### Synthesis Pipeline (Ongoing)
+### Design Principles
 
-- 187 holons scaffolded; synthesis readiness varies by holon
-- CLI operational for evidence ingestion, synthesis, validation
-- Interior-first priority: UL and LL quadrant synthesis ahead of UR/LR
+1. **Stable signatures, evolving internals.** The façade's method signatures are the stable
+   contract; the underlying lib modules may refactor freely.
+2. **Typed returns.** Returns dataclasses (`HolonRef`, `ContextPack`, `Subgraph`,
+   `ValidationReport`), never raw strings.
+3. **Read-only by default.** Mutations (`submit_synthesis`, `elevate`) are explicit and
+   always emit provenance events.
+4. **No LLM calls inside the API.** The API fetches and structures; the agent (you, the LLM)
+   does the synthesis reasoning. `fetch_context()` returns assembled context, not generated prose.
+
+---
+
+## The ContextPack
+
+The capstone of the façade. A single structured object aggregating
+[intra/inter/extra-holonic context](#intra--inter--extra-holonic-context) for LLM consumption.
+Replaces 6+ CLI calls with 1.
+
+### Structure
+
+```yaml
+ContextPack:
+  holon_id, scale_code, type_code, type_class, quadrant, synthesis_status
+
+  intra:                              # INTRA-holonic (interior state)
+    lesser_cycle: {phase, M, P, C, E, G_z}
+    greater_cycle: {phase, S, T, G, Ch, P_z}
+    attractor_field: AttractorField   # Doc 20
+    archetypal_loads: ArchetypalLoads # Doc 08
+    drives_and_shadows: {...}
+    stage: {center_of_gravity, veil_status}
+
+  inter:                              # INTER-holonic (same-scale relationships)
+    bonds: [Bond]
+    bridges: [Bridge]                 # Docs 15-17 typed
+    motif_instances: [Motif]
+    resonances: [(holon_id, R_score)] # top-N (J2)
+
+  extra:                              # EXTRA-holonic (Great Way context)
+    parent_chain: [Holon]             # Doc 18 involution lineage
+    sub_holons: [Holon]               # Doc 09e compartments
+    great_way: {trajectory_vector, harvest_readiness, polarity_commitment}
+
+  analogues: [...]                    # Cross-domain (same type_class, different scale)
+  provenance: {last_events, evidence_count, open_joints}
+  grounding:                          # The epistemological spine
+    anchor_docs: ["06", "07"]
+    hypothesis_docs: ["11", "20"]
+    epistemology_status: "grounded" | "hypothesis-graded" | "speculative"
+```
+
+### Depth Control
+
+| Depth | Includes |
+|---|---|
+| 0 | Identity only |
+| 1 | +intra (attractor, health, archetypal loads) |
+| 2 | +inter (bonds, bridges, resonances) + extra (parent chain, sub-holons) |
+| 3 | +analogues + provenance |
+| 4 | +evidence text (largest) |
+
+### Token-Budget Truncation
+
+`to_prompt_block(token_budget=4000)` truncates cheapest-to-lose first:
+1. Drop analogues → 2. Drop provenance beyond top 3 → 3. Drop scale_neighbors →
+4. Drop resonances beyond top 5 → 5. Drop archetypal_loads detail →
+6. **NEVER drop** `synthesis_status`, `grounding`, or `type_class` — the epistemological spine.
+
+### Intra / Inter / Extra Holonic Context
+
+These three scopes are the core of how you fetch context for synthesis:
+
+- **Intra-holonic** — the holon's own interior state: 8 archetypal loads (M·P·C·E·S·T·G·Ch),
+  4 drives (Ag/Cm/Er/Agp), 4 shadows, metabolic phase, attractor field, health metrics.
+- **Inter-holonic** — the holon's relationships to OTHER holons at the same scale: parent-child
+  nesting, bridges, motifs, edges, resonance, bonding (ionic/covalent/dative/metallic).
+- **Extra-holonic** — the holon's relationship to its Great Way / environment / collective
+  container: the all-stage evolutionary trajectory, environmental coupling, harvest readiness.
+
+**Always fetch all three for synthesis.** Use `holos context <id>` (default scope
+`intra+inter+extra`) or `HoloOS.fetch_context(id, scope="intra+inter+extra", depth=2)`.
+
+---
+
+## Using the CLI
+
+The `holos` CLI is your primary interface. 103+ subcommands organized into 18 categories.
+Full reference: `./holos --help`. Key commands for agents:
+
+### Discovery & Context (THE WORKHORSES)
+
+```bash
+./holos context <id>                          # ContextPack — single-call intra+inter+extra
+./holos context <id> --scope intra --depth 1  # Just interior state
+./holos context <id> --json                   # Machine-readable
+./holos get <id>                              # Holon identity
+./holos find --type-class strong-donor-sto    # Find by attractor type-class
+./holos tree --root <id> --depth 3            # Holarchy subtree
+```
+
+### Attractor Field + Health (Doc 20, Doc 06/07)
+
+```bash
+./holos attractor show <id>                   # A(H) = ⟨A_M, A_P, A_G, Γ⟩
+./holos attractor compute <id>                # Recompute + write to _meta.yaml
+./holos attractor compare <id1> <id2>         # Resonance R(H1, H2)
+./holos attractor basin <id>                  # Basin topology (STO/STS/noble)
+./holos attractor list --type strong-donor-sto
+./holos health <id>                           # G_z + P_z
+./holos health <id> --compute                 # Compute + write
+```
+
+### Archetype Anatomy (Doc 08)
+
+```bash
+./holos archetype show <id>                   # 8-role load vector
+./holos archetype loop <id> --loop A          # Lesser cycle status
+./holos archetype loop <id> --loop B          # Greater cycle status
+./holos archetype balance <id>                # Drive-balance on 2-torus
+./holos archetype named --role M              # 22 named archetypes for Matrix role
+./holos archetype coupling <id>               # Loop A → Loop B coupling
+```
+
+### Graph Queries (Phase 3)
+
+```bash
+./holos subgraph --from <id> --hops 3 --edge-type bridge --json
+./holos subgraph --from <id> --resonance-above 0.5
+./holos subgraph --from <id> --same-basin --canonical-only
+```
+
+### Synthesis + Validation (Phase 4)
+
+```bash
+./holos synthesize --holon-id <id> --layer quadrant --quadrant UL
+./holos submit-synthesis <synthesis_id> <content_file>  # 5-gate validation auto-runs
+./holos validate <synthesis_id>              # Re-run validation
+./holos elevate <synthesis_id> --to canonical-hypothesis  # Human-only
+```
+
+### Scaffolding & Lifecycle
+
+```bash
+./holos create-holon --type civilization --scale S11 --slug brazil --parent H.S03.T12.earth
+./holos apply _INSTRUMENTS/manifests/india_full.yaml
+./holos upgrade-all                           # Add missing taxonomy aspects
+./holos cascade reparent <id> --parent <new_parent>
+```
+
+### Full Reference
+
+```bash
+./holos --help                                # All 103+ subcommands
+./holos <command> --help                      # Per-command help
+```
+
+---
+
+## Using the MCP Server
+
+The MCP server exposes 16 tools to any MCP-aware AI agent (Claude Desktop, Cursor, custom).
+
+### Starting the Server
+
+```bash
+# stdio transport (for Claude Desktop)
+python3 _INSTRUMENTS/mcp_server.py
+
+# HTTP transport (for remote agents) — if needed
+python3 _INSTRUMENTS/mcp_server.py --http 8080
+```
+
+### The 16 Tools
+
+| Tool | Args | Returns | CLI equivalent |
+|---|---|---|---|
+| `holos_get` | `{holon_id}` | Holon identity | `holos info` |
+| `holos_find` | `{scale?, type_class?, stage?}` | list[Holon] | `holos find` |
+| `holos_fetch_context` | `{holon_id, scope?, depth?}` | ContextPack JSON | `holos context` |
+| `holos_aggregate` | `{type_class?, scale?}` | AggregateResult | — |
+| `holos_attractor` | `{holon_id}` | AttractorField | `holos attractor show` |
+| `holos_health` | `{holon_id}` | HealthMetrics | `holos health` |
+| `holos_resonance` | `{h1, h2}` | `{R, interpretation}` | `holos attractor compare` |
+| `holos_basin` | `{type_class}` | list[holon_id] | `holos attractor list` |
+| `holos_neighbors` | `{holon_id, hops?, edge_type?}` | Subgraph | `holos subgraph` |
+| `holos_tree` | `{root?, depth?}` | Tree JSON | `holos tree` |
+| `holos_parents` | `{holon_id, depth?}` | list[Holon] | — |
+| `holos_children` | `{holon_id, depth?}` | list[Holon] | — |
+| `holos_provenance` | `{holon_id, since?}` | list[Event] | `holos provenance` |
+| `holos_submit_synthesis` ⚠️ | `{synthesis_id, content, provenance}` | ValidationReport | `holos submit-synthesis` |
+| `holos_validate` | `{synthesis_id}` | ValidationReport | `holos validate` |
+| `holos_elevate` ⚠️ | `{synthesis_id, to_status}` | Elevation check | `holos elevate` |
+
+⚠️ = write operation (requires user confirmation in MCP client)
+
+### Epistemological Constraints in Tool Descriptions
+
+Each tool description embeds epistemological constraints so you (the LLM) see them inline.
+For example, `holos_attractor` description includes: *"NOTE: type_class is
+canonical-hypothesis (Doc 20 J1-J7 unvalidated); treat as hypothesis-graded."*
+
+**Respect these constraints.** They are the programmatic enforcement of the epistemology.
+
+---
+
+## CLI/MCP Parity Law
+
+**This is a standing rule. Non-negotiable.**
+
+> The CLI and MCP server MUST always have full parity. Every CLI capability has an MCP tool
+> equivalent, and vice versa. There must be no asymmetry — if you update one, you MUST update
+> the other in the same commit.
+
+### Why This Exists
+
+Everything in this repo is AI-generated. If CLI and MCP drift out of parity, an agent using
+the CLI will have different capabilities than an agent using MCP — and they won't know it.
+This causes silent failures and broken syntheses.
+
+### How to Enforce It
+
+When you add or change a CLI command:
+
+1. **Add the corresponding MCP tool** in `_INSTRUMENTS/mcp_server.py` (the `TOOLS` list +
+   the `_call_tool` dispatcher).
+2. **Update the parity table** in [Using the MCP Server](#using-the-mcp-server) above.
+3. **Add tests** that verify both paths produce the same output for the same input.
+
+When you add or change an MCP tool:
+
+1. **Add the corresponding CLI subcommand** in `_INSTRUMENTS/cli/holos.py`.
+2. **Update the parity table**.
+3. **Add tests**.
+
+### Current Parity Status
+
+| CLI command | MCP tool | Parity |
+|---|---|---|
+| `holos info` | `holos_get` | ✅ |
+| `holos find` / `holos query` | `holos_find` | ✅ |
+| `holos context` | `holos_fetch_context` | ✅ |
+| `holos attractor show` | `holos_attractor` | ✅ |
+| `holos health` | `holos_health` | ✅ |
+| `holos attractor compare` | `holos_resonance` | ✅ |
+| `holos attractor list` | `holos_basin` | ✅ |
+| `holos subgraph` | `holos_neighbors` | ✅ |
+| `holos tree` | `holos_tree` | ✅ |
+| `holos submit-synthesis` | `holos_submit_synthesis` | ✅ |
+| `holos validate` | `holos_validate` | ✅ |
+| `holos elevate` | `holos_elevate` | ✅ |
+| `holos provenance` | `holos_provenance` | ✅ |
+| (CLI: `holos aggregate` — planned) | `holos_aggregate` | ⚠️ MCP-only (add CLI) |
+| (CLI: `holos parents` — planned) | `holos_parents` | ⚠️ MCP-only (add CLI) |
+| (CLI: `holos children` — planned) | `holos_children` | ⚠️ MCP-only (add CLI) |
+
+**Action needed:** Add `holos aggregate`, `holos parents`, `holos children` CLI commands to
+restore full parity. (See [Theory Completion](#theory-completion-phase-6) — this is a
+Phase 6 task.)
+
+---
+
+## Reading Order
+
+The ontology documents are numbered to reflect their derivation order. Each builds on the
+previous. Read in this sequence:
+
+| # | Document | What it establishes | Status |
+|---|---|---|---|
+| 00 | `00_Complete_Holonic_Architecture.md` | **Read first** — master overview | canonical |
+| 01 | `01_Primordial_Architecture.md` | Origin: three primal distortions, involution | ai-draft |
+| 02 | `02_Tetra_Axes_Coordinate_System.md` | 4 axes × 19 levels, dual-use principle | canonical |
+| 03 | `03_Tetra_Axes_Hierarchy.md` | 130,321 scale codes (reference) | canonical |
+| 04 | `04_Scalar_Metric.md` | Universal scalar function T(λ) | canonical |
+| 05 | `05_Intelligent_Infinity_Distribution.md` | II distribution across dimensions | canonical-hypothesis |
+| 06 | `06_Microcosmic_Metabolic_Architecture.md` | **THE TRUSTED ANCHOR** — Lesser Cycle, G_z | canonical |
+| 07 | `07_Macrocosmic_Metabolic_Architecture.md` | Greater Cycle, P_z | canonical |
+| 08 | `08_Universal_Archetype_Anatomy.md` | 8 archetypes, 9-stage digestion | canonical-hypothesis |
+| 08b | `08b_22_Named_Archetypes_Index.md` | 22 named archetypes cross-reference | ai-draft |
+| 09a–c | `09a/b/c_Mind/Body/Spirit_Complex_*.md` | Domain-specific archetypal architecture | ai-draft |
+| 09d | `09d_Complexity_Differentiation_*.md` | Why mind/body/spirit emerge | ai-draft |
+| 09e | `09e_Intra_Holonic_Specialization_*.md` | **THE GENERAL TEMPLATE** — central research question | ai-draft |
+| 10 | `10_Holonic_Typology_Derivator.md` | Periodic table of holons | canonical |
+| 11 | `11_Significator_Valence_*.md` | Valence → type mechanism | canonical-hypothesis |
+| 12–14 | `12/13/14_*_Realm_Octave.md` | Causal, Subtle, Gross octaves | ai-draft / canonical-hypothesis |
+| 15–17 | `15/16/17_*_Bridge.md` | Inter-octave bridges + invariant | ai-draft |
+| 18 | `18_Involution_Sequence.md` | Descent from Source | canonical-hypothesis |
+| 19 | `19_Universal_Evolutionary_Protocol.md` | 8-step evolutionary protocol | canonical-hypothesis |
+| 20 | `20_Attractor_Field_Model.md` | A(H) = ⟨A_M, A_P, A_G, Γ⟩ — unified field | canonical-hypothesis |
+
+**Rule:** Read `00` first for orientation, then `01`→`20` in sequence, then `00` again for
+integration. Read `_THEORY/01_Epistemology/` (all 5 docs) BEFORE touching ontology.
+
+---
+
+## The R&D Process
+
+The 5-step loop for doing research in this repo:
+
+### Step 1: Ground
+
+Before producing anything, ground yourself:
+1. Read the relevant [epistemology docs](#the-epistemological-standard)
+2. Identify the [trusted anchor](#the-trusted-anchor) for your claim (usually Doc 06)
+3. Fetch the [ContextPack](#the-contextpack) for the holon(s) you're researching:
+   `./holos context <id>`
+4. Check the [status ladder](#the-status-ladder) — what's canonical vs ai-draft in your area
+
+### Step 2: Construct
+
+Build your synthesis using disciplined derivation patterns (Doc 3):
+1. **Fractal Recursion** — instantiate the full lesser cycle inside any element you encounter
+2. **Structural Mirroring** — mirror a validated cycle across the analogous reservoir-pair
+3. **Invariant vs Decoration** — separate scale-free invariant from scale-local decoration
+
+Use the CLI to fetch all relevant context. Do NOT fabricate — if the KB doesn't have it,
+either fetch it via the tools or mark it as an open joint.
+
+### Step 3: Validate
+
+Run your synthesis through the [5-gate validation](#the-5-gate-validation):
+```bash
+./holos submit-synthesis <id> <content_file>
+```
+This auto-runs all 5 gates and returns a `ValidationReport`. Fix any blocked gates before
+proceeding.
+
+### Step 4: Submit
+
+Write your synthesis to `_Synthesis/_Agent_Drafts/<synthesis_id>.md` with a `_provenance.yaml`
+sidecar. The submission ALWAYS starts as `ai-draft`. Append witness events to each cited
+holon's `_kb_events.jsonl`.
+
+### Step 5: Elevate (Human-Only)
+
+Elevation above `ai-draft` is human-only. You can check validity:
+```bash
+./holos elevate <synthesis_id> --to canonical-hypothesis
+```
+But the actual elevation requires human authorization. **Never claim canonical status for
+your own outputs.**
+
+---
+
+## The 5-Gate Validation
+
+Every agent synthesis MUST pass 5 gates before elevation (per
+`_THEORY/11_System_Architecture/Infrastructure_Audit_and_Upgrade_Plan.md` §3.7). Implemented
+in `lib/validation_gate.py`.
+
+| Gate | What it checks | Failure means |
+|---|---|---|
+| **1. Grounding** | Cites at least one canonical anchor doc (06 or 07) in `_provenance.anchor.docs` | Synthesis floats free of trusted anchor — BLOCKED |
+| **2. Failure-mode** | Passes the 5 QIM failure-modes + humanistic reduction | Borrowed rigor, orthogonality violation, etc. — BLOCKED |
+| **3. Joint validation** | Inherited/introduced open joints properly labeled | Claims canonical on hypothesis-graded joint — BLOCKED |
+| **4. Cosmological scope** | Invariant claims cite ≥2 scales | Single-scale claim labeled invariant — must relabel as decoration |
+| **5. Provenance completeness** | `_provenance` block fully populated (anchor, witnesses, derivation, agent) | Missing required fields — BLOCKED |
+
+**Elevation ladder:**
+```
+ai-draft (blocked) ──[auto-validate pass]──► ai-draft (passed)
+ai-draft (passed) ──[human review]──► canonical-hypothesis
+canonical-hypothesis ──[human review + joint validation]──► canonical
+```
+
+Auto-validation moves blocked→passed but NEVER elevates above `ai-draft`. All elevation is
+human-only.
+
+---
+
+## Holon Anatomy
+
+Every holon directory has this structure (identical at every scale, per the fractal principle):
+
+```
+[Holon]/
+├── _meta.yaml              # v5.0: attractor_field, health, provenance, edges, archetypal_mind, ...
+├── _kb.yaml                # Research-state (provenance, verification_status)
+├── _kb_events.jsonl        # Append-only provenance event log
+├── _TIMELINE.yaml          # Dated events, eras, significance
+├── _PROFILE.md             # Identity + computed-complexity snapshot
+├── _NARRATIVE_ARC.md       # Developmental trajectory
+├── _RELATIONS.md           # Inter-holon relationships
+├── _OPEN_QUESTIONS.md      # Research gaps
+├── _INDEX.md               # Navigation index
+├── _Evidence/              # Ingested source material (Primary/Secondary/Datasets/AI_Generated/Images)
+├── _Synthesis/             # Generated analysis at every layer
+│   ├── _Agent_Drafts/      # AI-produced syntheses (ai-draft status)
+│   ├── Cross_Domain/       # Cross-domain syntheses (canonical-hypothesis)
+│   └── Canonical/          # Human-elevated syntheses (canonical)
+├── UL/  _focal/_Aspects/   # Interior-individual quadrant (consciousness)
+├── UR/  _focal/_Aspects/   # Exterior-individual quadrant (behavior)
+├── LL/  _focal/_Aspects/   # Interior-collective quadrant (culture)
+├── LR/  _focal/_Aspects/   # Exterior-collective quadrant (systems)
+├── _sub/                   # Sub-holons (interior + exterior)
+├── _Stages/                # Developmental depth (diachronic)
+├── _Lines/                 # Lines of development (typological)
+└── _Theaters/              # (conditional) where conflicts manifest
+```
+
+### The _meta.yaml v5.0 Schema
+
+Key blocks (see `_INSTRUMENTS/schemas/holon_meta.schema.json` for full schema):
+
+- `holon_id`, `holon_type`, `holon_class`, `scale_code`, `stage_of_complexity`
+- `synthesis_status` — the [status ladder](#the-status-ladder) field
+- `attractor_field` — A(H) = ⟨A_M, A_P, A_G, Γ⟩ + π + type_class + choice_flag + loads + stability
+- `health` — G_z, P_z, A_z, C_z, B_H, B_V, ∇Ψ, θ_alignment, states
+- `provenance` — anchor_docs, derivation_pattern, validation_status, open_joints
+- `archetypal_mind` — lesser_cycle (M·P·C·E + shadows), greater_cycle (S·T·G·Ch), drives
+- `edges` — parent, children{interior,exterior,collective}, semantic, bridges, subjects
+- `temporal` — timeline sync, current_era
+- `tetra_coordinates` — UL/UR/LL/LR position
+- `octave_id` — causal / subtle / gross
 
 ---
 
 ## Standing Rules
 
-1. **Epistemology first.** Never touch ontology without reading the epistemology layer.
-2. **Derive, don't borrow.** Every ontological claim traces to the trusted anchor
-   (lesser-cycle metabolism). All else is suspect until re-grounded.
-3. **Witnesses, not sources.** External correspondences (Law of One, chemistry, etc.)
-   are witnesses that the invariant is real — never the source from which it is derived.
+**Non-negotiable.** Every agent must follow these:
+
+1. **Epistemology first.** Never touch ontology without reading the epistemology layer
+   (`_THEORY/01_Epistemology/`).
+2. **Derive, don't borrow.** Every ontological claim traces to the trusted anchor (Doc 06).
+   All else is suspect until re-grounded.
+3. **Witnesses, not sources.** External correspondences (Law of One, chemistry, etc.) are
+   witnesses that corroborate the invariant — never the source from which it is derived.
 4. **Cosmological scope.** Every claim must hold for atoms and galaxies alike. Reject
    humanistic-only framings.
 5. **Draft first.** All agent-written files start with `synthesis_status: ai-draft`.
    Elevation to `canonical` requires human review.
-6. **CLI-only for scaffold/ingest.** Never create directories or files by hand.
-7. **No git commits** unless explicitly instructed.
+6. **CLI/MCP parity.** If you update one interface, update the other in the same commit. See
+   [CLI/MCP Parity Law](#climcp-parity-law).
+7. **No git commits** unless explicitly instructed by the human steward.
 8. **Intelligent infinity is the source.** Every holonic reorganization is driven by the
-   source-field. The holon doesn't reorganize itself — it parses intelligent infinity
-   and structures itself in response.
+   source-field. The holon doesn't reorganize itself — it parses intelligent infinity and
+   structures itself in response.
+9. **Provenance is mandatory.** Every write to `_meta.yaml` on a semantic field (attractor,
+   edges, bridges, health, synthesis status) MUST emit a `kb.append_event()`. Use
+   `holon.write_meta_with_provenance()`, not bare `write_meta()`.
+10. **Respect the worklog.** Read `/home/z/my-project/worklog.md` before starting work;
+    append your work record after finishing. Use the worklog template (see below).
+
+### Worklog Template
+
+```markdown
+---
+Task ID: <task id, e.g. 4-a>
+Agent: <agent name>
+Task: <the task you were asked to do>
+
+Work Log:
+- <concrete step 1>
+- <concrete step 2>
+- ...
+
+Stage Summary:
+- <key results / important decisions / produced artifacts>
+```
 
 ---
 
-## Research Protocol
+## Theory Completion (Phase 6)
 
-### The Three Acts of Inquiry
+The active R&D surface. 11 of 29 ontology docs have ZERO CLI implementation. Priority order
+(see [Infrastructure Audit & Upgrade Plan](_THEORY/11_System_Architecture/Infrastructure_Audit_and_Upgrade_Plan.md) §4 Phase 6):
 
-Every ontological advance passes through three acts (from `01_Epistemology/`):
+1. **Doc 09e (General Specialization Template)** — HIGHEST PRIORITY. The central research
+   question. Implement catalytic interference → membrane formation → sub-holonic compartments
+   → parent integration → Spirit coherence. CLI: `holos specialize <holon_id>`.
+2. **Doc 01 (Primordial Architecture)** — model the origin sequence. CLI: `holos origin <holon_id>`.
+3. **Doc 05 (Intelligent Infinity Distribution)** — compute II distribution. CLI: `holos infinity <holon_id>`.
+4. **Docs 15, 16, 17 (Realm Bridges)** — model realm transitions. CLI: `holos bridge-realm`.
+5. **Doc 18 (Involution Sequence)** — trace lineage to Source. CLI: `holos involution <holon_id>`.
+6. **Docs 09h, 09i, 09j (Derived Knowledge)** — biological compartmentalization, previous
+   octaves, applied holonics.
+7. **Cross-octave awareness** — branch all analysis modules on `octave_id`.
+8. **Close Doc 20 open joints J1–J7** — validate STO/STS basins, resonance, chakras, etc.
+9. **CLI/MCP parity gaps** — add `holos aggregate`, `holos parents`, `holos children` CLI
+   commands to restore full parity with MCP tools.
 
-1. **Grounding** — reduce the question to a trusted anchor (the lesser-cycle metabolism)
-   and refuse to import structure that is not derivable from it.
-2. **Construction** — build the new structure from the anchor using disciplined derivation
-   patterns (fractal recursion, structural mirroring), separating the invariant from its
-   scale-local decoration.
-3. **Validation** — red-team the construction against fabrication failure-modes, and gate
-   it through explicit validation-joints before admission to canon.
+### How to Contribute to Theory Completion
 
-### The Seven Standing Obligations
+1. Read the [Infrastructure Audit & Upgrade Plan](_THEORY/11_System_Architecture/Infrastructure_Audit_and_Upgrade_Plan.md)
+2. Pick a doc from the priority list above
+3. Follow [The R&D Process](#the-rd-process)
+4. Submit your synthesis via `holos submit-synthesis`
+5. Append your work to the worklog
 
-Before writing or revising ontology, an agent must:
+---
 
-1. **Name its anchor.** From what trusted articulation is this derived?
-2. **Show the derivation.** By which pattern (mirror, fractal, etc.) does it follow?
-3. **Separate invariant from decoration.** What here is universal, and what is scale-local?
-4. **Expose its joints.** Which load-bearing claims require validation?
-5. **Refuse borrowed rigor.** No imported formalism unless earned from the anchor.
-6. **Stay cosmological.** The claim must hold across all scales.
-7. **Mark the unmodelable.** The Absolute is not modeled; every finding is provisional.
+## Infrastructure Status
 
-### Derivation Patterns
+- **Test suite:** 276 passing / 9 pre-existing failures (test_graph.py) / 0 collection errors
+- **Lib modules:** 47 files in `_INSTRUMENTS/lib/`
+- **CLI subcommands:** 103+ in `_INSTRUMENTS/cli/holos.py`
+- **MCP tools:** 16 in `_INSTRUMENTS/mcp_server.py`
+- **Schemas:** `holon_meta.schema.json` (v5.0) + `provenance.schema.json` + 24 taxonomy YAMLs
+- **Ontology docs:** 29 (7 canonical, 7 canonical-hypothesis, 15 ai-draft)
+- **Phases 0–5 complete;** Phase 6 (theory completion) is the active R&D surface
 
-Three patterns carry the architecture (from `01_Epistemology/3_Derivation_Patterns.md`):
+For the full audit: read `_THEORY/11_System_Architecture/Infrastructure_Audit_and_Upgrade_Plan.md`.
 
-1. **Fractal Recursion** — every element is a holon and contains the whole microcosm.
-   If you encounter an element, instantiate the full lesser cycle inside it.
-2. **Structural Mirroring** — to derive a new cycle, mirror a validated one across the
-   analogous reservoir-pair, carrying the ENTIRE structure. The mirror must also reveal
-   where it breaks.
-3. **Invariant vs. Decoration** — separate the scale-free invariant from its scale-local
-   decoration. The invariant is canon; the decoration is illustration.
+---
 
-### Documentation Rules
+## Quick Reference: Common Agent Tasks
 
-- **No duplicate documents.** If content belongs in an existing document, integrate it
-  there. Only create a new document if the topic is TRULY orthogonal to all existing docs.
-- **Integrate before expanding.** Before creating new structure, check if existing
-  documents can absorb the content. Prefer enriching canonical docs over creating new ones.
-- **The directory structure is holonically-hierarchical.** Each level contains the
-  primary components of the level above. Respect this structure.
-- **External sources are witnesses.** Law of One, chemistry, developmental psychology —
-  these corroborate the invariant but are never the source. Derive from the anchor, then
-  cross-reference with witnesses.
+| I want to... | Use this |
+|---|---|
+| Get a holon's full context for synthesis | `holos context <id>` or `HoloOS.fetch_context(id)` |
+| Compute the holon's health | `holos health <id>` or `HoloOS.health(id)` |
+| See the holon's attractor field | `holos attractor show <id>` or `HoloOS.attractor_field(id)` |
+| Check resonance between two holons | `holos attractor compare <id1> <id2>` or `HoloOS.resonance(id1, id2)` |
+| Find all holons in a type-basin | `holos attractor list --type <class>` or `HoloOS.basin(class)` |
+| Map the relationship subgraph | `holos subgraph --from <id> --hops 3` |
+| Submit a synthesis | `holos submit-synthesis <id> <file>` or `HoloOS.submit_synthesis(...)` |
+| Validate a synthesis | `holos validate <id>` or `HoloOS.validate(id)` |
+| Trace a holon's provenance | `holos provenance <id>` or `HoloOS.provenance(id)` |
+| Read the epistemology | `_THEORY/01_Epistemology/0_Method_of_Holonic_Inquiry.md` |
+| Read the ontology overview | `_THEORY/02_Ontology/00_Complete_Holonic_Architecture.md` |
+| Read the infrastructure plan | `_THEORY/11_System_Architecture/Infrastructure_Audit_and_Upgrade_Plan.md` |
+| Start the MCP server | `python3 _INSTRUMENTS/mcp_server.py` |
+
+---
+
+*You are an AI agent in a research knowledge base. The structure is the map. The interior is
+the territory. The gaps are the research agenda. Derive, don't borrow. Mark the unmodelable.*
