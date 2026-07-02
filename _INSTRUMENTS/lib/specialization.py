@@ -1,7 +1,7 @@
 """specialization.py — The General Holonic Template (Doc 09e).
 
 Implements the 5-step specialization-and-ascension mechanism specified in
-_THEORY/02_Ontology/04_Specializations/09e_Intra_Holonic_Specialization_and_Ascension_Mechanism.md.
+_THEORY/02_Ontology/04.2_Intra_Holonic_Specialization.md.
 
 This is the central research question of HoloOS: "What is the general evolutionary
 pattern of holonic reorganization enabled by the holonic architecture?"

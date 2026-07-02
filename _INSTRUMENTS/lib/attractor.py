@@ -1,7 +1,7 @@
 """attractor.py — The unified attractor-field model A(H) = ⟨A_M, A_P, A_G, Γ⟩.
 
 Implements the attractor-field formalism specified in
-_THEORY/02_Ontology/02_Engine/20_Attractor_Field_Model.md.
+_THEORY/02_Ontology/08.1_Attractor_Field_Model.md.
 
 The attractor-field is the operational object tying together:
   - the metabolic engine (Docs 06, 07) — produces Gz and Pz

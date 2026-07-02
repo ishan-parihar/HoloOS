@@ -1,95 +1,109 @@
 # 02 Ontology — The Invariant Architecture
 
-> **What is,** as derived from how we know (`01_Epistemology/`). This is the map;
+> **What is,** as derived from how we know (`../01_Epistemology/`). This is the map;
 > the epistemology is how we earned the right to draw it.
 
 ## The Knowledge-Base Is Holonically-Hierarchical
 
-This directory is structured to mirror the architecture it describes. Each level contains
-the primary components of the level above, and the primary components of those components,
-and so on — fractally.
+This directory uses a **flat structure with hierarchical numbering** that mirrors the holonic
+hierarchy. Each top-level number (00-08) is a holon — a major component of the ontology.
+The dotted suffix drills into that holon's internal structure (e.g., `04.2.1` = the 1st
+sub-component of the 2nd component of the 4th holon).
 
 ```
-00_Complete_Holonic_Architecture.md  ← READ FIRST (the whole)
+00.md                              ← READ FIRST (The Whole: master overview)
     │
-    ├── 01_Architecture/              ← The foundational principles (the axioms)
-    │   ├── 01_Primordial_Architecture
-    │   ├── 02_Tetra_Axes_Coordinate_System
-    │   ├── 03_Tetra_Axes_Hierarchy
-    │   ├── 04_Scalar_Metric
-    │   └── 05_Intelligent_Infinity_Distribution
+    ├── 01.x  Origin & Architecture     ← The foundational principles (the axioms)
+    │   ├── 01.1  Primordial Architecture
+    │   ├── 01.2  Tetra-Axes Coordinate System
+    │   ├── 01.3  Tetra-Axes Hierarchy
+    │   ├── 01.4  Scalar Metric (VIBGYOR, stage=density, holonic-density) ← CANONICAL
+    │   └── 01.5  Intelligent Infinity Distribution
     │
-    ├── 02_Engine/                    ← The metabolic engine (how holons process)
-    │   ├── 06_Microcosmic_Metabolic_Architecture  (lesser cycle)
-    │   ├── 07_Macrocosmic_Metabolic_Architecture  (greater cycle)
-    │   ├── 10_Holonic_Typology_Derivator
-    │   └── 11_Significator_Valence_and_Type_Derivation
+    ├── 02.x  The Engine                ← The metabolic engine (how holons process)
+    │   ├── 02.1  Microcosmic Metabolic Architecture (lesser cycle) ← TRUSTED ANCHOR
+    │   ├── 02.2  Macrocosmic Metabolic Architecture (greater cycle)
+    │   ├── 02.3  Holonic Typology Derivator
+    │   └── 02.4  Significator Valence and Type
     │
-    ├── 03_Archetypal_Anatomy/        ← The archetypal structure (what holons ARE)
-    │   ├── 08_Universal_Archetype_Anatomy
-    │   └── 08b_22_Named_Archetypes_Index
+    ├── 03.x  Archetypal Anatomy        ← The archetypal structure (what holons ARE)
+    │   ├── 03.1  Universal Archetype Anatomy (8 roles, 9-stage digestion)
+    │   └── 03.2  22 Named Archetypes Index
     │
-    ├── 04_Specializations/           ← How the engine specializes (differentiation)
-    │   ├── 09d_Complexity_Differentiation
-    │   ├── 09e_Specialization_and_Ascension_Mechanism  ← THE GENERAL TEMPLATE
-    │   └── 04a_3rd_Density_Complexes/  ← 3rd-density specialization (mind/body/spirit)
-    │       ├── 09a_Mind_Complex
-    │       ├── 09b_Body_Complex
-    │       └── 09c_Spirit_Complex
+    ├── 04.x  Specialization            ← How the engine specializes (differentiation)
+    │   ├── 04.1  Complexity Differentiation
+    │   ├── 04.2  Intra-Holonic Specialization ← THE GENERAL TEMPLATE (central research Q)
+    │   │   ├── 04.2.1  Mind Complex Architecture
+    │   │   ├── 04.2.2  Body Complex Architecture
+    │   │   └── 04.2.3  Spirit Complex Architecture
+    │   └── 04.3  Biological Compartmentalization
     │
-    ├── 05_Octave_Structure/          ← The octave structure (how reality manifests)
-    │   ├── 12_Causal_Realm_Octave
-    │   ├── 13_Subtle_Realm_Octave
-    │   ├── 14_Gross_Realm_Octave
-    │   ├── 15_Causal_to_Subtle_Bridge
-    │   ├── 16_Subtle_to_Subatomic_Bridge
-    │   └── 17_Invariant_Bridge
+    ├── 05.x  Octave Structure          ← The dimensional architecture (how reality manifests)
+    │   ├── 05.1  Causal Realm Octave
+    │   ├── 05.2  Subtle Realm Octave
+    │   ├── 05.3  Gross Realm Octave
+    │   ├── 05.4  Causal → Subtle Bridge
+    │   └── 05.5  Subtle → Gross Bridge (+ cross-octave invariance, merged from former 16+17)
     │
-    ├── 06_Evolutionary_Dynamics/     ← The evolutionary dynamics (how holons evolve)
-    │   ├── 18_Involution_Sequence
-    │   └── 19_Universal_Evolutionary_Protocol
+    ├── 06.x  Evolutionary Dynamics     ← Involution + Evolution
+    │   ├── 06.1  Involution Sequence (= 4 previous octaves, NOT realm-descent)
+    │   ├── 06.2  Previous Octaves (the 4-octave articulation + 3rd-density substrates)
+    │   └── 06.3  Universal Evolutionary Protocol (8-step ascent)
     │
-    └── 07_Derived_Knowledge/         ← Applied and historical knowledge
-        ├── 09h_Biological_Compartmentalization  (life, genetics, non-carbon)
-        ├── 09i_Previous_Octaves                  (subtle/causal realm history)
-        └── 09j_Applied_Holonics                 (technology, medicine, physics)
+    ├── 07.x  Derived Knowledge         ← Applications
+    │   └── 07.1  Applied Holonics (technology, medicine, physics)
+    │
+    └── 08.x  Synthesis                 ← The unified models (tie everything together)
+        ├── 08.1  Attractor Field Model (A(H) = ⟨A_M, A_P, A_G, Γ⟩)
+        ├── 08.2  Vibrational Frequency Ontology (VIBGYOR-octave, 6-phase transmutation)
+        └── 08.3  G_z/P_z Deepened Articulation (consciousness-as-building-block, mechanism)
 ```
 
 ## Reading Order
 
-**Read `00_Complete_Holonic_Architecture.md` first** — it names every concept and links
-to the canonical source document.
+Read `00.md` first for orientation, then `01.1` → `08.3` in sequence, then `00.md` again
+for integration. Read `_THEORY/01_Epistemology/` (all 5 docs) BEFORE touching ontology.
 
-Then follow the derivation sequence:
+| # | Document | What it establishes | Status |
+|---|---|---|---|
+| 00 | `00.md` | **Read first** — master overview | canonical |
+| 01.1 | `01.1_Primordial_Architecture.md` | Three primal distortions, realm condensation | ai-draft |
+| 01.2 | `01.2_Tetra_Axes_Coordinate_System.md` | 4 axes × 19 levels | canonical |
+| 01.3 | `01.3_Tetra_Axes_Hierarchy.md` | 130,321 scale codes | canonical |
+| 01.4 | `01.4_Scalar_Metric.md` | T(λ), VIBGYOR, stage=density, holonic-density | canonical |
+| 01.5 | `01.5_Intelligent_Infinity_Distribution.md` | II distribution | canonical-hypothesis |
+| 02.1 | `02.1_Microcosmic_Metabolic_Architecture.md` | **Trusted anchor** — Lesser Cycle, G_z | canonical |
+| 02.2 | `02.2_Macrocosmic_Metabolic_Architecture.md` | Greater Cycle, P_z | canonical |
+| 02.3 | `02.3_Holonic_Typology_Derivator.md` | Periodic table of holons | canonical |
+| 02.4 | `02.4_Significator_Valence_and_Type.md` | Valence → type | canonical-hypothesis |
+| 03.1 | `03.1_Universal_Archetype_Anatomy.md` | 8 roles, 9-stage digestion | canonical-hypothesis |
+| 03.2 | `03.2_22_Named_Archetypes_Index.md` | 22 named archetypes | ai-draft |
+| 04.1 | `04.1_Complexity_Differentiation.md` | Why mind/body/spirit emerge | ai-draft |
+| 04.2 | `04.2_Intra_Holonic_Specialization.md` | **General template** — 5-step mechanism | ai-draft |
+| 04.2.1-3 | `04.2.1/2/3_Mind/Body/Spirit_*.md` | 3rd-density specializations | ai-draft |
+| 04.3 | `04.3_Biological_Compartmentalization.md` | Biological instance | ai-draft |
+| 05.1-3 | `05.1/2/3_*_Realm_Octave.md` | Causal, Subtle, Gross realms | ai-draft / canonical-hypothesis |
+| 05.4-5 | `05.4/5_*_Bridge.md` | Realm bridges | ai-draft |
+| 06.1 | `06.1_Involution_Sequence.md` | Involution = 4 previous octaves | canonical-hypothesis |
+| 06.2 | `06.2_Previous_Octaves.md` | 4-octave articulation | canonical-hypothesis |
+| 06.3 | `06.3_Universal_Evolutionary_Protocol.md` | 8-step protocol | canonical-hypothesis |
+| 07.1 | `07.1_Applied_Holonics.md` | Applications | ai-draft |
+| 08.1 | `08.1_Attractor_Field_Model.md` | A(H) unified field | canonical-hypothesis |
+| 08.2 | `08.2_Vibrational_Frequency_Ontology.md` | VIBGYOR-octave, transmutation | canonical-hypothesis |
+| 08.3 | `08.3_Gz_Pz_Deepened_Articulation.md` | G_z/P_z mechanism, consciousness | canonical-hypothesis |
 
-| Phase | Directory | What it establishes |
-|---|---|---|
-| **Origin** | `01_Architecture/` | Primordial architecture, coordinate system, scalar metric, infinity distribution |
-| **Engine** | `02_Engine/` | Lesser cycle, greater cycle, typology, Significator valence |
-| **Archetypes** | `03_Archetypal_Anatomy/` | Universal archetype structure, 22 named archetypes |
-| **Specialization** | `04_Specializations/` | Why/how holons differentiate. **09e is the general template.** Mind/body/spirit is a 3rd-density specialization. |
-| **Octaves** | `05_Octave_Structure/` | Causal, subtle, gross realms and bridges between them |
-| **Evolution** | `06_Evolutionary_Dynamics/` | Involution (cross-octave chain of previous octaves — NOT a realm-descent) and evolutionary protocol (within-octave ascent) |
-| **Applications** | `07_Derived_Knowledge/` | Biology, previous octaves (= involution, see Doc 18), technology/medicine/physics |
+## The General Holonic Template (04.2)
 
-## The General Holonic Template (Doc 09e)
+The central document is `04.2_Intra_Holonic_Specialization.md`.
 
-The central document is `04_Specializations/09e_Intra_Holonic_Specialization_and_Ascension_Mechanism.md`.
-It articulates the **invariant mechanism** by which holons parse intelligent infinity:
+## Structural Notes
 
-1. Catalytic interference → membrane formation → sub-holonic lesser-cycles → parent
-   greater-cycle integration → Spirit coherence
-2. This mechanism is fractal (operates at every scale, nests recursively)
-3. At each density boundary, a new chakra opens (new substrate becomes accessible)
-4. The general evolutionary pattern: encounter → interference → compartmentalization →
-   integration → transformation → ascension → repeat
-
-## Status Key
-
-| Status | Meaning |
-|---|---|
-| `canonical` | Derived, red-teamed, load-bearing joints validated |
-| `canonical-hypothesis` | Derived and internally consistent, but key joints unvalidated |
-| `ai-draft` | Constructed but not red-teamed |
-
-Every document's status is in its YAML frontmatter. Check before building on a claim.
+- **Flat directory:** No sub-directories. The dotted numbers encode the holonic hierarchy.
+- **Migration (2026-07-03):** Former sub-directories (01_Architecture/, 02_Engine/, etc.)
+  were flattened per the Ontology Structural Audit & Reorganization Plan. Old filenames
+  (06_*, 09a_*, etc.) were renamed to hierarchical numbers (02.1_*, 04.2.1_*, etc.).
+- **Merged docs:** Former 16+17 (Subtle→Subatomic Bridge + Invariant Bridge) merged into
+  `05.5_Subtle_to_Gross_Bridge.md`.
+- **Moved docs:** 09h (Biological) moved from 07_Derived_Knowledge/ to 04.x (Specialization);
+  09i (Previous Octaves) moved from 07_Derived_Knowledge/ to 06.x (Evolutionary Dynamics);
+  20/21/22 (synthesis docs) moved from 02_Engine/ to 08.x (Synthesis).

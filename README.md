@@ -36,7 +36,7 @@ across all scales simultaneously.
 > holonic architecture?**
 
 This is the question HoloOS exists to answer. The [trusted anchor](AGENTS.md#the-trusted-anchor)
-(Doc 06, the lesser-cycle metabolism) is the single most undistorted articulation available;
+(Doc 02.1, the lesser-cycle metabolism) is the single most undistorted articulation available;
 everything else in the KB is derived from it, validated joint-by-joint, and held provisional
 per the [epistemological method](AGENTS.md#the-epistemological-standard).
 
@@ -171,13 +171,13 @@ equivalent, and vice versa.** This parity is enforced as a standing rule (see
 ./holos context <id> --scope intra  # Just interior state
 ./holos context <id> --depth 3      # +analogues +provenance
 
-# Attractor field + health (Doc 20, Doc 06/07)
+# Attractor field + health (Doc 08.1, Doc 02.1/07)
 ./holos attractor show <id>         # A(H) = ⟨A_M, A_P, A_G, Γ⟩
 ./holos attractor compare <id1> <id2>  # Resonance R(H1, H2)
 ./holos attractor basin --type strong-donor-sto
 ./holos health <id>                 # G_z + P_z metrics
 
-# Archetype anatomy (Doc 08)
+# Archetype anatomy (Doc 03.1)
 ./holos archetype show <id>         # 8-role load vector (M·P·C·E·S·T·G·Ch)
 ./holos archetype loop <id> --loop A
 ./holos archetype named --role M    # 22 named archetypes for Matrix role
@@ -218,12 +218,12 @@ Full CLI/MCP usage guide: see [AGENTS.md → Using the CLI](AGENTS.md#using-the-
 | Concept | What it is | Where to learn more |
 |---|---|---|
 | **Holon** | A whole that is also a part — atom, cell, person, civilization, galaxy | [AGENTS.md → Holon Anatomy](AGENTS.md#holon-anatomy) |
-| **Lesser Cycle** | The intra-holonic metabolic engine (M·P·C·E) — the trusted anchor | Doc 06; [AGENTS.md → The Trusted Anchor](AGENTS.md#the-trusted-anchor) |
-| **Greater Cycle** | The inter-holarchic evolutionary ascent (S·T·G·Ch) | Doc 07 |
-| **Attractor Field A(H)** | The unified field ⟨A_M, A_P, A_G, Γ⟩ tying metabolism + typology together | Doc 20; [AGENTS.md → The Attractor Field](AGENTS.md#the-attractor-field-ah) |
-| **G_z / P_z** | Health metrics: integrative efficiency / transcendental tension | Doc 06 §6; [AGENTS.md → Health Metrics](AGENTS.md#health-metrics-g_z--p_z) |
+| **Lesser Cycle** | The intra-holonic metabolic engine (M·P·C·E) — the trusted anchor | Doc 02.1; [AGENTS.md → The Trusted Anchor](AGENTS.md#the-trusted-anchor) |
+| **Greater Cycle** | The inter-holarchic evolutionary ascent (S·T·G·Ch) | Doc 02.2 |
+| **Attractor Field A(H)** | The unified field ⟨A_M, A_P, A_G, Γ⟩ tying metabolism + typology together | Doc 08.1; [AGENTS.md → The Attractor Field](AGENTS.md#the-attractor-field-ah) |
+| **G_z / P_z** | Health metrics: integrative efficiency / transcendental tension | Doc 02.1 §6; [AGENTS.md → Health Metrics](AGENTS.md#health-metrics-g_z--p_z) |
 | **Type Class** | The holon's stable bonding-disposition (e.g. `strong-donor-sto`) | Docs 10, 11, 20 |
-| **Resonance R(H1,H2)** | Bonding-prediction scalar ∈ [0,1] between two holons | Doc 20 §11 |
+| **Resonance R(H1,H2)** | Bonding-prediction scalar ∈ [0,1] between two holons | Doc 08.1 §11 |
 | **Synthesis Status** | `ai-draft` → `canonical-hypothesis` → `canonical` → `superseded` | [AGENTS.md → Status Ladder](AGENTS.md#the-status-ladder) |
 | **ContextPack** | Single-call context aggregation for LLM synthesis | [AGENTS.md → The ContextPack](AGENTS.md#the-contextpack) |
 

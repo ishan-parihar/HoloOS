@@ -1,9 +1,9 @@
 """archetype.py — The 8-role archetypal anatomy (M·P·C·E·S·T·G·Ch).
 
 Implements the archetypal configuration specified in
-_THEORY/02_Ontology/03_Archetypal_Anatomy/08_Universal_Archetype_Anatomy.md
+_THEORY/02_Ontology/03.1_Universal_Archetype_Anatomy.md
 and operationalized in
-_THEORY/02_Ontology/02_Engine/20_Attractor_Field_Model.md §5.
+_THEORY/02_Ontology/08.1_Attractor_Field_Model.md §5.
 
 The 8 Functional Roles
 ----------------------
