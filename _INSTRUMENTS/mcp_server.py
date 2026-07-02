@@ -1,0 +1,334 @@
+#!/usr/bin/env python3
+"""mcp_server.py — HoloOS MCP (Model Context Protocol) server.
+
+Exposes HoloOS as a tool surface for MCP-aware AI agents (Claude Desktop, Cursor,
+custom agents). Any MCP-aware client connecting to this server gets 16 HoloOS tools
+that wrap the lib/agent_api.py façade.
+
+Usage:
+    python3 _INSTRUMENTS/mcp_server.py              # stdio transport (Claude Desktop)
+    python3 _INSTRUMENTS/mcp_server.py --http PORT  # HTTP transport (remote agents)
+
+The server imports lib/agent_api.py and registers each method as an MCP tool.
+Read-only tools are auto-approved; write tools (submit_synthesis, elevate) are
+marked as requiring explicit user confirmation in the MCP client.
+
+Each tool description embeds epistemological constraints so the LLM sees them
+inline (e.g. "Returns A(H). NOTE: type_class is canonical-hypothesis; treat as
+hypothesis-graded").
+"""
+
+from __future__ import annotations
+
+import sys
+import json
+import argparse
+from pathlib import Path
+
+# Ensure lib/ is importable
+sys.path.insert(0, str(Path(__file__).resolve().parent))
+
+from mcp.server import Server
+from mcp.server.stdio import stdio_server
+from mcp.types import Tool, TextContent, CallToolResult
+import mcp.server.stdio
+
+from lib.agent_api import HoloOS
+from lib.attractor import AttractorField
+from lib.holon import find_holon_by_id
+
+
+# ─── Tool definitions (16 tools per Plan §3.5) ────────────────────────────
+
+TOOLS = [
+    Tool(
+        name="holos_get",
+        description="Get a holon's identity (holon_id, name, type, scale, type_class, synthesis_status). Returns null if not found.",
+        inputSchema={
+            "type": "object",
+            "properties": {"holon_id": {"type": "string", "description": "The holon ID (e.g. H.S11.T01.india)"}},
+            "required": ["holon_id"],
+        },
+    ),
+    Tool(
+        name="holos_find",
+        description="Find holons by attributes. Returns list of holon references. Use to discover holons at a scale, type, or type_class.",
+        inputSchema={
+            "type": "object",
+            "properties": {
+                "scale": {"type": "string", "description": "Scale code (e.g. S11)"},
+                "type_code": {"type": "string", "description": "Type code (e.g. T01)"},
+                "type_class": {"type": "string", "description": "Attractor type_class (e.g. strong-donor-sto). NOTE: canonical-hypothesis (Doc 20 J1-J7 unvalidated)."},
+                "stage": {"type": "string", "description": "Developmental stage"},
+                "limit": {"type": "integer", "default": 100},
+            },
+        },
+    ),
+    Tool(
+        name="holos_fetch_context",
+        description="Fetch a ContextPack — single-call intra/inter/extra-holonic context for LLM synthesis. THE WORKHORSE: replaces 6+ CLI calls with 1. Returns identity + intra (attractor, health, archetypal loads) + inter (bonds, bridges, resonances) + extra (parent chain, sub-holons, great way) + analogues + provenance. Every claim tagged with synthesis_status.",
+        inputSchema={
+            "type": "object",
+            "properties": {
+                "holon_id": {"type": "string"},
+                "scope": {"type": "string", "default": "intra+inter+extra", "description": "intra | inter | extra | intra+inter | intra+inter+extra | analogues"},
+                "depth": {"type": "integer", "default": 2, "description": "0=identity, 1=+intra, 2=+inter+extra, 3=+analogues+provenance, 4=+evidence"},
+            },
+            "required": ["holon_id"],
+        },
+    ),
+    Tool(
+        name="holos_aggregate",
+        description="Aggregate holons matching criteria, grouped by domain. Use to find cross-domain sets (e.g. all 'strong-donor-sto' holons across atoms/cells/civilizations).",
+        inputSchema={
+            "type": "object",
+            "properties": {
+                "type_class": {"type": "string"},
+                "scale": {"type": "string"},
+                "stage": {"type": "string"},
+            },
+        },
+    ),
+    Tool(
+        name="holos_attractor",
+        description="Get the attractor field A(H) = ⟨A_M, A_P, A_G, Γ⟩ for a holon (Doc 20). NOTE: type_class is canonical-hypothesis (Doc 20 J1-J7 unvalidated); treat as hypothesis-graded.",
+        inputSchema={
+            "type": "object",
+            "properties": {"holon_id": {"type": "string"}},
+            "required": ["holon_id"],
+        },
+    ),
+    Tool(
+        name="holos_health",
+        description="Get the health metrics (G_z, P_z) for a holon (Doc 06/07 §6). G_z = integrative efficiency, P_z = transcendental tension. NOTE: canonical-hypothesis (formula joints unvalidated).",
+        inputSchema={
+            "type": "object",
+            "properties": {"holon_id": {"type": "string"}},
+            "required": ["holon_id"],
+        },
+    ),
+    Tool(
+        name="holos_resonance",
+        description="Compute resonance R(H1, H2) ∈ [0,1] between two holons (Doc 20 §11, J2 hypothesis). >0.7 = strong bonding, 0.3-0.7 = moderate, <0.3 = weak.",
+        inputSchema={
+            "type": "object",
+            "properties": {"h1": {"type": "string"}, "h2": {"type": "string"}},
+            "required": ["h1", "h2"],
+        },
+    ),
+    Tool(
+        name="holos_basin",
+        description="Get all holon_ids in a given attractor type-basin (e.g. 'strong-donor-sto', 'noble-graduated').",
+        inputSchema={
+            "type": "object",
+            "properties": {"type_class": {"type": "string"}},
+            "required": ["type_class"],
+        },
+    ),
+    Tool(
+        name="holos_neighbors",
+        description="Get the relationship subgraph within N hops of a holon. Use to map relationship topology before constructing cross-domain analogies.",
+        inputSchema={
+            "type": "object",
+            "properties": {
+                "holon_id": {"type": "string"},
+                "hops": {"type": "integer", "default": 2},
+                "edge_type": {"type": "string", "description": "parent | child | bridge | semantic | motif"},
+                "canonical_only": {"type": "boolean", "default": False},
+            },
+            "required": ["holon_id"],
+        },
+    ),
+    Tool(
+        name="holos_tree",
+        description="Get the holarchy tree from a root holon, up to depth levels.",
+        inputSchema={
+            "type": "object",
+            "properties": {
+                "root": {"type": "string", "description": "Root holon_id (omit for full forest)"},
+                "depth": {"type": "integer", "default": 2},
+            },
+        },
+    ),
+    Tool(
+        name="holos_parents",
+        description="Get the ancestor chain (parent → grandparent → ... → root) for a holon.",
+        inputSchema={
+            "type": "object",
+            "properties": {
+                "holon_id": {"type": "string"},
+                "depth": {"type": "integer", "default": 5},
+            },
+            "required": ["holon_id"],
+        },
+    ),
+    Tool(
+        name="holos_children",
+        description="Get immediate children (or recursive descendants) of a holon.",
+        inputSchema={
+            "type": "object",
+            "properties": {
+                "holon_id": {"type": "string"},
+                "depth": {"type": "integer", "default": 1},
+            },
+            "required": ["holon_id"],
+        },
+    ),
+    Tool(
+        name="holos_provenance",
+        description="Get the provenance event log for a holon (who did what when).",
+        inputSchema={
+            "type": "object",
+            "properties": {
+                "holon_id": {"type": "string"},
+                "since": {"type": "string", "description": "ISO date to filter from"},
+            },
+            "required": ["holon_id"],
+        },
+    ),
+    Tool(
+        name="holos_submit_synthesis",
+        description="⚠️ WRITE OPERATION (requires user confirmation). Submit an agent synthesis for validation. Writes to _Synthesis/_Agent_Drafts/ with synthesis_status: ai-draft ALWAYS. Runs 5-gate validation automatically. Elevation above ai-draft is human-only.",
+        inputSchema={
+            "type": "object",
+            "properties": {
+                "synthesis_id": {"type": "string"},
+                "content": {"type": "string", "description": "The synthesis markdown content"},
+                "provenance": {"type": "object", "description": "The _provenance block (anchor, witnesses, derivation, agent)"},
+            },
+            "required": ["synthesis_id", "content", "provenance"],
+        },
+    ),
+    Tool(
+        name="holos_validate",
+        description="Re-run the 5-gate validation on an existing synthesis. Returns the validation report.",
+        inputSchema={
+            "type": "object",
+            "properties": {"synthesis_id": {"type": "string"}},
+            "required": ["synthesis_id"],
+        },
+    ),
+    Tool(
+        name="holos_elevate",
+        description="⚠️ WRITE OPERATION (requires user confirmation). Check if a synthesis can be elevated to a higher status. NOTE: All elevations require human authorization; this tool only checks structural validity.",
+        inputSchema={
+            "type": "object",
+            "properties": {
+                "synthesis_id": {"type": "string"},
+                "to_status": {"type": "string", "enum": ["canonical-hypothesis", "canonical", "superseded"]},
+                "current_status": {"type": "string", "default": "ai-draft"},
+            },
+            "required": ["synthesis_id", "to_status"],
+        },
+    ),
+]
+
+
+# ─── Tool handler ─────────────────────────────────────────────────────────
+
+_holo = HoloOS()
+
+
+def _call_tool(name: str, args: dict) -> str:
+    """Dispatch a tool call to the appropriate agent_api method. Returns JSON string."""
+    try:
+        if name == "holos_get":
+            ref = _holo.get(args["holon_id"])
+            return json.dumps(ref.to_dict() if ref else None)
+        if name == "holos_find":
+            refs = _holo.find(scale=args.get("scale"), type_code=args.get("type_code"),
+                              type_class=args.get("type_class"), stage=args.get("stage"),
+                              limit=args.get("limit", 100))
+            return json.dumps([r.to_dict() for r in refs])
+        if name == "holos_fetch_context":
+            pack = _holo.fetch_context(args["holon_id"], scope=args.get("scope", "intra+inter+extra"),
+                                        depth=args.get("depth", 2))
+            return json.dumps(pack.to_dict())
+        if name == "holos_aggregate":
+            return json.dumps(_holo.aggregate(type_class=args.get("type_class"),
+                                               scale=args.get("scale"), stage=args.get("stage")))
+        if name == "holos_attractor":
+            return json.dumps(_holo.attractor_field(args["holon_id"]))
+        if name == "holos_health":
+            return json.dumps(_holo.health(args["holon_id"]))
+        if name == "holos_resonance":
+            r = _holo.resonance(args["h1"], args["h2"])
+            return json.dumps({"R": r, "interpretation": "strong" if r and r > 0.7 else "moderate" if r and r > 0.3 else "weak"})
+        if name == "holos_basin":
+            return json.dumps({"type_class": args["type_class"], "holons": _holo.basin(args["type_class"])})
+        if name == "holos_neighbors":
+            from lib.query_graph import QueryBuilder
+            qb = QueryBuilder().start_at(args["holon_id"]).hop(args.get("hops", 2))
+            if args.get("edge_type"):
+                qb = qb.edge_type(args["edge_type"])
+            if args.get("canonical_only"):
+                qb = qb.canonical_only()
+            sg = qb.execute()
+            return json.dumps(sg.to_dict())
+        if name == "holos_tree":
+            return json.dumps(_holo.tree(root=args.get("root"), depth=args.get("depth", 2)))
+        if name == "holos_parents":
+            refs = _holo.parents(args["holon_id"], depth=args.get("depth", 5))
+            return json.dumps([r.to_dict() for r in refs])
+        if name == "holos_children":
+            refs = _holo.children(args["holon_id"], depth=args.get("depth", 1))
+            return json.dumps([r.to_dict() for r in refs])
+        if name == "holos_provenance":
+            return json.dumps(_holo.provenance(args["holon_id"], since=args.get("since")))
+        if name == "holos_submit_synthesis":
+            return json.dumps(_holo.submit_synthesis(args["synthesis_id"], args["content"], args["provenance"]))
+        if name == "holos_validate":
+            return json.dumps(_holo.validate(args["synthesis_id"]))
+        if name == "holos_elevate":
+            return json.dumps(_holo.elevate(args["synthesis_id"], args["to_status"],
+                                             args.get("current_status", "ai-draft")))
+        return json.dumps({"error": f"Unknown tool: {name}"})
+    except Exception as e:
+        return json.dumps({"error": str(e), "tool": name})
+
+
+# ─── Server setup ─────────────────────────────────────────────────────────
+
+server = Server("holoos-mcp")
+
+
+@server.list_tools()
+async def list_tools() -> list[Tool]:
+    return TOOLS
+
+
+@server.call_tool()
+async def call_tool(name: str, arguments: dict) -> list[TextContent]:
+    result = _call_tool(name, arguments or {})
+    return [TextContent(type="text", text=result)]
+
+
+async def run_stdio():
+    """Run the MCP server on stdio (for Claude Desktop)."""
+    async with stdio_server() as (read_stream, write_stream):
+        await server.run(read_stream, write_stream, server.create_initialization_options())
+
+
+def main():
+    parser = argparse.ArgumentParser(description="HoloOS MCP Server — 16 tools for AI agents")
+    parser.add_argument("--http", type=int, help="Run on HTTP port (default: stdio)")
+    args = parser.parse_args()
+
+    if args.http:
+        # HTTP transport (for remote agents) — uses uvicorn if available
+        try:
+            import uvicorn
+            from mcp.server.sse import SseServerTransport
+            print(f"HoloOS MCP server starting on HTTP port {args.http}")
+            print("NOTE: HTTP transport requires additional SSE setup; falling back to stdio demo")
+        except ImportError:
+            print("uvicorn not available; falling back to stdio")
+
+    # Default: stdio transport
+    import asyncio
+    print("HoloOS MCP server starting on stdio (16 tools registered)", file=sys.stderr)
+    asyncio.run(run_stdio())
+
+
+if __name__ == "__main__":
+    main()

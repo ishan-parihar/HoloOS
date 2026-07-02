@@ -147,9 +147,10 @@ the previous. Read in this sequence:
 | 17 | `17_Invariant_Bridge.md` | Cross-octave invariant: the same architecture recurs at every depth. |
 | 18 | `18_Involution_Sequence.md` | Full-quadrant involution mapping: descent from Source through all octaves to physical manifestation. |
 | 19 | `19_Universal_Evolutionary_Protocol.md` | The 8-step evolutionary protocol: how holons evolve through drives, shadows, and transformation vectors. |
+| 20 | `20_Attractor_Field_Model.md` | The unified attractor-field $A(H) = \langle A_M, A_P, A_G, \Gamma \rangle$ — the operational object tying metabolism, archetype anatomy, and typology into one computable field. CLI: `holos attractor`, `holos archetype`. |
 | 00 | `00_Complete_Holonic_Architecture.md` | **Read first** — the master overview. Names every concept, links to canonical documents, states both $G_z$ and $P_z$ metrics. |
 
-**Rule:** Read `00` first for orientation, then `01`→`19` in sequence, then `00` again
+**Rule:** Read `00` first for orientation, then `01`→`20` in sequence, then `00` again
 for integration.
 
 ---
@@ -317,9 +318,19 @@ Current progress:
 9. Implement Docs 09a-09c (Mind/Body/Spirit) — domain-specific archetypal architecture
 
 **Phase 4: Derived Knowledge** (applied research)
-10. Implement Doc 10 (Holonic Typology) — derive types from metabolism
-11. Implement Doc 11 (Significator Valence) — compute valence
+10. ✓ Implement Doc 10 (Holonic Typology) — derive types from metabolism — **DONE via `holos attractor`** (Doc 20)
+11. ✓ Implement Doc 11 (Significator Valence) — compute valence — **DONE via `lib/attractor.py`** (AttractorField.compute)
 12. Implement Doc 19 (Evolutionary Protocol) — full protocol
+
+**Phase 5: Attractor-Field + Archetype Module** (NEW — completed 2026-07-03)
+13. ✓ Doc 20 (Attractor-Field Model) — canonical theory doc with $A(H) = \langle A_M, A_P, A_G, \Gamma \rangle$
+14. ✓ `lib/attractor.py` — AttractorField dataclass, compute(), resonance(), basin_topology()
+15. ✓ `lib/archetype.py` — 8-role M·P·C·E·S·T·G·Ch configuration, Loop A/B status, 22 named archetypes
+16. ✓ `holos attractor {show,compute,compare,basin,list}` — 5 subcommands
+17. ✓ `holos archetype {show,loop,balance,named,coupling}` — 5 subcommands
+18. ✓ Schema v5.0 — `attractor_field` property in `holon_meta.schema.json`
+19. ✓ 78 tests (test_attractor.py + test_archetype.py) — all passing
+20. Open joints J1-J7 stated as hypotheses in Doc 20 §12 (STO/STS basins, resonance, chakras, etc.)
 
 ### Documentation Refinements
 

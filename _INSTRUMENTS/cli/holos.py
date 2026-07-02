@@ -3524,6 +3524,327 @@ def cmd_scaffold_octave(args):
     return 1 if errors else 0
 
 
+# ─── attractor: unified attractor-field A(H) operations ───────────────────
+
+def cmd_attractor(args):
+    """Attractor-field operations (Doc 20). Subcommand dispatched via args.subcmd."""
+    from lib import attractor as af
+
+    if args.subcmd == "show":
+        h = find_holon_by_id(args.holon_id)
+        if not h:
+            print(red(f"Holon not found: {args.holon_id}")); return 1
+        field = af.AttractorField.read_from_meta(h)
+        if not field or args.recompute:
+            field = af.AttractorField.compute(h)
+        if args.json:
+            out(field.to_dict(), as_json=True)
+        else:
+            print(bold(f"Attractor-Field A(H) for {h.holon_id}"))
+            print(f"  computed_at: {field.computed_at}")
+            print(f"  A_M (Matrix):       mag={field.A_M.magnitude:.3f}  sign={field.A_M.sign:+d}")
+            print(f"  A_P (Potentiator):  mag={field.A_P.magnitude:.3f}  sign={field.A_P.sign:+d}")
+            print(f"  A_G (Great-Way):    mag={field.A_G.magnitude:.3f}  polarity={field.A_G.polarity}")
+            print(f"  Γ (Coupling):       Ag={field.Gamma.Ag:.2f} Cm={field.Gamma.Cm:.2f} "
+                  f"Er={field.Gamma.Er:.2f} Agp={field.Gamma.Agp:.2f}")
+            print(f"                     balance={field.Gamma.balance_multiplier:.3f}  "
+                  f"ray_center={field.Gamma.ray_center}")
+            pi_str = f"{field.pi:+.3f}" if field.pi is not None else "noble (closed)"
+            print(f"  π (polarity):       {pi_str}")
+            print(f"  type_class:         {field.type_class}")
+            print(f"  choice_flag:        {field.choice_flag or '—'}")
+            print(f"  stability:          {green('STABLE') if field.stability.is_stable_type else red('transient')}"
+                  f"  (self_consistent={field.stability.self_consistent}, "
+                  f"bondable={field.stability.bondable}, persistent={field.stability.persistent})")
+            print(f"  basin_topology:     {af.basin_topology(field)}")
+        return 0
+
+    if args.subcmd == "compute":
+        h = find_holon_by_id(args.holon_id)
+        if not h:
+            print(red(f"Holon not found: {args.holon_id}")); return 1
+        field = af.AttractorField.compute(h)
+        if not args.dry_run:
+            field.write_to_meta(h)
+            print(green(f"✓ Computed and wrote attractor_field to {h.holon_id}/_meta.yaml"))
+        else:
+            print(yellow(f"(dry-run) would write attractor_field to {h.holon_id}/_meta.yaml"))
+        if args.json:
+            out(field.to_dict(), as_json=True)
+        return 0
+
+    if args.subcmd == "compare":
+        h1 = find_holon_by_id(args.holon_id_1)
+        h2 = find_holon_by_id(args.holon_id_2)
+        if not h1:
+            print(red(f"Holon not found: {args.holon_id_1}")); return 1
+        if not h2:
+            print(red(f"Holon not found: {args.holon_id_2}")); return 1
+        f1 = af.AttractorField.read_from_meta(h1) or af.AttractorField.compute(h1)
+        f2 = af.AttractorField.read_from_meta(h2) or af.AttractorField.compute(h2)
+        r = af.resonance(f1, f2)
+        if args.json:
+            out({"resonance": r, "h1": f1.to_dict(), "h2": f2.to_dict()}, as_json=True)
+        else:
+            print(bold(f"Resonance R({args.holon_id_1}, {args.holon_id_2}) = {r:.4f}"))
+            if r > 0.7:
+                print(green("  → strong bonding predicted"))
+            elif r > 0.3:
+                print(yellow("  → moderate bonding possible"))
+            else:
+                print(red("  → weak or no bonding"))
+            print(f"  h1 type: {f1.type_class}  basin: {af.basin_topology(f1)}")
+            print(f"  h2 type: {f2.type_class}  basin: {af.basin_topology(f2)}")
+        return 0
+
+    if args.subcmd == "basin":
+        h = find_holon_by_id(args.holon_id)
+        if not h:
+            print(red(f"Holon not found: {args.holon_id}")); return 1
+        field = af.AttractorField.read_from_meta(h) or af.AttractorField.compute(h)
+        basin = af.basin_topology(field)
+        if args.json:
+            out({"holon_id": h.holon_id, "basin_topology": basin,
+                 "type_class": field.type_class, "pi": field.pi,
+                 "choice_flag": field.choice_flag}, as_json=True)
+        else:
+            print(bold(f"Basin topology for {h.holon_id}"))
+            print(f"  topology:    {basin}")
+            print(f"  type_class:  {field.type_class}")
+            print(f"  π:           {field.pi:+.3f}" if field.pi is not None else "  π:           noble")
+            print(f"  choice_flag: {field.choice_flag or '—'}")
+            if basin == "sto-delocalized":
+                print(cyan("  → STO basin: bonds into metallic/covalent collectives"))
+            elif basin == "sts-localized":
+                print(cyan("  → STS basin: bonds ionically, retains identity"))
+            elif basin == "noble-collapsed":
+                print(yellow("  → Noble: A_G collapsed, no coupling (Choice may reopen)"))
+            else:
+                print(red("  → Transient: not a stable type"))
+        return 0
+
+    if args.subcmd == "list":
+        # List all holons in a given type-basin
+        type_filter = args.type
+        holons = list(discover_holons())
+        if not holons:
+            print(yellow("No holons discovered.")); return 0
+        matches = af.find_by_type(holons, type_filter)
+        if args.json:
+            out({"type_class": type_filter, "holons": matches, "count": len(matches)}, as_json=True)
+        else:
+            print(bold(f"Holons with type_class='{type_filter}': {len(matches)}"))
+            for hid in matches:
+                print(f"  {hid}")
+        return 0
+
+    print(red(f"Unknown attractor subcommand: {args.subcmd}"))
+    return 1
+
+
+# ─── archetype: 8-role archetypal anatomy operations ──────────────────────
+
+def cmd_archetype(args):
+    """Archetypal anatomy operations (Doc 08, Doc 20 §5)."""
+    from lib import archetype as ar
+    from lib import attractor as af
+
+    if args.subcmd == "show":
+        h = find_holon_by_id(args.holon_id)
+        if not h:
+            print(red(f"Holon not found: {args.holon_id}")); return 1
+        cfg = ar.generate_configuration(h)
+        if args.json:
+            out(cfg.to_dict(), as_json=True)
+        else:
+            print(bold(f"Archetypal Configuration for {h.holon_id}"))
+            print(f"  {'Role':<5} {'Name':<15} {'Loop':<5} {'Kind':<10} {'Load':<6}")
+            print(f"  {'─'*5} {'─'*15} {'─'*5} {'─'*10} {'─'*6}")
+            for r in cfg.roles:
+                print(f"  {r.code:<5} {r.name:<15} {r.loop:<5} {r.kind:<10} {r.load:.3f}")
+            print()
+            print(f"  Loop A throughput:     {cfg.loop_a_throughput:.3f}")
+            print(f"  Loop B pressure:       {cfg.loop_b_pressure:.3f}")
+            print(f"  Dominant role:         {cfg.dominant_role.code} ({cfg.dominant_role.name})")
+            print(f"  Weakest role:          {cfg.weakest_role.code} ({cfg.weakest_role.name})")
+        return 0
+
+    if args.subcmd == "loop":
+        h = find_holon_by_id(args.holon_id)
+        if not h:
+            print(red(f"Holon not found: {args.holon_id}")); return 1
+        cfg = ar.generate_configuration(h)
+        loop = args.loop
+        if loop == "A":
+            status = ar.loop_a_status(cfg)
+            label = "Loop A (Lesser Cycle — M·C·P·E)"
+        elif loop == "B":
+            status = ar.loop_b_status(cfg)
+            label = "Loop B (Greater Cycle — S·T·G·Ch)"
+        else:
+            print(red(f"Invalid loop '{loop}'; use A or B")); return 1
+        if args.json:
+            out({"loop": loop, "status": status}, as_json=True)
+        else:
+            print(bold(label))
+            for k, v in status.items():
+                print(f"  {k}: {v}")
+        return 0
+
+    if args.subcmd == "balance":
+        h = find_holon_by_id(args.holon_id)
+        if not h:
+            print(red(f"Holon not found: {args.holon_id}")); return 1
+        cfg = ar.generate_configuration(h)
+        field = af.AttractorField.read_from_meta(h) or af.AttractorField.compute(h)
+        bal = ar.drive_balance(cfg, field.Gamma)
+        if args.json:
+            out(bal, as_json=True)
+        else:
+            print(bold(f"Drive Balance for {h.holon_id}"))
+            print(f"  Γ (Coupling Tensor):")
+            for drive, val in bal["Gamma"].items():
+                print(f"    {drive}: {val:.3f}")
+            print(f"  horizontal_balance: {bal['horizontal_balance']}")
+            print(f"  vertical_balance:   {bal['vertical_balance']}")
+            print(f"  balance_multiplier: {bal['balance_multiplier']}")
+            print(f"  ray_center:         {bal['ray_center']}")
+            print(f"  diagnosis:          {bal['diagnosis']}")
+        return 0
+
+    if args.subcmd == "named":
+        # Show named archetypes (22) filtered by role or complex
+        if args.role:
+            # Normalize role: uppercase single letters, title-case "Ch"
+            role = args.role.strip()
+            if role.lower() == "ch":
+                role = "Ch"
+            else:
+                role = role.upper()
+            archs = ar.named_archetypes_for_role(role)
+            label = f"role {role}"
+        elif args.complex:
+            cx = args.complex.capitalize()
+            archs = ar.named_archetypes_for_complex(cx)
+            label = f"complex {cx}"
+        else:
+            archs = [{"number": n, **info} for n, info in ar.NAMED_ARCHETYPES.items()]
+            label = "all 22"
+        if args.json:
+            out(archs, as_json=True)
+        else:
+            print(bold(f"Named Archetypes ({label})"))
+            print(f"  {'#':<3} {'Name':<22} {'Complex':<8} {'Role':<4}")
+            print(f"  {'─'*3} {'─'*22} {'─'*8} {'─'*4}")
+            for a in archs:
+                print(f"  {a['number']:<3} {a['name']:<22} {a['complex']:<8} {a['role']:<4}")
+        return 0
+
+    if args.subcmd == "coupling":
+        # Show the Loop A → Loop B coupling state
+        h = find_holon_by_id(args.holon_id)
+        if not h:
+            print(red(f"Holon not found: {args.holon_id}")); return 1
+        cfg = ar.generate_configuration(h)
+        summary = ar.cycle_coupling_summary(cfg)
+        if args.json:
+            out(summary, as_json=True)
+        else:
+            print(bold(f"Cycle Coupling for {h.holon_id}"))
+            for k, v in summary.items():
+                print(f"  {k}: {v}")
+        return 0
+
+    print(red(f"Unknown archetype subcommand: {args.subcmd}"))
+    return 1
+
+
+# ─── health: G_z/P_z trusted-anchor metrics (Phase 1) ─────────────────────
+
+def cmd_health(args):
+    """Compute and display the G_z/P_z health metrics for a holon (Doc 06/07 §6)."""
+    from lib import health as health_mod
+    h = find_holon_by_id(args.holon_id)
+    if not h:
+        print(red(f"Holon not found: {args.holon_id}")); return 1
+    if args.compute and not args.dry_run:
+        metrics = health_mod.write_health_to_meta(h, agent="holos-cli")
+    else:
+        metrics = health_mod.read_health_from_meta(h) or health_mod.compute_health(h)
+    if args.json:
+        out(metrics.to_dict(), as_json=True)
+    else:
+        print(bold(f"Health Metrics for {h.holon_id}  [status: {metrics.synthesis_status}]"))
+        print(f"  G_z (Agape, integrative efficiency): {metrics.G_z:.2f}  [{metrics.gz_state}]")
+        print(f"  P_z (Eros, transcendental tension):  {metrics.P_z:.2f}  [{metrics.pz_state}]")
+        print(f"  Total Metabolic Health (G_z * P_z):   {metrics.total_health:.2f}")
+        print()
+        print(f"  Horizontal drives:")
+        print(f"    A_z (Agency):    {metrics.A_z:.2f}   (Ω_A = {metrics.omega_A:.4f})")
+        print(f"    C_z (Communion): {metrics.C_z:.2f}   (σ_C = {metrics.sigma_C:.4f})")
+        print(f"    B_H (balance):   {metrics.B_H:.4f}")
+        print(f"  Vertical drives:")
+        print(f"    B_V (balance):   {metrics.B_V:.4f}")
+        print(f"    ∇Ψ (gradient):   {metrics.grad_psi:.4f}")
+        print(f"    θ_alignment:     {metrics.theta_alignment:.4f} rad")
+        print()
+        print(f"  computed_at: {metrics.computed_at}")
+    return 0
+
+
+# ─── context: single-call context aggregation (Phase 2) ───────────────────
+
+def cmd_context(args):
+    """Fetch a ContextPack — single-call intra/inter/extra context for AI agents."""
+    from lib.agent_api import HoloOS
+    holo = HoloOS()
+    pack = holo.fetch_context(args.holon_id, scope=args.scope, depth=args.depth,
+                               include_analogues=not args.no_analogues)
+    if pack.synthesis_status == "not-found":
+        print(red(f"Holon not found: {args.holon_id}")); return 1
+    if args.json:
+        out(pack.to_dict(), as_json=True)
+    elif args.yaml:
+        print(pack.to_yaml())
+    else:
+        print(pack.to_prompt_block(token_budget=args.token_budget or 4000))
+    return 0
+
+
+# ─── subgraph: typed hop-limited graph query (Phase 3) ────────────────────
+
+def cmd_subgraph(args):
+    """Extract a typed, hop-limited subgraph from the relationship graph."""
+    from lib.query_graph import QueryBuilder
+    qb = QueryBuilder().start_at(args.holon_id).hop(args.hops)
+    if args.edge_type:
+        qb = qb.edge_type(args.edge_type)
+    if args.bridge_type:
+        qb = qb.bridge_type(args.bridge_type)
+    if args.scale:
+        qb = qb.scale(args.scale)
+    if args.type_class:
+        qb = qb.type_class(args.type_class)
+    if args.canonical_only:
+        qb = qb.canonical_only()
+    if args.resonance_above is not None:
+        qb = qb.resonance_above(args.resonance_above)
+    if args.same_basin:
+        qb = qb.same_basin()
+    sg = qb.execute()
+    if args.json:
+        out(sg.to_dict(), as_json=True)
+    else:
+        print(bold(f"Subgraph from {args.holon_id} (hops={args.hops})"))
+        print(f"  nodes: {len(sg.nodes)}  edges: {len(sg.edges)}")
+        if sg.bond_breakdown:
+            print(f"  bond breakdown: {sg.bond_breakdown}")
+        for n in sg.nodes:
+            dist = sg.hop_distances.get(n.holon_id, "?")
+            print(f"  [{dist}] {n.holon_id} ({n.name}) — {n.holon_type} / {n.type_class} [{n.synthesis_status}]")
+    return 0
+
+
 def main():
     p = argparse.ArgumentParser(description="holos — HoloOS CLI")
     p.add_argument("--json", action="store_true", help="Machine-readable JSON output")
@@ -4074,6 +4395,79 @@ def main():
     # ── kb-ensure-all ───────────────────────────────────────────
     ke = sub.add_parser("kb-ensure-all", help="Ensure every holon has a _kb.yaml")
     ke.set_defaults(func=cmd_kb_ensure_all)
+
+    # ── attractor: unified attractor-field A(H) operations (Doc 20) ──
+    af = sub.add_parser("attractor", help="Attractor-field A(H) operations (Doc 20)")
+    afsub = af.add_subparsers(dest="subcmd", required=True)
+    af_show = afsub.add_parser("show", help="Display A(H) for a holon")
+    af_show.add_argument("holon_id")
+    af_show.add_argument("--recompute", action="store_true", help="Recompute instead of reading cached")
+    af_show.set_defaults(func=cmd_attractor)
+    af_comp = afsub.add_parser("compute", help="Recompute A(H) from metabolic state and write to _meta.yaml")
+    af_comp.add_argument("holon_id")
+    af_comp.set_defaults(func=cmd_attractor)
+    af_cmp = afsub.add_parser("compare", help="Resonance R(H1, H2) between two holons")
+    af_cmp.add_argument("holon_id_1")
+    af_cmp.add_argument("holon_id_2")
+    af_cmp.set_defaults(func=cmd_attractor)
+    af_basin = afsub.add_parser("basin", help="Show basin topology (STO/STS/noble)")
+    af_basin.add_argument("holon_id")
+    af_basin.set_defaults(func=cmd_attractor)
+    af_list = afsub.add_parser("list", help="List holons in a given type-basin")
+    af_list.add_argument("--type", required=True, help="type_class filter (e.g. sharer-sto)")
+    af_list.set_defaults(func=cmd_attractor)
+
+    # ── archetype: 8-role archetypal anatomy (Doc 08, Doc 20 §5) ──
+    ar = sub.add_parser("archetype", help="Archetypal anatomy operations (Doc 08, Doc 20)")
+    arsub = ar.add_subparsers(dest="subcmd", required=True)
+    ar_show = arsub.add_parser("show", help="Display the 8-role load vector")
+    ar_show.add_argument("holon_id")
+    ar_show.set_defaults(func=cmd_archetype)
+    ar_loop = arsub.add_parser("loop", help="Show Loop A or Loop B status")
+    ar_loop.add_argument("holon_id")
+    ar_loop.add_argument("--loop", required=True, choices=["A", "B"], help="A=Lesser, B=Greater")
+    ar_loop.set_defaults(func=cmd_archetype)
+    ar_bal = arsub.add_parser("balance", help="Show drive-balance on the 2-torus")
+    ar_bal.add_argument("holon_id")
+    ar_bal.set_defaults(func=cmd_archetype)
+    ar_named = arsub.add_parser("named", help="List the 22 named archetypes (filter by --role or --complex)")
+    ar_named.add_argument("--role", help="Filter by functional role (M/P/C/E/S/T/G/Ch)")
+    ar_named.add_argument("--complex", help="Filter by complex (Mind/Body/Spirit/Choice)")
+    ar_named.set_defaults(func=cmd_archetype)
+    ar_coup = arsub.add_parser("coupling", help="Show Loop A → Loop B coupling state")
+    ar_coup.add_argument("holon_id")
+    ar_coup.set_defaults(func=cmd_archetype)
+
+    # ── health: G_z/P_z trusted-anchor metrics (Phase 1, Doc 06/07 §6) ──
+    ht = sub.add_parser("health", help="Compute G_z/P_z health metrics (Doc 06/07 §6)")
+    ht.add_argument("holon_id")
+    ht.add_argument("--compute", action="store_true", help="Compute and write to _meta.yaml (with provenance)")
+    ht.set_defaults(func=cmd_health)
+
+    # ── context: single-call context aggregation (Phase 2) ──
+    ctx = sub.add_parser("context", help="Fetch a ContextPack — single-call intra/inter/extra context for AI agents")
+    ctx.add_argument("holon_id")
+    ctx.add_argument("--scope", default="intra+inter+extra",
+                     help="intra | inter | extra | intra+inter | intra+inter+extra | analogues")
+    ctx.add_argument("--depth", type=int, default=2,
+                     help="0=identity, 1=+intra, 2=+inter+extra, 3=+analogues+provenance, 4=+evidence")
+    ctx.add_argument("--no-analogues", action="store_true", help="Skip cross-domain analogue fetch")
+    ctx.add_argument("--token-budget", type=int, default=4000, help="Token budget for prompt-block truncation")
+    ctx.add_argument("--yaml", action="store_true", help="Output as YAML instead of prompt-block")
+    ctx.set_defaults(func=cmd_context)
+
+    # ── subgraph: typed hop-limited graph query (Phase 3) ──
+    sg = sub.add_parser("subgraph", help="Extract a typed, hop-limited subgraph from the relationship graph")
+    sg.add_argument("holon_id")
+    sg.add_argument("--hops", type=int, default=2, help="Max BFS hops from start")
+    sg.add_argument("--edge-type", help="Filter by edge type (parent|child|bridge|semantic|motif)")
+    sg.add_argument("--bridge-type", help="Filter by bridge type (e.g. structural_isomorphism)")
+    sg.add_argument("--scale", help="Filter by scale code (e.g. S11)")
+    sg.add_argument("--type-class", help="Filter by attractor type_class")
+    sg.add_argument("--resonance-above", type=float, help="Keep only nodes with R(start,node) > threshold")
+    sg.add_argument("--same-basin", action="store_true", help="Keep only nodes in same STO/STS basin as start")
+    sg.add_argument("--canonical-only", action="store_true", help="Drop ai-draft / canonical-hypothesis nodes")
+    sg.set_defaults(func=cmd_subgraph)
 
     args = p.parse_args()
     # Propagate global flags to args namespace for subcommands
