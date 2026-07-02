@@ -3845,6 +3845,51 @@ def cmd_subgraph(args):
     return 0
 
 
+# ─── specialize: Doc 09e General Holonic Template (Phase 6) ──────────────
+
+def cmd_specialize(args):
+    """Compute the 5-step specialization cycle for a holon (Doc 09e)."""
+    from lib import specialization as spec
+    h = find_holon_by_id(args.holon_id)
+    if not h:
+        print(red(f"Holon not found: {args.holon_id}")); return 1
+    if args.compute and not args.dry_run:
+        cycle = spec.write_specialization_to_meta(h, agent="holos-cli")
+    else:
+        cycle = spec.read_specialization_from_meta(h) or spec.compute_specialization(h)
+    if args.json:
+        out(cycle.to_dict(), as_json=True)
+    else:
+        print(bold(f"Specialization Cycle for {h.holon_id}  [status: {cycle.synthesis_status}]"))
+        print(f"  Resolution R={cycle.resolution_R}, substrate={cycle.substrate_type}")
+        print()
+        print(f"  Step 1 — Catalytic Interference:")
+        print(f"    detected: {cycle.step1_interference.detected}")
+        print(f"    G_z deficit: {cycle.step1_interference.gz_deficit:.2f}")
+        print(f"    catalyst_classes: {cycle.step1_interference.catalyst_classes}")
+        print(f"    interference_pairs: {cycle.step1_interference.interference_pairs}")
+        print(f"    substrate_contamination: {cycle.step1_interference.substrate_contamination:.3f}")
+        print()
+        print(f"  Step 2 — Membrane Formation: {len(cycle.step2_membranes)} membrane(s)")
+        for m in cycle.step2_membranes:
+            print(f"    [{m.membrane_type}] perm={m.selective_permeability:.3f} isolation={m.pathway_isolation:.3f} pathways={m.compartmentalized_pathways}")
+        print()
+        print(f"  Step 3 — Sub-Holonic Lesser-Cycles: {len(cycle.step3_sub_holons)} sub-holon(s)")
+        for s in cycle.step3_sub_holons[:5]:
+            print(f"    {s.name}: M={s.matrix:.2f} P={s.potentiator:.2f} C={s.catalyst:.2f} E={s.experience:.2f}")
+        print()
+        print(f"  Step 4 — Parent Greater-Cycle Integration:")
+        print(f"    significator_mass: {cycle.step4_parent_integration.significator_mass:.3f}")
+        print(f"    transformation_threshold: {cycle.step4_parent_integration.transformation_threshold}")
+        print(f"    transformation_fired: {cycle.step4_parent_integration.transformation_fired}")
+        print()
+        print(f"  Step 5 — Spirit Coherence:")
+        print(f"    coherence_level: {cycle.step5_spirit_coherence.coherence_level:.3f}")
+        print(f"    fragmentation_risk: {cycle.step5_spirit_coherence.fragmentation_risk:.3f}")
+        print(f"    coordination_signal: {cycle.step5_spirit_coherence.coordination_signal}")
+    return 0
+
+
 def main():
     p = argparse.ArgumentParser(description="holos — HoloOS CLI")
     p.add_argument("--json", action="store_true", help="Machine-readable JSON output")
@@ -4468,6 +4513,12 @@ def main():
     sg.add_argument("--same-basin", action="store_true", help="Keep only nodes in same STO/STS basin as start")
     sg.add_argument("--canonical-only", action="store_true", help="Drop ai-draft / canonical-hypothesis nodes")
     sg.set_defaults(func=cmd_subgraph)
+
+    # ── specialize: Doc 09e General Holonic Template (Phase 6) ──
+    sp = sub.add_parser("specialize", help="Compute the 5-step specialization cycle (Doc 09e — central research question)")
+    sp.add_argument("holon_id")
+    sp.add_argument("--compute", action="store_true", help="Compute and write to _meta.yaml (with provenance)")
+    sp.set_defaults(func=cmd_specialize)
 
     args = p.parse_args()
     # Propagate global flags to args namespace for subcommands

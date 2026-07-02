@@ -221,6 +221,15 @@ TOOLS = [
             "required": ["synthesis_id", "to_status"],
         },
     ),
+    Tool(
+        name="holos_specialize",
+        description="Compute the 5-step specialization cycle for a holon (Doc 09e — the central research question: the general holonic template). Steps: catalytic interference → membrane formation → sub-holonic lesser-cycles → parent greater-cycle integration → spirit coherence. NOTE: ai-draft (Doc 09e is ai-draft).",
+        inputSchema={
+            "type": "object",
+            "properties": {"holon_id": {"type": "string"}},
+            "required": ["holon_id"],
+        },
+    ),
 ]
 
 
@@ -282,6 +291,13 @@ def _call_tool(name: str, args: dict) -> str:
         if name == "holos_elevate":
             return json.dumps(_holo.elevate(args["synthesis_id"], args["to_status"],
                                              args.get("current_status", "ai-draft")))
+        if name == "holos_specialize":
+            from lib.specialization import compute_specialization, read_specialization_from_meta
+            h = find_holon_by_id(args["holon_id"])
+            if not h:
+                return json.dumps({"error": "Holon not found"})
+            cycle = read_specialization_from_meta(h) or compute_specialization(h)
+            return json.dumps(cycle.to_dict())
         return json.dumps({"error": f"Unknown tool: {name}"})
     except Exception as e:
         return json.dumps({"error": str(e), "tool": name})
