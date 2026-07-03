@@ -586,8 +586,10 @@ previous. Read in this sequence:
 | 08.3 | `08.3_Gz_Pz_Deepened_Articulation.md` | G_z as polarity-reconciliation, P_z as Choice-driven catalyst-trajectory, consciousness-as-building-block | canonical-hypothesis |
 | 08.4 | `08.4_Polarity_Asymmetry_Audit.md` | Audit of all 13 polarity pairs; identifies extra-holonic gap as root cause | canonical-hypothesis |
 | 08.5 | `08.5_Extra_Holonic_Deepening.md` | Great Way full dynamics, shadow→specialization→attractor-field chain, drive→Γ configuration, consolidated extra-holonic flow | canonical-hypothesis |
+| 08.6 | `08.6_Previous_Octaves_Research_Methodology.md` | Embedded/emergent unconscious distinction, 5-phase research loop, CLI/MCP research protocol | canonical-hypothesis |
+| 08.7 | `08.7_Interior_Exterior_vs_Substrate_Superstrate.md` | Disambiguates I/E (perspective) from Sub/Sup (nesting position); 4-faced holon; AQAL mapping | canonical-hypothesis |
 
-**Rule:** Read `00` first for orientation, then `01.1`→`08.5` in sequence, then `00` again for
+**Rule:** Read `00` first for orientation, then `01.1`→`08.7` in sequence, then `00` again for
 integration. Read `_THEORY/01_Epistemology/` (all 5 docs) BEFORE touching ontology.
 
 ---
