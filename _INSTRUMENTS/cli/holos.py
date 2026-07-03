@@ -3612,6 +3612,65 @@ def cmd_theory_docs(args):
             print()
             return 0
 
+    # ── Graphical commands (per 08.8.34 §4) ──
+    if sub == "tree":
+        if args.json:
+            out(reg.get_tree(), as_json=True)
+            return 0
+        print(reg.format_tree())
+        return 0
+
+    if sub == "lineage":
+        if args.descendants:
+            result = reg.get_lineage(args.path, to_anchor=False)
+            if args.json:
+                out(result, as_json=True)
+                return 0
+            if not result:
+                print(red(f"Doc not found: {args.path}"))
+                return 1
+            print(f"📄 Descendants of {result['doc']}:")
+            for d in result.get("descendants", []):
+                print(f"   → {d['doc']} ({d['doc_id'] or 'no-id'}): {d['title'][:60]}")
+            print()
+            return 0
+        else:
+            if args.json:
+                result = reg.get_lineage(args.path, to_anchor=True)
+                out(result, as_json=True)
+                return 0
+            print(reg.format_lineage(args.path))
+            return 0
+
+    if sub == "subgraph":
+        depth = getattr(args, "depth", 2)
+        if args.json:
+            result = reg.get_subgraph(args.path, depth)
+            out(result, as_json=True)
+            return 0
+        print(reg.format_subgraph(args.path, depth))
+        return 0
+
+    if sub == "graph":
+        if args.filter == "red-team":
+            if args.json:
+                out({"pairs": reg.get_red_team_pairs()}, as_json=True)
+                return 0
+            print(reg.format_red_team_pairs())
+            return 0
+        else:
+            graph = reg.build_graph()
+            if args.json:
+                out(graph, as_json=True)
+                return 0
+            print(bold(f"\n🕸️ Doc-Holon Graph: {len(graph['nodes'])} nodes, {len(graph['edges'])} edges"))
+            # Count edges by type
+            from collections import Counter
+            type_counts = Counter(e["type"] for e in graph["edges"])
+            print(f"   Edge types: {dict(type_counts)}")
+            print()
+            return 0
+
     # Default: stats
     s = reg.stats()
     if args.json:
@@ -5766,6 +5825,23 @@ def main():
     tdf.add_argument("path", nargs="?", help="Relative path (omit to fix all)")
     tdf.add_argument("--dry-run", action="store_true", help="Preview fixes without writing")
     tdf.add_argument("--json", action="store_true")
+    # tree (graphical — per 08.8.34 §4)
+    tdt = tdrsub.add_parser("tree", help="Show the _THEORY/ doc-holon tree (subdir → docs)")
+    tdt.add_argument("--json", action="store_true")
+    # lineage (graphical — per 08.8.34 §4)
+    tdl3 = tdrsub.add_parser("lineage", help="Show the derivation lineage for a doc (back to the trusted anchor)")
+    tdl3.add_argument("path", help="Relative path or doc_id")
+    tdl3.add_argument("--descendants", action="store_true", help="Show descendants instead of ancestors")
+    tdl3.add_argument("--json", action="store_true")
+    # subgraph (graphical — per 08.8.34 §4)
+    tdsg = tdrsub.add_parser("subgraph", help="Show the doc's neighborhood (all docs within N hops)")
+    tdsg.add_argument("path", help="Relative path or doc_id")
+    tdsg.add_argument("--depth", type=int, default=2, help="The hop depth (default: 2)")
+    tdsg.add_argument("--json", action="store_true")
+    # graph (graphical — per 08.8.34 §4)
+    tdg = tdrsub.add_parser("graph", help="Show the full doc-holon typed-edge graph")
+    tdg.add_argument("--filter", choices=["red-team"], help="Filter: 'red-team' shows only thesis/antithesis pairs")
+    tdg.add_argument("--json", action="store_true")
     tdr.set_defaults(func=cmd_theory_docs)
 
     # ── normalize-ids ───────────────────────────────────────────

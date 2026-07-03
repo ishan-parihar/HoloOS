@@ -4,8 +4,8 @@
 > HoloOS ontology.** It is updated every R&D pass. Any agent working on the project
 > MUST consult this document to see the current research agenda.
 >
-> **Last updated:** 2026-07-04 (after the _THEORY doc schema pass + KB holon schema brainstorm)
-> **Total open joints:** 226+ across 28+ doc series (13 resolved, 213+ open)
+> **Last updated:** 2026-07-04 (after 08.8.34 doc-holon schema + 08.8.35 KB-holon schema + graphical CLI)
+> **Total open joints:** 240+ across 30+ doc series (13 resolved, 227+ open)
 > **Status legend:** 🔴 OPEN | 🟡 IN PROGRESS | 🟢 RESOLVED | ⚫ SUPERSEDED
 >
 > **⚠️ ARCHIVED DOC REFERENCES:** Joints sourced from docs 08.8.5, 08.8.6, 08.8.9,
@@ -322,7 +322,29 @@
 | J-THEORY-DOCS-4 | 🔴 OPEN | The 23 realm-subdir mismatches — old realm values (ontology, system_architecture) need correction | `theory_doc.schema.json` validation |
 | J-THEORY-DOCS-5 | 🔴 OPEN | The 24 broken witness-source links — paths point to missing raw artifacts | `theory_doc.schema.json` validation |
 | J-THEORY-DOCS-6 | 🔴 OPEN | The holos validate integration — theory-docs validation should be part of `holos validate` | `_INSTRUMENTS/lib/validate.py` |
-| J-THEORY-DOCS-7 | 🔴 OPEN | The 7-KBS holon-schema v7.0 implementation (the actual schema file + migration) | `_CREATION/_KB_HOLON_SCHEMA_BRAINSTORM.md §5` |
+| J-THEORY-DOCS-7 | 🔴 OPEN (same as J-KBS-7, J-KBHOLON-1) | The v7.0 holon-schema v7.0 implementation (the actual schema file + migration) | `_CREATION/_KB_HOLON_SCHEMA_BRAINSTORM.md §5` |
+
+### J-TDHOLON (The Doc-Holon Schema v2 — Doc 08.8.34)
+| Joint | Status | Question | Source |
+|---|---|---|---|
+| J-TDHOLON-1 | 🔴 OPEN (same as J-THEORY-DOCS-7, J-KBHOLON-1) | The v1 → v2 migration (rename v1 → v1-legacy, make v2 canonical, auto-fixer adds holonic fields) | 08.8.34 §7 |
+| J-TDHOLON-2 | 🔴 OPEN | The coordinate auto-extraction (V/C/R/N from filename + subdir, not hand-edited) | 08.8.34 §7 |
+| J-TDHOLON-3 | 🔴 OPEN (same as J-KBHOLON-5) | The health-metrics computation (G_z/P_z from connectivity + open-joint count + resolution rate) | 08.8.34 §7 |
+| J-TDHOLON-4 | 🟡 IN PROGRESS | The graphical CLI commands — tree/lineage/subgraph/graph implemented; the --render html flag pending | 08.8.34 §7 |
+| J-TDHOLON-5 | 🔴 OPEN | The epistemological-grounding requirement (canonical docs must trace claims to the trusted anchor) | 08.8.34 §7 |
+| J-TDHOLON-6 | 🔴 OPEN (same as J-KBHOLON-4) | The emergent-fields promotion mechanism (when does an emergent field get promoted to canonical?) | 08.8.34 §7 |
+| J-TDHOLON-7 | 🔴 OPEN (same as J-KBHOLON-3) | The framework-evolution propagation (when ontology is revised, propagate to dependent docs) | 08.8.34 §7 |
+
+### J-KBHOLON (The KB Holon Schema v2 — Doc 08.8.35)
+| Joint | Status | Question | Source |
+|---|---|---|---|
+| J-KBHOLON-1 | 🔴 OPEN (same as J-KBS-1, J-TDHOLON-1) | The v7.0 → v2.0 migration (preserve valid fields, map to v2.0 structure, add new fields) | 08.8.35 §7 |
+| J-KBHOLON-2 | 🔴 OPEN | The extensions-as-compartments validation (each extension must record catalyst_class, membrane, substrate, complex) | 08.8.35 §7 |
+| J-KBHOLON-3 | 🔴 OPEN (same as J-TDHOLON-7) | The framework-evolution propagation (when ontology is revised, propagate to dependent KB holons) | 08.8.35 §7 |
+| J-KBHOLON-4 | 🔴 OPEN (same as J-TDHOLON-6) | The emergent-fields promotion mechanism | 08.8.35 §7 |
+| J-KBHOLON-5 | 🔴 OPEN (same as J-TDHOLON-3) | The health-metrics computation for KB holons | 08.8.35 §7 |
+| J-KBHOLON-6 | 🔴 OPEN | The isomorphism validation (KB-holon schema and doc-holon schema must be isomorphic) | 08.8.35 §7 |
+| J-KBHOLON-7 | 🔴 OPEN (same as J-KBS-6) | The holon_id wildcard format (H.N.D*.S*.C*.R*.psychology for general-holons) | 08.8.35 §7 |
 
 ### J-CLI (CLI Architecture — Doc 08.8.13, 08.8.21)
 | Joint | Status | Question | Source |

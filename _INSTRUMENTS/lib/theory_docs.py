@@ -620,11 +620,316 @@ class TheoryDocRegistry:
                 result[doc.relative_path] = fixes
         return result
 
+    # ─── Graphical Relationships (per 08.8.34 §4) ──────────────
+
+    def build_graph(self) -> dict:
+        """Build the doc-holon typed-edge graph.
+
+        Returns a dict with:
+        - 'nodes': list of {doc_id, relative_path, title, realm, synthesis_status}
+        - 'edges': list of {source, target, type, direction}
+        where source/target are doc_ids (or relative_paths if no doc_id).
+        """
+        nodes = []
+        for d in self.docs:
+            nodes.append({
+                "doc_id": d.doc_id or d.relative_path,
+                "relative_path": d.relative_path,
+                "title": d.title or d.subtitle or d.relative_path,
+                "realm": d.realm,
+                "subdir": d.subdir,
+                "synthesis_status": d.synthesis_status,
+            })
+
+        edges = []
+        for d in self.docs:
+            source_id = d.doc_id or d.relative_path
+            fm = d.frontmatter
+
+            # v1 schema: related_documents (flat list → 'references' edges)
+            for rel_path in fm.get("related_documents", []):
+                target_doc = self._resolve_path(d, rel_path)
+                if target_doc:
+                    target_id = target_doc.doc_id or target_doc.relative_path
+                    edges.append({"source": source_id, "target": target_id, "type": "references", "direction": "→"})
+
+            # v1 schema: witness_sources (→ 'corroborates' edges to the witness raw artifacts)
+            # (these point to raw files, not docs — skip for the doc graph)
+
+            # v1 schema: red_team_target (→ 'red_team_of' edge)
+            rtt = fm.get("red_team_target")
+            if rtt:
+                target_doc = self._resolve_ref(rtt)
+                if target_doc:
+                    target_id = target_doc.doc_id or target_doc.relative_path
+                    edges.append({"source": source_id, "target": target_id, "type": "red_team_of", "direction": "antithesis→thesis"})
+
+            # v1 schema: superseded_by (→ 'superseded_by' edge)
+            sb = fm.get("superseded_by")
+            if sb:
+                target_doc = self._resolve_ref(sb)
+                if target_doc:
+                    target_id = target_doc.doc_id or target_doc.relative_path
+                    edges.append({"source": source_id, "target": target_id, "type": "superseded_by", "direction": "thesis→antithesis"})
+
+            # v2 schema: doc_holon.relations.horizontal.bridges
+            doc_holon = fm.get("doc_holon", {})
+            relations = doc_holon.get("relations", {})
+            horizontal = relations.get("horizontal", {})
+            for bridge in horizontal.get("bridges", []):
+                btype = bridge.get("type", "references")
+                btarget = bridge.get("target", "")
+                target_doc = self._resolve_ref(btarget)
+                if target_doc:
+                    target_id = target_doc.doc_id or target_doc.relative_path
+                    edges.append({
+                        "source": source_id,
+                        "target": target_id,
+                        "type": btype,
+                        "direction": bridge.get("direction", "→"),
+                        "derivation_pattern": bridge.get("derivation_pattern"),
+                    })
+
+            # v2 schema: doc_holon.relations.vertical.derivation_parent
+            vertical = relations.get("vertical", {})
+            dparent = vertical.get("derivation_parent")
+            if dparent:
+                target_doc = self._resolve_ref(dparent)
+                if target_doc:
+                    target_id = target_doc.doc_id or target_doc.relative_path
+                    edges.append({"source": source_id, "target": target_id, "type": "derives_from", "direction": "child→parent"})
+
+        return {"nodes": nodes, "edges": edges}
+
+    def _resolve_path(self, doc: TheoryDoc, rel_path: str) -> Optional[TheoryDoc]:
+        """Resolve a relative path from a doc to another doc."""
+        target = (doc.path.parent / rel_path).resolve()
+        for d in self.docs:
+            if d.path.resolve() == target:
+                return d
+        return None
+
+    def _resolve_ref(self, ref: str) -> Optional[TheoryDoc]:
+        """Resolve a reference (doc_id, filename, or relative path) to a doc."""
+        # Try doc_id first
+        if ref in self._docs_by_id:
+            return self._docs_by_id[ref]
+        # Try filename match
+        for d in self.docs:
+            if d.path.name == ref or d.relative_path == ref:
+                return d
+            # Try matching just the filename stem (e.g., "08.8.32" matches "08.8.32_*.md")
+            stem = d.path.stem.split("_")[0] if "_" in d.path.stem else d.path.stem
+            if ref == stem or ref == d.path.stem:
+                return d
+        return None
+
+    def get_tree(self) -> dict:
+        """Build the subdir → doc tree (the hierarchical view)."""
+        tree = {}
+        for d in self.docs:
+            subdir = d.subdir
+            if subdir not in tree:
+                tree[subdir] = []
+            tree[subdir].append({
+                "relative_path": d.relative_path,
+                "doc_id": d.doc_id,
+                "title": d.title or d.subtitle or d.relative_path,
+                "synthesis_status": d.synthesis_status,
+            })
+        # Sort each subdir's docs by relative_path
+        for subdir in tree:
+            tree[subdir].sort(key=lambda x: x["relative_path"])
+        return tree
+
+    def get_lineage(self, doc_id_or_path: str, to_anchor: bool = True) -> Optional[dict]:
+        """Get the derivation lineage for a doc.
+
+        If to_anchor=True, traces from the doc back to the trusted anchor (following
+        'derives_from' and 'derivation_parent' edges).
+        If to_anchor=False, traces from the doc forward to its descendants.
+
+        Returns a dict with:
+        - 'doc': the starting doc
+        - 'lineage': list of {doc, role, pattern} from anchor → doc (or doc → descendants)
+        """
+        doc = self.get_doc(doc_id_or_path) or self.get_doc_by_id(doc_id_or_path)
+        if not doc:
+            return None
+
+        graph = self.build_graph()
+        source_id = doc.doc_id or doc.relative_path
+
+        if to_anchor:
+            # Trace backward: follow 'derives_from' and 'derivation_parent' edges
+            lineage = []
+            current = doc
+            visited = set()
+            while current and (current.doc_id or current.relative_path) not in visited:
+                visited.add(current.doc_id or current.relative_path)
+                current_id = current.doc_id or current.relative_path
+                lineage.append({
+                    "doc": current.relative_path,
+                    "doc_id": current.doc_id,
+                    "title": current.title or current.subtitle or current.relative_path,
+                })
+                # Find the 'derives_from' edge from current
+                parent_edge = None
+                for edge in graph["edges"]:
+                    if edge["source"] == current_id and edge["type"] in ("derives_from", "derivation_parent"):
+                        parent_edge = edge
+                        break
+                if parent_edge:
+                    parent_doc = self._resolve_ref(parent_edge["target"])
+                    if parent_doc:
+                        current = parent_doc
+                    else:
+                        break
+                else:
+                    break
+            lineage.reverse()  # anchor → doc
+            return {"doc": doc.relative_path, "lineage": lineage}
+        else:
+            # Trace forward: find all docs that derive from this one
+            descendants = []
+            for edge in graph["edges"]:
+                if edge["target"] == source_id and edge["type"] in ("derives_from", "derivation_parent"):
+                    child_doc = self._resolve_ref(edge["source"])
+                    if child_doc:
+                        descendants.append({
+                            "doc": child_doc.relative_path,
+                            "doc_id": child_doc.doc_id,
+                            "title": child_doc.title or child_doc.subtitle or child_doc.relative_path,
+                        })
+            return {"doc": doc.relative_path, "descendants": descendants}
+
+    def get_subgraph(self, doc_id_or_path: str, depth: int = 2) -> Optional[dict]:
+        """Get the doc's neighborhood — all docs within `depth` hops."""
+        doc = self.get_doc(doc_id_or_path) or self.get_doc_by_id(doc_id_or_path)
+        if not doc:
+            return None
+
+        graph = self.build_graph()
+        source_id = doc.doc_id or doc.relative_path
+
+        # BFS to depth
+        visited = {source_id: 0}
+        queue = [(source_id, 0)]
+        while queue:
+            current_id, current_depth = queue.pop(0)
+            if current_depth >= depth:
+                continue
+            for edge in graph["edges"]:
+                neighbor = None
+                if edge["source"] == current_id:
+                    neighbor = edge["target"]
+                elif edge["target"] == current_id:
+                    neighbor = edge["source"]
+                if neighbor and neighbor not in visited:
+                    visited[neighbor] = current_depth + 1
+                    queue.append((neighbor, current_depth + 1))
+
+        # Build the subgraph
+        sub_nodes = [n for n in graph["nodes"] if n["doc_id"] in visited]
+        sub_edges = [e for e in graph["edges"]
+                     if e["source"] in visited and e["target"] in visited]
+        return {
+            "doc": doc.relative_path,
+            "depth": depth,
+            "nodes": sub_nodes,
+            "edges": sub_edges,
+            "distances": visited,
+        }
+
+    def get_red_team_pairs(self) -> list[dict]:
+        """Get all thesis/antithesis pairs (the red-team graph)."""
+        graph = self.build_graph()
+        pairs = []
+        seen = set()
+        for edge in graph["edges"]:
+            if edge["type"] in ("red_team_of", "superseded_by", "supersedes"):
+                key = tuple(sorted([edge["source"], edge["target"]]))
+                if key not in seen:
+                    seen.add(key)
+                    antithesis = edge["source"] if edge["type"] in ("red_team_of", "supersedes") else edge["target"]
+                    thesis = edge["target"] if edge["type"] in ("red_team_of", "supersedes") else edge["source"]
+                    pairs.append({
+                        "thesis": thesis,
+                        "antithesis": antithesis,
+                        "relation": edge["type"],
+                    })
+        return pairs
+
+    def format_tree(self) -> str:
+        """Format the subdir → doc tree for display."""
+        tree = self.get_tree()
+        lines = ["🌳 _THEORY/ Doc-Holon Tree", ""]
+        for subdir in sorted(tree.keys()):
+            docs = tree[subdir]
+            lines.append(f"📁 {subdir}/ ({len(docs)} docs)")
+            for d in docs[:10]:  # show first 10
+                status_icon = {"canonical": "🟢", "canonical-hypothesis": "🔵", "witness": "👁", "ai-draft": "🟡", "audit": "🟠", "stub": "⚪"}.get(d["synthesis_status"], "❓")
+                doc_id_str = f" ({d['doc_id']})" if d["doc_id"] else ""
+                lines.append(f"   {status_icon} {d['relative_path']}{doc_id_str}")
+            if len(docs) > 10:
+                lines.append(f"   ... and {len(docs) - 10} more")
+            lines.append("")
+        return "\n".join(lines)
+
+    def format_lineage(self, doc_id_or_path: str) -> str:
+        """Format the derivation lineage for display."""
+        result = self.get_lineage(doc_id_or_path, to_anchor=True)
+        if not result:
+            return f"Doc not found: {doc_id_or_path}"
+        lines = [f"🔗 Derivation lineage for {result['doc']}:", ""]
+        if not result["lineage"]:
+            lines.append("   (no derivation chain found — no 'derives_from' or 'derivation_parent' edges)")
+            return "\n".join(lines)
+        for i, step in enumerate(result["lineage"]):
+            icon = "🏛️" if i == 0 else "📄"  # anchor or doc
+            role = "anchor" if i == 0 else ("derived" if i == len(result["lineage"]) - 1 else "intermediate")
+            doc_id_str = f" ({step['doc_id']})" if step["doc_id"] else ""
+            lines.append(f"   {icon} [{role}] {step['doc']}{doc_id_str}")
+            if i < len(result["lineage"]) - 1:
+                lines.append(f"      ↓")
+        lines.append("")
+        return "\n".join(lines)
+
+    def format_subgraph(self, doc_id_or_path: str, depth: int = 2) -> str:
+        """Format the subgraph for display."""
+        result = self.get_subgraph(doc_id_or_path, depth)
+        if not result:
+            return f"Doc not found: {doc_id_or_path}"
+        lines = [f"🕸️ Subgraph for {result['doc']} (depth={depth}):", ""]
+        lines.append(f"   Nodes ({len(result['nodes'])}):")
+        for node in sorted(result["nodes"], key=lambda n: result["distances"].get(n["doc_id"], 0)):
+            dist = result["distances"].get(node["doc_id"], 0)
+            indent = "      " + "  " * dist
+            lines.append(f"{indent}[{dist}] {node['doc_id']}: {node['title'][:60]}")
+        lines.append("")
+        lines.append(f"   Edges ({len(result['edges'])}):")
+        for edge in result["edges"]:
+            lines.append(f"      {edge['source']} --[{edge['type']}]→ {edge['target']}")
+        lines.append("")
+        return "\n".join(lines)
+
+    def format_red_team_pairs(self) -> str:
+        """Format the thesis/antithesis pairs for display."""
+        pairs = self.get_red_team_pairs()
+        lines = [f"⚔️ Thesis ↔ Antithesis Pairs ({len(pairs)})", ""]
+        if not pairs:
+            lines.append("   (no thesis/antithesis pairs found — no 'red_team_of', 'supersedes', or 'superseded_by' edges)")
+        for p in pairs:
+            lines.append(f"   📄 thesis:     {p['thesis']}")
+            lines.append(f"   ⚔️ antithesis: {p['antithesis']}")
+            lines.append(f"      relation: {p['relation']}")
+            lines.append("")
+        return "\n".join(lines)
+
     # ─── Statistics ──────────────────────────────────────────────
 
     def stats(self) -> dict:
         """Return summary statistics."""
-        by_realm = {r: len(ds) for r, ds in self._docs_by_realm.items()}
         by_subdir = {}
         by_status = {}
         for d in self.docs:
