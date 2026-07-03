@@ -1,3 +1,6 @@
+---
+generated_at: 2026-07-04T04:14:27+0530
+---
 # _THEORY/ Restructuring Plan
 
 > **The user's directive:** "Remove all stale documentations. Propose the ideal _THEORY

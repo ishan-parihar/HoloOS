@@ -104,6 +104,12 @@ The central document is `04.2_Intra_Holonic_Specialization.md`.
 ## Structural Notes
 
 - **Flat directory:** No sub-directories. The dotted numbers encode the holonic hierarchy.
+- **Thesis + Antithesis discipline (2026-07-04 cleanup):** Per `RESTRUCTURING_AUDIT.md`,
+  this directory contains ONLY foundational theses, antitheses, trusted anchors, and
+  reference docs. 13 process-artifact docs (audits, open-joints drafts, KB corrections,
+  CLI upgrade plans, forward-looking plans) were archived to
+  `99_ARCHIVE/08.8_Process_Artifacts/`. 2 hybrid docs (08.8.30, 08.8.31) carry Canonical
+  Scope Notices marking which sections are thesis vs. process-artifact.
 - **Migration (2026-07-03):** Former sub-directories (01_Architecture/, 02_Engine/, etc.)
   were flattened per the Ontology Structural Audit & Reorganization Plan. Old filenames
   (06_*, 09a_*, etc.) were renamed to hierarchical numbers (02.1_*, 04.2.1_*, etc.).

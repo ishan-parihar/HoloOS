@@ -21,19 +21,31 @@ _THEORY/
 │   ├── 7_Meta_Perspectival_Audit.md      ← The meta-audit of the R&D methodology
 │   └── provenance/                ← The worked case study (QIM excision)
 │
-├── 02_Ontology/                   ← What is: the MODELS (65 docs)
+├── 02_Ontology/                   ← What is: the MODELS (56 docs — foundational theses + antitheses only)
 │   ├── 00.md                      ← The master overview
-│   ├── OPEN_JOINTS.md             ← The active research agenda (130+ open joints)
+│   ├── OPEN_JOINTS.md             ← The active research agenda (211 joints across 24 series — managed via `holos joints` kanban)
+│   ├── RESTRUCTURING_AUDIT.md     ← The cleanup audit trail (per the thesis + antithesis discipline)
 │   ├── 01.x-07.x                  ← Foundational docs (origin, engine, archetypes, specialization, realms, dynamics)
 │   ├── 08.1-08.7                  ← Synthesis docs (attractor, frequency, Gz/Pz, polarity, etc.)
-│   └── 08.8.x                     ← Active R&D (28 docs — theorems, audits, corrections)
+│   └── 08.8.x                     ← Active R&D theses + antitheses (18 docs — process artifacts archived to 99_ARCHIVE/08.8_Process_Artifacts/)
 │
-├── 03_Witnesses/                  ← What corroborates: EXTERNAL KNOWLEDGE (27 files)
-│   ├── cosmology/                 ← Law of One cosmology (JSON)
-│   ├── rays/                      ← Energy-ray-center docs (JSON, uploaded by user)
-│   ├── biology/                   ← Biological evolution as grounding witness
-│   ├── developmental_psychology/  ← Spiral Dynamics / developmental stages
-│   └── physics/                   ← Physics as grounding witness
+├── 03_Witnesses/                  ← What corroborates: EXTERNAL KNOWLEDGE (standard-structure witness docs)
+│   ├── README.md                  ← The witness discipline + map
+│   ├── 00_Witness_Index.md        ← Master witness catalogue (Doc IDs, source artifacts, ontology cross-refs)
+│   ├── 01_law_of_one/             ← Law of One / Ra Material (7 structural wrapper docs + 22 raw JSONs in _raw/)
+│   │   ├── 00_index.md            ← Tradition-level index + provenance
+│   │   ├── 01_cosmology.md        ← Witness to the V-axis (octave spectrum)
+│   │   ├── 02_density_spectrum.md ← Witness to the N-axis (7 densities)
+│   │   ├── 03_ray_centers.md      ← Witness to the C-axis (7 energy-ray-centers)
+│   │   ├── 04_higher_self.md      ← Witness to the higher-octave-influence axis (D6-emergent)
+│   │   ├── 05_mbs_totality.md     ← Witness to the octave-boundary totality (D7-emergent)
+│   │   ├── 06_healing_and_balancing.md ← Witness to contact-boundary dynamics
+│   │   ├── 07_energy_transfers.md ← Witness to Catalyst↔Experience flow mechanics
+│   │   └── _raw/                  ← The 22 original JSON artifacts (preserved verbatim)
+│   ├── 02_developmental_psychology/ ← Spiral Dynamics / AQAL / Piaget / etc. (placeholder)
+│   ├── 03_biology/                ← Biological evolution as grounding witness (placeholder)
+│   ├── 04_physics/                ← Physics as grounding witness (placeholder)
+│   └── 05_cross_tradition/        ← Vedic / Hermetic / Kabbalistic / etc. (placeholder)
 │
 ├── 04_Applications/               ← What we do with it: DERIVED FRAMEWORKS (11 docs)
 │   ├── civilization_assessment/   ← CAT, LSAP, research prompts (needs V/C/R/N reframing)
@@ -67,7 +79,7 @@ Epistemology enables ontology; ontology is corroborated by witnesses; ontology g
 
 ---
 
-## The Framework Lens (Per 08.8.27 §9)
+## The Framework Lens (Per 08.8.27 §9 — now archived; articulation preserved here as canonical)
 
 **Every AI agent MUST know these 8 docs (the Level-1 Framework Lens):**
 
@@ -103,4 +115,12 @@ holos theory --ontology              # Navigate 02_Ontology/
 holos theory --derivative            # Navigate 04_Applications/ (renamed)
 holos theory --collective-interior   # (now in 04_Applications/collective_patterns/)
 holos theory --system-architecture   # Navigate 05_Instrumentation/ (renamed)
+holos joints                         # Open-joints kanban board (per 08.8.33 §4.3)
+holos joints list --priority HIGH    # Filter joints by priority
+holos joints list --tag psychology   # Filter joints by tag
+holos joints show <joint_id>         # Show one joint in detail
+holos joints tag <joint_id> <tag>    # Add a tag to a joint
+holos joints link <joint_id> <holon_id>  # Link a joint to a holon in the KB
+holos joints by-tag                  # Group joints by tag
+holos joints by-holon                # Group joints by linked holon
 ```

@@ -1,3 +1,7 @@
+---
+realm: instrumentation
+generated_at: 2026-07-04T04:14:27+0530
+---
 # System Design Refinements: User Directives Incorporated
 
 > **Status**: Synthesis document — consolidates user refinements (m0028) into actionable system design decisions across all new theory documents and the plugin architecture.

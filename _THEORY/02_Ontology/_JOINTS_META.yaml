@@ -1,0 +1,56 @@
+joints:
+  J-RT-1:
+    linked_holons: []
+    tags:
+    - stratification
+  J-RT-2:
+    linked_holons: []
+    tags:
+    - stratification
+  J-RT-3:
+    linked_holons: []
+    tags:
+    - stratification
+  J-STRAT-1:
+    linked_holons: []
+    tags:
+    - stratification
+  J-STRAT-2:
+    linked_holons: []
+    tags:
+    - higher-self
+    - totality
+  J-STRAT-3:
+    linked_holons:
+    - H.N.D3.S3.C9.G.india
+    tags:
+    - cross-octave
+    - psychology
+  J-STRAT-4:
+    linked_holons: []
+    tags:
+    - psychology
+  J-STRAT-5:
+    linked_holons: []
+    tags:
+    - psychology
+  J-STRAT-6:
+    linked_holons: []
+    tags:
+    - scaffold
+  J-STRAT-7:
+    linked_holons: []
+    tags:
+    - scaffold
+  J-STRAT-8:
+    linked_holons: []
+    tags:
+    - cli
+  J-WIT-LOO-HS-1:
+    linked_holons: []
+    tags:
+    - higher-self
+  J-WIT-LOO-MBS-1:
+    linked_holons: []
+    tags:
+    - totality

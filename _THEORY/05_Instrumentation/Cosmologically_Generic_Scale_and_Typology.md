@@ -1,17 +1,18 @@
 ---
 synthesis_status: canonical-hypothesis
-generated_at: 2026-07-03T00:00:00+05:30
-realm: ontological_architecture
-subtitle: "Cosmologically Generic Scale & Typology — A Vibrational-Frequency-Native Coordinate System Valid Across ALL Octaves (N-4 through N+X)"
+generated_at: 2026-07-03 00:00:00+05:30
+realm: instrumentation
+subtitle: Cosmologically Generic Scale & Typology — A Vibrational-Frequency-Native
+  Coordinate System Valid Across ALL Octaves (N-4 through N+X)
 related_documents:
-  - 01.4_Scalar_Metric.md
-  - 08.2_Vibrational_Frequency_Ontology.md
-  - 08.3_Gz_Pz_Deepened_Articulation.md
-  - 08.5_Extra_Holonic_Deepening.md
-  - 06.1_Involution_Sequence.md
-  - 06.2_Previous_Octaves.md
+- 01.4_Scalar_Metric.md
+- 08.2_Vibrational_Frequency_Ontology.md
+- 08.3_Gz_Pz_Deepened_Articulation.md
+- 08.5_Extra_Holonic_Deepening.md
+- 06.1_Involution_Sequence.md
+- 06.2_Previous_Octaves.md
+scope_notice: canonical
 ---
-
 # Cosmologically Generic Scale & Typology
 
 > **The user's correction:** The previous universalization attempt was still gross-octave-only.

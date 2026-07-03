@@ -46,6 +46,9 @@ class TemplateRenderer:
             "holon/base/_OPEN_QUESTIONS.md.j2",
             "holon/base/_INDEX.md.j2",
             "holon/base/_TIMELINE.yaml.j2",
+            # ── Stratification templates (per 08.8.33 §4 — J-STRAT-6, J-STRAT-7) ──
+            "holon/base/_STRATIFIED_INFLUENCES.md.j2",
+            "holon/base/_SYNTHESIS_COORDINATION.md.j2",
         ]:
             tpl = self.env.get_template(tpl_name)
             content = tpl.render(**ctx)

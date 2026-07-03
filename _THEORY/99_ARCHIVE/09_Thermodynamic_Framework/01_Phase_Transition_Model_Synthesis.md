@@ -4,9 +4,12 @@ status: ai-draft
 version: 1.0
 date: 2026-05-29
 holos_schema_reference: v3.1
-supersedes: evolutionary_dynamics, metabolic_dynamics, drives_and_shadows (balanced-drives model)
+supersedes: evolutionary_dynamics, metabolic_dynamics, drives_and_shadows (balanced-drives
+  model)
+realm: archive
+scope_notice: provenance-only
+generated_at: 2026-07-04T04:14:27+0530
 ---
-
 # Thermodynamic & Informational Phase Transition Model for Holonic Evolution
 
 ## Toward a Physically Grounded Replacement for the Balanced-Drives Framework

@@ -1,19 +1,21 @@
 ---
 synthesis_status: canonical
-generated_at: 2026-07-03T00:00:00+05:30
+generated_at: 2026-07-03 00:00:00+05:30
 realm: epistemology
 holon_id: meta-theory-core
-subtitle: "The Holonic Semantics Protocol — How to Parse User Redirections and Always Apply Holonically-Universal Semantics; The Linguistic Discipline for Clinically-Scientific Holonic-Science Documentation"
+subtitle: The Holonic Semantics Protocol — How to Parse User Redirections and Always
+  Apply Holonically-Universal Semantics; The Linguistic Discipline for Clinically-Scientific
+  Holonic-Science Documentation
 related_documents:
-  - 0_Method_of_Holonic_Inquiry.md
-  - 1_Grounding_Discipline.md
-  - 2_Red_Team_Protocol.md
-  - 3_Derivation_Patterns.md
-  - 4_Type_Validation_Protocol.md
-  - 5_Active_Refactor_Methodology.md
-  - ../02_Ontology/08.8.17_Holonically_Universal_Semantics_Audit.md
+- 0_Method_of_Holonic_Inquiry.md
+- 1_Grounding_Discipline.md
+- 2_Red_Team_Protocol.md
+- 3_Derivation_Patterns.md
+- 4_Type_Validation_Protocol.md
+- 5_Active_Refactor_Methodology.md
+- ../02_Ontology/08.8.17_Holonically_Universal_Semantics_Audit.md
+scope_notice: canonical
 ---
-
 # The Holonic Semantics Protocol
 
 > **Why this document exists.** The holonic ontology is a science — it describes

@@ -3315,6 +3315,330 @@ def cmd_research(args):
     return 0
 
 
+# ─── joints (open-joints kanban — per 08.8.33 §4.3) ──────────
+def cmd_joints(args):
+    """Open-joints kanban — track R&D open joints with status, tags, linked holons, priority.
+
+    Usage:
+        holos joints                          — show the kanban board
+        holos joints list [--status <S>] [--series <S>] [--tag <T>] [--priority <P>] [--holon <H>]
+        holos joints show <joint_id>
+        holos joints stats
+        holos joints tag <joint_id> <tag>
+        holos joints untag <joint_id> <tag>
+        holos joints link <joint_id> <holon_id>
+        holos joints unlink <joint_id> <holon_id>
+        holos joints same-as <joint_id> <other_id>
+        holos joints by-tag
+        holos joints by-holon
+    """
+    from lib.open_joints import OpenJointsKanban, ALL_STATUSES, STATUS_TO_EMOJI
+    k = OpenJointsKanban()
+    k.load()
+
+    sub = getattr(args, "joints_cmd", None) or "board"
+
+    if sub == "list":
+        joints = k.list_joints(
+            status=args.status,
+            series=args.series,
+            tag=args.tag,
+            linked_holon=args.holon,
+            priority=args.priority,
+        )
+        if args.json:
+            out({"count": len(joints), "joints": [j.to_dict() for j in joints]}, as_json=True)
+            return 0
+        print(bold(f"\n📋 Open Joints ({len(joints)} match)"))
+        if not joints:
+            print(dim("  (no joints match the filters)"))
+        else:
+            print(k.format_list(joints, brief=not args.verbose))
+        print()
+        return 0
+
+    if sub == "show":
+        joint = k.get_joint(args.joint_id)
+        if not joint:
+            print(red(f"Joint not found: {args.joint_id}"))
+            return 1
+        if args.json:
+            out(joint.to_dict(), as_json=True)
+            return 0
+        print(k.format_joint(joint, verbose=True))
+        # Also show same-as joints
+        same_as = k.get_same_as(args.joint_id)
+        if same_as:
+            print(f"\n  {dim('Same-as joints:')}")
+            for s in same_as:
+                print(f"    {STATUS_TO_EMOJI.get(s.status, '?')} {s.joint_id}: {s.question[:80]}")
+        print()
+        return 0
+
+    if sub == "stats":
+        s = k.stats()
+        if args.json:
+            out(s, as_json=True)
+            return 0
+        print(bold("\n📊 Open-Joints Statistics"))
+        print(f"  {cyan('Total joints:')}    {s['total']}")
+        print(f"  {cyan('By status:')}")
+        for status, count in sorted(s["by_status"].items(), key=lambda x: -x[1]):
+            emoji = STATUS_TO_EMOJI.get(status, "?")
+            print(f"    {emoji} {status}: {count}")
+        print(f"  {cyan('By priority:')}")
+        for priority, count in sorted(s["by_priority"].items(), key=lambda x: -x[1]):
+            print(f"    {priority}: {count}")
+        print(f"  {cyan('Series count:')}    {s['series_count']}")
+        print(f"  {cyan('Tag count:')}       {s['tag_count']}")
+        print(f"  {cyan('Linked holons:')}   {s['linked_holons_count']}")
+        print(f"  {dim(s['last_updated'])}")
+        print()
+        return 0
+
+    if sub == "tag":
+        if k.add_tag(args.joint_id, args.tag):
+            k.save()
+            print(green(f"✓ Tagged {args.joint_id} with #{args.tag}"))
+            return 0
+        else:
+            print(red(f"Joint not found: {args.joint_id}"))
+            return 1
+
+    if sub == "untag":
+        if k.remove_tag(args.joint_id, args.tag):
+            k.save()
+            print(green(f"✓ Removed tag #{args.tag} from {args.joint_id}"))
+            return 0
+        else:
+            print(red(f"Joint or tag not found"))
+            return 1
+
+    if sub == "link":
+        if k.link_holon(args.joint_id, args.holon_id):
+            k.save()
+            print(green(f"✓ Linked {args.joint_id} → {args.holon_id}"))
+            return 0
+        else:
+            print(red(f"Joint not found: {args.joint_id}"))
+            return 1
+
+    if sub == "unlink":
+        if k.unlink_holon(args.joint_id, args.holon_id):
+            k.save()
+            print(green(f"✓ Unlinked {args.joint_id} from {args.holon_id}"))
+            return 0
+        else:
+            print(red(f"Joint or holon link not found"))
+            return 1
+
+    if sub == "same-as":
+        if k.add_same_as(args.joint_id, args.other_id):
+            k.save()
+            print(green(f"✓ Marked {args.joint_id} same-as {args.other_id}"))
+            return 0
+        else:
+            print(red(f"Joint(s) not found"))
+            return 1
+
+    if sub == "by-tag":
+        if args.json:
+            out({"tags": {t: [j.to_dict() for j in js] for t, js in k._joints_by_tag.items()}}, as_json=True)
+            return 0
+        print(k.format_by_tag())
+        return 0
+
+    if sub == "by-holon":
+        if args.json:
+            out({"holons": {h: [j.to_dict() for j in js] for h, js in k._joints_by_holon.items()}}, as_json=True)
+            return 0
+        print(k.format_by_holon())
+        return 0
+
+    # Default: board view
+    if args.json:
+        out({"joints": [j.to_dict() for j in k.joints]}, as_json=True)
+        return 0
+    print(k.format_kanban())
+    return 0
+
+
+# ─── theory-docs (per the _THEORY doc schema pass, 2026-07-04) ──────────
+def cmd_theory_docs(args):
+    """_THEORY/ doc management — list, show, validate, lint, fix.
+
+    This is the canonical interface for AI agents to manage _THEORY/ docs without
+    using native read/write tools. Per the _THEORY doc schema pass (2026-07-04).
+
+    Usage:
+        holos theory-docs                              — show stats
+        holos theory-docs list [--realm R] [--status S] [--tag T] [--subdir D]
+        holos theory-docs show <relative_path>
+        holos theory-docs validate [<relative_path>]   — validate one or all docs
+        holos theory-docs lint [<relative_path>]       — lint one or all docs
+        holos theory-docs fix [--dry-run] [<relative_path>]  — auto-fix common issues
+    """
+    from lib.theory_docs import TheoryDocRegistry
+    reg = TheoryDocRegistry()
+    reg.load()
+
+    sub = getattr(args, "theory_docs_cmd", None) or "stats"
+
+    if sub == "list":
+        docs = reg.list_docs(
+            realm=args.realm,
+            subdir=args.subdir,
+            status=args.status,
+            tag=args.tag,
+        )
+        if args.json:
+            out({"count": len(docs), "docs": [d.to_dict() for d in docs]}, as_json=True)
+            return 0
+        print(bold(f"\n📄 _THEORY Docs ({len(docs)} match)"))
+        if not docs:
+            print(dim("  (no docs match the filters)"))
+        else:
+            print(reg.format_list(docs, brief=not args.verbose))
+        print()
+        return 0
+
+    if sub == "show":
+        doc = reg.get_doc(args.path)
+        if not doc:
+            print(red(f"Doc not found: {args.path}"))
+            return 1
+        if args.json:
+            out(doc.to_dict(), as_json=True)
+            return 0
+        print(reg.format_doc(doc, verbose=True))
+        print()
+        return 0
+
+    if sub == "validate":
+        if args.path:
+            doc = reg.get_doc(args.path)
+            if not doc:
+                print(red(f"Doc not found: {args.path}"))
+                return 1
+            issues = reg.validate_doc(doc)
+            if args.json:
+                out({"path": args.path, "issues": [i.to_dict() for i in issues]}, as_json=True)
+                return 0
+            if not issues:
+                print(green(f"✅ {args.path} passes validation"))
+            else:
+                print(f"📄 {args.path}:")
+                for i in issues:
+                    icon = {"error": "🚨", "warning": "⚠️", "info": "ℹ️"}.get(i.severity, "?")
+                    field_str = f" (field: {i.field})" if i.field else ""
+                    print(f"   {icon} [{i.rule}] {i.message}{field_str}")
+            print()
+            return 0 if not any(i.severity == "error" for i in issues) else 1
+        else:
+            issues_by_doc = reg.validate_all()
+            if args.json:
+                out({"docs_with_issues": len(issues_by_doc),
+                     "issues": {k: [i.to_dict() for i in v] for k, v in issues_by_doc.items()}}, as_json=True)
+                return 0
+            print(reg.format_validation_report(issues_by_doc))
+            return 0 if not issues_by_doc else 1
+
+    if sub == "lint":
+        if args.path:
+            doc = reg.get_doc(args.path)
+            if not doc:
+                print(red(f"Doc not found: {args.path}"))
+                return 1
+            issues = reg.lint_doc(doc)
+            if args.json:
+                out({"path": args.path, "issues": [i.to_dict() for i in issues]}, as_json=True)
+                return 0
+            if not issues:
+                print(green(f"✅ {args.path} passes linting"))
+            else:
+                print(f"📄 {args.path}:")
+                for i in issues:
+                    icon = {"error": "🚨", "warning": "⚠️", "info": "ℹ️"}.get(i.severity, "?")
+                    print(f"   {icon} [{i.rule}] {i.message}")
+            print()
+            return 0
+        else:
+            issues_by_doc = reg.lint_all()
+            if args.json:
+                out({"docs_with_issues": len(issues_by_doc),
+                     "issues": {k: [i.to_dict() for i in v] for k, v in issues_by_doc.items()}}, as_json=True)
+                return 0
+            print(bold(f"\n🔍 Linting {len(reg.docs)} docs..."))
+            if not issues_by_doc:
+                print(green("✅ All docs pass linting"))
+            else:
+                print(reg.format_validation_report(issues_by_doc))
+            print()
+            return 0
+
+    if sub == "fix":
+        if args.path:
+            doc = reg.get_doc(args.path)
+            if not doc:
+                print(red(f"Doc not found: {args.path}"))
+                return 1
+            fixes = reg.fix_doc(doc, dry_run=args.dry_run)
+            if args.json:
+                out({"path": args.path, "fixes": fixes, "dry_run": args.dry_run}, as_json=True)
+                return 0
+            if not fixes:
+                print(dim(f"No fixes needed for {args.path}"))
+            else:
+                action = "Would fix" if args.dry_run else "Fixed"
+                print(green(f"✓ {action} {args.path}:"))
+                for fix in fixes:
+                    print(f"   - {fix}")
+            print()
+            return 0
+        else:
+            fixes_by_doc = reg.fix_all(dry_run=args.dry_run)
+            if args.json:
+                out({"docs_fixed": len(fixes_by_doc), "fixes": fixes_by_doc, "dry_run": args.dry_run}, as_json=True)
+                return 0
+            if not fixes_by_doc:
+                print(dim("No fixes needed for any doc"))
+            else:
+                action = "Would fix" if args.dry_run else "Fixed"
+                print(bold(f"\n🔧 {action} {len(fixes_by_doc)} docs:"))
+                for doc_path, fixes in sorted(fixes_by_doc.items()):
+                    print(green(f"  ✓ {doc_path}:"))
+                    for fix in fixes:
+                        print(f"      - {fix}")
+            print()
+            return 0
+
+    # Default: stats
+    s = reg.stats()
+    if args.json:
+        out(s, as_json=True)
+        return 0
+    print(bold("\n📊 _THEORY Docs Statistics"))
+    print(f"  {cyan('Total docs:')}          {s['total']}")
+    print(f"  {cyan('With frontmatter:')}    {s['with_frontmatter']}")
+    print(f"  {cyan('Without frontmatter:')} {s['without_frontmatter']}")
+    print(f"  {cyan('With doc_id:')}         {s['with_doc_id']}")
+    print(f"  {cyan('Unique doc_ids:')}      {s['doc_ids_count']}")
+    print()
+    print(f"  {cyan('By realm:')}")
+    for realm, count in sorted(s["by_realm"].items(), key=lambda x: -x[1]):
+        print(f"    {realm}: {count}")
+    print()
+    print(f"  {cyan('By subdir:')}")
+    for subdir, count in sorted(s["by_subdir"].items()):
+        print(f"    {subdir}: {count}")
+    print()
+    print(f"  {cyan('By status:')}")
+    for status, count in sorted(s["by_status"].items(), key=lambda x: -x[1]):
+        print(f"    {status}: {count}")
+    print()
+    return 0
+
+
 # ─── normalize-ids ────────────────────────────────────────────
 def cmd_normalize_ids(args):
     """Migrate legacy quadrant-format holon IDs to canonical T-code format."""
@@ -5365,6 +5689,84 @@ def main():
     rsc = sub.add_parser("research", help="Research center gateway")
     rsc.add_argument("--json", action="store_true")
     rsc.set_defaults(func=cmd_research)
+
+    # ── joints (open-joints kanban — per 08.8.33 §4.3) ─────────
+    jts = sub.add_parser("joints", help="Open-joints kanban — track R&D open joints with status, tags, linked holons, priority")
+    jtsub = jts.add_subparsers(dest="joints_cmd", required=False)
+    # default: board
+    jts.add_argument("--json", action="store_true")
+    # list
+    jl = jtsub.add_parser("list", help="List joints (with optional filters)")
+    jl.add_argument("--status", choices=["OPEN", "IN PROGRESS", "PARTIALLY RESOLVED", "RESOLVED", "SUPERSEDED"])
+    jl.add_argument("--series", help="Filter by series (e.g., J-STRAT, J-WIT)")
+    jl.add_argument("--tag", help="Filter by tag")
+    jl.add_argument("--priority", choices=["HIGH", "MEDIUM", "LOW"])
+    jl.add_argument("--holon", dest="holon", help="Filter by linked holon ID")
+    jl.add_argument("--verbose", "-v", action="store_true", help="Show full details")
+    jl.add_argument("--json", action="store_true")
+    # show
+    jsh = jtsub.add_parser("show", help="Show a single joint in detail")
+    jsh.add_argument("joint_id")
+    jsh.add_argument("--json", action="store_true")
+    # stats
+    jtsub.add_parser("stats", help="Show summary statistics").add_argument("--json", action="store_true")
+    # tag
+    jt = jtsub.add_parser("tag", help="Add a tag to a joint")
+    jt.add_argument("joint_id")
+    jt.add_argument("tag")
+    # untag
+    jut = jtsub.add_parser("untag", help="Remove a tag from a joint")
+    jut.add_argument("joint_id")
+    jut.add_argument("tag")
+    # link
+    jl_ = jtsub.add_parser("link", help="Link a joint to a holon in the KB")
+    jl_.add_argument("joint_id")
+    jl_.add_argument("holon_id")
+    # unlink
+    jul = jtsub.add_parser("unlink", help="Unlink a joint from a holon")
+    jul.add_argument("joint_id")
+    jul.add_argument("holon_id")
+    # same-as
+    jsa = jtsub.add_parser("same-as", help="Mark two joints as same-as each other (mutual)")
+    jsa.add_argument("joint_id")
+    jsa.add_argument("other_id")
+    # by-tag
+    jtsub.add_parser("by-tag", help="Show joints grouped by tag").add_argument("--json", action="store_true")
+    # by-holon
+    jtsub.add_parser("by-holon", help="Show joints grouped by linked holon").add_argument("--json", action="store_true")
+    jts.set_defaults(func=cmd_joints)
+
+    # ── theory-docs (per the _THEORY doc schema pass, 2026-07-04) ──
+    tdr = sub.add_parser("theory-docs", help="_THEORY/ doc management — list, show, validate, lint, fix (the canonical AI-agent interface)")
+    tdrsub = tdr.add_subparsers(dest="theory_docs_cmd", required=False)
+    # default: stats
+    tdr.add_argument("--json", action="store_true")
+    # list
+    tdl = tdrsub.add_parser("list", help="List _THEORY/ docs (with optional filters)")
+    tdl.add_argument("--realm", help="Filter by realm (epistemology, ontological_architecture, witness, applications, instrumentation, archive)")
+    tdl.add_argument("--subdir", help="Filter by subdir (e.g., 02_Ontology)")
+    tdl.add_argument("--status", help="Filter by synthesis_status")
+    tdl.add_argument("--tag", help="Filter by tag")
+    tdl.add_argument("--verbose", "-v", action="store_true")
+    tdl.add_argument("--json", action="store_true")
+    # show
+    tds = tdrsub.add_parser("show", help="Show a single doc in detail")
+    tds.add_argument("path", help="Relative path (e.g., '02_Ontology/00.md')")
+    tds.add_argument("--json", action="store_true")
+    # validate
+    tdv = tdrsub.add_parser("validate", help="Validate doc(s) against the theory_doc.schema.json")
+    tdv.add_argument("path", nargs="?", help="Relative path (omit to validate all)")
+    tdv.add_argument("--json", action="store_true")
+    # lint
+    tdl2 = tdrsub.add_parser("lint", help="Lint doc(s) for structural issues")
+    tdl2.add_argument("path", nargs="?", help="Relative path (omit to lint all)")
+    tdl2.add_argument("--json", action="store_true")
+    # fix
+    tdf = tdrsub.add_parser("fix", help="Auto-fix common frontmatter issues (realm, scope_notice, generated_at)")
+    tdf.add_argument("path", nargs="?", help="Relative path (omit to fix all)")
+    tdf.add_argument("--dry-run", action="store_true", help="Preview fixes without writing")
+    tdf.add_argument("--json", action="store_true")
+    tdr.set_defaults(func=cmd_theory_docs)
 
     # ── normalize-ids ───────────────────────────────────────────
     ni = sub.add_parser("normalize-ids", help="Migrate legacy quadrant-format IDs to canonical T-code format")

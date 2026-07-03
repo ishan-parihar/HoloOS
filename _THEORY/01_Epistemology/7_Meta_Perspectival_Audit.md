@@ -1,14 +1,15 @@
 ---
 synthesis_status: audit
-generated_at: 2026-07-04T00:00:00+05:30
+generated_at: 2026-07-04 00:00:00+05:30
 realm: epistemology
-subtitle: "Meta-Perspectival Audit — The Epistemology Update + Full _THEORY/ Directory Restructuring + The holos theory CLI/MCP Architecture"
+subtitle: Meta-Perspectival Audit — The Epistemology Update + Full _THEORY/ Directory
+  Restructuring + The holos theory CLI/MCP Architecture
 related_documents:
-  - ../02_Ontology/08.8.28_HoloOS_Next_Phase_Architecture.md
-  - ../02_Ontology/OPEN_JOINTS.md
-  - README.md
+- ../02_Ontology/08.8.28_HoloOS_Next_Phase_Architecture.md
+- ../02_Ontology/OPEN_JOINTS.md
+- README.md
+scope_notice: process-artifact
 ---
-
 # Meta-Perspectival Audit — Epistemology Update + _THEORY/ Restructuring + Theory-as-Tool
 
 > **The user's prompt:** "Take a meta-perspectival view, and then audit the epistemological

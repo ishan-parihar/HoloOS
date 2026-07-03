@@ -1,3 +1,7 @@
+---
+realm: instrumentation
+generated_at: 2026-07-04T04:14:27+0530
+---
 # Holonic ID Taxonomy
 
 The CivilizationOS identifier system assigns every holon a machine-readable, human-parseable ID that encodes its scale, type, and identity in a single string.

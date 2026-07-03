@@ -1,3 +1,7 @@
+---
+realm: applications
+generated_at: 2026-07-04T04:14:27+0530
+---
 # Universal Dynamics: The Pattern of Weaponized Trauma
 
 ## 1. Axiomatic Definition

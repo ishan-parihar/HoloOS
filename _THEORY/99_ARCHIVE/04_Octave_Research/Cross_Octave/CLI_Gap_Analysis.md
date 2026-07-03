@@ -2,9 +2,10 @@
 synthesis_status: ai-draft
 generated_by: holonic_science_research_agent
 generated_at: 2026-06-13
-purpose: "Audit of CLI implementation gaps against ontological understanding"
+purpose: Audit of CLI implementation gaps against ontological understanding
+realm: archive
+scope_notice: provenance-only
 ---
-
 # Gap Analysis: CLI Implementation vs. Ontological Understanding
 
 ## What the CLI Currently Implements

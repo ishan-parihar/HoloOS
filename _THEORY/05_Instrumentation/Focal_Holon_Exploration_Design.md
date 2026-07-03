@@ -1,11 +1,12 @@
 ---
 synthesis_status: canonical-hypothesis
 generated_by: focal-holon-exploration-brainstorm
-generated_at: 2026-07-03T00:00:00+05:30
-realm: system_architecture
-subtitle: "Brainstorm: Focal-Holon-Centric CLI Design — Holographic Exploration with Depth Control, Output Density Scaling, and TOON Format"
+generated_at: 2026-07-03 00:00:00+05:30
+realm: instrumentation
+subtitle: 'Brainstorm: Focal-Holon-Centric CLI Design — Holographic Exploration with
+  Depth Control, Output Density Scaling, and TOON Format'
+scope_notice: canonical
 ---
-
 # Focal-Holon-Centric CLI Design — Brainstorm
 
 > **The user's insight:** Rather than building commands around ontological concepts (involution,

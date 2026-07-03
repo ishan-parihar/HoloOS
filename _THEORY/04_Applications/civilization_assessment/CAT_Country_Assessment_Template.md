@@ -1,3 +1,7 @@
+---
+realm: applications
+generated_at: 2026-07-04T04:14:27+0530
+---
 # **Build the Country Assessment Template (CAT).** Design a reproducible framework combining quantitative systems metrics (LR quadrant) and qualitative cultural metrics (LL quadrant). Deliver: Complete CAT template with data sources, scoring methodology, and example application to one country.
 
 Here’s a complete, reusable Country Assessment Template (CAT) that fuses LR (systems) and LL (culture) metrics, with concrete data sources, scoring logic, and an example for India.

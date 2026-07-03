@@ -1,10 +1,10 @@
 ---
 synthesis_status: canonical-hypothesis
-generated_at: 2026-07-03T00:00:00+05:30
-realm: system_architecture
-subtitle: "Agentic-Flow UX Audit + Over-Engineering Ponytail Audit"
+generated_at: 2026-07-03 00:00:00+05:30
+realm: instrumentation
+subtitle: Agentic-Flow UX Audit + Over-Engineering Ponytail Audit
+scope_notice: canonical
 ---
-
 # Agentic-Flow UX Audit + Over-Engineering Audit
 
 ## Part 1: Over-Engineering Audit (ponytail pass)

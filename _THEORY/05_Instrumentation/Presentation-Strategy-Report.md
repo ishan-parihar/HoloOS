@@ -1,14 +1,16 @@
 ---
 document: Presentation Strategy Report
-subtitle: "Holonic Architecture as the Dynamic Engine Upgrade"
+subtitle: Holonic Architecture as the Dynamic Engine Upgrade
 version: 2.0 (Presentation-Ready Refactor)
 date: 2026-06-06
 total_slides: 32
 duration_estimate: 45-60 minutes
-audience: Meta-theoretical community (Integral Theory, Spiral Dynamics, Developmental Psychology, Systems Theory)
+audience: Meta-theoretical community (Integral Theory, Spiral Dynamics, Developmental
+  Psychology, Systems Theory)
 format: Slide-deck with explicit diagram briefs and speaker script
+realm: instrumentation
+generated_at: 2026-07-04T04:14:27+0530
 ---
-
 # PRESENTATION STRATEGY REPORT
 ## Holonic Architecture as the Dynamic Engine Upgrade
 

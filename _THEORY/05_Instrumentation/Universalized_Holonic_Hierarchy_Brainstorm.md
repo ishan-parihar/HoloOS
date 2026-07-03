@@ -1,10 +1,11 @@
 ---
 synthesis_status: canonical-hypothesis
-generated_at: 2026-07-03T00:00:00+05:30
-realm: ontological_architecture
-subtitle: "Brainstorm: Universalizing the Holonic-Hierarchy Architecture — Cosmological Normalization of Metrics, Typologies, and Scale Codes"
+generated_at: 2026-07-03 00:00:00+05:30
+realm: instrumentation
+subtitle: 'Brainstorm: Universalizing the Holonic-Hierarchy Architecture — Cosmological
+  Normalization of Metrics, Typologies, and Scale Codes'
+scope_notice: canonical
 ---
-
 # Universalizing the Holonic-Hierarchy Architecture
 
 > **The problem:** The current metrics, scale codes, and typologies are attuned to the

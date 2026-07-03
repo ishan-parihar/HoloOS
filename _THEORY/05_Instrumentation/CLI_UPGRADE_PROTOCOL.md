@@ -1,3 +1,7 @@
+---
+realm: instrumentation
+generated_at: 2026-07-04T04:14:27+0530
+---
 # CLI Upgrade Protocol
 
 > **Purpose:** This document is the mandatory protocol for ANY agent (human or AI)

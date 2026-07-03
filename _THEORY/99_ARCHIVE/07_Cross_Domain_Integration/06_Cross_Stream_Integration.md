@@ -1,3 +1,8 @@
+---
+realm: archive
+scope_notice: provenance-only
+generated_at: 2026-07-04T04:14:27+0530
+---
 # Cross-Stream Integration
 
 > **Stream Owner:** Research Lead

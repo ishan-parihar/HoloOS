@@ -1,11 +1,12 @@
 ---
 synthesis_status: canonical-hypothesis
 generated_by: cli-mcp-ontology-alignment-audit
-generated_at: 2026-07-03T00:00:00+05:30
-realm: system_architecture
-subtitle: "Audit of CLI/MCP Tools vs Latest Ontological Documents — Ensuring Full Coverage Before KB Population"
+generated_at: 2026-07-03 00:00:00+05:30
+realm: instrumentation
+subtitle: Audit of CLI/MCP Tools vs Latest Ontological Documents — Ensuring Full Coverage
+  Before KB Population
+scope_notice: canonical
 ---
-
 # CLI/MCP vs Ontology Alignment Audit
 
 > **Purpose:** Ensure the CLI/MCP tools fully reflect the latest ontological documents

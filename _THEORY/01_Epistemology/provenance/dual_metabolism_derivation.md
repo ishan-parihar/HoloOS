@@ -1,12 +1,13 @@
 ---
 synthesis_status: canonical
 generated_by: epistemology-provenance
-generated_at: 2026-06-01T00:00:00Z
+generated_at: 2026-06-01 00:00:00+00:00
 realm: epistemology
 holon_id: meta-theory-core
-subtitle: "The Worked Record of How the Dual-Metabolism Ontology Was Derived — the Case Study Every Agent Ingests Before Touching Ontology"
+subtitle: The Worked Record of How the Dual-Metabolism Ontology Was Derived — the
+  Case Study Every Agent Ingests Before Touching Ontology
+scope_notice: canonical
 ---
-
 # Provenance: The Derivation of the Dual-Metabolism Ontology
 
 > **Why this document exists.** The ontology in `02_Ontology/` is not a set of assertions to

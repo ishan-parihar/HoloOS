@@ -1,18 +1,19 @@
 ---
 synthesis_status: canonical-hypothesis
-generated_at: 2026-07-03T00:00:00+05:30
-realm: ontological_architecture
-subtitle: "Disambiguating 'Density' and Establishing the Full Multi-Axis Coordinate System — Vertical Densification, Horizontal Composition, Interior/Exterior, Substrate/Superstrate"
+generated_at: 2026-07-03 00:00:00+05:30
+realm: instrumentation
+subtitle: Disambiguating 'Density' and Establishing the Full Multi-Axis Coordinate
+  System — Vertical Densification, Horizontal Composition, Interior/Exterior, Substrate/Superstrate
 related_documents:
-  - 01.4_Scalar_Metric.md
-  - 02.1_Microcosmic_Metabolic_Architecture.md
-  - 02.2_Macrocosmic_Metabolic_Architecture.md
-  - 08.2_Vibrational_Frequency_Ontology.md
-  - 08.3_Gz_Pz_Deepened_Articulation.md
-  - 08.5_Extra_Holonic_Deepening.md
-  - Cosmologically_Generic_Scale_and_Typology.md
+- 01.4_Scalar_Metric.md
+- 02.1_Microcosmic_Metabolic_Architecture.md
+- 02.2_Macrocosmic_Metabolic_Architecture.md
+- 08.2_Vibrational_Frequency_Ontology.md
+- 08.3_Gz_Pz_Deepened_Articulation.md
+- 08.5_Extra_Holonic_Deepening.md
+- Cosmologically_Generic_Scale_and_Typology.md
+scope_notice: canonical
 ---
-
 # Multi-Axis Holonic Coordinate System
 
 > **The user's insight:** The term "density" conflates two distinct axes — (1) the vertical

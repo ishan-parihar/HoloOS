@@ -1,0 +1,140 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://holoos.local/schemas/theory_doc.schema.json",
+  "title": "HoloOS _THEORY Doc Frontmatter Schema",
+  "description": "The canonical YAML frontmatter schema for ALL markdown docs in _THEORY/ (01_Epistemology/, 02_Ontology/, 03_Witnesses/, 04_Applications/, 05_Instrumentation/, 99_ARCHIVE/). Per the _THEORY doc schema pass (2026-07-04). This schema is the contract that lets AI agents use the CLI/MCP alone (no native read/write tools) to manage everything in _THEORY/.",
+  "type": "object",
+  "required": ["synthesis_status", "realm", "doc_id", "subtitle"],
+  "properties": {
+    "synthesis_status": {
+      "type": "string",
+      "enum": [
+        "canonical",
+        "canonical-hypothesis",
+        "witness",
+        "ai-draft",
+        "human-draft",
+        "reviewed",
+        "published",
+        "draft-for-approval",
+        "audit",
+        "stub"
+      ],
+      "description": "The doc's epistemic status. 'canonical' = the trusted anchor (Doc 02.1, 02.2, etc.); 'canonical-hypothesis' = a derived thesis that has survived red-team but is not yet anchor-level; 'witness' = a witness-tradition doc (03_Witnesses/ only); 'ai-draft' / 'human-draft' / 'reviewed' / 'published' = the standard drafting lifecycle; 'draft-for-approval' = an open-joints draft awaiting user approval; 'audit' = a process audit (should be archived per the thesis+antithesis discipline); 'stub' = a placeholder."
+    },
+    "generated_at": {
+      "type": ["string", "object"],
+      "description": "ISO 8601 timestamp (with timezone) when the doc was generated or last meaningfully revised. May be parsed as a datetime object by YAML. Example: '2026-07-04T00:00:00+05:30'."
+    },
+    "generated_by": {
+      "type": "string",
+      "description": "The agent or process that generated the doc (free-text). Example: 'complete-holonic-architecture', 'epistemology-method-of-inquiry'."
+    },
+    "realm": {
+      "type": "string",
+      "enum": [
+        "epistemology",
+        "ontological_architecture",
+        "ontology",
+        "witness",
+        "applications",
+        "instrumentation",
+        "system_architecture",
+        "archive",
+        "process_artifact"
+      ],
+      "description": "The _THEORY/ subdirectory the doc belongs to. 'epistemology' = 01_Epistemology/; 'ontological_architecture' or 'ontology' = 02_Ontology/; 'witness' = 03_Witnesses/; 'applications' = 04_Applications/; 'instrumentation' or 'system_architecture' = 05_Instrumentation/; 'archive' = 99_ARCHIVE/; 'process_artifact' = a process-artifact doc (typically in 99_ARCHIVE/08.8_Process_Artifacts/)."
+    },
+    "holon_id": {
+      "type": "string",
+      "description": "The holon_id this doc belongs to. For _THEORY/ docs, this is typically a meta-theory holon (e.g., 'meta-theory-core', 'meta-theory-witness-loo-hs'). For _CREATION/ holons, this would be the canonical holon_id (e.g., 'H.N.D3.S3.C9.G.india')."
+    },
+    "doc_id": {
+      "type": "string",
+      "pattern": "^[A-Z][A-Z0-9_-]*([.-][A-Z0-9_-]+)*$",
+      "description": "The doc's stable ID for cross-referencing. Uppercase with hyphens or dots (e.g., 'W-LOO-HS' for a witness doc, 'GS-PSYCHOLOGY' for a general-science holon profile, 'J-STRAT-3' for a joint). The doc_id is what other docs cite when referencing this doc."
+    },
+    "subtitle": {
+      "type": "string",
+      "description": "A one-line description of the doc, displayed in doc listings and the lens. Should be self-contained (a reader should know what the doc is about from the subtitle alone)."
+    },
+    "related_documents": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "List of relative paths (from this doc's location) to other _THEORY/ docs that this doc is related to. Used for bidirectional navigation. Example: ['../01_Epistemology/1_Grounding_Discipline.md', './00.md']."
+    },
+    "witness_sources": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "List of relative paths to raw witness artifacts that this doc cites. Required for witness docs (realm: 'witness') — enforced by the Python validator. Example: ['_raw/higher_self.json']."
+    },
+    "supersedes_claims": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "List of claims (or doc sections) that this doc supersedes. Used by antithesis docs that correct prior theses. Example: ['The 2x2 stratification matrix in 08.8.32 §1.2 is incoherent']."
+    },
+    "red_team_target": {
+      "type": "string",
+      "description": "For antithesis docs (red-team corrections): the doc_id or filename being red-teamed. Example: '08.8.32'."
+    },
+    "superseded_by": {
+      "type": "string",
+      "description": "For docs that have been superseded by an antithesis: the doc_id or filename of the superseding doc. Used to mark the original thesis as superseded while preserving provenance."
+    },
+    "scope_notice": {
+      "type": "string",
+      "enum": ["canonical", "process-artifact", "hybrid", "provenance-only"],
+      "description": "The doc's scope classification. 'canonical' = the doc is a foundational thesis/antithesis/anchor; 'process-artifact' = the doc is a process artifact (audit, draft, KB correction, etc.); 'hybrid' = the doc contains both thesis and process-artifact sections (use the canonical_sections field to mark which is which); 'provenance-only' = the doc is retained only for provenance (e.g., archived)."
+    },
+    "canonical_sections": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "For hybrid docs: the list of section numbers that are CANONICAL THESIS (the rest are process-artifact). Example: ['§1', '§2']. Use this with scope_notice: 'hybrid'. Required for hybrid docs — enforced by the Python validator."
+    },
+    "read_order": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "For docs that should be read in a specific order (e.g., the ontology docs 01.x → 08.x). 0 = read first; higher numbers read later."
+    },
+    "tags": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "Free-form tags for organizing docs by topic. Example: ['stratification', 'cross-octave', 'psychology']. Mirrors the open-joints kanban tag system."
+    },
+    "linked_joints": {
+      "type": "array",
+      "items": {"type": "string"},
+      "description": "List of open-joint IDs (from OPEN_JOINTS.md) that this doc is relevant to. Example: ['J-STRAT-3', 'J-RT-1']. Bidirectional with the holos_joints kanban."
+    },
+    "language": {
+      "type": "string",
+      "default": "en",
+      "description": "The primary language of the doc's content (ISO 639-1 code)."
+    },
+    "audience": {
+      "type": "string",
+      "enum": ["ai-agent", "human-researcher", "both"],
+      "default": "both",
+      "description": "The intended audience. 'ai-agent' = optimized for AI agent consumption (concise, structured); 'human-researcher' = optimized for human reading (narrative, exploratory); 'both' = balanced."
+    },
+    "sensitivity": {
+      "type": "string",
+      "enum": ["public", "internal", "draft"],
+      "default": "public",
+      "description": "The doc's sensitivity level. 'public' = ready for public release; 'internal' = HoloOS-internal; 'draft' = work-in-progress."
+    },
+    "last_reviewed": {
+      "type": "string",
+      "description": "ISO 8601 timestamp of the last human or agent review."
+    },
+    "next_review": {
+      "type": "string",
+      "description": "ISO 8601 timestamp or human-readable trigger for the next review. Example: 'when 08.8.32 is revised' or '2026-08-01'."
+    },
+    "maintenance_owner": {
+      "type": "string",
+      "description": "The agent or human responsible for maintaining this doc. Example: 'the HoloOS steward + agent team'."
+    }
+  },
+  "additionalProperties": true
+}

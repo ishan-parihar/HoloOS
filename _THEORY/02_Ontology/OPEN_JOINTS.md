@@ -4,9 +4,18 @@
 > HoloOS ontology.** It is updated every R&D pass. Any agent working on the project
 > MUST consult this document to see the current research agenda.
 >
-> **Last updated:** 2026-07-03 (after 08.8.26)
-> **Total open joints:** 130+ across 21+ doc series (13 resolved, 117+ open)
+> **Last updated:** 2026-07-04 (after the _THEORY doc schema pass + KB holon schema brainstorm)
+> **Total open joints:** 226+ across 28+ doc series (13 resolved, 213+ open)
 > **Status legend:** 🔴 OPEN | 🟡 IN PROGRESS | 🟢 RESOLVED | ⚫ SUPERSEDED
+>
+> **⚠️ ARCHIVED DOC REFERENCES:** Joints sourced from docs 08.8.5, 08.8.6, 08.8.9,
+> 08.8.11, 08.8.13, 08.8.15, 08.8.17, 08.8.18, 08.8.19, 08.8.20, 08.8.21, 08.8.27, or
+> 08.8.28 reference docs that have been ARCHIVED to `99_ARCHIVE/08.8_Process_Artifacts/`
+> (per the 02_Ontology cleanup pass, 2026-07-04). The references remain valid — the
+> docs are preserved for provenance — but they are no longer in the canonical
+> `_THEORY/02_Ontology/` structure. The theses from these archived docs (where
+> canonical) have been incorporated into the foundational ontology docs or the
+> 08.8.x canonical docs that remain.
 
 ---
 
@@ -221,6 +230,100 @@
 | J-ACA-6 | 🔴 OPEN (same as J-COCA-1) | The cross-octave archetypal-classes | 08.8.26 §7 |
 | J-ACA-7 | 🔴 OPEN | The Transformation-class prediction | 08.8.26 §7 |
 
+### J-KBC (KB Correction + Cross-Octave Domains — Doc 08.8.31)
+| Joint | Status | Question | Source |
+|---|---|---|---|
+| J-KBC-1 | 🔴 OPEN | The _Gross/_Subtle/_Causal directory removal | 08.8.31 §6 |
+| J-KBC-2 | 🔴 OPEN | The General/ placement at the octave level | 08.8.31 §6 |
+| J-KBC-3 | 🔴 OPEN | The higher_octave_influences field schema | 08.8.31 §6 |
+| J-KBC-4 | 🔴 OPEN (same as J-STRAT-8) | The cross-octave science pattern-recognition query | 08.8.31 §6 |
+| J-KBC-5 | 🔴 OPEN | The DENSITY_SUBSTRATES decoration marking | 08.8.31 §6 |
+
+### J-STRAT (Intra-Holonic Stratification & General-Science Mapping — Doc 08.8.32)
+| Joint | Status | Question | Source |
+|---|---|---|---|
+| J-STRAT-1 | 🔴 OPEN | The four-quadrant stratification formalization (embedded/emergent × substrate/superstrate) | 08.8.32 §7 |
+| J-STRAT-2 | 🔴 OPEN (same as J-WIT-LOO-HS-1) | The three-temporal-perspectives formalization (current focal / Higher Self / M/B/S Totality) | 08.8.32 §7 |
+| J-STRAT-3 | 🔴 OPEN (same as J-COCA-5, J-WIT-LOO-COSM-4) | The cross-octave complex correspondence (Body↔N-1 Light-Medium, Mind↔N-2 Logos-Blueprint, Spirit↔N-3 Choice-Field) | 08.8.32 §7 |
+| J-STRAT-4 | 🔴 OPEN | The science's vertical-hierarchy instance articulation (D1-D7 per science) | 08.8.32 §7 |
+| J-STRAT-5 | 🔴 OPEN | The science's axial-hierarchy instance articulation (N-3 to N+1 per science) | 08.8.32 §7 |
+| J-STRAT-6 | 🟡 IN PROGRESS | The _Stratified_Influences.md document template (per general-science holon) — template + renderer + scaffold hook IMPLEMENTED in 08.8.33 pass | 08.8.32 §7 |
+| J-STRAT-7 | 🟡 IN PROGRESS | The synthesis-coordination-protocol implementation (7 hierarchies × 3 relations × 2 activations) — template + renderer + scaffold hook IMPLEMENTED in 08.8.33 pass | 08.8.32 §7 |
+| J-STRAT-8 | 🔴 OPEN (same as J-KBC-4) | The cross-octave pattern-recognition query CLI command | 08.8.32 §7 |
+| J-STRAT-9 | 🔴 OPEN | The witness-tradition hierarchy placement per science (and the placeholder upload) | 08.8.32 §7 |
+| J-STRAT-10 | 🔴 OPEN | The higher_octave_influences field schema extension (add N+1 + the Absolute) | 08.8.32 §7 |
+
+### J-WIT (Witness Docs — `03_Witnesses/`)
+| Joint | Status | Question | Source |
+|---|---|---|---|
+| J-WIT-LOO-COSM-1 | 🔴 OPEN | The "eighth density" framing reconciliation | `03_Witnesses/01_law_of_one/01_cosmology.md §5` |
+| J-WIT-LOO-COSM-2 | 🔴 OPEN | The Sub-Logos threshold (D5 vs S5) | `03_Witnesses/01_law_of_one/01_cosmology.md §5` |
+| J-WIT-LOO-COSM-3 | 🔴 OPEN | Pre-Free-Will octaves (the witness's silence) | `03_Witnesses/01_law_of_one/01_cosmology.md §5` |
+| J-WIT-LOO-COSM-4 | 🔴 OPEN (same as J-COCA-5, J-STRAT-3) | The cross-octave complex correspondence (witness corroborates chain, not content) | `03_Witnesses/01_law_of_one/01_cosmology.md §5` |
+| J-WIT-LOO-DEN-1 | 🔴 OPEN | The "eighth density" framing (density-spectrum instance) | `03_Witnesses/01_law_of_one/02_density_spectrum.md §5` |
+| J-WIT-LOO-DEN-2 | 🔴 OPEN | D3 polarity threshold (binary vs continuous) | `03_Witnesses/01_law_of_one/02_density_spectrum.md §5` |
+| J-WIT-LOO-DEN-3 | 🔴 OPEN | STS dissolution at D6 | `03_Witnesses/01_law_of_one/02_density_spectrum.md §5` |
+| J-WIT-LOO-DEN-4 | 🔴 OPEN | Sub-density structure (7 sub-densities per density) | `03_Witnesses/01_law_of_one/02_density_spectrum.md §5` |
+| J-WIT-LOO-RAY-1 | 🔴 OPEN (same as J-BHS-5) | Crystalline field-geometry physical correlate | `03_Witnesses/01_law_of_one/03_ray_centers.md §5` |
+| J-WIT-LOO-RAY-2 | 🔴 OPEN (same as J-MDS-9) | The 7-vs-8 vMeme discrepancy | `03_Witnesses/01_law_of_one/03_ray_centers.md §5` |
+| J-WIT-LOO-RAY-3 | 🔴 OPEN (same as J-BHS-6) | The DNA-Phantom Effect as Spirit S6 phase-locking | `03_Witnesses/01_law_of_one/03_ray_centers.md §5` |
+| J-WIT-LOO-RAY-4 | 🔴 OPEN (same as J-COCA-2) | The cross-octave ray-center content | `03_Witnesses/01_law_of_one/03_ray_centers.md §5` |
+| J-WIT-LOO-HS-1 | 🔴 OPEN (same as J-STRAT-2) | The "three points in a circle" formalization | `03_Witnesses/01_law_of_one/04_higher_self.md §5` |
+| J-WIT-LOO-HS-2 | 🔴 OPEN | The mid-seventh-density mechanism | `03_Witnesses/01_law_of_one/04_higher_self.md §5` |
+| J-WIT-LOO-HS-3 | 🔴 OPEN | The Magical Personality access-pattern | `03_Witnesses/01_law_of_one/04_higher_self.md §5` |
+| J-WIT-LOO-HS-4 | 🔴 OPEN | The cross-holon scope (Higher Self at non-person scales) | `03_Witnesses/01_law_of_one/04_higher_self.md §5` |
+| J-WIT-LOO-MBS-1 | 🔴 OPEN | The "parallel developments" formalization | `03_Witnesses/01_law_of_one/05_mbs_totality.md §5` |
+| J-WIT-LOO-MBS-2 | 🔴 OPEN | The Totality-vs-Higher-Self distinction | `03_Witnesses/01_law_of_one/05_mbs_totality.md §5` |
+| J-WIT-LOO-MBS-3 | 🔴 OPEN | The "thought-form" substrate | `03_Witnesses/01_law_of_one/05_mbs_totality.md §5` |
+| J-WIT-LOO-MBS-4 | 🔴 OPEN | The cross-density scope (Totality at non-person scales) | `03_Witnesses/01_law_of_one/05_mbs_totality.md §5` |
+| J-WIT-LOO-MBS-5 | 🔴 OPEN | The Totality's role in incarnation programming | `03_Witnesses/01_law_of_one/05_mbs_totality.md §5` |
+| J-WIT-LOO-HB-1 | 🔴 OPEN | The 51% / 95% thresholds derivation | `03_Witnesses/01_law_of_one/06_healing_and_balancing.md §5` |
+| J-WIT-LOO-HB-2 | 🔴 OPEN | The healer-as-conduit cross-scale scope | `03_Witnesses/01_law_of_one/06_healing_and_balancing.md §5` |
+| J-WIT-LOO-HB-3 | 🔴 OPEN | The Veil's D3-specificity vs general phase-transition membrane | `03_Witnesses/01_law_of_one/06_healing_and_balancing.md §5` |
+| J-WIT-LOO-HB-4 | 🔴 OPEN | The crystallization mechanism (C-axis vs S5 stage) | `03_Witnesses/01_law_of_one/06_healing_and_balancing.md §5` |
+| J-WIT-LOO-ET-1 | 🔴 OPEN | The cross-holon scope of energy transfer | `03_Witnesses/01_law_of_one/07_energy_transfers.md §5` |
+| J-WIT-LOO-ET-2 | 🔴 OPEN | The "voltage" formalization | `03_Witnesses/01_law_of_one/07_energy_transfers.md §5` |
+| J-WIT-LOO-ET-3 | 🔴 OPEN | The baffling mechanism (structural vs metabolic) | `03_Witnesses/01_law_of_one/07_energy_transfers.md §5` |
+| J-WIT-LOO-ET-4 | 🔴 OPEN | The directional-commitment asymmetry (51% vs 95%) | `03_Witnesses/01_law_of_one/07_energy_transfers.md §5` |
+| J-WIT-DEV-1 | 🔴 OPEN | Pending upload — developmental-psychology witness tradition | `03_Witnesses/02_developmental_psychology/00_index.md §3` |
+| J-WIT-BIO-1 | 🔴 OPEN | Pending upload — biology witness tradition | `03_Witnesses/03_biology/00_index.md §3` |
+| J-WIT-PHY-1 | 🔴 OPEN | Pending upload — physics witness tradition | `03_Witnesses/04_physics/00_index.md §3` |
+| J-WIT-XT-1 | 🔴 OPEN | Pending upload — cross-tradition witness collection | `03_Witnesses/05_cross_tradition/00_index.md §3` |
+
+### J-RT (Red-Team Stratification Correction — Doc 08.8.33)
+| Joint | Status | Question | Source |
+|---|---|---|---|
+| J-RT-1 | 🔴 OPEN | The 3×2 corrected matrix validation (generalizes to all D, octaves, realms, complexes, scales?) | 08.8.33 §5 |
+| J-RT-2 | 🔴 OPEN | The constitutive-ground relation formalization (orthogonal vs deepest-substrate?) | 08.8.33 §5 |
+| J-RT-3 | 🔴 OPEN | The developmental-attractor relation formalization (distinct vs future-superstrate?) | 08.8.33 §5 |
+| J-RT-4 | 🔴 OPEN (same as J-WIT-LOO-HS-4) | The D1 Higher-Self question (does a D1 holon have a Higher Self?) | 08.8.33 §5 |
+| J-RT-5 | 🔴 OPEN | The S-axis cross-cut validation (generalizes across all complexes, or Mind-specific?) | 08.8.33 §5 |
+| J-RT-6 | 🔴 OPEN (same as J-STRAT-7) | The 7-hierarchy synthesis model (lesser-cycle vertical S1-S7 is now distinct) | 08.8.33 §5 |
+| J-RT-7 | 🔴 OPEN | The bidirectional reciprocity formalization (other bidirectional pathways?) | 08.8.33 §5 |
+| J-RT-8 | 🟡 IN PROGRESS | The 08.8.32 §1.2 excision (Superseded Notice added; full excision pending) | 08.8.33 §5 |
+
+### J-KBS (KB Holon Schema Brainstorm — `_CREATION/_KB_HOLON_SCHEMA_BRAINSTORM.md`)
+| Joint | Status | Question | Source |
+|---|---|---|---|
+| J-KBS-1 | 🔴 OPEN | The v6.0 → v7.0 migration script (preserve valid fields, mark deprecated, add new) | `_CREATION/_KB_HOLON_SCHEMA_BRAINSTORM.md §8` |
+| J-KBS-2 | 🔴 OPEN (same as J-KBS-7) | The domain-specific extension sub-schemas (psychology, biology, etc.) | `_CREATION/_KB_HOLON_SCHEMA_BRAINSTORM.md §8` |
+| J-KBS-3 | 🔴 OPEN | The general-holon placement validation (general-holons at _Octave_N/General/) | `_CREATION/_KB_HOLON_SCHEMA_BRAINSTORM.md §8` |
+| J-KBS-4 | 🔴 OPEN (same as J-STRAT-6) | The stratified_influences field auto-generation from coordinate | `_CREATION/_KB_HOLON_SCHEMA_BRAINSTORM.md §8` |
+| J-KBS-5 | 🔴 OPEN (same as J-STRAT-8, J-KBC-4) | The cross-octave holon pattern-recognition query | `_CREATION/_KB_HOLON_SCHEMA_BRAINSTORM.md §8` |
+| J-KBS-6 | 🔴 OPEN | The holon_id wildcard format (H.N.D*.S*.C*.R*.psychology for general-holons) | `_CREATION/_KB_HOLON_SCHEMA_BRAINSTORM.md §8` |
+| J-KBS-7 | 🔴 OPEN (same as J-KBS-2) | The extensions registry (which domains are valid, what their sub-schemas are) | `_CREATION/_KB_HOLON_SCHEMA_BRAINSTORM.md §8` |
+
+### J-THEORY-DOCS (The _THEORY Doc Schema Pass — 2026-07-04)
+| Joint | Status | Question | Source |
+|---|---|---|---|
+| J-THEORY-DOCS-1 | 🟡 IN PROGRESS | The 113 docs missing doc_id — need manual assignment (doc_ids are semantic) | `theory_doc.schema.json` validation |
+| J-THEORY-DOCS-2 | 🟡 IN PROGRESS | The 30 docs missing frontmatter entirely — need frontmatter added | `theory_doc.schema.json` validation |
+| J-THEORY-DOCS-3 | 🔴 OPEN | The 240 broken related-document links — paths point to renamed/moved docs | `theory_doc.schema.json` validation |
+| J-THEORY-DOCS-4 | 🔴 OPEN | The 23 realm-subdir mismatches — old realm values (ontology, system_architecture) need correction | `theory_doc.schema.json` validation |
+| J-THEORY-DOCS-5 | 🔴 OPEN | The 24 broken witness-source links — paths point to missing raw artifacts | `theory_doc.schema.json` validation |
+| J-THEORY-DOCS-6 | 🔴 OPEN | The holos validate integration — theory-docs validation should be part of `holos validate` | `_INSTRUMENTS/lib/validate.py` |
+| J-THEORY-DOCS-7 | 🔴 OPEN | The 7-KBS holon-schema v7.0 implementation (the actual schema file + migration) | `_CREATION/_KB_HOLON_SCHEMA_BRAINSTORM.md §5` |
+
 ### J-CLI (CLI Architecture — Doc 08.8.13, 08.8.21)
 | Joint | Status | Question | Source |
 |---|---|---|---|
@@ -260,6 +363,9 @@
 - J-PDG-7: D1→D2→D3 recapitulation validation (testable prediction)
 - J-ACA-1: The 5th dimension question (does a new dimension emerge at D4+?)
 - J-ACA-7: The Transformation-class prediction (can we predict WHICH type of Transformation?)
+- J-STRAT-1: The four-quadrant stratification formalization (embedded/emergent × substrate/superstrate — foundational for the intra-holonic architecture)
+- J-STRAT-3: The cross-octave complex correspondence (validates Body↔N-1, Mind↔N-2, Spirit↔N-3 mapping)
+- J-STRAT-7: The synthesis-coordination-protocol implementation (operationalizes the 6-hierarchy × 4-quadrant synthesis)
 
 **MEDIUM PRIORITY (enhancing R&D):**
 - J-PF-1 through J-PF-8: The 8 phenomenological-fracture joints (awaiting user approval)
@@ -267,6 +373,10 @@
 - J-COCA-6: Sub-agent syntheses integration
 - J-HDG-6: Parallel co-evolution modeling
 - J-ACA-5: The 22 named archetypes vs 32 archetypal-classes reconciliation
+- J-KBC-1 through J-KBC-5: The KB-structure correction implementation (per 08.8.31)
+- J-STRAT-4, J-STRAT-5: The per-science vertical/axial hierarchy articulations
+- J-STRAT-6: The _Stratified_Influences.md document template
+- J-WIT-DEV-1, J-WIT-BIO-1, J-WIT-PHY-1, J-WIT-XT-1: The pending witness-tradition uploads
 
 **LOW PRIORITY (incremental improvement):**
 - J-HUS-3 through J-HUS-6: Semantics protocol refinement

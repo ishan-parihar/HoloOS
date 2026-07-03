@@ -1,12 +1,13 @@
 ---
 synthesis_status: canonical
 generated_by: epistemology-method-of-inquiry
-generated_at: 2026-06-01T00:00:00Z
+generated_at: 2026-06-01 00:00:00+00:00
 realm: epistemology
 holon_id: meta-theory-core
-subtitle: "The Master Frame — Why Ontology Must Be Derived and Validated, and How the Epistemology Grounds It"
+subtitle: The Master Frame — Why Ontology Must Be Derived and Validated, and How the
+  Epistemology Grounds It
+scope_notice: canonical
 ---
-
 # The Method of Holonic Inquiry
 
 ## 1. The Premise

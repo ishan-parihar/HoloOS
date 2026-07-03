@@ -1,8 +1,10 @@
 ---
 synthesis_status: published
 generated_by: refactor-compression
+realm: archive
+scope_notice: provenance-only
+generated_at: 2026-07-04T04:14:27+0530
 ---
-
 # The Architecture of Consciousness: Mapping the Dynamics of the Emergent and Submergent Shadows
 
 ## Introduction: Redefining the Cartography of the Unconscious and its Evolutionary Trajectory

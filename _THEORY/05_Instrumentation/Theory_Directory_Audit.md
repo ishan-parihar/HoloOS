@@ -1,11 +1,12 @@
 ---
 synthesis_status: canonical-hypothesis
 generated_by: theory-directory-audit
-generated_at: 2026-07-03T00:00:00+05:30
-realm: system_architecture
-subtitle: "Full Audit of _THEORY/ Directory — Identifying Redundancy, Fragmentation, and Structural Incoherence Across the Entire Theoretical Foundation"
+generated_at: 2026-07-03 00:00:00+05:30
+realm: instrumentation
+subtitle: Full Audit of _THEORY/ Directory — Identifying Redundancy, Fragmentation,
+  and Structural Incoherence Across the Entire Theoretical Foundation
+scope_notice: canonical
 ---
-
 # _THEORY/ Directory Audit — Full Ponytail Pass
 
 > **Scope:** The entire `_THEORY/` directory (excluding `99_ARCHIVE/`), covering 10 subdirectories

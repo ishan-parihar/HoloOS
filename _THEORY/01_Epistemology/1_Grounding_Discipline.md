@@ -1,12 +1,12 @@
 ---
 synthesis_status: canonical
 generated_by: epistemology-method-of-inquiry
-generated_at: 2026-06-01T00:00:00Z
+generated_at: 2026-06-01 00:00:00+00:00
 realm: epistemology
 holon_id: meta-theory-core
-subtitle: "The Five Rules That Govern What May Enter the Ontology and How"
+subtitle: The Five Rules That Govern What May Enter the Ontology and How
+scope_notice: canonical
 ---
-
 # The Grounding Discipline
 
 The rules below govern *derivation*. They are the difference between an ontology that is

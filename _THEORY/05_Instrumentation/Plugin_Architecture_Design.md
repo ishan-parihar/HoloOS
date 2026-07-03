@@ -1,3 +1,7 @@
+---
+realm: instrumentation
+generated_at: 2026-07-04T04:14:27+0530
+---
 # Plugin Architecture Design: Generalizing HoloOS Beyond Integral Theory
 
 > **Status**: Design Document — not yet implemented

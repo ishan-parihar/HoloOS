@@ -1,23 +1,24 @@
 ---
 synthesis_status: canonical-hypothesis
 generated_by: infrastructure-audit-and-upgrade-plan
-generated_at: 2026-07-03T00:00:00+05:30
-realm: system_architecture
+generated_at: 2026-07-03 00:00:00+05:30
+realm: instrumentation
 holon_id: meta-theory-core
 read_order: 99
 related_documents:
-  - _THEORY/01_Epistemology/0_Method_of_Holonic_Inquiry.md
-  - _THEORY/01_Epistemology/1_Grounding_Discipline.md
-  - _THEORY/01_Epistemology/2_Red_Team_Protocol.md
-  - _THEORY/01_Epistemology/3_Derivation_Patterns.md
-  - _THEORY/01_Epistemology/4_Type_Validation_Protocol.md
-  - _THEORY/02_Ontology/00_Complete_Holonic_Architecture.md
-  - _THEORY/02_Ontology/02_Engine/20_Attractor_Field_Model.md
-  - _THEORY/04_Octave_Research/Cross_Octave/CLI_Gap_Analysis.md
-  - implementation_plan.md
-subtitle: "A File-by-File Audit of the HoloOS Infrastructure Against the Epistemological Method, and a Phased Roadmap to Enable AI-Agent Operations at Full Capability"
+- _THEORY/01_Epistemology/0_Method_of_Holonic_Inquiry.md
+- _THEORY/01_Epistemology/1_Grounding_Discipline.md
+- _THEORY/01_Epistemology/2_Red_Team_Protocol.md
+- _THEORY/01_Epistemology/3_Derivation_Patterns.md
+- _THEORY/01_Epistemology/4_Type_Validation_Protocol.md
+- _THEORY/02_Ontology/00_Complete_Holonic_Architecture.md
+- _THEORY/02_Ontology/02_Engine/20_Attractor_Field_Model.md
+- _THEORY/04_Octave_Research/Cross_Octave/CLI_Gap_Analysis.md
+- implementation_plan.md
+subtitle: A File-by-File Audit of the HoloOS Infrastructure Against the Epistemological
+  Method, and a Phased Roadmap to Enable AI-Agent Operations at Full Capability
+scope_notice: canonical
 ---
-
 # Infrastructure Audit and Upgrade Plan
 
 > **Read alongside:** [`01_Epistemology/`](../01_Epistemology/0_Method_of_Holonic_Inquiry.md) (the

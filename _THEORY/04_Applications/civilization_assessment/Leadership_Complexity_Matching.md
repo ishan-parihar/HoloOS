@@ -1,3 +1,7 @@
+---
+realm: applications
+generated_at: 2026-07-04T04:14:27+0530
+---
 Here is a comprehensive **Leadership-Complexity Matching Framework** grounded in research, applicable to CivilizationOS leadership selection.
 
 ***

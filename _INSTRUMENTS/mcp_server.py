@@ -377,6 +377,70 @@ TOOLS = [
             },
         },
     ),
+    # ── Open-Joints Kanban (per 08.8.33 §4.3) ──
+    Tool(
+        name="holos_joints",
+        description="Open-Joints Kanban — track R&D open joints with status, tags, linked holons, priority. The kanban is the R&D-process management tool: use it to find open work, tag joints by topic, link joints to specific holons in the KB, and mark joints as resolved. Per 08.8.33 §4.3.",
+        inputSchema={
+            "type": "object",
+            "properties": {
+                "action": {"type": "string", "enum": ["list", "show", "stats", "tag", "untag", "link", "unlink", "same_as", "by_tag", "by_holon", "board"],
+                           "description": "Which action: list (filter joints), show (one joint in detail), stats (summary), tag/untag (add/remove a tag), link/unlink (link/unlink a holon), same_as (mark two joints as duplicates), by_tag/by_holon (group views), board (kanban board)"},
+                "joint_id": {"type": "string", "description": "Joint ID (e.g., J-STRAT-3) — for show/tag/untag/link/unlink/same_as"},
+                "tag": {"type": "string", "description": "Tag name — for tag/untag"},
+                "holon_id": {"type": "string", "description": "Holon ID in the KB — for link/unlink"},
+                "other_id": {"type": "string", "description": "Other joint ID — for same_as"},
+                "status": {"type": "string", "enum": ["OPEN", "IN PROGRESS", "PARTIALLY RESOLVED", "RESOLVED", "SUPERSEDED"],
+                           "description": "Filter by status — for list"},
+                "series": {"type": "string", "description": "Filter by series (e.g., J-STRAT, J-WIT) — for list"},
+                "priority": {"type": "string", "enum": ["HIGH", "MEDIUM", "LOW"], "description": "Filter by priority — for list"},
+            },
+            "required": ["action"],
+        },
+    ),
+    # ── Stratified Influences (per 08.8.33 §4.1 — J-STRAT-6) ──
+    Tool(
+        name="holos_stratified_influences",
+        description="Generate or read the _Stratified_Influences.md document for a holon — the 3×2 corrected stratification map (constitutive-ground / strate-proper / developmental-attractor × embedded / emergent). Per 08.8.33 §4.1 (J-STRAT-6 implemented).",
+        inputSchema={
+            "type": "object",
+            "properties": {
+                "action": {"type": "string", "enum": ["read", "render"],
+                           "description": "read (fetch an existing _Stratified_Influences.md) or render (generate from a holon's _meta.yaml coordinate)"},
+                "holon_id": {"type": "string", "description": "Holon ID — for read"},
+                "coordinate": {"type": "object", "description": "Coordinate for render — {octave, density, sub_density, collectivity, realm, slug, name}",
+                               "properties": {
+                                   "octave": {"type": "string"},
+                                   "density": {"type": "integer"},
+                                   "sub_density": {"type": "integer"},
+                                   "collectivity": {"type": "number"},
+                                   "realm": {"type": "string"},
+                                   "slug": {"type": "string"},
+                                   "name": {"type": "string"},
+                               }},
+            },
+            "required": ["action"],
+        },
+    ),
+    # ── _THEORY Doc Management (per the _THEORY doc schema pass, 2026-07-04) ──
+    Tool(
+        name="holos_theory_docs",
+        description="_THEORY/ doc management — the canonical AI-agent interface for managing all _THEORY/ docs (epistemology, ontology, witnesses, applications, instrumentation, archive) WITHOUT native read/write tools. List, show, validate (against theory_doc.schema.json), lint, and auto-fix doc frontmatter. Per the _THEORY doc schema pass (2026-07-04).",
+        inputSchema={
+            "type": "object",
+            "properties": {
+                "action": {"type": "string", "enum": ["list", "show", "validate", "lint", "fix", "stats"],
+                           "description": "Which action: list (filter docs), show (one doc in detail), validate (against schema), lint (structural issues), fix (auto-fix common frontmatter issues), stats (summary statistics)"},
+                "path": {"type": "string", "description": "Relative path for show/validate/lint/fix (e.g., '02_Ontology/00.md'). Omit for validate/lint/fix to act on ALL docs."},
+                "realm": {"type": "string", "description": "Filter by realm — for list. One of: epistemology, ontological_architecture, witness, applications, instrumentation, archive"},
+                "subdir": {"type": "string", "description": "Filter by subdir — for list. E.g., '02_Ontology'"},
+                "status": {"type": "string", "description": "Filter by synthesis_status — for list"},
+                "tag": {"type": "string", "description": "Filter by tag — for list"},
+                "dry_run": {"type": "boolean", "description": "For fix — preview fixes without writing"},
+            },
+            "required": ["action"],
+        },
+    ),
 ]
 
 
@@ -667,6 +731,154 @@ def _call_tool(name: str, args: dict) -> str:
                     docs.append({"file": str(md.relative_to(subdir)), "lines": lines, "title": title})
                 return json.dumps({"subdir": subdir_name, "docs": docs})
             return json.dumps({"error": f"Unknown action: {action}"})
+        # ── Open-Joints Kanban (per 08.8.33 §4.3) ──
+        if name == "holos_joints":
+            from lib.open_joints import OpenJointsKanban
+            k = OpenJointsKanban()
+            k.load()
+            action = args.get("action", "board")
+            if action == "list":
+                joints = k.list_joints(
+                    status=args.get("status"),
+                    series=args.get("series"),
+                    tag=args.get("tag"),
+                    linked_holon=args.get("holon_id"),
+                    priority=args.get("priority"),
+                )
+                return json.dumps({"count": len(joints), "joints": [j.to_dict() for j in joints]}, default=str)
+            elif action == "show":
+                joint = k.get_joint(args.get("joint_id", ""))
+                if not joint:
+                    return json.dumps({"error": f"Joint not found: {args.get('joint_id')}"})
+                return json.dumps(joint.to_dict(), default=str)
+            elif action == "stats":
+                return json.dumps(k.stats(), default=str)
+            elif action == "tag":
+                ok = k.add_tag(args["joint_id"], args["tag"])
+                if ok:
+                    k.save()
+                return json.dumps({"ok": ok, "joint_id": args["joint_id"], "tag": args["tag"]})
+            elif action == "untag":
+                ok = k.remove_tag(args["joint_id"], args["tag"])
+                if ok:
+                    k.save()
+                return json.dumps({"ok": ok, "joint_id": args["joint_id"], "tag": args["tag"]})
+            elif action == "link":
+                ok = k.link_holon(args["joint_id"], args["holon_id"])
+                if ok:
+                    k.save()
+                return json.dumps({"ok": ok, "joint_id": args["joint_id"], "holon_id": args["holon_id"]})
+            elif action == "unlink":
+                ok = k.unlink_holon(args["joint_id"], args["holon_id"])
+                if ok:
+                    k.save()
+                return json.dumps({"ok": ok, "joint_id": args["joint_id"], "holon_id": args["holon_id"]})
+            elif action == "same_as":
+                ok = k.add_same_as(args["joint_id"], args["other_id"])
+                if ok:
+                    k.save()
+                return json.dumps({"ok": ok, "joint_id": args["joint_id"], "other_id": args["other_id"]})
+            elif action == "by_tag":
+                return json.dumps({"tags": {t: [j.to_dict() for j in js] for t, js in k._joints_by_tag.items()}}, default=str)
+            elif action == "by_holon":
+                return json.dumps({"holons": {h: [j.to_dict() for j in js] for h, js in k._joints_by_holon.items()}}, default=str)
+            elif action == "board":
+                return json.dumps({"kanban": k.format_kanban()})
+            return json.dumps({"error": f"Unknown action: {action}"})
+        # ── Stratified Influences (per 08.8.33 §4.1 — J-STRAT-6) ──
+        if name == "holos_stratified_influences":
+            action = args.get("action", "render")
+            if action == "read":
+                holon_id = args.get("holon_id", "")
+                # Find the holon's directory
+                from lib.holon import find_holon_by_id
+                h = find_holon_by_id(holon_id)
+                if not h:
+                    return json.dumps({"error": f"Holon not found: {holon_id}"})
+                si_path = h.path / "_STRATIFIED_INFLUENCES.md"
+                if not si_path.exists():
+                    return json.dumps({"error": f"_STRATIFIED_INFLUENCES.md not found for {holon_id}"})
+                return json.dumps({"holon_id": holon_id, "content": si_path.read_text()})
+            elif action == "render":
+                from lib.templates import TemplateRenderer
+                r = TemplateRenderer()
+                coord = args.get("coordinate", {})
+                ctx = {
+                    "holon_id": f"H.{coord.get('octave', 'N')}.D{coord.get('density', 3)}.S{coord.get('sub_density', 3)}.C{int(coord.get('collectivity', 0))}.{coord.get('realm', 'Gross')[0]}.{coord.get('slug', 'unknown')}",
+                    "slug": coord.get("slug", "unknown"),
+                    "name": coord.get("name", "Unknown"),
+                    "holon_type": "thing",
+                    "scale_code": "S20",
+                    "type_code": "T00",
+                    "canonical_parent": None,
+                    "canonical_path": "/",
+                    "octave": coord.get("octave", "N"),
+                    "density": coord.get("density", 3),
+                    "sub_density": coord.get("sub_density", 3),
+                    "collectivity": coord.get("collectivity", 0.0),
+                    "realm": coord.get("realm", "Gross"),
+                }
+                files = r.render_holon_root(None, ctx)
+                return json.dumps({"content": files.get("_STRATIFIED_INFLUENCES.md", "")})
+            return json.dumps({"error": f"Unknown action: {action}"})
+        # ── _THEORY Doc Management (per the _THEORY doc schema pass, 2026-07-04) ──
+        if name == "holos_theory_docs":
+            from lib.theory_docs import TheoryDocRegistry
+            reg = TheoryDocRegistry()
+            reg.load()
+            action = args.get("action", "stats")
+            if action == "list":
+                docs = reg.list_docs(
+                    realm=args.get("realm"),
+                    subdir=args.get("subdir"),
+                    status=args.get("status"),
+                    tag=args.get("tag"),
+                )
+                return json.dumps({"count": len(docs), "docs": [d.to_dict() for d in docs]}, default=str)
+            elif action == "show":
+                doc = reg.get_doc(args.get("path", ""))
+                if not doc:
+                    return json.dumps({"error": f"Doc not found: {args.get('path')}"})
+                return json.dumps(doc.to_dict(), default=str)
+            elif action == "validate":
+                path = args.get("path")
+                if path:
+                    doc = reg.get_doc(path)
+                    if not doc:
+                        return json.dumps({"error": f"Doc not found: {path}"})
+                    issues = reg.validate_doc(doc)
+                    return json.dumps({"path": path, "issues": [i.to_dict() for i in issues]}, default=str)
+                else:
+                    issues_by_doc = reg.validate_all()
+                    return json.dumps({"docs_with_issues": len(issues_by_doc),
+                                       "issues": {k: [i.to_dict() for i in v] for k, v in issues_by_doc.items()}}, default=str)
+            elif action == "lint":
+                path = args.get("path")
+                if path:
+                    doc = reg.get_doc(path)
+                    if not doc:
+                        return json.dumps({"error": f"Doc not found: {path}"})
+                    issues = reg.lint_doc(doc)
+                    return json.dumps({"path": path, "issues": [i.to_dict() for i in issues]}, default=str)
+                else:
+                    issues_by_doc = reg.lint_all()
+                    return json.dumps({"docs_with_issues": len(issues_by_doc),
+                                       "issues": {k: [i.to_dict() for i in v] for k, v in issues_by_doc.items()}}, default=str)
+            elif action == "fix":
+                path = args.get("path")
+                dry_run = args.get("dry_run", False)
+                if path:
+                    doc = reg.get_doc(path)
+                    if not doc:
+                        return json.dumps({"error": f"Doc not found: {path}"})
+                    fixes = reg.fix_doc(doc, dry_run=dry_run)
+                    return json.dumps({"path": path, "fixes": fixes, "dry_run": dry_run})
+                else:
+                    fixes_by_doc = reg.fix_all(dry_run=dry_run)
+                    return json.dumps({"docs_fixed": len(fixes_by_doc), "fixes": fixes_by_doc, "dry_run": dry_run})
+            elif action == "stats":
+                return json.dumps(reg.stats(), default=str)
+            return json.dumps({"error": f"Unknown action: {action}"})
         return json.dumps({"error": f"Unknown tool: {name}"})
     except Exception as e:
         return json.dumps({"error": str(e), "tool": name})
@@ -695,7 +907,7 @@ async def run_stdio():
 
 
 def main():
-    parser = argparse.ArgumentParser(description="HoloOS MCP Server — 28 tools for AI agents")
+    parser = argparse.ArgumentParser(description="HoloOS MCP Server — 31 tools for AI agents")
     parser.add_argument("--http", type=int, help="Run on HTTP port (default: stdio)")
     args = parser.parse_args()
 
@@ -711,7 +923,7 @@ def main():
 
     # Default: stdio transport
     import asyncio
-    print("HoloOS MCP server starting on stdio (28 tools registered)", file=sys.stderr)
+    print("HoloOS MCP server starting on stdio (31 tools registered)", file=sys.stderr)
     asyncio.run(run_stdio())
 
 

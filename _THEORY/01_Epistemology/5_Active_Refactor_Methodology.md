@@ -1,24 +1,26 @@
 ---
 synthesis_status: canonical-hypothesis
 generated_by: epistemology-active-refactor-methodology
-generated_at: 2026-07-03T00:00:00+05:30
+generated_at: 2026-07-03 00:00:00+05:30
 realm: epistemology
 holon_id: meta-theory-core
-subtitle: "The Active Refactor Methodology — How HoloOS Refactors and Updates Ontological Docs in Real-Time; The Successor-Agent-Ready Method for Continuing the Work Without Context-Memory"
+subtitle: The Active Refactor Methodology — How HoloOS Refactors and Updates Ontological
+  Docs in Real-Time; The Successor-Agent-Ready Method for Continuing the Work Without
+  Context-Memory
 related_documents:
-  - 0_Method_of_Holonic_Inquiry.md
-  - 1_Grounding_Discipline.md
-  - 2_Red_Team_Protocol.md
-  - 3_Derivation_Patterns.md
-  - 4_Type_Validation_Protocol.md
-  - provenance/dual_metabolism_derivation.md
-  - ../02_Ontology/08.8.5_Post_Redesign_Audit.md
-  - ../02_Ontology/08.8.6_Ontological_Foundations_Audit.md
-  - ../02_Ontology/08.8.7_Primal_Distortion_Genesis_Theorem.md
-  - ../02_Ontology/08.8.8_Quantum_Realm_Backtrace.md
-  - ../02_Ontology/08.8.9_Depth_Asymmetry_and_Epistemology_Audit.md
+- 0_Method_of_Holonic_Inquiry.md
+- 1_Grounding_Discipline.md
+- 2_Red_Team_Protocol.md
+- 3_Derivation_Patterns.md
+- 4_Type_Validation_Protocol.md
+- provenance/dual_metabolism_derivation.md
+- ../02_Ontology/08.8.5_Post_Redesign_Audit.md
+- ../02_Ontology/08.8.6_Ontological_Foundations_Audit.md
+- ../02_Ontology/08.8.7_Primal_Distortion_Genesis_Theorem.md
+- ../02_Ontology/08.8.8_Quantum_Realm_Backtrace.md
+- ../02_Ontology/08.8.9_Depth_Asymmetry_and_Epistemology_Audit.md
+scope_notice: canonical
 ---
-
 # The Active Refactor Methodology
 
 > **Why this document exists.** The original epistemology (docs 0-4) describes how to

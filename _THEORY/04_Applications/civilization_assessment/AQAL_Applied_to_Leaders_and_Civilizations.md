@@ -1,3 +1,7 @@
+---
+realm: applications
+generated_at: 2026-07-04T04:14:27+0530
+---
 # Applying Ken Wilber's AQAL Quadrants to Leaders and Civilizations
 
 ## Overview of AQAL and the Four Quadrants

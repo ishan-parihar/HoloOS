@@ -1,8 +1,10 @@
 ---
 synthesis_status: published
 generated_by: refactor-compression
+realm: archive
+scope_notice: provenance-only
+generated_at: 2026-07-04T04:14:27+0530
 ---
-
 # Unified Stage Theory: The Sub-Octave Architecture of 3rd-to-4th Density Consciousness
 
 ## Integrating the Law of One Energy Ray Centers with Integral Theory Stages Across the AQAL Quadrants

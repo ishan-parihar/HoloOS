@@ -1,16 +1,17 @@
 ---
 synthesis_status: canonical-hypothesis
 generated_by: ontology-structural-audit-and-reorganization-plan
-generated_at: 2026-07-03T00:00:00+05:30
-realm: system_architecture
+generated_at: 2026-07-03 00:00:00+05:30
+realm: instrumentation
 holon_id: meta-theory-core
-subtitle: "The Ponytail Pass — A Complete Structural Audit of _THEORY/02_Ontology/ and a Holonic-Hierarchy Reorganization Plan"
+subtitle: The Ponytail Pass — A Complete Structural Audit of _THEORY/02_Ontology/
+  and a Holonic-Hierarchy Reorganization Plan
 related_documents:
-  - _THEORY/02_Ontology/README.md
-  - _THEORY/02_Ontology/00_Complete_Holonic_Architecture.md
-  - _THEORY/08_System_Architecture/Infrastructure_Audit_and_Upgrade_Plan.md
+- _THEORY/02_Ontology/README.md
+- _THEORY/02_Ontology/00_Complete_Holonic_Architecture.md
+- _THEORY/08_System_Architecture/Infrastructure_Audit_and_Upgrade_Plan.md
+scope_notice: canonical
 ---
-
 # Ontology Structural Audit & Reorganization Plan
 
 > **The "ponytail pass."** This document is a complete structural audit of the
