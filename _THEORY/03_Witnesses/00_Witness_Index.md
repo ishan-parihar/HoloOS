@@ -31,6 +31,7 @@ related_documents:
 | `W-LOO-MBS` | [`05_mbs_totality.md`](./01_law_of_one/05_mbs_totality.md) | `_raw/mbs_totality.json` | The octave-boundary totality (Mind/Body/Spirit Totality); the unmanifested-realm influence (per 08.8.31 §3.4) |
 | `W-LOO-HB`  | [`06_healing_and_balancing.md`](./01_law_of_one/06_healing_and_balancing.md) | `_raw/healing.json` + `_raw/balancing.json` | Contact-boundary dynamics; Catalyst↔Experience flow regulation; phase-transition balancing protocol |
 | `W-LOO-ET`  | [`07_energy_transfers.md`](./01_law_of_one/07_energy_transfers.md) | `_raw/et_fundamentals.json` + `_raw/et_transfer_types.json` + `_raw/et_concept_relationships.json` + `_raw/et_ontology.json` (4 files) | Catalyst↔Experience flow mechanics; the energy-transfer family as cross-holon metabolic exchange |
+| `W-LOO-DMIND` | [`08_disciplines_of_mind.md`](./01_law_of_one/08_disciplines_of_mind.md) | `_raw/disciplines_of_mind.json` + `_raw/disciplines_of_body.json` + `_raw/disciplines_of_spirit.json` (3 files) | The 5-step polarity-balancing protocol; the Mind complex's optimization mechanism; the silence-threshold + charge-antithesis balancing + geometrical-overview |
 
 ### 1.2 Developmental Psychology (`02_developmental_psychology/`) — placeholder
 

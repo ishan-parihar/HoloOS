@@ -4,8 +4,8 @@
 > HoloOS ontology.** It is updated every R&D pass. Any agent working on the project
 > MUST consult this document to see the current research agenda.
 >
-> **Last updated:** 2026-07-04 (after 08.8.34 doc-holon schema + 08.8.35 KB-holon schema + graphical CLI)
-> **Total open joints:** 240+ across 30+ doc series (13 resolved, 227+ open)
+> **Last updated:** 2026-07-04 (after 08.8.36 polarity-balancing protocol + W-LOO-DMIND witness)
+> **Total open joints:** 251+ across 31+ doc series (13 resolved, 238+ open)
 > **Status legend:** 🔴 OPEN | 🟡 IN PROGRESS | 🟢 RESOLVED | ⚫ SUPERSEDED
 >
 > **⚠️ ARCHIVED DOC REFERENCES:** Joints sourced from docs 08.8.5, 08.8.6, 08.8.9,
@@ -289,6 +289,10 @@
 | J-WIT-BIO-1 | 🔴 OPEN | Pending upload — biology witness tradition | `03_Witnesses/03_biology/00_index.md §3` |
 | J-WIT-PHY-1 | 🔴 OPEN | Pending upload — physics witness tradition | `03_Witnesses/04_physics/00_index.md §3` |
 | J-WIT-XT-1 | 🔴 OPEN | Pending upload — cross-tradition witness collection | `03_Witnesses/05_cross_tradition/00_index.md §3` |
+| J-WIT-LOO-DMIND-1 | 🔴 OPEN (same as J-POL-1) | The 5-step protocol cross-scale validation (generalizes to all D1-D7?) | `03_Witnesses/01_law_of_one/08_disciplines_of_mind.md §5` |
+| J-WIT-LOO-DMIND-2 | 🔴 OPEN (same as J-POL-2) | The silence-threshold empirical test (can the M-state noise-floor be measured?) | `03_Witnesses/01_law_of_one/08_disciplines_of_mind.md §5` |
+| J-WIT-LOO-DMIND-3 | 🔴 OPEN (same as J-POL-8) | The 5th-step graph-observation validation (isomorphic to the doc-holon relations block?) | `03_Witnesses/01_law_of_one/08_disciplines_of_mind.md §5` |
+| J-WIT-LOO-DMIND-4 | 🔴 OPEN (same as J-POL-5) | The Body and Spirit disciplines (W-LOO-DBODY, W-LOO-DSPIRIT) — Body truncated in source | `03_Witnesses/01_law_of_one/08_disciplines_of_mind.md §5` |
 
 ### J-RT (Red-Team Stratification Correction — Doc 08.8.33)
 | Joint | Status | Question | Source |
@@ -345,6 +349,18 @@
 | J-KBHOLON-5 | 🔴 OPEN (same as J-TDHOLON-3) | The health-metrics computation for KB holons | 08.8.35 §7 |
 | J-KBHOLON-6 | 🔴 OPEN | The isomorphism validation (KB-holon schema and doc-holon schema must be isomorphic) | 08.8.35 §7 |
 | J-KBHOLON-7 | 🔴 OPEN (same as J-KBS-6) | The holon_id wildcard format (H.N.D*.S*.C*.R*.psychology for general-holons) | 08.8.35 §7 |
+
+### J-POL (The Polarity-Balancing Protocol — Doc 08.8.36)
+| Joint | Status | Question | Source |
+|---|---|---|---|
+| J-POL-1 | 🔴 OPEN (same as J-WIT-LOO-DMIND-1) | The 5-phase protocol cross-scale validation (generalizes to all D1-D7?) | 08.8.36 §7 |
+| J-POL-2 | 🔴 OPEN (same as J-WIT-LOO-DMIND-2) | The silence-threshold empirical test (can the M-state noise-floor be measured?) | 08.8.36 §7 |
+| J-POL-3 | 🔴 OPEN | The G_z increment per balanced charge (uniform or weight-dependent?) | 08.8.36 §7 |
+| J-POL-4 | 🔴 OPEN | The `holos optimize <holon_id>` CLI command (run the protocol on a specific holon) | 08.8.36 §7 |
+| J-POL-5 | 🔴 OPEN (same as J-WIT-LOO-DMIND-4) | The Body and Spirit protocol articulation (W-LOO-DBODY, W-LOO-DSPIRIT) | 08.8.36 §7 |
+| J-POL-6 | 🔴 OPEN | The protocol's relationship to the engine→ascent coupling (engage or prepare?) | 08.8.36 §7 |
+| J-POL-7 | 🔴 OPEN | The protocol's relationship to the Indigo-Ray gateway (same as Phase 5 or separate?) | 08.8.36 §7 |
+| J-POL-8 | 🔴 OPEN (same as J-WIT-LOO-DMIND-3) | The protocol as a canonical compartmentalization instance (formalize the 5 compartments) | 08.8.36 §7 |
 
 ### J-CLI (CLI Architecture — Doc 08.8.13, 08.8.21)
 | Joint | Status | Question | Source |
