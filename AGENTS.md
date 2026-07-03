@@ -26,8 +26,110 @@ interfaces to the KB.
 
 **If you read nothing else, read:**
 - [The Epistemological Standard](#the-epistemological-standard) — the 7 obligations you must meet
+- [The R&D Protocol Chain](#the-rd-protocol-chain) — the full Epistemology→Ontology→CLI/MCP→KB pipeline
 - [The R&D Process](#the-rd-process) — the 5-step loop for doing research
-- [Standing Rules](#standing-rules) — the 10 non-negotiable rules
+- [Standing Rules](#standing-rules) — the 12 non-negotiable rules
+
+---
+
+## The R&D Protocol Chain
+
+HoloOS R&D follows a strict pipeline — each layer derives from and is constrained by the
+prior. Any new agent MUST understand this chain before doing any work:
+
+```
+   Epistemology (01_Epistemology/, docs 0-6)    ← HOW we know: the method + semantics
+        │ derives & validates
+        ▼
+   Ontology (02_Ontology/, 33+ docs)            ← WHAT is: the architecture (universal terms)
+        │ grounds
+        ▼
+   CLI / MCP (_INSTRUMENTS/)                    ← TOOLS: universal-navigation + universal-semantics
+        │ operates on
+        ▼
+   Knowledge Base (_CREATION/)                  ← CONTENT: the holons (universal terms)
+        │
+        │ ── user redirection / semantics-correction ──┐
+        ▲                                              │
+        └──────── parse + apply universal semantics ◄──┘
+                   (per Epistemology doc 6)
+```
+
+### The Epistemology Layer (read FIRST, always)
+
+The epistemology (`_THEORY/01_Epistemology/`) is `canonical` — the most trusted layer.
+It contains 6 method docs + 1 provenance case study:
+
+| Doc | What it provides | When to read it |
+|---|---|---|
+| `0_Method_of_Holonic_Inquiry.md` | The master frame: the waterfall, the closed loop, the 3 Acts of Inquiry, the 7 Standing Obligations | BEFORE any ontological work |
+| `1_Grounding_Discipline.md` | The 5 Grounding Rules (trusted anchor, derive-don't-borrow, witnesses-not-sources, cosmological scope, modelable boundary) | BEFORE deriving any ontological claim |
+| `2_Red_Team_Protocol.md` | Fabrication detection: the Structural Inconsistency Signal (formerly "felt-mismatch"), the 5 failure-modes, validation-joints gating | BEFORE admitting any claim to canon |
+| `3_Derivation_Patterns.md` | The 3 derivation patterns: fractal recursion, structural mirroring, invariant-vs-decoration | BEFORE constructing new ontology |
+| `4_Type_Validation_Protocol.md` | The T1/T2/T3 tests for validating ontological types at any scale | BEFORE validating a type assignment |
+| `5_Active_Refactor_Methodology.md` | The 5-act pattern (Audit → Articulate → Reconcile → Apply → Document) for refactoring ontology docs | BEFORE any refactor pass |
+| `6_Holonic_Semantics_Protocol.md` | The linguistic discipline: holonically-universal semantics (not D3-human-experiential terms); how to parse user redirections | BEFORE writing ANY ontological documentation |
+| `provenance/dual_metabolism_derivation.md` | The worked case study of how the dual-metabolism ontology was derived | BEFORE touching ontology — the case study every agent ingests |
+
+**Critical:** Doc 6 (Holonic Semantics Protocol) is NEW and MANDATORY. It requires that
+all ontological documentation use holonically-universal semantics as the primary language.
+D3-human-experiential terms (disorientation, weird, crisis, ego, soul, trauma) are
+permitted only as annotated equivalents. When the user identifies a humanistic term,
+follow the 5-step User-Redirection Parsing Protocol (doc 6 §4).
+
+### The Ontology Layer (read SECOND)
+
+The ontology (`_THEORY/02_Ontology/`) is `canonical-hypothesis` — derived from the
+trusted anchor (the lesser-cycle metabolism, Doc 02.1), red-teamed, but with open joints.
+It contains 33+ docs organized by number:
+
+| Series | What it covers | Key docs |
+|---|---|---|
+| 00.md | The master overview | Read FIRST |
+| 01.x | Origin & Architecture | 01.1 (Primordial), 01.4 (Scalar Metric) |
+| 02.x | The Engine (TRUSTED ANCHOR) | 02.1 (Microcosmic), 02.2 (Macrocosmic) |
+| 03.x | Archetypal Anatomy | 03.1 (Universal Archetype) |
+| 04.x | Specialization | 04.2 (Intra-Holonic), 04.3 (Biological Compartmentalization) |
+| 05.x | Octave Structure (Realms) | 05.1 (Causal=Free Will), 05.2 (Subtle=Light), 05.3 (Gross) |
+| 06.x | Evolutionary Dynamics | 06.1 (Involution), 06.2 (Previous Octaves), 06.3 (Evolution) |
+| 08.x | Synthesis | 08.8 (Coordinate System), 08.8.7 (Primal Distortion Genesis Theorem) |
+| 08.8.x | Active R&D frontier | 08.8.7 through 08.8.17 (the recent refactor series) |
+
+**The 08.8.x series is the ACTIVE R&D FRONTIER.** It includes:
+- 08.8.7 — Primal Distortion Genesis Theorem (each Law required a complete octave)
+- 08.8.8 — Quantum-Realm Backtrace (Quantum-Realm = Light made physical)
+- 08.8.10 — Dimensions/Universes Ontological Clarity (Big Bang = Gross.D1)
+- 08.8.12 — Big Bang Phenomenological Fracture (Big Bang = N-1's harvest)
+- 08.8.13 — Universal CLI Navigation Refactor (the corrected CLI architecture)
+- 08.8.14 — Phase-Transition Significator-Liminality Theorem (formerly "Disorientation")
+- 08.8.16 — Intelligent-Infinity / Indigo-Ray / DNA Phantom Effect
+- 08.8.17 — Holonically-Universal Semantics Audit (the glossary)
+
+### The CLI/MCP Layer (read THIRD, before tool work)
+
+The CLI (`_INSTRUMENTS/cli/holos.py`) and MCP server (`_INSTRUMENTS/mcp_server.py`) are
+the agent's interfaces to the KB. The CLI has 121+ subcommands; the MCP server has 21
+tools with full CLI parity.
+
+**CRITICAL:** Before proposing ANY CLI upgrade (new command, new flag, architectural
+change), you MUST read `_INSTRUMENTS/CLI_UPGRADE_PROTOCOL.md`. That document is the
+mandatory protocol — every CLI command must be a coordinate-navigation system for the
+ENTIRE holonic-hierarchy (N-infinity to N+infinity), not a fragmented area-specific tool.
+
+The recent CLI upgrade (Phase 1, per 08.8.13) added:
+- `holos lineage <id>` — the universal cross-octave lineage navigator
+- `holos holograph <id> --law` — the Primal Distortion output-mode
+- `holos holograph <id> --quantum` — the Quantum-Realm output-mode
+- `holos holograph <id> --veil` — the Veil-status output-mode
+
+### The Knowledge Base Layer (read FOURTH, when doing R&D)
+
+The KB (`_CREATION/`) is the content tree — the holons themselves. It is the target of
+R&D: agents populate the KB by creating holons, computing their metabolic state, and
+submitting syntheses.
+
+**The KB is currently sparsely populated.** Most R&D has been on the ontology and CLI;
+the KB population is the next major work surface.
 
 ---
 
@@ -761,6 +863,19 @@ Key blocks (see `_INSTRUMENTS/schemas/holon_meta.schema.json` for full schema):
     density-specific, realm-specific, non-composable, output-format-as-command, and
     borrowed-rigor anti-patterns (§4 of the protocol). Prefer flags over commands. See
     08.8.13 for the universal-navigation refactor that corrected the 08.8.11 failure.
+12. **Use holonically-universal semantics.** All ontological documentation and R&D MUST
+    use holonically-universal semantics as the primary language (per the
+    [Holonic Semantics Protocol](_THEORY/01_Epistemology/6_Holonic_Semantics_Protocol.md)).
+    D3-human-experiential terms (disorientation, weird, crisis, ego, soul, trauma,
+    anxiety, dark night, existential crisis) are permitted ONLY as annotated equivalents,
+    never as primary terminology. The glossary in
+    [08.8.17](_THEORY/02_Ontology/08.8.17_Holonically_Universal_Semantics_Audit.md) §3
+    is the authoritative reference. When the user identifies a humanistic term, follow
+    the 5-step User-Redirection Parsing Protocol (doc 6 §4): acknowledge, identify the
+    universal equivalent, apply forward-going, add a Semantics Correction Notice to
+    affected docs, record in the worklog. The Universality Test (doc 6 §2.1): before
+    using a term, ask whether it applies at quantum, cellular, civilizational, and cosmic
+    scales — if not, it is D3-human-experiential and must be replaced.
 
 ### Worklog Template
 
