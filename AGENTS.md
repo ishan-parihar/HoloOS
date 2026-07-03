@@ -67,6 +67,7 @@ HoloOS/
 │
 ├── _INSTRUMENTS/                     ← THE TOOLS (use this to work)
 │   ├── cli/holos.py                  ← The `holos` CLI (103+ subcommands) — your primary interface
+│   ├── CLI_UPGRADE_PROTOCOL.md       ← MANDATORY protocol for ANY CLI upgrade — READ BEFORE proposing CLI changes
 │   ├── lib/                          ← 47 Python modules — the computational core
 │   │   ├── agent_api.py              ← THE FAÇADE — HoloOS class with 15 methods (start here)
 │   │   ├── holon.py                  ← Holon dataclass + discovery + I/O
@@ -374,6 +375,15 @@ These three scopes are the core of how you fetch context for synthesis:
 
 The `holos` CLI is your primary interface. 103+ subcommands organized into 18 categories.
 Full reference: `./holos --help`. Key commands for agents:
+
+> **⚠️ CLI UPGRADE PROTOCOL:** If you are proposing, designing, or implementing ANY
+> upgrade to the CLI (new command, new flag, architectural change), you MUST read
+> [`_INSTRUMENTS/CLI_UPGRADE_PROTOCOL.md`](_INSTRUMENTS/CLI_UPGRADE_PROTOCOL.md) FIRST.
+> That document is the mandatory protocol — it exists to prevent the fragmented-
+> command failure mode documented in 08.8.11 (superseded by 08.8.13). Every CLI
+> command must be a coordinate-navigation system for the ENTIRE holonic-hierarchy
+> (N-infinity to N+infinity), not a fragmented area-specific tool. Violations of the
+> protocol will be rejected.
 
 ### Discovery & Context (THE WORKHORSES)
 
@@ -742,6 +752,15 @@ Key blocks (see `_INSTRUMENTS/schemas/holon_meta.schema.json` for full schema):
    `holon.write_meta_with_provenance()`, not bare `write_meta()`.
 10. **Respect the worklog.** Read `/home/z/my-project/worklog.md` before starting work;
     append your work record after finishing. Use the worklog template (see below).
+11. **CLI upgrades follow the protocol.** ANY proposed CLI upgrade (new command, new flag,
+    architectural change) MUST follow the
+    [CLI Upgrade Protocol](_INSTRUMENTS/CLI_UPGRADE_PROTOCOL.md). Every CLI command must be
+    a coordinate-navigation system for the ENTIRE holonic-hierarchy (N-infinity to
+    N+infinity), not a fragmented area-specific tool. Complete the Pre-Proposal Checklist
+    (§2 of the protocol) before proposing. Reject area-specific, octave-specific,
+    density-specific, realm-specific, non-composable, output-format-as-command, and
+    borrowed-rigor anti-patterns (§4 of the protocol). Prefer flags over commands. See
+    08.8.13 for the universal-navigation refactor that corrected the 08.8.11 failure.
 
 ### Worklog Template
 
