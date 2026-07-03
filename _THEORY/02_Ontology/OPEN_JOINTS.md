@@ -4,8 +4,8 @@
 > HoloOS ontology.** It is updated every R&D pass. Any agent working on the project
 > MUST consult this document to see the current research agenda.
 >
-> **Last updated:** 2026-07-03 (after 08.8.25)
-> **Total open joints:** 120+ across 20+ doc series
+> **Last updated:** 2026-07-03 (after 08.8.26)
+> **Total open joints:** 130+ across 21+ doc series (13 resolved, 117+ open)
 > **Status legend:** 🔴 OPEN | 🟡 IN PROGRESS | 🟢 RESOLVED | ⚫ SUPERSEDED
 
 ---
@@ -191,8 +191,8 @@
 ### J-SEC (System Emergence & Compartmentalization — Doc 08.8.24)
 | Joint | Status | Question | Source |
 |---|---|---|---|
-| J-SEC-1 | 🔴 OPEN (same as J-HDG-3) | The catalyst-class identification method | 08.8.24 §7 |
-| J-SEC-2 | 🔴 OPEN | The compartment-count question | 08.8.24 §7 |
+| J-SEC-1 | 🟢 RESOLVED (by 08.8.26) | The catalyst-class identification method | 08.8.24 §7 |
+| J-SEC-2 | 🟢 RESOLVED (by 08.8.26 §5.3) | The compartment-count question (variable: 3-4+) | 08.8.24 §7 |
 | J-SEC-3 | 🔴 OPEN | The future-octave compartment prediction | 08.8.24 §7 |
 | J-SEC-4 | 🔴 OPEN | The 19-level excision scope | 08.8.24 §7 |
 | J-SEC-5 | 🔴 OPEN (same as J-HDG-4) | The inter-compartment interface mechanism | 08.8.24 §7 |
@@ -204,11 +204,22 @@
 |---|---|---|---|
 | J-HDG-1 | 🔴 OPEN | Endosymbiosis prediction method | 08.8.25 §7 |
 | J-HDG-2 | 🔴 OPEN | Substrate-transformation law | 08.8.25 §7 |
-| J-HDG-3 | 🔴 OPEN (same as J-SEC-1) | Catalyst-class origin | 08.8.25 §7 |
+| J-HDG-3 | 🟢 RESOLVED (by 08.8.26) | Catalyst-class origin (the 4 dimensions = the 4 catalyst-classes) | 08.8.25 §7 |
 | J-HDG-4 | 🔴 OPEN (same as J-SEC-5) | Membrane-formation at D4+ | 08.8.25 §7 |
 | J-HDG-5 | 🔴 OPEN (same as J-SEC-6) | Spirit coherence mechanism | 08.8.25 §7 |
 | J-HDG-6 | 🔴 OPEN | Parallel co-evolution modeling | 08.8.25 §7 |
 | J-HDG-7 | 🔴 OPEN | The lens validation (predict a known transition) | 08.8.25 §7 |
+
+### J-ACA (Archetypal Component Architecture — Doc 08.8.26)
+| Joint | Status | Question | Source |
+|---|---|---|---|
+| J-ACA-1 | 🔴 OPEN | The 5th dimension? (Does a new dimension emerge at D4+?) | 08.8.26 §7 |
+| J-ACA-2 | 🔴 OPEN | The dimension-interactions (cross-dimensional catalyst-transfer) | 08.8.26 §7 |
+| J-ACA-3 | 🔴 OPEN | The collective-dimension validation (empirical) | 08.8.26 §7 |
+| J-ACA-4 | 🔴 OPEN | The archetype-substrate relationship | 08.8.26 §7 |
+| J-ACA-5 | 🔴 OPEN | The 22 named archetypes vs 32 archetypal-classes reconciliation | 08.8.26 §7 |
+| J-ACA-6 | 🔴 OPEN (same as J-COCA-1) | The cross-octave archetypal-classes | 08.8.26 §7 |
+| J-ACA-7 | 🔴 OPEN | The Transformation-class prediction | 08.8.26 §7 |
 
 ### J-CLI (CLI Architecture — Doc 08.8.13, 08.8.21)
 | Joint | Status | Question | Source |
@@ -237,21 +248,25 @@
 ## Priority Recommendations
 
 **HIGHEST PRIORITY (blocking KB R&D):**
-- J-SEC-4 / J-HDG-3: The catalyst-class identification method (needed for prediction)
+- ~~J-SEC-1 / J-HDG-3: The catalyst-class identification method~~ ✅ RESOLVED (by 08.8.26 — the 4 dimensions ARE the 4 catalyst-classes)
 - J-SEC-4: The 19-level excision scope (cleanup affecting multiple docs)
 - J-NEST-4: R × N composition implementation (the most impactful CLI upgrade)
+- J-ACA-2: The dimension-interactions (cross-dimensional catalyst-transfer — needed for the prediction framework to be fully operational)
 
 **HIGH PRIORITY (advancing the ontology):**
 - J-HDG-1: Endosymbiosis prediction method (new mechanism, needs articulation)
 - J-HDG-2: Substrate-transformation law (needed for prediction framework)
 - J-HDG-7: The lens validation (test the framework by predicting a known transition)
 - J-PDG-7: D1→D2→D3 recapitulation validation (testable prediction)
+- J-ACA-1: The 5th dimension question (does a new dimension emerge at D4+?)
+- J-ACA-7: The Transformation-class prediction (can we predict WHICH type of Transformation?)
 
 **MEDIUM PRIORITY (enhancing R&D):**
 - J-PF-1 through J-PF-8: The 8 phenomenological-fracture joints (awaiting user approval)
 - J-ERC-1, J-ERC-2: Spirit causal ontology (sub-agent synthesis needs correction per 08.8.24)
 - J-COCA-6: Sub-agent syntheses integration
 - J-HDG-6: Parallel co-evolution modeling
+- J-ACA-5: The 22 named archetypes vs 32 archetypal-classes reconciliation
 
 **LOW PRIORITY (incremental improvement):**
 - J-HUS-3 through J-HUS-6: Semantics protocol refinement
@@ -274,6 +289,9 @@
 | J-ERC-4 | mind_developmental_synthesis | 2026-07-03 | Mind's VIBGYOR = 7-archetype lesser cycle, derived from anchor |
 | J-CLI-2 | 08.8.21 | 2026-07-03 | MCP parity at 100% — 25 tools (4 new: lineage, law, quantum, veil) |
 | J-UNAV-4 | 08.8.21 | 2026-07-03 | Same as J-CLI-2 |
+| J-SEC-1 | 08.8.26 | 2026-07-03 | Catalyst-classes = the 4 dimensions (mental, biological, social, collective) |
+| J-SEC-2 | 08.8.26 §5.3 | 2026-07-03 | Compartment-count is variable (3-4+); social dimension may be separate or folded into Mind |
+| J-HDG-3 | 08.8.26 | 2026-07-03 | Same as J-SEC-1 — the 4 dimensions ARE the 4 catalyst-classes |
 
 ---
 
