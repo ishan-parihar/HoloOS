@@ -4161,8 +4161,13 @@ def _output_mode_quantum(args):
     
     print(f"Veil status at D{coord.density}: {coord.veil_status.upper()}")
     if coord.density == 3:
-        print(f"  The Veil is ACTIVE — the holon cannot directly perceive these quantum-level dynamics.")
-        print(f"  The 'weirdness' of quantum mechanics is the Veil's signature at D3.")
+        # Universal terminology as primary (per 08.8.18 J-HUS-2)
+        print(f"  The Veil is ACTIVE — the holon cannot directly perceive the Law-structure at D1.")
+        print(f"  This Veil-Gated Perceptual Asymmetry is the structural signature at D3.")
+        # D3-experiential annotation (only when --d3-annotations is set, per J-HUS-2)
+        if getattr(args, 'd3_annotations', False):
+            print(f"  (D3-experiential: this is why quantum mechanics appears 'weird' or 'counter-intuitive'")
+            print(f"   to D3 consciousness — the Veil prevents direct perception of the Law-structure.)")
     
     if args.json:
         out({"holon_id": args.holon_id, "coordinate": coord.coordinate_label,
@@ -4213,6 +4218,20 @@ def _output_mode_veil(args):
     print(f"  Per 08.8.3 §3.3: The Veil (cross-octave involution membrane) and the Realm-Gate")
     print(f"  (within-octave consciousness-state gate) are TWO DIFFERENT membranes. Both thin")
     print(f"  at D4+ and dissolve at D5+, but they are conceptually distinct.")
+    
+    # D3-experiential annotations (only when --d3-annotations is set, per 08.8.18 J-HUS-2)
+    if getattr(args, 'd3_annotations', False):
+        print()
+        print(bold("D3-EXPERIENTIAL ANNOTATIONS (per --d3-annotations flag):"))
+        realm_d3 = {"Gross": "waking consciousness", "Subtle": "dreaming",
+                    "Causal": "deep dreamless sleep"}
+        d3_default = realm_d3.get(coord.default_realm, "?")
+        print(f"  Default realm ({coord.default_realm}) = D3-experiential: {d3_default}")
+        d3_accessible = [f"{r} ({realm_d3.get(r, '?')})" for r in coord.accessible_realms]
+        print(f"  Accessible realms: {', '.join(d3_accessible)}")
+        if coord.veil_status == "active":
+            print(f"  Veil ACTIVE = D3-experiential: the holon cannot directly perceive the")
+            print(f"  Law-structure (this is the source of 'quantum weirdness' and 'mystery').")
     
     if args.json:
         out({"holon_id": args.holon_id, "coordinate": coord.coordinate_label,
@@ -4404,6 +4423,9 @@ def main():
     p = argparse.ArgumentParser(description="holos — HoloOS CLI")
     p.add_argument("--json", action="store_true", help="Machine-readable JSON output")
     p.add_argument("--dry-run", action="store_true", help="Preview without writing")
+    # Global semantics flag (per 08.8.18 J-HUS-2 resolution): opt-in to D3-experiential annotations
+    p.add_argument("--d3-annotations", action="store_true",
+                   help="Add D3-experiential annotations to output (for accessibility; default: universal terminology only, per Epistemology doc 6)")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     # init
