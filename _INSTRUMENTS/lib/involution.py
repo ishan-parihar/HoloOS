@@ -19,6 +19,7 @@ from typing import Optional
 from datetime import datetime, timezone, timedelta
 
 from .holon import Holon
+from .frequency import FrequencyCoordinate, DENSITY_DEFAULTS, DENSITY_SUBSTRATES, DENSITY_VEIL_STATUS
 
 _IST = timezone(timedelta(hours=5, minutes=30))
 
@@ -75,19 +76,9 @@ def compute_involution(holon: Holon) -> InvolutionGround:
     """
     meta = holon.meta
 
-    # Determine holonic-density from scale_code
-    scale = holon.scale_code or meta.get("stage_of_complexity", "")
-    density = 3  # default to D3
-    if scale and scale.startswith("S"):
-        try:
-            num = int(scale[1:3])
-            # Scale codes → density (same mapping as ray_center.py)
-            if num == 0: density = 7  # S00 = universe = D7
-            elif num <= 2: density = 1  # S01-S02 = galactic = D1
-            elif num <= 5: density = 2  # S03-S05 = planetary = D2
-            else: density = 3  # S10+ = civilizational and below = D3
-        except (ValueError, IndexError):
-            pass
+    # Read density from the cosmologically generic coordinate (frequency.py)
+    coord = FrequencyCoordinate.from_meta(meta)
+    density = coord.density
 
     # Substrate layers: only include up to the current density
     layers = [layer.copy() for layer in SUBSTRATE_LAYERS if layer["layer"] <= density]

@@ -265,6 +265,21 @@ TOOLS = [
             "required": ["holon_id"],
         },
     ),
+    Tool(
+        name="holos_project",
+        description="Project a holon's vibrational-frequency coordinate to a different octave, density, sub-density, or composition. Enables PREDICTIVE DISCOVERY — predict what an entity looks like at a different octave (unknown substrate, predictable metabolic state) or at a different density (emergent prediction). THE DISCOVERY ENGINE of HoloOS.",
+        inputSchema={
+            "type": "object",
+            "properties": {
+                "holon_id": {"type": "string"},
+                "to_octave": {"type": "string", "description": "Target octave (e.g. N-1, N+1)"},
+                "to_density": {"type": "integer", "description": "Target density (1-7)"},
+                "to_sub_density": {"type": "integer", "description": "Target sub-density (1-7)"},
+                "to_composition": {"type": "integer", "description": "Target composition level (1-20)"},
+            },
+            "required": ["holon_id"],
+        },
+    ),
 ]
 
 
@@ -362,6 +377,24 @@ def _call_tool(name: str, args: dict) -> str:
                 return json.dumps({"error": "Holon not found"})
             rc = read_ray_center_from_meta(h) or compute_ray_center(h)
             return json.dumps(rc.to_dict())
+        if name == "holos_project":
+            from lib.frequency import FrequencyCoordinate, project_to_octave, project_to_density, project_to_sub_density, project_to_composition
+            h = find_holon_by_id(args["holon_id"])
+            if not h:
+                return json.dumps({"error": "Holon not found"})
+            coord = FrequencyCoordinate.from_meta(h.meta)
+            coord.slug = h.holon_id or h.path.name
+            if args.get("to_octave"):
+                projected = project_to_octave(coord, args["to_octave"])
+            elif args.get("to_density"):
+                projected = project_to_density(coord, int(args["to_density"]))
+            elif args.get("to_sub_density"):
+                projected = project_to_sub_density(coord, int(args["to_sub_density"]))
+            elif args.get("to_composition"):
+                projected = project_to_composition(coord, int(args["to_composition"]))
+            else:
+                return json.dumps({"error": "Must specify to_octave, to_density, to_sub_density, or to_composition"})
+            return json.dumps(projected.to_dict())
         return json.dumps({"error": f"Unknown tool: {name}"})
     except Exception as e:
         return json.dumps({"error": str(e), "tool": name})

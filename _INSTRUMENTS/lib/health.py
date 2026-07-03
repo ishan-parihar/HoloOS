@@ -47,6 +47,7 @@ from dataclasses import dataclass, field
 from typing import Optional, Iterable
 
 from .holon import Holon
+from .frequency import FrequencyCoordinate, get_density_defaults
 
 
 # ─── Constants ─────────────────────────────────────────────────────────────
@@ -227,6 +228,10 @@ def compute_health(holon: Holon) -> HealthMetrics:
 
     meta = holon.meta
 
+    # Read the cosmologically generic coordinate to get density-calibrated defaults
+    coord = FrequencyCoordinate.from_meta(meta)
+    d_defaults = get_density_defaults(coord.density)
+
     # Read metabolic state (v4 flat blocks or v5 archetypal_mind)
     # Use meta_compat for transparent v4/v5 access
     from .meta_compat import (
@@ -254,12 +259,12 @@ def compute_health(holon: Holon) -> HealthMetrics:
     C_mag = _to_float(catalyst_ingestion_rate(meta))   # |C| catalyst magnitude
     E_mag = _to_float(experience_processing(meta))     # |E| experience magnitude
 
-    # Digestion efficiencies (default 0.7 = healthy baseline)
+    # Digestion efficiencies — use density-substrate-calibrated defaults (not hardcoded 0.7)
     metabolic = meta.get("metabolic_dynamics", {}) or {}
     eta_M = float(metabolic.get("matrix_digestion_efficiency",
-                                 metabolic.get("eta_M", 0.7)))
+                                 metabolic.get("eta_M", d_defaults["eta_M"])))
     eta_P = float(metabolic.get("potentiator_digestion_efficiency",
-                                 metabolic.get("eta_P", 0.7)))
+                                 metabolic.get("eta_P", d_defaults["eta_P"])))
 
     # Compute horizontal drive metrics
     A_z, omega_A = compute_A_z(M, eta_M, C_mag)
@@ -268,11 +273,11 @@ def compute_health(holon: Holon) -> HealthMetrics:
     # Compute balance factors
     B_H = compute_balance(A_z, C_z)
 
-    # Vertical drives: Eros and Agape (read from drives block)
+    # Vertical drives: Eros and Agape — use density-calibrated defaults
     drives = meta.get("drives_and_shadows", {}).get("drives", {}) or \
              metabolic.get("drives", {}) or {}
-    eros = float(drives.get("eros", 0.5))
-    agape = float(drives.get("agape", 0.5))
+    eros = float(drives.get("eros", d_defaults["eros"]))
+    agape = float(drives.get("agape", d_defaults["agape"]))
     B_V = compute_balance(eros, agape)
 
     # Compute G_z

@@ -123,6 +123,10 @@ def cmd_create_holon(args):
     if getattr(args, 'compute', False) and not args.dry_run:
         h = find_holon_by_id(holon_id)
         if h:
+            # Write density to _meta.yaml if --density was specified
+            if getattr(args, 'density', None):
+                h.meta["density"] = args.density
+                write_meta(h.path, h.meta)
             from lib.attractor import AttractorField
             from lib.health import write_health_to_meta
             from lib.shadow import compute_shadow
@@ -3966,6 +3970,45 @@ def cmd_ray(args):
     return 0
 
 
+# ─── project: cross-axis predictive projection (discovery) ────────────────
+
+def cmd_project(args):
+    """Project a holon's coordinate to a different octave/density/composition (predictive discovery)."""
+    from lib.frequency import (FrequencyCoordinate, project_to_octave,
+                                project_to_density, project_to_sub_density,
+                                project_to_composition, composition_to_count)
+    h = find_holon_by_id(args.holon_id)
+    if not h:
+        print(red(f"Holon not found: {args.holon_id}")); return 1
+    coord = FrequencyCoordinate.from_meta(h.meta)
+    coord.slug = h.holon_id or h.path.name
+
+    if args.to_octave:
+        projected = project_to_octave(coord, args.to_octave)
+    elif args.to_density:
+        projected = project_to_density(coord, int(args.to_density))
+    elif args.to_sub_density:
+        projected = project_to_sub_density(coord, int(args.to_sub_density))
+    elif args.to_composition:
+        projected = project_to_composition(coord, int(args.to_composition))
+    else:
+        print(red("Must specify --to-octave, --to-density, --to-sub-density, or --to-composition")); return 1
+
+    if args.json:
+        out(projected.to_dict(), as_json=True)
+    else:
+        print(bold(f"Projection: {coord.holon_id} → {projected.holon_id}"))
+        print(f"  Coordinate: {projected.coordinate_label}")
+        print(f"  Ray: {projected.ray} (D{projected.density})  |  Substrate: {projected.substrate}")
+        print(f"  Sub-density: S{projected.sub_density}  |  Composition: C{projected.composition} (~{composition_to_count(projected.composition)})")
+        print(f"  Veil status: {projected.veil_status}")
+        print(f"  Metabolic defaults: eta_M={projected.defaults['eta_M']}, eta_P={projected.defaults['eta_P']}, "
+              f"eros={projected.defaults['eros']}, agape={projected.defaults['agape']}")
+        if projected.slug == "<undiscovered>":
+            print(yellow(f"  ⚠ Undiscovered entity — substrate unknown, metabolic state predictable from coordinate"))
+    return 0
+
+
 # ─── explore: holographic neighborhood exploration (PRIMARY RESEARCH TOOL) ──
 
 def cmd_explore(args):
@@ -4073,6 +4116,7 @@ def main():
     c.add_argument("--under-dir", dest="under_dir")
     c.add_argument("--force", action="store_true")
     c.add_argument("--compute", action="store_true", help="Auto-compute attractor, health, shadow, ray, specialization after scaffolding")
+    c.add_argument("--density", type=int, choices=[1,2,3,4,5,6,7], help="Set the holon's densification (D1-D7, VIBGYOR). Default: inferred from scale")
     c.set_defaults(func=cmd_create_holon)
 
     # apply
@@ -4693,6 +4737,15 @@ def main():
     ry = sub.add_parser("ray", help="Show ray-center, crystallization, and transmutation phase")
     ry.add_argument("holon_id")
     ry.set_defaults(func=cmd_ray)
+
+    # ── project: cross-axis predictive projection (discovery) ──
+    pj = sub.add_parser("project", help="Project a holon's coordinate to a different octave/density/composition (predictive discovery)")
+    pj.add_argument("holon_id")
+    pj.add_argument("--to-octave", help="Project to a different octave (e.g. N-1, N+1)")
+    pj.add_argument("--to-density", help="Project to a different density (1-7)")
+    pj.add_argument("--to-sub-density", help="Project to a different sub-density (1-7)")
+    pj.add_argument("--to-composition", help="Project to a different composition level (1-20)")
+    pj.set_defaults(func=cmd_project)
 
     # ── holograph: holographic neighborhood exploration (PRIMARY RESEARCH TOOL) ──
     ex = sub.add_parser("holograph", help="Holographic neighborhood exploration (PRIMARY research tool — TOON output)")

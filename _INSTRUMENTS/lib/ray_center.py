@@ -21,6 +21,7 @@ from datetime import datetime, timezone, timedelta
 
 from .holon import Holon
 from .health import compute_health, read_health_from_meta
+from .frequency import FrequencyCoordinate, DENSITY_TO_RAY, DENSITY_VEIL_STATUS, DENSITY_DEFAULTS
 
 _IST = timezone(timedelta(hours=5, minutes=30))
 
@@ -71,28 +72,11 @@ def compute_ray_center(holon: Holon) -> RayCenterState:
     """
     meta = holon.meta
 
-    # Determine density from scale_code or stage_of_complexity
-    scale = holon.scale_code or meta.get("stage_of_complexity", "")
-    density = 3  # default to D3
-    if scale and scale.startswith("S"):
-        try:
-            num = int(scale[1:3])
-            # Use Doc 01.4 §2.4 density mapping (levels → densities):
-            # D1 (Red): levels 1-2; D2 (Orange): 3-5; D3 (Yellow): 6-10;
-            # D4 (Green): 11-13; D5 (Blue): 14-16; D6 (Indigo): 17-18; D7 (Violet): 19
-            # BUT: scale codes (S-codes) are NOT the same as levels.
-            # S00=universe(D7), S01-S02=galactic(D1), S03-S05=planetary(D2),
-            # S10-S13=civilizational(D3), S20-S23=sub-national(D3),
-            # S30-S32=organizational(D3), S40-S41=individual(D3),
-            # S50=document(D3), S60=crisis(D3), S70=movement(D3), S80=language(D3)
-            # Most holons in HoloOS operate at D3 (Yellow-ray, self-conscious choice).
-            # Only S00 (universe) and S01-S05 (cosmic) operate at other densities.
-            if num == 0: density = 7  # S00 = universe = D7 (Violet)
-            elif num <= 2: density = 1  # S01-S02 = galactic = D1 (Red)
-            elif num <= 5: density = 2  # S03-S05 = planetary = D2 (Orange)
-            else: density = 3  # S10+ = civilizational and below = D3 (Yellow)
-        except (ValueError, IndexError):
-            pass
+    # Read density from the cosmologically generic coordinate (frequency.py)
+    # This reads the independent 'density' field from _meta.yaml, falling back to
+    # scale-code inference for backward compatibility.
+    coord = FrequencyCoordinate.from_meta(meta)
+    density = coord.density
 
     ray = DENSITY_TO_RAY.get(density, "Yellow")
 
