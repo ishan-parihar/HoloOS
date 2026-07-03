@@ -1,0 +1,627 @@
+{
+  "metadata": {
+    "concept_id": "CONCEPT-RELATIONSHIPS",
+    "concept_name": "Concept Relationships and Mappings"
+  },
+  "definition": {
+    "primary_definition": "Comprehensive mapping of relationships between all energy transfer concepts, enabling understanding of how concepts relate, depend on, and influence each other.",
+    "scope": "All cross-references and relationships between energy transfer concepts"
+  },
+  "relationship_types": {
+    "prerequisite_for": {
+      "definition": "Concept A must be achieved or understood before concept B can be accessed or experienced",
+      "direction": "forward",
+      "strength_indicator": "essential for progression"
+    },
+    "enables": {
+      "definition": "Concept A makes concept B possible or more likely to occur",
+      "direction": "forward",
+      "strength_indicator": "facilitates occurrence"
+    },
+    "blocks": {
+      "definition": "Concept A prevents or impedes concept B from occurring or being effective",
+      "direction": "inhibitory",
+      "strength_indicator": "prevents or impedes"
+    },
+    "transmutes_to": {
+      "definition": "Concept A can be transformed or elevated into concept B through spiritual work",
+      "direction": "transformative",
+      "strength_indicator": "can become"
+    },
+    "overlays": {
+      "definition": "Concept A exists simultaneously with concept B, adding additional quality or dimension",
+      "direction": "additive",
+      "strength_indicator": "adds to"
+    },
+    "contrasts_with": {
+      "definition": "Concept A and concept B represent opposite or opposing approaches",
+      "direction": "oppositional",
+      "strength_indicator": "opposes"
+    },
+    "exemplifies": {
+      "definition": "Concept A is a specific instance or example of concept B",
+      "direction": "exemplary",
+      "strength_indicator": "is example of"
+    },
+    "part_of": {
+      "definition": "Concept A is a component or subset of concept B",
+      "direction": "hierarchical",
+      "strength_indicator": "is component of"
+    },
+    "related_to": {
+      "definition": "Concept A has general association or connection with concept B",
+      "direction": "associative",
+      "strength_indicator": "associated with"
+    },
+    "modifies": {
+      "definition": "Concept A changes how concept B is experienced or expressed",
+      "direction": "modifying",
+      "strength_indicator": "alters"
+    },
+    "at_heart_of": {
+      "definition": "Concept A is fundamental or essential to concept B",
+      "direction": "foundational",
+      "strength_indicator": "is core of"
+    },
+    "can_achieve": {
+      "definition": "Concept A has potential to reach or attain concept B",
+      "direction": "potential",
+      "strength_indicator": "can reach"
+    }
+  },
+  "concept_mapping": {
+    "ENERGY-TRANSFER-FUNDAMENTALS": {
+      "relationships": [
+        {
+          "target_concept_id": "RAY-TRANSFER-GREEN",
+          "relationship_type": "prerequisite_for",
+          "strength": "strong",
+          "description": "Green ray transfer is prerequisite for all higher ray transfers"
+        },
+        {
+          "target_concept_id": "BLOCKAGE-ENERGY",
+          "relationship_type": "contrasts_with",
+          "strength": "strong",
+          "description": "Blockages impede energy transfer while proper facilitation enables it"
+        },
+        {
+          "target_concept_id": "POLARITY-ENERGY-TRANSFER",
+          "relationship_type": "related_to",
+          "strength": "strong",
+          "description": "Polarization determines how energy transfer is experienced and utilized"
+        },
+        {
+          "target_concept_id": "SEXUAL-ENERGY-TRANSFER",
+          "relationship_type": "exemplifies",
+          "strength": "strong",
+          "description": "Sexual energy transfer exemplifies fundamental energy transfer principles"
+        }
+      ]
+    },
+    "RAY-BASED-TRANSFERS": {
+      "relationships": [
+        {
+          "target_concept_id": "RAY-TRANSFER-RED",
+          "relationship_type": "part_of",
+          "strength": "strong",
+          "description": "Red ray is foundational component always present in sexual activity"
+        },
+        {
+          "target_concept_id": "RAY-TRANSFER-GREEN",
+          "relationship_type": "prerequisite_for",
+          "strength": "strong",
+          "description": "Green ray is prerequisite for all higher ray transfers"
+        },
+        {
+          "target_concept_id": "RAY-TRANSFER-BLUE",
+          "relationship_type": "enables",
+          "strength": "strong",
+          "description": "Green ray activation enables blue ray transfer"
+        },
+        {
+          "target_concept_id": "RAY-TRANSFER-INDIGO",
+          "relationship_type": "enables",
+          "strength": "strong",
+          "description": "Blue ray development enables indigo ray transfer"
+        },
+        {
+          "target_concept_id": "RAY-TRANSFER-VIOLET",
+          "relationship_type": "enables",
+          "strength": "strong",
+          "description": "Indigo ray activation enables violet ray transfer"
+        }
+      ]
+    },
+    "RAY-TRANSFER-RED": {
+      "relationships": [
+        {
+          "target_concept_id": "SEXUAL-ENERGY-TRANSFER",
+          "relationship_type": "includes",
+          "strength": "strong",
+          "description": "Sexual energy transfer always includes red ray component"
+        },
+        {
+          "target_concept_id": "RAY-TRANSFER-ORANGE",
+          "relationship_type": "enables",
+          "strength": "moderate",
+          "description": "Red ray activation enables potential for orange ray access"
+        },
+        {
+          "target_concept_id": "GENDER-DIFFERENCES",
+          "relationship_type": "related_to",
+          "strength": "moderate",
+          "description": "Gender differences affect red ray experience and timing"
+        }
+      ]
+    },
+    "RAY-TRANSFER-ORANGE": {
+      "relationships": [
+        {
+          "target_concept_id": "RAY-TRANSFER-YELLOW",
+          "relationship_type": "enables",
+          "strength": "moderate",
+          "description": "Orange ray activation enables potential for yellow ray access"
+        },
+        {
+          "target_concept_id": "RAY-TRANSFER-GREEN",
+          "relationship_type": "transmutes_to",
+          "strength": "strong",
+          "description": "Orange ray can be transmuted to green ray through positive polarization"
+        },
+        {
+          "target_concept_id": "POLARITY-ENERGY-TRANSFER",
+          "relationship_type": "related_to",
+          "strength": "strong",
+          "description": "Orange ray usage is strongly influenced by polarization"
+        },
+        {
+          "target_concept_id": "BLOCKAGE-ENERGY",
+          "relationship_type": "related_to",
+          "strength": "strong",
+          "description": "Orange ray is frequently blocked and causes insatiable hunger"
+        }
+      ]
+    },
+    "RAY-TRANSFER-YELLOW": {
+      "relationships": [
+        {
+          "target_concept_id": "RAY-TRANSFER-GREEN",
+          "relationship_type": "transmutes_to",
+          "strength": "strong",
+          "description": "Yellow ray can be transmuted to green ray through positive polarization"
+        },
+        {
+          "target_concept_id": "RAY-TRANSFER-ORANGE",
+          "relationship_type": "combined_with",
+          "strength": "strong",
+          "description": "Yellow ray combined with orange ray for negative polarization"
+        },
+        {
+          "target_concept_id": "POLARITY-ENERGY-TRANSFER",
+          "relationship_type": "related_to",
+          "strength": "strong",
+          "description": "Yellow ray usage is strongly influenced by polarization"
+        },
+        {
+          "target_concept_id": "GENDER-DIFFERENCES",
+          "relationship_type": "related_to",
+          "strength": "moderate",
+          "description": "Gender differences affect yellow ray experience and timing"
+        }
+      ]
+    },
+    "RAY-TRANSFER-GREEN": {
+      "relationships": [
+        {
+          "target_concept_id": "RAY-TRANSFER-BLUE",
+          "relationship_type": "prerequisite_for",
+          "strength": "strong",
+          "description": "Green ray is prerequisite for blue ray transfer"
+        },
+        {
+          "target_concept_id": "RAY-TRANSFER-INDIGO",
+          "relationship_type": "prerequisite_for",
+          "strength": "strong",
+          "description": "Green ray is prerequisite for indigo ray transfer"
+        },
+        {
+          "target_concept_id": "RAY-TRANSFER-VIOLET",
+          "relationship_type": "prerequisite_for",
+          "strength": "strong",
+          "description": "Green ray is prerequisite for violet ray transfer"
+        },
+        {
+          "target_concept_id": "POLARITY-ENERGY-TRANSFER",
+          "relationship_type": "related_to",
+          "strength": "strong",
+          "description": "Green ray is primary ray for positive polarization"
+        },
+        {
+          "target_concept_id": "GENDER-DIFFERENCES",
+          "relationship_type": "related_to",
+          "strength": "moderate",
+          "description": "Gender differences and polarity significantly influence green ray transfer quality"
+        }
+      ]
+    },
+    "RAY-TRANSFER-BLUE": {
+      "relationships": [
+        {
+          "target_concept_id": "RAY-TRANSFER-GREEN",
+          "relationship_type": "requires",
+          "strength": "strong",
+          "description": "Blue ray requires green ray as foundation"
+        },
+        {
+          "target_concept_id": "RAY-TRANSFER-INDIGO",
+          "relationship_type": "enables",
+          "strength": "strong",
+          "description": "Blue ray development enables indigo ray transfer"
+        },
+        {
+          "target_concept_id": "POLARITY-ENERGY-TRANSFER",
+          "relationship_type": "related_to",
+          "strength": "strong",
+          "description": "Blue ray is used only by positive polarization"
+        }
+      ]
+    },
+    "RAY-TRANSFER-INDIGO": {
+      "relationships": [
+        {
+          "target_concept_id": "RAY-TRANSFER-BLUE",
+          "relationship_type": "requires",
+          "strength": "strong",
+          "description": "Indigo ray requires blue ray as foundation"
+        },
+        {
+          "target_concept_id": "RAY-TRANSFER-VIOLET",
+          "relationship_type": "enables",
+          "strength": "strong",
+          "description": "Indigo ray activation enables violet ray transfer"
+        },
+        {
+          "target_concept_id": "WANDERERS-ENERGY-TRANSFER",
+          "relationship_type": "related_to",
+          "strength": "strong",
+          "description": "Sixth-density Wanderers seek indigo ray fusion transfers"
+        },
+        {
+          "target_concept_id": "POLARITY-ENERGY-TRANSFER",
+          "relationship_type": "related_to",
+          "strength": "strong",
+          "description": "Indigo ray is used only by positive polarization"
+        }
+      ]
+    },
+    "RAY-TRANSFER-VIOLET": {
+      "relationships": [
+        {
+          "target_concept_id": "RAY-TRANSFER-INDIGO",
+          "relationship_type": "requires",
+          "strength": "strong",
+          "description": "Violet ray requires indigo ray as foundation"
+        },
+        {
+          "target_concept_id": "SEXUAL-ENERGY-TRANSFER",
+          "relationship_type": "can_achieve",
+          "strength": "strong",
+          "description": "Sexual energy transfer can achieve violet ray through complete crystallization"
+        },
+        {
+          "target_concept_id": "WANDERERS-ENERGY-TRANSFER",
+          "relationship_type": "related_to",
+          "strength": "strong",
+          "description": "Higher density Wanderers may be more likely to achieve violet ray transfers"
+        },
+        {
+          "target_concept_id": "POLARITY-ENERGY-TRANSFER",
+          "relationship_type": "related_to",
+          "strength": "strong",
+          "description": "Violet ray is used only by positive polarization"
+        }
+      ]
+    },
+    "CONTEXTUAL-FACTORS": {
+      "relationships": [
+        {
+          "target_concept_id": "RAY-TRANSFER-GREEN",
+          "relationship_type": "modifies",
+          "strength": "strong",
+          "description": "Contextual factors modify how green ray transfer is experienced"
+        },
+        {
+          "target_concept_id": "ENERGY-TRANSFER-FUNDAMENTALS",
+          "relationship_type": "modifies",
+          "strength": "strong",
+          "description": "Contextual factors modify how fundamental energy transfer mechanics are experienced"
+        },
+        {
+          "target_concept_id": "RAY-TRANSFER-VIOLET",
+          "relationship_type": "enables",
+          "strength": "moderate",
+          "description": "Wanderers from higher densities may be more likely to achieve violet ray transfers"
+        }
+      ]
+    },
+    "GENDER-DIFFERENCES": {
+      "relationships": [
+        {
+          "target_concept_id": "RAY-TRANSFER-RED",
+          "relationship_type": "modifies",
+          "strength": "moderate",
+          "description": "Gender differences affect red ray experience and timing"
+        },
+        {
+          "target_concept_id": "RAY-TRANSFER-YELLOW",
+          "relationship_type": "modifies",
+          "strength": "moderate",
+          "description": "Gender differences affect yellow ray experience and timing"
+        },
+        {
+          "target_concept_id": "RAY-TRANSFER-GREEN",
+          "relationship_type": "modifies",
+          "strength": "strong",
+          "description": "Gender differences and polarity significantly influence green ray transfer quality"
+        }
+      ]
+    },
+    "POLARITY-ENERGY-TRANSFER": {
+      "relationships": [
+        {
+          "target_concept_id": "RAY-TRANSFER-ORANGE",
+          "relationship_type": "determines",
+          "strength": "strong",
+          "description": "Polarization determines how orange ray is used"
+        },
+        {
+          "target_concept_id": "RAY-TRANSFER-YELLOW",
+          "relationship_type": "determines",
+          "strength": "strong",
+          "description": "Polarization determines how yellow ray is used"
+        },
+        {
+          "target_concept_id": "RAY-TRANSFER-GREEN",
+          "relationship_type": "determines",
+          "strength": "strong",
+          "description": "Polarization determines how green ray is achieved and used"
+        },
+        {
+          "target_concept_id": "ENERGY-TRANSFER-FUNDAMENTALS",
+          "relationship_type": "related_to",
+          "strength": "strong",
+          "description": "Polarization determines how energy transfer is experienced and utilized"
+        }
+      ]
+    },
+    "VEILING-ENERGY-TRANSFER": {
+      "relationships": [
+        {
+          "target_concept_id": "RAY-TRANSFER-GREEN",
+          "relationship_type": "modifies",
+          "strength": "strong",
+          "description": "Veiling affects how green ray transfer is achieved and experienced"
+        },
+        {
+          "target_concept_id": "ENERGY-TRANSFER-FUNDAMENTALS",
+          "relationship_type": "modifies",
+          "strength": "strong",
+          "description": "Veiling fundamentally changed how energy transfer is experienced"
+        },
+        {
+          "target_concept_id": "WANDERERS-ENERGY-TRANSFER",
+          "relationship_type": "related_to",
+          "strength": "moderate",
+          "description": "Wanderers must navigate veiled conditions while maintaining higher density awareness"
+        }
+      ]
+    },
+    "WANDERERS-ENERGY-TRANSFER": {
+      "relationships": [
+        {
+          "target_concept_id": "RAY-TRANSFER-INDIGO",
+          "relationship_type": "seeks",
+          "strength": "strong",
+          "description": "Sixth-density Wanderers seek indigo ray fusion transfers"
+        },
+        {
+          "target_concept_id": "RAY-TRANSFER-VIOLET",
+          "relationship_type": "related_to",
+          "strength": "strong",
+          "description": "Higher density Wanderers may be more likely to achieve violet ray transfers"
+        },
+        {
+          "target_concept_id": "VEILING-ENERGY-TRANSFER",
+          "relationship_type": "navigates",
+          "strength": "moderate",
+          "description": "Wanderers must navigate veiled conditions while maintaining higher density awareness"
+        }
+      ]
+    },
+    "SEXUAL-ENERGY-TRANSFER": {
+      "relationships": [
+        {
+          "target_concept_id": "RAY-TRANSFER-RED",
+          "relationship_type": "includes",
+          "strength": "strong",
+          "description": "Sexual energy transfer always includes red ray component"
+        },
+        {
+          "target_concept_id": "RAY-TRANSFER-VIOLET",
+          "relationship_type": "can_achieve",
+          "strength": "strong",
+          "description": "Sexual energy transfer can achieve violet ray through complete crystallization"
+        },
+        {
+          "target_concept_id": "ENERGY-TRANSFER-FUNDAMENTALS",
+          "relationship_type": "exemplifies",
+          "strength": "strong",
+          "description": "Sexual energy transfer exemplifies fundamental energy transfer principles"
+        },
+        {
+          "target_concept_id": "POLARITY-ENERGY-TRANSFER",
+          "relationship_type": "catalyst_for",
+          "strength": "strong",
+          "description": "Sexual energy transfer is primary catalyst for polarization"
+        }
+      ]
+    },
+    "NON-SEXUAL-TRANSFERS": {
+      "relationships": [
+        {
+          "target_concept_id": "ENERGY-TRANSFER-FUNDAMENTALS",
+          "relationship_type": "exemplifies",
+          "strength": "strong",
+          "description": "Non-sexual transfers exemplify fundamental energy transfer principles"
+        },
+        {
+          "target_concept_id": "SEXUAL-ENERGY-TRANSFER",
+          "relationship_type": "contrasts_with",
+          "strength": "moderate",
+          "description": "Non-sexual transfers contrast with sexual transfers in scope and potential"
+        }
+      ]
+    },
+    "SPIRITUAL-ENERGY-TRANSFER": {
+      "relationships": [
+        {
+          "target_concept_id": "SEXUAL-ENERGY-TRANSFER",
+          "relationship_type": "at_heart_of",
+          "strength": "strong",
+          "description": "Spiritual energy transfer is at the heart of all energy transfers including sexual"
+        },
+        {
+          "target_concept_id": "NON-SEXUAL-TRANSFERS",
+          "relationship_type": "at_heart_of",
+          "strength": "strong",
+          "description": "Spiritual energy transfer is at the heart of all non-sexual transfers"
+        }
+      ]
+    },
+    "BLOCKAGE-ENERGY": {
+      "relationships": [
+        {
+          "target_concept_id": "RAY-TRANSFER-ORANGE",
+          "relationship_type": "affects",
+          "strength": "strong",
+          "description": "Blockages frequently affect orange ray causing insatiable hunger"
+        },
+        {
+          "target_concept_id": "RAY-TRANSFER-YELLOW",
+          "relationship_type": "affects",
+          "strength": "strong",
+          "description": "Blockages frequently affect yellow ray causing insatiable hunger"
+        },
+        {
+          "target_concept_id": "RAY-TRANSFER-GREEN",
+          "relationship_type": "blocks",
+          "strength": "strong",
+          "description": "Blockages prevent access to green ray transfer"
+        },
+        {
+          "target_concept_id": "ENERGY-TRANSFER-FUNDAMENTALS",
+          "relationship_type": "contrasts_with",
+          "strength": "strong",
+          "description": "Blockages impede energy transfer while proper facilitation enables it"
+        }
+      ]
+    }
+  },
+  "progression_paths": {
+    "ray_progression": {
+      "path_name": "Sequential Ray Activation",
+      "description": "Progressive activation of energy centers from red to violet",
+      "steps": [
+        "RAY-TRANSFER-RED",
+        "RAY-TRANSFER-ORANGE",
+        "RAY-TRANSFER-YELLOW",
+        "RAY-TRANSFER-GREEN",
+        "RAY-TRANSFER-BLUE",
+        "RAY-TRANSFER-INDIGO",
+        "RAY-TRANSFER-VIOLET"
+      ],
+      "critical_thresholds": [
+        {
+          "threshold": "green_ray",
+          "significance": "Turning point for positive polarization, prerequisite for all higher rays"
+        }
+      ]
+    },
+    "polarization_positive": {
+      "path_name": "Positive Polarization Path",
+      "description": "Using energy transfer for service to others",
+      "ray_transmutations": [
+        {
+          "from": "RAY-TRANSFER-RED",
+          "to": "RAY-TRANSFER-GREEN",
+          "process": "Transmutation through unconditional love and service"
+        },
+        {
+          "from": "RAY-TRANSFER-ORANGE",
+          "to": "RAY-TRANSFER-GREEN",
+          "process": "Release of power desires, focus on service"
+        },
+        {
+          "from": "RAY-TRANSFER-YELLOW",
+          "to": "RAY-TRANSFER-GREEN",
+          "process": "Transmutation of selfhood into service to groups"
+        }
+      ],
+      "ray_usage": [
+        "RAY-TRANSFER-GREEN",
+        "RAY-TRANSFER-BLUE",
+        "RAY-TRANSFER-INDIGO",
+        "RAY-TRANSFER-VIOLET"
+      ]
+    },
+    "polarization_negative": {
+      "path_name": "Negative Polarization Path",
+      "description": "Using energy transfer for service to self",
+      "ray_usage": [
+        "RAY-TRANSFER-RED",
+        "RAY-TRANSFER-ORANGE",
+        "RAY-TRANSFER-YELLOW"
+      ],
+      "characteristics": [
+        "Control and domination",
+        "Blockages and insatiable hunger",
+        "Treatment of others as objects"
+      ]
+    }
+  },
+  "interaction_patterns": {
+    "male_female_energy_exchange": {
+      "description": "Reciprocal energy exchange between biological sexes",
+      "male_contribution": "Physical energy discharge, receives mental/emotional inspiration",
+      "female_contribution": "Mental/emotional energy discharge, provides inspiration and blessing",
+      "mutual_benefit": "Physical revitalization and spiritual nourishment"
+    },
+    "positive_positive_transfer": {
+      "description": "Energy transfer between positively polarized entities",
+      "characteristics": [
+        "Mutually strengthening transfer",
+        "Unconditional love and acceptance",
+        "Service to others orientation"
+      ],
+      "outcome": "Increased polarization and spiritual growth"
+    },
+    "negative_negative_transfer": {
+      "description": "Energy transfer between negatively polarized entities",
+      "characteristics": [
+        "Power and control dynamics",
+        "Humiliation and slavery",
+        "Mastery and domination"
+      ],
+      "outcome": "Increased negative polarization"
+    },
+    "polarized_mixed_transfer": {
+      "description": "Energy transfer between entities of different polarization",
+      "characteristics": [
+        "Vibratory mismatch potential",
+        "Blockages and resistance",
+        "Insatiable hunger for lower ray entity"
+      ],
+      "outcome": "Imbalanced transfer, potential for frustration"
+    }
+  }
+}

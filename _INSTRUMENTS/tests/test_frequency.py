@@ -26,8 +26,8 @@ class TestFrequencyCoordinate:
 
     def test_substrate_mapping(self):
         assert FrequencyCoordinate(density=1).substrate == "elemental"
-        assert FrequencyCoordinate(density=3).substrate == "neural"
-        assert FrequencyCoordinate(density=5).substrate == "light_body"
+        assert FrequencyCoordinate(density=3).substrate == "self-conscious"
+        assert FrequencyCoordinate(density=5).substrate == "archetypal"
 
     def test_veil_status(self):
         assert FrequencyCoordinate(density=3).veil_status == "active"
@@ -95,7 +95,7 @@ class TestProjections:
         assert p.sub_density == 1  # reset to start
         assert p.collectivity == 9  # kept
         assert p.slug == "india"
-        assert p.realm == "Subtle"  # realm shifts with density
+        assert p.realm == "Gross"  # realm is KEPT (not imposed from density, per 08.8.31)
 
     def test_project_to_density_invalid(self):
         c = FrequencyCoordinate(density=3)

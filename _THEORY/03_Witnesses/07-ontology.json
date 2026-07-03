@@ -1,0 +1,572 @@
+{
+  "metadata": {
+    "concept_id": "ENERGY-TRANSFER-ONTOLOGY",
+    "concept_name": "Energy Transfer Ontology"
+  },
+  "definition": {
+    "primary_definition": "Structured taxonomy and classification system for all energy transfer concepts, providing hierarchical organization for AI research and semantic understanding.",
+    "scope": "Complete classification of all energy transfer concepts and their relationships"
+  },
+  "ontology_structure": {
+    "root_concept": {
+      "concept_id": "ENERGY-TRANSFER",
+      "concept_name": "Energy Transfer",
+      "description": "The fundamental concept encompassing all forms of energy exchange between entities",
+      "children": [
+        "fundamentals",
+        "ray_based_transfers",
+        "contextual_factors",
+        "transfer_types",
+        "mechanisms",
+        "effects",
+        "blockages"
+      ]
+    }
+  },
+  "class_hierarchy": {
+    "level_1_primary_categories": {
+      "fundamentals": {
+        "concept_id": "FUNDAMENTALS",
+        "description": "Core principles and foundational concepts",
+        "subclasses": [
+          "basic_mechanics",
+          "circuit_model",
+          "voltage_concepts",
+          "potential_difference",
+          "time_space_components"
+        ]
+      },
+      "ray_based_transfers": {
+        "concept_id": "RAY-BASED-TRANSFERS",
+        "description": "Energy transfers through seven energy centers",
+        "subclasses": [
+          "red_ray_transfer",
+          "orange_ray_transfer",
+          "yellow_ray_transfer",
+          "green_ray_transfer",
+          "blue_ray_transfer",
+          "indigo_ray_transfer",
+          "violet_ray_transfer"
+        ]
+      },
+      "contextual_factors": {
+        "concept_id": "CONTEXTUAL-FACTORS",
+        "description": "Factors modifying energy transfer experience",
+        "subclasses": [
+          "gender_differences",
+          "polarization",
+          "veiling_status",
+          "entity_origin"
+        ]
+      },
+      "transfer_types": {
+        "concept_id": "TRANSFER-TYPES",
+        "description": "Categories of energy transfer",
+        "subclasses": [
+          "sexual_energy_transfer",
+          "non_sexual_transfers",
+          "physical_energy_transfer",
+          "mental_energy_transfer",
+          "spiritual_energy_transfer",
+          "healing_energy_transfer",
+          "contact_energy_transfer"
+        ]
+      }
+    },
+    "level_2_ray_system": {
+      "lower_rays": {
+        "description": "Energy centers focused on physical and group dynamics",
+        "subclasses": [
+          "red_ray_transfer",
+          "orange_ray_transfer",
+          "yellow_ray_transfer"
+        ],
+        "characteristics": [
+          "Physical and group focus",
+          "Prone to blockages",
+          "Used by both polarizations",
+          "Foundation for higher rays"
+        ]
+      },
+      "green_ray": {
+        "description": "Turning point ray for universal love",
+        "subclasses": [
+          "green_ray_transfer"
+        ],
+        "characteristics": [
+          "Universal love and service",
+          "Turning point for polarization",
+          "Prerequisite for higher rays",
+          "Gateway to positive path"
+        ]
+      },
+      "higher_rays": {
+        "description": "Advanced energy centers for spiritual evolution",
+        "subclasses": [
+          "blue_ray_transfer",
+          "indigo_ray_transfer",
+          "violet_ray_transfer"
+        ],
+        "characteristics": [
+          "Spiritual and communication focus",
+          "Require green ray foundation",
+          "Used primarily by positive path",
+          "Gateway to intelligent infinity"
+        ]
+      }
+    },
+    "level_2_polarization_system": {
+      "positive_polarization": {
+        "concept_id": "POSITIVE-POLARIZATION",
+        "description": "Service to others path",
+        "approach": [
+          "Transmutation of lower rays",
+          "Unconditional giving",
+          "Service orientation",
+          "Recognition of all as Creator"
+        ],
+        "ray_usage": [
+          "green_ray",
+          "blue_ray",
+          "indigo_ray",
+          "violet_ray"
+        ],
+        "characteristics": [
+          "Mutually strengthening transfers",
+          "Release of excess energy",
+          "Service to others motivation",
+          "Creator awareness"
+        ]
+      },
+      "negative_polarization": {
+        "concept_id": "NEGATIVE-POLARIZATION",
+        "description": "Service to self path",
+        "approach": [
+          "Control and domination",
+          "Power over others",
+          "Self-service orientation",
+          "Blockage creation"
+        ],
+        "ray_usage": [
+          "red_ray",
+          "orange_ray",
+          "yellow_ray"
+        ],
+        "characteristics": [
+          "Separation from others",
+          "Desire for possession",
+          "Service to self motivation",
+          "Self as supreme"
+        ]
+      }
+    }
+  },
+  "concept_taxonomy": {
+    "entity_types": {
+      "mind_body_spirit_complex": {
+        "definition": "Complete entity comprising physical, mental, and spiritual components",
+        "variations": [
+          "third_density_entity",
+          "fourth_density_wanderer",
+          "fifth_density_wanderer",
+          "sixth_density_wanderer"
+        ],
+        "characteristics": [
+          "Polarized potential",
+          "Energy centers",
+          "Capacity for energy transfer",
+          "Free will"
+        ]
+      },
+      "polarities": {
+        "biological": {
+          "male": {
+            "characteristics": [
+              "Physical energy storage",
+              "Discharges physical energy",
+              "Peaks prior to age twenty"
+            ]
+          },
+          "female": {
+            "characteristics": [
+              "Mental/emotional energy storage",
+              "Discharges mental/emotional energy",
+              "Peaks approximately ten years later than male"
+            ]
+          }
+        },
+        "spiritual": {
+          "positive": {
+            "characteristics": [
+              "Service to others",
+              "Giving without expectation",
+              "Radiating unto others"
+            ]
+          },
+          "negative": {
+            "characteristics": [
+              "Service to self",
+              "Taking and controlling",
+              "Accumulating energy"
+            ]
+          }
+        }
+      }
+    },
+    "energy_centers": {
+      "type": "sequential_hierarchy",
+      "structure": [
+        {
+          "level": 1,
+          "center": "red_ray",
+          "location": "base_center",
+          "function": "physical_reproduction",
+          "prerequisite": "none"
+        },
+        {
+          "level": 2,
+          "center": "orange_ray",
+          "location": "sacral_center",
+          "function": "individual_power",
+          "prerequisite": "red_ray"
+        },
+        {
+          "level": 3,
+          "center": "yellow_ray",
+          "location": "solar_plexus_center",
+          "function": "group_dynamics",
+          "prerequisite": "orange_ray"
+        },
+        {
+          "level": 4,
+          "center": "green_ray",
+          "location": "heart_center",
+          "function": "universal_love",
+          "prerequisite": "yellow_ray",
+          "critical_threshold": true
+        },
+        {
+          "level": 5,
+          "center": "blue_ray",
+          "location": "throat_center",
+          "function": "honest_communication",
+          "prerequisite": "green_ray"
+        },
+        {
+          "level": 6,
+          "center": "indigo_ray",
+          "location": "third_eye_center",
+          "function": "creator_awareness",
+          "prerequisite": "blue_ray"
+        },
+        {
+          "level": 7,
+          "center": "violet_ray",
+          "location": "crown_center",
+          "function": "intelligent_infinity_gateway",
+          "prerequisite": "indigo_ray"
+        }
+      ]
+    },
+    "blockage_taxonomy": {
+      "by_ray": {
+        "red_ray_blockages": {
+          "causes": [
+            "Physical health issues",
+            "Reproductive system problems"
+          ],
+          "symptoms": [
+            "Reproductive difficulties",
+            "Physical exhaustion"
+          ]
+        },
+        "orange_ray_blockages": {
+          "causes": [
+            "Power desires",
+            "Treatment of others as objects"
+          ],
+          "symptoms": [
+            "Insatiable hunger",
+            "Power struggles"
+          ]
+        },
+        "yellow_ray_blockages": {
+          "causes": [
+            "Social distortions",
+            "Group domination desires"
+          ],
+          "symptoms": [
+            "Group control",
+            "Social manipulation"
+          ]
+        },
+        "green_ray_blockages": {
+          "causes": [
+            "Fear of possession",
+            "Desire for possession"
+          ],
+          "symptoms": [
+            "Conditional love",
+            "Possession fears"
+          ]
+        },
+        "blue_ray_blockages": {
+          "causes": [
+            "Fear of expression",
+            "Lack of honesty"
+          ],
+          "symptoms": [
+            "Withholding communication",
+            "Fear of expression"
+          ]
+        },
+        "indigo_ray_blockages": {
+          "causes": [
+            "Lack of discipline",
+            "Inability to accept self as Creator"
+          ],
+          "symptoms": [
+            "Limited spiritual awareness",
+            "Insufficient will and faith"
+          ]
+        },
+        "violet_ray_blockages": {
+          "causes": [
+            "None - if not ready, transfer not visible"
+          ],
+          "symptoms": [
+            "No blockages occur at this level"
+          ]
+        }
+      },
+      "by_cause": {
+        "fear_based": [
+          "Fear of possession",
+          "Fear of being possessed",
+          "Fear of expression"
+        ],
+        "desire_based": [
+          "Desire for possession",
+          "Desire to be possessed",
+          "Desire for control"
+        ],
+        "vibratory_based": [
+          "Vibratory mismatch",
+          "Unequal ray levels"
+        ],
+        "social_based": [
+          "Social complex distortions",
+          "Group domination patterns"
+        ]
+      }
+    },
+    "transfer_taxonomy": {
+      "by_mechanism": {
+        "sexual_transfer": {
+          "description": "Energy transfer through sexual interaction",
+          "characteristics": [
+            "Complete column activation",
+            "Highest energy potential",
+            "Physical and metaphysical components"
+          ],
+          "subtypes": [
+            "red_ray_sexual",
+            "orange_ray_sexual",
+            "yellow_ray_sexual",
+            "green_ray_sexual",
+            "blue_ray_sexual",
+            "indigo_ray_sexual",
+            "violet_ray_sexual"
+          ]
+        },
+        "non_sexual_transfer": {
+          "description": "Energy transfer outside sexual interaction",
+          "characteristics": [
+            "Variable energy potential",
+            "Specific focus areas",
+            "Service-oriented applications"
+          ],
+          "subtypes": [
+            "physical_energy_transfer",
+            "mental_energy_transfer",
+            "spiritual_energy_transfer",
+            "healing_energy_transfer",
+            "contact_energy_transfer"
+          ]
+        }
+      },
+      "by_outcome": {
+        "polarization_catalyst": {
+          "description": "Transfers that facilitate polarization",
+          "types": [
+            "positive_polarization_transfer",
+            "negative_polarization_transfer"
+          ]
+        },
+        "crystallization_enhancer": {
+          "description": "Transfers that enhance energy center crystallization",
+          "types": [
+            "ray_activation_transfer",
+            "blockage_resolution_transfer"
+          ]
+        },
+        "service_provider": {
+          "description": "Transfers that serve others",
+          "types": [
+            "healing_transfer",
+            "teaching_transfer",
+            "inspiration_transfer"
+          ]
+        }
+      }
+    }
+  },
+  "relationship_taxonomy": {
+    "hierarchical": {
+      "parent_child": [
+        "Concept contains subclass"
+      ],
+      "prerequisite": [
+        "Concept A required for Concept B"
+      ],
+      "enables": [
+        "Concept A facilitates Concept B"
+      ]
+    },
+    "functional": {
+      "blocks": [
+        "Concept A impedes Concept B"
+      ],
+      "transmutes_to": [
+        "Concept A transforms into Concept B"
+      ],
+      "overlays": [
+        "Concept A adds to Concept B"
+      ]
+    },
+    "comparative": {
+      "contrasts_with": [
+        "Concept A opposes Concept B"
+      ],
+      "complements": [
+        "Concept A supports Concept B"
+      ],
+      "exemplifies": [
+        "Concept A is example of Concept B"
+      ]
+    },
+    "associative": {
+      "related_to": [
+        "Concept A associated with Concept B"
+      ],
+      "modifies": [
+        "Concept A alters Concept B"
+      ],
+      "at_heart_of": [
+        "Concept A is core of Concept B"
+      ]
+    }
+  },
+  "semantic_categories": {
+    "processes": [
+      "energy_transfer",
+      "ray_activation",
+      "crystallization",
+      "transmutation",
+      "blockage_resolution"
+    ],
+    "states": [
+      "polarization",
+      "crystallization",
+      "blockage",
+      "alignment",
+      "activation"
+    ],
+    "entities": [
+      "mind_body_spirit_complex",
+      "wanderer",
+      "positive_polarity_entity",
+      "negative_polarity_entity"
+    ],
+    "mechanisms": [
+      "circuit_model",
+      "potential_difference",
+      "energy_flow",
+      "voltage_concept",
+      "metaphysical_bond"
+    ],
+    "outcomes": [
+      "polarization",
+      "crystallization",
+      "service",
+      "intelligent_infinity_contact",
+      "creator_self_knowing"
+    ]
+  },
+  "concept_attributes": {
+    "common_attributes": [
+      "concept_id",
+      "concept_name",
+      "definition",
+      "characteristics",
+      "mechanism",
+      "effects",
+      "prerequisites",
+      "blockages",
+      "polarization_implications",
+      "relationships",
+      "examples"
+    ],
+    "ray_specific_attributes": [
+      "ray_number",
+      "energy_center",
+      "sequential_position",
+      "prerequisite_rays",
+      "enables_rays"
+    ],
+    "contextual_attributes": [
+      "gender_differences",
+      "polarization_effects",
+      "veiling_status_impact",
+      "entity_origin_characteristics"
+    ]
+  },
+  "classification_rules": {
+    "ray_classification": {
+      "rule_1": "Ray level determined by highest activated energy center",
+      "rule_2": "Higher rays require crystallization of all lower rays",
+      "rule_3": "Green ray is critical threshold for positive polarization",
+      "rule_4": "Violet ray requires complete crystallization of all centers"
+    },
+    "blockage_classification": {
+      "rule_1": "Blockages occur at ray level where entity vibrates but partner does not",
+      "rule_2": "Blockages create insatiable hunger and frustration",
+      "rule_3": "No blockages occur at indigo and violet ray levels",
+      "rule_4": "Blockages resolved through higher ray activation"
+    },
+    "polarization_classification": {
+      "rule_1": "Polarization determined by intent and usage of energy",
+      "rule_2": "Positive path transmutes lower rays to green ray",
+      "rule_3": "Negative path uses lower rays for control and domination",
+      "rule_4": "Higher rays accessible primarily to positive polarization"
+    }
+  },
+  "notes": [
+    {
+      "note_type": "clarification",
+      "content": "Ontology provides hierarchical classification for semantic understanding and AI research applications"
+    },
+    {
+      "note_type": "technical_detail",
+      "content": "Classification rules enable automated categorization and relationship inference"
+    },
+    {
+      "note_type": "caution",
+      "content": "Some concepts may belong to multiple categories depending on context"
+    },
+    {
+      "note_type": "exception",
+      "content": "Violet ray represents unique category beyond normal classification due to intelligent infinity gateway"
+    }
+  ]
+}

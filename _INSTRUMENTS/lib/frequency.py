@@ -49,16 +49,18 @@ DENSITY_TO_RAY = {1: "Red", 2: "Orange", 3: "Yellow", 4: "Green",
                    5: "Blue", 6: "Indigo", 7: "Violet"}
 RAY_TO_DENSITY = {v: k for k, v in DENSITY_TO_RAY.items()}
 
-# Substrate names per density (Doc 08.3 §1.3 — our octave's decoration;
+# Substrate names per density (Doc 08.3 §1.3 — OUR OCTAVE'S DECORATION;
 # the substrate TYPE is invariant, the FORM is octave-specific)
+# Per 08.8.24 §1.4 and 08.8.31 §1.3: these names are D3-centric decoration.
+# The INVARIANT is the density number (D1-D7); the substrate NAME is our octave's form.
 DENSITY_SUBSTRATES = {
-    1: "elemental",      # D1: atoms, elements (our octave's form)
-    2: "biological",     # D2: cells, tissues
-    3: "neural",         # D3: nervous system, self-conscious biology
-    4: "collective",     # D4: Social Memory Complex
-    5: "light_body",     # D5: devachanic body
-    6: "etheric",        # D6: etheric body (form-maker)
-    7: "buddha",         # D7: buddha body (totality)
+    1: "elemental",      # D1: invariant type; our octave's form = atoms, elements
+    2: "growth",         # D2: invariant type; our octave's form = cells, tissues
+    3: "self-conscious", # D3: invariant type; our octave's form = neural, self-conscious biology
+    4: "collective",     # D4: invariant type; our octave's form = Social Memory Complex
+    5: "archetypal",     # D5: invariant type; our octave's form = light body, devachanic
+    6: "unity",          # D6: invariant type; our octave's form = etheric body (form-maker)
+    7: "completion",     # D7: invariant type; our octave's form = buddha body (totality)
 }
 
 # Per-density metabolic defaults (Doc: Cosmologically_Generic_Scale_and_Typology.md §5.2)
@@ -331,16 +333,18 @@ def project_to_octave(coord: FrequencyCoordinate, target_octave: str) -> Frequen
 
 
 def project_to_density(coord: FrequencyCoordinate, target_density: int) -> FrequencyCoordinate:
-    """Project to a different density (emergent prediction). O, C stay; D changes, S resets, R shifts."""
+    """Project to a different density (emergent prediction). O, C stay; D changes, S resets.
+    
+    Per 08.8.31 §1.3: Do NOT impose realm from density. The realm is a PROPERTY of the
+    holon, not determined by the density. Let the caller specify the realm, or default
+    to the coord's current realm.
+    """
     if target_density < 1 or target_density > 7:
         raise ValueError(f"Invalid density {target_density}; must be 1-7")
-    # Realm shifts with density
-    if target_density <= 3: realm = "Gross"
-    elif target_density <= 5: realm = "Subtle"
-    else: realm = "Causal"
+    # Keep the current realm (don't impose from density)
     return FrequencyCoordinate(
         octave=coord.octave, density=target_density, sub_density=1,
-        collectivity=coord.collectivity, realm=realm, slug=coord.slug,
+        collectivity=coord.collectivity, realm=coord.realm, slug=coord.slug,
     )
 
 
