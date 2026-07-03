@@ -1,0 +1,49 @@
+{
+  "metadata": {
+    "concept_id": "DENSITY-1",
+    "concept_name": "First Density",
+    "density_number": 1,
+    "primary_energy_center": "red_ray"
+  },
+  "definition": {
+    "primary_definition": "The cycle of awareness, the foundation of physical existence comprising the elemental forces of earth, air, fire, and water.",
+    "scope": "Elemental matter and basic physical forces"
+  },
+  "characteristics": {
+    "key_attributes": [
+      "Elemental consciousness (Water, Fire, Air, Earth)",
+      "Lack of self-awareness",
+      "Timelessness transforming into space/time",
+      "Foundation for all subsequent densities"
+    ],
+    "duration": "Billions of years (longest density)",
+    "consciousness_level": "Awareness (without self-awareness)"
+  },
+  "mechanism": {
+    "formation_process": [
+      "First distortion (fire) moves upon the waters",
+      "Formation of light and form",
+      "Solidification of matter (Earth)",
+      "Movement of wind (Air) allowing life potential"
+    ],
+    "evolutionary_goal": "To learn the lessons of awareness and move towards growth (Second Density)"
+  },
+  "relationships": [
+    {
+      "target_concept_id": "DENSITY-2",
+      "relationship_type": "evolves_into",
+      "description": "First density awareness evolves into second density growth"
+    },
+    {
+      "target_concept_id": "RAY-RED",
+      "relationship_type": "associated_with",
+      "description": "Corresponds to the red ray energy center (foundation, survival)"
+    }
+  ],
+  "notes": [
+    {
+      "note_type": "observation",
+      "content": "First density entities are the elements themselves."
+    }
+  ]
+}
