@@ -27,6 +27,7 @@ interfaces to the KB.
 **If you read nothing else, read:**
 - [The Epistemological Standard](#the-epistemological-standard) — the 7 obligations you must meet
 - [The R&D Protocol Chain](#the-rd-protocol-chain) — the full Epistemology→Ontology→CLI/MCP→KB pipeline
+- [The Open Joints Register](_THEORY/02_Ontology/OPEN_JOINTS.md) — the active research agenda (120+ open joints across 20+ doc series)
 - [The R&D Process](#the-rd-process) — the 5-step loop for doing research
 - [Standing Rules](#standing-rules) — the 12 non-negotiable rules
 
@@ -86,6 +87,7 @@ It contains 33+ docs organized by number:
 | Series | What it covers | Key docs |
 |---|---|---|
 | 00.md | The master overview | Read FIRST |
+| **OPEN_JOINTS.md** | **The active research agenda — 120+ open joints across 20+ doc series** | **Read to find what to work on** |
 | 01.x | Origin & Architecture | 01.1 (Primordial), 01.4 (Scalar Metric) |
 | 02.x | The Engine (TRUSTED ANCHOR) | 02.1 (Microcosmic), 02.2 (Macrocosmic) |
 | 03.x | Archetypal Anatomy | 03.1 (Universal Archetype) |

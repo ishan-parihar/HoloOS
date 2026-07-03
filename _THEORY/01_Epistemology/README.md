@@ -58,10 +58,9 @@ sessions, follow this protocol:
 
 1. **Read `5_Active_Refactor_Methodology.md` first.** It tells you HOW to do the work (the 5-act pattern).
 2. **Read `6_Holonic_Semantics_Protocol.md` second.** It tells you WHAT LANGUAGE to use (holonically-universal semantics, not D3-human-experiential terms).
-3. **Read the most recent audit doc in `02_Ontology/`.** (Currently `08.8.17_Holonically_Universal_Semantics_Audit.md`.) It tells you what was recently found.
-4. **Read the most recent theorem doc in `02_Ontology/`.** (Currently `08.8.16_Intelligent_Infinity_Indigo_Ray_DNA_Phantom.md`.) It tells you the current best understanding.
-5. **Consult the open joints** (J-INV, J-VERT, J-COLL, J-REALM, J-NEST, J-PDG, J-QR, J-DU, J-ARM, J-PF, J-PTD, J-III, J-HUS) in the relevant docs. They are the research agenda — the questions the previous pass left for you.
-6. **Check the worklog** (`/home/z/my-project/worklog.md` or the repo's worklog) for the most recent refactor pass and any standing user instructions.
-7. **Apply the 5-act pattern** (Audit → Articulate → Reconcile → Apply → Document) to your work.
-8. **Use holonically-universal semantics** as the primary language. D3-human-experiential terms (disorientation, weird, crisis, ego, soul, trauma) are permitted only as annotated equivalents, never as primary terminology. When the user identifies a humanistic term, follow the 5-step User-Redirection Parsing Protocol (doc 6 §4).
-9. **Honor standing user instructions.** (Currently: the CLI upgrade is approved and in progress — see `_INSTRUMENTS/CLI_UPGRADE_PROTOCOL.md` for the protocol. Verify current status in the worklog before proceeding.)
+3. **Read `_THEORY/02_Ontology/OPEN_JOINTS.md` third.** This is the CANONICAL open-joints register — 120+ open joints across 20+ doc series, with status (open/resolved), priority, and source-doc references. This is your research agenda.
+4. **Read the most recent ontology doc** (currently `08.8.25_Holonic_Dynamics_Grounded_in_Reality.md`) for the current best understanding.
+5. **Check the worklog** (`/home/z/my-project/worklog.md`) for the most recent refactor pass and any standing user instructions.
+6. **Apply the 5-act pattern** (Audit → Articulate → Reconcile → Apply → Document) to your work.
+7. **Use holonically-universal semantics** as the primary language. D3-human-experiential terms are permitted only as annotated equivalents.
+8. **Honor standing user instructions.** (Currently: the CLI upgrade is approved and in progress. The ontology is being finalized before KB R&D begins.)
