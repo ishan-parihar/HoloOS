@@ -119,6 +119,22 @@ def cmd_create_holon(args):
         files = sum(1 for k,_,_ in ops if k=="file")
         print(dim(f"   {dirs} dirs, {files} files"))
 
+    # Auto-compute metabolic state if --compute flag is set
+    if getattr(args, 'compute', False) and not args.dry_run:
+        h = find_holon_by_id(holon_id)
+        if h:
+            from lib.attractor import AttractorField
+            from lib.health import write_health_to_meta
+            from lib.shadow import compute_shadow
+            from lib.ray_center import compute_ray_center
+            from lib.specialization import compute_specialization
+            AttractorField.compute(h).write_to_meta(h, agent="holos-cli")
+            write_health_to_meta(h, agent="holos-cli")
+            sc = compute_shadow(h); h.meta["shadow_config"] = sc.to_dict(); write_meta(h.path, h.meta)
+            rc = compute_ray_center(h); h.meta["ray_center"] = rc.to_dict(); write_meta(h.path, h.meta)
+            sp = compute_specialization(h); h.meta["specialization"] = sp.to_dict(); write_meta(h.path, h.meta)
+            print(green(f"   ✓ Auto-computed: attractor, health, shadow, ray, specialization"))
+
 # ─── apply ────────────────────────────────────────────────────
 def cmd_apply(args):
     path = Path(args.manifest)
@@ -334,6 +350,7 @@ def cmd_status(args):
 
 # ─── info ─────────────────────────────────────────────────────
 def cmd_info(args):
+    """[DEPRECATED] Use `holos holograph <id> --intra 0 --extra 0 --density headings` instead."""
     h = find_holon_by_id(args.holon_id)
     if not h:
         print(red(f"❌ Not found: {args.holon_id}")); sys.exit(1)
@@ -580,6 +597,7 @@ def cmd_state(args):
 # ─── goldilocks (v4.0+ QIM + Goldilocks Zone inspection) ─────
 
 def cmd_goldilocks(args):
+    """[DEPRECATED] Use `holos holograph <id> --include health,great_way` instead."""
     """Show v4.0+ QIM and Goldilocks Zone state for a holon."""
     from lib.state_machine import infer_scale_transition_status
     holon = find_holon_by_id(args.holon_id)
@@ -3795,6 +3813,7 @@ def cmd_health(args):
 # ─── context: single-call context aggregation (Phase 2) ───────────────────
 
 def cmd_context(args):
+    """[DEPRECATED] Use `holos holograph <id>` instead — it includes shadow, ray, substrate, involution that context lacks."""
     """Fetch a ContextPack — single-call intra/inter/extra context for AI agents."""
     from lib.agent_api import HoloOS
     holo = HoloOS()
@@ -3832,8 +3851,23 @@ def cmd_subgraph(args):
     if args.same_basin:
         qb = qb.same_basin()
     sg = qb.execute()
-    if args.json:
+    fmt = getattr(args, 'format', 'text')
+    if args.json or fmt == 'json':
         out(sg.to_dict(), as_json=True)
+    elif fmt == 'toon':
+        lines = [f"╔══ SUBGRAPH ════════════════════════════════════════════════════════╗"]
+        lines.append(f"║ From: {args.holon_id}  |  hops={args.hops}  |  nodes={len(sg.nodes)}  |  edges={len(sg.edges)}")
+        lines.append(f"╚════════════════════════════════════════════════════════════════════╝")
+        lines.append("")
+        lines.append(f"┌─ NODES ────────────────────────────────────────────────────────────┐")
+        for n in sg.nodes:
+            dist = sg.hop_distances.get(n.holon_id, "?")
+            lines.append(f"│  [{dist}] {n.holon_id} ({n.name}) [{n.synthesis_status}]")
+            lines.append(f"│      type: {n.holon_type}  |  scale: {n.scale_code}  |  type_class: {n.type_class}")
+        lines.append(f"└────────────────────────────────────────────────────────────────────┘")
+        if sg.bond_breakdown:
+            lines.append(f"  bond breakdown: {sg.bond_breakdown}")
+        print("\n".join(lines))
     else:
         print(bold(f"Subgraph from {args.holon_id} (hops={args.hops})"))
         print(f"  nodes: {len(sg.nodes)}  edges: {len(sg.edges)}")
@@ -3887,6 +3921,48 @@ def cmd_specialize(args):
         print(f"    coherence_level: {cycle.step5_spirit_coherence.coherence_level:.3f}")
         print(f"    fragmentation_risk: {cycle.step5_spirit_coherence.fragmentation_risk:.3f}")
         print(f"    coordination_signal: {cycle.step5_spirit_coherence.coordination_signal}")
+    return 0
+
+
+# ─── shadow: standalone shadow config command ────────────────────────────
+
+def cmd_shadow(args):
+    """Show the dark/golden shadow configuration and A_M/A_P sign mapping (Doc 08.5 §2)."""
+    from lib.shadow import compute_shadow, read_shadow_from_meta
+    h = find_holon_by_id(args.holon_id)
+    if not h:
+        print(red(f"Holon not found: {args.holon_id}")); return 1
+    sc = read_shadow_from_meta(h) or compute_shadow(h)
+    if args.json:
+        out(sc.to_dict(), as_json=True)
+    else:
+        print(bold(f"Shadow Config for {h.holon_id}  [status: {sc.synthesis_status}]"))
+        print(f"  Dark shadow (Matrix-side):")
+        print(f"    addiction: {sc.dark_addiction:.3f}  |  allergy: {sc.dark_allergy:.3f}  → A_M sign: {sc.a_m_sign:+d}")
+        print(f"  Golden shadow (Potentiator-side):")
+        print(f"    addiction: {sc.golden_addiction:.3f}  |  allergy: {sc.golden_allergy:.3f}  → A_P sign: {sc.a_p_sign:+d}")
+        print(f"  Valence type: {sc.valence_type}")
+        print(f"  Specialization trigger: {sc.specialization_trigger}")
+    return 0
+
+
+# ─── ray: standalone ray-center command ──────────────────────────────────
+
+def cmd_ray(args):
+    """Show the ray-center (vibrational frequency), crystallization, and transmutation phase (Doc 08.2)."""
+    from lib.ray_center import compute_ray_center, read_ray_center_from_meta
+    h = find_holon_by_id(args.holon_id)
+    if not h:
+        print(red(f"Holon not found: {args.holon_id}")); return 1
+    rc = read_ray_center_from_meta(h) or compute_ray_center(h)
+    if args.json:
+        out(rc.to_dict(), as_json=True)
+    else:
+        print(bold(f"Ray Center for {h.holon_id}  [status: {rc.synthesis_status}]"))
+        print(f"  Current ray: {rc.ray} (D{rc.density})  |  crystallization: {rc.crystallization:.1%}")
+        print(f"  Transmutation phase: {rc.transmutation_phase}")
+        print(f"  Sub-density: {rc.sub_density}")
+        print(f"  Veil status: {rc.veil_status}")
     return 0
 
 
@@ -3996,6 +4072,7 @@ def main():
     c.add_argument("--in-quadrant", dest="in_quadrant")
     c.add_argument("--under-dir", dest="under_dir")
     c.add_argument("--force", action="store_true")
+    c.add_argument("--compute", action="store_true", help="Auto-compute attractor, health, shadow, ray, specialization after scaffolding")
     c.set_defaults(func=cmd_create_holon)
 
     # apply
@@ -4598,6 +4675,7 @@ def main():
     sg.add_argument("--resonance-above", type=float, help="Keep only nodes with R(start,node) > threshold")
     sg.add_argument("--same-basin", action="store_true", help="Keep only nodes in same STO/STS basin as start")
     sg.add_argument("--canonical-only", action="store_true", help="Drop ai-draft / canonical-hypothesis nodes")
+    sg.add_argument("--format", default="text", choices=["text", "json", "toon"], help="Output format")
     sg.set_defaults(func=cmd_subgraph)
 
     # ── specialize: Doc 09e General Holonic Template (Phase 6) ──
@@ -4605,6 +4683,16 @@ def main():
     sp.add_argument("holon_id")
     sp.add_argument("--compute", action="store_true", help="Compute and write to _meta.yaml (with provenance)")
     sp.set_defaults(func=cmd_specialize)
+
+    # ── shadow: standalone shadow config (Doc 08.5 §2) ──
+    sh = sub.add_parser("shadow", help="Show dark/golden shadow config and A_M/A_P sign mapping")
+    sh.add_argument("holon_id")
+    sh.set_defaults(func=cmd_shadow)
+
+    # ── ray: standalone ray-center (Doc 08.2) ──
+    ry = sub.add_parser("ray", help="Show ray-center, crystallization, and transmutation phase")
+    ry.add_argument("holon_id")
+    ry.set_defaults(func=cmd_ray)
 
     # ── holograph: holographic neighborhood exploration (PRIMARY RESEARCH TOOL) ──
     ex = sub.add_parser("holograph", help="Holographic neighborhood exploration (PRIMARY research tool — TOON output)")

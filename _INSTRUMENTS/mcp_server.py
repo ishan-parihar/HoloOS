@@ -247,6 +247,24 @@ TOOLS = [
             "required": ["holon_id"],
         },
     ),
+    Tool(
+        name="holos_shadow",
+        description="Show the dark/golden shadow configuration and A_M/A_P sign mapping for a holon (Doc 08.5 §2). The shadow sign IS the valence sign — dark addiction→A_M=+1(donor), dark allergy→A_M=−1(acceptor), golden addiction→A_P=+1, golden allergy→A_P=−1.",
+        inputSchema={
+            "type": "object",
+            "properties": {"holon_id": {"type": "string"}},
+            "required": ["holon_id"],
+        },
+    ),
+    Tool(
+        name="holos_ray",
+        description="Show the ray-center (vibrational frequency), crystallization level, and 6-phase transmutation position for a holon (Doc 08.2). Determines which density (D1-D7, VIBGYOR) the holon operates at and whether it's approaching transmutation.",
+        inputSchema={
+            "type": "object",
+            "properties": {"holon_id": {"type": "string"}},
+            "required": ["holon_id"],
+        },
+    ),
 ]
 
 
@@ -330,6 +348,20 @@ def _call_tool(name: str, args: dict) -> str:
                 return json.dumps({"focal": result.focal, "extra": result.extra, "intra": result.intra, "metadata": result.metadata})
             else:
                 return render_toon(result)
+        if name == "holos_shadow":
+            from lib.shadow import compute_shadow, read_shadow_from_meta
+            h = find_holon_by_id(args["holon_id"])
+            if not h:
+                return json.dumps({"error": "Holon not found"})
+            sc = read_shadow_from_meta(h) or compute_shadow(h)
+            return json.dumps(sc.to_dict())
+        if name == "holos_ray":
+            from lib.ray_center import compute_ray_center, read_ray_center_from_meta
+            h = find_holon_by_id(args["holon_id"])
+            if not h:
+                return json.dumps({"error": "Holon not found"})
+            rc = read_ray_center_from_meta(h) or compute_ray_center(h)
+            return json.dumps(rc.to_dict())
         return json.dumps({"error": f"Unknown tool: {name}"})
     except Exception as e:
         return json.dumps({"error": str(e), "tool": name})
