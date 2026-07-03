@@ -2,7 +2,7 @@
 """mcp_server.py — HoloOS MCP (Model Context Protocol) server.
 
 Exposes HoloOS as a tool surface for MCP-aware AI agents (Claude Desktop, Cursor,
-custom agents). Any MCP-aware client connecting to this server gets 27 HoloOS tools
+custom agents). Any MCP-aware client connecting to this server gets 28 HoloOS tools
 that wrap the lib/agent_api.py façade + the new universal-navigation tools (lineage,
 law, quantum, veil, lens).
 
@@ -362,6 +362,21 @@ TOOLS = [
             },
         },
     ),
+    # ── New tool: full _THEORY/ navigation (per 08.8.29) ──
+    Tool(
+        name="holos_theory",
+        description="Full _THEORY/ directory navigation — exposes ALL theoretical foundations (epistemology, ontology, derivative applications, collective interior, stage theory, system architecture, thermodynamic framework) as navigable tools. Provides --read <path> so AI agents can update/refactor any theoretical doc. Per 08.8.29.",
+        inputSchema={
+            "type": "object",
+            "properties": {
+                "action": {"type": "string", "enum": ["list", "read", "headings", "navigate"],
+                           "description": "Which action: list (all subdirs), read (full file), headings (extract headings), navigate (list docs in a subdir)"},
+                "path": {"type": "string", "description": "Relative path for read/headings (e.g., '01_Epistemology/5_Active_Refactor_Methodology.md')"},
+                "subdir": {"type": "string", "enum": ["01_Epistemology", "02_Ontology", "03_Derivative_Applications", "05_Collective_Interior", "06_Stage_Theory", "08_System_Architecture", "09_Thermodynamic_Framework"],
+                           "description": "Which subdirectory to navigate (only if action=navigate)"},
+            },
+        },
+    ),
 ]
 
 
@@ -610,6 +625,48 @@ def _call_tool(name: str, args: dict) -> str:
                 res = args.get("resolution", "H1")
                 return json.dumps(get_resolution(res))
             return json.dumps({"error": f"Unknown action: {action}"})
+        # ── New tool: full _THEORY/ navigation (per 08.8.29) ──
+        if name == "holos_theory":
+            from lib.paths import find_repo_root
+            from lib.docs import extract_headings
+            repo = find_repo_root()
+            theory_dir = repo / "_THEORY"
+            action = args.get("action", "list")
+            if action == "list":
+                subdirs = []
+                for subdir in sorted(theory_dir.iterdir()):
+                    if subdir.is_dir() and not subdir.name.startswith(".") and subdir.name != "99_ARCHIVE":
+                        md_count = len(list(subdir.rglob("*.md")))
+                        subdirs.append({"name": subdir.name, "docs": md_count})
+                return json.dumps({"subdirs": subdirs})
+            elif action == "read":
+                target = theory_dir / args.get("path", "")
+                if not target.exists():
+                    return json.dumps({"error": "File not found"})
+                with open(target) as f:
+                    return json.dumps({"path": args["path"], "content": f.read()})
+            elif action == "headings":
+                target = theory_dir / args.get("path", "")
+                if not target.exists():
+                    return json.dumps({"error": "File not found"})
+                return json.dumps({"path": args["path"], "headings": extract_headings(target, 3)})
+            elif action == "navigate":
+                subdir_name = args.get("subdir", "")
+                subdir = theory_dir / subdir_name
+                if not subdir.exists():
+                    return json.dumps({"error": "Subdirectory not found"})
+                docs = []
+                for md in sorted(subdir.rglob("*.md")):
+                    lines = sum(1 for _ in open(md))
+                    title = md.stem
+                    with open(md) as f:
+                        for line in f:
+                            if line.startswith("# "):
+                                title = line[2:].strip()
+                                break
+                    docs.append({"file": str(md.relative_to(subdir)), "lines": lines, "title": title})
+                return json.dumps({"subdir": subdir_name, "docs": docs})
+            return json.dumps({"error": f"Unknown action: {action}"})
         return json.dumps({"error": f"Unknown tool: {name}"})
     except Exception as e:
         return json.dumps({"error": str(e), "tool": name})
@@ -638,7 +695,7 @@ async def run_stdio():
 
 
 def main():
-    parser = argparse.ArgumentParser(description="HoloOS MCP Server — 27 tools for AI agents")
+    parser = argparse.ArgumentParser(description="HoloOS MCP Server — 28 tools for AI agents")
     parser.add_argument("--http", type=int, help="Run on HTTP port (default: stdio)")
     args = parser.parse_args()
 
@@ -654,7 +711,7 @@ def main():
 
     # Default: stdio transport
     import asyncio
-    print("HoloOS MCP server starting on stdio (27 tools registered)", file=sys.stderr)
+    print("HoloOS MCP server starting on stdio (28 tools registered)", file=sys.stderr)
     asyncio.run(run_stdio())
 
 

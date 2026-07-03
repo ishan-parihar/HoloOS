@@ -4391,13 +4391,10 @@ def cmd_lineage(args):
     return 0
 
 
-# ─── lens: the universal R&D lens command (per 08.8.27) ───────────────────
+# ─── docs: the ontology-as-tool (per 08.8.28) ─────────────────────────────
 
 def cmd_docs(args):
     """The ontology-as-tool — doc navigation + semantic ingestion utilities (per 08.8.28).
-    
-    Provides AI agents with the ability to ingest the ontological docs at varying
-    resolutions, preventing context bloat and framework divergence (AQAL/Vedic).
     """
     from lib.docs import get_lens_text, list_all_docs, extract_headings, read_doc, find_doc_by_id, get_resolution
     
@@ -4461,6 +4458,93 @@ def cmd_docs(args):
     print(get_lens_text())
     return 0
 
+
+# ─── theory: the full _THEORY/ navigation (per 08.8.29) ───────────────────
+
+def cmd_theory(args):
+    """Full _THEORY/ directory navigation — exposes ALL theoretical foundations as tools.
+    
+    Per 08.8.29: generalizes holos docs to the FULL _THEORY/ directory, including
+    epistemology, ontology, derivative applications, collective interior, stage theory,
+    system architecture, and thermodynamic framework. Provides --read <path> so AI
+    agents can update/refactor any theoretical doc.
+    """
+    from lib.paths import find_repo_root
+    from lib.docs import extract_headings, get_lens_text
+    repo = find_repo_root()
+    theory_dir = repo / "_THEORY"
+    
+    if args.list:
+        print(bold(f"_THEORY/ DIRECTORY STRUCTURE"))
+        print()
+        for subdir in sorted(theory_dir.iterdir()):
+            if subdir.is_dir() and not subdir.name.startswith(".") and subdir.name != "99_ARCHIVE":
+                md_count = len(list(subdir.rglob("*.md")))
+                total_lines = sum(sum(1 for _ in open(f)) for f in subdir.rglob("*.md") if f.is_file())
+                print(f"  {subdir.name}/ ({md_count} docs, {total_lines} lines)")
+        return 0
+    
+    if args.read:
+        target = theory_dir / args.read
+        if not target.exists():
+            print(red(f"File not found: {args.read}")); return 1
+        with open(target) as f:
+            content = f.read()
+        if args.json:
+            out({"path": args.read, "content": content}, as_json=True)
+        else:
+            print(content)
+        return 0
+    
+    if args.headings:
+        target = theory_dir / args.headings
+        if not target.exists():
+            print(red(f"File not found: {args.headings}")); return 1
+        headings = extract_headings(target, 3)
+        print(bold(f"HEADINGS: {args.headings}"))
+        print()
+        for h in headings:
+            indent = "  " * (h["level"] - 1)
+            print(f"{indent}H{h['level']}: {h['text']} (line {h['line_num']})")
+        return 0
+    
+    # Subdirectory navigation
+    subdir_map = {
+        "epistemology": "01_Epistemology",
+        "ontology": "02_Ontology",
+        "derivative": "03_Derivative_Applications",
+        "collective_interior": "05_Collective_Interior",
+        "stage_theory": "06_Stage_Theory",
+        "system_architecture": "08_System_Architecture",
+        "thermodynamic": "09_Thermodynamic_Framework",
+    }
+    
+    for flag, dirname in subdir_map.items():
+        if getattr(args, flag, False):
+            subdir = theory_dir / dirname
+            if not subdir.exists():
+                print(red(f"Directory not found: {dirname}")); return 1
+            print(bold(f"THEORY: {dirname}/"))
+            print()
+            for md in sorted(subdir.rglob("*.md")):
+                lines = sum(1 for _ in open(md))
+                rel = md.relative_to(subdir)
+                # Get title
+                title = md.stem
+                with open(md) as f:
+                    for line in f:
+                        if line.startswith("# "):
+                            title = line[2:].strip()
+                            break
+                print(f"  {rel} ({lines} lines) — {title[:60]}")
+            return 0
+    
+    # Default: show the Framework Lens
+    print(get_lens_text())
+    return 0
+
+
+# ─── lens: the universal R&D lens command (per 08.8.27) ───────────────────
 
 def cmd_lens(args):
     """The universal R&D lens command — shows the framework lens applied to a holon.
@@ -5440,6 +5524,20 @@ def main():
     dc.add_argument("--read", metavar="DOC_ID", help="Read the full doc (prompt-injection ready)")
     dc.add_argument("--resolution", choices=["H1", "H1H2", "H1H2H3", "summary", "lens"], help="Ingest the ontology at a specific resolution")
     dc.set_defaults(func=cmd_docs)
+
+    # ── theory: the full _THEORY/ navigation (NEW per 08.8.29) ──
+    th = sub.add_parser("theory", help="Full _THEORY/ directory navigation — epistemology, ontology, applications, and more as tools")
+    th.add_argument("--list", action="store_true", help="List all _THEORY/ subdirectories and their docs")
+    th.add_argument("--read", metavar="PATH", help="Read any _THEORY/ file by relative path (e.g., 01_Epistemology/5_Active_Refactor_Methodology.md)")
+    th.add_argument("--headings", metavar="PATH", help="Extract H1/H2/H3 from any _THEORY/ file")
+    th.add_argument("--epistemology", action="store_true", help="Navigate the 01_Epistemology/ directory")
+    th.add_argument("--ontology", action="store_true", help="Navigate the 02_Ontology/ directory (same as holos docs)")
+    th.add_argument("--derivative", action="store_true", help="Navigate the 03_Derivative_Applications/ directory")
+    th.add_argument("--collective-interior", action="store_true", dest="collective_interior", help="Navigate the 05_Collective_Interior/ directory")
+    th.add_argument("--stage-theory", action="store_true", dest="stage_theory", help="Navigate the 06_Stage_Theory/ directory")
+    th.add_argument("--system-architecture", action="store_true", dest="system_architecture", help="Navigate the 08_System_Architecture/ directory")
+    th.add_argument("--thermodynamic", action="store_true", help="Navigate the 09_Thermodynamic_Framework/ directory")
+    th.set_defaults(func=cmd_theory)
 
     # ── aggregate: CLI parity with MCP ──
     ag = sub.add_parser("aggregate", help="Aggregate holons by type-class, scale, or stage")
