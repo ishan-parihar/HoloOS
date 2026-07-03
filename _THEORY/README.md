@@ -2,19 +2,11 @@
 
 The canonical home for all theoretical frameworks, developmental models, and meta-analytical lenses. Everything in the research system derives from or references these foundations.
 
-**Waterfall structure**: Epistemology (how we know) → Ontology (what is) → Derivative (applied ontology) → Domain-specific theory.
+**Waterfall structure**: Epistemology (how we know) → Ontology (what is) → Witnesses (what corroborates) → Applications (what we do with it) → Instrumentation (how we tool it).
 
-This is a **synthetic waterfall**: epistemology enables ontology, ontology grounds derivative applications, and derivative applications continuously feed back into R&D. No stage is downstream-only — each layer constrains and informs the others cyclically.
+> **Where to start:** read [`02_Ontology/00.md`](./02_Ontology/00.md) first — it is the master map. Then read [`01_Epistemology/`](./01_Epistemology/) for the method. Then call `holos docs --lens` for the Framework Lens (~200 tokens — the epistemology injection that prevents framework divergence).
 
-> **Where to start:** read [`02_Ontology/00.md`](./02_Ontology/00.md) first — it is the master map. The `02_Ontology/` files use **flat hierarchical numbering** (`00` through `08.3`) in study order. `01_Epistemology/` files are numbered `0` through `4` + `provenance/`. Lower numbers come first.
-
-> **Terminology contract:** for scale-agnostic analysis, use the system-theory terms in
-> [`02_Ontology/00.md`](./02_Ontology/00.md) §2.1 and
-> [`02_Ontology/03.1_Universal_Archetype_Anatomy.md`](./02_Ontology/03.1_Universal_Archetype_Anatomy.md)
-> §2.3. Source-specific terms such as mind, body, spirit, self, soul, or world are aliases
-> or examples only; primary analysis should use current-state organizer, latent-state
-> generator, input perturbation, integrated state-update, persistent identity-pattern, and
-> operating environment.
+> **Framework Lens:** the V/C/R/N coordinate system (Doc 08.8 rev 2) is the ONLY lens. External frameworks (AQAL, Vedic, Spiral Dynamics, Law of One, Chakra system) are WITNESSES in `03_Witnesses/` — they corroborate but never dictate. Per Grounding Rule 3 and Epistemology doc 6.
 
 ---
 
@@ -22,116 +14,93 @@ This is a **synthetic waterfall**: epistemology enables ontology, ontology groun
 
 ```
 _THEORY/
-├── 01_Epistemology/               ← How we know: the METHOD OF INQUIRY (closed loop) — grounding discipline, red-team protocol, derivation patterns, type-validation, provenance
-├── 02_Ontology/                   ← What is: the 31 ontology docs (flat hierarchical numbering 00–08.x) — primordial architecture, dual metabolism, typology, archetypal anatomy, specialization, octave structure, involution/evolution, synthesis
-├── 03_Derivative_Applications/    ← Applied ontology: civilization_assessment/ (CAT, LSAP, AQAL-applied, Barrett, leadership, research prompts)
-├── 04_Octave_Research/            ← Cross-octave research (N, N-1, N-2 + Cross_Octave/CLI_Gap_Analysis)
-├── 05_Collective_Interior/        ← LL quadrant witnesses: cultural gravity, mimetic warfare, elite capture, weaponized trauma
-├── 06_Stage_Theory/               ← Integrated stage model: 13-stage/7-Ray/Integral-Stage matrix (single file)
-├── 07_Cross_Domain_Integration/   ← How domains interact, synergize, and co-evolve
-├── 08_System_Architecture/        ← HoloOS structural design: holonic anatomy, quadrant rules, plugin architecture, infrastructure audit, ontology reorganization plan, presentation strategy
-└── 09_Thermodynamic_Framework/    ← Phase transitions, thermodynamic constraints on holonic evolution
+├── 01_Epistemology/               ← How we know: the METHOD (10 docs)
+│   ├── 0-4                        ← The original 5 method docs (grounding, red-team, derivation, validation)
+│   ├── 5_Active_Refactor_Methodology.md  ← The 5-act R&D pattern
+│   ├── 6_Holonic_Semantics_Protocol.md   ← The universal-semantics discipline
+│   ├── 7_Meta_Perspectival_Audit.md      ← The meta-audit of the R&D methodology
+│   └── provenance/                ← The worked case study (QIM excision)
+│
+├── 02_Ontology/                   ← What is: the MODELS (65 docs)
+│   ├── 00.md                      ← The master overview
+│   ├── OPEN_JOINTS.md             ← The active research agenda (130+ open joints)
+│   ├── 01.x-07.x                  ← Foundational docs (origin, engine, archetypes, specialization, realms, dynamics)
+│   ├── 08.1-08.7                  ← Synthesis docs (attractor, frequency, Gz/Pz, polarity, etc.)
+│   └── 08.8.x                     ← Active R&D (28 docs — theorems, audits, corrections)
+│
+├── 03_Witnesses/                  ← What corroborates: EXTERNAL KNOWLEDGE (27 files)
+│   ├── cosmology/                 ← Law of One cosmology (JSON)
+│   ├── rays/                      ← Energy-ray-center docs (JSON, uploaded by user)
+│   ├── biology/                   ← Biological evolution as grounding witness
+│   ├── developmental_psychology/  ← Spiral Dynamics / developmental stages
+│   └── physics/                   ← Physics as grounding witness
+│
+├── 04_Applications/               ← What we do with it: DERIVED FRAMEWORKS (11 docs)
+│   ├── civilization_assessment/   ← CAT, LSAP, research prompts (needs V/C/R/N reframing)
+│   ├── collective_patterns/       ← Cultural gravity, elite capture, mimetic warfare, trauma
+│   └── leadership_analysis/       ← Complexity matching, Barrett model
+│
+├── 05_Instrumentation/            ← How we tool it: CLI/MCP/KB DESIGN (15 docs)
+│   ├── CLI_UPGRADE_PROTOCOL.md    ← The mandatory protocol for CLI upgrades
+│   └── (historical design docs)   ← Pre-08.8.x design docs (retained for provenance)
+│
+└── 99_ARCHIVE/                    ← Stale/superseded material (14 files)
+    ├── 04_Octave_Research/        ← Superseded by 08.8.7-08.8.10
+    ├── 05_Collective_Interior_old/← Stubs moved to 04_Applications/collective_patterns/
+    ├── 06_Stage_Theory/           ← Stale (uses AQAL as source)
+    ├── 07_Cross_Domain_Integration/← Stale
+    ├── 09_Thermodynamic_Framework/← Superseded by 08.8.25
+    └── _THEORY_redundant/         ← Redundant docs from pre-restructuring era
 ```
-
-> **Note on numbering:** The directory numbering (01-12) is non-contiguous due to historical
-> evolution. A reorganization to contiguous numbering (01-09) is proposed in
-> [`08_System_Architecture/Theory_Directory_Audit.md`](./08_System_Architecture/Theory_Directory_Audit.md).
 
 ---
 
 ## The Waterfall Principle
 
 ```
-Epistemology (how we know)  →  Ontology (what is)  →  Derivative (applied)  →  Domain
-     ▲                                                                          │
-     └────────────────────  feedback: findings refine method  ◄────────────────┘
+Epistemology (how we know)  →  Ontology (what is)  →  Witnesses (corroborates)  →  Applications (applied)  →  Instrumentation (tools)
+     ▲                                                                                                              │
+     └────────────────────  feedback: findings refine method  ◄──────────────────────────────────────────────────────┘
 ```
 
-Epistemology enables ontology; ontology grounds derivative applications; applications
-generate findings that refine the method. No layer is downstream-only. The epistemology is
-the layer that *constrains* what may enter the ontology and *how*.
+Epistemology enables ontology; ontology is corroborated by witnesses; ontology grounds applications; applications inform instrumentation; instrumentation generates findings that refine the method. No stage is downstream-only — each layer constrains and informs the others cyclically.
 
 ---
 
-## Key Documents by Directory
+## The Framework Lens (Per 08.8.27 §9)
 
-### 01_Epistemology/ — The Method (canonical)
+**Every AI agent MUST know these 8 docs (the Level-1 Framework Lens):**
 
-| File | What it establishes |
-|---|---|
-| `0_Method_of_Holonic_Inquiry.md` | The master frame: why ontology must be derived and validated |
-| `1_Grounding_Discipline.md` | The 5 rules for what may enter the ontology |
-| `2_Red_Team_Protocol.md` | Detecting fabrication, gating admission, contamination ledger |
-| `3_Derivation_Patterns.md` | Fractal recursion, structural mirroring, invariant vs decoration |
-| `4_Type_Validation_Protocol.md` | T1/T2/T3 tests for type assignments |
-| `provenance/dual_metabolism_derivation.md` | Case study: how the dual metabolism was derived |
+1. `02_Ontology/00.md` — The master overview
+2. `02_Ontology/02.1` — The lesser cycle (M·P·C·E) — THE TRUSTED ANCHOR
+3. `02_Ontology/02.2` — The greater cycle (S·T·G·Ch)
+4. `02_Ontology/04.2` — The specialization mechanism (compartmentalization)
+5. `02_Ontology/08.8` — The V/C/R/N coordinate system
+6. `02_Ontology/08.8.7` — The Primal Distortion Genesis Theorem
+7. `02_Ontology/08.8.24` — System emergence + compartmentalization
+8. `02_Ontology/08.8.25` — Holonic dynamics grounded in reality
 
-### 02_Ontology/ — The Architecture (31 files, flat hierarchical numbering)
+**NOT our framework (witnesses only, never sources):**
+- AQAL (Wilber) — our R and C axes are continuous gradients, not binary quadrants
+- Vedic philosophy — our R axis is derived from the Three Primal Distortions
+- Spiral Dynamics — our developmental arcs are derived from the lesser cycle
+- Law of One — corroborates our derived structure
+- Chakra system — our Energy-Ray-Center Profile is derived from the 8 archetypal roles
 
-See [`02_Ontology/README.md`](./02_Ontology/README.md) for the full reading order.
+---
 
-Key docs: `00.md` (master overview), `02.1` (trusted anchor — lesser cycle), `04.2` (central research question — specialization), `06.1-06.2` (involution = 4 previous octaves), `08.1-08.3` (synthesis tier).
+## CLI/MCP Access
 
-### 03_Derivative_Applications/ — Applied Ontology
-
-| File | What it is |
-|---|---|
-| `civilization_assessment/CAT_Country_Assessment_Template.md` | Civilization assessment template |
-| `civilization_assessment/LSAP_Leader_Stage_Assessment.md` | Leader stage assessment |
-| `civilization_assessment/AQAL_Applied_to_Leaders_and_Civilizations.md` | AQAL application |
-| `civilization_assessment/Barrett_National_Worldview_Model.md` | Barrett worldview model |
-| `civilization_assessment/Leadership_Complexity_Matching.md` | Leadership complexity matching |
-| `civilization_assessment/Research_Prompts_Master.md` | Research prompts |
-
-### 04_Octave_Research/ — Cross-Octave Research
-
-| File | What it is |
-|---|---|
-| `README.md` | Navigation for octave research |
-| `Cross_Octave/CLI_Gap_Analysis.md` | CLI implementation gaps (largely superseded by Infrastructure Audit) |
-
-### 05_Collective_Interior/ — LL-Quadrant Witnesses
-
-> **Note:** These are *witnesses* (Grounding Rule 3), not derived ontology. They corroborate
-> the invariant by showing how collective-interior patterns manifest in observable reality.
-
-| File | What it patterns |
-|---|---|
-| `Pattern_Cultural_Gravity.md` | How cultural gravity shapes collective behavior |
-| `Pattern_Elite_Capture.md` | How elites capture institutions |
-| `Pattern_Mimetic_Warfare.md` | How mimetic rivalry drives conflict |
-| `Pattern_Weaponized_Trauma.md` | How trauma is weaponized for control |
-
-### 06_Stage_Theory/ — Integrated Stage Model
-
-| File | What it is |
-|---|---|
-| `Integrated_Stage_Theory.md` | Unified 13-stage/7-Ray/Integral-Stage matrix |
-
-### 07_Cross_Domain_Integration/ — Cross-Domain Synthesis
-
-> **Note:** These files reference "CivilizationOS" (the project's former name). Content review
-> and updating to "HoloOS" is pending.
-
-| File | What it is |
-|---|---|
-| `01_Overview.md` through `06_Cross_Stream_Integration.md` | Cross-domain integration coordination, metrics, pathways |
-
-### 08_System_Architecture/ — HoloOS Structural Design
-
-| File | What it is |
-|---|---|
-| `README.md` | Navigation |
-| `Holonic_ID_Taxonomy.md` | Holon ID format specification |
-| `Infrastructure_Audit_and_Upgrade_Plan.md` | The 7-phase infrastructure upgrade roadmap |
-| `Ontology_Structural_Audit_and_Reorganization_Plan.md` | The ontology reorganization plan (implemented 2026-07-03) |
-| `Theory_Directory_Audit.md` | This _THEORY/ directory audit |
-| `Plugin_Architecture_Design.md` | Plugin system design |
-| `System_Design_Refinements.md` | System design refinements |
-| `Presentation-Strategy-Report.md` | Presentation strategy (moved from _THEORY/ root) |
-
-### 09_Thermodynamic_Framework/ — Phase Transitions
-
-| File | What it is |
-|---|---|
-| `01_Phase_Transition_Model_Synthesis.md` | Thermodynamic/informational phase transition model (ai-draft) |
+```bash
+holos docs --lens                    # The Framework Lens (~200 tokens)
+holos docs --list                    # All ontology docs
+holos docs --read <doc_id>           # Read a specific doc
+holos docs --resolution H1           # All docs' titles (~500 tokens)
+holos theory --list                  # All _THEORY/ subdirectories
+holos theory --read <path>           # Read any _THEORY/ file
+holos theory --epistemology          # Navigate 01_Epistemology/
+holos theory --ontology              # Navigate 02_Ontology/
+holos theory --derivative            # Navigate 04_Applications/ (renamed)
+holos theory --collective-interior   # (now in 04_Applications/collective_patterns/)
+holos theory --system-architecture   # Navigate 05_Instrumentation/ (renamed)
+```

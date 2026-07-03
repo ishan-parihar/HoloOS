@@ -4512,11 +4512,9 @@ def cmd_theory(args):
     subdir_map = {
         "epistemology": "01_Epistemology",
         "ontology": "02_Ontology",
-        "derivative": "03_Derivative_Applications",
-        "collective_interior": "05_Collective_Interior",
-        "stage_theory": "06_Stage_Theory",
-        "system_architecture": "08_System_Architecture",
-        "thermodynamic": "09_Thermodynamic_Framework",
+        "witnesses": "03_Witnesses",
+        "applications": "04_Applications",
+        "instrumentation": "05_Instrumentation",
     }
     
     for flag, dirname in subdir_map.items():
@@ -5526,17 +5524,15 @@ def main():
     dc.set_defaults(func=cmd_docs)
 
     # ── theory: the full _THEORY/ navigation (NEW per 08.8.29) ──
-    th = sub.add_parser("theory", help="Full _THEORY/ directory navigation — epistemology, ontology, applications, and more as tools")
+    th = sub.add_parser("theory", help="Full _THEORY/ directory navigation — epistemology, ontology, witnesses, applications, instrumentation")
     th.add_argument("--list", action="store_true", help="List all _THEORY/ subdirectories and their docs")
     th.add_argument("--read", metavar="PATH", help="Read any _THEORY/ file by relative path (e.g., 01_Epistemology/5_Active_Refactor_Methodology.md)")
     th.add_argument("--headings", metavar="PATH", help="Extract H1/H2/H3 from any _THEORY/ file")
     th.add_argument("--epistemology", action="store_true", help="Navigate the 01_Epistemology/ directory")
     th.add_argument("--ontology", action="store_true", help="Navigate the 02_Ontology/ directory (same as holos docs)")
-    th.add_argument("--derivative", action="store_true", help="Navigate the 03_Derivative_Applications/ directory")
-    th.add_argument("--collective-interior", action="store_true", dest="collective_interior", help="Navigate the 05_Collective_Interior/ directory")
-    th.add_argument("--stage-theory", action="store_true", dest="stage_theory", help="Navigate the 06_Stage_Theory/ directory")
-    th.add_argument("--system-architecture", action="store_true", dest="system_architecture", help="Navigate the 08_System_Architecture/ directory")
-    th.add_argument("--thermodynamic", action="store_true", help="Navigate the 09_Thermodynamic_Framework/ directory")
+    th.add_argument("--witnesses", action="store_true", help="Navigate the 03_Witnesses/ directory")
+    th.add_argument("--applications", action="store_true", help="Navigate the 04_Applications/ directory")
+    th.add_argument("--instrumentation", action="store_true", help="Navigate the 05_Instrumentation/ directory")
     th.set_defaults(func=cmd_theory)
 
     # ── aggregate: CLI parity with MCP ──
