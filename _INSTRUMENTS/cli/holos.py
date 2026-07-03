@@ -4393,6 +4393,75 @@ def cmd_lineage(args):
 
 # ─── lens: the universal R&D lens command (per 08.8.27) ───────────────────
 
+def cmd_docs(args):
+    """The ontology-as-tool — doc navigation + semantic ingestion utilities (per 08.8.28).
+    
+    Provides AI agents with the ability to ingest the ontological docs at varying
+    resolutions, preventing context bloat and framework divergence (AQAL/Vedic).
+    """
+    from lib.docs import get_lens_text, list_all_docs, extract_headings, read_doc, find_doc_by_id, get_resolution
+    
+    if args.lens or (args.resolution == "lens"):
+        print(get_lens_text())
+        return 0
+    
+    if args.list:
+        docs = list_all_docs()
+        print(bold(f"ONTOLOGY DOCS ({len(docs)} total)"))
+        print()
+        for doc in docs:
+            print(f"  {doc['file']:60s} ({doc['lines']:4d} lines) — {doc['title'][:60]}")
+        return 0
+    
+    if args.headings:
+        doc_path = find_doc_by_id(args.headings)
+        if not doc_path:
+            print(red(f"Doc not found: {args.headings}")); return 1
+        headings = extract_headings(doc_path, max_level=3)
+        print(bold(f"HEADINGS: {doc_path.name}"))
+        print()
+        for h in headings:
+            indent = "  " * (h["level"] - 1)
+            print(f"{indent}H{h['level']}: {h['text']} (line {h['line_num']})")
+        return 0
+    
+    if args.read:
+        doc_path = find_doc_by_id(args.read)
+        if not doc_path:
+            print(red(f"Doc not found: {args.read}")); return 1
+        content = read_doc(doc_path)
+        if args.json:
+            out({"file": doc_path.name, "content": content}, as_json=True)
+        else:
+            print(content)
+        return 0
+    
+    if args.resolution:
+        result = get_resolution(args.resolution)
+        if args.json:
+            out(result, as_json=True)
+        else:
+            if args.resolution in ("H1", "H1H2", "H1H2H3"):
+                print(bold(f"ONTOLOGY AT RESOLUTION: {args.resolution}"))
+                print()
+                for doc in result["docs"]:
+                    print(f"=== {doc['file']} ===")
+                    for h in doc["headings"]:
+                        indent = "  " * (h["level"] - 1)
+                        print(f"{indent}{h['text']}")
+                    print()
+            elif args.resolution == "summary":
+                print(bold(f"ONTOLOGY SUMMARIES ({len(result['docs'])} docs)"))
+                print()
+                for doc in result["docs"]:
+                    print(f"  {doc.get('file', doc.get('id', '?'))}: {doc.get('summary', '?')}")
+        return 0
+    
+    # Default: show the lens
+    print(get_lens_text())
+    return 0
+
+
 def cmd_lens(args):
     """The universal R&D lens command — shows the framework lens applied to a holon.
     
@@ -5362,6 +5431,15 @@ def main():
     ls.add_argument("--archetypes", action="store_true", help="Show the 8 archetypal roles' state at this coordinate")
     ls.add_argument("--axis", choices=["V", "C", "R", "N", "v", "c", "r", "n"], help="Show a specific axis profile (Verticality, Collectivity, Realm-Placement, or Nesting)")
     ls.set_defaults(func=cmd_lens)
+
+    # ── docs: the ontology-as-tool (NEW per 08.8.28) ──
+    dc = sub.add_parser("docs", help="Ontology doc navigation + semantic ingestion — the ontology-as-tool for AI agents")
+    dc.add_argument("--list", action="store_true", help="List all ontology docs")
+    dc.add_argument("--lens", action="store_true", help="Show the Framework Lens (the 8 Level-1 docs + NOT-our-framework list)")
+    dc.add_argument("--headings", metavar="DOC_ID", help="Extract H1/H2/H3 headings from a specific doc")
+    dc.add_argument("--read", metavar="DOC_ID", help="Read the full doc (prompt-injection ready)")
+    dc.add_argument("--resolution", choices=["H1", "H1H2", "H1H2H3", "summary", "lens"], help="Ingest the ontology at a specific resolution")
+    dc.set_defaults(func=cmd_docs)
 
     # ── aggregate: CLI parity with MCP ──
     ag = sub.add_parser("aggregate", help="Aggregate holons by type-class, scale, or stage")

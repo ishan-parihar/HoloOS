@@ -2,7 +2,7 @@
 """mcp_server.py — HoloOS MCP (Model Context Protocol) server.
 
 Exposes HoloOS as a tool surface for MCP-aware AI agents (Claude Desktop, Cursor,
-custom agents). Any MCP-aware client connecting to this server gets 26 HoloOS tools
+custom agents). Any MCP-aware client connecting to this server gets 27 HoloOS tools
 that wrap the lib/agent_api.py façade + the new universal-navigation tools (lineage,
 law, quantum, veil, lens).
 
@@ -347,6 +347,21 @@ TOOLS = [
             "required": ["holon_id"],
         },
     ),
+    # ── New tool: ontology docs (per 08.8.28) ──
+    Tool(
+        name="holos_docs",
+        description="Ontology doc navigation + semantic ingestion. THE ONTOLOGY-AS-TOOL. Provides: --lens (the Framework Lens — 8 Level-1 docs' summaries + NOT-our-framework list, ~200 tokens, for epistemology injection), --list (all docs), --headings (H1/H2/H3 from a doc), --read (full doc text), --resolution (H1/H1H2/H1H2H3/summary/lens ingestion). Per 08.8.28.",
+        inputSchema={
+            "type": "object",
+            "properties": {
+                "action": {"type": "string", "enum": ["lens", "list", "headings", "read", "resolution"],
+                           "description": "Which action: lens (Framework Lens), list (all docs), headings (extract headings), read (full doc), resolution (multi-resolution ingestion)"},
+                "doc_id": {"type": "string", "description": "Doc ID for headings/read (e.g., '00', '02.1', '08.8.7')"},
+                "resolution": {"type": "string", "enum": ["H1", "H1H2", "H1H2H3", "summary", "lens"],
+                               "description": "Resolution level for ingestion (only if action=resolution)"},
+            },
+        },
+    ),
 ]
 
 
@@ -573,6 +588,28 @@ def _call_tool(name: str, args: dict) -> str:
                 elif axis == "N":
                     return json.dumps({"axis": "N", "sub_depth": coord.density - 1, "sup_depth": 7 - coord.density}, default=str)
             return json.dumps({"error": f"Unknown view: {view}"})
+        # ── New tool: ontology docs (per 08.8.28) ──
+        if name == "holos_docs":
+            from lib.docs import get_lens_text, list_all_docs, extract_headings, read_doc, find_doc_by_id, get_resolution
+            action = args.get("action", "lens")
+            if action == "lens":
+                return json.dumps({"content": get_lens_text()})
+            elif action == "list":
+                return json.dumps({"docs": list_all_docs()})
+            elif action == "headings":
+                doc_path = find_doc_by_id(args.get("doc_id", ""))
+                if not doc_path:
+                    return json.dumps({"error": "Doc not found"})
+                return json.dumps({"file": doc_path.name, "headings": extract_headings(doc_path, 3)})
+            elif action == "read":
+                doc_path = find_doc_by_id(args.get("doc_id", ""))
+                if not doc_path:
+                    return json.dumps({"error": "Doc not found"})
+                return json.dumps({"file": doc_path.name, "content": read_doc(doc_path)})
+            elif action == "resolution":
+                res = args.get("resolution", "H1")
+                return json.dumps(get_resolution(res))
+            return json.dumps({"error": f"Unknown action: {action}"})
         return json.dumps({"error": f"Unknown tool: {name}"})
     except Exception as e:
         return json.dumps({"error": str(e), "tool": name})
@@ -601,7 +638,7 @@ async def run_stdio():
 
 
 def main():
-    parser = argparse.ArgumentParser(description="HoloOS MCP Server — 26 tools for AI agents")
+    parser = argparse.ArgumentParser(description="HoloOS MCP Server — 27 tools for AI agents")
     parser.add_argument("--http", type=int, help="Run on HTTP port (default: stdio)")
     args = parser.parse_args()
 
@@ -617,7 +654,7 @@ def main():
 
     # Default: stdio transport
     import asyncio
-    print("HoloOS MCP server starting on stdio (26 tools registered)", file=sys.stderr)
+    print("HoloOS MCP server starting on stdio (27 tools registered)", file=sys.stderr)
     asyncio.run(run_stdio())
 
 
