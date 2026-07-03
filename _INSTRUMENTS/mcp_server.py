@@ -2,8 +2,9 @@
 """mcp_server.py — HoloOS MCP (Model Context Protocol) server.
 
 Exposes HoloOS as a tool surface for MCP-aware AI agents (Claude Desktop, Cursor,
-custom agents). Any MCP-aware client connecting to this server gets 16 HoloOS tools
-that wrap the lib/agent_api.py façade.
+custom agents). Any MCP-aware client connecting to this server gets 25 HoloOS tools
+that wrap the lib/agent_api.py façade + the new universal-navigation tools (lineage,
+law, quantum, veil).
 
 Usage:
     python3 _INSTRUMENTS/mcp_server.py              # stdio transport (Claude Desktop)
@@ -280,6 +281,56 @@ TOOLS = [
             "required": ["holon_id"],
         },
     ),
+    # ── New tools (per 08.8.20 Gap 11 — MCP parity with CLI) ──
+    Tool(
+        name="holos_lineage",
+        description="Trace a holon's cross-octave ancestry (N-infinity to N) and descent (N to N+infinity). Shows the Primal Distortion each prior octave established (Free Will, Love, Light). THE UNIVERSAL LINEAGE NAVIGATOR (per 08.8.13). Optional: --big-bang shows the Big Bang as the N-1 to N transition.",
+        inputSchema={
+            "type": "object",
+            "properties": {
+                "holon_id": {"type": "string"},
+                "ancestry": {"type": "integer", "description": "Number of octaves to trace backward (default: 4)"},
+                "descent": {"type": "integer", "description": "Number of octaves to trace forward (default: 0)"},
+                "law": {"type": "boolean", "description": "Show which Law each octave established"},
+                "weight": {"type": "boolean", "description": "Show the weight each prior octave contributes"},
+                "big_bang": {"type": "boolean", "description": "Show the Big Bang as the N-1 to N transition"},
+            },
+            "required": ["holon_id"],
+        },
+    ),
+    Tool(
+        name="holos_law",
+        description="Query which Primal Distortion (Free Will, Love, Light) a holon's substrate-layer carries. Shows the substrate-layer to Law correspondence (D1 to Free Will, D2 to Love, D3 to Light) per the Primal Distortion Genesis Theorem (08.8.7). Universal-navigation output-mode for any holon at any octave.",
+        inputSchema={
+            "type": "object",
+            "properties": {
+                "holon_id": {"type": "string"},
+            },
+            "required": ["holon_id"],
+        },
+    ),
+    Tool(
+        name="holos_quantum",
+        description="Show how the three Primal Distortions manifest at the Quantum-Realm (Gross.D1) for a holon. Maps quantum phenomena (superposition, entanglement, wave-particle duality, wave-function collapse) to the three Laws (Free Will, Love, Light, Choice). Per the Quantum-Realm Backtrace (08.8.8).",
+        inputSchema={
+            "type": "object",
+            "properties": {
+                "holon_id": {"type": "string"},
+            },
+            "required": ["holon_id"],
+        },
+    ),
+    Tool(
+        name="holos_veil",
+        description="Show the Veil status at a holon's current density and what it gates. Distinguishes the Veil (cross-octave involution membrane) from the Realm-Gate (within-octave consciousness-state gate). Per 08.8.3 section 3.3.",
+        inputSchema={
+            "type": "object",
+            "properties": {
+                "holon_id": {"type": "string"},
+            },
+            "required": ["holon_id"],
+        },
+    ),
 ]
 
 
@@ -395,6 +446,70 @@ def _call_tool(name: str, args: dict) -> str:
             else:
                 return json.dumps({"error": "Must specify to_octave, to_density, to_sub_density, or to_composition"})
             return json.dumps(projected.to_dict())
+        # ── New tools (per 08.8.20 Gap 11 — MCP parity) ──
+        if name == "holos_lineage":
+            from lib.primal_distortion import get_cross_octave_lineage, ESTABLISHING_OCTAVES
+            from lib.frequency import FrequencyCoordinate
+            h = find_holon_by_id(args["holon_id"])
+            if not h:
+                return json.dumps({"error": "Holon not found"})
+            coord = FrequencyCoordinate.from_meta(h.meta)
+            ancestry_depth = args.get("ancestry", 4)
+            lineage = get_cross_octave_lineage(depth=ancestry_depth)
+            result = {
+                "holon_id": args["holon_id"],
+                "coordinate": coord.coordinate_label,
+                "ancestry": lineage,
+                "descent_depth": args.get("descent", 0),
+                "big_bang": args.get("big_bang", False),
+            }
+            return json.dumps(result, default=str)
+        if name == "holos_law":
+            from lib.primal_distortion import query_law_for_density, get_three_distortions_framework
+            from lib.frequency import FrequencyCoordinate
+            h = find_holon_by_id(args["holon_id"])
+            if not h:
+                return json.dumps({"error": "Holon not found"})
+            coord = FrequencyCoordinate.from_meta(h.meta)
+            result = query_law_for_density(coord.density)
+            return json.dumps({
+                "holon_id": args["holon_id"],
+                "coordinate": coord.coordinate_label,
+                "current_density_law": result.to_dict(),
+            }, default=str)
+        if name == "holos_quantum":
+            from lib.primal_distortion import QUANTUM_LAW_MAP
+            from lib.frequency import FrequencyCoordinate
+            h = find_holon_by_id(args["holon_id"])
+            if not h:
+                return json.dumps({"error": "Holon not found"})
+            coord = FrequencyCoordinate.from_meta(h.meta)
+            return json.dumps({
+                "holon_id": args["holon_id"],
+                "coordinate": coord.coordinate_label,
+                "quantum_law_map": QUANTUM_LAW_MAP,
+                "veil_status": coord.veil_status,
+            }, default=str)
+        if name == "holos_veil":
+            from lib.frequency import FrequencyCoordinate
+            h = find_holon_by_id(args["holon_id"])
+            if not h:
+                return json.dumps({"error": "Holon not found"})
+            coord = FrequencyCoordinate.from_meta(h.meta)
+            veil_meanings = {
+                "absent": "No consciousness to veil.",
+                "active": "The Veil gates conscious access to the cross-octave established Laws.",
+                "thinning": "Higher-density entities begin to perceive the Laws consciously.",
+                "dissolved": "The Veil has dissolved. The holon directly perceives the established Laws.",
+            }
+            return json.dumps({
+                "holon_id": args["holon_id"],
+                "coordinate": coord.coordinate_label,
+                "veil_status": coord.veil_status,
+                "veil_meaning": veil_meanings.get(coord.veil_status, "Unknown"),
+                "default_realm": coord.default_realm,
+                "accessible_realms": coord.accessible_realms,
+            }, default=str)
         return json.dumps({"error": f"Unknown tool: {name}"})
     except Exception as e:
         return json.dumps({"error": str(e), "tool": name})
@@ -423,7 +538,7 @@ async def run_stdio():
 
 
 def main():
-    parser = argparse.ArgumentParser(description="HoloOS MCP Server — 16 tools for AI agents")
+    parser = argparse.ArgumentParser(description="HoloOS MCP Server — 25 tools for AI agents")
     parser.add_argument("--http", type=int, help="Run on HTTP port (default: stdio)")
     args = parser.parse_args()
 
@@ -439,7 +554,7 @@ def main():
 
     # Default: stdio transport
     import asyncio
-    print("HoloOS MCP server starting on stdio (16 tools registered)", file=sys.stderr)
+    print("HoloOS MCP server starting on stdio (25 tools registered)", file=sys.stderr)
     asyncio.run(run_stdio())
 
 
