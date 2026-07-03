@@ -2,13 +2,13 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://civilizationos.local/schemas/holon-meta.json",
   "title": "Holon Meta Schema",
-  "description": "Unified Fractal-Holographic Meta Schema for HoloOS — v4.0+ adds Quantum Isomorphism Model (QIM) parameters (n, l, ml, ms), Goldilocks Zone contact-boundary dynamics (Cc coupling coefficient), and tetra-axes holon ID format supporting quadrant-prefixed scale codes (UL##/UR##/LL##/LR##). All v3.1 fields remain fully supported for backward compatibility.",
+  "description": "Holon metadata schema v6.0 — includes the 4-axis coordinate system (per 08.8 rev 2), the substrate-layer Law (per 08.8.7), and the involution-ground (per 06.2). Backward-compatible with v5.0 (all v5.0 fields retained).",
   "type": "object",
   "properties": {
     "holon_id": {
       "type": "string",
-      "pattern": "^H\\.(?:S\\d{2}[a-z]*|UL\\d{2}|UR\\d{2}|LL\\d{2}|LR\\d{2}|UL\\d{2}\\.UR\\d{2}\\.LL\\d{2}\\.LR\\d{2})\\.(?:S\\d{2}[a-z]*|UL\\d{2}|UR\\d{2}|LL\\d{2}|LR\\d{2}|T\\d{2}|UL|UR|LL|LR|Interior|Exterior)\\.[a-z0-9-]+$",
-      "description": "Self-derivatory ID: H.{axis1}.{axis2}.{slug} — v4.0 tetra-axes format accepts scale (S##), quadrant-prefixed scale (UL##/UR##/LL##/LR##), or type (T##). Backward-compatible with v3.1 (UL/UR/LL/LR/Interior/Exterior/T## second axis)."
+      "pattern": "^H\\.(?:(?:S\\d{2}[a-z]*|UL\\d{2}|UR\\d{2}|LL\\d{2}|LR\\d{2}|UL\\d{2}\\.UR\\d{2}\\.LL\\d{2}\\.LR\\d{2})\\.(?:S\\d{2}[a-z]*|UL\\d{2}|UR\\d{2}|LL\\d{2}|LR\\d{2}|T\\d{2}|UL|UR|LL|LR|Interior|Exterior)\\.[a-z0-9-]+|(?:N(?:-\\d+)?)\\.D[1-7]\\.S[1-7]\\.C\\d+(?:\\.\\d+)?\\.[GSC](?:/[GSC])*\\.[a-z0-9-]+)$",
+      "description": "The holon's unique ID. Two formats supported: (1) Legacy: H.{scale_code}.{type_code}.{slug} (e.g. H.S11.T01.india); (2) Canonical (per 08.8 rev 2): H.{octave}.D{density}.S{sub_density}.C{collectivity}.R{realm}.{slug} (e.g. H.N.D3.S3.C9.G.india). The canonical format is preferred for new holons."
     },
     "framework_plugins": {
       "type": "array",
@@ -2117,6 +2117,117 @@
       ],
       "default": "ai-draft",
       "description": "Epistemology status ladder (Doc 0 §5). Every holon carries its admission status."
+    },
+    "coordinate": {
+      "type": "object",
+      "description": "The 4-axis coordinate (per Doc 08.8 rev 2). V=⟨O,D,S⟩, C, R. N is a query parameter.",
+      "properties": {
+        "octave": {
+          "type": "string",
+          "description": "The Octave (O sub-axis of Verticality). N-3, N-2, N-1, N, N+1, etc.",
+          "default": "N"
+        },
+        "density": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 7,
+          "description": "The Densification (D sub-axis of Verticality). D1-D7 (VIBGYOR)."
+        },
+        "sub_density": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 7,
+          "description": "The Sub-Density (S sub-axis of Verticality). 1-7 (fractal position).",
+          "default": 1
+        },
+        "collectivity": {
+          "type": "number",
+          "minimum": 0,
+          "description": "The Collectivity (C axis). log10(constituent_count). 0=individual, 9=civilization.",
+          "default": 0.0
+        },
+        "realm": {
+          "type": "string",
+          "enum": [
+            "Gross",
+            "Subtle",
+            "Causal",
+            "G/S",
+            "S/C",
+            "G/S/C"
+          ],
+          "description": "The Realm-Placement (R axis). Within-octave dimensional layer.",
+          "default": "Gross"
+        }
+      }
+    },
+    "verticality": {
+      "type": "string",
+      "description": "The verticality label (auto-computed): {octave}.D{density}.S{sub_density}. e.g. 'N.D3.S3'."
+    },
+    "ray": {
+      "type": "string",
+      "enum": [
+        "Red",
+        "Orange",
+        "Yellow",
+        "Green",
+        "Blue",
+        "Indigo",
+        "Violet"
+      ],
+      "description": "The VIBGYOR ray (auto-computed from density)."
+    },
+    "substrate": {
+      "type": "string",
+      "description": "The substrate type (auto-computed from density). e.g. 'neural', 'biological', 'elemental'."
+    },
+    "veil_status": {
+      "type": "string",
+      "enum": [
+        "absent",
+        "active",
+        "thinning",
+        "dissolved"
+      ],
+      "description": "The Veil status (auto-computed from density). Per 08.8.3 §4.2."
+    },
+    "substrate_layer_law": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "free_will",
+        "love",
+        "light",
+        null
+      ],
+      "description": "Which Primal Distortion this density's substrate-layer carries (auto-computed, per 08.8.7 §6.2). D1→free_will, D2→love, D3→light, D4+→null."
+    },
+    "involution_ground": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "The involutionary ground (auto-computed, per 06.2 §5.4.4). Records the prior-octave weight carried by each substrate-layer.",
+      "properties": {
+        "octaves": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "total_weight": {
+          "type": "string"
+        },
+        "veil_status": {
+          "type": "string"
+        },
+        "substrate_composition": {
+          "type": "object"
+        }
+      }
     }
   },
   "oneOf": [
@@ -2174,5 +2285,6 @@
         "components"
       ]
     }
-  ]
+  ],
+  "version": "6.0"
 }

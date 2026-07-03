@@ -249,10 +249,29 @@ class FrequencyCoordinate:
     def from_meta(cls, meta: dict) -> "FrequencyCoordinate":
         """Read frequency coordinate from a holon's _meta.yaml.
 
-        Reads independent fields: density, sub_density, collectivity, realm, octave_id.
-        Falls back to scale-code inference for backward compatibility.
+        Per 08.8.19 Gap 1 and schema v6.0: reads the `coordinate` block first (the new
+        canonical format), then falls back to individual fields (density, sub_density,
+        collectivity, realm, octave), then falls back to scale-code inference.
+
+        Priority:
+        1. meta['coordinate'] block (v6.0 canonical)
+        2. meta['density'], meta['collectivity'], meta['realm'], meta['octave_id'] (individual fields)
+        3. meta['stage_of_complexity'] / meta['scale_code'] (legacy scale-code inference)
         """
-        octave = meta.get("octave_id", "N")
+        # Priority 1: the coordinate block (v6.0 canonical, per 08.8.19 Gap 1)
+        coord_block = meta.get("coordinate")
+        if coord_block and isinstance(coord_block, dict):
+            octave = coord_block.get("octave", "N")
+            density = coord_block.get("density", 3)
+            sub_density = coord_block.get("sub_density", 1)
+            collectivity = coord_block.get("collectivity", 0.0)
+            realm = coord_block.get("realm", "Gross")
+            slug = meta.get("slug", meta.get("holon_id", "").split(".")[-1] if meta.get("holon_id") else "")
+            return cls(octave=octave, density=int(density), sub_density=int(sub_density),
+                       collectivity=float(collectivity), realm=realm, slug=slug)
+
+        # Priority 2: individual fields
+        octave = meta.get("octave_id", meta.get("octave", "N"))
         density = meta.get("density", meta.get("densification", None))
         sub_density = meta.get("sub_density", 1)
 

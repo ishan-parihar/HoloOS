@@ -699,15 +699,49 @@ def scaffold_holon(
     type_code: str,
     extra_meta: dict | None = None,
     dry_run: bool = False,
+    # ── New 4-axis coordinate fields (per 08.8.19 Gaps 2, 08.8.20) ──
+    density: int | None = None,
+    sub_density: int | None = None,
+    collectivity: float | None = None,
+    realm: str | None = None,
+    octave: str | None = None,
 ) -> tuple[Path, list]:
     from datetime import datetime, timezone, timedelta
+    from .frequency import FrequencyCoordinate, DENSITY_TO_RAY, DENSITY_SUBSTRATES, DENSITY_VEIL_STATUS
+    from .primal_distortion import SUBSTRATE_LAYER_LAW_MAP
     ist = timezone(timedelta(hours=5, minutes=30))
     ts = datetime.now(ist).strftime("%Y-%m-%dT%H:%M:%S%z")
 
     holon_path = parent_path / slug
     placement = get_placement(holon_type)
     quadrant = placement.get("quadrant")
-    holon_id = derive_holon_id(scale_code, type_code, slug, quadrant)
+    
+    # Derive density from scale_code if not provided (backward compat)
+    if density is None:
+        from .frequency import _infer_density_from_scale
+        density = _infer_density_from_scale(scale_code)
+    if sub_density is None:
+        sub_density = 1
+    if collectivity is None:
+        collectivity = 0.0
+    if realm is None:
+        # Infer realm from density (per 08.8.3 §4.2)
+        if density <= 3: realm = "Gross"
+        elif density <= 5: realm = "Subtle"
+        else: realm = "Causal"
+    if octave is None:
+        octave = "N"
+    
+    # Derive the new holon ID format if density is explicitly provided
+    # (per 08.8.20 §3.3 — the new canonical format)
+    # For backward compat, keep the old ID format if density was not explicitly set
+    if density is not None and octave != "N" or (density is not None and scale_code.startswith("S") and int(scale_code[1:3] or "0") == 0):
+        # Use the new canonical ID format: H.{octave}.D{density}.S{sub_density}.C{collectivity:.0f}.R{realm[0]}.{slug}
+        realm_code = realm[0] if realm else "G"
+        holon_id = f"H.{octave}.D{density}.S{sub_density}.C{int(collectivity)}.R{realm_code}.{slug.lower().replace('_', '-').replace(' ', '-')}"
+    else:
+        holon_id = derive_holon_id(scale_code, type_code, slug, quadrant)
+    
     canonical_path = compute_canonical_path(holon_path)
 
     parent_holon = find_parent_holon(holon_path)
@@ -746,6 +780,32 @@ def scaffold_holon(
     elif _scale_num <= 19:
         _tetra = {"UL": f"{_scale_num:02d}", "UR": f"{_scale_num:02d}", "LL": f"{_scale_num:02d}", "LR": f"{_scale_num:02d}"}
 
+    # ── Compute the derived fields (per 08.8.19 Gaps 8, 9) ──
+    ray = DENSITY_TO_RAY.get(density, "Yellow")
+    substrate = DENSITY_SUBSTRATES.get(density, "unknown")
+    veil_status = DENSITY_VEIL_STATUS.get(density, "active")
+    substrate_layer_law_info = SUBSTRATE_LAYER_LAW_MAP.get(density, {})
+    substrate_layer_law = substrate_layer_law_info.get("law_carried")
+    
+    # Compute the involution-ground block (per 06.2 §5.4.4)
+    involution_ground = None
+    if density >= 1:
+        layers = []
+        for d in range(1, density + 1):
+            layer_info = SUBSTRATE_LAYER_LAW_MAP.get(d, {})
+            layers.append({
+                "density": d,
+                "octave_recapitulated": layer_info.get("establishing_octave", "N (ours)"),
+                "law": layer_info.get("law_carried") or "our-octave-contribution",
+                "carries": layer_info.get("what_it_carries", ""),
+            })
+        involution_ground = {
+            "octaves": ["N-3", "N-2", "N-1"][:density] if density <= 3 else ["N-3", "N-2", "N-1"],
+            "total_weight": f"{min(density, 3)} octaves of accumulated Experience",
+            "veil_status": veil_status,
+            "substrate_composition": {f"layer_{i+1": layer for i, layer in enumerate(layers)},
+        }
+
     meta_dict = {
         "holon_id": holon_id,
         "slug": slug,
@@ -760,6 +820,20 @@ def scaffold_holon(
         "holonic_integrity": 0.5,
         "balance_multiplier": 0.5,
         "aliases": [],
+        # ── New 4-axis coordinate (per 08.8 rev 2, 08.8.19 Gaps 1-3) ──
+        "coordinate": {
+            "octave": octave,
+            "density": density,
+            "sub_density": sub_density,
+            "collectivity": collectivity,
+            "realm": realm,
+        },
+        "verticality": f"{octave}.D{density}.S{sub_density}",
+        "ray": ray,
+        "substrate": substrate,
+        "veil_status": veil_status,
+        "substrate_layer_law": substrate_layer_law,
+        "involution_ground": involution_ground,
         "relations": {
             "vertical": {
                 "superstrate": canonical_parent,

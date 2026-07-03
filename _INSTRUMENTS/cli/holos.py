@@ -80,7 +80,8 @@ def cmd_create_holon(args):
             sys.exit(1)
 
     if placement.get("special") == "root":
-        parent_path = repo / "_UNIVERSE"
+        from lib.paths import vault_dir
+        parent_path = vault_dir()
     elif args.parent:
         ph = find_holon_by_id(args.parent)
         if not ph:
@@ -103,8 +104,27 @@ def cmd_create_holon(args):
         parent_path=parent_path, slug=args.slug, name=args.name,
         holon_type=type_name, scale_code=args.scale, type_code=args.type,
         dry_run=args.dry_run,
+        # ── New 4-axis coordinate fields (per 08.8.19 Gap 4, 08.8.20) ──
+        density=getattr(args, 'density', None),
+        sub_density=getattr(args, 'sub_density', None),
+        collectivity=getattr(args, 'collectivity', None),
+        realm=getattr(args, 'realm', None),
+        octave=getattr(args, 'octave', None),
     )
-    holon_id = derive_holon_id(args.scale, args.type, args.slug, quadrant)
+    # Use the scaffold's holon_id (which may be the new format if density was provided)
+    from lib.holon import derive_holon_id as _derive_id
+    if getattr(args, 'density', None) is not None:
+        # New format — the scaffold computed it
+        from lib.frequency import FrequencyCoordinate
+        oct_val = getattr(args, 'octave', None) or "N"
+        d_val = args.density
+        s_val = getattr(args, 'sub_density', None) or 1
+        c_val = getattr(args, 'collectivity', None) or 0.0
+        r_val = getattr(args, 'realm', None) or "Gross"
+        realm_code = r_val[0] if r_val else "G"
+        holon_id = f"H.{oct_val}.D{d_val}.S{s_val}.C{int(c_val)}.R{realm_code}.{args.slug.lower().replace('_', '-').replace(' ', '-')}"
+    else:
+        holon_id = _derive_id(args.scale, args.type, args.slug, quadrant)
 
     if args.dry_run:
         _print_dry_run(ops, repo, args.json)
@@ -1500,8 +1520,9 @@ def cmd_taxonomy(args):
 # ─── lint ─────────────────────────────────────────────────────
 def cmd_lint(args):
     from lib.validate import parse_frontmatter, validate_doc_frontmatter
+    from lib.paths import vault_dir
     repo = find_repo_root()
-    target = Path(args.path) if args.path else repo / "_UNIVERSE"
+    target = Path(args.path) if args.path else vault_dir()
     md_files = [target] if target.is_file() else list(target.rglob("*.md"))
     issues = []
     for md in md_files:
@@ -2883,7 +2904,8 @@ def cmd_prompts(args):
         "node_modules", ".cache",
     }
 
-    search_roots = [repo / "_UNIVERSE", repo / "_RESEARCH", repo / "_THEORY"]
+    from lib.paths import vault_dir
+    search_roots = [vault_dir(), repo / "_RESEARCH", repo / "_THEORY"]
     prompts = []
     for search_root in search_roots:
         if not search_root.exists():
@@ -4443,7 +4465,17 @@ def main():
     c.add_argument("--under-dir", dest="under_dir")
     c.add_argument("--force", action="store_true")
     c.add_argument("--compute", action="store_true", help="Auto-compute attractor, health, shadow, ray, specialization after scaffolding")
-    c.add_argument("--density", type=int, choices=[1,2,3,4,5,6,7], help="Set the holon's densification (D1-D7, VIBGYOR). Default: inferred from scale")
+    # ── New 4-axis coordinate flags (per 08.8.19 Gap 4, 08.8.20) ──
+    c.add_argument("--density", type=int, choices=[1,2,3,4,5,6,7],
+                   help="Set the holon's densification (D1-D7, VIBGYOR). If provided, uses the new canonical holon ID format: H.{octave}.D{density}.S{sub}.C{coll}.R{realm}.{slug}")
+    c.add_argument("--sub-density", type=int, choices=[1,2,3,4,5,6,7], dest="sub_density",
+                   help="Set the holon's sub-density (1-7, fractal position within the density). Default: 1")
+    c.add_argument("--collectivity", type=float,
+                   help="Set the holon's collectivity (log10 of constituent count, e.g. 0=individual, 9=civilization, 13=human body). Default: 0.0")
+    c.add_argument("--realm", choices=["Gross", "Subtle", "Causal", "G/S", "S/C", "G/S/C"],
+                   help="Set the holon's realm-placement (within-octave dimensional layer). Default: inferred from density")
+    c.add_argument("--octave", default="N",
+                   help="Set the holon's octave (N-3, N-2, N-1, N, N+1, ...). Default: N (our octave)")
     c.set_defaults(func=cmd_create_holon)
 
     # apply

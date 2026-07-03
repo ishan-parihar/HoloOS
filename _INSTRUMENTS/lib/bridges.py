@@ -29,11 +29,12 @@ def is_valid_bridge_type(bridge_type: str) -> bool:
 
 
 def motifs_root() -> Path:
-    return find_repo_root() / "_UNIVERSE" / "_Motifs"
+    from .paths import vault_dir
+    return vault_dir() / "_Motifs"
 
 
 def discover_motifs() -> list[Holon]:
-    """List all motif holons under _UNIVERSE/_Motifs/."""
+    """List all motif holons under the KB's _Motifs/ directory (per 08.8.20: _CREATION/_Motifs/)."""
     root = motifs_root()
     motifs: list[Holon] = []
     if not root.exists():
