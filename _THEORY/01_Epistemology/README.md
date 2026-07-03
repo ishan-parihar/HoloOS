@@ -43,6 +43,22 @@ provisional and permanently grounded.
 | [`2_Red_Team_Protocol.md`](./2_Red_Team_Protocol.md) | Fabrication detection: the felt-mismatch trigger, the five failure-modes checklist, validation-joints gating, contamination tracking. |
 | [`3_Derivation_Patterns.md`](./3_Derivation_Patterns.md) | The constructive methods: fractal recursion, structural mirroring, invariant-vs-decoration. |
 | [`4_Type_Validation_Protocol.md`](./4_Type_Validation_Protocol.md) | How to validate ontological *types* at any scale without breaking under complexity. |
+| [`5_Active_Refactor_Methodology.md`](./5_Active_Refactor_Methodology.md) | **The successor-agent-ready method for refactoring/updating ontology docs in real-time.** Read this BEFORE any refactor pass. Formalizes the 5-act pattern (Audit → Articulate → Reconcile → Apply → Document) used in the 08.8.x series. |
 | [`provenance/dual_metabolism_derivation.md`](./provenance/dual_metabolism_derivation.md) | The worked record of how the current dual-metabolism ontology was derived — the case study every agent ingests before touching ontology. |
 
 *Method is how we earn the right to the map. The map is `02_Ontology/`.*
+
+---
+
+## For successor agents (no context-memory)
+
+If you are a new AI agent starting work on HoloOS with no context-memory from previous
+sessions, follow this protocol:
+
+1. **Read `5_Active_Refactor_Methodology.md` first.** It tells you HOW to do the work.
+2. **Read the most recent audit doc in `02_Ontology/`.** (Currently `08.8.9_Depth_Asymmetry_and_Epistemology_Audit.md`.) It tells you what was recently found.
+3. **Read the most recent theorem doc in `02_Ontology/`.** (Currently `08.8.7_Primal_Distortion_Genesis_Theorem.md`.) It tells you the current best understanding.
+4. **Consult the open joints** (J-INV, J-VERT, J-COLL, J-REALM, J-NEST, J-PDG, J-QR, J-ARM) in the relevant docs. They are the research agenda — the questions the previous pass left for you.
+5. **Check the worklog** (`/home/z/my-project/worklog.md` or the repo's worklog) for the most recent refactor pass and any standing user instructions.
+6. **Apply the 5-act pattern** (Audit → Articulate → Reconcile → Apply → Document) to your work.
+7. **Honor standing user instructions.** (Currently: do not modify the CLI until the ontology is finalized — verify this is still current in the worklog before proceeding.)
