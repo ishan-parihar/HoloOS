@@ -3890,6 +3890,92 @@ def cmd_specialize(args):
     return 0
 
 
+# ─── explore: holographic neighborhood exploration (PRIMARY RESEARCH TOOL) ──
+
+def cmd_explore(args):
+    """Explore the holographic neighborhood of a focal holon — the primary research interface."""
+    from lib.exploration import HolographicExplorer, render_toon
+    explorer = HolographicExplorer()
+
+    include = args.include.split(",") if args.include else None
+    exclude = args.exclude.split(",") if args.exclude else None
+
+    result = explorer.explore(
+        holon_id=args.holon_id,
+        intra_depth=args.intra,
+        extra_depth=args.extra,
+        density=args.density,
+        include=include,
+        exclude=exclude,
+        token_budget=args.token_budget,
+    )
+
+    if "error" in result.metadata:
+        print(red(result.metadata["error"])); return 1
+
+    if args.json:
+        import json
+        out({
+            "focal": result.focal,
+            "extra": result.extra,
+            "intra": result.intra,
+            "metadata": result.metadata,
+        }, as_json=True)
+    else:
+        print(render_toon(result))
+    return 0
+
+
+# ─── aggregate: aggregate holons by criteria (CLI parity with MCP) ────────
+
+def cmd_aggregate(args):
+    """Aggregate holons by type-class, scale, or stage."""
+    from lib.agent_api import HoloOS
+    holo = HoloOS()
+    result = holo.aggregate(type_class=args.type_class, scale=args.scale, stage=args.stage)
+    if args.json:
+        out(result, as_json=True)
+    else:
+        print(bold(f"Aggregate: {result['total']} holons"))
+        for domain, count in result.get("by_domain", {}).items():
+            print(f"  {domain}: {count}")
+        for h in result.get("holons", [])[:20]:
+            print(f"  {h['holon_id']} ({h.get('name', '?')})")
+    return 0
+
+
+# ─── parents: ancestor chain (CLI parity with MCP) ────────────────────────
+
+def cmd_parents(args):
+    """Get the ancestor chain for a holon."""
+    from lib.agent_api import HoloOS
+    holo = HoloOS()
+    refs = holo.parents(args.holon_id, depth=args.depth)
+    if args.json:
+        out([r.to_dict() for r in refs], as_json=True)
+    else:
+        print(bold(f"Ancestor chain for {args.holon_id} ({len(refs)} ancestors):"))
+        for r in refs:
+            print(f"  {r.holon_id} ({r.name}) — {r.holon_type} / {r.type_class} [{r.synthesis_status}]")
+    return 0
+
+
+# ─── children: descendants (CLI parity with MCP) ──────────────────────────
+
+def cmd_children(args):
+    """Get children of a holon."""
+    from lib.agent_api import HoloOS
+    holo = HoloOS()
+    refs = holo.children(args.holon_id, depth=args.depth)
+    if args.json:
+        out([r.to_dict() for r in refs], as_json=True)
+    else:
+        print(bold(f"Children of {args.holon_id} ({len(refs)} children):"))
+        for r in refs:
+            print(f"  {r.holon_id} ({r.name}) — {r.holon_type} / {r.type_class} [{r.synthesis_status}]")
+    return 0
+
+
 def main():
     p = argparse.ArgumentParser(description="holos — HoloOS CLI")
     p.add_argument("--json", action="store_true", help="Machine-readable JSON output")
@@ -4519,6 +4605,36 @@ def main():
     sp.add_argument("holon_id")
     sp.add_argument("--compute", action="store_true", help="Compute and write to _meta.yaml (with provenance)")
     sp.set_defaults(func=cmd_specialize)
+
+    # ── holograph: holographic neighborhood exploration (PRIMARY RESEARCH TOOL) ──
+    ex = sub.add_parser("holograph", help="Holographic neighborhood exploration (PRIMARY research tool — TOON output)")
+    ex.add_argument("holon_id")
+    ex.add_argument("--intra", type=int, default=1, help="Depth to explore BELOW (substrate, lower densities)")
+    ex.add_argument("--extra", type=int, default=1, help="Depth to explore ABOVE (parent, Great Way, higher densities)")
+    ex.add_argument("--density", default="auto", choices=["auto", "names", "headings", "full"], help="Output density")
+    ex.add_argument("--include", help="Comma-separated items to include (attractor,health,archetype,shadow,ray,specialize,substrate,involution,choice,great_way)")
+    ex.add_argument("--exclude", help="Comma-separated items to exclude")
+    ex.add_argument("--token-budget", type=int, default=4000, help="Max tokens for output")
+    ex.set_defaults(func=cmd_explore)
+
+    # ── aggregate: CLI parity with MCP ──
+    ag = sub.add_parser("aggregate", help="Aggregate holons by type-class, scale, or stage")
+    ag.add_argument("--type-class", help="Filter by attractor type_class")
+    ag.add_argument("--scale", help="Filter by scale code")
+    ag.add_argument("--stage", help="Filter by developmental stage")
+    ag.set_defaults(func=cmd_aggregate)
+
+    # ── parents: CLI parity with MCP ──
+    pa = sub.add_parser("parents", help="Get the ancestor chain for a holon")
+    pa.add_argument("holon_id")
+    pa.add_argument("--depth", type=int, default=5, help="Max depth to traverse")
+    pa.set_defaults(func=cmd_parents)
+
+    # ── children: CLI parity with MCP ──
+    ch = sub.add_parser("children", help="Get children of a holon")
+    ch.add_argument("holon_id")
+    ch.add_argument("--depth", type=int, default=1, help="Depth of descendant traversal")
+    ch.set_defaults(func=cmd_children)
 
     args = p.parse_args()
     # Propagate global flags to args namespace for subcommands

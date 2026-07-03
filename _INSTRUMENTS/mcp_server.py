@@ -230,6 +230,23 @@ TOOLS = [
             "required": ["holon_id"],
         },
     ),
+    Tool(
+        name="holos_explore",
+        description="THE PRIMARY RESEARCH TOOL. Explore the holographic neighborhood of a focal holon. Reveals intra-holonic (lower densities, substrate) and extra-holonic (higher densities, Great Way) relationships with fine-tunable output density. Default output: TOON format (Tree-Oriented Object Notation, ~40% fewer tokens than JSON). Includes ALL ontological projections: attractor field, health (G_z/P_z), archetypal loads, shadow config, ray center, specialization, substrate composition, involution ground, and choice/dominant-modal.",
+        inputSchema={
+            "type": "object",
+            "properties": {
+                "holon_id": {"type": "string", "description": "The focal holon ID"},
+                "intra_depth": {"type": "integer", "default": 1, "description": "Depth to explore BELOW (substrate, lower densities, sub-holons)"},
+                "extra_depth": {"type": "integer", "default": 1, "description": "Depth to explore ABOVE (parent, Great Way, higher densities)"},
+                "density": {"type": "string", "enum": ["auto", "names", "headings", "full"], "default": "auto", "description": "Output density: auto (scales by aggregate size), names (IDs only for 100+), headings (key metrics for 10-25), full (complete for <10)"},
+                "format": {"type": "string", "enum": ["toon", "json"], "default": "toon"},
+                "include": {"type": "array", "items": {"type": "string"}, "description": "Items to include: attractor,health,archetype,shadow,ray,specialize,substrate,involution,choice,great_way"},
+                "token_budget": {"type": "integer", "default": 4000},
+            },
+            "required": ["holon_id"],
+        },
+    ),
 ]
 
 
@@ -298,6 +315,21 @@ def _call_tool(name: str, args: dict) -> str:
                 return json.dumps({"error": "Holon not found"})
             cycle = read_specialization_from_meta(h) or compute_specialization(h)
             return json.dumps(cycle.to_dict())
+        if name == "holos_explore":
+            from lib.exploration import HolographicExplorer, render_toon
+            explorer = HolographicExplorer()
+            result = explorer.explore(
+                holon_id=args["holon_id"],
+                intra_depth=args.get("intra_depth", 1),
+                extra_depth=args.get("extra_depth", 1),
+                density=args.get("density", "auto"),
+                include=args.get("include"),
+                token_budget=args.get("token_budget", 4000),
+            )
+            if args.get("format", "toon") == "json":
+                return json.dumps({"focal": result.focal, "extra": result.extra, "intra": result.intra, "metadata": result.metadata})
+            else:
+                return render_toon(result)
         return json.dumps({"error": f"Unknown tool: {name}"})
     except Exception as e:
         return json.dumps({"error": str(e), "tool": name})
