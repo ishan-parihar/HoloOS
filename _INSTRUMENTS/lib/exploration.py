@@ -105,6 +105,32 @@ class HolographicExplorer:
         stage = h.meta.get("stage_of_complexity", "")
         focal["stage"] = stage
 
+        # Read the frequency coordinate (Doc 08.8 rev 2 — V, C, R axes)
+        # Surfaces verticality, collectivity, realm-placement for the focal holon.
+        # R × N orthogonality: realm is independent of nesting (Sub/Sup); see 08.8.4 §3.
+        try:
+            from .frequency import FrequencyCoordinate
+            coord = FrequencyCoordinate.from_meta(h.meta)
+            focal["frequency_coordinate"] = {
+                "verticality": coord.verticality,            # e.g. "N.D3.S3"
+                "octave": coord.octave,                       # N-4 ... N ... N+X
+                "density": coord.density,                     # D1-D7
+                "sub_density": coord.sub_density,             # 1-7
+                "ray": coord.ray,                             # VIBGYOR
+                "substrate": coord.substrate,                 # density-specific substrate type
+                "collectivity": coord.collectivity,           # log10(constituents)
+                "constituent_count": coord.constituent_count,
+                "is_individual": coord.is_individual,
+                "is_collective": coord.is_collective,
+                "realm": coord.realm,                         # Gross | Subtle | Causal | blend
+                "default_realm": coord.default_realm,
+                "accessible_realms": coord.accessible_realms,
+                "veil_status": coord.veil_status,
+                "coordinate_label": coord.coordinate_label,   # e.g. "N.D3.S3.C9.G"
+            }
+        except Exception:
+            pass  # backward-compat: skip if meta lacks coordinate fields
+
         if "attractor" in includes:
             af = AttractorField.read_from_meta(h) or AttractorField.compute(h)
             focal["attractor_field"] = af.to_dict()
@@ -320,6 +346,24 @@ def _render_focal(lines: list, focal: dict):
     lines.append(f"│  ├── holon_id: {focal.get('holon_id', '?')}")
     lines.append(f"│  ├── name: {focal.get('name', '?')}")
     lines.append(f"│  ├── type: {focal.get('holon_type', '?')}  |  scale: {focal.get('scale_code', '?')}  |  stage: {focal.get('stage', '?')}")
+
+    # Frequency coordinate (Doc 08.8 rev 2 — V, C, R axes + N as query parameter)
+    # Surfaces verticality, collectivity, realm-placement. R is ORTHOGONAL to N (nesting) —
+    # see 08.8.4 §3 for the R x N composition matrix.
+    fc = focal.get("frequency_coordinate")
+    if fc:
+        lines.append(f"│")
+        lines.append(f"│  FREQUENCY COORDINATE (Doc 08.8 rev 2):")
+        lines.append(f"│  ├── verticality: {fc.get('verticality', '?')}  ({fc.get('ray', '?')}, S{fc.get('sub_density', '?')})")
+        lines.append(f"│  ├── substrate: {fc.get('substrate', '?')}  |  veil: {fc.get('veil_status', '?')}")
+        c_val = fc.get('collectivity', 0)
+        cc = fc.get('constituent_count', 1)
+        ind_col = "individual" if fc.get('is_individual') else ("collective" if fc.get('is_collective') else "small-group")
+        lines.append(f"│  ├── collectivity: C{c_val:.0f} (~{cc} constituents — {ind_col})")
+        realm = fc.get('realm', 'Gross')
+        accessible = ", ".join(fc.get('accessible_realms', ['Gross']))
+        lines.append(f"│  ├── realm: {realm}  |  accessible: {accessible}")
+        lines.append(f"│  └── coordinate: {fc.get('coordinate_label', '?')}")
 
     # Attractor field
     if "attractor_field" in focal:

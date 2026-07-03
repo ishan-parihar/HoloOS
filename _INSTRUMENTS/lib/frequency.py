@@ -1,18 +1,33 @@
 """frequency.py — Cosmologically generic vibrational-frequency coordinate system.
 
-Implements the 6-axis holonic coordinate space (Doc 08.7, Multi_Axis_Holonic_Coordinate_System.md):
+Implements the 4-axis holonic coordinate space (Doc 08.8 rev 2 — Redesigned):
 
-  Holon = ⟨ O, D, S, I/E, Sub/Sup, C ⟩
+  Holon = ⟨ V, C, R ⟩  + query parameter N
 
-  O       = Octave          (N-4 ... N ... N+X) — which cycle
-  D       = Densification   (D1-D7, VIBGYOR) — vertical consciousness-densification
-  S       = Sub-Density     (1-7) — fractal refinement of D
-  I/E     = Interior/Exterior — perspective (not a coordinate; a query parameter)
-  Sub/Sup = Substrate/Superstrate — nesting position (not a coordinate; a depth parameter)
-  C       = Composition     (C1-C∞) — horizontal collectivity (logarithmic)
+  V = Verticality     = ⟨ O, D, S ⟩ — consciousness-condensation altitude (compositional)
+  C = Collectivity    = log₁₀(constituents) — Individual↔Collective gradient (continuous)
+  R = Realm-Placement = Gross | Subtle | Causal — within-octave dimensional architecture
+  N = Nesting         = Sub(N) ↓ / Sup(N) ↑ — query parameter (within-octave verticality depth)
 
-The coordinate (O, D, S, C) is cosmologically generic — valid across ALL octaves.
-The I/E and Sub/Sup are observation parameters, not coordinates.
+CRITICAL (Doc 08.8 rev 2 §5.6): R and N are ORTHOGONAL axes, not synonymous.
+- R answers: which dimensional layer of *this* octave the Experience operates in
+- N answers: how deep in verticality (Sub=lower-density substrate, Sup=higher-density superstrate)
+- A holon can explore its substrate (Sub) or superstrate (Sup) IN ANY REALM (Gross/Subtle/Causal)
+- The old mapping "Sub↔Causal, Sup↔Subtle, Focal↔Gross" was a conflation (per Doc 06.1 §3.1)
+  of within-octave dimensional architecture (realms) with within-octave verticality (nesting)
+
+The realms (Causal/Subtle/Gross) are WITHIN-octave dimensional architecture (Docs 05.1-05.3):
+  - Causal = formless qualities, gunas, proto-vibrations (deep dreamless sleep)
+  - Subtle = archetypal forms, imaginal cosmos, energy bodies (dreaming)
+  - Gross  = physical structure, spacetime manifestation (waking)
+Each octave (N-4 through N+X) has its own C/S/G architecture — they are NOT cross-octave.
+
+The substrate-layers of a holon recapitulate prior octaves (Doc 06.2 §5.4):
+  - D1 layer carries Octave N-4's weight (Foundational)
+  - D2 layer carries Octave N-2's weight (Specialization)
+  - D3 layer carries Octave N-1's weight (Immediate Predecessor)
+  - All layers permeated by Octave N-3's weight (Refinement)
+But the layers ARE our octave's layers, in our octave's realms.
 
 Also provides DENSITY_DEFAULTS — per-density-substrate metabolic baselines that replace
 the D3-human-centric hardcoded defaults (0.5 for drives, 0.7 for digestion efficiency).
@@ -76,16 +91,23 @@ DENSITY_VEIL_STATUS = {
 
 @dataclass
 class FrequencyCoordinate:
-    """The cosmologically generic holonic coordinate (Doc 08.8 — Redesigned).
+    """The cosmologically generic holonic coordinate (Doc 08.8 rev 2 — Redesigned).
 
-    Valid across ALL octaves (N-4 through N+X). Uses 4 axes:
+    Valid across ALL octaves (N-4 through N+X). Uses 3 coordinate axes + 1 query parameter:
 
     V = Verticality = ⟨O, D, S⟩ — consciousness-condensation altitude (compositional)
     C = Collectivity = log₁₀(constituents) — Individual↔Collective gradient (continuous)
-    R = Realm-Placement = Gross|Subtle|Causal — where Experience operates (gradient)
+    R = Realm-Placement = Gross|Subtle|Causal — within-octave dimensional architecture (gradient)
     N = Nesting = query parameter (Sub depth / Sup depth), not a coordinate
 
     The holon ID format: H.{O}.D{D}.S{S}.C{C}.R{realm}.{slug}
+
+    CRITICAL (Doc 08.8 rev 2 §5.6): R and N are ORTHOGONAL.
+    - `accessible_realms` and `default_realm` describe which realms the holon CAN access
+      at its current verticality — they do NOT constrain the nesting direction.
+    - A D3 holon can explore its substrate (Sub) in Gross (waking body-scan), in Subtle
+      (lucid-dream body-work), OR in Causal (yoga nidra to the elemental ground).
+    - The old mapping "Sub=Causal, Sup=Subtle, Focal=Gross" was a conflation and is removed.
     """
     # Verticality (V)
     octave: str = "N"          # O: N-4 ... N ... N+X
@@ -146,7 +168,19 @@ class FrequencyCoordinate:
 
     @property
     def accessible_realms(self) -> list[str]:
-        """Which realms this holon can access at its verticality."""
+        """Which realms this holon can access at its verticality (Doc 08.8 rev 2 §4.4).
+
+        Returns the realms the holon CAN place its Experience in, ordered by default-first.
+        This is INDEPENDENT of nesting (Sub/Sup) — see Doc 08.8 rev 2 §5.6 for the R × N
+        composition matrix. A holon can explore its substrate OR superstrate in ANY of
+        these realms.
+
+        - D1-D2: only Gross (no consciousness to support Subtle/Causal access)
+        - D3: Gross (default) + Subtle + Causal (both via practice; Veil gates this)
+        - D4: all three (Veil thinning)
+        - D5: Subtle (default, native) + Gross (incarnation) + Causal (Veil dissolved)
+        - D6-D7: all three (Veil absent; native Subtle/Causal)
+        """
         if self.density <= 2: return ["Gross"]
         elif self.density == 3: return ["Gross", "Subtle", "Causal"]
         elif self.density == 4: return ["Gross", "Subtle", "Causal"]
@@ -317,7 +351,21 @@ def project_to_collectivity(coord: FrequencyCoordinate, target_c: float) -> Freq
 
 
 def project_to_realm(coord: FrequencyCoordinate, target_realm: str) -> FrequencyCoordinate:
-    """Project the holon's Experience to a different realm (e.g. Gross→Subtle = waking→dreaming)."""
+    """Project the holon's Experience to a different realm (Doc 08.8 rev 2 §4).
+
+    Realms are WITHIN-octave dimensional architecture (Docs 05.1-05.3):
+      - Gross = physical structure, waking consciousness
+      - Subtle = archetypal forms, dreaming
+      - Causal = formless qualities, deep dreamless sleep
+
+    This projection shifts the holon's state-of-consciousness WITHOUT changing its
+    verticality (V), collectivity (C), or nesting (N). The holon's substrate-layers
+    (explored via Sub) and superstrate-layers (explored via Sup) are now accessed in
+    the NEW realm — e.g. projecting Gross→Subtle then exploring Sub(1) yields the
+    archetypal form of the holon's D2 substrate-layer, not its physical structure.
+
+    Example: project a D3 human from Gross (waking) to Subtle (dreaming)
+    """
     return FrequencyCoordinate(
         octave=coord.octave, density=coord.density, sub_density=coord.sub_density,
         collectivity=coord.collectivity, realm=target_realm, slug=coord.slug,
