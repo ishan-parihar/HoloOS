@@ -2,9 +2,9 @@
 """mcp_server.py — HoloOS MCP (Model Context Protocol) server.
 
 Exposes HoloOS as a tool surface for MCP-aware AI agents (Claude Desktop, Cursor,
-custom agents). Any MCP-aware client connecting to this server gets 25 HoloOS tools
+custom agents). Any MCP-aware client connecting to this server gets 26 HoloOS tools
 that wrap the lib/agent_api.py façade + the new universal-navigation tools (lineage,
-law, quantum, veil).
+law, quantum, veil, lens).
 
 Usage:
     python3 _INSTRUMENTS/mcp_server.py              # stdio transport (Claude Desktop)
@@ -331,6 +331,22 @@ TOOLS = [
             "required": ["holon_id"],
         },
     ),
+    # ── New tool: the R&D lens (per 08.8.27) ──
+    Tool(
+        name="holos_lens",
+        description="The universal R&D lens — map and place a holon in the V/C/R/N coordinate map of reality. Shows the full coordinate (Verticality, Collectivity, Realm-Placement, Nesting) and optionally the 8 archetypal roles' state. THE COORDINATE MAP OF REALITY VIEWER (per 08.8.27).",
+        inputSchema={
+            "type": "object",
+            "properties": {
+                "holon_id": {"type": "string"},
+                "view": {"type": "string", "enum": ["coordinate-map", "archetypes", "axis"],
+                         "description": "Which view to show: coordinate-map (default), archetypes, or a specific axis"},
+                "axis": {"type": "string", "enum": ["V", "C", "R", "N"],
+                         "description": "Which axis to show (only if view=axis): V=Verticality, C=Collectivity, R=Realm-Placement, N=Nesting"},
+            },
+            "required": ["holon_id"],
+        },
+    ),
 ]
 
 
@@ -510,6 +526,53 @@ def _call_tool(name: str, args: dict) -> str:
                 "default_realm": coord.default_realm,
                 "accessible_realms": coord.accessible_realms,
             }, default=str)
+        # ── New tool: the R&D lens (per 08.8.27) ──
+        if name == "holos_lens":
+            from lib.holon import Holon
+            from lib.frequency import FrequencyCoordinate
+            from lib.primal_distortion import query_law_for_density
+            h = find_holon_by_id(args["holon_id"])
+            if not h:
+                return json.dumps({"error": "Holon not found"})
+            coord = FrequencyCoordinate.from_meta(h.meta)
+            view = args.get("view", "coordinate-map")
+            if view == "coordinate-map":
+                return json.dumps({
+                    "holon_id": args["holon_id"],
+                    "coordinate": coord.coordinate_label,
+                    "V": {"octave": coord.octave, "density": coord.density, "sub_density": coord.sub_density,
+                          "ray": coord.ray, "substrate": coord.substrate, "veil_status": coord.veil_status},
+                    "C": {"collectivity": coord.collectivity, "constituent_count": coord.constituent_count,
+                          "is_individual": coord.is_individual, "is_collective": coord.is_collective},
+                    "R": {"realm": coord.realm, "default_realm": coord.default_realm,
+                          "accessible_realms": coord.accessible_realms},
+                    "N": {"sub_depth": coord.density - 1, "sup_depth": 7 - coord.density},
+                }, default=str)
+            elif view == "archetypes":
+                return json.dumps({
+                    "holon_id": args["holon_id"],
+                    "coordinate": coord.coordinate_label,
+                    "lesser_cycle": {"M": "current-state organizer", "P": "latent-state generator",
+                                     "C": "input perturbation", "E": "integrated state-update"},
+                    "greater_cycle": {"S": "persistent identity-pattern", "G": "operating environment",
+                                      "T": "threshold restructuring", "Ch": "directional commitment"},
+                }, default=str)
+            elif view == "axis":
+                axis = args.get("axis", "V").upper()
+                if axis == "V":
+                    return json.dumps({"axis": "V", "verticality": coord.verticality, "octave": coord.octave,
+                                       "density": coord.density, "ray": coord.ray, "substrate": coord.substrate,
+                                       "veil_status": coord.veil_status}, default=str)
+                elif axis == "C":
+                    return json.dumps({"axis": "C", "collectivity": coord.collectivity,
+                                       "constituent_count": coord.constituent_count,
+                                       "is_individual": coord.is_individual, "is_collective": coord.is_collective}, default=str)
+                elif axis == "R":
+                    return json.dumps({"axis": "R", "realm": coord.realm, "default_realm": coord.default_realm,
+                                       "accessible_realms": coord.accessible_realms, "veil_status": coord.veil_status}, default=str)
+                elif axis == "N":
+                    return json.dumps({"axis": "N", "sub_depth": coord.density - 1, "sup_depth": 7 - coord.density}, default=str)
+            return json.dumps({"error": f"Unknown view: {view}"})
         return json.dumps({"error": f"Unknown tool: {name}"})
     except Exception as e:
         return json.dumps({"error": str(e), "tool": name})
@@ -538,7 +601,7 @@ async def run_stdio():
 
 
 def main():
-    parser = argparse.ArgumentParser(description="HoloOS MCP Server — 25 tools for AI agents")
+    parser = argparse.ArgumentParser(description="HoloOS MCP Server — 26 tools for AI agents")
     parser.add_argument("--http", type=int, help="Run on HTTP port (default: stdio)")
     args = parser.parse_args()
 
@@ -554,7 +617,7 @@ def main():
 
     # Default: stdio transport
     import asyncio
-    print("HoloOS MCP server starting on stdio (25 tools registered)", file=sys.stderr)
+    print("HoloOS MCP server starting on stdio (26 tools registered)", file=sys.stderr)
     asyncio.run(run_stdio())
 
 

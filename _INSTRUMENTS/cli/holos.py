@@ -4391,6 +4391,227 @@ def cmd_lineage(args):
     return 0
 
 
+# ─── lens: the universal R&D lens command (per 08.8.27) ───────────────────
+
+def cmd_lens(args):
+    """The universal R&D lens command — shows the framework lens applied to a holon.
+    
+    Per 08.8.27: this command maps and places everything in the V/C/R/N coordinate
+    map of reality. It is the "coordinate map of reality" viewer.
+    
+    Usage:
+        holos lens <id>                         # default: coordinate-map
+        holos lens <id> --coordinate-map        # full V × C × R × N profile
+        holos lens <id> --archetypes            # 8 archetypal roles' state
+        holos lens <id> --axis V                # Verticality profile
+        holos lens <id> --axis C                # Collectivity profile
+        holos lens <id> --axis R                # Realm-Placement profile
+        holos lens <id> --axis N                # Nesting profile
+    """
+    from lib.holon import Holon
+    from lib.frequency import FrequencyCoordinate
+    from lib.primal_distortion import query_law_for_density, SUBSTRATE_LAYER_LAW_MAP
+    from lib.health import read_health_from_meta, compute_health
+    from lib.attractor import AttractorField
+    from lib.ray_center import RayCenterState, EnergyRayCenterProfile, compute_ray_center, compute_energy_ray_center_profile
+    
+    h = Holon(args.holon_id)
+    if not h.path:
+        print(red(f"Holon not found: {args.holon_id}")); return 1
+    
+    coord = FrequencyCoordinate.from_meta(h.meta)
+    
+    # Determine which view to show
+    show_coord_map = args.coordinate_map or (not args.archetypes and not args.axis)
+    show_archetypes = args.archetypes
+    axis = args.axis
+    
+    if show_coord_map:
+        _lens_coordinate_map(args, h, coord)
+    elif show_archetypes:
+        _lens_archetypes(args, h, coord)
+    elif axis:
+        _lens_axis(args, h, coord, axis)
+    return 0
+
+
+def _lens_coordinate_map(args, h, coord):
+    """Show the full V × C × R × N coordinate map."""
+    print(bold(f"COORDINATE MAP (per 08.8 rev 2 — the V/C/R/N lens)"))
+    print(f"Holon: {args.holon_id}")
+    print()
+    
+    # V-AXIS (Verticality)
+    print(bold(f"V-AXIS (Verticality — consciousness-condensation altitude):"))
+    print(f"  Octave: {coord.octave} (the current focal octave)")
+    print(f"  Density: D{coord.density} ({coord.ray}-ray)")
+    print(f"  Sub-density: S{coord.sub_density}")
+    print(f"  Ray: {coord.ray}")
+    print(f"  Substrate: {coord.substrate}")
+    print(f"  Veil: {coord.veil_status.upper()}")
+    law_result = query_law_for_density(coord.density)
+    if law_result.law_carried:
+        print(f"  Substrate-layer-law: {law_result.law_carried} ({law_result.establishing_octave}'s harvest)")
+    else:
+        print(f"  Substrate-layer-law: (our octave's contribution)")
+    print()
+    
+    # C-AXIS (Collectivity)
+    print(bold(f"C-AXIS (Collectivity — individual↔collective gradient):"))
+    print(f"  Collectivity: C{coord.collectivity:.0f} (~{coord.constituent_count} constituents)")
+    if coord.is_individual:
+        print(f"  Position: individual (C < 1)")
+    elif coord.is_collective:
+        print(f"  Position: collective (C >= 2)")
+    else:
+        print(f"  Position: small-group (1 <= C < 2)")
+    print()
+    
+    # R-AXIS (Realm-Placement)
+    print(bold(f"R-AXIS (Realm-Placement — within-octave dimensional layer):"))
+    print(f"  Current realm: {coord.realm}")
+    print(f"  Default realm at D{coord.density}: {coord.default_realm}")
+    print(f"  Accessible realms: {', '.join(coord.accessible_realms)}")
+    print(f"  Realm-Gate: {'ACTIVE' if coord.veil_status == 'active' else coord.veil_status.upper()}")
+    print(f"  Veil: {coord.veil_status.upper()} (gates cross-octave involutionary access)")
+    print()
+    
+    # N-AXIS (Nesting)
+    print(bold(f"N-AXIS (Nesting — directional exploration depth):"))
+    print(f"  Sub (↓): {coord.density - 1} levels below (D{coord.density-1} through D1 substrate-layers)")
+    print(f"  Sup (↑): {7 - coord.density} levels above (D{coord.density+1} through D7 superstrate-layers)")
+    print(f"  Substrate-layers carried:")
+    for d in range(1, coord.density + 1):
+        r = query_law_for_density(d)
+        law = r.law_carried if r.law_carried else "(our octave)"
+        print(f"    D{d} ({r.ray}-ray): {law} — {r.what_it_carries[:80]}")
+    print()
+    
+    # The archetypal-roles summary
+    print(bold(f"ARCHETYPAL ROLES (8 functional roles at this coordinate):"))
+    try:
+        health = read_health_from_meta(h) or compute_health(h)
+        print(f"  M (Matrix): G_z={health.G_z:.1f} — current-state organizer")
+        print(f"  P (Potentiator): P_z={health.P_z:.1f} — latent-state generator")
+    except:
+        print(f"  M (Matrix): [health not computed]")
+        print(f"  P (Potentiator): [health not computed]")
+    print(f"  C (Catalyst): from Great-Way ({coord.realm} realm)")
+    print(f"  E (Experience): integrated state-update")
+    print(f"  S (Significator): persistent identity-pattern")
+    print(f"  G (Great Way): operating environment")
+    print(f"  T (Transformation): threshold restructuring event")
+    print(f"  Ch (Choice): directional commitment")
+    
+    if args.json:
+        out({"holon_id": args.holon_id, "coordinate": coord.coordinate_label,
+             "V": {"octave": coord.octave, "density": coord.density, "sub_density": coord.sub_density,
+                    "ray": coord.ray, "substrate": coord.substrate, "veil_status": coord.veil_status},
+             "C": {"collectivity": coord.collectivity, "constituent_count": coord.constituent_count,
+                    "is_individual": coord.is_individual, "is_collective": coord.is_collective},
+             "R": {"realm": coord.realm, "default_realm": coord.default_realm,
+                    "accessible_realms": coord.accessible_realms},
+             "N": {"sub_depth": coord.density - 1, "sup_depth": 7 - coord.density}}, as_json=True)
+
+
+def _lens_archetypes(args, h, coord):
+    """Show the 8 archetypal roles' state at this coordinate."""
+    print(bold(f"ARCHETYPAL COMPONENT PROFILE (per 08.8.26 + V/C/R/N lens)"))
+    print(f"Holon: {args.holon_id}")
+    print(f"Coordinate: {coord.verticality} | C{coord.collectivity:.0f} | {coord.realm}")
+    print()
+    
+    try:
+        health = read_health_from_meta(h) or compute_health(h)
+        gz = health.G_z
+        pz = health.P_z
+    except:
+        gz = 0.0
+        pz = 0.0
+    
+    print(bold(f"LESSER CYCLE (current-stage processing):"))
+    print(f"  Matrix (M):        Current-state organizer")
+    print(f"                     State: G_z={gz:.1f} ({'optimal' if gz >= 70 else 'sub-optimal' if gz >= 30 else 'distorted'})")
+    print(f"  Potentiator (P):   Latent-state generator")
+    print(f"                     State: P_z={pz:.1f} ({'optimal' if pz >= 50 else 'low' if pz >= 20 else 'stagnant'})")
+    print(f"  Catalyst (C):      Input perturbation from Great-Way")
+    print(f"                     Source: {coord.realm} realm (R-axis) + environment (G-axis)")
+    print(f"  Experience (E):    Integrated state-update")
+    print(f"                     Flow: intra→extra (stored in Significator)")
+    print()
+    
+    print(bold(f"GREATER CYCLE (all-stage trajectory):"))
+    print(f"  Significator (S):  Persistent identity-pattern")
+    print(f"                     Accumulated from all substrate-layers (D1 through D{coord.density})")
+    print(f"  Great Way (G):     Operating environment")
+    print(f"                     Realm: {coord.realm} | Collectivity: C{coord.collectivity:.0f}")
+    print(f"  Transformation (T): Threshold restructuring event")
+    ray = compute_ray_center(h)
+    print(f"                     Transmutation phase: {ray.transmutation_phase}")
+    print(f"  Choice (Ch):       Directional commitment")
+    print(f"                     Polarization: [computed from attractor field]")
+    print()
+    
+    # The energy-ray-center profile
+    try:
+        profile = compute_energy_ray_center_profile(h)
+        print(bold(f"ENERGY-RAY-CENTER PROFILE (per 08.8.22):"))
+        print(f"  Primary center: D{profile.primary_center} ({profile.primary_ray})")
+        print(f"  Profile: R={profile.red:.2f} O={profile.orange:.2f} Y={profile.yellow:.2f} G={profile.green:.2f} B={profile.blue:.2f} I={profile.indigo:.2f} V={profile.violet:.2f}")
+        print(f"  Body complex (Gross): R={profile.body_complex['red']:.2f} O={profile.body_complex['orange']:.2f} Y={profile.body_complex['yellow']:.2f}")
+        print(f"  Mind complex (Subtle): G={profile.mind_complex['green']:.2f} B={profile.mind_complex['blue']:.2f}")
+        print(f"  Spirit complex (Causal): I={profile.spirit_complex['indigo']:.2f} V={profile.spirit_complex['violet']:.2f}")
+    except:
+        print(bold(f"ENERGY-RAY-CENTER PROFILE: [not computable]"))
+    
+    if args.json:
+        out({"holon_id": args.holon_id, "coordinate": coord.coordinate_label,
+             "health": {"G_z": gz, "P_z": pz},
+             "ray_center": ray.to_dict() if ray else None}, as_json=True)
+
+
+def _lens_axis(args, h, coord, axis):
+    """Show a specific axis profile."""
+    axis = axis.upper()
+    print(bold(f"{axis}-AXIS PROFILE (per 08.8 rev 2)"))
+    print(f"Holon: {args.holon_id}")
+    print()
+    
+    if axis == "V":
+        print(f"  Verticality: {coord.verticality}")
+        print(f"  Octave: {coord.octave}")
+        print(f"  Density: D{coord.density} ({coord.ray}-ray)")
+        print(f"  Sub-density: S{coord.sub_density}")
+        print(f"  Substrate: {coord.substrate}")
+        print(f"  Veil: {coord.veil_status}")
+        r = query_law_for_density(coord.density)
+        print(f"  Law carried: {r.law_carried or '(our octave)'}")
+        print(f"  What it carries: {r.what_it_carries}")
+    elif axis == "C":
+        print(f"  Collectivity: C{coord.collectivity:.0f}")
+        print(f"  Constituent count: ~{coord.constituent_count}")
+        print(f"  Is individual: {coord.is_individual}")
+        print(f"  Is collective: {coord.is_collective}")
+    elif axis == "R":
+        print(f"  Current realm: {coord.realm}")
+        print(f"  Default realm: {coord.default_realm}")
+        print(f"  Accessible realms: {', '.join(coord.accessible_realms)}")
+        print(f"  Veil status: {coord.veil_status}")
+    elif axis == "N":
+        print(f"  Sub depth (↓): {coord.density - 1}")
+        print(f"  Sup depth (↑): {7 - coord.density}")
+        print(f"  Substrate-layers:")
+        for d in range(1, coord.density + 1):
+            r = query_law_for_density(d)
+            print(f"    D{d}: {r.law_carried or '(ours)'} — {r.ray}-ray")
+    else:
+        print(red(f"Unknown axis: {axis}. Use V, C, R, or N."))
+        return 1
+    
+    if args.json:
+        out({"holon_id": args.holon_id, "axis": axis, "coordinate": coord.coordinate_label}, as_json=True)
+
+
 # ─── aggregate: aggregate holons by criteria (CLI parity with MCP) ────────
 
 def cmd_aggregate(args):
@@ -5133,6 +5354,14 @@ def main():
     ln.add_argument("--big-bang", action="store_true", help="Show the Big Bang as the N-1 to N transition (per 08.8.12)")
     ln.add_argument("--witness", action="store_true", help="Cross-reference with the Cosmology witness (per 08.8.10)")
     ln.set_defaults(func=cmd_lineage)
+
+    # ── lens: the universal R&D lens command (NEW per 08.8.27) ──
+    ls = sub.add_parser("lens", help="The universal R&D lens — map and place everything in the V/C/R/N coordinate map of reality")
+    ls.add_argument("holon_id")
+    ls.add_argument("--coordinate-map", action="store_true", help="Show the full V × C × R × N coordinate map (default)")
+    ls.add_argument("--archetypes", action="store_true", help="Show the 8 archetypal roles' state at this coordinate")
+    ls.add_argument("--axis", choices=["V", "C", "R", "N", "v", "c", "r", "n"], help="Show a specific axis profile (Verticality, Collectivity, Realm-Placement, or Nesting)")
+    ls.set_defaults(func=cmd_lens)
 
     # ── aggregate: CLI parity with MCP ──
     ag = sub.add_parser("aggregate", help="Aggregate holons by type-class, scale, or stage")
