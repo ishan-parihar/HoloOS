@@ -76,20 +76,38 @@ DENSITY_VEIL_STATUS = {
 
 @dataclass
 class FrequencyCoordinate:
-    """The cosmologically generic vibrational-frequency coordinate of a holon.
+    """The cosmologically generic holonic coordinate (Doc 08.8 — Redesigned).
 
-    Valid across ALL octaves (N-4 through N+X). The coordinate specifies WHERE in the
-    consciousness-densification spectrum the holon is — not WHAT it looks like (which is
-    octave-specific decoration).
+    Valid across ALL octaves (N-4 through N+X). Uses 4 axes:
 
-    The 4 coordinate axes: O (octave), D (densification), S (sub-density), C (composition).
-    The 2 observation parameters: I/E (interior/exterior perspective), Sub/Sup (nesting depth).
+    V = Verticality = ⟨O, D, S⟩ — consciousness-condensation altitude (compositional)
+    C = Collectivity = log₁₀(constituents) — Individual↔Collective gradient (continuous)
+    R = Realm-Placement = Gross|Subtle|Causal — where Experience operates (gradient)
+    N = Nesting = query parameter (Sub depth / Sup depth), not a coordinate
+
+    The holon ID format: H.{O}.D{D}.S{S}.C{C}.R{realm}.{slug}
     """
-    octave: str = "N"          # N-4, N-3, N-2, N-1, N, N+1, ...
-    density: int = 3           # D1-D7 (VIBGYOR)
-    sub_density: int = 1       # 1-7 (fractal position within density)
-    composition: int = 1       # C1-C∞ (logarithmic: C1=1, C2=~10, C3=~100, ...)
-    slug: str = ""             # Octave-specific name (decoration)
+    # Verticality (V)
+    octave: str = "N"          # O: N-4 ... N ... N+X
+    density: int = 3           # D: D1-D7 (VIBGYOR)
+    sub_density: int = 1       # S: 1-7 (fractal position)
+
+    # Collectivity (C) — continuous log₁₀ scale
+    collectivity: float = 0.0  # C: log₁₀(constituents). 0=individual, 9=civilization, 13=human body
+
+    # Realm-Placement (R)
+    realm: str = "Gross"       # R: Gross | Subtle | Causal | G/S | S/C | G/S/C
+
+    # Metadata
+    slug: str = ""
+
+    # Backward compat: composition (integer) — converted to collectivity
+    composition: int = 0  # DEPRECATED — use collectivity instead
+
+    @property
+    def verticality(self) -> str:
+        """The verticality label: e.g. 'N.D3.S3'"""
+        return f"{self.octave}.D{self.density}.S{self.sub_density}"
 
     @property
     def ray(self) -> str:
@@ -98,7 +116,7 @@ class FrequencyCoordinate:
 
     @property
     def substrate(self) -> str:
-        """The substrate type for this density (elemental, biological, neural, etc.)."""
+        """The substrate type for this density."""
         return DENSITY_SUBSTRATES.get(self.density, "unknown")
 
     @property
@@ -112,14 +130,48 @@ class FrequencyCoordinate:
         return DENSITY_DEFAULTS.get(self.density, DENSITY_DEFAULTS[3])
 
     @property
+    def constituent_count(self) -> int:
+        """Approximate constituent count from collectivity (log₁₀)."""
+        return int(10 ** self.collectivity) if self.collectivity > 0 else 1
+
+    @property
+    def is_individual(self) -> bool:
+        """True if < 10 constituents."""
+        return self.collectivity < 1.0
+
+    @property
+    def is_collective(self) -> bool:
+        """True if >= 100 constituents."""
+        return self.collectivity >= 2.0
+
+    @property
+    def accessible_realms(self) -> list[str]:
+        """Which realms this holon can access at its verticality."""
+        if self.density <= 2: return ["Gross"]
+        elif self.density == 3: return ["Gross", "Subtle", "Causal"]
+        elif self.density == 4: return ["Gross", "Subtle", "Causal"]
+        elif self.density == 5: return ["Subtle", "Gross", "Causal"]
+        elif self.density == 6: return ["Subtle", "Causal", "Gross"]
+        elif self.density == 7: return ["Causal", "Subtle", "Gross"]
+        return ["Gross"]
+
+    @property
+    def default_realm(self) -> str:
+        """The realm the holon defaults to at its verticality."""
+        if self.density <= 3: return "Gross"
+        elif self.density <= 5: return "Subtle"
+        else: return "Causal"
+
+    @property
     def coordinate_label(self) -> str:
-        """Human-readable coordinate string: e.g. 'N.D3.S3.C4'."""
-        return f"{self.octave}.D{self.density}.S{self.sub_density}.C{self.composition}"
+        """Human-readable coordinate: e.g. 'N.D3.S3.C9.G'"""
+        realm_code = self.realm[0] if self.realm else "G"
+        return f"{self.octave}.D{self.density}.S{self.sub_density}.C{self.collectivity:.0f}.{realm_code}"
 
     @property
     def holon_id(self) -> str:
-        """Full holon ID: H.N.D3.S3.C4.slug"""
-        return f"H.{self.octave}.D{self.density}.S{self.sub_density}.C{self.composition}.{self.slug}" if self.slug else f"H.{self.coordinate_label}"
+        """Full holon ID: H.N.D3.S3.C9.G.slug"""
+        return f"H.{self.coordinate_label}.{self.slug}" if self.slug else f"H.{self.coordinate_label}"
 
     def to_dict(self) -> dict:
         return {
@@ -127,7 +179,14 @@ class FrequencyCoordinate:
             "density": self.density,
             "ray": self.ray,
             "sub_density": self.sub_density,
-            "composition": self.composition,
+            "verticality": self.verticality,
+            "collectivity": self.collectivity,
+            "constituent_count": self.constituent_count,
+            "is_individual": self.is_individual,
+            "is_collective": self.is_collective,
+            "realm": self.realm,
+            "default_realm": self.default_realm,
+            "accessible_realms": self.accessible_realms,
             "substrate": self.substrate,
             "veil_status": self.veil_status,
             "coordinate": self.coordinate_label,
@@ -137,11 +196,18 @@ class FrequencyCoordinate:
 
     @classmethod
     def from_dict(cls, d: dict) -> "FrequencyCoordinate":
+        # Handle both old (composition) and new (collectivity) formats
+        collectivity = d.get("collectivity")
+        if collectivity is None:
+            # Backward compat: convert integer composition to collectivity
+            comp = int(d.get("composition", 1))
+            collectivity = float(comp - 1) if comp > 0 else 0.0
         return cls(
             octave=d.get("octave", "N"),
             density=int(d.get("density", 3)),
             sub_density=int(d.get("sub_density", 1)),
-            composition=int(d.get("composition", 1)),
+            collectivity=float(collectivity),
+            realm=d.get("realm", d.get("default_realm", "Gross")),
             slug=d.get("slug", ""),
         )
 
@@ -149,13 +215,28 @@ class FrequencyCoordinate:
     def from_meta(cls, meta: dict) -> "FrequencyCoordinate":
         """Read frequency coordinate from a holon's _meta.yaml.
 
-        Reads the independent 'density', 'sub_density', 'composition', 'octave_id' fields.
-        Falls back to scale-code-based inference for backward compatibility.
+        Reads independent fields: density, sub_density, collectivity, realm, octave_id.
+        Falls back to scale-code inference for backward compatibility.
         """
         octave = meta.get("octave_id", "N")
         density = meta.get("density", meta.get("densification", None))
         sub_density = meta.get("sub_density", 1)
-        composition = meta.get("composition", 1)
+
+        # Collectivity: read from meta, or convert from old composition, or default
+        collectivity = meta.get("collectivity", None)
+        if collectivity is None:
+            comp = meta.get("composition", 0)
+            collectivity = float(comp - 1) if comp and comp > 0 else 0.0
+
+        # Realm: read from meta or infer from density
+        realm = meta.get("realm", meta.get("realm_placement", None))
+        if realm is None:
+            # Infer from density
+            d = density if density else 3
+            if d <= 3: realm = "Gross"
+            elif d <= 5: realm = "Subtle"
+            else: realm = "Causal"
+
         slug = meta.get("slug", meta.get("holon_id", "").split(".")[-1] if meta.get("holon_id") else "")
 
         # Backward compat: if density not in meta, infer from scale_code
@@ -164,7 +245,7 @@ class FrequencyCoordinate:
             density = _infer_density_from_scale(scale)
 
         return cls(octave=octave, density=int(density), sub_density=int(sub_density),
-                   composition=int(composition), slug=slug)
+                   collectivity=float(collectivity), realm=realm, slug=slug)
 
 
 def _infer_density_from_scale(scale_code: str) -> int:
@@ -188,64 +269,58 @@ def _infer_density_from_scale(scale_code: str) -> int:
 
 
 def project_to_octave(coord: FrequencyCoordinate, target_octave: str) -> FrequencyCoordinate:
-    """Project a holon's coordinate to a different octave (predictive discovery).
-
-    The D, S, C stay the same; only the octave changes. The substrate TYPE stays the same
-    (density-dependent); the substrate FORM changes (octave-specific, unknown for other octaves).
-
-    Example: project H.N.D1.S1.C1.hydrogen to N-1 → predicts a D1 entity in the previous octave.
-    """
+    """Project to a different octave (predictive discovery). V, C, R stay the same."""
     return FrequencyCoordinate(
-        octave=target_octave,
-        density=coord.density,
-        sub_density=coord.sub_density,
-        composition=coord.composition,
+        octave=target_octave, density=coord.density, sub_density=coord.sub_density,
+        collectivity=coord.collectivity, realm=coord.realm,
         slug="<undiscovered>" if target_octave != coord.octave else coord.slug,
     )
 
 
 def project_to_density(coord: FrequencyCoordinate, target_density: int) -> FrequencyCoordinate:
-    """Project a holon's coordinate to a different density (emergent prediction).
-
-    The octave and composition stay the same; the density changes, sub-density resets to 1.
-    The substrate shifts to the new density's substrate type.
-
-    Example: project H.N.D3.S3.C4.india to D4 → predicts India's D4 (SMC) form.
-    """
+    """Project to a different density (emergent prediction). O, C stay; D changes, S resets, R shifts."""
     if target_density < 1 or target_density > 7:
         raise ValueError(f"Invalid density {target_density}; must be 1-7")
+    # Realm shifts with density
+    if target_density <= 3: realm = "Gross"
+    elif target_density <= 5: realm = "Subtle"
+    else: realm = "Causal"
     return FrequencyCoordinate(
-        octave=coord.octave,
-        density=target_density,
-        sub_density=1,  # reset to start of new density
-        composition=coord.composition,  # composition may grow (SMC formation) but we keep it
-        slug=coord.slug,
+        octave=coord.octave, density=target_density, sub_density=1,
+        collectivity=coord.collectivity, realm=realm, slug=coord.slug,
     )
 
 
 def project_to_sub_density(coord: FrequencyCoordinate, target_sub: int) -> FrequencyCoordinate:
-    """Project to a different sub-density within the same density."""
+    """Project to a different sub-density."""
     if target_sub < 1 or target_sub > 7:
         raise ValueError(f"Invalid sub-density {target_sub}; must be 1-7")
     return FrequencyCoordinate(
-        octave=coord.octave,
-        density=coord.density,
-        sub_density=target_sub,
-        composition=coord.composition,
-        slug=coord.slug,
+        octave=coord.octave, density=coord.density, sub_density=target_sub,
+        collectivity=coord.collectivity, realm=coord.realm, slug=coord.slug,
     )
 
 
 def project_to_composition(coord: FrequencyCoordinate, target_comp: int) -> FrequencyCoordinate:
-    """Project to a different composition (growth/fragmentation scenario)."""
-    if target_comp < 1:
-        raise ValueError(f"Invalid composition {target_comp}; must be >= 1")
+    """Project to a different composition (DEPRECATED — use project_to_collectivity)."""
+    return project_to_collectivity(coord, float(target_comp - 1) if target_comp > 0 else 0.0)
+
+
+def project_to_collectivity(coord: FrequencyCoordinate, target_c: float) -> FrequencyCoordinate:
+    """Project to a different collectivity (growth/fragmentation scenario)."""
+    if target_c < 0:
+        raise ValueError(f"Invalid collectivity {target_c}; must be >= 0")
     return FrequencyCoordinate(
-        octave=coord.octave,
-        density=coord.density,
-        sub_density=coord.sub_density,
-        composition=target_comp,
-        slug=coord.slug,
+        octave=coord.octave, density=coord.density, sub_density=coord.sub_density,
+        collectivity=target_c, realm=coord.realm, slug=coord.slug,
+    )
+
+
+def project_to_realm(coord: FrequencyCoordinate, target_realm: str) -> FrequencyCoordinate:
+    """Project the holon's Experience to a different realm (e.g. Gross→Subtle = waking→dreaming)."""
+    return FrequencyCoordinate(
+        octave=coord.octave, density=coord.density, sub_density=coord.sub_density,
+        collectivity=coord.collectivity, realm=target_realm, slug=coord.slug,
     )
 
 
@@ -259,15 +334,22 @@ def get_density_defaults(density: int) -> dict:
 
 
 def composition_to_count(composition: int) -> int:
-    """Convert composition level to approximate constituent count (logarithmic).
-
-    C1 = 1, C2 = ~10, C3 = ~100, C4 = ~1000, C5 = ~10000, etc.
-    """
-    return 10 ** (composition - 1) if composition >= 1 else 1
+    """DEPRECATED — use collectivity_to_count."""
+    return collectivity_to_count(float(composition - 1) if composition > 0 else 0.0)
 
 
 def count_to_composition(count: int) -> int:
-    """Convert constituent count to composition level (logarithmic)."""
-    if count <= 1: return 1
+    """DEPRECATED — use count_to_collectivity."""
+    return int(count_to_collectivity(count)) + 1
+
+
+def collectivity_to_count(collectivity: float) -> int:
+    """Convert collectivity (log₁₀) to approximate constituent count."""
+    return int(10 ** collectivity) if collectivity > 0 else 1
+
+
+def count_to_collectivity(count: int) -> float:
+    """Convert constituent count to collectivity (log₁₀)."""
+    if count <= 1: return 0.0
     import math
-    return min(20, int(math.log10(count)) + 1)  # cap at C20 (~10^19)
+    return float(math.log10(count))

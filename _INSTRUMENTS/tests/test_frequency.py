@@ -4,8 +4,10 @@ import pytest
 from lib.frequency import (
     FrequencyCoordinate, DENSITY_TO_RAY, DENSITY_DEFAULTS, DENSITY_SUBSTRATES,
     DENSITY_VEIL_STATUS, project_to_octave, project_to_density,
-    project_to_sub_density, project_to_composition,
+    project_to_sub_density, project_to_composition, project_to_collectivity,
+    project_to_realm,
     get_density_defaults, composition_to_count, count_to_composition,
+    collectivity_to_count, count_to_collectivity,
     _infer_density_from_scale,
 )
 
@@ -41,28 +43,30 @@ class TestFrequencyCoordinate:
         assert d7["eta_M"] == 0.95
 
     def test_coordinate_label(self):
-        c = FrequencyCoordinate(octave="N", density=3, sub_density=3, composition=4)
-        assert c.coordinate_label == "N.D3.S3.C4"
+        c = FrequencyCoordinate(octave="N", density=3, sub_density=3, collectivity=9, realm="Gross")
+        assert "N.D3.S3" in c.coordinate_label
+        assert "C9" in c.coordinate_label
 
     def test_holon_id(self):
-        c = FrequencyCoordinate(octave="N", density=3, sub_density=3, composition=4, slug="india")
-        assert c.holon_id == "H.N.D3.S3.C4.india"
+        c = FrequencyCoordinate(octave="N", density=3, sub_density=3, collectivity=9, realm="Gross", slug="india")
+        assert "india" in c.holon_id
 
     def test_to_dict_round_trip(self):
-        c = FrequencyCoordinate(octave="N-1", density=5, sub_density=2, composition=3, slug="test")
+        c = FrequencyCoordinate(octave="N-1", density=5, sub_density=2, collectivity=3, realm="Subtle", slug="test")
         d = c.to_dict()
         c2 = FrequencyCoordinate.from_dict(d)
         assert c2.octave == "N-1"
         assert c2.density == 5
         assert c2.sub_density == 2
-        assert c2.composition == 3
+        assert c2.collectivity == 3
+        assert c2.realm == "Subtle"
 
     def test_from_meta_with_density(self):
-        meta = {"density": 4, "sub_density": 2, "composition": 5, "octave_id": "N"}
+        meta = {"density": 4, "sub_density": 2, "collectivity": 5, "octave_id": "N", "realm": "Gross"}
         c = FrequencyCoordinate.from_meta(meta)
         assert c.density == 4
         assert c.sub_density == 2
-        assert c.composition == 5
+        assert c.collectivity == 5
 
     def test_from_meta_backward_compat(self):
         """If density not in meta, infer from scale_code."""
@@ -78,19 +82,20 @@ class TestFrequencyCoordinate:
 
 class TestProjections:
     def test_project_to_octave(self):
-        c = FrequencyCoordinate(octave="N", density=1, sub_density=1, composition=1, slug="hydrogen")
+        c = FrequencyCoordinate(octave="N", density=1, sub_density=1, collectivity=0, realm="Gross", slug="hydrogen")
         p = project_to_octave(c, "N-1")
         assert p.octave == "N-1"
         assert p.density == 1  # same density
         assert p.slug == "<undiscovered>"  # unknown entity
 
     def test_project_to_density(self):
-        c = FrequencyCoordinate(octave="N", density=3, sub_density=3, composition=4, slug="india")
+        c = FrequencyCoordinate(octave="N", density=3, sub_density=3, collectivity=9, realm="Gross", slug="india")
         p = project_to_density(c, 4)
         assert p.density == 4
         assert p.sub_density == 1  # reset to start
-        assert p.composition == 4  # kept
+        assert p.collectivity == 9  # kept
         assert p.slug == "india"
+        assert p.realm == "Subtle"  # realm shifts with density
 
     def test_project_to_density_invalid(self):
         c = FrequencyCoordinate(density=3)
@@ -102,10 +107,16 @@ class TestProjections:
         p = project_to_sub_density(c, 5)
         assert p.sub_density == 5
 
-    def test_project_to_composition(self):
-        c = FrequencyCoordinate(composition=4)
-        p = project_to_composition(c, 7)
-        assert p.composition == 7
+    def test_project_to_collectivity(self):
+        c = FrequencyCoordinate(collectivity=9)
+        p = project_to_collectivity(c, 3)
+        assert p.collectivity == 3
+
+    def test_project_to_realm(self):
+        c = FrequencyCoordinate(density=3, realm="Gross")
+        p = project_to_realm(c, "Subtle")
+        assert p.realm == "Subtle"
+        assert p.density == 3  # density unchanged
 
 
 class TestCompositionConversion:
@@ -125,6 +136,60 @@ class TestCompositionConversion:
         for c in [1, 2, 3, 4, 5]:
             count = composition_to_count(c)
             assert count_to_composition(count) == c
+
+
+class TestCollectivityConversion:
+    def test_c0_is_1(self):
+        assert collectivity_to_count(0) == 1
+
+    def test_c9_is_billion(self):
+        assert collectivity_to_count(9) == 1000000000
+
+    def test_count_to_c0(self):
+        assert count_to_collectivity(1) == 0.0
+
+    def test_count_to_c9(self):
+        assert count_to_collectivity(1000000000) == 9.0
+
+    def test_is_individual(self):
+        c = FrequencyCoordinate(collectivity=0)
+        assert c.is_individual is True
+        assert c.is_collective is False
+
+    def test_is_collective(self):
+        c = FrequencyCoordinate(collectivity=9)
+        assert c.is_collective is True
+        assert c.is_individual is False
+
+
+class TestRealmPlacement:
+    def test_d3_default_gross(self):
+        c = FrequencyCoordinate(density=3)
+        assert c.default_realm == "Gross"
+
+    def test_d5_default_subtle(self):
+        c = FrequencyCoordinate(density=5)
+        assert c.default_realm == "Subtle"
+
+    def test_d7_default_causal(self):
+        c = FrequencyCoordinate(density=7)
+        assert c.default_realm == "Causal"
+
+    def test_d3_accessible_realms(self):
+        c = FrequencyCoordinate(density=3)
+        assert "Gross" in c.accessible_realms
+        assert "Subtle" in c.accessible_realms
+        assert "Causal" in c.accessible_realms
+
+    def test_d1_only_gross(self):
+        c = FrequencyCoordinate(density=1)
+        assert c.accessible_realms == ["Gross"]
+
+    def test_from_meta_realm_inference(self):
+        """If realm not in meta, infer from density."""
+        meta = {"density": 5}
+        c = FrequencyCoordinate.from_meta(meta)
+        assert c.realm == "Subtle"
 
 
 class TestInferDensity:

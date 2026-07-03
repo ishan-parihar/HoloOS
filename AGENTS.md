@@ -588,8 +588,9 @@ previous. Read in this sequence:
 | 08.5 | `08.5_Extra_Holonic_Deepening.md` | Great Way full dynamics, shadow→specialization→attractor-field chain, drive→Γ configuration, consolidated extra-holonic flow | canonical-hypothesis |
 | 08.6 | `08.6_Previous_Octaves_Research_Methodology.md` | Embedded/emergent unconscious distinction, 5-phase research loop, CLI/MCP research protocol | canonical-hypothesis |
 | 08.7 | `08.7_Interior_Exterior_vs_Substrate_Superstrate.md` | Disambiguates I/E (perspective) from Sub/Sup (nesting position); 4-faced holon; AQAL mapping | canonical-hypothesis |
+| 08.8 | `08.8_Redesigned_Coordinate_System.md` | Redesigned 4-axis system: V (verticality), C (collectivity gradient), R (realm-placement: Gross/Subtle/Causal), N (nesting direction); I/E redesigned as realm gradient | canonical-hypothesis |
 
-**Rule:** Read `00` first for orientation, then `01.1`→`08.7` in sequence, then `00` again for
+**Rule:** Read `00` first for orientation, then `01.1`→`08.8` in sequence, then `00` again for
 integration. Read `_THEORY/01_Epistemology/` (all 5 docs) BEFORE touching ontology.
 
 ---

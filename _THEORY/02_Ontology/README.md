@@ -60,12 +60,13 @@ sub-component of the 2nd component of the 4th holon).
         ├── 08.4  Polarity Asymmetry Audit (all 13 polarity pairs; extra-holonic gap)
         ├── 08.5  Extra-Holonic Deepening (Great Way, shadows→specialization, drives→Γ)
         ├── 08.6  Previous Octaves Research Methodology (embedded/emergent unconscious, 5-phase loop)
-        └── 08.7  Interior/Exterior vs Substrate/Superstrate (axis disambiguation)
+        ├── 08.7  Interior/Exterior vs Substrate/Superstrate (axis disambiguation)
+        └── 08.8  Redesigned Coordinate System (V/C/R/N 4-axis; I/E as realm-placement gradient)
 ```
 
 ## Reading Order
 
-Read `00.md` first for orientation, then `01.1` → `08.7` in sequence, then `00.md` again
+Read `00.md` first for orientation, then `01.1` → `08.8` in sequence, then `00.md` again
 for integration. Read `_THEORY/01_Epistemology/` (all 5 docs) BEFORE touching ontology.
 
 | # | Document | What it establishes | Status |

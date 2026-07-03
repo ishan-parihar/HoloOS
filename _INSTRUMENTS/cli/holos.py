@@ -3991,17 +3991,23 @@ def cmd_project(args):
         projected = project_to_sub_density(coord, int(args.to_sub_density))
     elif args.to_composition:
         projected = project_to_composition(coord, int(args.to_composition))
+    elif args.to_collectivity:
+        projected = project_to_collectivity(coord, float(args.to_collectivity))
+    elif args.to_realm:
+        from lib.frequency import project_to_realm
+        projected = project_to_realm(coord, args.to_realm)
     else:
-        print(red("Must specify --to-octave, --to-density, --to-sub-density, or --to-composition")); return 1
+        print(red("Must specify --to-octave, --to-density, --to-sub-density, --to-composition, --to-collectivity, or --to-realm")); return 1
 
     if args.json:
         out(projected.to_dict(), as_json=True)
     else:
+        from lib.frequency import collectivity_to_count
         print(bold(f"Projection: {coord.holon_id} → {projected.holon_id}"))
-        print(f"  Coordinate: {projected.coordinate_label}")
-        print(f"  Ray: {projected.ray} (D{projected.density})  |  Substrate: {projected.substrate}")
-        print(f"  Sub-density: S{projected.sub_density}  |  Composition: C{projected.composition} (~{composition_to_count(projected.composition)})")
-        print(f"  Veil status: {projected.veil_status}")
+        print(f"  Verticality: {projected.verticality}  |  Ray: {projected.ray} (D{projected.density})")
+        print(f"  Substrate: {projected.substrate}  |  Veil: {projected.veil_status}")
+        print(f"  Collectivity: C{projected.collectivity:.1f} (~{collectivity_to_count(projected.collectivity):,} constituents)")
+        print(f"  Realm: {projected.realm}  |  Accessible: {', '.join(projected.accessible_realms)}")
         print(f"  Metabolic defaults: eta_M={projected.defaults['eta_M']}, eta_P={projected.defaults['eta_P']}, "
               f"eros={projected.defaults['eros']}, agape={projected.defaults['agape']}")
         if projected.slug == "<undiscovered>":
@@ -4744,7 +4750,9 @@ def main():
     pj.add_argument("--to-octave", help="Project to a different octave (e.g. N-1, N+1)")
     pj.add_argument("--to-density", help="Project to a different density (1-7)")
     pj.add_argument("--to-sub-density", help="Project to a different sub-density (1-7)")
-    pj.add_argument("--to-composition", help="Project to a different composition level (1-20)")
+    pj.add_argument("--to-composition", help="Project to a different composition level (1-20, deprecated)")
+    pj.add_argument("--to-collectivity", help="Project to a different collectivity (log10 of constituent count, e.g. 9=civilization)")
+    pj.add_argument("--to-realm", help="Project to a different realm (Gross|Subtle|Causal)")
     pj.set_defaults(func=cmd_project)
 
     # ── holograph: holographic neighborhood exploration (PRIMARY RESEARCH TOOL) ──
