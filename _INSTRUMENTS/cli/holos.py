@@ -4025,6 +4025,16 @@ def cmd_explore(args):
     include = args.include.split(",") if args.include else None
     exclude = args.exclude.split(",") if args.exclude else None
 
+    # ── Universal-navigation output-modes (per 08.8.13) ──
+    # If --law, --quantum, or --veil is specified, show that output-mode INSTEAD of
+    # the default TOON exploration (these are alternative views of the same holon).
+    if getattr(args, 'law', False):
+        return _output_mode_law(args)
+    if getattr(args, 'quantum', False):
+        return _output_mode_quantum(args)
+    if getattr(args, 'veil', False):
+        return _output_mode_veil(args)
+
     result = explorer.explore(
         holon_id=args.holon_id,
         intra_depth=args.intra,
@@ -4048,6 +4058,295 @@ def cmd_explore(args):
         }, as_json=True)
     else:
         print(render_toon(result))
+    return 0
+
+
+def _output_mode_law(args):
+    """OUTPUT MODE: Show which Primal Distortion each substrate-layer carries (per 08.8.7).
+    
+    Universal-navigation output-mode for `holos holograph <id> --law`.
+    Works for any holon at any octave (N-infinity to N+infinity) by reading the
+    holon's density from its frequency coordinate and querying the substrate-layer
+    ↔ Law correspondence.
+    """
+    from lib.primal_distortion import query_law_for_density, format_law_query_result, get_three_distortions_framework
+    from lib.holon import Holon
+    from lib.frequency import FrequencyCoordinate
+    
+    h = Holon(args.holon_id)
+    if not h.path:
+        print(red(f"Holon not found: {args.holon_id}")); return 1
+    
+    coord = FrequencyCoordinate.from_meta(h.meta)
+    
+    print(bold(f"PRIMAL DISTORTION QUERY (Law output-mode)"))
+    print(f"Holon: {args.holon_id}")
+    print(f"Coordinate: {coord.coordinate_label} (Octave {coord.octave}, D{coord.density} {coord.ray}, S{coord.sub_density})")
+    print(f"Realm: {coord.realm}")
+    print()
+    
+    # Show the Law for the holon's current density
+    result = query_law_for_density(coord.density)
+    print(format_law_query_result(result))
+    print()
+    
+    # Show the Laws for ALL substrate-layers (if the holon has multiple)
+    if coord.density > 1:
+        print(bold("SUBSTRATE-LAYER LAW CORRESPONDENCE (all layers):"))
+        print(f"Per 08.8.7 §6.2 (J-INV-7 resolved — strict 1:1 mapping):")
+        print()
+        for d in range(1, coord.density + 1):
+            r = query_law_for_density(d)
+            law_name = r.law_carried if r.law_carried else "(our octave's contribution)"
+            print(f"  D{d} ({r.ray}-ray): {law_name} — {r.establishing_octave}")
+            print(f"    {r.what_it_carries}")
+        print()
+    
+    # Show the three-distortions framework summary
+    print(bold("THREE DISTORTIONS FRAMEWORK (two modes):"))
+    print(f"  Developmental mode (cross-octave): each Law established by a prior octave")
+    print(f"    N-3 → Free Will | N-2 → Love | N-1 → Light | N → Gross (ours)")
+    print(f"  Structural mode (within-octave): each Law is a dimensional layer (realm)")
+    print(f"    Causal = Free Will | Subtle = Light | Gross = downstream | Logos = Love-pivot")
+    
+    if args.json:
+        framework = get_three_distortions_framework()
+        out({"holon_id": args.holon_id, "coordinate": coord.coordinate_label,
+             "current_density_law": result.to_dict(),
+             "framework": framework}, as_json=True)
+    return 0
+
+
+def _output_mode_quantum(args):
+    """OUTPUT MODE: Show quantum-phenomenon-to-Law mappings at D1 (per 08.8.8).
+    
+    Universal-navigation output-mode for `holos holograph <id> --quantum`.
+    Shows how the three Laws manifest at the Quantum-Realm (Gross.D1) for this holon.
+    """
+    from lib.primal_distortion import QUANTUM_LAW_MAP, ESTABLISHING_OCTAVES, query_law_for_density
+    from lib.holon import Holon
+    from lib.frequency import FrequencyCoordinate
+    
+    h = Holon(args.holon_id)
+    if not h.path:
+        print(red(f"Holon not found: {args.holon_id}")); return 1
+    
+    coord = FrequencyCoordinate.from_meta(h.meta)
+    
+    print(bold(f"QUANTUM-REALM SIGNATURE (Quantum output-mode)"))
+    print(f"Holon: {args.holon_id}")
+    print(f"Coordinate: {coord.coordinate_label}")
+    print(f"Navigating to: D1 substrate-layer (Quantum-Realm)")
+    print()
+    print(f"The holon's D1 substrate-layer (Quantum-Realm) expresses all three Laws:")
+    print()
+    
+    for phenomenon, info in QUANTUM_LAW_MAP.items():
+        law = info["law"]
+        if law == "choice":
+            law_display = "Choice (Ch) at Gross depth"
+        else:
+            law_display = ESTABLISHING_OCTAVES.get(law, {}).get("distortion_name", law)
+        print(f"  {law_display} ({info['establishing_octave']}'s harvest) at D1:")
+        # Human-readable phenomenon name
+        phenom_display = {
+            "superposition": "Superposition",
+            "entanglement": "Entanglement",
+            "wave_particle_duality": "Wave-particle duality",
+            "wave_function_collapse": "Wave-function collapse",
+        }.get(phenomenon, phenomenon)
+        print(f"    Phenomenon: {phenom_display}")
+        print(f"    Meaning: {info['meaning']}")
+        print()
+    
+    print(f"Veil status at D{coord.density}: {coord.veil_status.upper()}")
+    if coord.density == 3:
+        print(f"  The Veil is ACTIVE — the holon cannot directly perceive these quantum-level dynamics.")
+        print(f"  The 'weirdness' of quantum mechanics is the Veil's signature at D3.")
+    
+    if args.json:
+        out({"holon_id": args.holon_id, "coordinate": coord.coordinate_label,
+             "quantum_law_map": QUANTUM_LAW_MAP,
+             "veil_status": coord.veil_status}, as_json=True)
+    return 0
+
+
+def _output_mode_veil(args):
+    """OUTPUT MODE: Show Veil status and what it gates (per 08.8.3 §3.3).
+    
+    Universal-navigation output-mode for `holos holograph <id> --veil`.
+    Shows the Veil's status at the holon's current density and what it gates
+    (cross-octave involutionary access vs within-octave realm-access).
+    """
+    from lib.holon import Holon
+    from lib.frequency import FrequencyCoordinate
+    
+    h = Holon(args.holon_id)
+    if not h.path:
+        print(red(f"Holon not found: {args.holon_id}")); return 1
+    
+    coord = FrequencyCoordinate.from_meta(h.meta)
+    
+    print(bold(f"VEIL STATUS (Veil output-mode)"))
+    print(f"Holon: {args.holon_id}")
+    print(f"Coordinate: {coord.coordinate_label}")
+    print()
+    print(f"  Veil status at D{coord.density} ({coord.ray}-ray): {coord.veil_status.upper()}")
+    print()
+    
+    # Veil status meanings
+    veil_meanings = {
+        "absent": "No consciousness to veil — the holon has no self-consciousness to gate.",
+        "active": "The Veil gates conscious access to the cross-octave established Laws. Self-conscious sub-Logoi need the Veil for authentic choice.",
+        "thinning": "Higher-density entities begin to perceive the Laws consciously. The Veil is thinning as the holon approaches D5.",
+        "dissolved": "The Veil has dissolved. The holon directly perceives the established Laws. Co-Creator consciousness.",
+    }
+    meaning = veil_meanings.get(coord.veil_status, "Unknown Veil status.")
+    print(f"  Meaning: {meaning}")
+    print()
+    
+    # Realm access (the Realm-Gate, distinct from the Veil per 08.8.3 §3.3)
+    print(bold("REALM ACCESS (the Realm-Gate, distinct from the Veil):"))
+    print(f"  Default realm at D{coord.density}: {coord.default_realm}")
+    print(f"  Accessible realms: {', '.join(coord.accessible_realms)}")
+    print()
+    print(f"  Per 08.8.3 §3.3: The Veil (cross-octave involution membrane) and the Realm-Gate")
+    print(f"  (within-octave consciousness-state gate) are TWO DIFFERENT membranes. Both thin")
+    print(f"  at D4+ and dissolve at D5+, but they are conceptually distinct.")
+    
+    if args.json:
+        out({"holon_id": args.holon_id, "coordinate": coord.coordinate_label,
+             "veil_status": coord.veil_status, "veil_meaning": meaning,
+             "default_realm": coord.default_realm,
+             "accessible_realms": coord.accessible_realms}, as_json=True)
+    return 0
+
+
+# ─── lineage: universal cross-octave ancestry/descent (NEW per 08.8.13) ────
+
+def cmd_lineage(args):
+    """Trace a holon's cross-octave ancestry (N-infinity to N) and descent (N to N+infinity).
+    
+    Per 08.8.13 §2.4, this is the ONE new universal command — it navigates the cross-octave
+    axis, which the existing commands (holograph, project, context) don't cover.
+    
+    Usage:
+        holos lineage <id>                    # default: 4 octaves of ancestry
+        holos lineage <id> --ancestry 4       # trace 4 octaves back (N, N-1, N-2, N-3)
+        holos lineage <id> --descent 2        # trace 2 octaves forward (N, N+1, N+2)
+        holos lineage <id> --law              # show which Law each octave established
+        holos lineage <id> --weight           # show the "weight" each prior octave contributes
+        holos lineage <id> --big-bang         # show the Big Bang as the N-1→N transition
+    """
+    from lib.primal_distortion import get_cross_octave_lineage, ESTABLISHING_OCTAVES
+    from lib.holon import Holon
+    from lib.frequency import FrequencyCoordinate
+    
+    h = Holon(args.holon_id)
+    if not h.path:
+        print(red(f"Holon not found: {args.holon_id}")); return 1
+    
+    coord = FrequencyCoordinate.from_meta(h.meta)
+    
+    ancestry_depth = args.ancestry or 4
+    descent_depth = args.descent or 0
+    
+    print(bold(f"CROSS-OCTAVE LINEAGE"))
+    print(f"Holon: {args.holon_id}")
+    print(f"Current coordinate: {coord.coordinate_label} (Octave {coord.octave}, D{coord.density} {coord.ray})")
+    print()
+    
+    # Ancestry (backward)
+    if ancestry_depth > 0:
+        print(bold(f"ANCESTRY ({ancestry_depth} octaves back, per 08.8.7):"))
+        lineage = get_cross_octave_lineage(octave="N", depth=ancestry_depth)
+        for entry in lineage:
+            oct = entry["octave"]
+            dist = entry["distortion"]
+            name = entry["name"]
+            behind_veil = entry["behind_veil"]
+            veil_str = " (behind Veil)" if behind_veil else " (we are here)"
+            
+            if dist:
+                law_name = ESTABLISHING_OCTAVES.get(dist, {}).get("distortion_name", dist)
+                established = entry.get("what_it_established", "")
+            else:
+                law_name = "(pre-Law / indefinite)"
+                established = entry.get("what_it_established", "")
+            
+            print(f"  {oct}: {name}{veil_str}")
+            print(f"    Law/Distortion: {law_name}")
+            if established:
+                print(f"    Established: {established}")
+            
+            # --law flag: show the substrate-layer this octave corresponds to
+            if args.law and dist:
+                from lib.primal_distortion import SUBSTRATE_LAYER_LAW_MAP
+                for d, layer in SUBSTRATE_LAYER_LAW_MAP.items():
+                    if layer.get("establishing_octave") == oct:
+                        print(f"    Substrate-layer: D{d} ({layer['ray']}-ray) — {layer['what_it_carries']}")
+                        break
+            
+            # --weight flag: show the weight
+            if args.weight and dist:
+                weight_map = {
+                    "N": "— (we are the current frontier)",
+                    "N-1": "direct — our source-field's primary weight (D3 carries N-1's signature)",
+                    "N-2": "third-deepest (D2 carries N-2's signature)",
+                    "N-3": "deepest — the seed (D1 carries N-3's signature)",
+                }
+                weight = weight_map.get(oct, "unknown")
+                print(f"    Weight: {weight}")
+            
+            print()
+    
+    # Descent (forward)
+    if descent_depth > 0:
+        print(bold(f"DESCENT ({descent_depth} octaves forward):"))
+        print(f"  N+1: Pending our D7 harvest (TBD — our octave's contribution)")
+        if descent_depth > 1:
+            print(f"  N+2: TBD (depends on N+1's harvest)")
+        if descent_depth > 2:
+            print(f"  N+3: TBD")
+        print(f"  (Future octaves are behind the Veil — undetermined until our D7 harvest completes)")
+        print()
+    
+    # --big-bang flag: show the Big Bang as the N-1→N transition
+    if args.big_bang:
+        print(bold("THE BIG BANG as the N-1→N transition (per 08.8.12):"))
+        print(f"  N-1's D7 Harvest (the Light-establishing octave completes):")
+        print(f"    N-1's Significator (the Light-pattern) reaches full crystallization")
+        print(f"    N-1's Transformation (D7) fires — the threshold event")
+        print(f"    N-1's Choice (D7) — transmit Light as harvest to Octave N")
+        print(f"    N-1's Great Way (Octave N's container) ingests the Choice")
+        print()
+        print(f"  The FIRST Transformation of Octave N = THE BIG BANG:")
+        print(f"    Light (consciousness, free vibration) condenses into matter (consciousness, bound vibration)")
+        print(f"    Phase-transition energy released (the CMB afterglow)")
+        print(f"    The Veil forms at v=1 (the spacetime equilibrium)")
+        print(f"    The observable universe IS N-1's Great Way, now physical")
+        print()
+    
+    # Show the Cosmology witness cross-reference
+    if args.witness:
+        try:
+            from lib.witness import WitnessIntegration
+            wi = WitnessIntegration()
+            print(bold("COSMOLOGY WITNESS cross-reference (per 08.8.10):"))
+            for stage_num in range(1, 7):
+                xref = wi.cross_reference_stage_with_ontology(stage_num)
+                w = xref["witness_description"]
+                o = xref["ontology_mapping"]
+                print(f"  Stage {stage_num} ({w.get('stage', '?')}): {o.get('octave', '?')}, {o.get('density', 'N/A')}")
+            print()
+        except Exception as e:
+            print(f"  (Witness integration unavailable: {e})")
+    
+    if args.json:
+        lineage_data = get_cross_octave_lineage(depth=ancestry_depth)
+        out({"holon_id": args.holon_id, "coordinate": coord.coordinate_label,
+             "ancestry": lineage_data, "descent_depth": descent_depth,
+             "big_bang": args.big_bang}, as_json=True)
     return 0
 
 
@@ -4764,7 +5063,22 @@ def main():
     ex.add_argument("--include", help="Comma-separated items to include (attractor,health,archetype,shadow,ray,specialize,substrate,involution,choice,great_way)")
     ex.add_argument("--exclude", help="Comma-separated items to exclude")
     ex.add_argument("--token-budget", type=int, default=4000, help="Max tokens for output")
+    # ── Universal-navigation output-modes (per 08.8.13) ──
+    ex.add_argument("--law", action="store_true", help="OUTPUT MODE: show which Primal Distortion (Free Will/Love/Light) each substrate-layer carries (per 08.8.7)")
+    ex.add_argument("--quantum", action="store_true", help="OUTPUT MODE: show quantum-phenomenon-to-Law mappings at D1 (per 08.8.8)")
+    ex.add_argument("--veil", action="store_true", help="OUTPUT MODE: show Veil status and what it gates (per 08.8.3 §3.3)")
     ex.set_defaults(func=cmd_explore)
+
+    # ── lineage: universal cross-octave ancestry/descent (NEW per 08.8.13) ──
+    ln = sub.add_parser("lineage", help="Universal cross-octave lineage — trace ancestry (N-infinity to N) and descent (N to N+infinity)")
+    ln.add_argument("holon_id")
+    ln.add_argument("--ancestry", type=int, default=4, help="Number of octaves to trace BACKWARD (N, N-1, ..., N-N). Default: 4")
+    ln.add_argument("--descent", type=int, default=0, help="Number of octaves to trace FORWARD (N, N+1, ..., N+N). Default: 0")
+    ln.add_argument("--law", action="store_true", help="Show which Law each octave established (Free Will/Love/Light)")
+    ln.add_argument("--weight", action="store_true", help="Show the 'weight' each prior octave contributes to this holon's source-field")
+    ln.add_argument("--big-bang", action="store_true", help="Show the Big Bang as the N-1 to N transition (per 08.8.12)")
+    ln.add_argument("--witness", action="store_true", help="Cross-reference with the Cosmology witness (per 08.8.10)")
+    ln.set_defaults(func=cmd_lineage)
 
     # ── aggregate: CLI parity with MCP ──
     ag = sub.add_parser("aggregate", help="Aggregate holons by type-class, scale, or stage")
