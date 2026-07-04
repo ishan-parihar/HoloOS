@@ -441,6 +441,22 @@ TOOLS = [
             "required": ["action"],
         },
     ),
+    # ── Archetypes Navigator (per 08.8.41) ──
+    Tool(
+        name="holos_archetypes",
+        description="The 22-archetype navigator — interactive 7×3 grid (7 roles × 3 complexes) + the Choice. Show individual archetypes, vertical relationships (same role across Mind/Body/Spirit), complex cycles (all 7 in one complex), protocol-archetype correspondence (which archetypes each of the 5 protocol phases activates), and bidirectional couplings (Mind↔Body↔Spirit edges). Per 08.8.40 + 08.8.41.",
+        inputSchema={
+            "type": "object",
+            "properties": {
+                "action": {"type": "string", "enum": ["show", "vertical", "complex", "grid", "protocol", "couplings", "list"],
+                           "description": "Which action: show (one archetype in detail), vertical (3 variants for a role), complex (7 archetypes in a complex), grid (the full 7×3 + Choice), protocol (5-phase → archetype mapping), couplings (bidirectional edges), list (all 22 brief)"},
+                "number": {"type": "integer", "description": "Archetype number (1-22) — for show"},
+                "role": {"type": "string", "enum": ["M", "P", "C", "E", "S", "T", "G", "Ch"], "description": "Functional role — for vertical"},
+                "complex": {"type": "string", "enum": ["mind", "body", "spirit"], "description": "Complex name — for complex"},
+            },
+            "required": ["action"],
+        },
+    ),
 ]
 
 
@@ -879,6 +895,32 @@ def _call_tool(name: str, args: dict) -> str:
             elif action == "stats":
                 return json.dumps(reg.stats(), default=str)
             return json.dumps({"error": f"Unknown action: {action}"})
+        # ── Archetypes Navigator (per 08.8.41) ──
+        if name == "holos_archetypes":
+            from lib.archetypes import ArchetypeRegistry
+            reg = ArchetypeRegistry()
+            reg.load()
+            action = args.get("action", "grid")
+            if action == "show":
+                arch = reg.get(args.get("number", 0))
+                if not arch:
+                    return json.dumps({"error": f"Archetype not found: {args.get('number')}"})
+                return json.dumps(arch.to_dict(), default=str)
+            elif action == "vertical":
+                role = args.get("role", "M").upper()
+                return json.dumps({"role": role, "variants": [a.to_dict() for a in reg.get_vertical(role)]}, default=str)
+            elif action == "complex":
+                complex_name = args.get("complex", "mind").capitalize()
+                return json.dumps({"complex": complex_name, "archetypes": [a.to_dict() for a in reg.get_complex(complex_name)]}, default=str)
+            elif action == "grid":
+                return json.dumps(reg.get_grid(), default=str)
+            elif action == "protocol":
+                return json.dumps(reg.get_protocol_mapping(), default=str)
+            elif action == "couplings":
+                return json.dumps({"couplings": reg.get_couplings()}, default=str)
+            elif action == "list":
+                return json.dumps({"archetypes": [a.to_dict() for a in reg.list_all()]}, default=str)
+            return json.dumps({"error": f"Unknown action: {action}"})
         return json.dumps({"error": f"Unknown tool: {name}"})
     except Exception as e:
         return json.dumps({"error": str(e), "tool": name})
@@ -907,7 +949,7 @@ async def run_stdio():
 
 
 def main():
-    parser = argparse.ArgumentParser(description="HoloOS MCP Server — 31 tools for AI agents")
+    parser = argparse.ArgumentParser(description="HoloOS MCP Server — 32 tools for AI agents")
     parser.add_argument("--http", type=int, help="Run on HTTP port (default: stdio)")
     args = parser.parse_args()
 
@@ -923,7 +965,7 @@ def main():
 
     # Default: stdio transport
     import asyncio
-    print("HoloOS MCP server starting on stdio (31 tools registered)", file=sys.stderr)
+    print("HoloOS MCP server starting on stdio (32 tools registered)", file=sys.stderr)
     asyncio.run(run_stdio())
 
 

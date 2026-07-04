@@ -3698,6 +3698,89 @@ def cmd_theory_docs(args):
     return 0
 
 
+# ─── archetypes (per 08.8.41) ────────────────────────────────
+def cmd_archetypes(args):
+    """The 22-archetype navigator — interactive 7×3 grid + the Choice.
+
+    Usage:
+        holos archetypes                          — show the grid
+        holos archetypes show <number>            — full detail (1-22)
+        holos archetypes vertical <role>          — 3 variants (M/P/C/E/S/T/G/Ch)
+        holos archetypes complex <mind|body|spirit>
+        holos archetypes grid                     — the full 7×3 grid
+        holos archetypes protocol                 — 5-phase → archetype mapping
+        holos archetypes couplings                — bidirectional Mind↔Body↔Spirit edges
+        holos archetypes list                     — list all 22 (brief)
+    """
+    from lib.archetypes import ArchetypeRegistry
+    reg = ArchetypeRegistry()
+    reg.load()
+
+    sub = getattr(args, "archetypes_cmd", None) or "grid"
+
+    if sub == "show":
+        arch = reg.get(args.number)
+        if not arch:
+            print(red(f"Archetype not found: {args.number}"))
+            return 1
+        if args.json:
+            out(arch.to_dict(), as_json=True)
+            return 0
+        print(reg.format_show(args.number))
+        return 0
+
+    if sub == "vertical":
+        role = args.role.upper()
+        if args.json:
+            out({"role": role, "variants": [a.to_dict() for a in reg.get_vertical(role)]}, as_json=True)
+            return 0
+        print(reg.format_vertical(role))
+        return 0
+
+    if sub == "complex":
+        complex_name = args.complex_name.capitalize()
+        if args.json:
+            out({"complex": complex_name, "archetypes": [a.to_dict() for a in reg.get_complex(complex_name)]}, as_json=True)
+            return 0
+        print(reg.format_complex(complex_name))
+        return 0
+
+    if sub == "grid":
+        if args.json:
+            out(reg.get_grid(), as_json=True)
+            return 0
+        print(reg.format_grid())
+        return 0
+
+    if sub == "protocol":
+        if args.json:
+            out(reg.get_protocol_mapping(), as_json=True)
+            return 0
+        print(reg.format_protocol())
+        return 0
+
+    if sub == "couplings":
+        if args.json:
+            out({"couplings": reg.get_couplings()}, as_json=True)
+            return 0
+        print(reg.format_couplings())
+        return 0
+
+    if sub == "list":
+        if args.json:
+            out({"archetypes": [a.to_dict() for a in reg.list_all()]}, as_json=True)
+            return 0
+        print(reg.format_list())
+        return 0
+
+    # Default: grid
+    if args.json:
+        out(reg.get_grid(), as_json=True)
+        return 0
+    print(reg.format_grid())
+    return 0
+
+
 # ─── normalize-ids ────────────────────────────────────────────
 def cmd_normalize_ids(args):
     """Migrate legacy quadrant-format holon IDs to canonical T-code format."""
@@ -5843,6 +5926,32 @@ def main():
     tdg.add_argument("--filter", choices=["red-team"], help="Filter: 'red-team' shows only thesis/antithesis pairs")
     tdg.add_argument("--json", action="store_true")
     tdr.set_defaults(func=cmd_theory_docs)
+
+    # ── archetypes (per 08.8.41) ────────────────────────────────
+    arc = sub.add_parser("archetypes", help="The 22-archetype navigator — interactive 7×3 grid + the Choice")
+    arcsub = arc.add_subparsers(dest="archetypes_cmd", required=False)
+    arc.add_argument("--json", action="store_true")
+    # show
+    ars = arcsub.add_parser("show", help="Full detail for one archetype (1-22)")
+    ars.add_argument("number", type=int, help="Archetype number (1-22)")
+    ars.add_argument("--json", action="store_true")
+    # vertical
+    arv = arcsub.add_parser("vertical", help="The 3 complex-specific variants for a role")
+    arv.add_argument("role", choices=["M", "P", "C", "E", "S", "T", "G", "Ch"], help="Functional role")
+    arv.add_argument("--json", action="store_true")
+    # complex
+    arcx = arcsub.add_parser("complex", help="All 7 archetypes in a complex")
+    arcx.add_argument("complex_name", choices=["mind", "body", "spirit"], help="Complex name")
+    arcx.add_argument("--json", action="store_true")
+    # grid
+    arcsub.add_parser("grid", help="The full 7×3 grid + the Choice").add_argument("--json", action="store_true")
+    # protocol
+    arcsub.add_parser("protocol", help="The 5-phase → archetype-activation mapping").add_argument("--json", action="store_true")
+    # couplings
+    arcsub.add_parser("couplings", help="The bidirectional Mind↔Body↔Spirit edges").add_argument("--json", action="store_true")
+    # list
+    arcsub.add_parser("list", help="List all 22 archetypes (brief)").add_argument("--json", action="store_true")
+    arc.set_defaults(func=cmd_archetypes)
 
     # ── normalize-ids ───────────────────────────────────────────
     ni = sub.add_parser("normalize-ids", help="Migrate legacy quadrant-format IDs to canonical T-code format")
