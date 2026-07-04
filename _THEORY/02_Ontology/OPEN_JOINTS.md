@@ -4,8 +4,8 @@
 > HoloOS ontology.** It is updated every R&D pass. Any agent working on the project
 > MUST consult this document to see the current research agenda.
 >
-> **Last updated:** 2026-07-04 (after 08.8.36 polarity-balancing protocol + W-LOO-DMIND witness)
-> **Total open joints:** 251+ across 31+ doc series (13 resolved, 238+ open)
+> **Last updated:** 2026-07-04 (after 08.8.37 + 08.8.38 + 08.8.39 — the Body/Spirit/R&D protocols)
+> **Total open joints:** 269+ across 34+ doc series (14 resolved, 255+ open)
 > **Status legend:** 🔴 OPEN | 🟡 IN PROGRESS | 🟢 RESOLVED | ⚫ SUPERSEDED
 >
 > **⚠️ ARCHIVED DOC REFERENCES:** Joints sourced from docs 08.8.5, 08.8.6, 08.8.9,
@@ -292,7 +292,15 @@
 | J-WIT-LOO-DMIND-1 | 🔴 OPEN (same as J-POL-1) | The 5-step protocol cross-scale validation (generalizes to all D1-D7?) | `03_Witnesses/01_law_of_one/08_disciplines_of_mind.md §5` |
 | J-WIT-LOO-DMIND-2 | 🔴 OPEN (same as J-POL-2) | The silence-threshold empirical test (can the M-state noise-floor be measured?) | `03_Witnesses/01_law_of_one/08_disciplines_of_mind.md §5` |
 | J-WIT-LOO-DMIND-3 | 🔴 OPEN (same as J-POL-8) | The 5th-step graph-observation validation (isomorphic to the doc-holon relations block?) | `03_Witnesses/01_law_of_one/08_disciplines_of_mind.md §5` |
-| J-WIT-LOO-DMIND-4 | 🔴 OPEN (same as J-POL-5) | The Body and Spirit disciplines (W-LOO-DBODY, W-LOO-DSPIRIT) — Body truncated in source | `03_Witnesses/01_law_of_one/08_disciplines_of_mind.md §5` |
+| J-WIT-LOO-DMIND-4 | 🟢 RESOLVED (by 08.8.37 + 08.8.38 + W-LOO-DBODY + W-LOO-DSPIRIT) | The Body and Spirit disciplines (W-LOO-DBODY ✓, W-LOO-DSPIRIT ✓) | `03_Witnesses/01_law_of_one/08_disciplines_of_mind.md §5` |
+| J-WIT-LOO-DBODY-1 | 🔴 OPEN (same as J-BPOL-1) | The biological-bias cross-scale validation (generalizes to all scales?) | `03_Witnesses/01_law_of_one/09_disciplines_of_body.md §5` |
+| J-WIT-LOO-DBODY-2 | 🔴 OPEN (same as J-BPOL-1) | The co-presence principle validation (every polarity pair always co-present?) | `03_Witnesses/01_law_of_one/09_disciplines_of_body.md §5` |
+| J-WIT-LOO-DBODY-3 | 🔴 OPEN (same as J-BPOL-4) | The sacramental-transmutation empirical test | `03_Witnesses/01_law_of_one/09_disciplines_of_body.md §5` |
+| J-WIT-LOO-DBODY-4 | 🔴 OPEN (same as J-BPOL-3, J-BHS-1) | The dense-to-fine spectrum alignment with GR01-GR19 | `03_Witnesses/01_law_of_one/09_disciplines_of_body.md §5` |
+| J-WIT-LOO-DSPIRIT-1 | 🔴 OPEN (same as J-SPOL-1) | The shuttle-activation cross-scale validation | `03_Witnesses/01_law_of_one/10_disciplines_of_spirit.md §5` |
+| J-WIT-LOO-DSPIRIT-2 | 🔴 OPEN (same as J-SPOL-2, J-RND-5) | The controlled-vs-random opening empirical test | `03_Witnesses/01_law_of_one/10_disciplines_of_spirit.md §5` |
+| J-WIT-LOO-DSPIRIT-3 | 🔴 OPEN (same as J-SPOL-3) | The "least distorted" property validation | `03_Witnesses/01_law_of_one/10_disciplines_of_spirit.md §5` |
+| J-WIT-LOO-DSPIRIT-4 | 🔴 OPEN (same as J-SPOL-4) | The "ordinary miracle" as the optimized state | `03_Witnesses/01_law_of_one/10_disciplines_of_spirit.md §5` |
 
 ### J-RT (Red-Team Stratification Correction — Doc 08.8.33)
 | Joint | Status | Question | Source |
@@ -356,11 +364,39 @@
 | J-POL-1 | 🔴 OPEN (same as J-WIT-LOO-DMIND-1) | The 5-phase protocol cross-scale validation (generalizes to all D1-D7?) | 08.8.36 §7 |
 | J-POL-2 | 🔴 OPEN (same as J-WIT-LOO-DMIND-2) | The silence-threshold empirical test (can the M-state noise-floor be measured?) | 08.8.36 §7 |
 | J-POL-3 | 🔴 OPEN | The G_z increment per balanced charge (uniform or weight-dependent?) | 08.8.36 §7 |
-| J-POL-4 | 🔴 OPEN | The `holos optimize <holon_id>` CLI command (run the protocol on a specific holon) | 08.8.36 §7 |
-| J-POL-5 | 🔴 OPEN (same as J-WIT-LOO-DMIND-4) | The Body and Spirit protocol articulation (W-LOO-DBODY, W-LOO-DSPIRIT) | 08.8.36 §7 |
+| J-POL-4 | 🔴 OPEN (same as J-RND-2) | The `holos optimize <holon_id>` CLI command (run the protocol on a specific holon) | 08.8.36 §7 |
+| J-POL-5 | 🟡 IN PROGRESS | The Body and Spirit protocol articulation (W-LOO-DBODY ✓, W-LOO-DSPIRIT ✓, 08.8.37 ✓, 08.8.38 ✓) | 08.8.36 §7 |
 | J-POL-6 | 🔴 OPEN | The protocol's relationship to the engine→ascent coupling (engage or prepare?) | 08.8.36 §7 |
 | J-POL-7 | 🔴 OPEN | The protocol's relationship to the Indigo-Ray gateway (same as Phase 5 or separate?) | 08.8.36 §7 |
 | J-POL-8 | 🔴 OPEN (same as J-WIT-LOO-DMIND-3) | The protocol as a canonical compartmentalization instance (formalize the 5 compartments) | 08.8.36 §7 |
+
+### J-BPOL (The Body-Complex Optimization Protocol — Doc 08.8.37)
+| Joint | Status | Question | Source |
+|---|---|---|---|
+| J-BPOL-1 | 🔴 OPEN | The co-presence principle articulation in Doc 08.4 (every polarity pair is always co-present) | 08.8.37 §5 |
+| J-BPOL-2 | 🔴 OPEN | The balanced-AND-polarized state in Doc 08.3 (G_z = all polarities balanced + a chosen commitment) | 08.8.37 §5 |
+| J-BPOL-3 | 🔴 OPEN (same as J-WIT-LOO-DBODY-4, J-BHS-1) | The dense-to-fine spectrum alignment with GR01-GR19 | 08.8.37 §5 |
+| J-BPOL-4 | 🔴 OPEN (same as J-WIT-LOO-DBODY-3) | The sacramental-state empirical test (dense vs sacramental expression measurable?) | 08.8.37 §5 |
+| J-BPOL-5 | 🔴 OPEN | The Body-Mind co-arousal validation (the two protocols co-arise) | 08.8.37 §5 |
+
+### J-SPOL (The Spirit-Complex Optimization Protocol — Doc 08.8.38)
+| Joint | Status | Question | Source |
+|---|---|---|---|
+| J-SPOL-1 | 🔴 OPEN (same as J-WIT-LOO-DSPIRIT-1) | The shuttle-activation cross-scale validation (generalizes to all scales?) | 08.8.38 §6 |
+| J-SPOL-2 | 🔴 OPEN (same as J-RND-5) | The controlled-vs-random opening as the R&D discipline (the QIM lesson) | 08.8.38 §6 |
+| J-SPOL-3 | 🔴 OPEN (same as J-WIT-LOO-DSPIRIT-3) | The "least distorted" property validation (Causal realm alignment with Doc 05.1) | 08.8.38 §6 |
+| J-SPOL-4 | 🔴 OPEN (same as J-WIT-LOO-DSPIRIT-4) | The "ordinary miracle" as the optimized state (G_z near maximum?) | 08.8.38 §6 |
+| J-SPOL-5 | 🔴 OPEN | The three-protocol sequential coupling validation (Body→Mind→Spirit→gateway) | 08.8.38 §6 |
+
+### J-RND (The R&D-Process Optimization Protocol — Doc 08.8.39)
+| Joint | Status | Question | Source |
+|---|---|---|---|
+| J-RND-1 | 🔴 OPEN | The `holos catalyst` CLI command (catalyst-intake + trigger the 5-phase protocol) | 08.8.39 §7 |
+| J-RND-2 | 🔴 OPEN (same as J-POL-4) | The `holos optimize <holon_id>` CLI command (run the protocol on a specific holon) | 08.8.39 §7 |
+| J-RND-3 | 🔴 OPEN | The R&D-process holon's `_meta.yaml` (the R&D process as a holon with its own M·P·C·E state) | 08.8.39 §7 |
+| J-RND-4 | 🔴 OPEN (same as J-TDHOLON-3, J-KBHOLON-5) | The framework's G_z computation (from connectivity + resolution rate + red-team count) | 08.8.39 §7 |
+| J-RND-5 | 🔴 OPEN (same as J-SPOL-2) | The controlled-vs-random revision detector (flag revisions that bypass the 5-phase protocol) | 08.8.39 §7 |
+| J-RND-6 | 🔴 OPEN | The catalyst-class taxonomy (user-prompt, witness-upload, empirical-observation, etc.) | 08.8.39 §7 |
 
 ### J-CLI (CLI Architecture — Doc 08.8.13, 08.8.21)
 | Joint | Status | Question | Source |

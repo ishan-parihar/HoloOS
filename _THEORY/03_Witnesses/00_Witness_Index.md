@@ -32,6 +32,8 @@ related_documents:
 | `W-LOO-HB`  | [`06_healing_and_balancing.md`](./01_law_of_one/06_healing_and_balancing.md) | `_raw/healing.json` + `_raw/balancing.json` | Contact-boundary dynamics; Catalyst↔Experience flow regulation; phase-transition balancing protocol |
 | `W-LOO-ET`  | [`07_energy_transfers.md`](./01_law_of_one/07_energy_transfers.md) | `_raw/et_fundamentals.json` + `_raw/et_transfer_types.json` + `_raw/et_concept_relationships.json` + `_raw/et_ontology.json` (4 files) | Catalyst↔Experience flow mechanics; the energy-transfer family as cross-holon metabolic exchange |
 | `W-LOO-DMIND` | [`08_disciplines_of_mind.md`](./01_law_of_one/08_disciplines_of_mind.md) | `_raw/disciplines_of_mind.json` + `_raw/disciplines_of_body.json` + `_raw/disciplines_of_spirit.json` (3 files) | The 5-step polarity-balancing protocol; the Mind complex's optimization mechanism; the silence-threshold + charge-antithesis balancing + geometrical-overview |
+| `W-LOO-DBODY` | [`09_disciplines_of_body.md`](./01_law_of_one/09_disciplines_of_body.md) | `_raw/disciplines_of_body.json` | The Body complex's optimization protocol; the biological-bias balancing + the dense-to-fine transmutation; the balanced-AND-polarized state; the co-presence principle |
+| `W-LOO-DSPIRIT` | [`10_disciplines_of_spirit.md`](./01_law_of_one/10_disciplines_of_spirit.md) | `_raw/disciplines_of_spirit.json` | The Spirit complex's optimization protocol; the shuttle-activation + the controlled-vs-random gateway opening; the ordinary-miracle state; the least-distorted Causal substrate |
 
 ### 1.2 Developmental Psychology (`02_developmental_psychology/`) — placeholder
 
