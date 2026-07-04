@@ -1,0 +1,84 @@
+{
+  "archetype": {
+    "name": "Potentiator of the Body",
+    "number": 9,
+    "category": "Body",
+    "tarot_card": "The Hermit",
+    "synonyms": [
+      "Wisdom",
+      "Regulator of Activity"
+    ],
+    "description": {
+      "core_concept": "The Potentiator of the Body is that which, being informed, regulates activity - may be called Wisdom for it is only through judgment that the unceasing activities and proclivities of the body complex may be experienced in useful modes.",
+      "primary_characteristics": [
+        "Being informed, regulates activity",
+        "May be called Wisdom",
+        "Only through judgment that unceasing activities of body complex may be experienced in useful modes",
+        "Involved in questing of infant for new experience",
+        "Through free will chooses to make alterations in experiential continuum",
+        "Attracted to male polarity after veiling"
+      ],
+      "relationship_to_other_archetypes": {
+        "matrix": "Matrix is Balanced Working or Even Functioning, always active; Potentiator regulates activity through judgment. When the veiling process was accomplished, to the male polarity was attracted the Potentiator of the Body.",
+        "catalyst": "Catalyst being processed by body is catalyst for the body; Potentiator is involved in questing for new experience.",
+        "experience": "Results of experiments in novelty are recorded in portion of body articulated by Matrix; Potentiator and Matrix work together in processing experience.",
+        "significator": "Significator of Body offers biases to meet new experience; Potentiator is involved in questing of infant for new experience along with Significator.",
+        "transformation": "Body is creature of mind and instrument of manifestation for fruits of mind and spirit; Potentiator's wisdom contributes to transformation process.",
+        "great_way": "Great Way of Body must be seen as mirror image of thrust of activity of mind; Potentiator's regulatory function is part of this mirror relationship."
+      }
+    },
+    "before_veiling": {
+      "nature": "Simple and unified concept; that which, being informed, regulates activity.",
+      "function": "Prior to the great experiment, the Potentiator of the Body worked in harmony with the Matrix to allow conscious control over all bodily functions.",
+      "relationship_to_mind": "The Potentiator of the Body then is that which, being informed, regulates activity; a reflection of the mind's potentiator but applied to the physical complex."
+    },
+    "after_veiling": {
+      "complexity": "Became complex when mind became complex due to declaration that the mind was complex.",
+      "judgment_function": "Only through judgment that unceasing activities and proclivities of body complex may be experienced in useful modes.",
+      "questing_involvement": "Involved in questing of infant for new experience; the Potentiator of Mind and of Body are both involved in the questing of the infant for new experience.",
+      "free_will_choice": "That portion of the mind/body/spirit complex which may be articulated by consideration of the Potentiators of Mind and Body, through free will, chooses to make alterations in its experiential continuum.",
+      "polarity_assignment": "When the veiling process was accomplished, to the male polarity was attracted the Potentiator of the Body.",
+      "wisdom_aspect": "May be called Wisdom for it is only through judgment that the unceasing activities and proclivities of the body complex may be experienced in useful modes."
+    },
+    "symbolic_elements": {
+      "hermit_with_lamp": "Represents the inner wisdom and judgment that guides bodily activities; the lamp of wisdom illuminating the path of physical experience. The hermit symbolizes the inward journey of self-discovery and the inner guidance system of the body.",
+      "staff": "Symbol of support and stability in the regulatory function of the body potentiator. The staff represents the structure and foundation that supports the body's journey through experience.",
+      "mountain_path": "Represents the journey of the body through physical experience, guided by wisdom. The mountain path symbolizes the challenging but rewarding journey of bodily existence and the heights of wisdom that can be attained.",
+      "cloak": "May represent the protective nature of judgment in regulating bodily activities. The cloak symbolizes the wisdom that protects and guides the body through experience.",
+      "lantern": "Represents the inner light of wisdom that illuminates the path of bodily regulation and judgment. The lantern contains the light of understanding that guides physical activity.",
+      "solitary_figure": "Represents the individual nature of the body's wisdom and judgment - each entity must find their own way of regulating bodily activity through inner wisdom.",
+      "raised_staff": "May represent the directing intelligence that guides bodily functions, pointing the way forward through the landscape of physical experience."
+    },
+    "correspondences": {
+      "kabbalah": {
+        "path": "The 9th path connecting Chesed (Mercy) and Geburah (Severity) on the Tree of Life.",
+        "hebrew_letter": "Yod (Hand) - representing the hand of power and the directing intelligence that regulates bodily activity.",
+        "meaning": "Hand - symbolizing the active, directing principle that guides and regulates bodily functions through wisdom and judgment."
+      },
+      "planets": {
+        "note": "Planetary correspondences for Body archetypes not explicitly provided by Ra; Body archetypes relate to the physical complex cycle."
+      },
+      "polarity": {
+        "assignment": "When the veiling process was accomplished, to the male polarity was attracted the Potentiator of the Body.",
+        "relationship": "Potentiator of the Body is that which, being informed, regulates activity; represents the male principle in the body complex after veiling."
+      }
+    },
+    "function_in_evolution": {
+      "role": "Ninth archetype, representing body's regulatory capacity; part of the physical complex cycle (archetypes 8-14).",
+      "regulation": "Being informed, regulates activity - the wisdom function that guides bodily processes.",
+      "wisdom": "May be called Wisdom - the judgment that makes bodily experiences useful rather than chaotic.",
+      "judgment": "Only through judgment that unceasing activities and proclivities of body complex may be experienced in useful modes.",
+      "questing": "Involved in questing of infant for new experience; works with Matrix in seeking and processing new experiences.",
+      "free_will": "Through free will chooses to make alterations in experiential continuum; the conscious choice aspect of bodily regulation.",
+      "relationship_to_mind_potentiator": "The Potentiator of Mind and of Body are both involved in the questing of the infant for new experience; they work together in the experiential process."
+    },
+    "key_teachings": [
+      "The potentiator of the body complex, then, may be called Wisdom for it is only through judgment that the unceasing activities and proclivities of the body complex may be experienced in useful modes.",
+      "The Potentiator of the Body then is that which, being informed, regulates activity.",
+      "The Potentiator of Mind and of Body are both involved in the questing of the infant for new experience.",
+      "That portion of the mind/body/spirit complex which may be articulated by consideration of the Potentiators of Mind and Body, through free will, chooses to make alterations in its experiential continuum.",
+      "The results of these experiments in novelty are then recorded in the portion of the mind and body articulated by the Matrices thereof.",
+      "When the veiling process was accomplished, to the male polarity was attracted the Matrix of the Mind and to the female, the Potentiator of the Mind; to the male the Potentiator of the Body, to the female the Matrix of the Body."
+    ]
+  }
+}

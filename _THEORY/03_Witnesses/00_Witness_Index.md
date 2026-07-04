@@ -34,6 +34,7 @@ related_documents:
 | `W-LOO-DMIND` | [`08_disciplines_of_mind.md`](./01_law_of_one/08_disciplines_of_mind.md) | `_raw/disciplines_of_mind.json` + `_raw/disciplines_of_body.json` + `_raw/disciplines_of_spirit.json` (3 files) | The 5-step polarity-balancing protocol; the Mind complex's optimization mechanism; the silence-threshold + charge-antithesis balancing + geometrical-overview |
 | `W-LOO-DBODY` | [`09_disciplines_of_body.md`](./01_law_of_one/09_disciplines_of_body.md) | `_raw/disciplines_of_body.json` | The Body complex's optimization protocol; the biological-bias balancing + the dense-to-fine transmutation; the balanced-AND-polarized state; the co-presence principle |
 | `W-LOO-DSPIRIT` | [`10_disciplines_of_spirit.md`](./01_law_of_one/10_disciplines_of_spirit.md) | `_raw/disciplines_of_spirit.json` | The Spirit complex's optimization protocol; the shuttle-activation + the controlled-vs-random gateway opening; the ordinary-miracle state; the least-distorted Causal substrate |
+| `W-LOO-ARCHSYS` | [`11_archetypical_mind_system.md`](./01_law_of_one/11_archetypical_mind_system.md) | `_raw/archetypes/` (23 files: the system overview + 22 individual archetypes) | The 22 archetypes (7 Mind + 7 Body + 7 Spirit + the Choice); the vertical relationships across complexes; the before-veiling/after-veiling distinction; the complex-specific archetypal minds |
 
 ### 1.2 Developmental Psychology (`02_developmental_psychology/`) — placeholder
 

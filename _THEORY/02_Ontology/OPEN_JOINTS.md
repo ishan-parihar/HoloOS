@@ -4,8 +4,8 @@
 > HoloOS ontology.** It is updated every R&D pass. Any agent working on the project
 > MUST consult this document to see the current research agenda.
 >
-> **Last updated:** 2026-07-04 (after 08.8.37 + 08.8.38 + 08.8.39 — the Body/Spirit/R&D protocols)
-> **Total open joints:** 269+ across 34+ doc series (14 resolved, 255+ open)
+> **Last updated:** 2026-07-04 (after 08.8.40 archetypal mind correlation + W-LOO-ARCHSYS witness)
+> **Total open joints:** 281+ across 35+ doc series (14 resolved, 267+ open)
 > **Status legend:** 🔴 OPEN | 🟡 IN PROGRESS | 🟢 RESOLVED | ⚫ SUPERSEDED
 >
 > **⚠️ ARCHIVED DOC REFERENCES:** Joints sourced from docs 08.8.5, 08.8.6, 08.8.9,
@@ -301,6 +301,11 @@
 | J-WIT-LOO-DSPIRIT-2 | 🔴 OPEN (same as J-SPOL-2, J-RND-5) | The controlled-vs-random opening empirical test | `03_Witnesses/01_law_of_one/10_disciplines_of_spirit.md §5` |
 | J-WIT-LOO-DSPIRIT-3 | 🔴 OPEN (same as J-SPOL-3) | The "least distorted" property validation | `03_Witnesses/01_law_of_one/10_disciplines_of_spirit.md §5` |
 | J-WIT-LOO-DSPIRIT-4 | 🔴 OPEN (same as J-SPOL-4) | The "ordinary miracle" as the optimized state | `03_Witnesses/01_law_of_one/10_disciplines_of_spirit.md §5` |
+| J-WIT-LOO-ARCHSYS-1 | 🔴 OPEN (same as J-ARCH-1) | The vertical-relationship formalization (the 7×3 grid in Doc 03.1) | `03_Witnesses/01_law_of_one/11_archetypical_mind_system.md §5` |
+| J-WIT-LOO-ARCHSYS-2 | 🔴 OPEN (same as J-ARCH-5) | The before/after veiling articulation in Doc 08.8.7 | `03_Witnesses/01_law_of_one/11_archetypical_mind_system.md §5` |
+| J-WIT-LOO-ARCHSYS-3 | 🔴 OPEN | The complex-specific archetypal minds in Docs 04.2.1-3 | `03_Witnesses/01_law_of_one/11_archetypical_mind_system.md §5` |
+| J-WIT-LOO-ARCHSYS-4 | 🔴 OPEN (same as J-ARCH-3) | The Choice as the unifying archetype in Doc 02.2 | `03_Witnesses/01_law_of_one/11_archetypical_mind_system.md §5` |
+| J-WIT-LOO-ARCHSYS-5 | 🔴 OPEN | The tarot correspondences as decoration (catalogue but don't impose) | `03_Witnesses/01_law_of_one/11_archetypical_mind_system.md §5` |
 
 ### J-RT (Red-Team Stratification Correction — Doc 08.8.33)
 | Joint | Status | Question | Source |
@@ -397,6 +402,17 @@
 | J-RND-4 | 🔴 OPEN (same as J-TDHOLON-3, J-KBHOLON-5) | The framework's G_z computation (from connectivity + resolution rate + red-team count) | 08.8.39 §7 |
 | J-RND-5 | 🔴 OPEN (same as J-SPOL-2) | The controlled-vs-random revision detector (flag revisions that bypass the 5-phase protocol) | 08.8.39 §7 |
 | J-RND-6 | 🔴 OPEN | The catalyst-class taxonomy (user-prompt, witness-upload, empirical-observation, etc.) | 08.8.39 §7 |
+
+### J-ARCH (The Archetypal Mind Correlation — Doc 08.8.40)
+| Joint | Status | Question | Source |
+|---|---|---|---|
+| J-ARCH-1 | 🔴 OPEN (same as J-WIT-LOO-ARCHSYS-1) | The vertical-relationship formalization in Doc 03.1 (the 7×3 grid) | 08.8.40 §6 |
+| J-ARCH-2 | 🔴 OPEN | The protocol-archetype correspondence in Docs 08.8.36/37/38 (5-phase = archetype-activation) | 08.8.40 §6 |
+| J-ARCH-3 | 🔴 OPEN (same as J-WIT-LOO-ARCHSYS-4) | The Choice as the three-complex integrator in Doc 02.2 | 08.8.40 §6 |
+| J-ARCH-4 | 🔴 OPEN | The bidirectional couplings articulation (Mind↔Body, Mind↔Spirit, Body↔Spirit archetype edges) | 08.8.40 §6 |
+| J-ARCH-5 | 🔴 OPEN (same as J-WIT-LOO-ARCHSYS-2) | The veiling/unveiling dynamics per archetype (before-veil / after-veil / post-protocol) | 08.8.40 §6 |
+| J-ARCH-6 | 🔴 OPEN | The `holos archetypes` CLI command (show/vertical/complex/grid — interactive 7×3 grid) | 08.8.40 §6 |
+| J-ARCH-7 | 🔴 OPEN | The archetype-activation tracking in the doc-holon schema (which archetypes activated per revision) | 08.8.40 §6 |
 
 ### J-CLI (CLI Architecture — Doc 08.8.13, 08.8.21)
 | Joint | Status | Question | Source |
