@@ -3794,6 +3794,134 @@ def cmd_archetypes(args):
     return 0
 
 
+# ─── file (the filesystem-replacement layer — per the user's directive) ──
+def cmd_file(args):
+    """File operations — the filesystem replacement for AI agents.
+
+    All file operations on _THEORY/ and _CREATION/ go through this command.
+    No direct filesystem access needed. Sandboxed to _THEORY/ and _CREATION/.
+
+    Usage:
+        holos file view <path> [--start N] [--end N]
+        holos file list [dir] [--pattern *.md]
+        holos file search <query> [dir]
+        holos file create <path> --content <text> [--overwrite]
+        holos file edit <path> --old <text> --new <text> [--all]
+        holos file multi-edit <path> --edits <json>
+        holos file append <path> --content <text>
+        holos file move <old> <new>
+        holos file delete <path> --confirm
+        holos file exists <path>
+    """
+    from lib.file_ops import FileOps
+    fo = FileOps()
+    sub = getattr(args, "file_cmd", None) or "list"
+
+    if sub == "view":
+        result = fo.view(args.path, start_line=args.start or 0, end_line=args.end or 0)
+        if args.json:
+            out(result, as_json=True)
+            return 0
+        print(result["content"])
+        return 0
+
+    if sub == "list":
+        result = fo.list_files(args.dir or "", args.pattern or "*.md")
+        if args.json:
+            out(result, as_json=True)
+            return 0
+        print(bold(f"\n📁 {result['dir']} ({result['count']} files)"))
+        for f in result["files"]:
+            print(f"   {f['lines']:>5} lines  {f['path']}")
+        print()
+        return 0
+
+    if sub == "search":
+        result = fo.search(args.query, args.dir or "", max_results=args.max or 50)
+        if args.json:
+            out(result, as_json=True)
+            return 0
+        print(bold(f"\n🔍 Search: '{args.query}' ({result['count']} results{' [truncated]' if result.get('truncated') else ''})"))
+        for r in result["results"]:
+            print(f"   {r['path']}:{r['line']}: {r['text']}")
+        print()
+        return 0
+
+    if sub == "create":
+        result = fo.create(args.path, args.content or "", overwrite=args.overwrite)
+        if args.json:
+            out(result, as_json=True)
+            return 0
+        print(green(f"✓ Created: {result['path']} ({result['bytes']} bytes, {result['lines']} lines)"))
+        return 0
+
+    if sub == "edit":
+        result = fo.edit(args.path, args.old_str, args.new_str, replace_all=args.all)
+        if args.json:
+            out(result, as_json=True)
+            return 0
+        print(green(f"✓ Edited: {result['path']} ({result['replacements']} replacement(s))"))
+        return 0
+
+    if sub == "multi-edit":
+        import json as _json
+        edits = _json.loads(args.edits)
+        result = fo.multi_edit(args.path, edits)
+        if args.json:
+            out(result, as_json=True)
+            return 0
+        print(green(f"✓ Multi-edited: {result['path']} ({result['edits_applied']} edit(s) applied)"))
+        return 0
+
+    if sub == "append":
+        result = fo.append(args.path, args.content or "")
+        if args.json:
+            out(result, as_json=True)
+            return 0
+        print(green(f"✓ Appended: {result['path']} ({result['bytes']} bytes)"))
+        return 0
+
+    if sub == "move":
+        result = fo.move(args.old_path, args.new_path)
+        if args.json:
+            out(result, as_json=True)
+            return 0
+        print(green(f"✓ Moved: {result['from']} → {result['to']}"))
+        return 0
+
+    if sub == "delete":
+        result = fo.delete(args.path, confirm=args.confirm)
+        if args.json:
+            out(result, as_json=True)
+            return 0
+        print(green(f"✓ Deleted: {result['path']}"))
+        return 0
+
+    if sub == "exists":
+        result = fo.exists(args.path)
+        if args.json:
+            out(result, as_json=True)
+            return 0
+        icon = "✅" if result["exists"] else "❌"
+        kind = "file" if result["is_file"] else ("dir" if result["is_dir"] else "—")
+        size = f"{result['size']} bytes" if result["is_file"] else ""
+        print(f"  {icon} {result['path']} ({kind}) {size}")
+        return 0
+
+    # Default: list
+    result = fo.list_files("", "*.md")
+    if args.json:
+        out(result, as_json=True)
+        return 0
+    print(bold(f"\n📁 All sandboxes ({result['count']} files)"))
+    for f in result["files"][:20]:
+        print(f"   {f['lines']:>5} lines  {f['path']}")
+    if result["count"] > 20:
+        print(f"   ... and {result['count'] - 20} more")
+    print()
+    return 0
+
+
 # ─── catalyst + optimize (per 08.8.39 — the R&D-process protocol) ──────
 def cmd_catalyst(args):
     """Record and track incoming catalysts through the 5-phase R&D protocol.
@@ -6247,6 +6375,66 @@ def main():
     # list
     arcsub.add_parser("list", help="List all 22 archetypes (brief)").add_argument("--json", action="store_true")
     arc.set_defaults(func=cmd_archetypes)
+
+    # ── file (the filesystem-replacement layer) ───────────────
+    fil = sub.add_parser("file", help="File operations — the filesystem replacement for AI agents (sandboxed to _THEORY/ and _CREATION/)")
+    filsub = fil.add_subparsers(dest="file_cmd", required=False)
+    fil.add_argument("--json", action="store_true")
+    # view
+    flv = filsub.add_parser("view", help="Read a file's content")
+    flv.add_argument("path", help="The file's relative path (e.g., '02_Ontology/00.md')")
+    flv.add_argument("--start", type=int, help="Start line (0-indexed)")
+    flv.add_argument("--end", type=int, help="End line (0-indexed)")
+    flv.add_argument("--json", action="store_true")
+    # list
+    fll = filsub.add_parser("list", help="List files in a directory")
+    fll.add_argument("dir", nargs="?", default="", help="The directory (default: all sandboxes)")
+    fll.add_argument("--pattern", default="*.md", help="Glob pattern (default: *.md)")
+    fll.add_argument("--json", action="store_true")
+    # search
+    fls = filsub.add_parser("search", help="Search for text in files")
+    fls.add_argument("query", help="The text to search for")
+    fls.add_argument("dir", nargs="?", default="", help="The directory to search in")
+    fls.add_argument("--max", type=int, default=50, help="Max results")
+    fls.add_argument("--json", action="store_true")
+    # create
+    flc = filsub.add_parser("create", help="Create a new file")
+    flc.add_argument("path", help="The file's relative path")
+    flc.add_argument("--content", help="The file content (for inline text)")
+    flc.add_argument("--overwrite", action="store_true", help="Overwrite if exists")
+    flc.add_argument("--json", action="store_true")
+    # edit
+    fle = filsub.add_parser("edit", help="Edit a file (find-and-replace)")
+    fle.add_argument("path", help="The file's relative path")
+    fle.add_argument("--old", dest="old_str", required=True, help="The string to find")
+    fle.add_argument("--new", dest="new_str", required=True, help="The replacement string")
+    fle.add_argument("--all", action="store_true", help="Replace all occurrences")
+    fle.add_argument("--json", action="store_true")
+    # multi-edit
+    flm = filsub.add_parser("multi-edit", help="Apply multiple edits to a file")
+    flm.add_argument("path", help="The file's relative path")
+    flm.add_argument("--edits", required=True, help="JSON array of {old_str, new_str, replace_all?}")
+    flm.add_argument("--json", action="store_true")
+    # append
+    fla = filsub.add_parser("append", help="Append content to a file")
+    fla.add_argument("path", help="The file's relative path")
+    fla.add_argument("--content", required=True, help="The content to append")
+    fla.add_argument("--json", action="store_true")
+    # move
+    flmv = filsub.add_parser("move", help="Move/rename a file")
+    flmv.add_argument("old_path", help="The current path")
+    flmv.add_argument("new_path", help="The new path")
+    flmv.add_argument("--json", action="store_true")
+    # delete
+    fld = filsub.add_parser("delete", help="Delete a file")
+    fld.add_argument("path", help="The file's relative path")
+    fld.add_argument("--confirm", action="store_true", help="Must be set to actually delete")
+    fld.add_argument("--json", action="store_true")
+    # exists
+    flx = filsub.add_parser("exists", help="Check if a file exists")
+    flx.add_argument("path", help="The file's relative path")
+    flx.add_argument("--json", action="store_true")
+    fil.set_defaults(func=cmd_file)
 
     # ── catalyst (per 08.8.39 — J-RND-1) ───────────────────────
     cat = sub.add_parser("catalyst", help="Record and track incoming catalysts through the 5-phase R&D protocol")

@@ -478,13 +478,41 @@ TOOLS = [
     # ── Optimization Protocol (per 08.8.39 — J-RND-2) ──
     Tool(
         name="holos_optimize",
-        description="Run the 5-phase optimization protocol on a doc or holon. Phase 1 (Silence): validate the target. Phase 2 (Self-Acceptance): check for un-balanced charges (open joints). Phase 3 (Other-Examination): check witness sources + related docs. Phase 4 (Other-Acceptance): check bidirectional cross-references. Phase 5 (Geometrical-Overview): check graph connectivity. Per 08.8.39.",
+        description="Run the 5-phase optimization protocol on a doc or holon. Phase 1 (Silence): validate. Phase 2 (Self-Acceptance): open joints. Phase 3 (Other-Examination): witnesses + links. Phase 4 (Other-Acceptance): bidirectional refs. Phase 5 (Geometrical-Overview): graph connectivity. Per 08.8.39.",
         inputSchema={
             "type": "object",
             "properties": {
                 "doc": {"type": "string", "description": "The doc's relative path (e.g., '02_Ontology/00.md')"},
                 "holon": {"type": "string", "description": "The holon's ID"},
             },
+        },
+    ),
+    # ── File Operations (the filesystem-replacement layer) ──
+    Tool(
+        name="holos_file",
+        description="File operations — the filesystem replacement for AI agents. Sandboxed to _THEORY/ and _CREATION/. Supports: view (read file), list (directory listing), search (text search), create (new file), edit (find-and-replace), multi-edit (multiple edits), append (add to end), move (rename), delete (remove), exists (check). Per the user's directive: all R&D file operations go through this tool, not native filesystem access.",
+        inputSchema={
+            "type": "object",
+            "properties": {
+                "action": {"type": "string", "enum": ["view", "list", "search", "create", "edit", "multi_edit", "append", "move", "delete", "exists"],
+                           "description": "Which action: view (read), list (directory), search (text search), create (new file), edit (find-replace), multi_edit (multiple edits), append (add to end), move (rename), delete (remove), exists (check)"},
+                "path": {"type": "string", "description": "The file's relative path (e.g., '02_Ontology/00.md') — for view/create/edit/multi_edit/append/delete/exists"},
+                "dir": {"type": "string", "description": "The directory path — for list/search"},
+                "query": {"type": "string", "description": "The search query — for search"},
+                "content": {"type": "string", "description": "The file content — for create/append"},
+                "old_str": {"type": "string", "description": "The string to find — for edit"},
+                "new_str": {"type": "string", "description": "The replacement string — for edit"},
+                "replace_all": {"type": "boolean", "description": "Replace all occurrences — for edit"},
+                "edits": {"type": "array", "description": "Array of {old_str, new_str, replace_all?} — for multi_edit", "items": {"type": "object", "properties": {"old_str": {"type": "string"}, "new_str": {"type": "string"}, "replace_all": {"type": "boolean"}}}},
+                "old_path": {"type": "string", "description": "The current path — for move"},
+                "new_path": {"type": "string", "description": "The new path — for move"},
+                "overwrite": {"type": "boolean", "description": "Overwrite if exists — for create"},
+                "confirm": {"type": "boolean", "description": "Must be true to delete — for delete"},
+                "pattern": {"type": "string", "description": "Glob pattern (default: *.md) — for list"},
+                "start_line": {"type": "integer", "description": "Start line (0-indexed) — for view"},
+                "end_line": {"type": "integer", "description": "End line (0-indexed) — for view"},
+            },
+            "required": ["action"],
         },
     ),
 ]
@@ -1088,6 +1116,34 @@ def _call_tool(name: str, args: dict) -> str:
                     phase5_issues.append("no outbound edges (isolated node)")
             results.append({"phase": 5, "name": "Geometrical-Overview", "passed": len(phase5_issues) == 0, "issues": f"{len(phase5_issues)} issues" if phase5_issues else f"{outbound_count} outbound edges"})
             return json.dumps({"target": doc_path or holon_id, "type": target_type, "phases": results}, default=str)
+        # ── File Operations (the filesystem-replacement layer) ──
+        if name == "holos_file":
+            from lib.file_ops import FileOps
+            fo = FileOps()
+            action = args.get("action", "list")
+            if action == "view":
+                result = fo.view(args.get("path",""), start_line=args.get("start_line",0) or 0, end_line=args.get("end_line",0) or 0)
+            elif action == "list":
+                result = fo.list_files(args.get("dir",""), args.get("pattern","*.md"))
+            elif action == "search":
+                result = fo.search(args.get("query",""), args.get("dir",""), max_results=args.get("max",50) or 50)
+            elif action == "create":
+                result = fo.create(args.get("path",""), args.get("content",""), overwrite=args.get("overwrite",False))
+            elif action == "edit":
+                result = fo.edit(args.get("path",""), args.get("old_str",""), args.get("new_str",""), replace_all=args.get("replace_all",False))
+            elif action == "multi_edit":
+                result = fo.multi_edit(args.get("path",""), args.get("edits",[]))
+            elif action == "append":
+                result = fo.append(args.get("path",""), args.get("content",""))
+            elif action == "move":
+                result = fo.move(args.get("old_path",""), args.get("new_path",""))
+            elif action == "delete":
+                result = fo.delete(args.get("path",""), confirm=args.get("confirm",False))
+            elif action == "exists":
+                result = fo.exists(args.get("path",""))
+            else:
+                return json.dumps({"error": f"Unknown action: {action}"})
+            return json.dumps(result, default=str)
         return json.dumps({"error": f"Unknown tool: {name}"})
     except Exception as e:
         return json.dumps({"error": str(e), "tool": name})
@@ -1116,7 +1172,7 @@ async def run_stdio():
 
 
 def main():
-    parser = argparse.ArgumentParser(description="HoloOS MCP Server — 34 tools for AI agents")
+    parser = argparse.ArgumentParser(description="HoloOS MCP Server — 35 tools for AI agents")
     parser.add_argument("--http", type=int, help="Run on HTTP port (default: stdio)")
     args = parser.parse_args()
 
@@ -1132,7 +1188,7 @@ def main():
 
     # Default: stdio transport
     import asyncio
-    print("HoloOS MCP server starting on stdio (34 tools registered)", file=sys.stderr)
+    print("HoloOS MCP server starting on stdio (35 tools registered)", file=sys.stderr)
     asyncio.run(run_stdio())
 
 
