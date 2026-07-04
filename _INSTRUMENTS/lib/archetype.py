@@ -1,5 +1,13 @@
 """archetype.py — The 8-role archetypal anatomy (M·P·C·E·S·T·G·Ch).
 
+⚠️ DEPRECATED (per 08.8.41): This module is superseded by archetypes.py (the
+ArchetypeRegistry). This module provides the ArchetypeRole / ArchetypalConfiguration
+classes used by synthesis.py and agent_api.py for the metabolic-load computation.
+The new archetypes.py provides the 22-archetype registry (the witness + ontology
+data) used by the `holos archetypes` CLI. These two modules serve DIFFERENT purposes;
+this module is NOT deleted, but the classes here should eventually be merged into
+archetypes.py or a shared module.
+
 Implements the archetypal configuration specified in
 _THEORY/02_Ontology/03.1_Universal_Archetype_Anatomy.md
 and operationalized in

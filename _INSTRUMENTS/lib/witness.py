@@ -24,8 +24,8 @@ from pathlib import Path
 from typing import Optional
 
 
-# Default witness path (relative to repo root)
-DEFAULT_WITNESS_PATH = "_RESEARCH/witnesses/law_of_one_cosmology.json"
+# Default witness path (relative to repo root) — per 08.8.41, the canonical location
+DEFAULT_WITNESS_PATH = "_THEORY/03_Witnesses/01_law_of_one/_raw/cosmology.json"
 
 
 class WitnessIntegration:
@@ -64,10 +64,10 @@ class WitnessIntegration:
         if self._witness_data is None:
             path = Path(self.witness_path)
             if not path.exists():
-                # Fallback: try a few common locations
+                # Fallback: try the canonical location
                 fallbacks = [
-                    Path("/home/z/my-project/HoloOS/_RESEARCH/witnesses/law_of_one_cosmology.json"),
-                    Path("_RESEARCH/witnesses/law_of_one_cosmology.json"),
+                    Path("/home/z/my-project/HoloOS/_THEORY/03_Witnesses/01_law_of_one/_raw/cosmology.json"),
+                    Path("_THEORY/03_Witnesses/01_law_of_one/_raw/cosmology.json"),
                 ]
                 for fb in fallbacks:
                     if fb.exists():

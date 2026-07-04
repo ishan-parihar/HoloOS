@@ -557,10 +557,12 @@ def _collect_timeline_context(holon_path: Path) -> dict:
     }
 
 
-# ─── V4.0+ QIM, Goldilocks Zone, and Bonding Context ─────────
+# ─── DEPRECATED (per 08.8.24 §2): QIM, Goldilocks Zone, and Bonding Context ─
+# These functions reference the excised QIM. Retained for backward compat.
+# Do NOT use for new holons.
 
 def collect_qim_context(meta: dict) -> dict:
-    """Extract QIM, Goldilocks Zone, and bonding context from holon meta.
+    """Extract QIM, Goldilocks Zone, and bonding context from holon meta. DEPRECATED.
 
     Quantum Isomorphism Model (QIM) parameters map holon identity to
     quantum-like state variables (n, l, ml, ms):

@@ -13,9 +13,12 @@ from .templates import TemplateRenderer
 import re as _re
 
 
-# ─── QIM boundary depth mapping ──────────────────────────────
+# ─── QIM boundary depth mapping (DEPRECATED — per 08.8.24 §2, the 19-level structure
+#     is a QIM-era legacy artifact. These functions are retained for backward compat
+#     with existing holons that have quantum_isomorphism in their _meta.yaml, but
+#     should NOT be used for new holons.) ──────────────────────
 def _scale_to_boundary_depth(scale_code: str) -> int:
-    """Map holon scale code (S00-S80) to QIM boundary depth n (1-19)."""
+    """Map holon scale code (S00-S80) to QIM boundary depth n (1-19). DEPRECATED."""
     m = _re.search(r'\d+', str(scale_code))
     if m:
         n = int(m.group())
@@ -910,6 +913,8 @@ def scaffold_holon(
                 }
             }
         },
+    # ── DEPRECATED (per 08.8.24 §2): QIM-era quantum_isomorphism block ──
+    # Retained for backward compat with existing holons. New holons should NOT use this.
     "quantum_isomorphism": {
         "boundary_depth_n": _bdn,
         "symmetry_geometry_l": _boundary_depth_to_subshell(_bdn),

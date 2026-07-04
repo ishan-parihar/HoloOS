@@ -113,7 +113,7 @@ class FrequencyCoordinate:
     """
     # Verticality (V)
     octave: str = "N"          # O: N-4 ... N ... N+X
-    density: int = 3           # D: D1-D7 (VIBGYOR)
+    density: int = 3           # D: D1-D7 (VIBGYOR) — default retained for backward compat; per 08.8.31 should be required
     sub_density: int = 1       # S: 1-7 (fractal position)
 
     # Collectivity (C) — continuous log₁₀ scale
@@ -193,7 +193,12 @@ class FrequencyCoordinate:
 
     @property
     def default_realm(self) -> str:
-        """The realm the holon defaults to at its verticality."""
+        """The realm the holon defaults to at its verticality.
+
+        ⚠️ Per 08.8.31 §1.3: this density→realm imposition is a D3-centric default
+        that should be overridden by the user specifying the realm explicitly.
+        Retained for backward compatibility only.
+        """
         if self.density <= 3: return "Gross"
         elif self.density <= 5: return "Subtle"
         else: return "Causal"
