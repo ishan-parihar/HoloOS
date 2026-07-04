@@ -61,6 +61,7 @@ def cmd_init(args):
 # ─── create-holon ─────────────────────────────────────────────
 def cmd_create_holon(args):
     repo = find_repo_root()
+    from lib import scaffold as sc  # import scaffold module
     type_name = args.type_name
     placement = get_placement(type_name)
     quadrant = placement.get("quadrant")
