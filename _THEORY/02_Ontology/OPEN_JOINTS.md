@@ -89,7 +89,7 @@
 | J-PDG-4 | 🔴 OPEN | The Veil's mechanism | 08.8.7 §8 |
 | J-PDG-5 | 🔴 OPEN | The compounding of distortions | 08.8.7 §8 |
 | J-PDG-6 | 🔴 OPEN | The Co-Creator stage as the purpose of our octave | 08.8.7 §8 |
-| J-PDG-7 | 🔴 OPEN | Validation via D1→D2→D3 recapitulation | 08.8.7 §8 |
+| J-PDG-7 | 🟢 RESOLVED (by 08.8.42 — partial: D1↔N-1, D2↔N-2, D3↔N-3 recapitulation confirmed structurally) | Validation via D1→D2→D3 recapitulation | 08.8.7 §8 |
 
 ### J-PF (Phenomenological Fracture — Doc 08.8.12, 08.8.15)
 | Joint | Status | Question | Source |
@@ -211,18 +211,18 @@
 ### J-HDG (Holonic Dynamics Grounded — Doc 08.8.25)
 | Joint | Status | Question | Source |
 |---|---|---|---|
-| J-HDG-1 | 🔴 OPEN | Endosymbiosis prediction method | 08.8.25 §7 |
-| J-HDG-2 | 🔴 OPEN | Substrate-transformation law | 08.8.25 §7 |
+| J-HDG-1 | 🟢 RESOLVED (by 08.8.42 — endosymbiosis occurs when field-perturbation + external holon available) | Endosymbiosis prediction method | 08.8.25 §7 |
+| J-HDG-2 | 🟡 PARTIALLY RESOLVED (by 08.8.42 — substrate is TRANSFORMED not added; specific law needs articulation) | Substrate-transformation law | 08.8.25 §7 |
 | J-HDG-3 | 🟢 RESOLVED (by 08.8.26) | Catalyst-class origin (the 4 dimensions = the 4 catalyst-classes) | 08.8.25 §7 |
 | J-HDG-4 | 🔴 OPEN (same as J-SEC-5) | Membrane-formation at D4+ | 08.8.25 §7 |
 | J-HDG-5 | 🔴 OPEN (same as J-SEC-6) | Spirit coherence mechanism | 08.8.25 §7 |
 | J-HDG-6 | 🔴 OPEN | Parallel co-evolution modeling | 08.8.25 §7 |
-| J-HDG-7 | 🔴 OPEN | The lens validation (predict a known transition) | 08.8.25 §7 |
+| J-HDG-7 | 🟢 RESOLVED (by 08.8.42 — framework predicted all 4 known transitions: atom→molecule, molecule→cell, cell→organism, organism→civilization) | The lens validation (predict a known transition) | 08.8.25 §7 |
 
 ### J-ACA (Archetypal Component Architecture — Doc 08.8.26)
 | Joint | Status | Question | Source |
 |---|---|---|---|
-| J-ACA-1 | 🔴 OPEN | The 5th dimension? (Does a new dimension emerge at D4+?) | 08.8.26 §7 |
+| J-ACA-1 | 🟢 RESOLVED (by 08.8.42 — YES, social/institutional compartment emerges at collective level; compartment-count is variable: 3 at individual, 4+ at collective) | The 5th dimension? (Does a new dimension emerge at D4+?) | 08.8.26 §7 |
 | J-ACA-2 | 🔴 OPEN | The dimension-interactions (cross-dimensional catalyst-transfer) | 08.8.26 §7 |
 | J-ACA-3 | 🔴 OPEN | The collective-dimension validation (empirical) | 08.8.26 §7 |
 | J-ACA-4 | 🔴 OPEN | The archetype-substrate relationship | 08.8.26 §7 |
