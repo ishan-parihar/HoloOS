@@ -49,25 +49,25 @@ class FileOps:
 
     def _resolve_path(self, rel_path: str) -> Path:
         """Resolve a relative path against the repo root and validate it's in a sandbox."""
-        # Normalize the path (handle both / and \ separators)
+        # Normalize the path
         rel_path = rel_path.replace("\\", "/").lstrip("/")
 
-        # Try each sandbox
-        for sandbox in self.sandboxes:
-            candidate = (sandbox / rel_path).resolve()
-            # Check the resolved path is within the sandbox
-            try:
-                candidate.relative_to(sandbox.resolve())
-                return candidate
-            except ValueError:
-                continue
-
-        # Also allow direct access to _THEORY/ and _CREATION/ prefixed paths
+        # First, try the path directly against the repo root (for _CREATION/ paths)
         full = (self.repo_root / rel_path).resolve()
         for sandbox in self.sandboxes:
             try:
                 full.relative_to(sandbox.resolve())
                 return full
+            except ValueError:
+                continue
+
+        # Then try each sandbox as a prefix (for paths like "02_Ontology/00.md"
+        # which should resolve to _THEORY/02_Ontology/00.md)
+        for sandbox in self.sandboxes:
+            candidate = (sandbox / rel_path).resolve()
+            try:
+                candidate.relative_to(sandbox.resolve())
+                return candidate
             except ValueError:
                 continue
 
