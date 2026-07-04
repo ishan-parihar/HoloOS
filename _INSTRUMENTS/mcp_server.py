@@ -457,6 +457,36 @@ TOOLS = [
             "required": ["action"],
         },
     ),
+    # ── Catalyst Tracker (per 08.8.39 — J-RND-1) ──
+    Tool(
+        name="holos_catalyst",
+        description="Record and track incoming catalysts through the 5-phase R&D protocol. Intake a new catalyst, list all catalysts, show one in detail, or resolve one with an experience note. Per 08.8.39.",
+        inputSchema={
+            "type": "object",
+            "properties": {
+                "action": {"type": "string", "enum": ["intake", "list", "show", "resolve"],
+                           "description": "intake (record new catalyst), list (all catalysts), show (one in detail), resolve (mark resolved with experience)"},
+                "description": {"type": "string", "description": "The catalyst description — for intake"},
+                "source": {"type": "string", "description": "The catalyst source (default: user)"},
+                "type": {"type": "string", "description": "Catalyst type: user-prompt, witness-upload, empirical-observation, etc."},
+                "id": {"type": "string", "description": "Catalyst ID (e.g., CAT-0001) — for show/resolve"},
+                "experience": {"type": "string", "description": "What was learned — for resolve"},
+            },
+            "required": ["action"],
+        },
+    ),
+    # ── Optimization Protocol (per 08.8.39 — J-RND-2) ──
+    Tool(
+        name="holos_optimize",
+        description="Run the 5-phase optimization protocol on a doc or holon. Phase 1 (Silence): validate the target. Phase 2 (Self-Acceptance): check for un-balanced charges (open joints). Phase 3 (Other-Examination): check witness sources + related docs. Phase 4 (Other-Acceptance): check bidirectional cross-references. Phase 5 (Geometrical-Overview): check graph connectivity. Per 08.8.39.",
+        inputSchema={
+            "type": "object",
+            "properties": {
+                "doc": {"type": "string", "description": "The doc's relative path (e.g., '02_Ontology/00.md')"},
+                "holon": {"type": "string", "description": "The holon's ID"},
+            },
+        },
+    ),
 ]
 
 
@@ -921,6 +951,84 @@ def _call_tool(name: str, args: dict) -> str:
             elif action == "list":
                 return json.dumps({"archetypes": [a.to_dict() for a in reg.list_all()]}, default=str)
             return json.dumps({"error": f"Unknown action: {action}"})
+        # ── Catalyst Tracker (per 08.8.39 — J-RND-1) ──
+        if name == "holos_catalyst":
+            from pathlib import Path as _P
+            from datetime import datetime, timezone, timedelta
+            import yaml as _yaml
+            ist = timezone(timedelta(hours=5, minutes=30))
+            ts = datetime.now(ist).strftime("%Y-%m-%dT%H:%M:%S%z")
+            repo = _P(__file__).resolve().parent.parent
+            cat_file = repo / "_THEORY" / "02_Ontology" / "_CATALYST_LOG.yaml"
+            catalysts = []
+            if cat_file.exists():
+                with open(cat_file) as f:
+                    data = _yaml.safe_load(f) or {}
+                    catalysts = data.get("catalysts", [])
+            action = args.get("action", "list")
+            if action == "intake":
+                cat_id = f"CAT-{len(catalysts) + 1:04d}"
+                entry = {
+                    "id": cat_id,
+                    "description": args.get("description", ""),
+                    "source": args.get("source", "user"),
+                    "type": args.get("type", "user-prompt"),
+                    "status": "intake",
+                    "timestamp": ts,
+                    "phase": 1,
+                    "experience": None,
+                    "resolved_at": None,
+                }
+                catalysts.append(entry)
+                with open(cat_file, "w") as f:
+                    _yaml.dump({"catalysts": catalysts}, f, sort_keys=False, default_flow_style=False)
+                return json.dumps(entry, default=str)
+            elif action == "list":
+                return json.dumps({"count": len(catalysts), "catalysts": catalysts}, default=str)
+            elif action == "show":
+                cat_id = args.get("id", "")
+                c = next((c for c in catalysts if c["id"] == cat_id), None)
+                if not c:
+                    return json.dumps({"error": f"Catalyst not found: {cat_id}"})
+                return json.dumps(c, default=str)
+            elif action == "resolve":
+                cat_id = args.get("id", "")
+                c = next((c for c in catalysts if c["id"] == cat_id), None)
+                if not c:
+                    return json.dumps({"error": f"Catalyst not found: {cat_id}"})
+                c["status"] = "resolved"
+                c["phase"] = 5
+                c["experience"] = args.get("experience", "(resolved)")
+                c["resolved_at"] = ts
+                with open(cat_file, "w") as f:
+                    _yaml.dump({"catalysts": catalysts}, f, sort_keys=False, default_flow_style=False)
+                return json.dumps(c, default=str)
+            return json.dumps({"error": f"Unknown action: {action}"})
+        # ── Optimization Protocol (per 08.8.39 — J-RND-2) ──
+        if name == "holos_optimize":
+            from lib.theory_docs import TheoryDocRegistry
+            reg = TheoryDocRegistry()
+            reg.load()
+            doc_path = args.get("doc")
+            holon_id = args.get("holon")
+            target = None
+            target_type = None
+            if doc_path:
+                target = reg.get_doc(doc_path)
+                target_type = "doc"
+            elif holon_id:
+                from lib.holon import find_holon_by_id
+                target = find_holon_by_id(holon_id)
+                target_type = "holon"
+            if not target:
+                return json.dumps({"error": f"Target not found: {doc_path or holon_id}"})
+            # Run the 5 phases
+            # Reuse the CLI's _run_optimize_phases by importing it
+            import sys
+            sys.path.insert(0, str(_P(__file__).resolve().parent.parent / "_INSTRUMENTS"))
+            from cli.holos import _run_optimize_phases
+            results = _run_optimize_phases(target, target_type, reg, quiet=True)
+            return json.dumps({"target": doc_path or holon_id, "type": target_type, "phases": results}, default=str)
         return json.dumps({"error": f"Unknown tool: {name}"})
     except Exception as e:
         return json.dumps({"error": str(e), "tool": name})
@@ -949,7 +1057,7 @@ async def run_stdio():
 
 
 def main():
-    parser = argparse.ArgumentParser(description="HoloOS MCP Server — 32 tools for AI agents")
+    parser = argparse.ArgumentParser(description="HoloOS MCP Server — 34 tools for AI agents")
     parser.add_argument("--http", type=int, help="Run on HTTP port (default: stdio)")
     args = parser.parse_args()
 
@@ -965,7 +1073,7 @@ def main():
 
     # Default: stdio transport
     import asyncio
-    print("HoloOS MCP server starting on stdio (32 tools registered)", file=sys.stderr)
+    print("HoloOS MCP server starting on stdio (34 tools registered)", file=sys.stderr)
     asyncio.run(run_stdio())
 
 

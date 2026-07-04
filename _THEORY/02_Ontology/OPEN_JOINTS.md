@@ -411,7 +411,7 @@
 | J-ARCH-3 | 🔴 OPEN (same as J-WIT-LOO-ARCHSYS-4) | The Choice as the three-complex integrator in Doc 02.2 | 08.8.40 §6 |
 | J-ARCH-4 | 🔴 OPEN | The bidirectional couplings articulation (Mind↔Body, Mind↔Spirit, Body↔Spirit archetype edges) | 08.8.40 §6 |
 | J-ARCH-5 | 🔴 OPEN (same as J-WIT-LOO-ARCHSYS-2) | The veiling/unveiling dynamics per archetype (before-veil / after-veil / post-protocol) | 08.8.40 §6 |
-| J-ARCH-6 | 🔴 OPEN | The `holos archetypes` CLI command (show/vertical/complex/grid — interactive 7×3 grid) | 08.8.40 §6 |
+| J-ARCH-6 | 🟢 RESOLVED (by holos archetypes CLI implementation) | The `holos archetypes` CLI command (show/vertical/complex/grid — interactive 7×3 grid) | 08.8.40 §6 |
 | J-ARCH-7 | 🔴 OPEN | The archetype-activation tracking in the doc-holon schema (which archetypes activated per revision) | 08.8.40 §6 |
 
 ### J-CLI (CLI Architecture — Doc 08.8.13, 08.8.21)

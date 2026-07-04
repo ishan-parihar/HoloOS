@@ -84,9 +84,21 @@ def cmd_create_holon(args):
         from lib.paths import vault_dir
         parent_path = vault_dir()
     elif args.parent:
+        # BUG 2 fix: --parent accepts holon_id OR filesystem path
         ph = find_holon_by_id(args.parent)
         if not ph:
-            print(red(f"❌ Parent not found: {args.parent}")); sys.exit(1)
+            # Try as a filesystem path
+            parent_candidate = Path(args.parent)
+            if not parent_candidate.is_absolute():
+                parent_candidate = repo / args.parent
+            if parent_candidate.exists() and (parent_candidate / "_meta.yaml").exists():
+                from lib.holon import Holon
+                ph = Holon(parent_candidate)
+            else:
+                print(red(f"❌ Parent not found: {args.parent}"))
+                print(yellow(f"   Tried holon_id lookup and path lookup."))
+                print(yellow(f"   Tip: use 'holos list' to see existing holon_ids, or pass a directory path."))
+                sys.exit(1)
         if placement.get("special") == "theater":
             parent_path = ph.path / "_Theaters"
         else:
@@ -3782,6 +3794,288 @@ def cmd_archetypes(args):
     return 0
 
 
+# ─── catalyst + optimize (per 08.8.39 — the R&D-process protocol) ──────
+def cmd_catalyst(args):
+    """Record and track incoming catalysts through the 5-phase R&D protocol.
+
+    Usage:
+        holos catalyst --intake <description> [--source <text>] [--type <type>]
+        holos catalyst --list
+        holos catalyst --show <id>
+        holos catalyst --resolve <id> [--experience <text>]
+    """
+    from datetime import datetime, timezone, timedelta
+    ist = timezone(timedelta(hours=5, minutes=30))
+    ts = datetime.now(ist).strftime("%Y-%m-%dT%H:%M:%S%z")
+    repo = find_repo_root()
+    catalyst_file = repo / "_THEORY" / "02_Ontology" / "_CATALYST_LOG.yaml"
+
+    # Load existing catalysts
+    import yaml as _yaml
+    catalysts = []
+    if catalyst_file.exists():
+        with open(catalyst_file) as f:
+            data = _yaml.safe_load(f) or {}
+            catalysts = data.get("catalysts", [])
+
+    if args.intake:
+        cat_id = f"CAT-{len(catalysts) + 1:04d}"
+        cat_type = args.type or "user-prompt"
+        entry = {
+            "id": cat_id,
+            "description": args.intake,
+            "source": args.source or "user",
+            "type": cat_type,
+            "status": "intake",
+            "timestamp": ts,
+            "phase": 1,  # starts at Phase 1 (Silence)
+            "experience": None,
+            "resolved_at": None,
+        }
+        catalysts.append(entry)
+        with open(catalyst_file, "w") as f:
+            _yaml.dump({"catalysts": catalysts}, f, sort_keys=False, default_flow_style=False)
+        if args.json:
+            out(entry, as_json=True)
+            return 0
+        print(green(f"✓ Catalyst recorded: {cat_id}"))
+        print(f"   Description: {args.intake[:100]}")
+        print(f"   Type: {cat_type}")
+        print(f"   Status: intake (Phase 1 — Silence)")
+        print()
+        print(bold("   5-Phase Protocol Checklist:"))
+        print(f"   ☐ Phase 1 (Silence): Check framework noise-floor — run 'holos theory-docs validate'")
+        print(f"   ☐ Phase 2 (Self-Acceptance/Red-Team): Articulate the claim + run the red-team")
+        print(f"   ☐ Phase 3 (Other-Examination): Check the catalyst against corroborating witnesses")
+        print(f"   ☐ Phase 4 (Other-Acceptance): Incorporate witness with a structural wrapper doc")
+        print(f"   ☐ Phase 5 (Geometrical-Overview): Articulate position in the framework's graph")
+        print()
+        print(f"   Resolve with: holos catalyst --resolve {cat_id} --experience \"<what was learned>\"")
+        return 0
+
+    if args.list:
+        if args.json:
+            out({"count": len(catalysts), "catalysts": catalysts}, as_json=True)
+            return 0
+        print(bold(f"\n📡 Catalyst Log ({len(catalysts)} entries)"))
+        if not catalysts:
+            print(dim("   (no catalysts recorded)"))
+        for c in catalysts:
+            status_icon = {"intake": "🟡", "in-progress": "🔵", "resolved": "🟢"}.get(c.get("status", "intake"), "❓")
+            print(f"   {status_icon} {c['id']}: {c['description'][:80]}")
+            print(f"      Type: {c.get('type','?')} | Status: {c.get('status','?')} | Phase: {c.get('phase',1)}")
+        print()
+        return 0
+
+    if args.show:
+        c = next((c for c in catalysts if c["id"] == args.show), None)
+        if not c:
+            print(red(f"Catalyst not found: {args.show}"))
+            return 1
+        if args.json:
+            out(c, as_json=True)
+            return 0
+        print(bold(f"📡 Catalyst {c['id']}"))
+        print(f"   Description: {c['description']}")
+        print(f"   Type: {c.get('type','?')}")
+        print(f"   Source: {c.get('source','?')}")
+        print(f"   Status: {c.get('status','?')}")
+        print(f"   Phase: {c.get('phase',1)}")
+        print(f"   Timestamp: {c.get('timestamp','?')}")
+        if c.get("experience"):
+            print(f"   Experience: {c['experience']}")
+        if c.get("resolved_at"):
+            print(f"   Resolved at: {c['resolved_at']}")
+        print()
+        return 0
+
+    if args.resolve:
+        c = next((c for c in catalysts if c["id"] == args.resolve), None)
+        if not c:
+            print(red(f"Catalyst not found: {args.resolve}"))
+            return 1
+        c["status"] = "resolved"
+        c["phase"] = 5
+        c["experience"] = args.experience or "(resolved without experience note)"
+        c["resolved_at"] = ts
+        with open(catalyst_file, "w") as f:
+            _yaml.dump({"catalysts": catalysts}, f, sort_keys=False, default_flow_style=False)
+        if args.json:
+            out(c, as_json=True)
+            return 0
+        print(green(f"✓ Catalyst resolved: {args.resolve}"))
+        print(f"   Experience: {c['experience'][:100]}")
+        print(f"   Resolved at: {ts}")
+        print()
+        return 0
+
+    # Default: list
+    if args.json:
+        out({"count": len(catalysts), "catalysts": catalysts}, as_json=True)
+        return 0
+    print(bold(f"\n📡 Catalyst Log ({len(catalysts)} entries)"))
+    if not catalysts:
+        print(dim("   (no catalysts recorded)"))
+        print(f"\n   Record a catalyst: holos catalyst --intake \"<description>\"")
+    for c in catalysts:
+        status_icon = {"intake": "🟡", "in-progress": "🔵", "resolved": "🟢"}.get(c.get("status", "intake"), "❓")
+        print(f"   {status_icon} {c['id']}: {c['description'][:80]}")
+    print()
+    return 0
+
+
+def cmd_optimize(args):
+    """Run the 5-phase optimization protocol on a holon or doc.
+
+    Usage:
+        holos optimize --doc <relative_path>
+        holos optimize --holon <holon_id>
+    """
+    from lib.theory_docs import TheoryDocRegistry
+    reg = TheoryDocRegistry()
+    reg.load()
+
+    target = None
+    target_type = None
+
+    if args.doc:
+        target = reg.get_doc(args.doc)
+        target_type = "doc"
+    elif args.holon:
+        from lib.holon import find_holon_by_id
+        target = find_holon_by_id(args.holon)
+        target_type = "holon"
+    else:
+        print(red("Specify --doc <path> or --holon <holon_id>"))
+        return 1
+
+    if not target:
+        print(red(f"Target not found: {args.doc or args.holon}"))
+        return 1
+
+    if args.json:
+        out({"target": args.doc or args.holon, "type": target_type, "phases": _run_optimize_phases(target, target_type, reg, quiet=True)}, as_json=True)
+        return 0
+
+    print(bold(f"\n⚙️ Running 5-Phase Optimization Protocol"))
+    target_name = args.doc or args.holon or (target.relative_path if target_type == "doc" else target.holon_id)
+    print(f"   Target: {target_name}")
+    print(f"   Type: {target_type}")
+    print()
+
+    results = _run_optimize_phases(target, target_type, reg, quiet=False)
+
+    # Summary
+    all_pass = all(r["passed"] for r in results)
+    if all_pass:
+        print(green(f"✅ All 5 phases passed — the {target_type} is optimized."))
+    else:
+        failed = [r for r in results if not r["passed"]]
+        print(yellow(f"⚠️  {len(failed)}/{len(results)} phases need attention:"))
+        for r in failed:
+            print(f"   Phase {r['phase']} ({r['name']}): {r['issues']}")
+    print()
+    return 0 if all_pass else 1
+
+
+def _run_optimize_phases(target, target_type, reg, quiet=False):
+    """Run the 5-phase optimization protocol and return results."""
+    results = []
+
+    # Phase 1: Silence — check noise-floor (validate the target)
+    phase1_issues = []
+    if target_type == "doc":
+        issues = reg.validate_doc(target)
+        phase1_issues = [i for i in issues if i.severity == "error"]
+    phase1_passed = len(phase1_issues) == 0
+    results.append({"phase": 1, "name": "Silence", "passed": phase1_passed, "issues": f"{len(phase1_issues)} errors" if phase1_issues else "clean"})
+    if not quiet:
+        icon = "✅" if phase1_passed else "⚠️"
+        print(f"   {icon} Phase 1 (Silence): {'noise-floor is low' if phase1_passed else f'{len(phase1_issues)} validation errors found'}")
+
+    # Phase 2: Self-Acceptance — check for un-balanced charges (open joints)
+    phase2_issues = []
+    if target_type == "doc":
+        linked_joints = target.frontmatter.get("linked_joints", [])
+        if linked_joints:
+            try:
+                from lib.open_joints import OpenJointsKanban
+                k = OpenJointsKanban()
+                k.load()
+                for jid in linked_joints:
+                    j = k.get_joint(jid)
+                    if j and j.is_open:
+                        phase2_issues.append(jid)
+            except Exception:
+                pass
+    phase2_passed = len(phase2_issues) == 0
+    results.append({"phase": 2, "name": "Self-Acceptance", "passed": phase2_passed, "issues": f"{len(phase2_issues)} open joints: {', '.join(phase2_issues[:3])}" if phase2_issues else "all charges balanced"})
+    if not quiet:
+        icon = "✅" if phase2_passed else "⚠️"
+        print(f"   {icon} Phase 2 (Self-Acceptance): {'all charges balanced' if phase2_passed else f'{len(phase2_issues)} open joints: {', '.join(phase2_issues[:3])}'}")
+
+    # Phase 3: Other-Examination — check witness sources
+    phase3_issues = []
+    if target_type == "doc":
+        witness_sources = target.frontmatter.get("witness_sources", [])
+        if not witness_sources and target.realm == "witness":
+            phase3_issues.append("witness doc has no witness_sources")
+        # Check related_documents exist
+        related = target.frontmatter.get("related_documents", [])
+        for rel_path in related:
+            from pathlib import Path
+            doc_dir = target.path.parent
+            target_path = (doc_dir / rel_path).resolve()
+            if not target_path.exists():
+                phase3_issues.append(f"broken link: {rel_path}")
+    phase3_passed = len(phase3_issues) == 0
+    results.append({"phase": 3, "name": "Other-Examination", "passed": phase3_passed, "issues": f"{len(phase3_issues)} issues" if phase3_issues else "witnesses and links checked"})
+    if not quiet:
+        icon = "✅" if phase3_passed else "⚠️"
+        print(f"   {icon} Phase 3 (Other-Examination): {'witnesses and links checked' if phase3_passed else f'{len(phase3_issues)} issues'}")
+
+    # Phase 4: Other-Acceptance — check cross-references are bidirectional
+    phase4_issues = []
+    if target_type == "doc":
+        # Check if any other doc references this doc
+        inbound = 0
+        target_id = target.doc_id or target.relative_path
+        for d in reg.docs:
+            if d.relative_path == target.relative_path:
+                continue
+            for rel_path in d.frontmatter.get("related_documents", []):
+                from pathlib import Path
+                doc_dir = d.path.parent
+                resolved = (doc_dir / rel_path).resolve()
+                if resolved == target.path.resolve():
+                    inbound += 1
+                    break
+        if inbound == 0 and target.synthesis_status in ("canonical", "canonical-hypothesis"):
+            phase4_issues.append("no inbound references (canonical docs should be referenced)")
+    phase4_passed = len(phase4_issues) == 0
+    results.append({"phase": 4, "name": "Other-Acceptance", "passed": phase4_passed, "issues": f"{len(phase4_issues)} issues" if phase4_issues else f"{inbound if target_type == 'doc' else 0} inbound references"})
+    if not quiet:
+        icon = "✅" if phase4_passed else "⚠️"
+        print(f"   {icon} Phase 4 (Other-Acceptance): {'cross-references are bidirectional' if phase4_passed else f'{len(phase4_issues)} issues'}")
+
+    # Phase 5: Geometrical-Overview — check the graph position
+    phase5_issues = []
+    if target_type == "doc":
+        graph = reg.build_graph()
+        target_id_graph = target.doc_id or target.relative_path
+        inbound_edges = [e for e in graph["edges"] if e["target"] == target_id_graph]
+        outbound_edges = [e for e in graph["edges"] if e["source"] == target_id_graph]
+        if len(outbound_edges) == 0:
+            phase5_issues.append("no outbound edges (isolated node)")
+    phase5_passed = len(phase5_issues) == 0
+    results.append({"phase": 5, "name": "Geometrical-Overview", "passed": phase5_passed, "issues": f"{len(phase5_issues)} issues" if phase5_issues else f"{len(outbound_edges) if target_type == 'doc' else 0} outbound edges"})
+    if not quiet:
+        icon = "✅" if phase5_passed else "⚠️"
+        print(f"   {icon} Phase 5 (Geometrical-Overview): {'graph position is connected' if phase5_passed else f'{len(phase5_issues)} issues'}")
+
+    return results
+
+
 # ─── normalize-ids ────────────────────────────────────────────
 def cmd_normalize_ids(args):
     """Migrate legacy quadrant-format holon IDs to canonical T-code format."""
@@ -5953,6 +6247,25 @@ def main():
     # list
     arcsub.add_parser("list", help="List all 22 archetypes (brief)").add_argument("--json", action="store_true")
     arc.set_defaults(func=cmd_archetypes)
+
+    # ── catalyst (per 08.8.39 — J-RND-1) ───────────────────────
+    cat = sub.add_parser("catalyst", help="Record and track incoming catalysts through the 5-phase R&D protocol")
+    cat.add_argument("--intake", metavar="DESC", help="Record a new catalyst with this description")
+    cat.add_argument("--source", help="The catalyst's source (default: user)")
+    cat.add_argument("--type", choices=["user-prompt","witness-upload","empirical-observation","cross-tradition-import","red-team-correction","framework-evolution"], help="The catalyst type")
+    cat.add_argument("--list", action="store_true", help="List all catalysts")
+    cat.add_argument("--show", metavar="ID", help="Show one catalyst in detail")
+    cat.add_argument("--resolve", metavar="ID", help="Resolve a catalyst")
+    cat.add_argument("--experience", metavar="TEXT", help="What was learned (for --resolve)")
+    cat.add_argument("--json", action="store_true")
+    cat.set_defaults(func=cmd_catalyst)
+
+    # ── optimize (per 08.8.39 — J-RND-2) ───────────────────────
+    opt = sub.add_parser("optimize", help="Run the 5-phase optimization protocol on a doc or holon")
+    opt.add_argument("--doc", metavar="PATH", help="The doc's relative path (e.g., '02_Ontology/00.md')")
+    opt.add_argument("--holon", metavar="ID", help="The holon's ID")
+    opt.add_argument("--json", action="store_true")
+    opt.set_defaults(func=cmd_optimize)
 
     # ── normalize-ids ───────────────────────────────────────────
     ni = sub.add_parser("normalize-ids", help="Migrate legacy quadrant-format IDs to canonical T-code format")

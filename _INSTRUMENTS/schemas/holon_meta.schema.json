@@ -71,6 +71,9 @@
     "holon_type": {
       "type": "string",
       "enum": [
+        "General-Holon",
+        "General-Science",
+        "Specific-Holon",
         "aesthetic_movement",
         "argument",
         "artwork",
