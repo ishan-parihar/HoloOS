@@ -193,7 +193,7 @@
 | J-COCA-2 | 🔴 OPEN | The prior-octave energy-ray-center content | 08.8.23 §7 |
 | J-COCA-3 | 🔴 OPEN | The octave-specific Attractor Field | 08.8.23 §7 |
 | J-COCA-4 | 🔴 OPEN | The (N-X) pre-Law complexes | 08.8.23 §7 |
-| J-COCA-5 | 🔴 OPEN | The cross-octave complex correspondence | 08.8.23 §7 |
+| J-COCA-5 | 🟢 RESOLVED (by 08.8.43 — 6-step derivation: Body=N-1, Mind=N-2, Spirit=N-3) | The cross-octave complex correspondence | 08.8.23 §7 |
 | J-COCA-6 | 🔴 OPEN | The sub-agent syntheses integration | 08.8.23 §7 |
 | J-COCA-7 | 🔴 OPEN | The 30 new open joints from sub-agents (consolidation) | 08.8.23 §7 |
 
@@ -226,9 +226,9 @@
 | J-ACA-2 | 🔴 OPEN | The dimension-interactions (cross-dimensional catalyst-transfer) | 08.8.26 §7 |
 | J-ACA-3 | 🔴 OPEN | The collective-dimension validation (empirical) | 08.8.26 §7 |
 | J-ACA-4 | 🔴 OPEN | The archetype-substrate relationship | 08.8.26 §7 |
-| J-ACA-5 | 🔴 OPEN | The 22 named archetypes vs 32 archetypal-classes reconciliation | 08.8.26 §7 |
+| J-ACA-5 | 🟢 RESOLVED (by 08.8.43 — 22 = D3-individual instance, 32 = universal, 29 = D3-collective) | The 22 named archetypes vs 32 archetypal-classes reconciliation | 08.8.26 §7 |
 | J-ACA-6 | 🔴 OPEN (same as J-COCA-1) | The cross-octave archetypal-classes | 08.8.26 §7 |
-| J-ACA-7 | 🔴 OPEN | The Transformation-class prediction | 08.8.26 §7 |
+| J-ACA-7 | 🟢 RESOLVED (by 08.8.43 — T-class = dimension whose catalyst-class accumulates fastest; 3-step derivation from anchor) | The Transformation-class prediction | 08.8.26 §7 |
 
 ### J-KBC (KB Correction + Cross-Octave Domains — Doc 08.8.31)
 | Joint | Status | Question | Source |
@@ -242,9 +242,9 @@
 ### J-STRAT (Intra-Holonic Stratification & General-Science Mapping — Doc 08.8.32)
 | Joint | Status | Question | Source |
 |---|---|---|---|
-| J-STRAT-1 | 🔴 OPEN | The four-quadrant stratification formalization (embedded/emergent × substrate/superstrate) | 08.8.32 §7 |
+| J-STRAT-1 | 🟢 RESOLVED (by 08.8.43 — 224 classes mapped onto 3×2 model; total class-space = 320) | The four-quadrant stratification formalization (embedded/emergent × substrate/superstrate) | 08.8.32 §7 |
 | J-STRAT-2 | 🔴 OPEN (same as J-WIT-LOO-HS-1) | The three-temporal-perspectives formalization (current focal / Higher Self / M/B/S Totality) | 08.8.32 §7 |
-| J-STRAT-3 | 🔴 OPEN (same as J-COCA-5, J-WIT-LOO-COSM-4) | The cross-octave complex correspondence (Body↔N-1 Light-Medium, Mind↔N-2 Logos-Blueprint, Spirit↔N-3 Choice-Field) | 08.8.32 §7 |
+| J-STRAT-3 | 🟢 RESOLVED (by 08.8.43 — 6-step derivation from anchor: Body=N-1, Mind=N-2, Spirit=N-3) (same as J-COCA-5, J-WIT-LOO-COSM-4) | The cross-octave complex correspondence (Body↔N-1 Light-Medium, Mind↔N-2 Logos-Blueprint, Spirit↔N-3 Choice-Field) | 08.8.32 §7 |
 | J-STRAT-4 | 🔴 OPEN | The science's vertical-hierarchy instance articulation (D1-D7 per science) | 08.8.32 §7 |
 | J-STRAT-5 | 🔴 OPEN | The science's axial-hierarchy instance articulation (N-3 to N+1 per science) | 08.8.32 §7 |
 | J-STRAT-6 | 🟡 IN PROGRESS | The _Stratified_Influences.md document template (per general-science holon) — template + renderer + scaffold hook IMPLEMENTED in 08.8.33 pass | 08.8.32 §7 |
