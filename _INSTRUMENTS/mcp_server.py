@@ -1006,6 +1006,7 @@ def _call_tool(name: str, args: dict) -> str:
             return json.dumps({"error": f"Unknown action: {action}"})
         # ── Optimization Protocol (per 08.8.39 — J-RND-2) ──
         if name == "holos_optimize":
+            from pathlib import Path as _Path
             from lib.theory_docs import TheoryDocRegistry
             reg = TheoryDocRegistry()
             reg.load()
@@ -1022,12 +1023,70 @@ def _call_tool(name: str, args: dict) -> str:
                 target_type = "holon"
             if not target:
                 return json.dumps({"error": f"Target not found: {doc_path or holon_id}"})
-            # Run the 5 phases
-            # Reuse the CLI's _run_optimize_phases by importing it
-            import sys
-            sys.path.insert(0, str(_P(__file__).resolve().parent.parent / "_INSTRUMENTS"))
-            from cli.holos import _run_optimize_phases
-            results = _run_optimize_phases(target, target_type, reg, quiet=True)
+            # Run the 5 phases — inline the logic instead of importing from cli.holos
+            results = []
+            # Phase 1: Silence — validate
+            phase1_issues = []
+            if target_type == "doc":
+                issues = reg.validate_doc(target)
+                phase1_issues = [i for i in issues if i.severity == "error"]
+            results.append({"phase": 1, "name": "Silence", "passed": len(phase1_issues) == 0, "issues": f"{len(phase1_issues)} errors" if phase1_issues else "clean"})
+            # Phase 2: Self-Acceptance — open joints
+            phase2_issues = []
+            if target_type == "doc":
+                linked_joints = target.frontmatter.get("linked_joints", [])
+                if linked_joints:
+                    try:
+                        from lib.open_joints import OpenJointsKanban
+                        k = OpenJointsKanban()
+                        k.load()
+                        for jid in linked_joints:
+                            j = k.get_joint(jid)
+                            if j and j.is_open:
+                                phase2_issues.append(jid)
+                    except Exception:
+                        pass
+            results.append({"phase": 2, "name": "Self-Acceptance", "passed": len(phase2_issues) == 0, "issues": f"{len(phase2_issues)} open joints" if phase2_issues else "all charges balanced"})
+            # Phase 3: Other-Examination — witness sources + links
+            phase3_issues = []
+            if target_type == "doc":
+                witness_sources = target.frontmatter.get("witness_sources", [])
+                if not witness_sources and target.realm == "witness":
+                    phase3_issues.append("witness doc has no witness_sources")
+                related = target.frontmatter.get("related_documents", [])
+                for rel_path in related:
+                    doc_dir = target.path.parent
+                    target_path = (doc_dir / rel_path).resolve()
+                    if not target_path.exists():
+                        phase3_issues.append(f"broken link: {rel_path}")
+            results.append({"phase": 3, "name": "Other-Examination", "passed": len(phase3_issues) == 0, "issues": f"{len(phase3_issues)} issues" if phase3_issues else "witnesses and links checked"})
+            # Phase 4: Other-Acceptance — bidirectional refs
+            phase4_issues = []
+            inbound = 0
+            if target_type == "doc":
+                for d in reg.docs:
+                    if d.relative_path == target.relative_path:
+                        continue
+                    for rel_path in d.frontmatter.get("related_documents", []):
+                        doc_dir = d.path.parent
+                        resolved = (doc_dir / rel_path).resolve()
+                        if resolved == target.path.resolve():
+                            inbound += 1
+                            break
+                if inbound == 0 and target.synthesis_status in ("canonical", "canonical-hypothesis"):
+                    phase4_issues.append("no inbound references")
+            results.append({"phase": 4, "name": "Other-Acceptance", "passed": len(phase4_issues) == 0, "issues": f"{len(phase4_issues)} issues" if phase4_issues else f"{inbound} inbound references"})
+            # Phase 5: Geometrical-Overview — graph connectivity
+            phase5_issues = []
+            outbound_count = 0
+            if target_type == "doc":
+                graph = reg.build_graph()
+                target_id_graph = target.doc_id or target.relative_path
+                outbound_edges = [e for e in graph["edges"] if e["source"] == target_id_graph]
+                outbound_count = len(outbound_edges)
+                if outbound_count == 0:
+                    phase5_issues.append("no outbound edges (isolated node)")
+            results.append({"phase": 5, "name": "Geometrical-Overview", "passed": len(phase5_issues) == 0, "issues": f"{len(phase5_issues)} issues" if phase5_issues else f"{outbound_count} outbound edges"})
             return json.dumps({"target": doc_path or holon_id, "type": target_type, "phases": results}, default=str)
         return json.dumps({"error": f"Unknown tool: {name}"})
     except Exception as e:
