@@ -21,18 +21,18 @@ _THEORY/
 │   ├── 7_Meta_Perspectival_Audit.md      ← The meta-audit of the R&D methodology
 │   └── provenance/                ← The worked case study (QIM excision)
 │
-├── 02_Ontology/                   ← What is: the MODELS (56 docs — foundational theses + antitheses only)
+├── 02_Ontology/                   ← What is: the MODELS (64 docs — foundational theses + antitheses only)
 │   ├── 00.md                      ← The master overview
-│   ├── OPEN_JOINTS.md             ← The active research agenda (211 joints across 24 series — managed via `holos joints` kanban)
+│   ├── OPEN_JOINTS.md             ← The active research agenda (287 joints across 33 series — managed via `holos joints` kanban)
 │   ├── RESTRUCTURING_AUDIT.md     ← The cleanup audit trail (per the thesis + antithesis discipline)
 │   ├── 01.x-07.x                  ← Foundational docs (origin, engine, archetypes, specialization, realms, dynamics)
 │   ├── 08.1-08.7                  ← Synthesis docs (attractor, frequency, Gz/Pz, polarity, etc.)
-│   └── 08.8.x                     ← Active R&D theses + antitheses (18 docs — process artifacts archived to 99_ARCHIVE/08.8_Process_Artifacts/)
+│   └── 08.8.x                     ← Active R&D theses + antitheses (27 docs — latest: 08.8.40 Archetypal Mind Correlation)
 │
 ├── 03_Witnesses/                  ← What corroborates: EXTERNAL KNOWLEDGE (standard-structure witness docs)
 │   ├── README.md                  ← The witness discipline + map
 │   ├── 00_Witness_Index.md        ← Master witness catalogue (Doc IDs, source artifacts, ontology cross-refs)
-│   ├── 01_law_of_one/             ← Law of One / Ra Material (7 structural wrapper docs + 22 raw JSONs in _raw/)
+│   ├── 01_law_of_one/             ← Law of One / Ra Material (11 structural wrapper docs + 51 raw JSONs in _raw/)
 │   │   ├── 00_index.md            ← Tradition-level index + provenance
 │   │   ├── 01_cosmology.md        ← Witness to the V-axis (octave spectrum)
 │   │   ├── 02_density_spectrum.md ← Witness to the N-axis (7 densities)
@@ -41,7 +41,11 @@ _THEORY/
 │   │   ├── 05_mbs_totality.md     ← Witness to the octave-boundary totality (D7-emergent)
 │   │   ├── 06_healing_and_balancing.md ← Witness to contact-boundary dynamics
 │   │   ├── 07_energy_transfers.md ← Witness to Catalyst↔Experience flow mechanics
-│   │   └── _raw/                  ← The 22 original JSON artifacts (preserved verbatim)
+│   │   ├── 08_disciplines_of_mind.md ← Witness to the 5-phase polarity-balancing protocol (Mind)
+│   │   ├── 09_disciplines_of_body.md ← Witness to the Body's optimization protocol (biological-bias + dense-to-fine)
+│   │   ├── 10_disciplines_of_spirit.md ← Witness to the Spirit's optimization protocol (shuttle-activation + controlled-vs-random)
+│   │   ├── 11_archetypical_mind_system.md ← Witness to the 22 archetypes (7×3 grid + the Choice)
+│   │   └── _raw/                  ← 51 original JSON artifacts (preserved verbatim)
 │   ├── 02_developmental_psychology/ ← Spiral Dynamics / AQAL / Piaget / etc. (placeholder)
 │   ├── 03_biology/                ← Biological evolution as grounding witness (placeholder)
 │   ├── 04_physics/                ← Physics as grounding witness (placeholder)
@@ -91,6 +95,12 @@ Epistemology enables ontology; ontology is corroborated by witnesses; ontology g
 6. `02_Ontology/08.8.7` — The Primal Distortion Genesis Theorem
 7. `02_Ontology/08.8.24` — System emergence + compartmentalization
 8. `02_Ontology/08.8.25` — Holonic dynamics grounded in reality
+
+**Level-2 (the optimization-protocol layer — read after Level-1):**
+9. `02_Ontology/08.8.36` — The 5-phase polarity-balancing protocol (the universal optimization mechanism)
+10. `02_Ontology/08.8.40` — The archetypal mind correlation (the 7×3 grid + protocol-archetype correspondence)
+11. `02_Ontology/08.8.39` — The R&D-process optimization protocol (how the framework self-evolves)
+12. `02_Ontology/08.8.34` — The doc-holon schema v2 (each _THEORY doc IS a holon)
 
 **NOT our framework (witnesses only, never sources):**
 - AQAL (Wilber) — our R and C axes are continuous gradients, not binary quadrants

@@ -930,6 +930,7 @@ class TheoryDocRegistry:
 
     def stats(self) -> dict:
         """Return summary statistics."""
+        by_realm = {r: len(ds) for r, ds in self._docs_by_realm.items()}
         by_subdir = {}
         by_status = {}
         for d in self.docs:
