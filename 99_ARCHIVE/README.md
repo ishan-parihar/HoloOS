@@ -92,5 +92,5 @@ A snapshot of the codebase from February 2025, before the v3 refactor. This is f
 ## Policy
 
 - Files in `99_ARCHIVE` are **read-only references**. Do not modify them.
-- If you need to restore content from an archive, first check if it already exists in the active tree (`_UNIVERSE/`, `_THEORY/`, `_INSTRUMENTS/`, etc.).
+- If you need to restore content from an archive, first check if it already exists in the active tree (`_CREATION/`, `_THEORY/`, `_INSTRUMENTS/`, etc.).
 - To discard an archive, create a tarball first (`tar czf archive_name.tar.gz archive_name/`) then remove the source directory.

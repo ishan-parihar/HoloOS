@@ -13,7 +13,7 @@ CivilizationOS maps reality through **holons** — entities that are simultaneou
 
 ```
 CivilizationOS/
-├── _UNIVERSE/        ← THE ONTOLOGY: everything that exists, fractally nested
+├── _CREATION/        ← THE ONTOLOGY: everything that exists, fractally nested
 ├── _THEORY/          ← THE LENS: frameworks, stage theory, archetypal mind, shadow
 ├── _RESEARCH/        ← THE WORK: investigations, comparisons, syntheses
 ├── _OPERATIONS/      ← REAL-WORLD: journalism, interventions, impact

@@ -1,6 +1,6 @@
 # _RESEARCH — Active Research Base
 
-Cross-holon research outputs. Everything here is derived from `_UNIVERSE/` content.
+Cross-holon research outputs. Everything here is derived from `_CREATION/` content.
 
 ## Structure
 

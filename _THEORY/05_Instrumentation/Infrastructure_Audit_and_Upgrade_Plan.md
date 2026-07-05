@@ -932,7 +932,7 @@ are first-class holons.
 - Add `resonance` edge type to `edge_types.yaml`
 
 3.3 **Make motifs first-class holons** (1 day)
-- Create `motif_holon.schema.json` for `_UNIVERSE/_Motifs/{motif}/_meta.yaml`
+- Create `motif_holon.schema.json` for `_CREATION/_Motifs/{motif}/_meta.yaml`
 - Add `_Instances/` aggregation directory to motif holons
 - Add `motif_instances[]` field to regular holon `_meta.yaml` (reverse link)
 - Add `holos motif for-holon <holon_id>` reverse-lookup command

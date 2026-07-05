@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Scaffolding general holons for HoloOS v4.0.
 
-Finds all type-group directories under `_sub/` folders in `_UNIVERSE` and creates
+Finds all type-group directories under `_sub/` folders in `_CREATION` and creates
 `_meta.yaml` with `holon_class: general` for each.
 """
 
@@ -10,7 +10,7 @@ import yaml
 from pathlib import Path
 
 repo_root = Path(__file__).resolve().parent.parent.parent
-universe_dir = repo_root / "_UNIVERSE"
+universe_dir = repo_root / "_CREATION"
 taxonomy_path = repo_root / "_INSTRUMENTS/schemas/taxonomy"
 
 # Load holon_type_placement.yaml
@@ -57,7 +57,7 @@ under_dir_to_type.update({
 
 def scaffold_general_holons():
     count = 0
-    # Walk all directories under _UNIVERSE
+    # Walk all directories under _CREATION
     for root, dirs, files in os.walk(universe_dir):
         root_path = Path(root)
         if root_path.name == "_sub":

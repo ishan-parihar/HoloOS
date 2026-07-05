@@ -10,7 +10,7 @@ import yaml
 from pathlib import Path
 
 repo_root = Path(__file__).resolve().parent.parent.parent
-universe_dir = repo_root / "_UNIVERSE"
+universe_dir = repo_root / "_CREATION"
 taxonomy_path = repo_root / "_INSTRUMENTS/schemas/taxonomy"
 
 # Load stage_codes.yaml for lines_of_development

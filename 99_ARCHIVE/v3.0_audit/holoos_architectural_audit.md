@@ -61,11 +61,11 @@ Below is the detailed architectural breakdown of these gaps and their proposed s
 *The Scale-Architecture governs vertical aggregation from individual (S40) to organizational (S30), sub-civilizational (S20), civilization (S11), and planetary/cosmic (S03-S00).*
 
 * **Current Implementation**:
-  - Programmatic parent-child linking via `canonical_parent` and physical nesting inside `_UNIVERSE/`.
+  - Programmatic parent-child linking via `canonical_parent` and physical nesting inside `_CREATION/`.
   - Sub-holons are organized under `[Quadrant]/_sub/` folder structures.
 * **Identified Gaps**:
-  1. **Physical Tree Navigation Fatigue**: Researchers and AI agents have to constantly walk deep nested directory structures (e.g. `_UNIVERSE/universe/LR/_sub/.../Civilizations/india/UL/_sub/People/modi`). This causes high contextual overhead.
-  2. **Lack of Interactive CLI Utilities**: There is no direct CLI tool to "teleport" or view synthesis/overview/aspect files directly. For example, to read `H.S11.T01.india`'s `Significator_Configuration` overview, a researcher must open `_UNIVERSE/universe/.../india/UL/_focal/_Aspects/Significator_Configuration/_OVERVIEW.md` in a separate editor.
+  1. **Physical Tree Navigation Fatigue**: Researchers and AI agents have to constantly walk deep nested directory structures (e.g. `_CREATION/universe/LR/_sub/.../Civilizations/india/UL/_sub/People/modi`). This causes high contextual overhead.
+  2. **Lack of Interactive CLI Utilities**: There is no direct CLI tool to "teleport" or view synthesis/overview/aspect files directly. For example, to read `H.S11.T01.india`'s `Significator_Configuration` overview, a researcher must open `_CREATION/universe/.../india/UL/_focal/_Aspects/Significator_Configuration/_OVERVIEW.md` in a separate editor.
 
 ---
 

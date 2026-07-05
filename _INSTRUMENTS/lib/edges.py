@@ -188,7 +188,7 @@ def validate_edges_refs(holon: Holon, holon_lookup: dict[str, "Holon"] | None = 
                 "error",
                 "edge-ref-not-found",
                 f"Holon '{hid}' references '{ref_id}' in edges block, "
-                f"but no holon with that ID exists in _UNIVERSE/",
+                f"but no holon with that ID exists in _CREATION/",
             ))
     return issues
 

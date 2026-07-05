@@ -1,0 +1,30 @@
+slug: octave-n-3-free-will
+name: The Free-Will-Establishing Octave (N-3)
+holon_type: universe
+holon_class: general
+holon_id: H.S00.T00.octave-n-3-free-will
+scale_code: S00
+type_code: T00
+synthesis_status: ai-draft
+octave_lineage_position: N-3
+octave_role: Free-Will-establishing
+primal_distortion_established: Free Will
+primal_distortion_number: 1
+substrate_layer_provided: 1
+substrate_layer_depth: deepest
+established_law_function: the principle of choice — the capacity for intelligent infinity
+  to differentiate, to choose, to direct itself
+veil_configuration: partial
+veil_full: false
+vedic_annotation: Causal
+vedic_sanskrit: karana sharira
+witness_traditions:
+- law_of_one
+- vedic
+edges:
+  parent: null
+  children:
+    interior: []
+    exterior: []
+    collective:
+    - _The Love-Establishing Octave (N-2)

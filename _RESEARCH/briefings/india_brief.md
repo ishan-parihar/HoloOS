@@ -14,7 +14,7 @@ doc_id: india.profile
 doc_type: profile
 title: "India — Holonic Profile"
 holon_id: H.S11.LR.india
-holon_path: _UNIVERSE/universe/LR/_sub/Galaxy_Clusters/local-group/LR/_sub/Galaxies/milky-way/LR/_sub/Stellar_Systems/sol/LR/_sub/Planets/earth/LR/_sub/Civilizations/india
+holon_path: _CREATION/universe/LR/_sub/Galaxy_Clusters/local-group/LR/_sub/Galaxies/milky-way/LR/_sub/Stellar_Systems/sol/LR/_sub/Planets/earth/LR/_sub/Civilizations/india
 name: India
 stage_of_complexity: S11
 type_code: T01
@@ -57,7 +57,7 @@ peer_reviewers: []
 - **Type:** civilization
 - **Scale:** S11
 - **Canonical parent:** H.S03.LR.earth
-- **Canonical path:** `_UNIVERSE/universe/LR/_sub/Galaxy_Clusters/local-group/LR/_sub/Galaxies/milky-way/LR/_sub/Stellar_Systems/sol/LR/_sub/Planets/earth/LR/_sub/Civilizations/india`
+- **Canonical path:** `_CREATION/universe/LR/_sub/Galaxy_Clusters/local-group/LR/_sub/Galaxies/milky-way/LR/_sub/Stellar_Systems/sol/LR/_sub/Planets/earth/LR/_sub/Civilizations/india`
 
 ## 2. Developmental Assessment
 
@@ -137,7 +137,7 @@ doc_id: india.integral-coherence
 doc_type: integral-coherence
 title: "India — Integral Coherence Analysis"
 holon_id: H.S11.LR.india
-holon_path: _UNIVERSE/universe/LR/_sub/Galaxy_Clusters/local-group/LR/_sub/Galaxies/milky-way/LR/_sub/Stellar_Systems/sol/LR/_sub/Planets/earth/LR/_sub/Civilizations/india
+holon_path: _CREATION/universe/LR/_sub/Galaxy_Clusters/local-group/LR/_sub/Galaxies/milky-way/LR/_sub/Stellar_Systems/sol/LR/_sub/Planets/earth/LR/_sub/Civilizations/india
 scope: holon-root
 layer: "4"
 synthesis_confidence: low

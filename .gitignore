@@ -1,6 +1,5 @@
-# HoloOS R&D data — 120K+ files, 476MB, not source code
-# Ignore to keep git operations fast (project source is only 609 files outside this)
-_UNIVERSE/
+# HoloOS R&D data — KB is now tracked (we are working actively with it)
+# _UNIVERSE/ was previously ignored; now committed so octave-holons and research holons travel with the repo
 
 # Agent/tool directories
 .contexty/
