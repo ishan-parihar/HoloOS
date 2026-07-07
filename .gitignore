@@ -63,3 +63,7 @@ _INSTRUMENTS/tests/*.tmp
 
 # Local research vault (large binary data, not source code)
 vault/
+
+# ONNX cache (large model files)
+_INSTRUMENTS/.onnx-cache/
+

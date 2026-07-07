@@ -178,34 +178,34 @@ class TestBuildHolonicGraph:
     def test_causal_realm_is_root(self):
         """Causal Realm node exists and has no canonical_parent incoming edges."""
         G = build_holonic_graph()
-        assert ("H.S01.T00.causal-realm" in G), "Causal Realm node must exist"
+        assert ("H.S10.T00.causal-realm" in G), "Causal Realm node must exist"
         # Causal Realm should have no canonical_parent edge pointing to it
-        for u, v, d in G.in_edges("H.S01.T00.causal-realm", data=True):
+        for u, v, d in G.in_edges("H.S10.T00.causal-realm", data=True):
             assert d.get("relation") != "canonical_parent", \
                 "Causal Realm should not have a canonical parent"
 
-    def test_earth_has_children(self):
-        """Earth node has civilization-scale children."""
+    def test_gross_realm_has_children(self):
+        """Gross Realm node has children."""
         G = build_holonic_graph()
-        earth_id = "H.S03.T12.earth"
-        assert earth_id in G, "Earth node must exist"
+        gross_realm_id = "H.S10.T00.gross-realm"
+        assert gross_realm_id in G, "Gross Realm node must exist"
         children = [
-            v for u, v, d in G.out_edges(earth_id, data=True)
+            v for u, v, d in G.out_edges(gross_realm_id, data=True)
             if d.get("relation") == "canonical_parent"
         ]
-        assert len(children) > 0, f"Earth should have child holons, got: {children}"
+        assert len(children) > 0, f"Gross Realm should have child holons, got: {children}"
 
-    def test_india_has_canonical_path(self):
-        """India node has an edge from its canonical parent (Earth)."""
+    def test_gross_holon_has_canonical_path(self):
+        """Gross holon has an edge from its canonical parent (Gross Realm)."""
         G = build_holonic_graph()
-        india_id = "H.S11.T01.india"
-        assert india_id in G, "India node must exist"
-        # India should have a canonical_parent from Earth
+        holon_id = "H.S11.T01.gross-d1-s1-ul"
+        assert holon_id in G, "Gross holon node must exist"
+        # Holon should have a canonical_parent from Gross Realm
         has_parent = any(
             d.get("relation") == "canonical_parent"
-            for _, _, d in G.in_edges(india_id, data=True)
+            for _, _, d in G.in_edges(holon_id, data=True)
         )
-        assert has_parent, "India should have a canonical_parent incoming edge"
+        assert has_parent, "Gross holon should have a canonical_parent incoming edge"
 
 
 # ═══════════════════════════════════════════════════════════════
@@ -374,19 +374,18 @@ class TestFullPipeline:
 
         # Verify content quality
         html = html_out.read_text(encoding="utf-8")
-        assert "H.S03.T12.earth" in html, "HTML should contain Earth node reference"
+        assert "H.S11.T01.gross-d1-s1-ul" in html, "HTML should contain Gross holon reference"
 
         svg = svg_out.read_text(encoding="utf-8")
-        assert "Earth" in svg, "SVG should contain Earth label"
+        assert "Quark Confinement" in svg, "SVG should contain Gross holon label"
 
         # Verify graph structure
         node_ids = [n[0] for n in nodes]
-        assert "H.S00.T20.universe" in node_ids, "Universe must be a node"
-        assert "H.S11.T01.india" in node_ids, "India must be a node"
-        assert "H.S40.T13.modi" in node_ids, "Modi must be a node"
+        assert "H.S10.T00.gross-realm" in node_ids, "Gross Realm must be a node"
+        assert "H.S11.T01.gross-d1-s1-ul" in node_ids, "Gross holon must be a node"
 
-        # Verify relation chain: Universe → Earth → India
+        # Verify relation chain: Gross Realm → Gross Holon
         edge_pairs = [(u, v) for u, v, _d in edges]
         # Check edges exist by verifying the edge count is reasonable
         assert len(edges) >= 60, \
-            f"Expected at least 60 edges for 68 holons, got {len(edges)}"
+            f"Expected at least 60 edges, got {len(edges)}"
