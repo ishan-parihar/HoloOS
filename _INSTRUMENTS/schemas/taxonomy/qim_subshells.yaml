@@ -1,79 +1,122 @@
-# Quantum Isomorphism Model - Subshell Taxonomy (v4.0+)
-# Maps subshell types (s, p, d, f) to archetypal dynamics
-
 subshells:
   s:
-    name: "Choice"
+    name: Choice
     orbital_count: 1
-    archetypes: 22  # The 22 Major Arcana equivalent
-    description: "Single orbital - Archetypal Choice point. Appears at shell starts: L1-2 (Shell 1), L3 (Shell 2), L6-7 (Shell 3), L11 (Shell 4), L14 (Shell 5)"
+    archetypes: 22
+    description: 'Single orbital - Archetypal Choice point. Appears at shell starts:
+      L1-2 (Shell 1), L3 (Shell 2), L6-7 (Shell 3), L11 (Shell 4), L14 (Shell 5)'
     bonding_capacity: 1
-    boundary_depth_range: [1, 14]
+    boundary_depth_range:
+    - 1
+    - 14
   p:
-    name: "Cycles"
+    name: Cycles
     orbital_count: 3
-    archetypes: 3  # 3 Primordial Cycles
-    description: "Triple orbital - Temporal cycle dynamics. Appears at L4-5 (Shell 2), L8-10 (Shell 3), L12-13 (Shell 4), L15-16 (Shell 5)"
+    archetypes: 3
+    description: Triple orbital - Temporal cycle dynamics. Appears at L4-5 (Shell
+      2), L8-10 (Shell 3), L12-13 (Shell 4), L15-16 (Shell 5)
     bonding_capacity: 3
-    boundary_depth_range: [4, 16]
+    boundary_depth_range:
+    - 4
+    - 16
   d:
-    name: "Drives"
+    name: Drives
     orbital_count: 5
-    archetypes: 5  # The 5 Drives
-    description: "Quintuple orbital - Drive dynamics. Appears at L17-18 (Shell 6)"
+    archetypes: 5
+    description: Quintuple orbital - Drive dynamics. Appears at L17-18 (Shell 6)
     bonding_capacity: 5
-    boundary_depth_range: [17, 18]
+    boundary_depth_range:
+    - 17
+    - 18
   f:
-    name: "Primordial Archetypes"
+    name: Primordial Archetypes
     orbital_count: 7
-    archetypes: 7  # 7 Primordial Archetypes
-    description: "Septuple orbital - Primordial pattern dynamics. Appears at L19 (Shell 7) as octave gateway"
+    archetypes: 7
+    description: Septuple orbital - Primordial pattern dynamics. Appears at L19 (Shell
+      7) as octave gateway
     bonding_capacity: 7
-    boundary_depth_range: [19, 19]
-
-# Boundary depth to subshell mapping (1-19 levels)
-# Corrected from tetra_axes_levels.yaml data (identical across UL/UR/LL/LR)
-# Shell/subshell progression: 1s→2s/2p→3s/3p→4s/4p→5s/5p→6d→7f
+    boundary_depth_range:
+    - 19
+    - 19
 boundary_depth_map:
-  1: {subshell: s, shell: 1}
-  2: {subshell: s, shell: 1}
-  3: {subshell: s, shell: 2}
-  4: {subshell: p, shell: 2}
-  5: {subshell: p, shell: 2}
-  6: {subshell: s, shell: 3}
-  7: {subshell: s, shell: 3}
-  8: {subshell: p, shell: 3}
-  9: {subshell: p, shell: 3}
-  10: {subshell: p, shell: 3}
-  11: {subshell: s, shell: 4}
-  12: {subshell: p, shell: 4}
-  13: {subshell: p, shell: 4}
-  14: {subshell: s, shell: 5}
-  15: {subshell: p, shell: 5}
-  16: {subshell: p, shell: 5}
-  17: {subshell: d, shell: 6}
-  18: {subshell: d, shell: 6}
-  19: {subshell: f, shell: 7}
-
-# Bonding types (systemic bonding dynamics)
+  1:
+    subshell: s
+    shell: 1
+  2:
+    subshell: s
+    shell: 1
+  3:
+    subshell: s
+    shell: 2
+  4:
+    subshell: p
+    shell: 2
+  5:
+    subshell: p
+    shell: 2
+  6:
+    subshell: s
+    shell: 3
+  7:
+    subshell: s
+    shell: 3
+  8:
+    subshell: p
+    shell: 3
+  9:
+    subshell: p
+    shell: 3
+  10:
+    subshell: p
+    shell: 3
+  11:
+    subshell: s
+    shell: 4
+  12:
+    subshell: p
+    shell: 4
+  13:
+    subshell: p
+    shell: 4
+  14:
+    subshell: s
+    shell: 5
+  15:
+    subshell: p
+    shell: 5
+  16:
+    subshell: p
+    shell: 5
+  17:
+    subshell: d
+    shell: 6
+  18:
+    subshell: d
+    shell: 6
+  19:
+    subshell: f
+    shell: 7
 bonding_types:
   ionic:
-    name: "Ionic"
-    description: "Electrostatic attraction between opposing polarity holons"
-    formation: "STO-STS pairing"
-    stability: "high when Cc in range"
+    name: Ionic
+    description: Electrostatic attraction between opposing polarity holons
+    formation: STO-STS pairing
+    stability: high when Cc in range
   covalent:
-    name: "Covalent"
-    description: "Shared orbital dynamics between similar depth holons"
-    formation: "same boundary depth, compatible subshells"
-    stability: "moderate to high"
+    name: Covalent
+    description: Shared orbital dynamics between similar depth holons
+    formation: same boundary depth, compatible subshells
+    stability: moderate to high
   coordinate:
-    name: "Coordinate"
-    description: "Donor-acceptor relationship between different depth holons"
-    formation: "depth difference > 2"
-    stability: "context dependent"
+    name: Coordinate
+    description: Donor-acceptor relationship between different depth holons
+    formation: depth difference > 2
+    stability: context dependent
   metallic:
-    name: "Metallic"
-    description: "Delocalized collective bonding across many holons"
-    formation: "same shell, high I_res"
-    stability: "high when resonance maintained"
+    name: Metallic
+    description: Delocalized collective bonding across many holons
+    formation: same shell, high I_res
+    stability: high when resonance maintained
+_deprecated: true
+_deprecated_reason: "Per 08.8.24 \xA72, the QIM (19-level structure) is a legacy artifact.\
+  \ Retained for backward compat."

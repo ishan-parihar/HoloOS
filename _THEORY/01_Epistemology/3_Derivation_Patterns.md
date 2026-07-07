@@ -1,12 +1,12 @@
 ---
 synthesis_status: canonical
 generated_by: epistemology-method-of-inquiry
-generated_at: 2026-06-01T00:00:00Z
+generated_at: 2026-06-01 00:00:00+00:00
 realm: epistemology
 holon_id: meta-theory-core
-subtitle: "The Constructive Methods — How New Ontology Is Built From the Trusted Anchor"
+subtitle: The Constructive Methods — How New Ontology Is Built From the Trusted Anchor
+scope_notice: canonical
 ---
-
 # Derivation Patterns
 
 Grounding tells you what you may build on; this document gives the *constructive moves* by

@@ -1,0 +1,97 @@
+{
+  "archetype": {
+    "name": "Experience of the Spirit",
+    "number": 18,
+    "category": "Spirit",
+    "tarot_card": "The Moon",
+    "synonyms": [
+      "The Moon"
+    ],
+    "description": {
+      "core_concept": "The Experience of the Spirit, called the Moon, is by far the more manifest of influences upon the polarity of the adept - even the most unhappy of experiences, seen from viewpoint of spirit, may be worked with until light equaling light of brightest noon descends upon adept.",
+      "primary_characteristics": [
+        "Called the Moon",
+        "By far more manifest of influences upon polarity of adept",
+        "Even most unhappy experiences may be worked with until light equaling brightest noon descends",
+        "Service-to-self adept satisfies itself with shadows, grasping light of day, preferring darkness",
+        "Shadow of hidden things is infinite depth in which is stored power of One Infinite Creator"
+      ],
+      "relationship_to_other_archetypes": {
+        "matrix": "Matrix is Night of Soul or Primeval Darkness; extremely receptive matrix.",
+        "potentiator": "Potentiator is most sudden awakening, illuminating, and generative influence.",
+        "catalyst": "Due to Catalyst of each adept, adept may begin to pick and choose that into which it shall look further.",
+        "significator": "Significator of Spirit is living entity which either radiates or absorbs love and light of One Infinite Creator.",
+        "transformation": "Material world transformed by spirit into that which is infinite and eternal.",
+        "great_way": "Great Way of Spirit draws environment from veiling process dipped in time/space."
+      }
+    },
+    "before_veiling": {
+      "nature": "Not specifically documented for Experience of Spirit before veiling, but can be inferred from the general nature of experience in the archetypical system.",
+      "characteristics": [
+        "Simple and unified concept - the experience of spirit before veiling was direct and unmediated",
+        "Direct relationship to catalyst - experience is the processed form of catalyst",
+        "Less deception - without the veil, spiritual experience was less prone to illusion and falsity",
+        "Clearer perception - the adept could more clearly discern truth from shadow in spiritual experience",
+        "Direct manifestation - spiritual experience manifested more directly without the distortion introduced by the veil"
+      ],
+      "relationship_to_other_archetypes": "Before veiling, the Experience of Spirit worked directly with the Catalyst and Potentiator to provide clear spiritual awareness without the confusion and deception introduced by the veil.",
+      "function": "Provided the direct experience of spiritual potential and illumination, enabling the entity to perceive and work with spiritual reality without the distortions of the veiling process."
+    },
+    "after_veiling": {
+      "moon_influence": "By far more manifest of influences upon polarity of adept.",
+      "shadow_work": "Even most unhappy experiences, seen from viewpoint of spirit, may be worked with until light equaling brightest noon descends upon adept and positive illumination has occurred.",
+      "negative_path": "Service-to-self adept will satisfy itself with shadows and, grasping light of day, will toss back head in grim laughter, preferring darkness.",
+      "moonlight_power": "Moonlight offers either true picture seen in shadow or chimera and falsity; power of falsity is deep as power to discern truth from shadow."
+    },
+    "symbolic_elements": {
+      "moon": "Represents Experience of Spirit; by far more manifest of influences upon polarity of adept. The moon reflects the light of the sun (Significator) but in a distorted, shadowy form.",
+      "two_moons": "Represent the dual nature of spiritual experience - the waxing and waning of spiritual awareness, the cycles of light and darkness.",
+      "moonlight": "Offers either true picture seen in shadow or chimera and falsity. The deceptive yet revealing illumination of spiritual darkness that can lead to truth or illusion.",
+      "crawling_creatures": "Represent the primitive, instinctual aspects of consciousness that emerge in the darkness of spiritual experience.",
+      "towers": "Symbolize the structures of consciousness and belief that are illuminated by the moonlight, revealing both their truth and their falsity.",
+      "water": "Represents the subconscious and emotional depths through which spiritual experience flows and is processed.",
+      "crayfish": "Emerging from the water, represents the primitive self emerging into spiritual awareness through the experience of darkness.",
+      "path_between_towers": "Represents the journey of the adept through the landscape of spiritual experience, navigating between opposing forces and beliefs.",
+      "shadow_of_hidden_things": "Infinite depth in which is stored power of One Infinite Creator. The shadow contains the hidden potential and power that the adept must navigate."
+    },
+    "correspondences": {
+      "kabbalah": {
+        "path": "The 29th path connecting Netzach (Victory) and Malkuth (Kingdom) on the Tree of Life.",
+        "hebrew_letter": "Qoph (Back of Head) - representing the subconscious and the hidden aspects of consciousness.",
+        "meaning": "Back of Head - symbolizing the subconscious mind and the hidden spiritual influences that operate below conscious awareness."
+      },
+      "planets": {
+        "note": "Spirit archetypes (15-21) correspond to the spiritual complex cycle; planetary associations are not explicitly detailed by Ra for individual Spirit archetypes, though the Moon is associated with this archetype."
+      },
+      "polarity": {
+        "assignment": "Spirit archetypes transcend gender polarity assignments that apply to Mind and Body archetypes; spirit is androgynous in its nature.",
+        "relationship": "The Experience of Spirit is by far the more manifest of influences upon the polarity of the adept, affecting both positive and negative paths differently."
+      },
+      "element": {
+        "note": "Spirit archetypes operate beyond the four elements (earth, air, fire, water) that characterize Mind and Body complexes, though water imagery appears prominently in the Moon card."
+      }
+    },
+    "function_in_evolution": {
+      "role": "Eighteenth archetype, representing spirit's experience; part of the spiritual complex cycle (archetypes 15-21).",
+      "moon_influence": "By far more manifest of influences upon polarity of adept. The Experience of Spirit, called the Moon, is the primary arena where the adept's polarization is tested and developed.",
+      "shadow_work": "Even most unhappy experiences may be worked with until light equaling brightest noon descends. The adept must navigate the shadows of spiritual experience, discriminating truth from falsity.",
+      "positive_illumination": "Positive or service-to-others illumination occurs when light descends upon adept. With the discrimination possible in shadow, experiences can be worked with until positive illumination has occurred.",
+      "negative_satisfaction": "Service-to-self adept satisfies itself with shadows and, grasping light of day, will toss back head in grim laughter, preferring darkness. The negative adept chooses shadows over light.",
+      "relationship_to_catalyst": "Due to the Catalyst of each adept, the adept may begin to pick and choose that into which it shall look further. The Experience is where catalyst is processed and becomes experience.",
+      "relationship_to_significator": "The Experience of Spirit influences how the Significator (the living entity) either radiates or absorbs love and light of the One Infinite Creator, based on how the adept navigates the moonlight.",
+      "moonlight_deception": "The moonlight offers either a true picture seen in shadow or chimera and falsity. The power of falsity is deep as is the power to discern truth from shadow.",
+      "adept_work": "The adept is working with the power of hidden things illuminated by that which can be false or true. To embrace falsity, to know it, to seek it, and to use it gives a power that is most great.",
+      "shadow_power": "The shadow of hidden things is an infinite depth in which is stored the power of the One Infinite Creator. The adept must navigate this shadow to access its power.",
+      "polarity_determination": "The Experience of Spirit is where the adept's polarization is most strongly influenced - whether they choose the light of the sun (positive) or remain in the shadows (negative).",
+      "majority_path": "By far, the majority of adepts remain groping in the moonlight and this light can deceive as well as uncover hidden mystery. Few there are which are successful in grasping the light of the sun."
+    },
+    "key_teachings": [
+      "The Experience of the Spirit, that which you have called the Moon, is then, by far, the more manifest of influences upon the polarity of the adept.",
+      "Even the most unhappy of experiences, shall we say, which seem to occur in the Catalyst of the adept, seen from the viewpoint of the spirit, may, with the discrimination possible in shadow, be worked with until light equaling the light of brightest noon descends upon the adept and positive or service-to-others illumination has occurred.",
+      "The service-to-self adept will satisfy itself with the shadows and, grasping the light of day, will toss back the head in grim laughter, preferring the darkness.",
+      "The moonlight, then, offers either a true picture seen in shadow or chimera and falsity.",
+      "The power of falsity is deep as is the power to discern truth from shadow.",
+      "The shadow of hidden things is an infinite depth in which is stored the power of the One Infinite Creator."
+    ]
+  }
+}

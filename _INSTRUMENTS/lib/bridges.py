@@ -29,11 +29,12 @@ def is_valid_bridge_type(bridge_type: str) -> bool:
 
 
 def motifs_root() -> Path:
-    return find_repo_root() / "_CREATION" / "motifs"
+    from .paths import vault_dir
+    return vault_dir() / "_Motifs"
 
 
 def discover_motifs() -> list[Holon]:
-    """List all motif holons under _CREATION/motifs/."""
+    """List all motif holons under the KB's _Motifs/ directory (per 08.8.20: _CREATION/_Motifs/)."""
     root = motifs_root()
     motifs: list[Holon] = []
     if not root.exists():
@@ -58,14 +59,30 @@ def find_motif(motif_id: str) -> Optional[Holon]:
 
 
 def _ensure_bridges_list(meta: dict) -> list[dict]:
-    """Ensure relations.semantic.bridges is a list and return it."""
-    relations = meta.setdefault("relations", {})
-    semantic = relations.setdefault("semantic", {})
-    bridges = semantic.setdefault("bridges", [])
+    """Ensure edges.bridges (v3.1, primary) is a list and return it.
+
+    Also mirrors to relations.semantic.bridges (legacy) for backward compatibility
+    with older readers. New code should read from edges.bridges first, falling
+    back to relations.semantic.bridges.
+    """
+    edges = meta.setdefault("edges", {})
+    bridges = edges.setdefault("bridges", [])
     if not isinstance(bridges, list):
         bridges = []
-        semantic["bridges"] = bridges
+        edges["bridges"] = bridges
+    # Mirror to legacy location for backward compat
+    relations = meta.setdefault("relations", {})
+    semantic = relations.setdefault("semantic", {})
+    semantic["bridges"] = bridges
     return bridges
+
+
+def _read_bridges(meta: dict) -> list[dict]:
+    """Read bridges from edges.bridges (v3.1) or fall back to legacy location."""
+    bridges = meta.get("edges", {}).get("bridges")
+    if bridges is None:
+        bridges = meta.get("relations", {}).get("semantic", {}).get("bridges", []) or []
+    return bridges if isinstance(bridges, list) else []
 
 
 def add_bridge(
@@ -85,7 +102,8 @@ def add_bridge(
     """Add a typed bridge from source_id to target_id.
 
     Returns (success, message). Writes the bridge into source holon's
-    relations.semantic.bridges and (if bidirectional) the reverse holon too.
+    edges.bridges (v3.1, primary) and (if bidirectional) the reverse holon too.
+    Also mirrors to relations.semantic.bridges for backward compatibility.
     """
     if not is_valid_bridge_type(bridge_type):
         return False, f"Invalid bridge_type: {bridge_type}"
@@ -119,12 +137,16 @@ def add_bridge(
     if rationale_ref:
         bridge_entry["rationale_ref"] = rationale_ref
 
-    # Write to source
+    # Write to source (with provenance)
     bridges = _ensure_bridges_list(source.meta)
     if any(b.get("target") == bridge_entry["target"] and b.get("type") == bridge_type for b in bridges):
         return False, f"Bridge already exists: {source.holon_id} --[{bridge_type}]--> {target.holon_id}"
     bridges.append(bridge_entry)
-    write_meta(source.path, source.meta)
+    from .holon import write_meta_with_provenance
+    write_meta_with_provenance(source.path, source.meta, agent="holos-cli",
+                                action="bridge-added", target=f"edges.bridges:{target.holon_id}",
+                                status=established_by, bridge_type=bridge_type,
+                                confidence=confidence)
 
     # Reverse-write if bidirectional
     if directionality == "bidirectional" and bridge_type != "archetypal_motif":
@@ -133,7 +155,10 @@ def add_bridge(
             rev_entry = dict(bridge_entry)
             rev_entry["target"] = source.holon_id
             rev_bridges.append(rev_entry)
-            write_meta(target.path, target.meta)
+            write_meta_with_provenance(target.path, target.meta, agent="holos-cli",
+                                        action="bridge-added", target=f"edges.bridges:{source.holon_id}",
+                                        status=established_by, bridge_type=bridge_type,
+                                        confidence=confidence)
 
     return True, f"Bridge created: {source.holon_id} --[{bridge_type}]--> {target.holon_id}"
 
@@ -150,7 +175,7 @@ def list_bridges(holon_id: Optional[str] = None, *, bridge_type: Optional[str] =
         sources = list(discover_holons()) + discover_motifs()
 
     for h in sources:
-        bridges = h.meta.get("relations", {}).get("semantic", {}).get("bridges", []) or []
+        bridges = _read_bridges(h.meta)
         for b in bridges:
             if bridge_type and b.get("type") != bridge_type:
                 continue
@@ -173,7 +198,7 @@ def list_motif_instances(motif_id: str) -> list[str]:
     target_id = motif.holon_id or motif.slug
     instances: list[str] = []
     for h in discover_holons():
-        bridges = h.meta.get("relations", {}).get("semantic", {}).get("bridges", []) or []
+        bridges = _read_bridges(h.meta)
         for b in bridges:
             if b.get("type") == "archetypal_motif" and b.get("target") == target_id:
                 instances.append(h.holon_id)
@@ -201,7 +226,7 @@ def instantiate_motif(motif_id: str, holon_id: str, *, confidence: float = 0.5,
 
 def scaffold_motif(motif_slug: str, *, label: str = "", description: str = "",
                   domains: Optional[list[str]] = None, exemplars: Optional[list[str]] = None) -> tuple[bool, str]:
-    """Create a new motif holon under _CREATION/motifs/<slug>/ from seed parameters."""
+    """Create a new motif holon under _UNIVERSE/_Motifs/<slug>/ from seed parameters."""
     root = motifs_root()
     root.mkdir(parents=True, exist_ok=True)
     motif_dir = root / motif_slug

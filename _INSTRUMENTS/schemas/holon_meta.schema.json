@@ -2,13 +2,13 @@
   "$schema": "http://json-schema.org/draft-07/schema#",
   "$id": "https://civilizationos.local/schemas/holon-meta.json",
   "title": "Holon Meta Schema",
-  "description": "Unified Fractal-Holographic Meta Schema for HoloOS — v5.0 adds attractor-field topology (basin, resonance, actualized depth per dimension, potentiated target, drive strengths), archetypal_mind cycle topology (lesser+greater cycles), and cross-dimensional depth triples. v4.0+ features (QIM, Goldilocks Zone, tetra-axes IDs) remain fully supported.",
+  "description": "Holon metadata schema v6.0 — includes the 4-axis coordinate system (per 08.8 rev 2), the substrate-layer Law (per 08.8.7), and the involution-ground (per 06.2). Backward-compatible with v5.0 (all v5.0 fields retained).",
   "type": "object",
   "properties": {
     "holon_id": {
       "type": "string",
-      "pattern": "^H\\.(?:S\\d{2}[a-z]*|UL\\d{2}|UR\\d{2}|LL\\d{2}|LR\\d{2})\\.(?:S\\d{2}[a-z]*|UL\\d{2}|UR\\d{2}|LL\\d{2}|LR\\d{2}|T\\d{2}|UL|UR|LL|LR|Interior|Exterior)\\.[a-z0-9-]+$",
-      "description": "Self-derivatory ID: H.{axis1}.{axis2}.{slug} — v4.0 tetra-axes format accepts scale (S##), quadrant-prefixed scale (UL##/UR##/LL##/LR##), or type (T##). Backward-compatible with v3.1 (UL/UR/LL/LR/Interior/Exterior/T## second axis)."
+      "pattern": "^H\\.(?:(?:S\\d{2}[a-z]*|UL\\d{2}|UR\\d{2}|LL\\d{2}|LR\\d{2}|UL\\d{2}\\.UR\\d{2}\\.LL\\d{2}\\.LR\\d{2})\\.(?:S\\d{2}[a-z]*|UL\\d{2}|UR\\d{2}|LL\\d{2}|LR\\d{2}|T\\d{2}|UL|UR|LL|LR|Interior|Exterior)\\.[a-z0-9-]+|(?:N(?:-\\d+)?)\\.D[1-7]\\.S[1-7]\\.C\\d+(?:\\.\\d+)?\\.[GSC](?:/[GSC])*\\.[a-z0-9-]+)$",
+      "description": "The holon's unique ID. Two formats supported: (1) Legacy: H.{scale_code}.{type_code}.{slug} (e.g. H.S11.T01.india); (2) Canonical (per 08.8 rev 2): H.{octave}.D{density}.S{sub_density}.C{collectivity}.R{realm}.{slug} (e.g. H.N.D3.S3.C9.G.india). The canonical format is preferred for new holons."
     },
     "framework_plugins": {
       "type": "array",
@@ -71,8 +71,16 @@
     "holon_type": {
       "type": "string",
       "enum": [
+        "General-Holon",
+        "General-Science",
+        "Specific-Holon",
+        "aesthetic_movement",
+        "argument",
+        "artwork",
         "astronomical",
         "atom",
+        "biological_species",
+        "biological_structure",
         "biome",
         "biosphere",
         "building",
@@ -80,22 +88,33 @@
         "civilization",
         "civilization_bloc",
         "concept",
+        "contemplative_practice",
+        "crisis_theater",
         "cross_domain_pattern",
         "culture_aesthetic",
         "demographic",
+        "discipline",
         "document",
         "economy",
         "ecosystem",
+        "ecosystem_type",
+        "environmental_ecological",
+        "epistemic_practice",
         "eukaryotic_cell",
         "family",
+        "formal_system",
         "galaxy",
         "galaxy_cluster",
-        "ideology",
+        "genre",
         "identity_group",
+        "ideology",
         "inter_govt_org",
         "knowledge_epistemic",
         "language",
         "legal_document",
+        "legal_juridical",
+        "mathematical_object",
+        "metaphysical_position",
         "metropolitan",
         "military_coercive",
         "molecule",
@@ -103,17 +122,24 @@
         "multicellular_organism",
         "neighborhood",
         "network",
+        "network_relational",
+        "ontological_category",
         "organic_chemistry",
         "organization",
+        "paradigm",
         "person",
+        "phenomenal_state",
         "place_geographic",
         "planet",
         "planetary_system",
         "polity",
         "population",
         "prokaryotic_cell",
+        "proof",
         "religion",
+        "research_investigation",
         "role",
+        "scientific_theory",
         "species",
         "state",
         "stellar_structure",
@@ -161,7 +187,10 @@
       "description": "Unified relational index: single parent, typed children, semantic links, bridges, precomputed subjects",
       "properties": {
         "parent": {
-          "type": ["string", "null"],
+          "type": [
+            "string",
+            "null"
+          ],
           "description": "Single canonical parent holon_id (replaces superstrate + general_parent + canonical_parent + parent_holon_id)"
         },
         "children": {
@@ -169,17 +198,23 @@
           "properties": {
             "interior": {
               "type": "array",
-              "items": {"type": "string"},
+              "items": {
+                "type": "string"
+              },
               "description": "UL/LL child holon_ids (interior-individual/collective)"
             },
             "exterior": {
               "type": "array",
-              "items": {"type": "string"},
+              "items": {
+                "type": "string"
+              },
               "description": "UR/LR child holon_ids (exterior-individual/collective)"
             },
             "collective": {
               "type": "array",
-              "items": {"type": "string"},
+              "items": {
+                "type": "string"
+              },
               "description": "Child holon_ids where quadrant is collective (LL/LR), alternative to interior/exterior split"
             }
           }
@@ -192,12 +227,31 @@
               "items": {
                 "type": "object",
                 "properties": {
-                  "id": {"type": "string"},
-                  "strength": {"type": "string", "enum": ["weak", "medium", "strong"]},
-                  "type": {"type": "string"},
-                  "direction": {"type": "string", "enum": ["bidirectional", "directed"]}
+                  "id": {
+                    "type": "string"
+                  },
+                  "strength": {
+                    "type": "string",
+                    "enum": [
+                      "weak",
+                      "medium",
+                      "strong"
+                    ]
+                  },
+                  "type": {
+                    "type": "string"
+                  },
+                  "direction": {
+                    "type": "string",
+                    "enum": [
+                      "bidirectional",
+                      "directed"
+                    ]
+                  }
                 },
-                "required": ["id"]
+                "required": [
+                  "id"
+                ]
               }
             },
             "influences": {
@@ -205,10 +259,21 @@
               "items": {
                 "type": "object",
                 "properties": {
-                  "id": {"type": "string"},
-                  "strength": {"type": "string", "enum": ["weak", "medium", "strong"]}
+                  "id": {
+                    "type": "string"
+                  },
+                  "strength": {
+                    "type": "string",
+                    "enum": [
+                      "weak",
+                      "medium",
+                      "strong"
+                    ]
+                  }
                 },
-                "required": ["id"]
+                "required": [
+                  "id"
+                ]
               }
             },
             "influenced_by": {
@@ -216,10 +281,21 @@
               "items": {
                 "type": "object",
                 "properties": {
-                  "id": {"type": "string"},
-                  "strength": {"type": "string", "enum": ["weak", "medium", "strong"]}
+                  "id": {
+                    "type": "string"
+                  },
+                  "strength": {
+                    "type": "string",
+                    "enum": [
+                      "weak",
+                      "medium",
+                      "strong"
+                    ]
+                  }
                 },
-                "required": ["id"]
+                "required": [
+                  "id"
+                ]
               }
             }
           }
@@ -229,22 +305,45 @@
           "items": {
             "type": "object",
             "properties": {
-              "id": {"type": "string"},
-              "type": {"type": "string"},
-              "weight": {"type": "number", "minimum": 0.0, "maximum": 1.0},
-              "notes": {"type": "string"},
-              "directionality": {"type": "string", "enum": ["bidirectional", "directed"]}
+              "id": {
+                "type": "string"
+              },
+              "type": {
+                "type": "string"
+              },
+              "weight": {
+                "type": "number",
+                "minimum": 0.0,
+                "maximum": 1.0
+              },
+              "notes": {
+                "type": "string"
+              },
+              "directionality": {
+                "type": "string",
+                "enum": [
+                  "bidirectional",
+                  "directed"
+                ]
+              }
             },
-            "required": ["id", "type"]
+            "required": [
+              "id",
+              "type"
+            ]
           }
         },
         "subjects": {
           "type": "array",
-          "items": {"type": "string"},
+          "items": {
+            "type": "string"
+          },
           "description": "Precomputed list of ALL related holon_ids (parent + children + semantic + bridges) for O(1) graph queries"
         }
       },
-      "required": ["parent"]
+      "required": [
+        "parent"
+      ]
     },
     "temporal": {
       "type": "object",
@@ -255,11 +354,17 @@
           "description": "Whether a _TIMELINE.yaml exists for this holon"
         },
         "last_event_date": {
-          "type": ["string", "null"],
+          "type": [
+            "string",
+            "null"
+          ],
           "description": "ISO date of the most recent timeline event"
         },
         "current_era": {
-          "type": ["string", "null"],
+          "type": [
+            "string",
+            "null"
+          ],
           "description": "Current era/epoch label for this holon (pre-computed from timeline)"
         },
         "schema_version": {
@@ -786,9 +891,272 @@
         }
       }
     },
+    "attractor_field": {
+      "type": "object",
+      "description": "Unified attractor-field A(H) = <A_M, A_P, A_G, Gamma> (Doc 20, schema v5.0). Computed by lib/attractor.py via `holos attractor compute`. Encodes the holon's homeostatic basin (A_M), latent-state basin (A_P), environmental coupling basin (A_G), coupling tensor in drive-space (Gamma), polarity disposition (pi), stable type class, Choice flag, 8-role archetypal loads, and stability filter result.",
+      "properties": {
+        "computed_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "ISO-8601 timestamp when the field was computed"
+        },
+        "A_M": {
+          "type": "object",
+          "description": "Matrix attractor (Doc 20 §3.1) — current homeostatic basin",
+          "properties": {
+            "magnitude": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0
+            },
+            "sign": {
+              "type": "integer",
+              "enum": [
+                -1,
+                0,
+                1
+              ],
+              "description": "-1=acceptor, 0=balanced, +1=donor"
+            }
+          },
+          "required": [
+            "magnitude",
+            "sign"
+          ]
+        },
+        "A_P": {
+          "type": "object",
+          "description": "Potentiator attractor (Doc 20 §3.2) — latent-state basin (reachable configs)",
+          "properties": {
+            "magnitude": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0
+            },
+            "sign": {
+              "type": "integer",
+              "enum": [
+                -1,
+                0,
+                1
+              ]
+            }
+          },
+          "required": [
+            "magnitude",
+            "sign"
+          ]
+        },
+        "A_G": {
+          "type": "object",
+          "description": "Great-Way attractor (Doc 20 §3.3) — environmental basin the holon can couple with",
+          "properties": {
+            "magnitude": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0
+            },
+            "sign": {
+              "type": "integer",
+              "enum": [
+                -1,
+                0,
+                1
+              ]
+            },
+            "polarity": {
+              "type": "string",
+              "enum": [
+                "STO",
+                "STS",
+                "neutral"
+              ]
+            }
+          },
+          "required": [
+            "magnitude",
+            "sign",
+            "polarity"
+          ]
+        },
+        "Gamma": {
+          "type": "object",
+          "description": "Coupling tensor (Doc 20 §3.4) — drive-vector (Ag, Cm, Er, Agp) on the 2-torus",
+          "properties": {
+            "Ag": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "description": "Agency — boundary contraction"
+            },
+            "Cm": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "description": "Communion — boundary expansion"
+            },
+            "Er": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "description": "Eros — upward ascent"
+            },
+            "Agp": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0,
+              "description": "Agape — downward grounding"
+            }
+          },
+          "required": [
+            "Ag",
+            "Cm",
+            "Er",
+            "Agp"
+          ]
+        },
+        "pi": {
+          "description": "Polarity disposition in [-1, +1] (Doc 20 §4). null = noble (closed valence).",
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": -1.0,
+          "maximum": 1.0
+        },
+        "type_class": {
+          "type": "string",
+          "description": "Stable type label (e.g. 'sharer-sto', 'strong-donor-sts', 'noble-graduated', 'transient')",
+          "examples": [
+            "sharer-sto",
+            "strong-donor-sto",
+            "weak-acceptor-sts",
+            "noble-graduated",
+            "noble-sinkhole",
+            "transient"
+          ]
+        },
+        "choice_flag": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "enum": [
+            null,
+            "graduated",
+            "sinkhole",
+            "reopened"
+          ],
+          "description": "Choice flag disambiguating noble closure (Doc 20 §4, doc 10 §5)"
+        },
+        "archetypal_loads": {
+          "type": "object",
+          "description": "8-role archetypal load vector (Doc 20 §5) — Loop A: M,C,P,E; Loop B: S,T,G,Ch",
+          "properties": {
+            "M": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0
+            },
+            "P": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0
+            },
+            "C": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0
+            },
+            "E": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0
+            },
+            "S": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0
+            },
+            "T": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0
+            },
+            "G": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0
+            },
+            "Ch": {
+              "type": "number",
+              "minimum": 0.0,
+              "maximum": 1.0
+            }
+          },
+          "required": [
+            "M",
+            "P",
+            "C",
+            "E",
+            "S",
+            "T",
+            "G",
+            "Ch"
+          ]
+        },
+        "stability": {
+          "type": "object",
+          "description": "Stability filter result (Doc 20 §6, doc 11 §4) — stable type iff all three true",
+          "properties": {
+            "self_consistent": {
+              "type": "boolean"
+            },
+            "bondable": {
+              "type": "boolean"
+            },
+            "persistent": {
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "self_consistent",
+            "bondable",
+            "persistent"
+          ]
+        },
+        "basin_topology": {
+          "type": "string",
+          "enum": [
+            "sto-delocalized",
+            "sts-localized",
+            "noble-collapsed",
+            "transient"
+          ],
+          "description": "Basin topology (Doc 20 §7, J1). Computed by attractor.basin_topology()."
+        },
+        "last_recomputed_at": {
+          "type": "string",
+          "format": "date-time",
+          "description": "When the field was last recomputed (distinct from computed_at which is initial)."
+        }
+      },
+      "required": [
+        "computed_at",
+        "A_M",
+        "A_P",
+        "A_G",
+        "Gamma",
+        "pi",
+        "type_class",
+        "archetypal_loads",
+        "stability",
+        "choice_flag"
+      ]
+    },
     "archetypal_mind": {
       "type": "object",
-      "description": "Unified cycle topology block \u2014 consolidates metabolic/evolutionary/drives into Lesser+Greater cycle architecture",
+      "description": "Unified cycle topology block — consolidates metabolic/evolutionary/drives into Lesser+Greater cycle architecture",
       "properties": {
         "ground": {
           "type": "object",
@@ -1079,8 +1447,9 @@
                 },
                 "atman_project": {
                   "type": "object",
+                  "description": "8 Atman defense mechanisms (synced with atman_defenses.yaml). Preserves the Significator against transformation pressure.",
                   "properties": {
-                    "rationalization": {
+                    "denial": {
                       "type": "object",
                       "properties": {
                         "active": {
@@ -1096,7 +1465,7 @@
                         }
                       }
                     },
-                    "isolation": {
+                    "projection": {
                       "type": "object",
                       "properties": {
                         "active": {
@@ -1112,7 +1481,7 @@
                         }
                       }
                     },
-                    "desacralizing": {
+                    "splitting": {
                       "type": "object",
                       "properties": {
                         "active": {
@@ -1128,7 +1497,71 @@
                         }
                       }
                     },
-                    "substitution": {
+                    "reaction_formation": {
+                      "type": "object",
+                      "properties": {
+                        "active": {
+                          "type": "boolean"
+                        },
+                        "intensity": {
+                          "type": "number",
+                          "minimum": 0.0,
+                          "maximum": 1.0
+                        },
+                        "signature": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "sublimation": {
+                      "type": "object",
+                      "properties": {
+                        "active": {
+                          "type": "boolean"
+                        },
+                        "intensity": {
+                          "type": "number",
+                          "minimum": 0.0,
+                          "maximum": 1.0
+                        },
+                        "signature": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "dissociation": {
+                      "type": "object",
+                      "properties": {
+                        "active": {
+                          "type": "boolean"
+                        },
+                        "intensity": {
+                          "type": "number",
+                          "minimum": 0.0,
+                          "maximum": 1.0
+                        },
+                        "signature": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "idealization": {
+                      "type": "object",
+                      "properties": {
+                        "active": {
+                          "type": "boolean"
+                        },
+                        "intensity": {
+                          "type": "number",
+                          "minimum": 0.0,
+                          "maximum": 1.0
+                        },
+                        "signature": {
+                          "type": "string"
+                        }
+                      }
+                    },
+                    "devaluation": {
                       "type": "object",
                       "properties": {
                         "active": {
@@ -1486,7 +1919,12 @@
         },
         "symmetry_geometry_l": {
           "type": "string",
-          "enum": ["s", "p", "d", "f"],
+          "enum": [
+            "s",
+            "p",
+            "d",
+            "f"
+          ],
           "description": "Azimuthal quantum number l — subshell symmetry type (s=spherical, p=axial, d=planar, f=complex)"
         },
         "relational_alignment_ml": {
@@ -1495,7 +1933,11 @@
         },
         "polarity_ms": {
           "type": "string",
-          "enum": ["STO", "STS", "undetermined"],
+          "enum": [
+            "STO",
+            "STS",
+            "undetermined"
+          ],
           "description": "Spin polarity ms — teleological spin orientation (STO=service-to-others, STS=service-to-self)"
         },
         "holonic_charge_z": {
@@ -1510,7 +1952,13 @@
         },
         "bonding_type": {
           "type": "string",
-          "enum": ["ionic", "covalent", "coordinate", "metallic", "undetermined"],
+          "enum": [
+            "ionic",
+            "covalent",
+            "coordinate",
+            "metallic",
+            "undetermined"
+          ],
           "description": "Primary bonding strategy — governs how this holon forms relationships with other holons. Ionic=donor/acceptor transfer, covalent=shared catalyst exchange, coordinate=asymmetric contribution, metallic=delocalized collective bonding."
         },
         "active_bonds": {
@@ -1525,7 +1973,13 @@
               },
               "bond_type": {
                 "type": "string",
-                "enum": ["ionic", "covalent", "coordinate", "metallic", "undetermined"],
+                "enum": [
+                  "ionic",
+                  "covalent",
+                  "coordinate",
+                  "metallic",
+                  "undetermined"
+                ],
                 "description": "Type of bond with this partner"
               },
               "strength": {
@@ -1535,11 +1989,19 @@
                 "description": "Bond strength from 0.0 (weak/incipient) to 1.0 (fully established)"
               }
             },
-            "required": ["target_holon_id", "bond_type", "strength"]
+            "required": [
+              "target_holon_id",
+              "bond_type",
+              "strength"
+            ]
           }
         }
       },
-      "required": ["boundary_depth_n", "symmetry_geometry_l", "polarity_ms"]
+      "required": [
+        "boundary_depth_n",
+        "symmetry_geometry_l",
+        "polarity_ms"
+      ]
     },
     "goldilocks_zone": {
       "type": "object",
@@ -1575,88 +2037,198 @@
         },
         "pathology_state": {
           "type": "string",
-          "enum": ["none", "isolation", "confluence", "retroflection", "projection", "undetermined"],
+          "enum": [
+            "none",
+            "isolation",
+            "confluence",
+            "retroflection",
+            "projection",
+            "undetermined"
+          ],
           "description": "Current contact boundary pathology state — determined by Cc relative to Cc_min and Cc_max thresholds"
         },
         "scale_transition_status": {
           "type": "string",
-          "enum": ["stable", "valence_sharing", "orbital_hybridization", "shell_promotion", "undetermined"],
+          "enum": [
+            "stable",
+            "valence_sharing",
+            "orbital_hybridization",
+            "shell_promotion",
+            "undetermined"
+          ],
           "description": "Scale transition status — describes the current phase of holonic scale transformation (analogous to electron orbital transitions)"
         }
       }
     },
-    "attractor_field": {
+    "provenance": {
       "type": "object",
-      "description": "Attractor-field topology — describes the holon's position in ontological space: what content it has actualized (traversed), what it is moving toward (potentiated), and its resonance with the attractor landscape. Stores as _attractor.yaml inside the holon directory.",
+      "description": "Provenance block — the memory of this holon's own derivation (Epistemology Doc 0 §4). Tracks anchor docs, derivation pattern, validation status, and open joints.",
       "properties": {
-        "attractor_basin": {
-          "type": "string",
-          "pattern": "^D[1-7]-S[1-7]-(UL|UR|LL|LR)$",
-          "description": "Current topographic position label (density-subdensity-quadrant), e.g. D3-S2-UL"
+        "anchor_docs": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "Canonical doc IDs grounding this holon (e.g. ['06', '07'])"
         },
-        "resonance_strength": {
+        "derivation_pattern": {
+          "type": "string",
+          "enum": [
+            "structural-mirroring",
+            "fractal-recursion",
+            "invariant-vs-decoration",
+            "witness-corroboration",
+            "none"
+          ]
+        },
+        "validation_status": {
+          "type": "string",
+          "enum": [
+            "validated",
+            "proposed",
+            "hypothesis",
+            "rejected",
+            "unvalidated"
+          ]
+        },
+        "open_joints": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "description": "J-IDs of open joints affecting this holon (e.g. ['J1', 'J4'])"
+        },
+        "witnesses": {
+          "type": "array",
+          "items": {
+            "type": "object"
+          }
+        },
+        "last_validated_at": {
+          "type": "string",
+          "format": "date-time"
+        }
+      }
+    },
+    "synthesis_status": {
+      "type": "string",
+      "enum": [
+        "ai-draft",
+        "canonical-hypothesis",
+        "canonical",
+        "superseded"
+      ],
+      "default": "ai-draft",
+      "description": "Epistemology status ladder (Doc 0 §5). Every holon carries its admission status."
+    },
+    "coordinate": {
+      "type": "object",
+      "description": "The 4-axis coordinate (per Doc 08.8 rev 2). V=⟨O,D,S⟩, C, R. N is a query parameter.",
+      "properties": {
+        "octave": {
+          "type": "string",
+          "description": "The Octave (O sub-axis of Verticality). N-3, N-2, N-1, N, N+1, etc.",
+          "default": "N"
+        },
+        "density": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 7,
+          "description": "The Densification (D sub-axis of Verticality). D1-D7 (VIBGYOR)."
+        },
+        "sub_density": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 7,
+          "description": "The Sub-Density (S sub-axis of Verticality). 1-7 (fractal position).",
+          "default": 1
+        },
+        "collectivity": {
           "type": "number",
-          "minimum": 0.0,
-          "maximum": 1.0,
-          "description": "Overall resonance strength 0.0-1.0, computed from drives and actualized depth"
+          "minimum": 0,
+          "description": "The Collectivity (C axis). log10(constituent_count). 0=individual, 9=civilization.",
+          "default": 0.0
         },
-        "actualized_depth": {
-          "type": "object",
-          "description": "Per-dimension depth already traversed (1-19 per dimension). Any holon contains all three dimensions; this tracks how far each has been actualized.",
-          "properties": {
-            "causal": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 19,
-              "description": "Depth within the causal dimension (interior-formless quality palette)"
-            },
-            "subtle": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 19,
-              "description": "Depth within the subtle dimension (interior-archetypal pattern library)"
-            },
-            "gross": {
-              "type": "integer",
-              "minimum": 1,
-              "maximum": 19,
-              "description": "Depth within the gross dimension (exterior-manifest expression)"
-            }
-          }
-        },
-        "potentiated_target": {
+        "realm": {
           "type": "string",
-          "description": "Next attractor position the holon is moving toward (D-S-Q format)"
-        },
-        "drives": {
-          "type": "object",
-          "description": "Normalised drive strengths (0.0-1.0) for the four universal drives",
-          "properties": {
-            "eros": {
-              "type": "number",
-              "minimum": 0.0,
-              "maximum": 1.0,
-              "description": "Vertical-upward drive (transcendence, aspiration toward higher attractors)"
-            },
-            "agape": {
-              "type": "number",
-              "minimum": 0.0,
-              "maximum": 1.0,
-              "description": "Vertical-downward drive (integration, stabilising lower attractors)"
-            },
-            "agency": {
-              "type": "number",
-              "minimum": 0.0,
-              "maximum": 1.0,
-              "description": "Horizontal-individual drive (boundary preservation, self-differentiation)"
-            },
-            "communion": {
-              "type": "number",
-              "minimum": 0.0,
-              "maximum": 1.0,
-              "description": "Horizontal-collective drive (field coupling, resonance with whole)"
-            }
+          "enum": [
+            "Gross",
+            "Subtle",
+            "Causal",
+            "G/S",
+            "S/C",
+            "G/S/C"
+          ],
+          "description": "The Realm-Placement (R axis). Within-octave dimensional layer.",
+          "default": "Gross"
+        }
+      }
+    },
+    "verticality": {
+      "type": "string",
+      "description": "The verticality label (auto-computed): {octave}.D{density}.S{sub_density}. e.g. 'N.D3.S3'."
+    },
+    "ray": {
+      "type": "string",
+      "enum": [
+        "Red",
+        "Orange",
+        "Yellow",
+        "Green",
+        "Blue",
+        "Indigo",
+        "Violet"
+      ],
+      "description": "The VIBGYOR ray (auto-computed from density)."
+    },
+    "substrate": {
+      "type": "string",
+      "description": "The substrate type (auto-computed from density). e.g. 'neural', 'biological', 'elemental'."
+    },
+    "veil_status": {
+      "type": "string",
+      "enum": [
+        "absent",
+        "active",
+        "thinning",
+        "dissolved"
+      ],
+      "description": "The Veil status (auto-computed from density). Per 08.8.3 §4.2."
+    },
+    "substrate_layer_law": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "enum": [
+        "free_will",
+        "love",
+        "light",
+        null
+      ],
+      "description": "Which Primal Distortion this density's substrate-layer carries (auto-computed, per 08.8.7 §6.2). D1→free_will, D2→love, D3→light, D4+→null."
+    },
+    "involution_ground": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "description": "The involutionary ground (auto-computed, per 06.2 §5.4.4). Records the prior-octave weight carried by each substrate-layer.",
+      "properties": {
+        "octaves": {
+          "type": "array",
+          "items": {
+            "type": "string"
           }
+        },
+        "total_weight": {
+          "type": "string"
+        },
+        "veil_status": {
+          "type": "string"
+        },
+        "substrate_composition": {
+          "type": "object"
         }
       }
     }
@@ -1716,5 +2288,6 @@
         "components"
       ]
     }
-  ]
+  ],
+  "version": "6.0"
 }

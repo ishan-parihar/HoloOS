@@ -40,12 +40,27 @@ provisional and permanently grounded.
 |---|---|
 | [`0_Method_of_Holonic_Inquiry.md`](./0_Method_of_Holonic_Inquiry.md) | The master frame: the waterfall, the closed loop, and how epistemology grounds ontology. |
 | [`1_Grounding_Discipline.md`](./1_Grounding_Discipline.md) | The derivation rules: trusted-anchor, derive-don't-borrow, witnesses-not-sources, cosmological scope, modelable boundary. |
-| [`2_Red_Team_Protocol.md`](./2_Red_Team_Protocol.md) | Fabrication detection: the felt-mismatch trigger, the five failure-modes checklist, validation-joints gating, contamination tracking. |
+| [`2_Red_Team_Protocol.md`](./2_Red_Team_Protocol.md) | Fabrication detection: the felt-mismatch trigger (Structural Inconsistency Signal), the five failure-modes checklist, validation-joints gating, contamination tracking. |
 | [`3_Derivation_Patterns.md`](./3_Derivation_Patterns.md) | The constructive methods: fractal recursion, structural mirroring, invariant-vs-decoration. |
 | [`4_Type_Validation_Protocol.md`](./4_Type_Validation_Protocol.md) | How to validate ontological *types* at any scale without breaking under complexity. |
-| [`4_Investigation_Protocol.md`](./4_Investigation_Protocol.md) | The complete R&D workflow: question → scaffold → ingest → ground → compute → analyze → synthesize → record. The operational bridge between epistemology and ontology. |
-| [`5_Domain_Mapping_Methodology.md`](./5_Domain_Mapping_Methodology.md) | The method for translating domain phenomena into holonic components — the 8 roles as universal mapping categories, the translation rules, the orthogonality test. |
-| [`6_Falsification_Criteria.md`](./6_Falsification_Criteria.md) | What would disprove the theory, testable predictions at each scale, the demarcation criterion, and how to handle partial falsification. |
+| [`5_Active_Refactor_Methodology.md`](./5_Active_Refactor_Methodology.md) | **The successor-agent-ready method for refactoring/updating ontology docs in real-time.** Read this BEFORE any refactor pass. Formalizes the 5-act pattern (Audit → Articulate → Reconcile → Apply → Document). |
+| [`6_Holonic_Semantics_Protocol.md`](./6_Holonic_Semantics_Protocol.md) | **The linguistic discipline for clinically-scientific holonic-science work.** All ontological documentation must use holonically-universal semantics (not D3-human-experiential terms). Defines how to parse user redirections and apply universal terminology. Read this BEFORE writing any ontological documentation. |
 | [`provenance/dual_metabolism_derivation.md`](./provenance/dual_metabolism_derivation.md) | The worked record of how the current dual-metabolism ontology was derived — the case study every agent ingests before touching ontology. |
 
 *Method is how we earn the right to the map. The map is `02_Ontology/`.*
+
+---
+
+## For successor agents (no context-memory)
+
+If you are a new AI agent starting work on HoloOS with no context-memory from previous
+sessions, follow this protocol:
+
+1. **Read `5_Active_Refactor_Methodology.md` first.** It tells you HOW to do the work (the 5-act pattern).
+2. **Read `6_Holonic_Semantics_Protocol.md` second.** It tells you WHAT LANGUAGE to use (holonically-universal semantics, not D3-human-experiential terms).
+3. **Read `_THEORY/02_Ontology/OPEN_JOINTS.md` third.** This is the CANONICAL open-joints register — 120+ open joints across 20+ doc series, with status (open/resolved), priority, and source-doc references. This is your research agenda.
+4. **Read the most recent ontology doc** (currently `08.8.25_Holonic_Dynamics_Grounded_in_Reality.md`) for the current best understanding.
+5. **Check the worklog** (`/home/z/my-project/worklog.md`) for the most recent refactor pass and any standing user instructions.
+6. **Apply the 5-act pattern** (Audit → Articulate → Reconcile → Apply → Document) to your work.
+7. **Use holonically-universal semantics** as the primary language. D3-human-experiential terms are permitted only as annotated equivalents.
+8. **Honor standing user instructions.** (Currently: the CLI upgrade is approved and in progress. The ontology is being finalized before KB R&D begins.)

@@ -230,6 +230,33 @@ def write_meta(holon_path: Path, meta: dict) -> None:
     tmp.replace(meta_path)
 
 
+def write_meta_with_provenance(holon_path: Path, meta: dict, *, agent: str,
+                                 action: str, target: str,
+                                 status: Optional[str] = None, **extra) -> None:
+    """Write _meta.yaml AND emit a provenance event to _kb_events.jsonl.
+
+    Phase 0 fix: wire kb.append_event into semantic write paths. Use this for
+    writes that change the holon's ontological state (attractor field, edges,
+    bridges, metabolic state, synthesis status). Do NOT use for bulk migrations
+    or low-level reformatting — those should call write_meta directly.
+
+    Parameters
+    ----------
+    holon_path : path to the holon directory
+    meta       : the full meta dict to write
+    agent      : name of the agent/tool making the change (e.g. "holos-cli", "claude-opus")
+    action     : short verb describing the change (e.g. "attractor-field-computed")
+    target     : the meta field/path affected (e.g. "attractor_field", "edges.bridges")
+    status     : optional status string (e.g. the new synthesis_status)
+    **extra    : additional provenance fields (e.g. pi=0.61, choice_flag="graduated")
+    """
+    write_meta(holon_path, meta)
+    # Import here to avoid circular import (kb imports from holon indirectly)
+    from .kb import append_event
+    append_event(holon_path, agent=agent, action=action, target=target,
+                 status=status, **extra)
+
+
 def compute_canonical_path(holon_path: Path) -> str:
     try:
         return str(holon_path.relative_to(find_repo_root()))

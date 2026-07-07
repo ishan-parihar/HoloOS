@@ -1,0 +1,338 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://holoos.local/schemas/theory_doc_v2.schema.json",
+  "title": "HoloOS _THEORY Doc-Holon Schema v2.0",
+  "description": "The canonical schema for ALL markdown docs in _THEORY/. Each doc IS a holon (a doc-holon) with the 8 functional roles (M·P·C·E·S·T·G·Ch), the 4-axis coordinate (V/C/R/N), typed-edge graphical relations, stratified influences, health metrics (G_z/P_z), and self-evolution. Per 08.8.34. This schema is general for ALL _THEORY/ docs (epistemology, ontology, witnesses, applications, instrumentation, archive, and future subdirs) — the realm is discoverable from the filesystem, not hardcoded.",
+  "type": "object",
+  "required": ["doc_holon"],
+  "properties": {
+    "doc_holon": {
+      "type": "object",
+      "description": "The doc-holon block — the canonical v2.0 frontmatter. Contains the 8 functional roles, the 4-axis coordinate, the typed-edge relations, the stratified influences, the health metrics, and the self-evolution mechanism.",
+      "required": ["significator", "great_way", "choice"],
+      "properties": {
+        "significator": {
+          "type": "object",
+          "description": "S — the doc's persistent identity (the greater-cycle Significator).",
+          "required": ["doc_id", "thesis_statement"],
+          "properties": {
+            "doc_id": {
+              "type": "string",
+              "pattern": "^[A-Z][A-Z0-9_-]*([.-][A-Z0-9_-]+)*$",
+              "description": "The doc's stable ID for cross-referencing. Uppercase with hyphens or dots (e.g., 'W-LOO-HS', 'TD-HOLON-V2', 'GS-PSYCHOLOGY')."
+            },
+            "thesis_statement": {
+              "type": "string",
+              "description": "A one-sentence statement of the doc's main claim. This is the doc's persistent identity — what it asserts."
+            },
+            "subtitle": {
+              "type": "string",
+              "description": "A one-line description for display in doc listings and the lens."
+            },
+            "synthesis_status": {
+              "type": "string",
+              "enum": ["canonical", "canonical-hypothesis", "witness", "ai-draft", "human-draft", "reviewed", "published", "draft-for-approval", "audit", "stub"],
+              "description": "The doc's epistemic status. 'canonical' = trusted anchor; 'canonical-hypothesis' = derived thesis that survived red-team; 'witness' = witness-tradition doc; 'audit' = process audit (should be archived); 'stub' = placeholder."
+            },
+            "holon_id": {
+              "type": "string",
+              "description": "The holon_id this doc belongs to (for meta-theory holons, e.g., 'meta-theory-core')."
+            }
+          }
+        },
+        "great_way": {
+          "type": "object",
+          "description": "G — the doc's operating environment (the greater-cycle Great Way).",
+          "required": ["subdir"],
+          "properties": {
+            "subdir": {
+              "type": "string",
+              "description": "The _THEORY/ subdirectory the doc belongs to (e.g., '02_Ontology'). The validator discovers valid subdirs from the filesystem — NOT hardcoded."
+            },
+            "realm": {
+              "type": "string",
+              "description": "The realm label (derived from the subdir). E.g., 'ontological_architecture' for '02_Ontology'. The validator discovers valid realms from the filesystem — NOT hardcoded."
+            },
+            "framework_version": {
+              "type": "string",
+              "description": "The framework version this doc was authored against (e.g., 'post-08.8.34')."
+            },
+            "framework_lens": {
+              "type": "string",
+              "description": "The framework lens active when this doc was authored (e.g., 'V/C/R/N coordinate system')."
+            }
+          }
+        },
+        "choice": {
+          "type": "object",
+          "description": "Ch — the doc's directional commitment (the greater-cycle Choice).",
+          "required": ["scope_notice"],
+          "properties": {
+            "scope_notice": {
+              "type": "string",
+              "enum": ["canonical", "process-artifact", "hybrid", "provenance-only"],
+              "description": "The doc's scope classification. 'canonical' = foundational thesis/antithesis/anchor; 'process-artifact' = audit/draft/correction; 'hybrid' = both (use canonical_sections); 'provenance-only' = archived."
+            },
+            "directional_commitment": {
+              "type": "string",
+              "description": "A one-sentence statement of the doc's directional commitment — what it commits to."
+            },
+            "canonical_sections": {
+              "type": "array",
+              "items": {"type": "string"},
+              "description": "For hybrid docs: the section numbers that are CANONICAL THESIS (the rest are process-artifact). Required if scope_notice is 'hybrid'."
+            }
+          }
+        },
+        "lesser_cycle": {
+          "type": "object",
+          "description": "The doc's content-metabolism (M·P·C·E).",
+          "properties": {
+            "matrix": {
+              "type": "object",
+              "description": "M — the doc's current articulation.",
+              "properties": {
+                "thesis": {"type": "string", "description": "The doc's main claim (one sentence)."},
+                "body_length": {"type": "integer", "description": "The body's character count (auto-computed by the CLI)."},
+                "sections": {"type": "array", "items": {"type": "string"}, "description": "The doc's H2 section headings (auto-extracted by the CLI)."}
+              }
+            },
+            "potentiator": {
+              "type": "object",
+              "description": "P — the doc's latent possibility.",
+              "properties": {
+                "open_joints": {"type": "array", "items": {"type": "string"}, "description": "The open-joint IDs this doc raises (from OPEN_JOINTS.md)."},
+                "unrealized_potential": {"type": "string", "description": "What the doc could become — its latent possibility."}
+              }
+            },
+            "catalyst": {
+              "type": "object",
+              "description": "C — the input that triggered the doc.",
+              "properties": {
+                "type": {"type": "string", "enum": ["user-prompt", "red-team", "witness-incorporation", "open-joint-resolution", "framework-evolution"], "description": "The catalyst type."},
+                "source": {"type": "string", "description": "What triggered the doc (the user prompt, the prior doc, the witness, etc.)."},
+                "timestamp": {"type": ["string", "object"], "description": "ISO 8601 timestamp."}
+              }
+            },
+            "experience": {
+              "type": "object",
+              "description": "E — the doc's integrated state-update.",
+              "properties": {
+                "last_revision": {"type": ["string", "object"], "description": "ISO 8601 timestamp of the last revision."},
+                "what_was_learned": {"type": "string", "description": "What was learned through the last revision."},
+                "revision_count": {"type": "integer", "minimum": 0, "description": "The total number of revisions."}
+              }
+            }
+          }
+        },
+        "transformation": {
+          "type": "object",
+          "description": "T — the doc's threshold events (the greater-cycle Transformation).",
+          "properties": {
+            "events": {
+              "type": "array",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "type": {"type": "string", "enum": ["created", "red-teamed", "superseded", "merged", "split", "archived", "restored"], "description": "The event type."},
+                  "timestamp": {"type": ["string", "object"], "description": "ISO 8601 timestamp."},
+                  "description": {"type": "string", "description": "What happened."}
+                }
+              }
+            }
+          }
+        },
+        "coordinate": {
+          "type": "object",
+          "description": "The doc-holon's 4-axis coordinate (V/C/R/N) — its position in the doc-holon hierarchy.",
+          "properties": {
+            "v": {
+              "type": "object",
+              "description": "V — Verticality. The doc's position in the series hierarchy (auto-extracted from the filename by the CLI).",
+              "properties": {
+                "doc_series": {"type": "string", "description": "The series (e.g., '01', '02', '08.8')."},
+                "doc_level": {"type": ["integer", "string"], "description": "The level within the series (e.g., 32 for 08.8.32)."},
+                "sub_level": {"type": ["string", "null"], "description": "The sub-level (e.g., 'a', 'b' for sub-docs)."}
+              }
+            },
+            "c": {
+              "type": "number",
+              "description": "C — Collectivity. log₁₀(constituent_claims) — how many distinct claims the doc makes (auto-computed)."
+            },
+            "r": {
+              "type": "string",
+              "description": "R — Realm. The subdir-derived realm (discoverable, not hardcoded)."
+            },
+            "n": {
+              "type": "object",
+              "description": "N — Nesting. The derivation-tree depth.",
+              "properties": {
+                "sub_depth": {"type": "integer", "description": "How many derivation steps below the trusted anchor."},
+                "sup_depth": {"type": "integer", "description": "How many docs derive from this one (0 = leaf)."}
+              }
+            }
+          }
+        },
+        "relations": {
+          "type": "object",
+          "description": "The doc-holon's hierarchical + graphical relations (the typed-edge graph).",
+          "properties": {
+            "vertical": {
+              "type": "object",
+              "properties": {
+                "derivation_parent": {"type": "string", "description": "The doc this was derived from (filename or doc_id)."},
+                "derivation_children": {"type": "array", "items": {"type": "string"}, "description": "Docs derived from this."},
+                "subdir_parent": {"type": "string", "description": "The subdir (a meta-doc-holon)."}
+              }
+            },
+            "horizontal": {
+              "type": "object",
+              "properties": {
+                "siblings": {"type": "array", "items": {"type": "string"}, "description": "Docs at the same derivation level with the same parent."},
+                "bridges": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "required": ["type", "target"],
+                    "properties": {
+                      "type": {"type": "string", "enum": ["derives_from", "red_team_of", "supersedes", "superseded_by", "corroborates", "references", "subdir_of"], "description": "The typed edge."},
+                      "target": {"type": "string", "description": "The other doc's filename or doc_id."},
+                      "direction": {"type": "string", "description": "The edge direction (e.g., 'antithesis→thesis', 'child→parent')."},
+                      "derivation_pattern": {"type": "string", "enum": ["structural-mirroring", "fractal-recursion", "invariant-vs-decoration", "witness-corroboration", "none"], "description": "The derivation pattern (per Epistemology doc 3) — for derives_from bridges."}
+                    }
+                  }
+                }
+              }
+            },
+            "stratified": {
+              "type": "object",
+              "description": "The doc's intra-doc stratification (per 08.8.33 §2).",
+              "properties": {
+                "constitutive_ground": {"type": "array", "items": {"type": "string"}, "description": "The trusted anchors this doc depends on (e.g., Doc 02.1)."},
+                "embedded_substrate": {"type": "array", "items": {"type": "string"}, "description": "The foundational docs this doc builds on."},
+                "current_focal": {"type": "string", "description": "The doc's current thesis."},
+                "developmental_attractor": {"type": "array", "items": {"type": "string"}, "description": "What this doc is reaching toward (open joints, future docs)."},
+                "higher_octave_influence": {"type": "array", "items": {"type": "string"}, "description": "The framework's future states that influence this doc."}
+              }
+            }
+          }
+        },
+        "health": {
+          "type": "object",
+          "description": "The doc-holon's health metrics (computed by the CLI, not hand-edited).",
+          "properties": {
+            "g_z": {"type": "number", "minimum": 0, "maximum": 1, "description": "G_z — Agape / integrative coherence. Computed from connectivity + resolution rate."},
+            "p_z": {"type": "number", "minimum": 0, "maximum": 1, "description": "P_z — Eros / transcendental tension. Computed from open-joint count + revision rate."},
+            "connectivity": {"type": "object", "description": "The doc's graph connectivity (auto-computed).",
+              "properties": {
+                "inbound_references": {"type": "integer", "description": "How many other docs reference this one."},
+                "outbound_references": {"type": "integer", "description": "How many other docs this one references."},
+                "bridge_count": {"type": "integer", "description": "The total number of typed bridges."}
+              }
+            }
+          }
+        },
+        "self_evolution": {
+          "type": "object",
+          "description": "The doc's self-evolution mechanism — lets the framework self-evolve with R&D.",
+          "properties": {
+            "schema_version": {"type": "string", "description": "The schema version this doc was authored against (e.g., '2.0')."},
+            "revision_history": {
+              "type": "array",
+              "description": "The catalyst-experience pairs that drove each revision.",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "catalyst": {
+                    "type": "object",
+                    "properties": {
+                      "type": {"type": "string"},
+                      "source": {"type": "string"},
+                      "timestamp": {"type": ["string", "object"]}
+                    }
+                  },
+                  "experience": {
+                    "type": "object",
+                    "properties": {
+                      "what_was_learned": {"type": "string"},
+                      "revision": {"type": "integer"}
+                    }
+                  }
+                }
+              }
+            },
+            "framework_evolution": {
+              "type": "array",
+              "description": "How the framework itself has evolved (affecting this doc).",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "event": {"type": "string", "description": "The framework-evolution event (e.g., '08.8.33 red-team correction of 08.8.32')."},
+                  "timestamp": {"type": ["string", "object"]},
+                  "impact": {"type": "string", "description": "How this event impacted the doc."}
+                }
+              }
+            },
+            "emergent_fields": {
+              "type": "object",
+              "description": "Fields that emerged through R&D (not in the original schema). The canonical place for new fields before they're promoted to the schema.",
+              "additionalProperties": true
+            }
+          }
+        },
+        "epistemological_grounding": {
+          "type": "object",
+          "description": "The derivation chain tracing this doc's claims back to the trusted anchor (per Epistemology doc 3). Required for canonical and canonical-hypothesis docs.",
+          "properties": {
+            "anchor": {"type": "string", "description": "The trusted anchor doc (e.g., '02.1_Microcosmic_Metabolic_Architecture.md')."},
+            "derivation_chain": {
+              "type": "array",
+              "description": "The chain from the anchor to this doc.",
+              "items": {
+                "type": "object",
+                "properties": {
+                  "doc": {"type": "string", "description": "The doc in the chain."},
+                  "role": {"type": "string", "enum": ["anchor", "intermediate", "derived"], "description": "The doc's role in the chain."},
+                  "pattern": {"type": "string", "enum": ["structural-mirroring", "fractal-recursion", "invariant-vs-decoration", "witness-corroboration", "none", "null"], "description": "The derivation pattern used."}
+                }
+              }
+            },
+            "confidence": {"type": "string", "description": "The derivation's confidence level (mirrors synthesis_status)."}
+          }
+        },
+        "witness_sources": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "For witness docs: list of relative paths to raw witness artifacts. Required for docs with realm 'witness'."
+        },
+        "tags": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "Free-form tags for organizing docs by topic. Mirrors the open-joints kanban tag system."
+        },
+        "linked_joints": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "Open-joint IDs from OPEN_JOINTS.md that this doc is relevant to. Bidirectional with the holos_joints kanban."
+        },
+        "audience": {
+          "type": "string",
+          "enum": ["ai-agent", "human-researcher", "both"],
+          "default": "both",
+          "description": "The intended audience."
+        },
+        "sensitivity": {
+          "type": "string",
+          "enum": ["public", "internal", "draft"],
+          "default": "public",
+          "description": "The doc's sensitivity level."
+        },
+        "maintenance_owner": {
+          "type": "string",
+          "description": "The agent or human responsible for maintaining this doc."
+        }
+      }
+    }
+  },
+  "additionalProperties": true
+}

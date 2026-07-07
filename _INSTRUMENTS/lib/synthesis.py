@@ -29,7 +29,11 @@ def _build_scale_order() -> list:
                       key=lambda x: (int(x[1:3]) if x[1:3].isdigit() else 99, x))
     return org_keys
 
-SCALE_ORDER = _build_scale_order()
+
+# Module-level constant for callers (tests, CLI) that need the canonical
+# ordered list of scale codes without re-invoking the builder.
+SCALE_ORDER: list = _build_scale_order()
+
 
 def calculate_holarchic_distance(h1: Holon, h2: Holon) -> int:
     """Return the ordinal distance between two holons by scale code index.
@@ -454,6 +458,63 @@ def resolve_output_paths(holon: Holon, layer: str,
              "description": "Layer 19: Archetypal Coherence — unified report on alignment/misalignment of all 8 archetypal-mind structures"}
         ]
 
+    elif layer == "distillation":
+        # Layer 20 — Holonic-Distillation: substrate→focal upward synthesis
+        # Per 08.8.6: consolidated into _DISTILLATION.md (inward synthesis common file)
+        return [
+            {"path": rel(hp / "_Synthesis" / "_DISTILLATION.md"),
+             "description": "Layer 20: Holonic-Distillation — write/replace the '## Layer 20: Holonic-Distillation' section in _DISTILLATION.md. Distill sub-holon understandings upward INTO the focal holon, completing its comprehensive understanding from its substrate. PRESERVE all other sections in this file."}
+        ]
+
+    elif layer == "superstrate-aspiration":
+        # Layer 21 — Superstrate-Aspiration: focal→parent Catalyst submission
+        # Per 08.8.6: consolidated into _ASPIRATION.md (outward synthesis common file)
+        return [
+            {"path": rel(hp / "_Synthesis" / "_ASPIRATION.md"),
+             "description": "Layer 21: Superstrate-Aspiration — write/replace the '## Layer 21: Superstrate-Aspiration' section in _ASPIRATION.md. Push the focal's synthesis upward to its parent as Catalyst input. PRESERVE all other sections in this file."}
+        ]
+
+    elif layer == "lateral-resonance":
+        # Layer 22 — Lateral-Resonance: peer-group resonance synthesis
+        # Per 08.8.6: consolidated into _DISTILLATION.md (inward — peers flow into focal)
+        return [
+            {"path": rel(hp / "_Synthesis" / "_DISTILLATION.md"),
+             "description": "Layer 22: Lateral-Resonance — write/replace the '## Layer 22: Lateral-Resonance' section in _DISTILLATION.md. Synthesize across peer holons using attractor.resonance() to produce a peer-resonance map. PRESERVE all other sections in this file."}
+        ]
+
+    elif layer == "cross-octave":
+        # Layer 23 — Cross-Octave Synthesis: across prior-octave substrate-layers
+        # Per 08.8.6: consolidated into _DISTILLATION.md (inward — prior octaves flow into focal)
+        return [
+            {"path": rel(hp / "_Synthesis" / "_DISTILLATION.md"),
+             "description": "Layer 23: Cross-Octave — write/replace the '## Layer 23: Cross-Octave' section in _DISTILLATION.md. Distill insights from the three prior-octave substrate-layers (Free-Will/Love/Light realms). PRESERVE all other sections in this file."}
+        ]
+
+    elif layer == "realm-specific":
+        # Layer 24 — Realm-Specific Synthesis: within each realm
+        # Per 08.8.6: consolidated into _DISTILLATION.md (inward — realm access flows into focal)
+        realm = (aspect or "all").lower()
+        return [
+            {"path": rel(hp / "_Synthesis" / "_DISTILLATION.md"),
+             "description": f"Layer 24: Realm-Specific ({realm}) — write/replace the '## Layer 24: Realm-Specific — {realm}' section in _DISTILLATION.md. The focal's expression within the {realm} realm. PRESERVE all other sections in this file."}
+        ]
+
+    elif layer == "temporal":
+        # Layer 25 — Temporal Distillation: past→current
+        # Per 08.8.6: consolidated into _DISTILLATION.md (inward — past flows into current)
+        return [
+            {"path": rel(hp / "_Synthesis" / "_DISTILLATION.md"),
+             "description": "Layer 25: Temporal Distillation — write/replace the '## Layer 25: Temporal Distillation' section in _DISTILLATION.md. Distill past states into the current focal understanding. PRESERVE all other sections in this file."}
+        ]
+
+    elif layer == "true-integral":
+        # Layer 26 — True Integral Synthesis: all directions
+        # Per 08.8.6: consolidated into _ASPIRATION.md (outward — the focal's complete expression)
+        return [
+            {"path": rel(hp / "_Synthesis" / "_ASPIRATION.md"),
+             "description": "Layer 26: True Integral — write/replace the '## Layer 26: True Integral' section in _ASPIRATION.md. Synthesize across ALL directions into a coherent whole. PRESERVE all other sections in this file."}
+        ]
+
     return []
 
 
@@ -553,10 +614,12 @@ def _collect_timeline_context(holon_path: Path) -> dict:
     }
 
 
-# ─── V4.0+ QIM, Goldilocks Zone, and Bonding Context ─────────
+# ─── DEPRECATED (per 08.8.24 §2): QIM, Goldilocks Zone, and Bonding Context ─
+# These functions reference the excised QIM. Retained for backward compat.
+# Do NOT use for new holons.
 
 def collect_qim_context(meta: dict) -> dict:
-    """Extract QIM, Goldilocks Zone, and bonding context from holon meta.
+    """Extract QIM, Goldilocks Zone, and bonding context from holon meta. DEPRECATED.
 
     Quantum Isomorphism Model (QIM) parameters map holon identity to
     quantum-like state variables (n, l, ml, ms):
@@ -1092,7 +1155,283 @@ def collect_content(holon: Holon, layer: str,
         ctx["choice_polarity"] = str(mc.choice_polarity(m)) or "(undetermined)"
         ctx["eros_agape"] = mc.eros_agape_balance(m) or "(undetermined)"
 
+    elif layer == "distillation":
+        # Layer 20 — Holonic-Distillation: substrate→focal upward synthesis
+        digest = collect_substrate_digest(holon)
+        ctx.update(digest)
+        # Also pull the focal's existing layer 1-5 synthesis outputs for augmentation
+        ctx["focal_profile"] = _read_or_stub(hp / "_PROFILE.md")
+        ctx["focal_narrative"] = _read_or_stub(hp / "_NARRATIVE.md")
+        ctx["focal_integral_coherence"] = _read_or_stub(hp / "_Synthesis" / "_INTEGRAL_COHERENCE.md")
+        ctx["focal_shadow_analysis"] = _read_or_stub(hp / "_Synthesis" / "_SHADOW_ANALYSIS.md")
+
+    elif layer == "superstrate-aspiration":
+        # Layer 21 — Superstrate-Aspiration: focal→parent Catalyst submission
+        parent_id = holon.canonical_parent
+        ctx["parent_id"] = parent_id or "(no parent — this is a root holon)"
+        if parent_id:
+            p_holon = find_holon_by_id(parent_id)
+            if p_holon:
+                ctx["parent_name"] = p_holon.name
+                ctx["parent_profile"] = _read_or_stub(p_holon.path / "_PROFILE.md")
+                ctx["parent_catalyst_processing"] = _read_or_stub(p_holon.path / "_Synthesis" / "_CATALYST_PROCESSING.md")
+            else:
+                ctx["parent_name"] = "(parent not found)"
+                ctx["parent_profile"] = "(parent not found)"
+                ctx["parent_catalyst_processing"] = "(parent not found)"
+        # The focal's own synthesis that will be "submitted upward"
+        ctx["focal_profile"] = _read_or_stub(hp / "_PROFILE.md")
+        ctx["focal_narrative"] = _read_or_stub(hp / "_NARRATIVE.md")
+        ctx["focal_integral_coherence"] = _read_or_stub(hp / "_Synthesis" / "_INTEGRAL_COHERENCE.md")
+        ctx["focal_significator"] = str(holon.meta.get("archetypal_mind", {}).get("significator", {})) or "(undetermined)"
+
+    elif layer == "lateral-resonance":
+        # Layer 22 — Lateral-Resonance: peer-group resonance synthesis
+        from .attractor import resonance, AttractorField
+        try:
+            my_field = AttractorField.read_from_meta(holon) or AttractorField.compute(holon)
+        except Exception:
+            my_field = None
+        peers = []
+        for other in discover_holons():
+            if other.holon_id == holon.holon_id:
+                continue
+            if other.scale_code != holon.scale_code:
+                continue  # only same-scale peers
+            try:
+                other_field = AttractorField.read_from_meta(other) or AttractorField.compute(other)
+                r = resonance(my_field, other_field) if my_field else 0.0
+            except Exception:
+                r = 0.0
+            peers.append({"holon_id": other.holon_id, "name": other.name, "resonance": round(r, 4)})
+        peers.sort(key=lambda x: x["resonance"], reverse=True)
+        ctx["peers"] = peers[:20]  # top 20
+        ctx["peer_count"] = len(peers)
+        ctx["top_resonances"] = "\n".join(
+            f"- {p['name']} ({p['holon_id']}): R={p['resonance']}"
+            for p in peers[:10]
+        ) or "(no peers found)"
+        ctx["anti_resonances"] = "\n".join(
+            f"- {p['name']} ({p['holon_id']}): R={p['resonance']}"
+            for p in peers[-5:] if p["resonance"] < 0.3
+        ) or "(no anti-resonant peers)"
+
+    elif layer == "cross-octave":
+        # Layer 23 — Cross-Octave Synthesis: across prior-octave substrate-layers
+        from .realms import REALM_DATA, get_accessible_realms, format_realm_with_vedic
+        density = holon.meta.get("stage", {}).get("center_of_gravity", [None])[0] if isinstance(holon.meta.get("stage", {}).get("center_of_gravity"), list) else None
+        # Try to get density from coordinate block
+        coord = holon.meta.get("coordinate", {})
+        density = coord.get("density", density or 3)
+        accessible = get_accessible_realms(int(density) if density else 3)
+        ctx["density"] = density
+        ctx["accessible_realms"] = accessible
+        ctx["realm_details"] = "\n\n".join(
+            f"### {r} (Vedic: {REALM_DATA[r]['vedic_annotation']})\n"
+            f"- Prior octave: {REALM_DATA[r]['prior_octave']} ({REALM_DATA[r]['prior_octave_role']})\n"
+            f"- Substrate-layer: {REALM_DATA[r]['substrate_layer']} ({REALM_DATA[r]['substrate_layer_depth']})\n"
+            f"- Primal distortion: {REALM_DATA[r]['primal_distortion']}\n"
+            f"- Phenomenology: {REALM_DATA[r]['phenomenology']}"
+            for r in accessible
+        ) or "(no accessible realms)"
+        # The focal's own octave-level synthesis
+        ctx["focal_profile"] = _read_or_stub(hp / "_PROFILE.md")
+        ctx["focal_narrative"] = _read_or_stub(hp / "_NARRATIVE.md")
+
+    elif layer == "realm-specific":
+        # Layer 24 — Realm-Specific Synthesis: within each realm
+        from .realms import REALM_DATA, format_realm_with_vedic
+        realm = (aspect or "all").lower()
+        realm_map = {"free-will": "Free-Will", "love": "Love", "light": "Light",
+                     "free_will": "Free-Will", "all": "all"}
+        canonical_realm = realm_map.get(realm, realm.capitalize())
+        if canonical_realm in REALM_DATA:
+            data = REALM_DATA[canonical_realm]
+            ctx["realm"] = canonical_realm
+            ctx["realm_vedic"] = data["vedic_annotation"]
+            ctx["realm_prior_octave"] = data["prior_octave"]
+            ctx["realm_distortion"] = data["primal_distortion"]
+            ctx["realm_phenomenology"] = data["phenomenology"]
+            ctx["realm_min_access_density"] = data["min_access_density"]
+        else:
+            ctx["realm"] = realm
+            ctx["realm_vedic"] = "(unknown)"
+            ctx["realm_prior_octave"] = "(unknown)"
+        # The focal's own synthesis for this realm
+        ctx["focal_profile"] = _read_or_stub(hp / "_PROFILE.md")
+
+    elif layer == "temporal":
+        # Layer 25 — Temporal Distillation: past→current
+        from . import state_machine as sm
+        from .timeline import read_timeline
+        try:
+            current = sm.get_current_state(holon.path)
+            ctx["current_lesser_phase"] = current.get("lesser_phase", "unknown")
+            ctx["current_greater_phase"] = current.get("greater_phase", "unknown")
+            lesser_hist = list(sm.read_history(holon.path, "lesser"))
+            greater_hist = list(sm.read_history(holon.path, "greater"))
+            ctx["lesser_transition_count"] = len(lesser_hist)
+            ctx["greater_transition_count"] = len(greater_hist)
+            ctx["lesser_history"] = "\n".join(
+                f"- {e.get('ts')}: {e.get('from')} → {e.get('to')} ({e.get('reason', '')})"
+                for e in lesser_hist[-20:]
+            ) or "(no lesser-cycle history)"
+            ctx["greater_history"] = "\n".join(
+                f"- {e.get('ts')}: {e.get('from')} → {e.get('to')} ({e.get('reason', '')})"
+                for e in greater_hist[-20:]
+            ) or "(no greater-cycle history)"
+        except Exception as exc:
+            ctx["state_machine_error"] = str(exc)
+            ctx["current_lesser_phase"] = "unknown"
+            ctx["current_greater_phase"] = "unknown"
+            ctx["lesser_history"] = ctx["greater_history"] = "(state machine not initialized)"
+        # Timeline events
+        try:
+            tl = read_timeline(hp)
+            ctx["timeline_events"] = "\n".join(
+                f"- {e.get('date', '?')}: {e.get('event', '?')} ({e.get('description', '')})"
+                for e in (tl if isinstance(tl, list) else tl.get("events", []))[-20:]
+            ) or "(no timeline events)"
+        except Exception:
+            ctx["timeline_events"] = "(timeline not available)"
+        # Current focal synthesis to be enriched
+        ctx["focal_profile"] = _read_or_stub(hp / "_PROFILE.md")
+        ctx["focal_narrative"] = _read_or_stub(hp / "_NARRATIVE.md")
+
+    elif layer == "true-integral":
+        # Layer 26 — True Integral Synthesis: all directions
+        # Pull from ALL existing synthesis artifacts
+        ctx["focal_profile"] = _read_or_stub(hp / "_PROFILE.md")
+        ctx["focal_narrative"] = _read_or_stub(hp / "_NARRATIVE.md")
+        ctx["focal_integral_coherence"] = _read_or_stub(hp / "_Synthesis" / "_INTEGRAL_COHERENCE.md")
+        ctx["focal_shadow"] = _read_or_stub(hp / "_Synthesis" / "_SHADOW_ANALYSIS.md")
+        ctx["focal_drives"] = _read_or_stub(hp / "_Synthesis" / "_DRIVES_INTEGRATION.md")
+        ctx["focal_great_way"] = _read_or_stub(hp / "_Synthesis" / "_GREAT_WAY.md")
+        ctx["focal_distillation"] = _read_or_stub(hp / "_Synthesis" / "_DISTILLATION.md")
+        ctx["focal_aspiration"] = _read_or_stub(hp / "_Synthesis" / "_ASPIRATION.md")
+        ctx["focal_peer_resonance"] = _read_or_stub(hp / "_Synthesis" / "_PEER_RESONANCE.md")
+        ctx["focal_cross_octave"] = _read_or_stub(hp / "_Synthesis" / "_CROSS_OCTAVE.md")
+        ctx["focal_temporal"] = _read_or_stub(hp / "_Synthesis" / "_TEMPORAL_DISTILLATION.md")
+        ctx["focal_archetypal"] = _read_or_stub(hp / "_Synthesis" / "_ARCHETYPAL_COHERENCE.md")
+        ctx["focal_unified"] = _read_or_stub(hp / "_Synthesis" / "_INTEGRATIVE_UNIFIED_UNDERSTANDING.md")
+
     return ctx
+
+
+def _read_or_stub(path: Path) -> str:
+    """Read a file if it exists and is not a stub; otherwise return a stub marker."""
+    if not path.exists() or is_stub(path):
+        return f"*(stub or missing: {path.name})*"
+    return path.read_text(encoding="utf-8")
+
+
+def collect_substrate_digest(holon: Holon, *, max_depth: int = 1) -> dict:
+    """Collect and distill sub-holon syntheses into a substrate digest.
+
+    Per Doc 02.2 §1.4 (fractal coupling) and Doc 04.2 §3 (sub-holon integration):
+    sub-holon Experience → focal's Catalyst at higher order.
+
+    This is the core collector for Layer 20 (Holonic-Distillation).
+    """
+    digest = {
+        "sub_holon_count": 0,
+        "sub_holons": [],
+        "substrate_profiles": "(no sub-holons found)",
+        "substrate_developmental_distribution": "(undetermined)",
+        "substrate_attractor_aggregate": "(undetermined)",
+        "substrate_health_aggregate": "(undetermined)",
+        "substrate_polarity_aggregate": "(undetermined)",
+        "substrate_emergent_patterns": "(undetermined)",
+        "substrate_outliers": "(undetermined)",
+        "substrate_significator_mass": "(undetermined)",
+    }
+
+    # Discover sub-holons (immediate children via canonical_parent)
+    sub_holons = []
+    for h in discover_holons():
+        if h.canonical_parent == holon.holon_id:
+            sub_holons.append(h)
+
+    digest["sub_holon_count"] = len(sub_holons)
+
+    if not sub_holons:
+        digest["substrate_profiles"] = "(no sub-holons — this holon has no substrate to distill from)"
+        return digest
+
+    # Collect each sub-holon's synthesis artifacts
+    profiles = []
+    cogs = []
+    type_classes = []
+    polarities = []
+    healths = []
+    for s in sub_holons:
+        entry = {
+            "holon_id": s.holon_id,
+            "name": s.name,
+            "profile": _read_or_stub(s.path / "_PROFILE.md"),
+        }
+        profiles.append(f"### {s.name} ({s.holon_id})\n{entry['profile']}")
+
+        # Collect COG
+        cog = s.meta.get("stage", {}).get("center_of_gravity", [])
+        if isinstance(cog, list) and cog:
+            cogs.extend(cog)
+
+        # Collect type-class
+        af = s.meta.get("attractor_field", {}) or {}
+        tc = af.get("type_class", "")
+        if tc:
+            type_classes.append(tc)
+        pol = af.get("polarity", "")
+        if pol:
+            polarities.append(pol)
+
+        # Collect health
+        health = s.meta.get("health", {}) or {}
+        if health:
+            healths.append(health)
+
+        digest["sub_holons"].append({"holon_id": s.holon_id, "name": s.name})
+
+    digest["substrate_profiles"] = "\n\n".join(profiles)
+
+    # Developmental distribution
+    if cogs:
+        from collections import Counter
+        cog_counts = Counter(cogs)
+        dominant = cog_counts.most_common(1)[0] if cog_counts else ("?", 0)
+        digest["substrate_developmental_distribution"] = (
+            f"COGs: {dict(cog_counts)}\nDominant: {dominant[0]} ({dominant[1]}/{len(cogs)})"
+        )
+
+    # Attractor aggregate
+    if type_classes:
+        from collections import Counter
+        tc_counts = Counter(type_classes)
+        dominant_tc = tc_counts.most_common(1)[0] if tc_counts else ("?", 0)
+        digest["substrate_attractor_aggregate"] = (
+            f"Type-classes: {dict(tc_counts)}\nDominant: {dominant_tc[0]} ({dominant_tc[1]}/{len(type_classes)})"
+        )
+
+    # Health aggregate
+    if healths:
+        gz_values = [h.get("G_z", 0) for h in healths if isinstance(h.get("G_z"), (int, float))]
+        pz_values = [h.get("P_z", 0) for h in healths if isinstance(h.get("P_z"), (int, float))]
+        if gz_values:
+            gz_mean = sum(gz_values) / len(gz_values)
+            digest["substrate_health_aggregate"] = (
+                f"G_z: mean={gz_mean:.3f}, n={len(gz_values)}\n"
+                f"P_z: mean={sum(pz_values)/len(pz_values):.3f}, n={len(pz_values)}" if pz_values else
+                f"G_z: mean={gz_mean:.3f}, n={len(gz_values)}"
+            )
+
+    # Polarity aggregate
+    if polarities:
+        from collections import Counter
+        pol_counts = Counter(polarities)
+        digest["substrate_polarity_aggregate"] = f"Polarities: {dict(pol_counts)}"
+
+    return digest
 
 
 def _collect_evidence_content(holon_path: Path, quadrant: str, aspect: str) -> str:

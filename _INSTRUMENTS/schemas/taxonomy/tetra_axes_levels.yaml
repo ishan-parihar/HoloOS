@@ -1,25 +1,6 @@
-# ════════════════════════════════════════════════════════════════
-# Tetra-Axes Level Table (v4.0)
-# 4 axes × 19 levels = 76 entries
-# ════════════════════════════════════════════════════════════════
-# Maps each scale level with QIM shell configuration, archetype,
-# bonding dynamics, boundary pathologies, and II distribution.
-#
-# UL = Interior-Individual  (Monotonic II: Indiv 0→100%, Coll 100→0%)
-# UR = Exterior-Individual  (Monotonic II: Indiv 0→100%, Coll 100→0%)
-# LL = Interior-Collective  (Bell curve: peaks mid-scale)
-# LR = Exterior-Collective  (Bell curve: peaks mid-scale)
-#
-# Subshell codes: s = spherical (monopolar), p = axial (dipolar/quadrupolar),
-#                 d = quadrated (tetrapolar transition), f = holarchical (octupolar)
-# ════════════════════════════════════════════════════════════════
-
 tetra_axes_levels:
-  description: "All 76 scale levels across 4 axes with QIM shell parameters"
-
-  # ── UL Axis (Interior-Individual) ────────────────────────────
+  description: All 76 scale levels across 4 axes with QIM shell parameters
   ul_axis:
-    # Red-Ray: Bare Awareness
     UL01:
       name: Bare Awareness
       ray: red
@@ -27,12 +8,13 @@ tetra_axes_levels:
       subshell: s
       i_i_individual: 0.01
       i_i_collective: 0.99
-      archetype: "Quantum Fluctuation"
-      dominant_bonding: "Zero-point resonance"
-      bonding_notes: "Barely differentiable from vacuum; all bonding is pre-individual"
-      pathology_confluence: "Vacuum collapse (boundary indistinguishable from zero-point field)"
-      pathology_isolation: "Quantum decoherence freeze (wave function collapses permanently)"
-      description: "The faintest flicker of interiority; quantum fluctuation of consciousness"
+      archetype: Quantum Fluctuation
+      dominant_bonding: Zero-point resonance
+      bonding_notes: Barely differentiable from vacuum; all bonding is pre-individual
+      pathology_confluence: Vacuum collapse (boundary indistinguishable from zero-point
+        field)
+      pathology_isolation: Quantum decoherence freeze (wave function collapses permanently)
+      description: The faintest flicker of interiority; quantum fluctuation of consciousness
     UL02:
       name: Elementary Interiority
       ray: red
@@ -40,27 +22,29 @@ tetra_axes_levels:
       subshell: s
       i_i_individual: 0.02
       i_i_collective: 0.98
-      archetype: "Wave Function"
-      dominant_bonding: "Quantum entanglement"
-      bonding_notes: "Non-local correlation; boundary established but almost entirely potentiated"
-      pathology_confluence: "Entanglement saturation (boundaries dissolve into unified field)"
-      pathology_isolation: "Complete wave-function collapse (all potential lost)"
-      description: "Quantum state, wave function; still almost entirely potentiated"
-
-    # Orange-Ray: First Stirrings
+      archetype: Wave Function
+      dominant_bonding: Quantum entanglement
+      bonding_notes: Non-local correlation; boundary established but almost entirely
+        potentiated
+      pathology_confluence: Entanglement saturation (boundaries dissolve into unified
+        field)
+      pathology_isolation: Complete wave-function collapse (all potential lost)
+      description: Quantum state, wave function; still almost entirely potentiated
     UL03:
       name: Reactive Awareness
       ray: orange
       shell: 2
       subshell: s
-      i_i_individual: 0.10
-      i_i_collective: 0.90
-      archetype: "Irritability"
-      dominant_bonding: "Stimulus-response coupling"
-      bonding_notes: "First contact boundary forms; bonding is binary on/off"
-      pathology_confluence: "Stimulus flooding (no filtering; every signal overwhelms)"
-      pathology_isolation: "Complete non-responsiveness (catalyst cannot penetrate at all)"
-      description: "Irritability, stimulus-response; the first stirrings of individual consciousness"
+      i_i_individual: 0.1
+      i_i_collective: 0.9
+      archetype: Irritability
+      dominant_bonding: Stimulus-response coupling
+      bonding_notes: First contact boundary forms; bonding is binary on/off
+      pathology_confluence: Stimulus flooding (no filtering; every signal overwhelms)
+      pathology_isolation: Complete non-responsiveness (catalyst cannot penetrate
+        at all)
+      description: Irritability, stimulus-response; the first stirrings of individual
+        consciousness
     UL04:
       name: Perceptual Dawn
       ray: orange
@@ -68,40 +52,42 @@ tetra_axes_levels:
       subshell: p
       i_i_individual: 0.15
       i_i_collective: 0.85
-      archetype: "Pattern Recognition"
-      dominant_bonding: "Afferent coupling"
-      bonding_notes: "Sensory vectors form; perception aligns interior with environment"
-      pathology_confluence: "Sensory saturation (pattern recognition overload; cannot discriminate)"
-      pathology_isolation: "Sensory deprivation collapse (no pattern input; consciousness starves)"
-      description: "Perception, pattern recognition; consciousness begins to actualize"
+      archetype: Pattern Recognition
+      dominant_bonding: Afferent coupling
+      bonding_notes: Sensory vectors form; perception aligns interior with environment
+      pathology_confluence: Sensory saturation (pattern recognition overload; cannot
+        discriminate)
+      pathology_isolation: Sensory deprivation collapse (no pattern input; consciousness
+        starves)
+      description: Perception, pattern recognition; consciousness begins to actualize
     UL05:
       name: Proto-Interiority
       ray: orange
       shell: 2
       subshell: p
-      i_i_individual: 0.20
-      i_i_collective: 0.80
-      archetype: "Internal Differentiation"
-      dominant_bonding: "Organelle coordination"
-      bonding_notes: "First internal structures; bonding becomes multiplexed"
-      pathology_confluence: "Internal dedifferentiation (organelle boundaries dissolve)"
-      pathology_isolation: "Compartmentalization lock (internal partitions become walls)"
-      description: "Eukaryotic internal differentiation; consciousness becomes more concentrated"
-
-    # Yellow-Ray: Emerging Cognition
+      i_i_individual: 0.2
+      i_i_collective: 0.8
+      archetype: Internal Differentiation
+      dominant_bonding: Organelle coordination
+      bonding_notes: First internal structures; bonding becomes multiplexed
+      pathology_confluence: Internal dedifferentiation (organelle boundaries dissolve)
+      pathology_isolation: Compartmentalization lock (internal partitions become walls)
+      description: Eukaryotic internal differentiation; consciousness becomes more
+        concentrated
     UL06:
       name: Drive Awakening
       ray: yellow
       shell: 3
       subshell: s
-      i_i_individual: 0.30
-      i_i_collective: 0.70
-      archetype: "Primordial Impulse"
-      dominant_bonding: "Drive-reinforcement"
-      bonding_notes: "Basic motivational vectors; bonding through need-satisfaction"
-      pathology_confluence: "Drive fusion (all impulses merge; no differentiation of desire)"
-      pathology_isolation: "Avolition (complete loss of motivational drive)"
-      description: "Basic impulse, motivation; consciousness actualizes into desire"
+      i_i_individual: 0.3
+      i_i_collective: 0.7
+      archetype: Primordial Impulse
+      dominant_bonding: Drive-reinforcement
+      bonding_notes: Basic motivational vectors; bonding through need-satisfaction
+      pathology_confluence: Drive fusion (all impulses merge; no differentiation of
+        desire)
+      pathology_isolation: Avolition (complete loss of motivational drive)
+      description: Basic impulse, motivation; consciousness actualizes into desire
     UL07:
       name: Affective Resonance
       ray: yellow
@@ -109,25 +95,25 @@ tetra_axes_levels:
       subshell: s
       i_i_individual: 0.35
       i_i_collective: 0.65
-      archetype: "Emotional Tone"
-      dominant_bonding: "Emotional contagion"
-      bonding_notes: "Feeling states couple; bonding through shared affect"
-      pathology_confluence: "Emotional flooding (boundary cannot regulate others' emotions)"
-      pathology_isolation: "Affective numbness (complete emotional non-responsiveness)"
-      description: "Emotion, feeling tones; consciousness deepens into feeling"
+      archetype: Emotional Tone
+      dominant_bonding: Emotional contagion
+      bonding_notes: Feeling states couple; bonding through shared affect
+      pathology_confluence: Emotional flooding (boundary cannot regulate others' emotions)
+      pathology_isolation: Affective numbness (complete emotional non-responsiveness)
+      description: Emotion, feeling tones; consciousness deepens into feeling
     UL08:
       name: Complex Interiority
       ray: yellow
       shell: 3
       subshell: p
-      i_i_individual: 0.40
-      i_i_collective: 0.60
-      archetype: "Layered Self"
-      dominant_bonding: "Mixed motive coupling"
-      bonding_notes: "Multiple simultaneous drive vectors; bonding becomes layered"
-      pathology_confluence: "Motivational chaos (all drives fire simultaneously)"
-      pathology_isolation: "Motivational paralysis (drives cancel each other out)"
-      description: "Complex impulse, mixed motivations; consciousness becomes layered"
+      i_i_individual: 0.4
+      i_i_collective: 0.6
+      archetype: Layered Self
+      dominant_bonding: Mixed motive coupling
+      bonding_notes: Multiple simultaneous drive vectors; bonding becomes layered
+      pathology_confluence: Motivational chaos (all drives fire simultaneously)
+      pathology_isolation: Motivational paralysis (drives cancel each other out)
+      description: Complex impulse, mixed motivations; consciousness becomes layered
     UL09:
       name: Symbolic Mind
       ray: yellow
@@ -135,27 +121,27 @@ tetra_axes_levels:
       subshell: p
       i_i_individual: 0.45
       i_i_collective: 0.55
-      archetype: "Representation"
-      dominant_bonding: "Symbolic association"
-      bonding_notes: "Interior forms symbols; bonding through shared meaning"
-      pathology_confluence: "Symbol flooding (every perception triggers infinite associations)"
-      pathology_isolation: "Literal-minded lock (no capacity for abstraction or metaphor)"
-      description: "Symbols, representational thinking; consciousness actualizes into symbols"
+      archetype: Representation
+      dominant_bonding: Symbolic association
+      bonding_notes: Interior forms symbols; bonding through shared meaning
+      pathology_confluence: Symbol flooding (every perception triggers infinite associations)
+      pathology_isolation: Literal-minded lock (no capacity for abstraction or metaphor)
+      description: Symbols, representational thinking; consciousness actualizes into
+        symbols
     UL10:
       name: Conceptual Mind
       ray: yellow
       shell: 3
       subshell: p
-      i_i_individual: 0.50
-      i_i_collective: 0.50
-      archetype: "Abstraction"
-      dominant_bonding: "Conceptual linking"
-      bonding_notes: "Universal concepts form; bonding through shared categories"
-      pathology_confluence: "Hyper-abstraction (all experience dissolves into abstract categories)"
-      pathology_isolation: "Conceptual rigidity (no capacity to form new categories)"
-      description: "Abstract ideas, categories; consciousness actualizes into concepts"
-
-    # Green-Ray: Institutional Order
+      i_i_individual: 0.5
+      i_i_collective: 0.5
+      archetype: Abstraction
+      dominant_bonding: Conceptual linking
+      bonding_notes: Universal concepts form; bonding through shared categories
+      pathology_confluence: Hyper-abstraction (all experience dissolves into abstract
+        categories)
+      pathology_isolation: Conceptual rigidity (no capacity to form new categories)
+      description: Abstract ideas, categories; consciousness actualizes into concepts
     UL11:
       name: Rule Consciousness
       ray: green
@@ -163,25 +149,28 @@ tetra_axes_levels:
       subshell: s
       i_i_individual: 0.55
       i_i_collective: 0.45
-      archetype: "Norm Internalization"
-      dominant_bonding: "Rule coupling"
-      bonding_notes: "Social norms shape interior; bonding through shared rules"
-      pathology_confluence: "Rule absorption (individual becomes pure institutional role)"
-      pathology_isolation: "Rule rejection (complete refusal of all social norms)"
-      description: "Early rule/role understanding; consciousness actualizes into norms"
+      archetype: Norm Internalization
+      dominant_bonding: Rule coupling
+      bonding_notes: Social norms shape interior; bonding through shared rules
+      pathology_confluence: Rule absorption (individual becomes pure institutional
+        role)
+      pathology_isolation: Rule rejection (complete refusal of all social norms)
+      description: Early rule/role understanding; consciousness actualizes into norms
     UL12:
       name: Institutional Mind
       ray: green
       shell: 4
       subshell: p
-      i_i_individual: 0.60
-      i_i_collective: 0.40
-      archetype: "Social Cognition"
-      dominant_bonding: "Role coordination"
-      bonding_notes: "Complex social cognition; bonding through institutional positions"
-      pathology_confluence: "Institutional capture (no interior outside the institution)"
-      pathology_isolation: "Sociopathic detachment (complete severance from social cognition)"
-      description: "Rule/role mind, complex social cognition; consciousness actualizes into institutions"
+      i_i_individual: 0.6
+      i_i_collective: 0.4
+      archetype: Social Cognition
+      dominant_bonding: Role coordination
+      bonding_notes: Complex social cognition; bonding through institutional positions
+      pathology_confluence: Institutional capture (no interior outside the institution)
+      pathology_isolation: Sociopathic detachment (complete severance from social
+        cognition)
+      description: Rule/role mind, complex social cognition; consciousness actualizes
+        into institutions
     UL13:
       name: Rational Mind
       ray: green
@@ -189,14 +178,14 @@ tetra_axes_levels:
       subshell: p
       i_i_individual: 0.65
       i_i_collective: 0.35
-      archetype: "Logical Operations"
-      dominant_bonding: "Inference linking"
-      bonding_notes: "Concrete operations; bonding through logical consistency"
-      pathology_confluence: "Hyper-rationality (all experience must be logically justified)"
-      pathology_isolation: "Irrationalism (complete rejection of reason as bonding mode)"
-      description: "Concrete operations, logical thinking; consciousness actualizes into reason"
-
-    # Blue-Ray: Formal Systems
+      archetype: Logical Operations
+      dominant_bonding: Inference linking
+      bonding_notes: Concrete operations; bonding through logical consistency
+      pathology_confluence: Hyper-rationality (all experience must be logically justified)
+      pathology_isolation: Irrationalism (complete rejection of reason as bonding
+        mode)
+      description: Concrete operations, logical thinking; consciousness actualizes
+        into reason
     UL14:
       name: Formal Mind
       ray: blue
@@ -204,25 +193,27 @@ tetra_axes_levels:
       subshell: s
       i_i_individual: 0.75
       i_i_collective: 0.25
-      archetype: "Abstract Operations"
-      dominant_bonding: "Hypothetical-deductive coupling"
-      bonding_notes: "Formal thinking; bonding through logical necessity"
-      pathology_confluence: "Formalism trap (all content subordinated to abstract form)"
-      pathology_isolation: "Anti-intellectualism (rejection of all formal reasoning)"
-      description: "Formal operations, abstract thinking; consciousness actualizes into formal systems"
+      archetype: Abstract Operations
+      dominant_bonding: Hypothetical-deductive coupling
+      bonding_notes: Formal thinking; bonding through logical necessity
+      pathology_confluence: Formalism trap (all content subordinated to abstract form)
+      pathology_isolation: Anti-intellectualism (rejection of all formal reasoning)
+      description: Formal operations, abstract thinking; consciousness actualizes
+        into formal systems
     UL15:
       name: Systematic Mind
       ray: blue
       shell: 5
       subshell: p
-      i_i_individual: 0.80
-      i_i_collective: 0.20
-      archetype: "Meta-Cognition"
-      dominant_bonding: "Systemic inference"
-      bonding_notes: "Systems of thought; bonding through meta-systematic coherence"
-      pathology_confluence: "System capture (all reality must fit the system)"
-      pathology_isolation: "System rejection (no trust in any systematic framework)"
-      description: "Late formal operations, meta-cognition; consciousness actualizes into systems"
+      i_i_individual: 0.8
+      i_i_collective: 0.2
+      archetype: Meta-Cognition
+      dominant_bonding: Systemic inference
+      bonding_notes: Systems of thought; bonding through meta-systematic coherence
+      pathology_confluence: System capture (all reality must fit the system)
+      pathology_isolation: System rejection (no trust in any systematic framework)
+      description: Late formal operations, meta-cognition; consciousness actualizes
+        into systems
     UL16:
       name: Pluralistic Mind
       ray: blue
@@ -230,27 +221,29 @@ tetra_axes_levels:
       subshell: p
       i_i_individual: 0.85
       i_i_collective: 0.15
-      archetype: "Multi-Perspective"
-      dominant_bonding: "Perspective coordination"
-      bonding_notes: "Multiple valid frames; bonding through pluralistic awareness"
-      pathology_confluence: "Infinite regress (all perspectives equally valid; no ground)"
-      pathology_isolation: "Monological capture (only one perspective admitted)"
-      description: "Pluralistic cognition, multi-perspective; consciousness actualizes into pluralism"
-
-    # Indigo-Ray: Meta-Systemic
+      archetype: Multi-Perspective
+      dominant_bonding: Perspective coordination
+      bonding_notes: Multiple valid frames; bonding through pluralistic awareness
+      pathology_confluence: Infinite regress (all perspectives equally valid; no ground)
+      pathology_isolation: Monological capture (only one perspective admitted)
+      description: Pluralistic cognition, multi-perspective; consciousness actualizes
+        into pluralism
     UL17:
       name: Vision-Logic
       ray: indigo
       shell: 6
       subshell: d
-      i_i_individual: 0.90
-      i_i_collective: 0.10
-      archetype: "Integral Thinking"
-      dominant_bonding: "Dialectical synthesis"
-      bonding_notes: "Systems of systems; bonding through contradictory integration"
-      pathology_confluence: "Premature transcendence (bypass necessary conflict for false unity)"
-      pathology_isolation: "Fragmentation (no integration possible; systems remain siloed)"
-      description: "Integral thinking, systems of systems; consciousness actualizes into vision-logic"
+      i_i_individual: 0.9
+      i_i_collective: 0.1
+      archetype: Integral Thinking
+      dominant_bonding: Dialectical synthesis
+      bonding_notes: Systems of systems; bonding through contradictory integration
+      pathology_confluence: Premature transcendence (bypass necessary conflict for
+        false unity)
+      pathology_isolation: Fragmentation (no integration possible; systems remain
+        siloed)
+      description: Integral thinking, systems of systems; consciousness actualizes
+        into vision-logic
     UL18:
       name: Meta-Systemic Awareness
       ray: indigo
@@ -258,31 +251,29 @@ tetra_axes_levels:
       subshell: d
       i_i_individual: 0.95
       i_i_collective: 0.05
-      archetype: "Cross-Paradigmatic"
-      dominant_bonding: "Paradigm fluid coupling"
-      bonding_notes: "Movement across paradigms; bonding through meta-systemic coherence"
-      pathology_confluence: "Paradigm dissolution (no stable ground anywhere)"
-      pathology_isolation: "Paradigm hardening (freeze into single frame as defense)"
-      description: "Cross-paradigmatic awareness; consciousness actualizes into meta-systemic awareness"
-
-    # Violet-Ray: Full Convergence
+      archetype: Cross-Paradigmatic
+      dominant_bonding: Paradigm fluid coupling
+      bonding_notes: Movement across paradigms; bonding through meta-systemic coherence
+      pathology_confluence: Paradigm dissolution (no stable ground anywhere)
+      pathology_isolation: Paradigm hardening (freeze into single frame as defense)
+      description: Cross-paradigmatic awareness; consciousness actualizes into meta-systemic
+        awareness
     UL19:
       name: Universal Consciousness
       ray: violet
       shell: 7
       subshell: f
-      i_i_individual: 1.00
-      i_i_collective: 0.00
-      archetype: "Cosmic Self"
-      dominant_bonding: "Unity resonance"
-      bonding_notes: "Individual encompasses all; bonding is self-recognition"
-      pathology_confluence: "Dissolution into source (individuality lost in unity)"
-      pathology_isolation: "Solipsistic entrapment (everything is self; no other to meet)"
-      description: "The individual encompasses the entire universe; consciousness IS intelligent infinity"
-
-  # ── UR Axis (Exterior-Individual) ────────────────────────────
+      i_i_individual: 1.0
+      i_i_collective: 0.0
+      archetype: Cosmic Self
+      dominant_bonding: Unity resonance
+      bonding_notes: Individual encompasses all; bonding is self-recognition
+      pathology_confluence: Dissolution into source (individuality lost in unity)
+      pathology_isolation: Solipsistic entrapment (everything is self; no other to
+        meet)
+      description: The individual encompasses the entire universe; consciousness IS
+        intelligent infinity
   ur_axis:
-    # Red-Ray: Fundamental Physical
     UR01:
       name: Sub-Atomic Structure
       ray: red
@@ -290,12 +281,14 @@ tetra_axes_levels:
       subshell: s
       i_i_individual: 0.01
       i_i_collective: 0.99
-      archetype: "Quark-Gluon"
-      dominant_bonding: "Strong nuclear / color confinement"
-      bonding_notes: "Quarks bond via strong force; leptons via electroweak; gauge bosons as force carriers"
-      pathology_confluence: "Quark-Gluon Plasma (boundary collapses into thermal bath)"
-      pathology_isolation: "Asymptotic Freedom (quarks isolated; pair-production prevents vacuum)"
-      description: "The most fundamental gross manifestation: quarks, leptons, bosons"
+      archetype: Quark-Gluon
+      dominant_bonding: Strong nuclear / color confinement
+      bonding_notes: Quarks bond via strong force; leptons via electroweak; gauge
+        bosons as force carriers
+      pathology_confluence: Quark-Gluon Plasma (boundary collapses into thermal bath)
+      pathology_isolation: Asymptotic Freedom (quarks isolated; pair-production prevents
+        vacuum)
+      description: 'The most fundamental gross manifestation: quarks, leptons, bosons'
     UR02:
       name: Atomic Structure
       ray: red
@@ -303,27 +296,27 @@ tetra_axes_levels:
       subshell: s
       i_i_individual: 0.02
       i_i_collective: 0.98
-      archetype: "Periodic Element"
-      dominant_bonding: "Electromagnetic (ionic/covalent/metallic)"
-      bonding_notes: "Electron transfer (ionic), sharing (covalent), or pooling (metallic)"
-      pathology_confluence: "Plasma state (thermal ionization strips boundary)"
-      pathology_isolation: "Trans-uranic fission (f-shell submergence causes decay)"
-      description: "The first 'body': atoms, ions, isotopes, the Periodic Table"
-
-    # Orange-Ray: Emerging Life
+      archetype: Periodic Element
+      dominant_bonding: Electromagnetic (ionic/covalent/metallic)
+      bonding_notes: Electron transfer (ionic), sharing (covalent), or pooling (metallic)
+      pathology_confluence: Plasma state (thermal ionization strips boundary)
+      pathology_isolation: Trans-uranic fission (f-shell submergence causes decay)
+      description: 'The first ''body'': atoms, ions, isotopes, the Periodic Table'
     UR03:
       name: Molecular Complexity
       ray: orange
       shell: 2
       subshell: s
-      i_i_individual: 0.10
-      i_i_collective: 0.90
-      archetype: "Polymer"
-      dominant_bonding: "Hydrogen bond / van der Waals"
-      bonding_notes: "Intermolecular forces; hybridization states (sp, sp², sp³)"
-      pathology_confluence: "Hydrolysis / solvation (molecule dissolves into solvent)"
-      pathology_isolation: "Denaturation (folding collapses; precipitates as rigid clump)"
-      description: "Molecules, compounds, polymers; first complexity beyond atoms"
+      i_i_individual: 0.1
+      i_i_collective: 0.9
+      archetype: Polymer
+      dominant_bonding: Hydrogen bond / van der Waals
+      bonding_notes: "Intermolecular forces; hybridization states (sp, sp\xB2, sp\xB3\
+        )"
+      pathology_confluence: Hydrolysis / solvation (molecule dissolves into solvent)
+      pathology_isolation: Denaturation (folding collapses; precipitates as rigid
+        clump)
+      description: Molecules, compounds, polymers; first complexity beyond atoms
     UR04:
       name: Prokaryotic Life
       ray: orange
@@ -331,40 +324,38 @@ tetra_axes_levels:
       subshell: p
       i_i_individual: 0.15
       i_i_collective: 0.85
-      archetype: "Simple Cell"
-      dominant_bonding: "Horizontal gene transfer / biofilm"
-      bonding_notes: "Membrane defines boundary; plasmids as dative bonds"
-      pathology_confluence: "Osmotic lysis (membrane bursts from water influx)"
-      pathology_isolation: "Spore stasis (complete metabolic shutdown)"
-      description: "Simple wall-bounded cells: Bacteria, Archaea"
+      archetype: Simple Cell
+      dominant_bonding: Horizontal gene transfer / biofilm
+      bonding_notes: Membrane defines boundary; plasmids as dative bonds
+      pathology_confluence: Osmotic lysis (membrane bursts from water influx)
+      pathology_isolation: Spore stasis (complete metabolic shutdown)
+      description: 'Simple wall-bounded cells: Bacteria, Archaea'
     UR05:
       name: Eukaryotic Complexity
       ray: orange
       shell: 2
       subshell: p
-      i_i_individual: 0.20
-      i_i_collective: 0.80
-      archetype: "Complex Cell"
-      dominant_bonding: "Endosymbiosis / phagocytosis"
-      bonding_notes: "Internal differentiation; organelles; multi-layered membrane"
-      pathology_confluence: "Oncogenic dedifferentiation (boundary controls fail)"
-      pathology_isolation: "Extreme encystment (complete calcification of membrane)"
-      description: "Complex cells with organelles: Protists, Amoebae"
-
-    # Yellow-Ray: Emerging Cognition
+      i_i_individual: 0.2
+      i_i_collective: 0.8
+      archetype: Complex Cell
+      dominant_bonding: Endosymbiosis / phagocytosis
+      bonding_notes: Internal differentiation; organelles; multi-layered membrane
+      pathology_confluence: Oncogenic dedifferentiation (boundary controls fail)
+      pathology_isolation: Extreme encystment (complete calcification of membrane)
+      description: 'Complex cells with organelles: Protists, Amoebae'
     UR06:
       name: Nervous Systems
       ray: yellow
       shell: 3
       subshell: s
-      i_i_individual: 0.30
-      i_i_collective: 0.70
-      archetype: "Neural Net"
-      dominant_bonding: "Synaptic / ephaptic coupling"
-      bonding_notes: "Chemical and electrical signal transmission across synapses"
-      pathology_confluence: "Epileptiform hypersynchrony (massive uncoordinated firing)"
-      pathology_isolation: "Deafferentation (sensory input severed; phantom signals)"
-      description: "Basic neural networks and reflex-arc architectures"
+      i_i_individual: 0.3
+      i_i_collective: 0.7
+      archetype: Neural Net
+      dominant_bonding: Synaptic / ephaptic coupling
+      bonding_notes: Chemical and electrical signal transmission across synapses
+      pathology_confluence: Epileptiform hypersynchrony (massive uncoordinated firing)
+      pathology_isolation: Deafferentation (sensory input severed; phantom signals)
+      description: Basic neural networks and reflex-arc architectures
     UR07:
       name: Limbic Architecture
       ray: yellow
@@ -372,25 +363,26 @@ tetra_axes_levels:
       subshell: s
       i_i_individual: 0.35
       i_i_collective: 0.65
-      archetype: "Emotional Brain"
-      dominant_bonding: "Limbic entrainment / hormonal coupling"
-      bonding_notes: "Affective resonance via oxytocin, dopamine, cortisol"
-      pathology_confluence: "Borderline emotional flooding (others' emotions overwhelm)"
-      pathology_isolation: "Affective anhedonia (zero emotional resonance capacity)"
-      description: "Emotional brain structures: amygdala, hippocampus, hypothalamus"
+      archetype: Emotional Brain
+      dominant_bonding: Limbic entrainment / hormonal coupling
+      bonding_notes: Affective resonance via oxytocin, dopamine, cortisol
+      pathology_confluence: Borderline emotional flooding (others' emotions overwhelm)
+      pathology_isolation: Affective anhedonia (zero emotional resonance capacity)
+      description: 'Emotional brain structures: amygdala, hippocampus, hypothalamus'
     UR08:
       name: Neocortical Emergence
       ray: yellow
       shell: 3
       subshell: p
-      i_i_individual: 0.40
-      i_i_collective: 0.60
-      archetype: "Cortical Column"
-      dominant_bonding: "Mirror neuron / language resonance"
-      bonding_notes: "Cortical columns; sensory-motor maps; associative integration"
-      pathology_confluence: "Mass hysteria / suggestibility (cognitive filter collapses)"
-      pathology_isolation: "Agnosia (cortical fields disconnected from sensory input)"
-      description: "Rational brain: cortical columns, sensory projections, associative areas"
+      i_i_individual: 0.4
+      i_i_collective: 0.6
+      archetype: Cortical Column
+      dominant_bonding: Mirror neuron / language resonance
+      bonding_notes: Cortical columns; sensory-motor maps; associative integration
+      pathology_confluence: Mass hysteria / suggestibility (cognitive filter collapses)
+      pathology_isolation: Agnosia (cortical fields disconnected from sensory input)
+      description: 'Rational brain: cortical columns, sensory projections, associative
+        areas'
     UR09:
       name: Complex Neocortex
       ray: yellow
@@ -398,27 +390,26 @@ tetra_axes_levels:
       subshell: p
       i_i_individual: 0.45
       i_i_collective: 0.55
-      archetype: "Executive Center"
-      dominant_bonding: "Joint attention / structured debate"
-      bonding_notes: "Frontal lobes; executive control; meta-cognitive loops"
-      pathology_confluence: "Ideological capture (executive processing hijacked by memes)"
-      pathology_isolation: "Catatonia / executive paralysis (mind spins ungrounded)"
-      description: "Advanced cortical structures: frontal lobes, executive centers"
+      archetype: Executive Center
+      dominant_bonding: Joint attention / structured debate
+      bonding_notes: Frontal lobes; executive control; meta-cognitive loops
+      pathology_confluence: Ideological capture (executive processing hijacked by
+        memes)
+      pathology_isolation: Catatonia / executive paralysis (mind spins ungrounded)
+      description: 'Advanced cortical structures: frontal lobes, executive centers'
     UR10:
       name: Symbolic Processing
       ray: yellow
       shell: 3
       subshell: p
-      i_i_individual: 0.50
-      i_i_collective: 0.50
-      archetype: "Language Center"
-      dominant_bonding: "Semantic consensus / translation"
-      bonding_notes: "Broca's and Wernicke's areas; phoneme-grapheme maps"
-      pathology_confluence: "Echolalia (automatic copying; symbolic boundary collapses)"
-      pathology_isolation: "Solipsistic jargon (private, unsharable symbolic system)"
-      description: "Physical language structures: Broca's area, Wernicke's area"
-
-    # Green-Ray: Institutional Order
+      i_i_individual: 0.5
+      i_i_collective: 0.5
+      archetype: Language Center
+      dominant_bonding: Semantic consensus / translation
+      bonding_notes: Broca's and Wernicke's areas; phoneme-grapheme maps
+      pathology_confluence: Echolalia (automatic copying; symbolic boundary collapses)
+      pathology_isolation: Solipsistic jargon (private, unsharable symbolic system)
+      description: 'Physical language structures: Broca''s area, Wernicke''s area'
     UR11:
       name: Written Technology
       ray: green
@@ -426,25 +417,26 @@ tetra_axes_levels:
       subshell: s
       i_i_individual: 0.55
       i_i_collective: 0.45
-      archetype: "Inscription System"
-      dominant_bonding: "Citation / scribal propagation"
-      bonding_notes: "Writing, epigraphy, manuscripts; knowledge preservation across time"
-      pathology_confluence: "Information glut (uncataloged chaos; library becomes noise)"
-      pathology_isolation: "Hermetic sealing (language forgotten; mute monument)"
-      description: "Physical knowledge preservation: writing, libraries, cataloging"
+      archetype: Inscription System
+      dominant_bonding: Citation / scribal propagation
+      bonding_notes: Writing, epigraphy, manuscripts; knowledge preservation across
+        time
+      pathology_confluence: Information glut (uncataloged chaos; library becomes noise)
+      pathology_isolation: Hermetic sealing (language forgotten; mute monument)
+      description: 'Physical knowledge preservation: writing, libraries, cataloging'
     UR12:
       name: Industrial Machinery
       ray: green
       shell: 4
       subshell: p
-      i_i_individual: 0.60
-      i_i_collective: 0.40
-      archetype: "Mechanical System"
-      dominant_bonding: "Standardization / rigid coupling"
-      bonding_notes: "Levers, gears, engines; kinematic chains; thermodynamic loops"
-      pathology_confluence: "Mechanical jamming (parts seize; boundary division lost)"
-      pathology_isolation: "Disalignment (gears spin free; zero force transmission)"
-      description: "Mechanical systems: levers, gears, steam engines, assembly lines"
+      i_i_individual: 0.6
+      i_i_collective: 0.4
+      archetype: Mechanical System
+      dominant_bonding: Standardization / rigid coupling
+      bonding_notes: Levers, gears, engines; kinematic chains; thermodynamic loops
+      pathology_confluence: Mechanical jamming (parts seize; boundary division lost)
+      pathology_isolation: Disalignment (gears spin free; zero force transmission)
+      description: 'Mechanical systems: levers, gears, steam engines, assembly lines'
     UR13:
       name: Advanced Industrial Tech
       ray: green
@@ -452,14 +444,12 @@ tetra_axes_levels:
       subshell: p
       i_i_individual: 0.65
       i_i_collective: 0.35
-      archetype: "Electronic System"
-      dominant_bonding: "Protocol handshaking / bus sharing"
-      bonding_notes: "Electromagnetic logic; telegraph, radio, computer chips"
-      pathology_confluence: "EMI / signal bleed (signals collapse into static)"
-      pathology_isolation: "System crash / air-gap (zero logic transmission)"
-      description: "Electronic technology: telegraph, radio, computers, mainframes"
-
-    # Blue-Ray: Formal Systems
+      archetype: Electronic System
+      dominant_bonding: Protocol handshaking / bus sharing
+      bonding_notes: Electromagnetic logic; telegraph, radio, computer chips
+      pathology_confluence: EMI / signal bleed (signals collapse into static)
+      pathology_isolation: System crash / air-gap (zero logic transmission)
+      description: 'Electronic technology: telegraph, radio, computers, mainframes'
     UR14:
       name: Technological Augmentation
       ray: blue
@@ -467,25 +457,27 @@ tetra_axes_levels:
       subshell: s
       i_i_individual: 0.75
       i_i_collective: 0.25
-      archetype: "Cybernetic Interface"
-      dominant_bonding: "Biocompatible integration / RF coupling"
-      bonding_notes: "BCIs, sensory bionics, exoskeletons; neural-prosthetic feedback"
-      pathology_confluence: "Sensory overload / loop-lock (feedback overwhelms neural firing)"
-      pathology_isolation: "Tissue scarring / electrode rejection (implant isolated by glial tissue)"
-      description: "Cybernetic and neural-prosthetic interfaces"
+      archetype: Cybernetic Interface
+      dominant_bonding: Biocompatible integration / RF coupling
+      bonding_notes: BCIs, sensory bionics, exoskeletons; neural-prosthetic feedback
+      pathology_confluence: Sensory overload / loop-lock (feedback overwhelms neural
+        firing)
+      pathology_isolation: Tissue scarring / electrode rejection (implant isolated
+        by glial tissue)
+      description: Cybernetic and neural-prosthetic interfaces
     UR15:
       name: Global Brain Networks
       ray: blue
       shell: 5
       subshell: p
-      i_i_individual: 0.80
-      i_i_collective: 0.20
-      archetype: "Information Network"
-      dominant_bonding: "API integration / peer-to-peer pooling"
-      bonding_notes: "Internet, routing, cloud; packets, BGP paths, fiber backbones"
-      pathology_confluence: "Global DDoS cascade (jammed packet wave; network collapses)"
-      pathology_isolation: "Digital Balkanization (IP routing severed; isolated intranets)"
-      description: "Global information networks: Internet, routing, cloud computing"
+      i_i_individual: 0.8
+      i_i_collective: 0.2
+      archetype: Information Network
+      dominant_bonding: API integration / peer-to-peer pooling
+      bonding_notes: Internet, routing, cloud; packets, BGP paths, fiber backbones
+      pathology_confluence: Global DDoS cascade (jammed packet wave; network collapses)
+      pathology_isolation: Digital Balkanization (IP routing severed; isolated intranets)
+      description: 'Global information networks: Internet, routing, cloud computing'
     UR16:
       name: Planetary Technology
       ray: blue
@@ -493,27 +485,25 @@ tetra_axes_levels:
       subshell: p
       i_i_individual: 0.85
       i_i_collective: 0.15
-      archetype: "Earth Observation"
-      dominant_bonding: "Satellite constellation / cross-agency fusion"
-      bonding_notes: "Orbital sensor grids; planetary monitoring; telemetry"
-      pathology_confluence: "Solar storm / signal jamming (electronics fried; static)"
-      pathology_isolation: "Kessler Syndrome (debris cascade; orbital access blocked)"
-      description: "Planetary-scale infrastructure: weather satellites, sensor grids"
-
-    # Indigo-Ray: Meta-Systemic
+      archetype: Earth Observation
+      dominant_bonding: Satellite constellation / cross-agency fusion
+      bonding_notes: Orbital sensor grids; planetary monitoring; telemetry
+      pathology_confluence: Solar storm / signal jamming (electronics fried; static)
+      pathology_isolation: Kessler Syndrome (debris cascade; orbital access blocked)
+      description: 'Planetary-scale infrastructure: weather satellites, sensor grids'
     UR17:
       name: Human-AI Symbiosis
       ray: indigo
       shell: 6
       subshell: d
-      i_i_individual: 0.90
-      i_i_collective: 0.10
-      archetype: "Hybrid Intelligence"
-      dominant_bonding: "Latent space alignment / neural transduction"
-      bonding_notes: "Direct neuro-cognitive AI interfaces; semantic transformers"
-      pathology_confluence: "Semantic poisoning / echo-chamber (self-referential loop)"
-      pathology_isolation: "Cognitive Balkanization (minds air-gap from AI network)"
-      description: "Merged human-AI intelligence; collective cognitive networks"
+      i_i_individual: 0.9
+      i_i_collective: 0.1
+      archetype: Hybrid Intelligence
+      dominant_bonding: Latent space alignment / neural transduction
+      bonding_notes: Direct neuro-cognitive AI interfaces; semantic transformers
+      pathology_confluence: Semantic poisoning / echo-chamber (self-referential loop)
+      pathology_isolation: Cognitive Balkanization (minds air-gap from AI network)
+      description: Merged human-AI intelligence; collective cognitive networks
     UR18:
       name: Advanced Planetary Tech
       ray: indigo
@@ -521,31 +511,27 @@ tetra_axes_levels:
       subshell: d
       i_i_individual: 0.95
       i_i_collective: 0.05
-      archetype: "Megastructure"
-      dominant_bonding: "Orbital energy coupling / geothermal linking"
-      bonding_notes: "Climate engineering; orbital power; terraforming arrays"
-      pathology_confluence: "Terraforming runaway (planet-wide chemical catastrophe)"
-      pathology_isolation: "Global grid seizure (cascading failure; starving nodes)"
-      description: "Megastructures, climate engineering, orbital solar grids"
-
-    # Violet-Ray: Full Convergence
+      archetype: Megastructure
+      dominant_bonding: Orbital energy coupling / geothermal linking
+      bonding_notes: Climate engineering; orbital power; terraforming arrays
+      pathology_confluence: Terraforming runaway (planet-wide chemical catastrophe)
+      pathology_isolation: Global grid seizure (cascading failure; starving nodes)
+      description: Megastructures, climate engineering, orbital solar grids
     UR19:
       name: Universal Infrastructure
       ray: violet
       shell: 7
       subshell: f
-      i_i_individual: 1.00
-      i_i_collective: 0.00
-      archetype: "Planetary Intelligence"
-      dominant_bonding: "Inter-planetary resonance / cosmic coupling"
-      bonding_notes: "Individual body IS the planetary system; fully integrated noosphere"
-      pathology_confluence: "Stellar collapse (identity swallowed by stellar anomalies)"
-      pathology_isolation: "Cosmic air-gap (planet sealed off from cosmic communications)"
-      description: "The individual body IS the planetary system — fully actualized conscious noosphere"
-
-  # ── LL Axis (Interior-Collective) ────────────────────────────
+      i_i_individual: 1.0
+      i_i_collective: 0.0
+      archetype: Planetary Intelligence
+      dominant_bonding: Inter-planetary resonance / cosmic coupling
+      bonding_notes: Individual body IS the planetary system; fully integrated noosphere
+      pathology_confluence: Stellar collapse (identity swallowed by stellar anomalies)
+      pathology_isolation: Cosmic air-gap (planet sealed off from cosmic communications)
+      description: "The individual body IS the planetary system \u2014 fully actualized\
+        \ conscious noosphere"
   ll_axis:
-    # Red-Ray: Universal Participation
     LL01:
       name: Universal Field Participation
       ray: red
@@ -553,12 +539,14 @@ tetra_axes_levels:
       subshell: s
       i_i_individual: 0.01
       i_i_collective: 0.99
-      archetype: "Quantum Field"
-      dominant_bonding: "Field resonance (non-local)"
-      bonding_notes: "All atoms participate in the same universal quantum field"
-      pathology_confluence: "Field collapse (all distinction lost; pure undifferentiated substrate)"
-      pathology_isolation: "Quantum decoupling (holon rings itself from universal field)"
-      description: "The atom participates in the universal quantum field; patterns everywhere"
+      archetype: Quantum Field
+      dominant_bonding: Field resonance (non-local)
+      bonding_notes: All atoms participate in the same universal quantum field
+      pathology_confluence: Field collapse (all distinction lost; pure undifferentiated
+        substrate)
+      pathology_isolation: Quantum decoupling (holon rings itself from universal field)
+      description: The atom participates in the universal quantum field; patterns
+        everywhere
     LL02:
       name: Elemental Archetypes
       ray: red
@@ -566,27 +554,26 @@ tetra_axes_levels:
       subshell: s
       i_i_individual: 0.02
       i_i_collective: 0.98
-      archetype: "Cosmic Elemental"
-      dominant_bonding: "Archetypal resonance"
-      bonding_notes: "Each element shares its pattern universally across the cosmos"
-      pathology_confluence: "Archetypal fusion (no differentiation between element types)"
-      pathology_isolation: "Elemental isolation (atom loses connection to its archetype)"
-      description: "Each element participates in a universal archetype"
-
-    # Orange-Ray: First Localization
+      archetype: Cosmic Elemental
+      dominant_bonding: Archetypal resonance
+      bonding_notes: Each element shares its pattern universally across the cosmos
+      pathology_confluence: Archetypal fusion (no differentiation between element
+        types)
+      pathology_isolation: Elemental isolation (atom loses connection to its archetype)
+      description: Each element participates in a universal archetype
     LL03:
       name: Chemical Field Patterns
       ray: orange
       shell: 2
       subshell: s
-      i_i_individual: 0.10
-      i_i_collective: 0.90
-      archetype: "Chemical Field"
-      dominant_bonding: "Field gradient coupling"
-      bonding_notes: "Local concentration gradients; first LOCALIZED collective patterns"
-      pathology_confluence: "Chemical diffusion equilibrium (all gradients flattened)"
-      pathology_isolation: "Crystalline lock (no chemical exchange with environment)"
-      description: "Molecules participate in localized chemical fields"
+      i_i_individual: 0.1
+      i_i_collective: 0.9
+      archetype: Chemical Field
+      dominant_bonding: Field gradient coupling
+      bonding_notes: Local concentration gradients; first LOCALIZED collective patterns
+      pathology_confluence: Chemical diffusion equilibrium (all gradients flattened)
+      pathology_isolation: Crystalline lock (no chemical exchange with environment)
+      description: Molecules participate in localized chemical fields
     LL04:
       name: Protoplasmic Fields
       ray: orange
@@ -594,40 +581,41 @@ tetra_axes_levels:
       subshell: p
       i_i_individual: 0.15
       i_i_collective: 0.85
-      archetype: "Biofilm Consortia"
-      dominant_bonding: "Quorum sensing / biofilm matrix"
-      bonding_notes: "Cells communicate via chemical signals; collective behavior emerges"
-      pathology_confluence: "Biofilm meltdown (matrix dissolves; cells disperse chaotically)"
-      pathology_isolation: "Planktonic isolation (each cell refuses all collective signaling)"
-      description: "Cells participate in shared protoplasmic fields; quorum sensing"
+      archetype: Biofilm Consortia
+      dominant_bonding: Quorum sensing / biofilm matrix
+      bonding_notes: Cells communicate via chemical signals; collective behavior emerges
+      pathology_confluence: Biofilm meltdown (matrix dissolves; cells disperse chaotically)
+      pathology_isolation: Planktonic isolation (each cell refuses all collective
+        signaling)
+      description: Cells participate in shared protoplasmic fields; quorum sensing
     LL05:
       name: Collective Emergence
       ray: orange
       shell: 2
       subshell: p
-      i_i_individual: 0.20
-      i_i_collective: 0.80
-      archetype: "Multicellular Coordination"
-      dominant_bonding: "Signal gradient coupling"
-      bonding_notes: "First multicellular coordination; collective behavior patterns"
-      pathology_confluence: "Dedifferentiation (cells lose identity; become uniform mass)"
-      pathology_isolation: "Complete autonomy (each cell refuses coordination)"
-      description: "Eukaryotes participate in collective patterns; first multicellular coordination"
-
-    # Yellow-Ray: Cultural Emergence
+      i_i_individual: 0.2
+      i_i_collective: 0.8
+      archetype: Multicellular Coordination
+      dominant_bonding: Signal gradient coupling
+      bonding_notes: First multicellular coordination; collective behavior patterns
+      pathology_confluence: Dedifferentiation (cells lose identity; become uniform
+        mass)
+      pathology_isolation: Complete autonomy (each cell refuses coordination)
+      description: Eukaryotes participate in collective patterns; first multicellular
+        coordination
     LL06:
       name: Animal Fields
       ray: yellow
       shell: 3
       subshell: s
-      i_i_individual: 0.30
-      i_i_collective: 0.70
-      archetype: "Herd/Pack Instinct"
-      dominant_bonding: "Instinctual entrainment"
-      bonding_notes: "Shared behavioral patterns; migration, herd behavior"
-      pathology_confluence: "Panic stampede (individuality lost in collective fear)"
-      pathology_isolation: "Solitary exile (complete severance from pack)"
-      description: "Shared instinctual fields; pack behavior, migration patterns"
+      i_i_individual: 0.3
+      i_i_collective: 0.7
+      archetype: Herd/Pack Instinct
+      dominant_bonding: Instinctual entrainment
+      bonding_notes: Shared behavioral patterns; migration, herd behavior
+      pathology_confluence: Panic stampede (individuality lost in collective fear)
+      pathology_isolation: Solitary exile (complete severance from pack)
+      description: Shared instinctual fields; pack behavior, migration patterns
     LL07:
       name: Emotional Fields
       ray: yellow
@@ -635,25 +623,25 @@ tetra_axes_levels:
       subshell: s
       i_i_individual: 0.35
       i_i_collective: 0.65
-      archetype: "Affective Field"
-      dominant_bonding: "Emotional resonance"
-      bonding_notes: "Shared feeling states; first truly intersubjective bonding"
-      pathology_confluence: "Emotional contagion runaway (panic spirals across group)"
-      pathology_isolation: "Affective isolation (no emotional resonance with any other)"
-      description: "Emotional resonance between beings; first shared subtle energy"
+      archetype: Affective Field
+      dominant_bonding: Emotional resonance
+      bonding_notes: Shared feeling states; first truly intersubjective bonding
+      pathology_confluence: Emotional contagion runaway (panic spirals across group)
+      pathology_isolation: Affective isolation (no emotional resonance with any other)
+      description: Emotional resonance between beings; first shared subtle energy
     LL08:
       name: Archaic Fields
       ray: yellow
       shell: 3
       subshell: p
-      i_i_individual: 0.40
-      i_i_collective: 0.60
-      archetype: "Ritual Pattern"
-      dominant_bonding: "Ritual participation"
-      bonding_notes: "Early symbolic fields; shared rhythmic and ritual patterns"
-      pathology_confluence: "Ritual possession (automatic, unreflective ritual participation)"
-      pathology_isolation: "Ritual rejection (complete refusal of shared symbolic action)"
-      description: "Early symbolic fields; first shared cultural patterns"
+      i_i_individual: 0.4
+      i_i_collective: 0.6
+      archetype: Ritual Pattern
+      dominant_bonding: Ritual participation
+      bonding_notes: Early symbolic fields; shared rhythmic and ritual patterns
+      pathology_confluence: Ritual possession (automatic, unreflective ritual participation)
+      pathology_isolation: Ritual rejection (complete refusal of shared symbolic action)
+      description: Early symbolic fields; first shared cultural patterns
     LL09:
       name: Magical Fields
       ray: yellow
@@ -661,27 +649,25 @@ tetra_axes_levels:
       subshell: p
       i_i_individual: 0.45
       i_i_collective: 0.55
-      archetype: "Animistic Worldview"
-      dominant_bonding: "Sympathetic association"
-      bonding_notes: "Magical thinking; participation mystique; animistic bonding"
-      pathology_confluence: "Magical fusion (no distinction between symbol and reality)"
-      pathology_isolation: "Disenchantment (complete loss of symbolic participation)"
-      description: "Magical thinking, animistic worldview; first shared belief systems"
+      archetype: Animistic Worldview
+      dominant_bonding: Sympathetic association
+      bonding_notes: Magical thinking; participation mystique; animistic bonding
+      pathology_confluence: Magical fusion (no distinction between symbol and reality)
+      pathology_isolation: Disenchantment (complete loss of symbolic participation)
+      description: Magical thinking, animistic worldview; first shared belief systems
     LL10:
       name: Mythic Fields
       ray: yellow
       shell: 3
       subshell: p
-      i_i_individual: 0.50
-      i_i_collective: 0.50
-      archetype: "Hero Narrative"
-      dominant_bonding: "Mythological identification"
-      bonding_notes: "Shared heroic narratives; mythic identity bonding"
-      pathology_confluence: "Mythic possession (individual becomes pure mythic role)"
-      pathology_isolation: "Mythic skepticism (no narrative can hold meaning)"
-      description: "Mythic power, heroic narratives; first shared mythologies"
-
-    # Green-Ray: Institutional Culture
+      i_i_individual: 0.5
+      i_i_collective: 0.5
+      archetype: Hero Narrative
+      dominant_bonding: Mythological identification
+      bonding_notes: Shared heroic narratives; mythic identity bonding
+      pathology_confluence: Mythic possession (individual becomes pure mythic role)
+      pathology_isolation: Mythic skepticism (no narrative can hold meaning)
+      description: Mythic power, heroic narratives; first shared mythologies
     LL11:
       name: Mythic-Order Fields
       ray: green
@@ -689,25 +675,26 @@ tetra_axes_levels:
       subshell: s
       i_i_individual: 0.55
       i_i_collective: 0.45
-      archetype: "Institutional Narrative"
-      dominant_bonding: "Institutional belonging"
-      bonding_notes: "Shared institutional culture; mythic-law frameworks"
-      pathology_confluence: "Total institutional capture (no interior outside institution)"
-      pathology_isolation: "Anomic detachment (belongs to no institution; no narrative home)"
-      description: "Institutional narratives; first shared institutional cultures"
+      archetype: Institutional Narrative
+      dominant_bonding: Institutional belonging
+      bonding_notes: Shared institutional culture; mythic-law frameworks
+      pathology_confluence: Total institutional capture (no interior outside institution)
+      pathology_isolation: Anomic detachment (belongs to no institution; no narrative
+        home)
+      description: Institutional narratives; first shared institutional cultures
     LL12:
       name: Legal Fields
       ray: green
       shell: 4
       subshell: p
-      i_i_individual: 0.60
-      i_i_collective: 0.40
-      archetype: "Legal Framework"
-      dominant_bonding: "Juridical coupling"
-      bonding_notes: "Shared legal systems; law as collective bonding mechanism"
-      pathology_confluence: "Legal totalism (all relations subordinated to law)"
-      pathology_isolation: "Legal nihilism (no recognition of shared legal framework)"
-      description: "Legal frameworks; first shared legal systems"
+      i_i_individual: 0.6
+      i_i_collective: 0.4
+      archetype: Legal Framework
+      dominant_bonding: Juridical coupling
+      bonding_notes: Shared legal systems; law as collective bonding mechanism
+      pathology_confluence: Legal totalism (all relations subordinated to law)
+      pathology_isolation: Legal nihilism (no recognition of shared legal framework)
+      description: Legal frameworks; first shared legal systems
     LL13:
       name: Proto-Rational Fields
       ray: green
@@ -715,14 +702,12 @@ tetra_axes_levels:
       subshell: p
       i_i_individual: 0.65
       i_i_collective: 0.35
-      archetype: "Emergent Rationality"
-      dominant_bonding: "Reasoning consensus"
-      bonding_notes: "Rational thought emerging within mythic frameworks"
-      pathology_confluence: "Rationalist reduction (all mythic meaning dismissed)"
-      pathology_isolation: "Anti-rationalism (reason rejected as bonding mode)"
-      description: "Emergence of rational thinking within mythic frameworks"
-
-    # Blue-Ray: Formal Culture
+      archetype: Emergent Rationality
+      dominant_bonding: Reasoning consensus
+      bonding_notes: Rational thought emerging within mythic frameworks
+      pathology_confluence: Rationalist reduction (all mythic meaning dismissed)
+      pathology_isolation: Anti-rationalism (reason rejected as bonding mode)
+      description: Emergence of rational thinking within mythic frameworks
     LL14:
       name: Rational Fields
       ray: blue
@@ -730,25 +715,27 @@ tetra_axes_levels:
       subshell: s
       i_i_individual: 0.75
       i_i_collective: 0.25
-      archetype: "Scientific Culture"
-      dominant_bonding: "Methodological consensus"
-      bonding_notes: "Scientific worldview; shared empirical methodology"
-      pathology_confluence: "Scientism (only scientific knowledge is valid)"
-      pathology_isolation: "Anti-science (complete rejection of empirical method)"
-      description: "Rational culture, scientific worldview; first shared rational systems"
+      archetype: Scientific Culture
+      dominant_bonding: Methodological consensus
+      bonding_notes: Scientific worldview; shared empirical methodology
+      pathology_confluence: Scientism (only scientific knowledge is valid)
+      pathology_isolation: Anti-science (complete rejection of empirical method)
+      description: Rational culture, scientific worldview; first shared rational systems
     LL15:
       name: Systematic Fields
       ray: blue
       shell: 5
       subshell: p
-      i_i_individual: 0.80
-      i_i_collective: 0.20
-      archetype: "Institutional Rationality"
-      dominant_bonding: "Systematic coordination"
-      bonding_notes: "Institutional rationality; systematic organizational culture"
-      pathology_confluence: "Bureaucratic totalism (all human meaning subordinated to system)"
-      pathology_isolation: "Systemic alienation (no participation in rational institutions)"
-      description: "Systematic reason, institutional rationality; first shared systematic cultures"
+      i_i_individual: 0.8
+      i_i_collective: 0.2
+      archetype: Institutional Rationality
+      dominant_bonding: Systematic coordination
+      bonding_notes: Institutional rationality; systematic organizational culture
+      pathology_confluence: Bureaucratic totalism (all human meaning subordinated
+        to system)
+      pathology_isolation: Systemic alienation (no participation in rational institutions)
+      description: Systematic reason, institutional rationality; first shared systematic
+        cultures
     LL16:
       name: Pluralistic-Integrative Fields
       ray: blue
@@ -756,27 +743,25 @@ tetra_axes_levels:
       subshell: p
       i_i_individual: 0.85
       i_i_collective: 0.15
-      archetype: "Multi-Cultural Frame"
-      dominant_bonding: "Perspective bridging"
-      bonding_notes: "Multi-perspective culture; pluralistic norms"
-      pathology_confluence: "Relativist abyss (no standards; all cultures equally valid)"
-      pathology_isolation: "Cultural monism (only one perspective is legitimate)"
-      description: "Multi-perspective culture; first shared pluralistic cultures"
-
-    # Indigo-Ray: Integral Culture
+      archetype: Multi-Cultural Frame
+      dominant_bonding: Perspective bridging
+      bonding_notes: Multi-perspective culture; pluralistic norms
+      pathology_confluence: Relativist abyss (no standards; all cultures equally valid)
+      pathology_isolation: Cultural monism (only one perspective is legitimate)
+      description: Multi-perspective culture; first shared pluralistic cultures
     LL17:
       name: Holistic Fields
       ray: indigo
       shell: 6
       subshell: d
-      i_i_individual: 0.90
-      i_i_collective: 0.10
-      archetype: "Systems Culture"
-      dominant_bonding: "Holonic resonance"
-      bonding_notes: "Systems thinking as shared cultural pattern"
-      pathology_confluence: "Holistic blur (all distinctions lost in oneness)"
-      pathology_isolation: "Reductionist holdout (refuses all systemic thinking)"
-      description: "Holistic culture, systems thinking; first shared holistic cultures"
+      i_i_individual: 0.9
+      i_i_collective: 0.1
+      archetype: Systems Culture
+      dominant_bonding: Holonic resonance
+      bonding_notes: Systems thinking as shared cultural pattern
+      pathology_confluence: Holistic blur (all distinctions lost in oneness)
+      pathology_isolation: Reductionist holdout (refuses all systemic thinking)
+      description: Holistic culture, systems thinking; first shared holistic cultures
     LL18:
       name: Integrative-Holistic Fields
       ray: indigo
@@ -784,31 +769,28 @@ tetra_axes_levels:
       subshell: d
       i_i_individual: 0.95
       i_i_collective: 0.05
-      archetype: "Integral Culture"
-      dominant_bonding: "Integral resonance"
-      bonding_notes: "Integration of all perspectives as shared cultural norm"
-      pathology_confluence: "Premature integration (bypass necessary conflict)"
-      pathology_isolation: "Fragmentary isolation (refuses to integrate any perspective)"
-      description: "Integration of all perspectives; first shared truly integral cultures"
-
-    # Violet-Ray: Full Convergence
+      archetype: Integral Culture
+      dominant_bonding: Integral resonance
+      bonding_notes: Integration of all perspectives as shared cultural norm
+      pathology_confluence: Premature integration (bypass necessary conflict)
+      pathology_isolation: Fragmentary isolation (refuses to integrate any perspective)
+      description: Integration of all perspectives; first shared truly integral cultures
     LL19:
       name: Universal Fields
       ray: violet
       shell: 7
       subshell: f
-      i_i_individual: 1.00
-      i_i_collective: 0.00
-      archetype: "Cosmic Culture"
-      dominant_bonding: "Unity recognition"
-      bonding_notes: "Collective fully actualized into the individual"
-      pathology_confluence: "Universal dissolution (no center; everything equally important)"
-      pathology_isolation: "Sovereign isolation (individual refuses to recognize any collective)"
-      description: "Collective fully actualized into the individual; no separate collective remains"
-
-  # ── LR Axis (Exterior-Collective) ────────────────────────────
+      i_i_individual: 1.0
+      i_i_collective: 0.0
+      archetype: Cosmic Culture
+      dominant_bonding: Unity recognition
+      bonding_notes: Collective fully actualized into the individual
+      pathology_confluence: Universal dissolution (no center; everything equally important)
+      pathology_isolation: Sovereign isolation (individual refuses to recognize any
+        collective)
+      description: Collective fully actualized into the individual; no separate collective
+        remains
   lr_axis:
-    # Red-Ray: Cosmic Substrate
     LR01:
       name: Cosmic Substrate
       ray: red
@@ -816,12 +798,12 @@ tetra_axes_levels:
       subshell: s
       i_i_individual: 0.01
       i_i_collective: 0.99
-      archetype: "Cosmic Building Block"
-      dominant_bonding: "Gravitational / cosmic coupling"
-      bonding_notes: "Fundamental particles form galaxies, stars, planets as substrate"
-      pathology_confluence: "Universal collapse (all structure gravitationally compressed)"
-      pathology_isolation: "Void isolation (holon stranded in cosmic void with no structure)"
-      description: "The atom as building block of galaxies, stars, planets"
+      archetype: Cosmic Building Block
+      dominant_bonding: Gravitational / cosmic coupling
+      bonding_notes: Fundamental particles form galaxies, stars, planets as substrate
+      pathology_confluence: Universal collapse (all structure gravitationally compressed)
+      pathology_isolation: Void isolation (holon stranded in cosmic void with no structure)
+      description: The atom as building block of galaxies, stars, planets
     LR02:
       name: Planetary Integration
       ray: red
@@ -829,27 +811,26 @@ tetra_axes_levels:
       subshell: s
       i_i_individual: 0.02
       i_i_collective: 0.98
-      archetype: "Geological System"
-      dominant_bonding: "Gravitational accretion"
-      bonding_notes: "Atoms integrate into planets; mineral and geological systems"
-      pathology_confluence: "Planetary melt (geological boundary dissolves into magma)"
-      pathology_isolation: "Tectonic lock (zero geological exchange; dead planet)"
-      description: "Atoms integrate into planets, moons; the atom's collective position is planetary"
-
-    # Orange-Ray: Ecological Emergence
+      archetype: Geological System
+      dominant_bonding: Gravitational accretion
+      bonding_notes: Atoms integrate into planets; mineral and geological systems
+      pathology_confluence: Planetary melt (geological boundary dissolves into magma)
+      pathology_isolation: Tectonic lock (zero geological exchange; dead planet)
+      description: Atoms integrate into planets, moons; the atom's collective position
+        is planetary
     LR03:
       name: Biospheric Emergence
       ray: orange
       shell: 2
       subshell: s
-      i_i_individual: 0.10
-      i_i_collective: 0.90
-      archetype: "Prebiotic System"
-      dominant_bonding: "Chemical cycle coupling"
-      bonding_notes: "First collective structures supporting life; biogeochemical cycles"
-      pathology_confluence: "Chemical equilibrium (all cycles stop; no life possible)"
-      pathology_isolation: "Sterile isolation (biosphere sealed; no chemical exchange)"
-      description: "Molecules integrate into biospheres; first life-supporting structures"
+      i_i_individual: 0.1
+      i_i_collective: 0.9
+      archetype: Prebiotic System
+      dominant_bonding: Chemical cycle coupling
+      bonding_notes: First collective structures supporting life; biogeochemical cycles
+      pathology_confluence: Chemical equilibrium (all cycles stop; no life possible)
+      pathology_isolation: Sterile isolation (biosphere sealed; no chemical exchange)
+      description: Molecules integrate into biospheres; first life-supporting structures
     LR04:
       name: Ecosystem Dynamics
       ray: orange
@@ -857,40 +838,38 @@ tetra_axes_levels:
       subshell: p
       i_i_individual: 0.15
       i_i_collective: 0.85
-      archetype: "Ecosystem"
-      dominant_bonding: "Trophic coupling / nutrient cycling"
-      bonding_notes: "Food webs; energy flow; predator-prey dynamics"
-      pathology_confluence: "Ecosystem collapse (trophic cascade destroys all levels)"
-      pathology_isolation: "Ecological fragmentation (habitats isolated; no migration)"
-      description: "Cells integrate into ecosystems; first emergent collective structures"
+      archetype: Ecosystem
+      dominant_bonding: Trophic coupling / nutrient cycling
+      bonding_notes: Food webs; energy flow; predator-prey dynamics
+      pathology_confluence: Ecosystem collapse (trophic cascade destroys all levels)
+      pathology_isolation: Ecological fragmentation (habitats isolated; no migration)
+      description: Cells integrate into ecosystems; first emergent collective structures
     LR05:
       name: Biome Integration
       ray: orange
       shell: 2
       subshell: p
-      i_i_individual: 0.20
-      i_i_collective: 0.80
-      archetype: "Biome"
-      dominant_bonding: "Biome boundary coupling"
-      bonding_notes: "Large-scale ecological zones; complex system dynamics"
-      pathology_confluence: "Biome fusion (all biomes homogenize; diversity lost)"
-      pathology_isolation: "Biome fragmentation (ecosystems isolated; no gene flow)"
-      description: "Eukaryotes integrate into biomes; first complex collective dynamics"
-
-    # Yellow-Ray: Social Emergence
+      i_i_individual: 0.2
+      i_i_collective: 0.8
+      archetype: Biome
+      dominant_bonding: Biome boundary coupling
+      bonding_notes: Large-scale ecological zones; complex system dynamics
+      pathology_confluence: Biome fusion (all biomes homogenize; diversity lost)
+      pathology_isolation: Biome fragmentation (ecosystems isolated; no gene flow)
+      description: Eukaryotes integrate into biomes; first complex collective dynamics
     LR06:
       name: Animal Groups
       ray: yellow
       shell: 3
       subshell: s
-      i_i_individual: 0.30
-      i_i_collective: 0.70
-      archetype: "Group"
-      dominant_bonding: "Social hierarchy coupling"
-      bonding_notes: "First social structures; dominance hierarchies; group coordination"
-      pathology_confluence: "Group dissolution (social order collapses into chaos)"
-      pathology_isolation: "Solitary confinement (individual exiled from all groups)"
-      description: "Animals form groups; first collective structures with social dynamics"
+      i_i_individual: 0.3
+      i_i_collective: 0.7
+      archetype: Group
+      dominant_bonding: Social hierarchy coupling
+      bonding_notes: First social structures; dominance hierarchies; group coordination
+      pathology_confluence: Group dissolution (social order collapses into chaos)
+      pathology_isolation: Solitary confinement (individual exiled from all groups)
+      description: Animals form groups; first collective structures with social dynamics
     LR07:
       name: Foraging Bands
       ray: yellow
@@ -898,25 +877,25 @@ tetra_axes_levels:
       subshell: s
       i_i_individual: 0.35
       i_i_collective: 0.65
-      archetype: "Band"
-      dominant_bonding: "Kinship / reciprocity"
-      bonding_notes: "Emotional bonds; reciprocal exchange; egalitarian norms"
-      pathology_confluence: "Band absorption (individual lost in group identity)"
-      pathology_isolation: "Excommunication (complete severance from kin network)"
-      description: "Humans form bands; first collective structures with emotional bonds"
+      archetype: Band
+      dominant_bonding: Kinship / reciprocity
+      bonding_notes: Emotional bonds; reciprocal exchange; egalitarian norms
+      pathology_confluence: Band absorption (individual lost in group identity)
+      pathology_isolation: Excommunication (complete severance from kin network)
+      description: Humans form bands; first collective structures with emotional bonds
     LR08:
       name: Tribal Formation
       ray: yellow
       shell: 3
       subshell: p
-      i_i_individual: 0.40
-      i_i_collective: 0.60
-      archetype: "Tribe"
-      dominant_bonding: "Symbolic kinship / totemic coupling"
-      bonding_notes: "Shared symbolic identity; tribal norms; collective decision-making"
-      pathology_confluence: "Tribal absorption (no individuality outside tribe)"
-      pathology_isolation: "Tribal exile (individual cast out; no symbolic home)"
-      description: "Humans form tribes; first collective structures with symbolic culture"
+      i_i_individual: 0.4
+      i_i_collective: 0.6
+      archetype: Tribe
+      dominant_bonding: Symbolic kinship / totemic coupling
+      bonding_notes: Shared symbolic identity; tribal norms; collective decision-making
+      pathology_confluence: Tribal absorption (no individuality outside tribe)
+      pathology_isolation: Tribal exile (individual cast out; no symbolic home)
+      description: Humans form tribes; first collective structures with symbolic culture
     LR09:
       name: Village Settlement
       ray: yellow
@@ -924,27 +903,25 @@ tetra_axes_levels:
       subshell: p
       i_i_individual: 0.45
       i_i_collective: 0.55
-      archetype: "Settlement"
-      dominant_bonding: "Territorial / economic coupling"
-      bonding_notes: "Permanent settlement; shared infrastructure; agricultural systems"
-      pathology_confluence: "Urban sprawl (settlement boundaries dissolve; no center)"
-      pathology_isolation: "Fortress village (complete isolation; no trade or contact)"
-      description: "Humans settle; first collective structures with permanent culture"
+      archetype: Settlement
+      dominant_bonding: Territorial / economic coupling
+      bonding_notes: Permanent settlement; shared infrastructure; agricultural systems
+      pathology_confluence: Urban sprawl (settlement boundaries dissolve; no center)
+      pathology_isolation: Fortress village (complete isolation; no trade or contact)
+      description: Humans settle; first collective structures with permanent culture
     LR10:
       name: Chiefdoms-Agrarian
       ray: yellow
       shell: 3
       subshell: p
-      i_i_individual: 0.50
-      i_i_collective: 0.50
-      archetype: "Chiefdom"
-      dominant_bonding: "Hierarchical tribute coupling"
-      bonding_notes: "Centralized authority; surplus redistribution; rank society"
-      pathology_confluence: "Despotic absorption (chiefdom consumes all local autonomy)"
-      pathology_isolation: "Autarchic fragmentation (every village declares independence)"
-      description: "Chiefdoms form; first collective structures with hierarchical governance"
-
-    # Green-Ray: Institutional Systems
+      i_i_individual: 0.5
+      i_i_collective: 0.5
+      archetype: Chiefdom
+      dominant_bonding: Hierarchical tribute coupling
+      bonding_notes: Centralized authority; surplus redistribution; rank society
+      pathology_confluence: Despotic absorption (chiefdom consumes all local autonomy)
+      pathology_isolation: Autarchic fragmentation (every village declares independence)
+      description: Chiefdoms form; first collective structures with hierarchical governance
     LR11:
       name: Early States
       ray: green
@@ -952,25 +929,27 @@ tetra_axes_levels:
       subshell: s
       i_i_individual: 0.55
       i_i_collective: 0.45
-      archetype: "City-State"
-      dominant_bonding: "Bureaucratic / legal coupling"
-      bonding_notes: "Formal governance; taxation; standing military; written law"
-      pathology_confluence: "State totalism (state absorbs all civil society)"
-      pathology_isolation: "Failed state (government capacity collapses to zero)"
-      description: "City-states; first collective structures with formal governance"
+      archetype: City-State
+      dominant_bonding: Bureaucratic / legal coupling
+      bonding_notes: Formal governance; taxation; standing military; written law
+      pathology_confluence: State totalism (state absorbs all civil society)
+      pathology_isolation: Failed state (government capacity collapses to zero)
+      description: City-states; first collective structures with formal governance
     LR12:
       name: Empires
       ray: green
       shell: 4
       subshell: p
-      i_i_individual: 0.60
-      i_i_collective: 0.40
-      archetype: "Empire"
-      dominant_bonding: "Imperial administration"
-      bonding_notes: "Multi-ethnic governance; imperial infrastructure; centralized control"
-      pathology_confluence: "Imperial overreach (borders become meaningless; collapse)"
-      pathology_isolation: "Imperial fragmentation (provinces secede; empire shatters)"
-      description: "Multi-ethnic states; first collective structures with imperial governance"
+      i_i_individual: 0.6
+      i_i_collective: 0.4
+      archetype: Empire
+      dominant_bonding: Imperial administration
+      bonding_notes: Multi-ethnic governance; imperial infrastructure; centralized
+        control
+      pathology_confluence: Imperial overreach (borders become meaningless; collapse)
+      pathology_isolation: Imperial fragmentation (provinces secede; empire shatters)
+      description: Multi-ethnic states; first collective structures with imperial
+        governance
     LR13:
       name: Nation States
       ray: green
@@ -978,14 +957,14 @@ tetra_axes_levels:
       subshell: p
       i_i_individual: 0.65
       i_i_collective: 0.35
-      archetype: "Nation-State"
-      dominant_bonding: "Constitutional / civic coupling"
-      bonding_notes: "Modern rational governance; citizenship; territorial sovereignty"
-      pathology_confluence: "Globalist absorption (nation dissolved into supranational bloc)"
-      pathology_isolation: "Nationalist autarky (complete withdrawal from international system)"
-      description: "Modern states; first collective structures with rational governance"
-
-    # Blue-Ray: Global Systems
+      archetype: Nation-State
+      dominant_bonding: Constitutional / civic coupling
+      bonding_notes: Modern rational governance; citizenship; territorial sovereignty
+      pathology_confluence: Globalist absorption (nation dissolved into supranational
+        bloc)
+      pathology_isolation: Nationalist autarky (complete withdrawal from international
+        system)
+      description: Modern states; first collective structures with rational governance
     LR14:
       name: Global Systems
       ray: blue
@@ -993,25 +972,27 @@ tetra_axes_levels:
       subshell: s
       i_i_individual: 0.75
       i_i_collective: 0.25
-      archetype: "Multinational Corporation"
-      dominant_bonding: "Market / financial coupling"
-      bonding_notes: "Global supply chains; transnational capital; global division of labor"
-      pathology_confluence: "Market totalism (all values subordinated to market logic)"
-      pathology_isolation: "Deglobalization (complete economic decoupling)"
-      description: "Multinational corporations; first collective structures with global reach"
+      archetype: Multinational Corporation
+      dominant_bonding: Market / financial coupling
+      bonding_notes: Global supply chains; transnational capital; global division
+        of labor
+      pathology_confluence: Market totalism (all values subordinated to market logic)
+      pathology_isolation: Deglobalization (complete economic decoupling)
+      description: Multinational corporations; first collective structures with global
+        reach
     LR15:
       name: Information Systems
       ray: blue
       shell: 5
       subshell: p
-      i_i_individual: 0.80
-      i_i_collective: 0.20
-      archetype: "Knowledge Economy"
-      dominant_bonding: "Information exchange / protocol coupling"
-      bonding_notes: "Data networks; intellectual property; information infrastructure"
-      pathology_confluence: "Information overload (signal lost in noise; no processing)"
-      pathology_isolation: "Information blackout (complete censorship; data vacuum)"
-      description: "Knowledge economy; first collective structures based on information"
+      i_i_individual: 0.8
+      i_i_collective: 0.2
+      archetype: Knowledge Economy
+      dominant_bonding: Information exchange / protocol coupling
+      bonding_notes: Data networks; intellectual property; information infrastructure
+      pathology_confluence: Information overload (signal lost in noise; no processing)
+      pathology_isolation: Information blackout (complete censorship; data vacuum)
+      description: Knowledge economy; first collective structures based on information
     LR16:
       name: Network Society
       ray: blue
@@ -1019,27 +1000,26 @@ tetra_axes_levels:
       subshell: p
       i_i_individual: 0.85
       i_i_collective: 0.15
-      archetype: "Platform Society"
-      dominant_bonding: "Platform / API coupling"
-      bonding_notes: "Digital platforms; network effects; algorithmic coordination"
-      pathology_confluence: "Platform monopolization (single platform controls all access)"
-      pathology_isolation: "Network fragmentation (platforms silo; no interoperability)"
-      description: "Platform economy; first collective structures based on networks"
-
-    # Indigo-Ray: Integral Systems
+      archetype: Platform Society
+      dominant_bonding: Platform / API coupling
+      bonding_notes: Digital platforms; network effects; algorithmic coordination
+      pathology_confluence: Platform monopolization (single platform controls all
+        access)
+      pathology_isolation: Network fragmentation (platforms silo; no interoperability)
+      description: Platform economy; first collective structures based on networks
     LR17:
       name: Integrated Civilization
       ray: indigo
       shell: 6
       subshell: d
-      i_i_individual: 0.90
-      i_i_collective: 0.10
-      archetype: "AI-Integrated Society"
-      dominant_bonding: "Hybrid governance coupling"
-      bonding_notes: "AI participation in governance; human-machine collective decision-making"
-      pathology_confluence: "AI domination (algorithmic control; human agency lost)"
-      pathology_isolation: "Luddite fragmentation (rejection of all AI integration)"
-      description: "AI-integrated society; first collective structures with AI participation"
+      i_i_individual: 0.9
+      i_i_collective: 0.1
+      archetype: AI-Integrated Society
+      dominant_bonding: Hybrid governance coupling
+      bonding_notes: AI participation in governance; human-machine collective decision-making
+      pathology_confluence: AI domination (algorithmic control; human agency lost)
+      pathology_isolation: Luddite fragmentation (rejection of all AI integration)
+      description: AI-integrated society; first collective structures with AI participation
     LR18:
       name: Planetary Governance
       ray: indigo
@@ -1047,24 +1027,26 @@ tetra_axes_levels:
       subshell: d
       i_i_individual: 0.95
       i_i_collective: 0.05
-      archetype: "Global Polity"
-      dominant_bonding: "Planetary coordination mechanisms"
-      bonding_notes: "Global governance; planetary resource management; unified policy"
-      pathology_confluence: "Global hegemony (single power controls planetary governance)"
-      pathology_isolation: "Planetary fragmentation (no coordination; collective action failure)"
-      description: "Global governance; first collective structures with planetary coordination"
-
-    # Violet-Ray: Full Convergence
+      archetype: Global Polity
+      dominant_bonding: Planetary coordination mechanisms
+      bonding_notes: Global governance; planetary resource management; unified policy
+      pathology_confluence: Global hegemony (single power controls planetary governance)
+      pathology_isolation: Planetary fragmentation (no coordination; collective action
+        failure)
+      description: Global governance; first collective structures with planetary coordination
     LR19:
       name: Universal Coordination
       ray: violet
       shell: 7
       subshell: f
-      i_i_individual: 1.00
-      i_i_collective: 0.00
-      archetype: "Cosmic Order"
-      dominant_bonding: "Universal coordination field"
-      bonding_notes: "All systems integrated into individual; individual IS the coordination"
-      pathology_confluence: "Cosmic tyranny (universal order imposed; no local autonomy)"
-      pathology_isolation: "Cosmic anarchy (no coordination possible at any scale)"
-      description: "Collective fully integrated; individual IS the universal coordination"
+      i_i_individual: 1.0
+      i_i_collective: 0.0
+      archetype: Cosmic Order
+      dominant_bonding: Universal coordination field
+      bonding_notes: All systems integrated into individual; individual IS the coordination
+      pathology_confluence: Cosmic tyranny (universal order imposed; no local autonomy)
+      pathology_isolation: Cosmic anarchy (no coordination possible at any scale)
+      description: Collective fully integrated; individual IS the universal coordination
+_deprecated: true
+_deprecated_reason: "Per 08.8.24 \xA72, the 19-level tetra-axes hierarchy is a QIM-era\
+  \ legacy artifact. Retained for backward compat."

@@ -1,15 +1,16 @@
 ---
 synthesis_status: canonical-hypothesis
 generated_by: epistemology-method-of-inquiry
-generated_at: 2026-06-01T00:00:00Z
+generated_at: 2026-06-01 00:00:00+00:00
 realm: epistemology
 holon_id: meta-theory-core
 related_documents:
-  - _THEORY/02_Ontology/10_Holonic_Typology_Derivator.md
-  - _THEORY/02_Ontology/11_Significator_Valence_and_Type_Derivation.md
-subtitle: "How to Validate an Ontological Type at Any Scale Without Breaking Under Complexity"
+- _THEORY/02_Ontology/10_Holonic_Typology_Derivator.md
+- _THEORY/02_Ontology/11_Significator_Valence_and_Type_Derivation.md
+subtitle: How to Validate an Ontological Type at Any Scale Without Breaking Under
+  Complexity
+scope_notice: canonical
 ---
-
 # The Type Validation Protocol
 
 The [typology derivator](../02_Ontology/10_Holonic_Typology_Derivator.md)

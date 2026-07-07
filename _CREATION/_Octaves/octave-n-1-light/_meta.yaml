@@ -1,0 +1,47 @@
+slug: octave-n-1-light
+name: The Light-Establishing Octave (N-1)
+holon_type: universe
+holon_class: general
+holon_id: H.S00.T00.octave-n-1-light
+scale_code: S00
+type_code: T00
+synthesis_status: ai-draft
+octave_lineage_position: N-1
+octave_role: Light-establishing
+primal_distortion_established: Light
+primal_distortion_number: 3
+substrate_layer_provided: 3
+substrate_layer_depth: surface
+established_law_function: the structured-medium principle — the capacity for the focused
+  Logos to radiate, to manifest as structured energy/matter
+veil_configuration: partial
+veil_full: false
+vedic_annotation: Gross
+vedic_sanskrit: sthula sharira
+witness_traditions:
+- law_of_one
+- vedic
+edges:
+  parent: _The Love-Establishing Octave (N-2)
+  children:
+    interior: []
+    exterior: []
+    collective:
+    - _Our Octave (N) — The First Octave Where All Three Laws Are Operative Together
+synthesis:
+  last_synthesized:
+    distillation: 2026-07-05T06:08:08+0530
+    superstrate-aspiration: 2026-07-05T05:57:17+0530
+    lateral-resonance: 2026-07-05T06:08:09+0530
+    cross-octave: 2026-07-05T05:57:19+0530
+    temporal: 2026-07-05T05:57:20+0530
+    true-integral: 2026-07-05T06:08:09+0530
+    realm-specific: 2026-07-05T05:57:44+0530
+  synthesis_confidence:
+    distillation: ai-draft
+    superstrate-aspiration: ai-draft
+    lateral-resonance: ai-draft
+    cross-octave: ai-draft
+    temporal: ai-draft
+    true-integral: ai-draft
+    realm-specific: ai-draft

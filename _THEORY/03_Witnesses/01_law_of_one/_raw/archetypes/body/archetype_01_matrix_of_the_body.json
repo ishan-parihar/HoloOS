@@ -1,0 +1,80 @@
+{
+  "archetype": {
+    "name": "Matrix of the Body",
+    "number": 8,
+    "category": "Body",
+    "tarot_card": "Strength",
+    "synonyms": [
+      "Balanced Working",
+      "Even Functioning",
+      "Unrestricted Motion"
+    ],
+    "description": {
+      "core_concept": "The Matrix of the Body may be seen as Balanced Working or Even Functioning - a reflection in opposites of the mind, representing unrestricted motion, always active with no means of being inactive.",
+      "primary_characteristics": [
+        "Balanced Working or Even Functioning",
+        "Always active with no means of being inactive",
+        "Reflection in opposites of the mind",
+        "Unrestricted motion",
+        "Results of experiments in novelty are recorded in portion of body articulated by Matrix",
+        "Attracted to female polarity after veiling"
+      ],
+      "relationship_to_other_archetypes": {
+        "potentiator": "The Potentiator of the Body is that which, being informed, regulates activity; may be called Wisdom for it is only through judgment that the unceasing activities of body complex may be experienced in useful modes. When the veiling process was accomplished, to the female polarity was attracted the Matrix of the Body.",
+        "catalyst": "Catalyst being processed by body is catalyst for the body; deals with nature of experiences entering energy web and vibratory perceptions.",
+        "experience": "Results of experiments in novelty are recorded in portion of body articulated by Matrix; catalyst that has been processed becomes experience.",
+        "significator": "Significator of Body offers biases to meet new experience; portion of mind/body/spirit complex which is highly developed in infant may be best studied by viewing Significators of Mind and Body.",
+        "transformation": "Body is creature of mind and instrument of manifestation for fruits of mind and spirit; with death the body is transformed to higher-vibration body for additional learning.",
+        "great_way": "Great Way of Body must be seen as mirror image of thrust of activity of mind; body provides athanor through which alchemist manifests gold."
+      }
+    },
+    "before_veiling": {
+      "nature": "Simple and unified concept; reflection in opposites of mind - unrestricted motion.",
+      "function": "Prior to the great experiment a mind/body/spirit was capable of controlling pressure of blood in the vein, beating of the heart, intensity of sensation known as pain, and all functions now understood to be involuntary or unconscious.",
+      "relationship_to_mind": "Matrix of the Body may be seen to be a reflection in opposites of the mind; that is, unrestricted motion."
+    },
+    "after_veiling": {
+      "complexity": "Became complex when mind became complex due to declaration that the mind was complex.",
+      "always_active": "Always active with no means of being inactive.",
+      "recording": "Results of experiments in novelty are recorded in portion of body articulated by Matrix.",
+      "polarity_assignment": "When the veiling process was accomplished, to the female polarity was attracted the Matrix of the Body.",
+      "veil_location": "The third function of the mind which is significant and which has been veiled is that of the knowing of the body. The knowledge of and control over the body, having been lost to a great extent in the veiling process, is thusly lost from the experience of the seeker. Its knowledge before the veiling is of small use. Its knowledge after the veiling, and in the face of what is now a dense illusion of separation of body complex from mind complex, is quite significant."
+    },
+    "symbolic_elements": {
+      "woman_with_lion": "Represents the control and mastery over the physical body; the strength of balanced working.",
+      "infinity_symbol": "Suggests the eternal nature of the body's functioning and the infinite potential for balanced working.",
+      "garment_of_leaves": "May represent the natural state of the body in its balanced functioning.",
+      "note": "Limited symbolic elements documented in available sources for Matrix of Body specifically; the tarot card Strength corresponds to this archetype but detailed symbolic analysis is not extensively provided by Ra."
+    },
+    "correspondences": {
+      "kabbalah": {
+        "note": "Specific Kabbalistic correspondences for Matrix of Body not explicitly detailed by Ra; Body archetypes correspond to numbers 8-14 in the physical complex cycle."
+      },
+      "planets": {
+        "note": "Planetary correspondences for Body archetypes not explicitly provided by Ra; Body archetypes relate to the physical complex cycle."
+      },
+      "polarity": {
+        "assignment": "When the veiling process was accomplished, to the female polarity was attracted the Matrix of the Body.",
+        "relationship": "Matrix of the Body may be seen to be a reflection in opposites of the mind; that is, unrestricted motion."
+      }
+    },
+    "function_in_evolution": {
+      "role": "Eighth archetype, representing body's foundational functioning; part of the physical complex cycle (archetypes 8-14).",
+      "balanced_working": "Balanced Working or Even Functioning - the fundamental state of the body matrix.",
+      "always_active": "Always active with no means of being inactive - constant functioning of the physical vehicle.",
+      "recording_function": "Results of experiments in novelty are recorded in portion of body articulated by Matrix; the body records experiences at a cellular and energetic level.",
+      "reflection_of_mind": "Reflection in opposites of mind - unrestricted motion as opposed to the unmoving yet activating nature of the Matrix of Mind.",
+      "relationship_to_veiling": "The knowing of the body was one of the three most significant and significant functions of the mind to be veiled; loss of knowledge and control over body complex in veiling process."
+    },
+    "key_teachings": [
+      "In the body the matrix may be seen as Balanced Working or Even Functioning.",
+      "Note that here the matrix is always active with no means of being inactive.",
+      "The potentiator of the body complex, then, may be called Wisdom for it is only through judgment that the unceasing activities and proclivities of the body complex may be experienced in useful modes.",
+      "The Matrix of the Body may be seen to be a reflection in opposites of the mind; that is, unrestricted motion.",
+      "The results of these experiments in novelty are then recorded in the portion of the mind and body articulated by the Matrices thereof.",
+      "When the veiling process was accomplished, to the male polarity was attracted the Matrix of the Mind and to the female, the Potentiator of the Mind; to the male the Potentiator of the Body, to the female the Matrix of the Body.",
+      "The third function of the mind which is significant and which has been veiled is that of the knowing of the body. The knowledge of and control over the body, having been lost to a great extent in the veiling process, is thusly lost from the experience of the seeker.",
+      "Prior to the great experiment a mind/body/spirit was capable of controlling the pressure of blood in the vein, the beating of the organ you call the heart, the intensity of the sensation known to you as pain, and all the functions now understood to be involuntary or unconscious."
+    ]
+  }
+}

@@ -140,7 +140,7 @@ def run_migration_v3_to_v4(
     repo_root: Path,
     dry_run: bool = False,
 ) -> dict:
-    """Run the full v3→v4 migration across the _UNIVERSE tree.
+    """Run the full v3→v4 migration across the _CREATION tree.
 
     Processes holons deepest-first so that sub-holon routing dirs are migrated
     before their parent's routing dirs are processed.

@@ -1,0 +1,122 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "https://holoos.local/schemas/provenance.json",
+  "title": "Provenance Block",
+  "description": "Provenance sidecar for agent syntheses — the memory of the synthesis's own derivation (Epistemology Doc 0 §4). Stored as _provenance.yaml alongside agent synthesis files in _Synthesis/_Agent_Drafts/.",
+  "type": "object",
+  "properties": {
+    "anchor": {
+      "type": "object",
+      "description": "The trusted anchor this synthesis is derived from (Epistemology Doc 1 Rule 1)",
+      "properties": {
+        "docs": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "Canonical doc IDs grounding this synthesis (e.g. ['06', '07'])"
+        },
+        "articulation": {"type": "string", "description": "Human-readable description of the anchor"},
+        "derivation_pattern": {
+          "type": "string",
+          "enum": ["structural-mirroring", "fractal-recursion", "invariant-vs-decoration", "witness-corroboration", "none"]
+        },
+        "trusted_at": {"type": "string", "format": "date-time", "description": "Anchor doc mtime (staleness check)"}
+      },
+      "required": ["docs", "derivation_pattern"]
+    },
+    "witnesses": {
+      "type": "array",
+      "description": "Holons cited as witnesses (Epistemology Doc 1 Rule 3 — witnesses, not sources)",
+      "items": {
+        "type": "object",
+        "properties": {
+          "holon_id": {"type": "string"},
+          "scale": {"type": "string"},
+          "type_class": {"type": "string"},
+          "evidence_paths": {
+            "type": "array",
+            "items": {"type": "string"}
+          },
+          "grounding_status": {
+            "type": "string",
+            "enum": ["canonical", "canonical-hypothesis", "ai-draft", "superseded"]
+          },
+          "contribution": {"type": "string", "description": "What this witness contributes to the synthesis"}
+        },
+        "required": ["holon_id", "evidence_paths", "grounding_status"]
+      }
+    },
+    "derivation": {
+      "type": "object",
+      "description": "The derivation details (Epistemology Doc 3 — derivation patterns)",
+      "properties": {
+        "pattern": {
+          "type": "string",
+          "enum": ["type-homology", "resonance-cluster", "basin-cohort", "archetypal-load-match",
+                   "motif-instance", "involution-lineage", "bridge-inheritance", "structural-mirroring",
+                   "fractal-recursion", "invariant-vs-decoration"]
+        },
+        "invariant_claimed": {"type": "string", "description": "The scale-free invariant this synthesis claims"},
+        "decorations_acknowledged": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "Scale-local decorations acknowledged as non-invariant"
+        },
+        "cross_scale_distances": {"type": "object"},
+        "open_joints_inherited": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "J-IDs of open joints inherited from source docs (e.g. ['J1', 'J4'])"
+        },
+        "open_joints_introduced": {
+          "type": "array",
+          "items": {"type": "string"},
+          "description": "New open joints introduced by this synthesis (must be registered before admission)"
+        }
+      },
+      "required": ["pattern"]
+    },
+    "validation": {
+      "type": "object",
+      "description": "Validation gate results (5 gates per Infrastructure_Audit_and_Upgrade_Plan §3.7)",
+      "properties": {
+        "status": {"type": "string", "enum": ["blocked", "passed", "failed", "human-override"]},
+        "gates": {
+          "type": "object",
+          "properties": {
+            "grounding_check": {"type": "boolean"},
+            "failure_mode_check": {"type": "boolean"},
+            "joint_validation": {"type": "boolean"},
+            "cosmological_scope": {"type": "boolean"},
+            "provenance_completeness": {"type": "boolean"}
+          }
+        },
+        "red_team_runs": {"type": "array", "items": {"type": "object"}},
+        "validated_at": {"type": "string", "format": "date-time"}
+      }
+    },
+    "agent": {
+      "type": "object",
+      "description": "The AI agent that produced this synthesis (for replay and attribution)",
+      "properties": {
+        "name": {"type": "string", "example": "claude-opus-4.5"},
+        "version": {"type": "string"},
+        "api_call_id": {"type": "string"},
+        "prompt_hash": {"type": "string", "description": "SHA-256 of the prompt for replay verification"},
+        "tokens_used": {"type": "integer"}
+      },
+      "required": ["name"]
+    },
+    "lifecycle": {
+      "type": "object",
+      "description": "Lifecycle metadata for the synthesis",
+      "properties": {
+        "created_at": {"type": "string", "format": "date-time"},
+        "submitted_at": {"type": "string", "format": "date-time"},
+        "last_elevated": {"type": "string", "format": "date-time"},
+        "supersedes": {"type": "string", "description": "synthesis_id this one supersedes"},
+        "superseded_by": {"type": "string", "description": "synthesis_id that supersedes this one"}
+      }
+    }
+  },
+  "required": ["anchor", "witnesses", "derivation", "agent"]
+}

@@ -79,7 +79,7 @@ def infer_holon_state(holon: Holon, dry_run: bool = False) -> dict:
             _infer("evolutionary_dynamics.teleological_polarity.dominant_orientation", "STS")
         elif "agape" in eros_agape_str and "eros" not in eros_agape_str:
             _infer("evolutionary_dynamics.teleological_polarity.dominant_orientation", "STO")
-        elif "ascending" in eros_agape_str or eros_agape_str > "0.5":
+        elif "ascending" in eros_agape_str or (isinstance(eros_agape, (int, float)) and eros_agape > 0.5):
             _infer("evolutionary_dynamics.teleological_polarity.dominant_orientation", "STS")
         elif "descending" in eros_agape_str or (isinstance(eros_agape, (int, float)) and eros_agape < 0.5):
             _infer("evolutionary_dynamics.teleological_polarity.dominant_orientation", "STO")

@@ -1,243 +1,168 @@
-<p align="center">
-  <h1 align="center">HoloOS</h1>
-  <p align="center"><strong>Fractal-Holographic Systems Theory — An Epistemological Lens for Reality</strong></p>
-  <p align="center">A microscope/telescope for investigating any domain of reality through nested, interconnected holons sharing the same foundational architecture.</p>
-</p>
+# HoloOS
 
-<p align="center">
-  <a href="#quick-start">Quick Start</a> •
-  <a href="#the-three-systems">Three Systems</a> •
-  <a href="#architecture">Architecture</a> •
-  <a href="#cli-reference">CLI Reference</a> •
-  <a href="#investigation-workflow">Investigation Workflow</a>
-</p>
+> **Research OS for collective actualization.** A holonic-science research knowledge base
+> modeling the architecture of reality from the one-infinite-creator down through all
+> scales — atoms → cells → organisms → civilizations → galaxies — with an AI-agent-facing
+> CLI and MCP server for navigating, validating, and evolving the framework.
 
 ---
 
-**Core claim:** All reality is organized as nested holons — from subatomic particles to galaxies, from individual consciousness to collective culture — all sharing the same 8-role metabolic architecture, 4 drives, and dual cycles. The theory IS the lens; it doesn't pre-answer questions but provides the framework for investigating any domain.
+## What Is HoloOS?
 
-This repository implements the theory as an R&D instrument with three integrated systems:
+HoloOS is a **holonic-science research knowledge base**. It formalizes the invariant
+architecture of reality — every holon (atom, cell, person, civilization, galaxy) runs
+**one invariant systems architecture** with **two metabolic cycles** (lesser M·P·C·E +
+greater S·T·G·Ch) on **three substrates** (Body/Mind/Spirit ↔ Gross/Subtle/Causal)
+across **seven densities** and multiple octaves.
 
-| System | Role | Contents |
-|--------|------|----------|
-| **_THEORY** | The Lens | 81 ontological documents, mathematical core, investigation protocol |
-| **_CREATION** | The Observation Field | 607 holons, 4,856 archetype state files, schema 6.0 |
-| **_INSTRUMENTS** | The Mechanism | 100+ CLI commands, spectral analysis, replicator dynamics |
+The framework is **self-evolving**: it runs the same 5-phase optimization protocol on
+itself that it prescribes for all holons. The R&D process IS a holon.
+
+### The Trusted Anchor
+
+The **lesser-cycle metabolism** (Doc 02.1) is the single most undistorted articulation
+available. Everything in the framework is derived from it; nothing is derived from
+witnesses. External knowledge (Law of One, developmental psychology, biology, physics,
+cross-tradition) are **witnesses** that corroborate — never sources that dictate.
+
+### The 5-Phase Optimization Protocol
+
+Every holon — including the R&D process itself — runs a 5-phase polarity-balancing
+protocol (per Doc 08.8.36) that IS the archetype-activation sequence (per Doc 08.8.40):
+
+1. **Silence** (M→P) — validate the target, lower the noise-floor
+2. **Self-Acceptance** (C→E) — articulate the claim, run the red-team, keep both thesis + antithesis
+3. **Other-Examination** (E→S) — check against corroborating witnesses
+4. **Other-Acceptance** (S→T) — incorporate the witness with a structural wrapper doc
+5. **Geometrical-Overview** (T→G) — articulate the position in the framework's graph
 
 ---
 
 ## Quick Start
 
 ```bash
-# Install
-git clone <repo-url> && cd HoloOS
-pip install pyyaml jsonschema networkx
+git clone https://github.com/ishan-parihar/HoloOS.git
+cd HoloOS
+pip install pyyaml jsonschema inquirer jinja2 networkx
 
-# The master command — complete holonic analysis
-python3 _INSTRUMENTS/cli/holos.py lens H.S31.T01.gross-d3-s1-ul
+# Orient
+python3 _INSTRUMENTS/cli/holos.py docs --lens           # The 8-doc Framework Lens
+python3 _INSTRUMENTS/cli/holos.py joints stats           # 287 open joints across 33 series
+python3 _INSTRUMENTS/cli/holos.py theory-docs            # 148 docs, 139 with frontmatter
+python3 _INSTRUMENTS/cli/holos.py archetypes             # The 7×3 archetype grid + the Choice
 
-# Navigate the knowledge base
-python3 _INSTRUMENTS/cli/holos.py status              # System overview
-python3 _INSTRUMENTS/cli/holos.py list                 # List holons
-python3 _INSTRUMENTS/cli/holos.py tree                 # Hierarchical tree
+# R&D workflow
+python3 _INSTRUMENTS/cli/holos.py catalyst --intake "Your research question"
+python3 _INSTRUMENTS/cli/holos.py optimize --doc 02_Ontology/00.md
+python3 _INSTRUMENTS/cli/holos.py catalyst --resolve CAT-0001 --experience "What was learned"
 
-# Analysis instruments
-python3 _INSTRUMENTS/cli/holos.py shadows H.S31.T01.gross-d3-s1-ul
-python3 _INSTRUMENTS/cli/holos.py evolution H.S31.T01.gross-d3-s1-ul
-python3 _INSTRUMENTS/cli/holos.py compare H.S11.T01.* H.S31.T01.*
-python3 _INSTRUMENTS/cli/holos.py risk H.S31.T01.gross-d3-s1-ul
+# MCP server (for Claude Desktop, Cursor, or any MCP-aware agent)
+python3 _INSTRUMENTS/mcp_server.py
+```
+
+**For AI agents:** read [AGENTS.md](AGENTS.md) first — it is the complete operational guide.
+
+---
+
+## Repository Structure
+
+```
+HoloOS/
+├── _THEORY/                        ← THE FRAMEWORK (148 docs)
+│   ├── 01_Epistemology/            ← 10 docs — the method
+│   ├── 02_Ontology/                ← 64 docs — the models (theses + antitheses only)
+│   │   ├── 00.md                   ← The master overview — READ FIRST
+│   │   ├── OPEN_JOINTS.md          ← 287 joints across 33 series — the R&D agenda
+│   │   └── 08.8.x                  ← 27 active R&D theses (08.8 → 08.8.41)
+│   ├── 03_Witnesses/               ← 18 docs + 51 raw JSONs — corroborating knowledge
+│   │   └── 01_law_of_one/          ← 11 wrapper docs (cosmology, archetypes, disciplines)
+│   ├── 04_Applications/            ← 11 docs (civilization assessment, collective patterns)
+│   ├── 05_Instrumentation/         ← 15 docs (CLI/MCP/KB design)
+│   └── 99_ARCHIVE/                 ← 28 docs (stale/superseded/process-artifacts)
+├── _CREATION/                      ← THE KB (scaffolded, sparsely populated)
+├── _INSTRUMENTS/                   ← THE TOOLS (154+ CLI subcommands, 34 MCP tools, 53 lib modules)
+├── _RESEARCH/                      ← Active research (sub-agent syntheses)
+├── AGENTS.md                       ← OPERATIONAL GUIDE for AI agents ← READ THIS
+└── README.md                       ← This file
 ```
 
 ---
 
-## The Three Systems
-
-### _THEORY — The Epistemological Lens
-
-81 documents deriving the invariant structure of reality from the trusted anchor (Doc 06 — lesser-cycle metabolism). The mathematical core (Doc 22) fills all computational gaps. The Investigation Protocol provides the step-by-step R&D procedure.
-
-**Key documents:**
-- Doc 06: Lesser Cycle (trusted anchor)
-- Doc 22: Formal Derivations (mathematical core)
-- Investigation Protocol: 8-phase R&D workflow
-- Domain Mapping: translation rules for any domain
-- Falsification Criteria: 15 testable predictions
-
-### _CREATION — The Observation Field
-
-607 holons across 4 octaves, each with 8 archetype state files containing:
-- Ontology blocks (layer, reservoir_type, cycle_membership)
-- Named shadows (dark_addiction, dark_allergy, golden_addiction, golden_allergy)
-- Structured currencies (ingested/generated with name, source, rate)
-- Independent drive values (Agency, Communion, Eros, Agape)
-- Graph edges (599 edges connecting the holarchical tree)
-
-```
-_CREATION/
-├── CO/          # Cosmic Octave (196 holons)
-├── SO/          # Subtle Octave (196 holons)
-├── GO/          # Gross Octave (196 holons)
-├── XO/          # Causal/Extra-Octave (19 holons)
-└── Each holon: _meta, _kb, 8 archetype states, 4 quadrants,
-               evidence/, synthesis/, open_questions/
-```
-
-### _INSTRUMENTS — The Research Mechanism
-
-100+ CLI commands including:
-
-| Command | Function |
-|---------|----------|
-| `lens` | Complete holonic analysis (Gz, Pz, drives, shadows, evolution) |
-| `risk` | Topological risk (OCI, BVI, Kirchhoff, spectral analysis) |
-| `spectrum` | Laplacian eigenvalues, Fiedler vector, connectivity |
-| `simulate` | Replicator dynamics forward simulation |
-| `batch-lens` | Apply lens across multiple holons |
-| `shadows` | Per-archetype shadow analysis |
-| `evolution` | Evolutionary trajectory and direction |
-| `compare` | Cross-holonic comparison |
-| `domain-synth` | Domain-wide synthesis with pattern detection |
-
----
-
-## Architecture
-
-### The Holonic Architecture
-
-Every holon has the same 8-role architecture (fractal holography):
-
-```
-Lesser Cycle:  Matrix ←→ Potentiator  (exchanging Catalyst/Experience)
-                    ↕
-               Transformation (contact boundary)
-                    ↕
-Greater Cycle: Significator ←→ Great Way  (exchanging Transformation/Choice)
-```
-
-### The Three-Layer Model
-
-| Layer | Components | Function |
-|-------|-----------|----------|
-| Reservoirs | M, P, S, G | Store state |
-| Currencies | C, E, T, Ch | Create relationships |
-| Drives | Agency, Communion, Eros, Agape | Regulate flow |
-
-**All four drives operate at every boundary** (symmetrical model).
-
-### Canonical Metrics
-
-```
-Gz = 100 · (Az/100 · Cz/100 · Bh · Bv)^{1/4}    # Integrative efficiency
-Pz = 100 · ∇Ψ · |cos(θ_alignment)|                  # Transcendental tension
-```
-
-### Fractal Architecture
-
-- **7^n × 4** is canonical (fractal nesting with 4 quadrants)
-- 7×19 VIBGYOR is scale-local decoration
-- Each octave has 7 densities × 7 sub-densities × 4 quadrants = 196 positions
-
----
-
-## CLI Reference
+## The CLI (154+ subcommands)
 
 ```bash
-# ── Navigation ────────────────────────────────────────────────
-holos status                              # System overview
-holos list                                # List holons
-holos info <id>                           # Holon details
-holos tree                                # Hierarchical tree
-holos find <query>                        # Full-text search
+# Orientation
+holos docs --lens                    # The 8-doc Framework Lens
+holos joints stats                   # R&D agenda summary
+holos theory-docs tree               # Doc hierarchy
+holos archetypes                     # The 7×3 archetype grid
 
-# ── Analysis Instruments ─────────────────────────────────────
-holos lens <id>                           # Master analysis
-holos shadows <id>                        # Shadow analysis
-holos evolution <id>                      # Evolutionary trajectory
-holos octave <id>                         # Dimensional position
-holos compare <id1> <id2>                 # Cross-holonic comparison
-holos domain-synth <path>                 # Domain synthesis
-holos batch-lens <query>                  # Batch analysis
+# R&D workflow
+holos catalyst --intake "<desc>"     # Record a catalyst + print 5-phase checklist
+holos optimize --doc <path>          # Run the 5-phase protocol on a doc
+holos catalyst --resolve <id> --experience "<text>"  # Resolve
 
-# ── Spectral & Topological ──────────────────────────────────
-holos risk <id>                           # Topological risk
-holos spectrum <id>                       # Spectral analysis
-holos simulate <id> --steps N             # Forward simulation
-holos iid <id>                            # IID scaling profile
+# Open-joints kanban
+holos joints list --priority HIGH    # HIGH-priority open joints
+holos joints show J-ARCH-2           # One joint in detail
+holos joints tag J-ARCH-2 psychology # Tag a joint
 
-# ── Research Workflow ───────────────────────────────────────
-holos create-holon --name "X" --preset quantum  # Create with preset
-holos ingest <source> --holon-id <id>     # Ingest evidence
-holos synthesize --holon-id <id> --layer <layer>  # Synthesis
-holos agenda <id>                         # Research agenda
-holos brief <id>                          # Export brief
+# Theory-docs management
+holos theory-docs validate           # Validate all docs against the schema
+holos theory-docs graph              # The typed-edge doc-holon graph
+holos theory-docs graph --filter red-team  # Thesis/antithesis pairs
 
-# ── Legacy Commands ─────────────────────────────────────────
-holos state <id>                          # Cycle phase
-holos goldilocks <id>                     # Goldilocks analysis
-holos metrics <id>                        # Compute metrics
-holos validate                            # Schema validation
-holos graph                               # Generate knowledge graph
+# Archetype navigator
+holos archetypes show 1              # Full detail for archetype 1 (Matrix of the Mind)
+holos archetypes vertical M          # 3 complex-specific variants for the Matrix role
+holos archetypes protocol            # 5-phase → archetype-activation mapping
+
+# KB scaffolding
+holos create-holon universe --name "Universe" --type T00 --scale S00 --type-name universe --octave N
+holos create-holon psychology --name "Psychology" --type T01 --scale S20 --type-name General-Science --density 3 --realm Subtle --parent _CREATION/universe
 ```
 
 ---
 
-## Investigation Workflow
+## The MCP Server (34 tools)
 
-```
-1. Ask a question about reality
-   ↓
-2. Scaffold a holon: holos create-holon --name "X" --preset quantum
-   ↓
-3. Ingest observations: holos ingest <source> --holon-id <id>
-   ↓
-4. Compute metrics: holos lens <id>
-   ↓
-5. Analyze archetypes: holos shadows <id>, holos evolution <id>
-   ↓
-6. Compare across holons: holos compare <id1> <id2>
-   ↓
-7. Synthesize findings: holos domain-synth <path>
-   ↓
-8. Record insights: update holon metadata
+```bash
+python3 _INSTRUMENTS/mcp_server.py   # stdio transport (for Claude Desktop)
 ```
 
-The Investigation Protocol (`_THEORY/01_Epistemology/4_Investigation_Protocol.md`)
-provides the detailed step-by-step procedure.
+Key tools: `holos_joints`, `holos_theory_docs`, `holos_archetypes`, `holos_catalyst`,
+`holos_optimize`, `holos_docs`, `holos_theory`, `holos_lens`, `holos_stratified_influences`,
+`holos_attractor`, `holos_archetype`, `holos_health`, `holos_ray`, `holos_lineage`,
+`holos_holograph`, and 19 more.
 
 ---
 
-## Key Principles
+## Current Status
 
-- **The theory IS the lens** — it doesn't pre-answer questions but enables investigation
-- **Domain-agnostic** — same commands for quantum mechanics and consciousness
-- **Evidence-driven** — conclusions come from data ingested into holons, not assertions
-- **Fractal** — same analysis works at every scale
-- **Emergent** — domain-specific insights emerge from analysis, not pre-programming
-- **Falsifiable** — 15 testable predictions across 5 scales
-
----
-
-## For AI Agents
-
-See **[AGENTS.md](AGENTS.md)** — the complete operating manual with CLI workflow,
-ontological rules, and investigation protocol.
-
-Key rules:
-1. Load the `holos-cli` skill for CLI reference
-2. Load the `holonic-theory-steward` skill before writing _THEORY documents
-3. Never create files by hand — use the CLI
-4. Mark all new documents as `synthesis_status: ai-draft`
-5. Derive from the trusted anchor (Doc 06), never assert
+- **Ontology:** 64 docs (27 active R&D theses from 08.8 to 08.8.41)
+- **Witnesses:** 11 Law-of-One wrapper docs + 51 raw JSONs (cosmology, densities, rays, Higher Self, M/B/S Totality, healing, energy transfers, disciplines of Mind/Body/Spirit, 22 archetypes)
+- **Open joints:** 287 across 33 series (15 resolved, 263 open, 7 in progress)
+- **CLI:** 154+ subcommands
+- **MCP:** 34 tools
+- **KB:** scaffolded, sparsely populated (next: scaffold psychology general-holon)
 
 ---
 
 ## Prerequisites
 
 - Python 3.10+
-- `pyyaml`
-- `jsonschema`
-- `networkx` (for spectral analysis)
+- `pyyaml`, `jsonschema`, `inquirer`, `jinja2`
+- (Optional) `networkx` for graph visualization
 
 ---
 
-*HoloOS: The structure is the map. The interior is the territory. The gaps are the research agenda. The lens is ground and polished. What would you like to investigate?*
+## For AI Agents
+
+**Read [AGENTS.md](AGENTS.md) first.** It is the complete operational guide covering:
+the trusted anchor, the 4-axis coordinate system, the 5-phase protocol, all CLI commands,
+all MCP tools, the R&D workflow, the epistemological standard, and the standing rules.
+
+---
+
+*HoloOS: The structure is the map. The interior is the territory. The gaps are the research agenda.
+Derive, don't borrow. Mark the unmodelable.*

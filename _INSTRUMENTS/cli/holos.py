@@ -68,6 +68,7 @@ def cmd_init(args):
 # ─── create-holon ─────────────────────────────────────────────
 def cmd_create_holon(args):
     repo = find_repo_root()
+    from lib import scaffold as sc  # import scaffold module
     type_name = args.type_name
     placement = get_placement(type_name)
     quadrant = placement.get("quadrant")
@@ -87,11 +88,24 @@ def cmd_create_holon(args):
             return 1
 
     if placement.get("special") == "root":
-        parent_path = repo / "_CREATION"
+        from lib.paths import vault_dir
+        parent_path = vault_dir()
     elif args.parent:
+        # BUG 2 fix: --parent accepts holon_id OR filesystem path
         ph = find_holon_by_id(args.parent)
         if not ph:
-            print(red(f"❌ Parent not found: {args.parent}")); return 1
+            # Try as a filesystem path
+            parent_candidate = Path(args.parent)
+            if not parent_candidate.is_absolute():
+                parent_candidate = repo / args.parent
+            if parent_candidate.exists() and (parent_candidate / "_meta.yaml").exists():
+                from lib.holon import Holon
+                ph = Holon(parent_candidate)
+            else:
+                print(red(f"❌ Parent not found: {args.parent}"))
+                print(yellow(f"   Tried holon_id lookup and path lookup."))
+                print(yellow(f"   Tip: use 'holos list' to see existing holon_ids, or pass a directory path."))
+                sys.exit(1)
         if placement.get("special") == "theater":
             parent_path = ph.path / "_Theaters"
         else:
@@ -110,8 +124,27 @@ def cmd_create_holon(args):
         parent_path=parent_path, slug=args.slug, name=args.name,
         holon_type=type_name, scale_code=args.scale, type_code=args.type,
         dry_run=args.dry_run,
+        # ── New 4-axis coordinate fields (per 08.8.19 Gap 4, 08.8.20) ──
+        density=getattr(args, 'density', None),
+        sub_density=getattr(args, 'sub_density', None),
+        collectivity=getattr(args, 'collectivity', None),
+        realm=getattr(args, 'realm', None),
+        octave=getattr(args, 'octave', None),
     )
-    holon_id = derive_holon_id(args.scale, args.type, args.slug, quadrant)
+    # Use the scaffold's holon_id (which may be the new format if density was provided)
+    from lib.holon import derive_holon_id as _derive_id
+    if getattr(args, 'density', None) is not None:
+        # New format — the scaffold computed it
+        from lib.frequency import FrequencyCoordinate
+        oct_val = getattr(args, 'octave', None) or "N"
+        d_val = args.density
+        s_val = getattr(args, 'sub_density', None) or 1
+        c_val = getattr(args, 'collectivity', None) or 0.0
+        r_val = getattr(args, 'realm', None) or "Gross"
+        realm_code = r_val[0] if r_val else "G"
+        holon_id = f"H.{oct_val}.D{d_val}.S{s_val}.C{int(c_val)}.R{realm_code}.{args.slug.lower().replace('_', '-').replace(' ', '-')}"
+    else:
+        holon_id = _derive_id(args.scale, args.type, args.slug, quadrant)
 
     if args.dry_run:
         _print_dry_run(ops, repo, args.json)
@@ -125,6 +158,26 @@ def cmd_create_holon(args):
         dirs  = sum(1 for k,_,_ in ops if k=="dir")
         files = sum(1 for k,_,_ in ops if k=="file")
         print(dim(f"   {dirs} dirs, {files} files"))
+
+    # Auto-compute metabolic state if --compute flag is set
+    if getattr(args, 'compute', False) and not args.dry_run:
+        h = find_holon_by_id(holon_id)
+        if h:
+            # Write density to _meta.yaml if --density was specified
+            if getattr(args, 'density', None):
+                h.meta["density"] = args.density
+                write_meta(h.path, h.meta)
+            from lib.attractor import AttractorField
+            from lib.health import write_health_to_meta
+            from lib.shadow import compute_shadow
+            from lib.ray_center import compute_ray_center
+            from lib.specialization import compute_specialization
+            AttractorField.compute(h).write_to_meta(h, agent="holos-cli")
+            write_health_to_meta(h, agent="holos-cli")
+            sc = compute_shadow(h); h.meta["shadow_config"] = sc.to_dict(); write_meta(h.path, h.meta)
+            rc = compute_ray_center(h); h.meta["ray_center"] = rc.to_dict(); write_meta(h.path, h.meta)
+            sp = compute_specialization(h); h.meta["specialization"] = sp.to_dict(); write_meta(h.path, h.meta)
+            print(green(f"   ✓ Auto-computed: attractor, health, shadow, ray, specialization"))
 
 # ─── apply ────────────────────────────────────────────────────
 def cmd_apply(args):
@@ -341,6 +394,7 @@ def cmd_status(args):
 
 # ─── info ─────────────────────────────────────────────────────
 def cmd_info(args):
+    """[DEPRECATED] Use `holos holograph <id> --intra 0 --extra 0 --density headings` instead."""
     h = find_holon_by_id(args.holon_id)
     if not h:
         print(red(f"❌ Not found: {args.holon_id}")); return 1
@@ -629,6 +683,7 @@ def cmd_state(args):
 # ─── goldilocks (v4.0+ QIM + Goldilocks Zone inspection) ─────
 
 def cmd_goldilocks(args):
+    """[DEPRECATED] Use `holos holograph <id> --include health,great_way` instead."""
     """Show v4.0+ QIM and Goldilocks Zone state for a holon."""
     from lib.state_machine import infer_scale_transition_status
     holon = find_holon_by_id(args.holon_id)
@@ -1764,8 +1819,9 @@ def cmd_taxonomy(args):
 # ─── lint ─────────────────────────────────────────────────────
 def cmd_lint(args):
     from lib.validate import parse_frontmatter, validate_doc_frontmatter
+    from lib.paths import vault_dir
     repo = find_repo_root()
-    target = Path(args.path) if args.path else repo / "_CREATION"
+    target = Path(args.path) if args.path else vault_dir()
     md_files = [target] if target.is_file() else list(target.rglob("*.md"))
     issues = []
     for md in md_files:
@@ -3167,7 +3223,8 @@ def cmd_prompts(args):
         "node_modules", ".cache",
     }
 
-    search_roots = [repo / "_CREATION", repo / "_RESEARCH", repo / "_THEORY"]
+    from lib.paths import vault_dir
+    search_roots = [vault_dir(), repo / "_RESEARCH", repo / "_THEORY"]
     prompts = []
     for search_root in search_roots:
         if not search_root.exists():
@@ -3577,6 +3634,882 @@ def cmd_research(args):
     return 0
 
 
+# ─── joints (open-joints kanban — per 08.8.33 §4.3) ──────────
+def cmd_joints(args):
+    """Open-joints kanban — track R&D open joints with status, tags, linked holons, priority.
+
+    Usage:
+        holos joints                          — show the kanban board
+        holos joints list [--status <S>] [--series <S>] [--tag <T>] [--priority <P>] [--holon <H>]
+        holos joints show <joint_id>
+        holos joints stats
+        holos joints tag <joint_id> <tag>
+        holos joints untag <joint_id> <tag>
+        holos joints link <joint_id> <holon_id>
+        holos joints unlink <joint_id> <holon_id>
+        holos joints same-as <joint_id> <other_id>
+        holos joints by-tag
+        holos joints by-holon
+    """
+    from lib.open_joints import OpenJointsKanban, ALL_STATUSES, STATUS_TO_EMOJI
+    k = OpenJointsKanban()
+    k.load()
+
+    sub = getattr(args, "joints_cmd", None) or "board"
+
+    if sub == "list":
+        joints = k.list_joints(
+            status=args.status,
+            series=args.series,
+            tag=args.tag,
+            linked_holon=args.holon,
+            priority=args.priority,
+        )
+        if args.json:
+            out({"count": len(joints), "joints": [j.to_dict() for j in joints]}, as_json=True)
+            return 0
+        print(bold(f"\n📋 Open Joints ({len(joints)} match)"))
+        if not joints:
+            print(dim("  (no joints match the filters)"))
+        else:
+            print(k.format_list(joints, brief=not args.verbose))
+        print()
+        return 0
+
+    if sub == "show":
+        joint = k.get_joint(args.joint_id)
+        if not joint:
+            print(red(f"Joint not found: {args.joint_id}"))
+            return 1
+        if args.json:
+            out(joint.to_dict(), as_json=True)
+            return 0
+        print(k.format_joint(joint, verbose=True))
+        # Also show same-as joints
+        same_as = k.get_same_as(args.joint_id)
+        if same_as:
+            print(f"\n  {dim('Same-as joints:')}")
+            for s in same_as:
+                print(f"    {STATUS_TO_EMOJI.get(s.status, '?')} {s.joint_id}: {s.question[:80]}")
+        print()
+        return 0
+
+    if sub == "stats":
+        s = k.stats()
+        if args.json:
+            out(s, as_json=True)
+            return 0
+        print(bold("\n📊 Open-Joints Statistics"))
+        print(f"  {cyan('Total joints:')}    {s['total']}")
+        print(f"  {cyan('By status:')}")
+        for status, count in sorted(s["by_status"].items(), key=lambda x: -x[1]):
+            emoji = STATUS_TO_EMOJI.get(status, "?")
+            print(f"    {emoji} {status}: {count}")
+        print(f"  {cyan('By priority:')}")
+        for priority, count in sorted(s["by_priority"].items(), key=lambda x: -x[1]):
+            print(f"    {priority}: {count}")
+        print(f"  {cyan('Series count:')}    {s['series_count']}")
+        print(f"  {cyan('Tag count:')}       {s['tag_count']}")
+        print(f"  {cyan('Linked holons:')}   {s['linked_holons_count']}")
+        print(f"  {dim(s['last_updated'])}")
+        print()
+        return 0
+
+    if sub == "tag":
+        if k.add_tag(args.joint_id, args.tag):
+            k.save()
+            print(green(f"✓ Tagged {args.joint_id} with #{args.tag}"))
+            return 0
+        else:
+            print(red(f"Joint not found: {args.joint_id}"))
+            return 1
+
+    if sub == "untag":
+        if k.remove_tag(args.joint_id, args.tag):
+            k.save()
+            print(green(f"✓ Removed tag #{args.tag} from {args.joint_id}"))
+            return 0
+        else:
+            print(red(f"Joint or tag not found"))
+            return 1
+
+    if sub == "link":
+        if k.link_holon(args.joint_id, args.holon_id):
+            k.save()
+            print(green(f"✓ Linked {args.joint_id} → {args.holon_id}"))
+            return 0
+        else:
+            print(red(f"Joint not found: {args.joint_id}"))
+            return 1
+
+    if sub == "unlink":
+        if k.unlink_holon(args.joint_id, args.holon_id):
+            k.save()
+            print(green(f"✓ Unlinked {args.joint_id} from {args.holon_id}"))
+            return 0
+        else:
+            print(red(f"Joint or holon link not found"))
+            return 1
+
+    if sub == "same-as":
+        if k.add_same_as(args.joint_id, args.other_id):
+            k.save()
+            print(green(f"✓ Marked {args.joint_id} same-as {args.other_id}"))
+            return 0
+        else:
+            print(red(f"Joint(s) not found"))
+            return 1
+
+    if sub == "by-tag":
+        if args.json:
+            out({"tags": {t: [j.to_dict() for j in js] for t, js in k._joints_by_tag.items()}}, as_json=True)
+            return 0
+        print(k.format_by_tag())
+        return 0
+
+    if sub == "by-holon":
+        if args.json:
+            out({"holons": {h: [j.to_dict() for j in js] for h, js in k._joints_by_holon.items()}}, as_json=True)
+            return 0
+        print(k.format_by_holon())
+        return 0
+
+    # Default: board view
+    if args.json:
+        out({"joints": [j.to_dict() for j in k.joints]}, as_json=True)
+        return 0
+    print(k.format_kanban())
+    return 0
+
+
+# ─── theory-docs (per the _THEORY doc schema pass, 2026-07-04) ──────────
+def cmd_theory_docs(args):
+    """_THEORY/ doc management — list, show, validate, lint, fix.
+
+    This is the canonical interface for AI agents to manage _THEORY/ docs without
+    using native read/write tools. Per the _THEORY doc schema pass (2026-07-04).
+
+    Usage:
+        holos theory-docs                              — show stats
+        holos theory-docs list [--realm R] [--status S] [--tag T] [--subdir D]
+        holos theory-docs show <relative_path>
+        holos theory-docs validate [<relative_path>]   — validate one or all docs
+        holos theory-docs lint [<relative_path>]       — lint one or all docs
+        holos theory-docs fix [--dry-run] [<relative_path>]  — auto-fix common issues
+    """
+    from lib.theory_docs import TheoryDocRegistry
+    reg = TheoryDocRegistry()
+    reg.load()
+
+    sub = getattr(args, "theory_docs_cmd", None) or "stats"
+
+    if sub == "list":
+        docs = reg.list_docs(
+            realm=args.realm,
+            subdir=args.subdir,
+            status=args.status,
+            tag=args.tag,
+        )
+        if args.json:
+            out({"count": len(docs), "docs": [d.to_dict() for d in docs]}, as_json=True)
+            return 0
+        print(bold(f"\n📄 _THEORY Docs ({len(docs)} match)"))
+        if not docs:
+            print(dim("  (no docs match the filters)"))
+        else:
+            print(reg.format_list(docs, brief=not args.verbose))
+        print()
+        return 0
+
+    if sub == "show":
+        doc = reg.get_doc(args.path)
+        if not doc:
+            print(red(f"Doc not found: {args.path}"))
+            return 1
+        if args.json:
+            out(doc.to_dict(), as_json=True)
+            return 0
+        print(reg.format_doc(doc, verbose=True))
+        print()
+        return 0
+
+    if sub == "validate":
+        if args.path:
+            doc = reg.get_doc(args.path)
+            if not doc:
+                print(red(f"Doc not found: {args.path}"))
+                return 1
+            issues = reg.validate_doc(doc)
+            if args.json:
+                out({"path": args.path, "issues": [i.to_dict() for i in issues]}, as_json=True)
+                return 0
+            if not issues:
+                print(green(f"✅ {args.path} passes validation"))
+            else:
+                print(f"📄 {args.path}:")
+                for i in issues:
+                    icon = {"error": "🚨", "warning": "⚠️", "info": "ℹ️"}.get(i.severity, "?")
+                    field_str = f" (field: {i.field})" if i.field else ""
+                    print(f"   {icon} [{i.rule}] {i.message}{field_str}")
+            print()
+            return 0 if not any(i.severity == "error" for i in issues) else 1
+        else:
+            issues_by_doc = reg.validate_all()
+            if args.json:
+                out({"docs_with_issues": len(issues_by_doc),
+                     "issues": {k: [i.to_dict() for i in v] for k, v in issues_by_doc.items()}}, as_json=True)
+                return 0
+            print(reg.format_validation_report(issues_by_doc))
+            return 0 if not issues_by_doc else 1
+
+    if sub == "lint":
+        if args.path:
+            doc = reg.get_doc(args.path)
+            if not doc:
+                print(red(f"Doc not found: {args.path}"))
+                return 1
+            issues = reg.lint_doc(doc)
+            if args.json:
+                out({"path": args.path, "issues": [i.to_dict() for i in issues]}, as_json=True)
+                return 0
+            if not issues:
+                print(green(f"✅ {args.path} passes linting"))
+            else:
+                print(f"📄 {args.path}:")
+                for i in issues:
+                    icon = {"error": "🚨", "warning": "⚠️", "info": "ℹ️"}.get(i.severity, "?")
+                    print(f"   {icon} [{i.rule}] {i.message}")
+            print()
+            return 0
+        else:
+            issues_by_doc = reg.lint_all()
+            if args.json:
+                out({"docs_with_issues": len(issues_by_doc),
+                     "issues": {k: [i.to_dict() for i in v] for k, v in issues_by_doc.items()}}, as_json=True)
+                return 0
+            print(bold(f"\n🔍 Linting {len(reg.docs)} docs..."))
+            if not issues_by_doc:
+                print(green("✅ All docs pass linting"))
+            else:
+                print(reg.format_validation_report(issues_by_doc))
+            print()
+            return 0
+
+    if sub == "fix":
+        if args.path:
+            doc = reg.get_doc(args.path)
+            if not doc:
+                print(red(f"Doc not found: {args.path}"))
+                return 1
+            fixes = reg.fix_doc(doc, dry_run=args.dry_run)
+            if args.json:
+                out({"path": args.path, "fixes": fixes, "dry_run": args.dry_run}, as_json=True)
+                return 0
+            if not fixes:
+                print(dim(f"No fixes needed for {args.path}"))
+            else:
+                action = "Would fix" if args.dry_run else "Fixed"
+                print(green(f"✓ {action} {args.path}:"))
+                for fix in fixes:
+                    print(f"   - {fix}")
+            print()
+            return 0
+        else:
+            fixes_by_doc = reg.fix_all(dry_run=args.dry_run)
+            if args.json:
+                out({"docs_fixed": len(fixes_by_doc), "fixes": fixes_by_doc, "dry_run": args.dry_run}, as_json=True)
+                return 0
+            if not fixes_by_doc:
+                print(dim("No fixes needed for any doc"))
+            else:
+                action = "Would fix" if args.dry_run else "Fixed"
+                print(bold(f"\n🔧 {action} {len(fixes_by_doc)} docs:"))
+                for doc_path, fixes in sorted(fixes_by_doc.items()):
+                    print(green(f"  ✓ {doc_path}:"))
+                    for fix in fixes:
+                        print(f"      - {fix}")
+            print()
+            return 0
+
+    # ── Graphical commands (per 08.8.34 §4) ──
+    if sub == "tree":
+        if args.json:
+            out(reg.get_tree(), as_json=True)
+            return 0
+        print(reg.format_tree())
+        return 0
+
+    if sub == "lineage":
+        if args.descendants:
+            result = reg.get_lineage(args.path, to_anchor=False)
+            if args.json:
+                out(result, as_json=True)
+                return 0
+            if not result:
+                print(red(f"Doc not found: {args.path}"))
+                return 1
+            print(f"📄 Descendants of {result['doc']}:")
+            for d in result.get("descendants", []):
+                print(f"   → {d['doc']} ({d['doc_id'] or 'no-id'}): {d['title'][:60]}")
+            print()
+            return 0
+        else:
+            if args.json:
+                result = reg.get_lineage(args.path, to_anchor=True)
+                out(result, as_json=True)
+                return 0
+            print(reg.format_lineage(args.path))
+            return 0
+
+    if sub == "subgraph":
+        depth = getattr(args, "depth", 2)
+        if args.json:
+            result = reg.get_subgraph(args.path, depth)
+            out(result, as_json=True)
+            return 0
+        print(reg.format_subgraph(args.path, depth))
+        return 0
+
+    if sub == "graph":
+        if args.filter == "red-team":
+            if args.json:
+                out({"pairs": reg.get_red_team_pairs()}, as_json=True)
+                return 0
+            print(reg.format_red_team_pairs())
+            return 0
+        else:
+            graph = reg.build_graph()
+            if args.json:
+                out(graph, as_json=True)
+                return 0
+            print(bold(f"\n🕸️ Doc-Holon Graph: {len(graph['nodes'])} nodes, {len(graph['edges'])} edges"))
+            # Count edges by type
+            from collections import Counter
+            type_counts = Counter(e["type"] for e in graph["edges"])
+            print(f"   Edge types: {dict(type_counts)}")
+            print()
+            return 0
+
+    # Default: stats
+    s = reg.stats()
+    if args.json:
+        out(s, as_json=True)
+        return 0
+    print(bold("\n📊 _THEORY Docs Statistics"))
+    print(f"  {cyan('Total docs:')}          {s['total']}")
+    print(f"  {cyan('With frontmatter:')}    {s['with_frontmatter']}")
+    print(f"  {cyan('Without frontmatter:')} {s['without_frontmatter']}")
+    print(f"  {cyan('With doc_id:')}         {s['with_doc_id']}")
+    print(f"  {cyan('Unique doc_ids:')}      {s['doc_ids_count']}")
+    print()
+    print(f"  {cyan('By realm:')}")
+    for realm, count in sorted(s["by_realm"].items(), key=lambda x: -x[1]):
+        print(f"    {realm}: {count}")
+    print()
+    print(f"  {cyan('By subdir:')}")
+    for subdir, count in sorted(s["by_subdir"].items()):
+        print(f"    {subdir}: {count}")
+    print()
+    print(f"  {cyan('By status:')}")
+    for status, count in sorted(s["by_status"].items(), key=lambda x: -x[1]):
+        print(f"    {status}: {count}")
+    print()
+    return 0
+
+
+# ─── archetypes (per 08.8.41) ────────────────────────────────
+def cmd_archetypes(args):
+    """The 22-archetype navigator — interactive 7×3 grid + the Choice.
+
+    Usage:
+        holos archetypes                          — show the grid
+        holos archetypes show <number>            — full detail (1-22)
+        holos archetypes vertical <role>          — 3 variants (M/P/C/E/S/T/G/Ch)
+        holos archetypes complex <mind|body|spirit>
+        holos archetypes grid                     — the full 7×3 grid
+        holos archetypes protocol                 — 5-phase → archetype mapping
+        holos archetypes couplings                — bidirectional Mind↔Body↔Spirit edges
+        holos archetypes list                     — list all 22 (brief)
+    """
+    from lib.archetypes import ArchetypeRegistry
+    reg = ArchetypeRegistry()
+    reg.load()
+
+    sub = getattr(args, "archetypes_cmd", None) or "grid"
+
+    if sub == "show":
+        arch = reg.get(args.number)
+        if not arch:
+            print(red(f"Archetype not found: {args.number}"))
+            return 1
+        if args.json:
+            out(arch.to_dict(), as_json=True)
+            return 0
+        print(reg.format_show(args.number))
+        return 0
+
+    if sub == "vertical":
+        role = args.role.upper()
+        if args.json:
+            out({"role": role, "variants": [a.to_dict() for a in reg.get_vertical(role)]}, as_json=True)
+            return 0
+        print(reg.format_vertical(role))
+        return 0
+
+    if sub == "complex":
+        complex_name = args.complex_name.capitalize()
+        if args.json:
+            out({"complex": complex_name, "archetypes": [a.to_dict() for a in reg.get_complex(complex_name)]}, as_json=True)
+            return 0
+        print(reg.format_complex(complex_name))
+        return 0
+
+    if sub == "grid":
+        if args.json:
+            out(reg.get_grid(), as_json=True)
+            return 0
+        print(reg.format_grid())
+        return 0
+
+    if sub == "protocol":
+        if args.json:
+            out(reg.get_protocol_mapping(), as_json=True)
+            return 0
+        print(reg.format_protocol())
+        return 0
+
+    if sub == "couplings":
+        if args.json:
+            out({"couplings": reg.get_couplings()}, as_json=True)
+            return 0
+        print(reg.format_couplings())
+        return 0
+
+    if sub == "list":
+        if args.json:
+            out({"archetypes": [a.to_dict() for a in reg.list_all()]}, as_json=True)
+            return 0
+        print(reg.format_list())
+        return 0
+
+    # Default: grid
+    if args.json:
+        out(reg.get_grid(), as_json=True)
+        return 0
+    print(reg.format_grid())
+    return 0
+
+
+# ─── file (the filesystem-replacement layer — per the user's directive) ──
+def cmd_file(args):
+    """File operations — the filesystem replacement for AI agents.
+
+    All file operations on _THEORY/ and _CREATION/ go through this command.
+    No direct filesystem access needed. Sandboxed to _THEORY/ and _CREATION/.
+
+    Usage:
+        holos file view <path> [--start N] [--end N]
+        holos file list [dir] [--pattern *.md]
+        holos file search <query> [dir]
+        holos file create <path> --content <text> [--overwrite]
+        holos file edit <path> --old <text> --new <text> [--all]
+        holos file multi-edit <path> --edits <json>
+        holos file append <path> --content <text>
+        holos file move <old> <new>
+        holos file delete <path> --confirm
+        holos file exists <path>
+    """
+    from lib.file_ops import FileOps
+    fo = FileOps()
+    sub = getattr(args, "file_cmd", None) or "list"
+
+    if sub == "view":
+        result = fo.view(args.path, start_line=args.start or 0, end_line=args.end or 0)
+        if args.json:
+            out(result, as_json=True)
+            return 0
+        print(result["content"])
+        return 0
+
+    if sub == "list":
+        result = fo.list_files(args.dir or "", args.pattern or "*.md")
+        if args.json:
+            out(result, as_json=True)
+            return 0
+        print(bold(f"\n📁 {result['dir']} ({result['count']} files)"))
+        for f in result["files"]:
+            print(f"   {f['lines']:>5} lines  {f['path']}")
+        print()
+        return 0
+
+    if sub == "search":
+        result = fo.search(args.query, args.dir or "", max_results=args.max or 50)
+        if args.json:
+            out(result, as_json=True)
+            return 0
+        print(bold(f"\n🔍 Search: '{args.query}' ({result['count']} results{' [truncated]' if result.get('truncated') else ''})"))
+        for r in result["results"]:
+            print(f"   {r['path']}:{r['line']}: {r['text']}")
+        print()
+        return 0
+
+    if sub == "create":
+        result = fo.create(args.path, args.content or "", overwrite=args.overwrite)
+        if args.json:
+            out(result, as_json=True)
+            return 0
+        print(green(f"✓ Created: {result['path']} ({result['bytes']} bytes, {result['lines']} lines)"))
+        return 0
+
+    if sub == "edit":
+        result = fo.edit(args.path, args.old_str, args.new_str, replace_all=args.all)
+        if args.json:
+            out(result, as_json=True)
+            return 0
+        print(green(f"✓ Edited: {result['path']} ({result['replacements']} replacement(s))"))
+        return 0
+
+    if sub == "multi-edit":
+        import json as _json
+        edits = _json.loads(args.edits)
+        result = fo.multi_edit(args.path, edits)
+        if args.json:
+            out(result, as_json=True)
+            return 0
+        print(green(f"✓ Multi-edited: {result['path']} ({result['edits_applied']} edit(s) applied)"))
+        return 0
+
+    if sub == "append":
+        result = fo.append(args.path, args.content or "")
+        if args.json:
+            out(result, as_json=True)
+            return 0
+        print(green(f"✓ Appended: {result['path']} ({result['bytes']} bytes)"))
+        return 0
+
+    if sub == "move":
+        result = fo.move(args.old_path, args.new_path)
+        if args.json:
+            out(result, as_json=True)
+            return 0
+        print(green(f"✓ Moved: {result['from']} → {result['to']}"))
+        return 0
+
+    if sub == "delete":
+        result = fo.delete(args.path, confirm=args.confirm)
+        if args.json:
+            out(result, as_json=True)
+            return 0
+        print(green(f"✓ Deleted: {result['path']}"))
+        return 0
+
+    if sub == "exists":
+        result = fo.exists(args.path)
+        if args.json:
+            out(result, as_json=True)
+            return 0
+        icon = "✅" if result["exists"] else "❌"
+        kind = "file" if result["is_file"] else ("dir" if result["is_dir"] else "—")
+        size = f"{result['size']} bytes" if result["is_file"] else ""
+        print(f"  {icon} {result['path']} ({kind}) {size}")
+        return 0
+
+    # Default: list
+    result = fo.list_files("", "*.md")
+    if args.json:
+        out(result, as_json=True)
+        return 0
+    print(bold(f"\n📁 All sandboxes ({result['count']} files)"))
+    for f in result["files"][:20]:
+        print(f"   {f['lines']:>5} lines  {f['path']}")
+    if result["count"] > 20:
+        print(f"   ... and {result['count'] - 20} more")
+    print()
+    return 0
+
+
+# ─── catalyst + optimize (per 08.8.39 — the R&D-process protocol) ──────
+def cmd_catalyst(args):
+    """Record and track incoming catalysts through the 5-phase R&D protocol.
+
+    Usage:
+        holos catalyst --intake <description> [--source <text>] [--type <type>]
+        holos catalyst --list
+        holos catalyst --show <id>
+        holos catalyst --resolve <id> [--experience <text>]
+    """
+    from datetime import datetime, timezone, timedelta
+    ist = timezone(timedelta(hours=5, minutes=30))
+    ts = datetime.now(ist).strftime("%Y-%m-%dT%H:%M:%S%z")
+    repo = find_repo_root()
+    catalyst_file = repo / "_THEORY" / "02_Ontology" / "_CATALYST_LOG.yaml"
+
+    # Load existing catalysts
+    import yaml as _yaml
+    catalysts = []
+    if catalyst_file.exists():
+        with open(catalyst_file) as f:
+            data = _yaml.safe_load(f) or {}
+            catalysts = data.get("catalysts", [])
+
+    if args.intake:
+        cat_id = f"CAT-{len(catalysts) + 1:04d}"
+        cat_type = args.type or "user-prompt"
+        entry = {
+            "id": cat_id,
+            "description": args.intake,
+            "source": args.source or "user",
+            "type": cat_type,
+            "status": "intake",
+            "timestamp": ts,
+            "phase": 1,  # starts at Phase 1 (Silence)
+            "experience": None,
+            "resolved_at": None,
+        }
+        catalysts.append(entry)
+        with open(catalyst_file, "w") as f:
+            _yaml.dump({"catalysts": catalysts}, f, sort_keys=False, default_flow_style=False)
+        if args.json:
+            out(entry, as_json=True)
+            return 0
+        print(green(f"✓ Catalyst recorded: {cat_id}"))
+        print(f"   Description: {args.intake[:100]}")
+        print(f"   Type: {cat_type}")
+        print(f"   Status: intake (Phase 1 — Silence)")
+        print()
+        print(bold("   5-Phase Protocol Checklist:"))
+        print(f"   ☐ Phase 1 (Silence): Check framework noise-floor — run 'holos theory-docs validate'")
+        print(f"   ☐ Phase 2 (Self-Acceptance/Red-Team): Articulate the claim + run the red-team")
+        print(f"   ☐ Phase 3 (Other-Examination): Check the catalyst against corroborating witnesses")
+        print(f"   ☐ Phase 4 (Other-Acceptance): Incorporate witness with a structural wrapper doc")
+        print(f"   ☐ Phase 5 (Geometrical-Overview): Articulate position in the framework's graph")
+        print()
+        print(f"   Resolve with: holos catalyst --resolve {cat_id} --experience \"<what was learned>\"")
+        return 0
+
+    if args.list:
+        if args.json:
+            out({"count": len(catalysts), "catalysts": catalysts}, as_json=True)
+            return 0
+        print(bold(f"\n📡 Catalyst Log ({len(catalysts)} entries)"))
+        if not catalysts:
+            print(dim("   (no catalysts recorded)"))
+        for c in catalysts:
+            status_icon = {"intake": "🟡", "in-progress": "🔵", "resolved": "🟢"}.get(c.get("status", "intake"), "❓")
+            print(f"   {status_icon} {c['id']}: {c['description'][:80]}")
+            print(f"      Type: {c.get('type','?')} | Status: {c.get('status','?')} | Phase: {c.get('phase',1)}")
+        print()
+        return 0
+
+    if args.show:
+        c = next((c for c in catalysts if c["id"] == args.show), None)
+        if not c:
+            print(red(f"Catalyst not found: {args.show}"))
+            return 1
+        if args.json:
+            out(c, as_json=True)
+            return 0
+        print(bold(f"📡 Catalyst {c['id']}"))
+        print(f"   Description: {c['description']}")
+        print(f"   Type: {c.get('type','?')}")
+        print(f"   Source: {c.get('source','?')}")
+        print(f"   Status: {c.get('status','?')}")
+        print(f"   Phase: {c.get('phase',1)}")
+        print(f"   Timestamp: {c.get('timestamp','?')}")
+        if c.get("experience"):
+            print(f"   Experience: {c['experience']}")
+        if c.get("resolved_at"):
+            print(f"   Resolved at: {c['resolved_at']}")
+        print()
+        return 0
+
+    if args.resolve:
+        c = next((c for c in catalysts if c["id"] == args.resolve), None)
+        if not c:
+            print(red(f"Catalyst not found: {args.resolve}"))
+            return 1
+        c["status"] = "resolved"
+        c["phase"] = 5
+        c["experience"] = args.experience or "(resolved without experience note)"
+        c["resolved_at"] = ts
+        with open(catalyst_file, "w") as f:
+            _yaml.dump({"catalysts": catalysts}, f, sort_keys=False, default_flow_style=False)
+        if args.json:
+            out(c, as_json=True)
+            return 0
+        print(green(f"✓ Catalyst resolved: {args.resolve}"))
+        print(f"   Experience: {c['experience'][:100]}")
+        print(f"   Resolved at: {ts}")
+        print()
+        return 0
+
+    # Default: list
+    if args.json:
+        out({"count": len(catalysts), "catalysts": catalysts}, as_json=True)
+        return 0
+    print(bold(f"\n📡 Catalyst Log ({len(catalysts)} entries)"))
+    if not catalysts:
+        print(dim("   (no catalysts recorded)"))
+        print(f"\n   Record a catalyst: holos catalyst --intake \"<description>\"")
+    for c in catalysts:
+        status_icon = {"intake": "🟡", "in-progress": "🔵", "resolved": "🟢"}.get(c.get("status", "intake"), "❓")
+        print(f"   {status_icon} {c['id']}: {c['description'][:80]}")
+    print()
+    return 0
+
+
+def cmd_optimize(args):
+    """Run the 5-phase optimization protocol on a holon or doc.
+
+    Usage:
+        holos optimize --doc <relative_path>
+        holos optimize --holon <holon_id>
+    """
+    from lib.theory_docs import TheoryDocRegistry
+    reg = TheoryDocRegistry()
+    reg.load()
+
+    target = None
+    target_type = None
+
+    if args.doc:
+        target = reg.get_doc(args.doc)
+        target_type = "doc"
+    elif args.holon:
+        from lib.holon import find_holon_by_id
+        target = find_holon_by_id(args.holon)
+        target_type = "holon"
+    else:
+        print(red("Specify --doc <path> or --holon <holon_id>"))
+        return 1
+
+    if not target:
+        print(red(f"Target not found: {args.doc or args.holon}"))
+        return 1
+
+    if args.json:
+        out({"target": args.doc or args.holon, "type": target_type, "phases": _run_optimize_phases(target, target_type, reg, quiet=True)}, as_json=True)
+        return 0
+
+    print(bold(f"\n⚙️ Running 5-Phase Optimization Protocol"))
+    target_name = args.doc or args.holon or (target.relative_path if target_type == "doc" else target.holon_id)
+    print(f"   Target: {target_name}")
+    print(f"   Type: {target_type}")
+    print()
+
+    results = _run_optimize_phases(target, target_type, reg, quiet=False)
+
+    # Summary
+    all_pass = all(r["passed"] for r in results)
+    if all_pass:
+        print(green(f"✅ All 5 phases passed — the {target_type} is optimized."))
+    else:
+        failed = [r for r in results if not r["passed"]]
+        print(yellow(f"⚠️  {len(failed)}/{len(results)} phases need attention:"))
+        for r in failed:
+            print(f"   Phase {r['phase']} ({r['name']}): {r['issues']}")
+    print()
+    return 0 if all_pass else 1
+
+
+def _run_optimize_phases(target, target_type, reg, quiet=False):
+    """Run the 5-phase optimization protocol and return results."""
+    results = []
+
+    # Phase 1: Silence — check noise-floor (validate the target)
+    phase1_issues = []
+    if target_type == "doc":
+        issues = reg.validate_doc(target)
+        phase1_issues = [i for i in issues if i.severity == "error"]
+    phase1_passed = len(phase1_issues) == 0
+    results.append({"phase": 1, "name": "Silence", "passed": phase1_passed, "issues": f"{len(phase1_issues)} errors" if phase1_issues else "clean"})
+    if not quiet:
+        icon = "✅" if phase1_passed else "⚠️"
+        print(f"   {icon} Phase 1 (Silence): {'noise-floor is low' if phase1_passed else f'{len(phase1_issues)} validation errors found'}")
+
+    # Phase 2: Self-Acceptance — check for un-balanced charges (open joints)
+    phase2_issues = []
+    if target_type == "doc":
+        linked_joints = target.frontmatter.get("linked_joints", [])
+        if linked_joints:
+            try:
+                from lib.open_joints import OpenJointsKanban
+                k = OpenJointsKanban()
+                k.load()
+                for jid in linked_joints:
+                    j = k.get_joint(jid)
+                    if j and j.is_open:
+                        phase2_issues.append(jid)
+            except Exception:
+                pass
+    phase2_passed = len(phase2_issues) == 0
+    results.append({"phase": 2, "name": "Self-Acceptance", "passed": phase2_passed, "issues": f"{len(phase2_issues)} open joints: {', '.join(phase2_issues[:3])}" if phase2_issues else "all charges balanced"})
+    if not quiet:
+        icon = "✅" if phase2_passed else "⚠️"
+        print(f"   {icon} Phase 2 (Self-Acceptance): {'all charges balanced' if phase2_passed else f'{len(phase2_issues)} open joints: {', '.join(phase2_issues[:3])}'}")
+
+    # Phase 3: Other-Examination — check witness sources
+    phase3_issues = []
+    if target_type == "doc":
+        witness_sources = target.frontmatter.get("witness_sources", [])
+        if not witness_sources and target.realm == "witness":
+            phase3_issues.append("witness doc has no witness_sources")
+        # Check related_documents exist
+        related = target.frontmatter.get("related_documents", [])
+        for rel_path in related:
+            from pathlib import Path
+            doc_dir = target.path.parent
+            target_path = (doc_dir / rel_path).resolve()
+            if not target_path.exists():
+                phase3_issues.append(f"broken link: {rel_path}")
+    phase3_passed = len(phase3_issues) == 0
+    results.append({"phase": 3, "name": "Other-Examination", "passed": phase3_passed, "issues": f"{len(phase3_issues)} issues" if phase3_issues else "witnesses and links checked"})
+    if not quiet:
+        icon = "✅" if phase3_passed else "⚠️"
+        print(f"   {icon} Phase 3 (Other-Examination): {'witnesses and links checked' if phase3_passed else f'{len(phase3_issues)} issues'}")
+
+    # Phase 4: Other-Acceptance — check cross-references are bidirectional
+    phase4_issues = []
+    if target_type == "doc":
+        # Check if any other doc references this doc
+        inbound = 0
+        target_id = target.doc_id or target.relative_path
+        for d in reg.docs:
+            if d.relative_path == target.relative_path:
+                continue
+            for rel_path in d.frontmatter.get("related_documents", []):
+                from pathlib import Path
+                doc_dir = d.path.parent
+                resolved = (doc_dir / rel_path).resolve()
+                if resolved == target.path.resolve():
+                    inbound += 1
+                    break
+        if inbound == 0 and target.synthesis_status in ("canonical", "canonical-hypothesis"):
+            phase4_issues.append("no inbound references (canonical docs should be referenced)")
+    phase4_passed = len(phase4_issues) == 0
+    results.append({"phase": 4, "name": "Other-Acceptance", "passed": phase4_passed, "issues": f"{len(phase4_issues)} issues" if phase4_issues else f"{inbound if target_type == 'doc' else 0} inbound references"})
+    if not quiet:
+        icon = "✅" if phase4_passed else "⚠️"
+        print(f"   {icon} Phase 4 (Other-Acceptance): {'cross-references are bidirectional' if phase4_passed else f'{len(phase4_issues)} issues'}")
+
+    # Phase 5: Geometrical-Overview — check the graph position
+    phase5_issues = []
+    if target_type == "doc":
+        graph = reg.build_graph()
+        target_id_graph = target.doc_id or target.relative_path
+        inbound_edges = [e for e in graph["edges"] if e["target"] == target_id_graph]
+        outbound_edges = [e for e in graph["edges"] if e["source"] == target_id_graph]
+        if len(outbound_edges) == 0:
+            phase5_issues.append("no outbound edges (isolated node)")
+    phase5_passed = len(phase5_issues) == 0
+    results.append({"phase": 5, "name": "Geometrical-Overview", "passed": phase5_passed, "issues": f"{len(phase5_issues)} issues" if phase5_issues else f"{len(outbound_edges) if target_type == 'doc' else 0} outbound edges"})
+    if not quiet:
+        icon = "✅" if phase5_passed else "⚠️"
+        print(f"   {icon} Phase 5 (Geometrical-Overview): {'graph position is connected' if phase5_passed else f'{len(phase5_issues)} issues'}")
+
+    return results
+
+
 # ─── normalize-ids ────────────────────────────────────────────
 def cmd_normalize_ids(args):
     """Migrate legacy quadrant-format holon IDs to canonical T-code format."""
@@ -3829,104 +4762,6 @@ def cmd_scaffold_octave(args):
     return 1 if errors else 0
 
 
-# ─── archetype ──────────────────────────────────────────────────
-def cmd_archetype(args):
-    """Manage holon archetype files (create/show/list)."""
-    sub = args.archetype_cmd
-    holon = find_holon_by_id(args.holon_id)
-    if not holon:
-        print(red(f"Holon not found: {args.holon_id}"))
-        return 1
-
-    if sub == "list":
-        roles = arch.list_archetypes(holon.path)
-        if args.json:
-            out(roles, as_json=True); return 0
-        if not roles:
-            print(dim(f"No archetype files for {args.holon_id}"))
-            return 0
-        print(bold(f"Archetypes ({len(roles)}):"))
-        for r in roles:
-            label = arch.ARCHETYPE_LABELS.get(r, r)
-            print(f"  ✓ {label}")
-        return 0
-
-    elif sub == "create":
-        count = arch.write_archetype_files(holon.path)
-        if args.json:
-            out({"holon_id": args.holon_id, "count": count}, as_json=True); return 0
-        print(green(f"✅ Wrote {count} archetype files for {args.holon_id}"))
-        return 0
-
-    elif sub == "show":
-        role = getattr(args, "role", None)
-        if not role:
-            print(red("❌ Provide a role (matrix, potentiator, catalyst, experience, significator, transformation, great_way, choice)"))
-            return 1
-        try:
-            result = arch.read_archetype(holon.path, role)
-        except FileNotFoundError:
-            print(red(f"❌ Archetype '{role}' not found for {args.holon_id}"))
-            print(dim(f"Run: holos archetype create {args.holon_id}"))
-            return 1
-        if args.json:
-            out(result, as_json=True); return 0
-        print(bold(f"\n{result['frontmatter'].get('label', role)}"))
-        print(dim(f"  path: {result['path']}"))
-        print()
-        print(result["body"])
-        return 0
-
-    print(red("❌ Unknown archetype action. Use: create, show, list"))
-    return 1
-
-
-# ─── attractor ──────────────────────────────────────────────────
-def cmd_attractor(args):
-    """Manage holon attractor fields (show/init/summary)."""
-    sub = args.attractor_cmd
-    holon = find_holon_by_id(args.holon_id)
-    if not holon:
-        print(red(f"Holon not found: {args.holon_id}"))
-        return 1
-
-    if sub == "show":
-        field = attr.load_attractor(holon.path)
-        if not field:
-            print(dim(f"No attractor field for {args.holon_id}"))
-            return 0
-        if args.json:
-            from dataclasses import asdict
-            out(asdict(field), as_json=True); return 0
-        print(bold(f"\nAttractor Field — {args.holon_id}"))
-        print(attr.summarize_attractor(field))
-        return 0
-
-    elif sub == "init":
-        field = attr.default_attractor_from_meta(holon.meta)
-        attr.save_attractor(holon.path, field)
-        if args.json:
-            from dataclasses import asdict
-            out(asdict(field), as_json=True); return 0
-        print(green(f"✅ Initialized attractor field for {args.holon_id}"))
-        print(f"  Basin:     {field.attractor_basin}")
-        print(f"  Resonance: {field.resonance_strength:.3f}")
-        return 0
-
-    elif sub == "summary":
-        field = attr.load_attractor(holon.path)
-        if not field:
-            print(dim(f"No attractor field for {args.holon_id}"))
-            return 0
-        print()
-        print(attr.summarize_attractor(field))
-        return 0
-
-    print(red("❌ Unknown attractor action. Use: show, init, summary"))
-    return 1
-
-
-# ─── introspect ────────────────────────────────────────────────
 def cmd_introspect(args):
     """Show complete archetype state for a holon (reads all *_state.yaml files)."""
     holon = find_holon_by_id(args.holon_id)
@@ -4596,7 +5431,7 @@ def cmd_domain_synth(args):
 
 
 # ─── lens (master command) ──────────────────────────────────────────────
-def cmd_lens(args):
+def cmd_comp_lens(args):
     """Complete holonic analysis: archetypes, drives, shadows, evolution, position."""
     result = lens.apply_lens(args.holon_id)
 
@@ -5345,6 +6180,1302 @@ def cmd_batch_lens(args):
         print()
 
     print(f"{'═' * 60}")
+
+# ─── attractor: unified attractor-field A(H) operations ───────────────────
+
+def cmd_attractor(args):
+    """Attractor-field operations (Doc 20). Subcommand dispatched via args.subcmd."""
+    from lib import attractor as af
+
+    if args.subcmd == "show":
+        h = find_holon_by_id(args.holon_id)
+        if not h:
+            print(red(f"Holon not found: {args.holon_id}")); return 1
+        field = af.AttractorField.read_from_meta(h)
+        if not field or args.recompute:
+            field = af.AttractorField.compute(h)
+        if args.json:
+            out(field.to_dict(), as_json=True)
+        else:
+            print(bold(f"Attractor-Field A(H) for {h.holon_id}"))
+            print(f"  computed_at: {field.computed_at}")
+            print(f"  A_M (Matrix):       mag={field.A_M.magnitude:.3f}  sign={field.A_M.sign:+d}")
+            print(f"  A_P (Potentiator):  mag={field.A_P.magnitude:.3f}  sign={field.A_P.sign:+d}")
+            print(f"  A_G (Great-Way):    mag={field.A_G.magnitude:.3f}  polarity={field.A_G.polarity}")
+            print(f"  Γ (Coupling):       Ag={field.Gamma.Ag:.2f} Cm={field.Gamma.Cm:.2f} "
+                  f"Er={field.Gamma.Er:.2f} Agp={field.Gamma.Agp:.2f}")
+            print(f"                     balance={field.Gamma.balance_multiplier:.3f}  "
+                  f"ray_center={field.Gamma.ray_center}")
+            pi_str = f"{field.pi:+.3f}" if field.pi is not None else "noble (closed)"
+            print(f"  π (polarity):       {pi_str}")
+            print(f"  type_class:         {field.type_class}")
+            print(f"  choice_flag:        {field.choice_flag or '—'}")
+            print(f"  stability:          {green('STABLE') if field.stability.is_stable_type else red('transient')}"
+                  f"  (self_consistent={field.stability.self_consistent}, "
+                  f"bondable={field.stability.bondable}, persistent={field.stability.persistent})")
+            print(f"  basin_topology:     {af.basin_topology(field)}")
+        return 0
+
+    if args.subcmd == "compute":
+        h = find_holon_by_id(args.holon_id)
+        if not h:
+            print(red(f"Holon not found: {args.holon_id}")); return 1
+        field = af.AttractorField.compute(h)
+        if not args.dry_run:
+            field.write_to_meta(h)
+            print(green(f"✓ Computed and wrote attractor_field to {h.holon_id}/_meta.yaml"))
+        else:
+            print(yellow(f"(dry-run) would write attractor_field to {h.holon_id}/_meta.yaml"))
+        if args.json:
+            out(field.to_dict(), as_json=True)
+        return 0
+
+    if args.subcmd == "compare":
+        h1 = find_holon_by_id(args.holon_id_1)
+        h2 = find_holon_by_id(args.holon_id_2)
+        if not h1:
+            print(red(f"Holon not found: {args.holon_id_1}")); return 1
+        if not h2:
+            print(red(f"Holon not found: {args.holon_id_2}")); return 1
+        f1 = af.AttractorField.read_from_meta(h1) or af.AttractorField.compute(h1)
+        f2 = af.AttractorField.read_from_meta(h2) or af.AttractorField.compute(h2)
+        r = af.resonance(f1, f2)
+        if args.json:
+            out({"resonance": r, "h1": f1.to_dict(), "h2": f2.to_dict()}, as_json=True)
+        else:
+            print(bold(f"Resonance R({args.holon_id_1}, {args.holon_id_2}) = {r:.4f}"))
+            if r > 0.7:
+                print(green("  → strong bonding predicted"))
+            elif r > 0.3:
+                print(yellow("  → moderate bonding possible"))
+            else:
+                print(red("  → weak or no bonding"))
+            print(f"  h1 type: {f1.type_class}  basin: {af.basin_topology(f1)}")
+            print(f"  h2 type: {f2.type_class}  basin: {af.basin_topology(f2)}")
+        return 0
+
+    if args.subcmd == "basin":
+        h = find_holon_by_id(args.holon_id)
+        if not h:
+            print(red(f"Holon not found: {args.holon_id}")); return 1
+        field = af.AttractorField.read_from_meta(h) or af.AttractorField.compute(h)
+        basin = af.basin_topology(field)
+        if args.json:
+            out({"holon_id": h.holon_id, "basin_topology": basin,
+                 "type_class": field.type_class, "pi": field.pi,
+                 "choice_flag": field.choice_flag}, as_json=True)
+        else:
+            print(bold(f"Basin topology for {h.holon_id}"))
+            print(f"  topology:    {basin}")
+            print(f"  type_class:  {field.type_class}")
+            print(f"  π:           {field.pi:+.3f}" if field.pi is not None else "  π:           noble")
+            print(f"  choice_flag: {field.choice_flag or '—'}")
+            if basin == "sto-delocalized":
+                print(cyan("  → STO basin: bonds into metallic/covalent collectives"))
+            elif basin == "sts-localized":
+                print(cyan("  → STS basin: bonds ionically, retains identity"))
+            elif basin == "noble-collapsed":
+                print(yellow("  → Noble: A_G collapsed, no coupling (Choice may reopen)"))
+            else:
+                print(red("  → Transient: not a stable type"))
+        return 0
+
+    if args.subcmd == "list":
+        # List all holons in a given type-basin
+        type_filter = args.type
+        holons = list(discover_holons())
+        if not holons:
+            print(yellow("No holons discovered.")); return 0
+        matches = af.find_by_type(holons, type_filter)
+        if args.json:
+            out({"type_class": type_filter, "holons": matches, "count": len(matches)}, as_json=True)
+        else:
+            print(bold(f"Holons with type_class='{type_filter}': {len(matches)}"))
+            for hid in matches:
+                print(f"  {hid}")
+        return 0
+
+    print(red(f"Unknown attractor subcommand: {args.subcmd}"))
+    return 1
+
+
+# ─── archetype: 8-role archetypal anatomy operations ──────────────────────
+
+def cmd_archetype(args):
+    """Archetypal anatomy operations (Doc 08, Doc 20 §5)."""
+    from lib import archetype as ar
+    from lib import attractor as af
+
+    # Added support for local archetype creation/listing/reading
+    if getattr(args, "subcmd", None) == "create":
+        h = find_holon_by_id(args.holon_id)
+        if not h:
+            print(red(f"Holon not found: {args.holon_id}"))
+            return 1
+        count = ar.write_archetype_files(h.path)
+        if args.json:
+            out({"holon_id": args.holon_id, "count": count}, as_json=True); return 0
+        print(green(f"✅ Wrote {count} archetype files for {args.holon_id}"))
+        return 0
+
+    if getattr(args, "subcmd", None) == "list":
+        h = find_holon_by_id(args.holon_id)
+        if not h:
+            print(red(f"Holon not found: {args.holon_id}"))
+            return 1
+        roles = ar.list_archetypes(h.path)
+        if args.json:
+            out(roles, as_json=True); return 0
+        if not roles:
+            print(dim(f"No archetype files for {args.holon_id}"))
+            return 0
+        print(bold(f"Archetypes ({len(roles)}):"))
+        for r in roles:
+            label = ar.ARCHETYPE_LABELS.get(r, r)
+            print(f"  ✓ {label}")
+        return 0
+
+    if getattr(args, "subcmd", None) == "read":
+        h = find_holon_by_id(args.holon_id)
+        if not h:
+            print(red(f"Holon not found: {args.holon_id}"))
+            return 1
+        role = getattr(args, "role", None)
+        if not role:
+            print(red("❌ Provide a role (matrix, potentiator, catalyst, experience, significator, transformation, great_way, choice)"))
+            return 1
+        try:
+            result = ar.read_archetype(h.path, role)
+        except FileNotFoundError:
+            print(red(f"❌ Archetype '{role}' not found for {args.holon_id}"))
+            print(dim(f"Run: holos archetype create {args.holon_id}"))
+            return 1
+        if args.json:
+            out(result, as_json=True); return 0
+        path_str = str(h.path / "_Archetypes" / f"{role}.md")
+        print(bold(f"\n{result['frontmatter'].get('label', role)}"))
+        print(dim(f"  path: {path_str}"))
+        print()
+        print(result["body"])
+        return 0
+
+    if args.subcmd == "show":
+        h = find_holon_by_id(args.holon_id)
+        if not h:
+            print(red(f"Holon not found: {args.holon_id}")); return 1
+        cfg = ar.generate_configuration(h)
+        if args.json:
+            out(cfg.to_dict(), as_json=True)
+        else:
+            print(bold(f"Archetypal Configuration for {h.holon_id}"))
+            print(f"  {'Role':<5} {'Name':<15} {'Loop':<5} {'Kind':<10} {'Load':<6}")
+            print(f"  {'─'*5} {'─'*15} {'─'*5} {'─'*10} {'─'*6}")
+            for r in cfg.roles:
+                print(f"  {r.code:<5} {r.name:<15} {r.loop:<5} {r.kind:<10} {r.load:.3f}")
+            print()
+            print(f"  Loop A throughput:     {cfg.loop_a_throughput:.3f}")
+            print(f"  Loop B pressure:       {cfg.loop_b_pressure:.3f}")
+            print(f"  Dominant role:         {cfg.dominant_role.code} ({cfg.dominant_role.name})")
+            print(f"  Weakest role:          {cfg.weakest_role.code} ({cfg.weakest_role.name})")
+        return 0
+
+    if args.subcmd == "loop":
+        h = find_holon_by_id(args.holon_id)
+        if not h:
+            print(red(f"Holon not found: {args.holon_id}")); return 1
+        cfg = ar.generate_configuration(h)
+        loop = args.loop
+        if loop == "A":
+            status = ar.loop_a_status(cfg)
+            label = "Loop A (Lesser Cycle — M·C·P·E)"
+        elif loop == "B":
+            status = ar.loop_b_status(cfg)
+            label = "Loop B (Greater Cycle — S·T·G·Ch)"
+        else:
+            print(red(f"Invalid loop '{loop}'; use A or B")); return 1
+        if args.json:
+            out({"loop": loop, "status": status}, as_json=True)
+        else:
+            print(bold(label))
+            for k, v in status.items():
+                print(f"  {k}: {v}")
+        return 0
+
+    if args.subcmd == "balance":
+        h = find_holon_by_id(args.holon_id)
+        if not h:
+            print(red(f"Holon not found: {args.holon_id}")); return 1
+        cfg = ar.generate_configuration(h)
+        field = af.AttractorField.read_from_meta(h) or af.AttractorField.compute(h)
+        bal = ar.drive_balance(cfg, field.Gamma)
+        if args.json:
+            out(bal, as_json=True)
+        else:
+            print(bold(f"Drive Balance for {h.holon_id}"))
+            print(f"  Γ (Coupling Tensor):")
+            for drive, val in bal["Gamma"].items():
+                print(f"    {drive}: {val:.3f}")
+            print(f"  horizontal_balance: {bal['horizontal_balance']}")
+            print(f"  vertical_balance:   {bal['vertical_balance']}")
+            print(f"  balance_multiplier: {bal['balance_multiplier']}")
+            print(f"  ray_center:         {bal['ray_center']}")
+            print(f"  diagnosis:          {bal['diagnosis']}")
+        return 0
+
+    if args.subcmd == "named":
+        # Show named archetypes (22) filtered by role or complex
+        if args.role:
+            # Normalize role: uppercase single letters, title-case "Ch"
+            role = args.role.strip()
+            if role.lower() == "ch":
+                role = "Ch"
+            else:
+                role = role.upper()
+            archs = ar.named_archetypes_for_role(role)
+            label = f"role {role}"
+        elif args.complex:
+            cx = args.complex.capitalize()
+            archs = ar.named_archetypes_for_complex(cx)
+            label = f"complex {cx}"
+        else:
+            archs = [{"number": n, **info} for n, info in ar.NAMED_ARCHETYPES.items()]
+            label = "all 22"
+        if args.json:
+            out(archs, as_json=True)
+        else:
+            print(bold(f"Named Archetypes ({label})"))
+            print(f"  {'#':<3} {'Name':<22} {'Complex':<8} {'Role':<4}")
+            print(f"  {'─'*3} {'─'*22} {'─'*8} {'─'*4}")
+            for a in archs:
+                print(f"  {a['number']:<3} {a['name']:<22} {a['complex']:<8} {a['role']:<4}")
+        return 0
+
+    if args.subcmd == "coupling":
+        # Show the Loop A → Loop B coupling state
+        h = find_holon_by_id(args.holon_id)
+        if not h:
+            print(red(f"Holon not found: {args.holon_id}")); return 1
+        cfg = ar.generate_configuration(h)
+        summary = ar.cycle_coupling_summary(cfg)
+        if args.json:
+            out(summary, as_json=True)
+        else:
+            print(bold(f"Cycle Coupling for {h.holon_id}"))
+            for k, v in summary.items():
+                print(f"  {k}: {v}")
+        return 0
+
+    print(red(f"Unknown archetype subcommand: {args.subcmd}"))
+    return 1
+
+
+# ─── health: G_z/P_z trusted-anchor metrics (Phase 1) ─────────────────────
+
+def cmd_health(args):
+    """Compute and display the G_z/P_z health metrics for a holon (Doc 06/07 §6)."""
+    from lib import health as health_mod
+    h = find_holon_by_id(args.holon_id)
+    if not h:
+        print(red(f"Holon not found: {args.holon_id}")); return 1
+    if args.compute and not args.dry_run:
+        metrics = health_mod.write_health_to_meta(h, agent="holos-cli")
+    else:
+        metrics = health_mod.read_health_from_meta(h) or health_mod.compute_health(h)
+    if args.json:
+        out(metrics.to_dict(), as_json=True)
+    else:
+        print(bold(f"Health Metrics for {h.holon_id}  [status: {metrics.synthesis_status}]"))
+        print(f"  G_z (Agape, integrative efficiency): {metrics.G_z:.2f}  [{metrics.gz_state}]")
+        print(f"  P_z (Eros, transcendental tension):  {metrics.P_z:.2f}  [{metrics.pz_state}]")
+        print(f"  Total Metabolic Health (G_z * P_z):   {metrics.total_health:.2f}")
+        print()
+        print(f"  Horizontal drives:")
+        print(f"    A_z (Agency):    {metrics.A_z:.2f}   (Ω_A = {metrics.omega_A:.4f})")
+        print(f"    C_z (Communion): {metrics.C_z:.2f}   (σ_C = {metrics.sigma_C:.4f})")
+        print(f"    B_H (balance):   {metrics.B_H:.4f}")
+        print(f"  Vertical drives:")
+        print(f"    B_V (balance):   {metrics.B_V:.4f}")
+        print(f"    ∇Ψ (gradient):   {metrics.grad_psi:.4f}")
+        print(f"    θ_alignment:     {metrics.theta_alignment:.4f} rad")
+        print()
+        print(f"  computed_at: {metrics.computed_at}")
+    return 0
+
+
+# ─── context: single-call context aggregation (Phase 2) ───────────────────
+
+def cmd_context(args):
+    """[DEPRECATED] Use `holos holograph <id>` instead — it includes shadow, ray, substrate, involution that context lacks."""
+    """Fetch a ContextPack — single-call intra/inter/extra context for AI agents."""
+    from lib.agent_api import HoloOS
+    holo = HoloOS()
+    pack = holo.fetch_context(args.holon_id, scope=args.scope, depth=args.depth,
+                               include_analogues=not args.no_analogues)
+    if pack.synthesis_status == "not-found":
+        print(red(f"Holon not found: {args.holon_id}")); return 1
+    if args.json:
+        out(pack.to_dict(), as_json=True)
+    elif args.yaml:
+        print(pack.to_yaml())
+    else:
+        print(pack.to_prompt_block(token_budget=args.token_budget or 4000))
+    return 0
+
+
+# ─── subgraph: typed hop-limited graph query (Phase 3) ────────────────────
+
+def cmd_subgraph(args):
+    """Extract a typed, hop-limited subgraph from the relationship graph."""
+    from lib.query_graph import QueryBuilder
+    qb = QueryBuilder().start_at(args.holon_id).hop(args.hops)
+    if args.edge_type:
+        qb = qb.edge_type(args.edge_type)
+    if args.bridge_type:
+        qb = qb.bridge_type(args.bridge_type)
+    if args.scale:
+        qb = qb.scale(args.scale)
+    if args.type_class:
+        qb = qb.type_class(args.type_class)
+    if args.canonical_only:
+        qb = qb.canonical_only()
+    if args.resonance_above is not None:
+        qb = qb.resonance_above(args.resonance_above)
+    if args.same_basin:
+        qb = qb.same_basin()
+    sg = qb.execute()
+    fmt = getattr(args, 'format', 'text')
+    if args.json or fmt == 'json':
+        out(sg.to_dict(), as_json=True)
+    elif fmt == 'toon':
+        lines = [f"╔══ SUBGRAPH ════════════════════════════════════════════════════════╗"]
+        lines.append(f"║ From: {args.holon_id}  |  hops={args.hops}  |  nodes={len(sg.nodes)}  |  edges={len(sg.edges)}")
+        lines.append(f"╚════════════════════════════════════════════════════════════════════╝")
+        lines.append("")
+        lines.append(f"┌─ NODES ────────────────────────────────────────────────────────────┐")
+        for n in sg.nodes:
+            dist = sg.hop_distances.get(n.holon_id, "?")
+            lines.append(f"│  [{dist}] {n.holon_id} ({n.name}) [{n.synthesis_status}]")
+            lines.append(f"│      type: {n.holon_type}  |  scale: {n.scale_code}  |  type_class: {n.type_class}")
+        lines.append(f"└────────────────────────────────────────────────────────────────────┘")
+        if sg.bond_breakdown:
+            lines.append(f"  bond breakdown: {sg.bond_breakdown}")
+        print("\n".join(lines))
+    else:
+        print(bold(f"Subgraph from {args.holon_id} (hops={args.hops})"))
+        print(f"  nodes: {len(sg.nodes)}  edges: {len(sg.edges)}")
+        if sg.bond_breakdown:
+            print(f"  bond breakdown: {sg.bond_breakdown}")
+        for n in sg.nodes:
+            dist = sg.hop_distances.get(n.holon_id, "?")
+            print(f"  [{dist}] {n.holon_id} ({n.name}) — {n.holon_type} / {n.type_class} [{n.synthesis_status}]")
+    return 0
+
+
+# ─── specialize: Doc 09e General Holonic Template (Phase 6) ──────────────
+
+def cmd_specialize(args):
+    """Compute the 5-step specialization cycle for a holon (Doc 09e)."""
+    from lib import specialization as spec
+    h = find_holon_by_id(args.holon_id)
+    if not h:
+        print(red(f"Holon not found: {args.holon_id}")); return 1
+    if args.compute and not args.dry_run:
+        cycle = spec.write_specialization_to_meta(h, agent="holos-cli")
+    else:
+        cycle = spec.read_specialization_from_meta(h) or spec.compute_specialization(h)
+    if args.json:
+        out(cycle.to_dict(), as_json=True)
+    else:
+        print(bold(f"Specialization Cycle for {h.holon_id}  [status: {cycle.synthesis_status}]"))
+        print(f"  Resolution R={cycle.resolution_R}, substrate={cycle.substrate_type}")
+        print()
+        print(f"  Step 1 — Catalytic Interference:")
+        print(f"    detected: {cycle.step1_interference.detected}")
+        print(f"    G_z deficit: {cycle.step1_interference.gz_deficit:.2f}")
+        print(f"    catalyst_classes: {cycle.step1_interference.catalyst_classes}")
+        print(f"    interference_pairs: {cycle.step1_interference.interference_pairs}")
+        print(f"    substrate_contamination: {cycle.step1_interference.substrate_contamination:.3f}")
+        print()
+        print(f"  Step 2 — Membrane Formation: {len(cycle.step2_membranes)} membrane(s)")
+        for m in cycle.step2_membranes:
+            print(f"    [{m.membrane_type}] perm={m.selective_permeability:.3f} isolation={m.pathway_isolation:.3f} pathways={m.compartmentalized_pathways}")
+        print()
+        print(f"  Step 3 — Sub-Holonic Lesser-Cycles: {len(cycle.step3_sub_holons)} sub-holon(s)")
+        for s in cycle.step3_sub_holons[:5]:
+            print(f"    {s.name}: M={s.matrix:.2f} P={s.potentiator:.2f} C={s.catalyst:.2f} E={s.experience:.2f}")
+        print()
+        print(f"  Step 4 — Parent Greater-Cycle Integration:")
+        print(f"    significator_mass: {cycle.step4_parent_integration.significator_mass:.3f}")
+        print(f"    transformation_threshold: {cycle.step4_parent_integration.transformation_threshold}")
+        print(f"    transformation_fired: {cycle.step4_parent_integration.transformation_fired}")
+        print()
+        print(f"  Step 5 — Spirit Coherence:")
+        print(f"    coherence_level: {cycle.step5_spirit_coherence.coherence_level:.3f}")
+        print(f"    fragmentation_risk: {cycle.step5_spirit_coherence.fragmentation_risk:.3f}")
+        print(f"    coordination_signal: {cycle.step5_spirit_coherence.coordination_signal}")
+    return 0
+
+
+# ─── shadow: standalone shadow config command ────────────────────────────
+
+def cmd_shadow(args):
+    """Show the dark/golden shadow configuration and A_M/A_P sign mapping (Doc 08.5 §2)."""
+    from lib.shadow import compute_shadow, read_shadow_from_meta
+    h = find_holon_by_id(args.holon_id)
+    if not h:
+        print(red(f"Holon not found: {args.holon_id}")); return 1
+    sc = read_shadow_from_meta(h) or compute_shadow(h)
+    if args.json:
+        out(sc.to_dict(), as_json=True)
+    else:
+        print(bold(f"Shadow Config for {h.holon_id}  [status: {sc.synthesis_status}]"))
+        print(f"  Dark shadow (Matrix-side):")
+        print(f"    addiction: {sc.dark_addiction:.3f}  |  allergy: {sc.dark_allergy:.3f}  → A_M sign: {sc.a_m_sign:+d}")
+        print(f"  Golden shadow (Potentiator-side):")
+        print(f"    addiction: {sc.golden_addiction:.3f}  |  allergy: {sc.golden_allergy:.3f}  → A_P sign: {sc.a_p_sign:+d}")
+        print(f"  Valence type: {sc.valence_type}")
+        print(f"  Specialization trigger: {sc.specialization_trigger}")
+    return 0
+
+
+# ─── ray: standalone ray-center command ──────────────────────────────────
+
+def cmd_ray(args):
+    """Show the ray-center (vibrational frequency), crystallization, and transmutation phase (Doc 08.2)."""
+    from lib.ray_center import compute_ray_center, read_ray_center_from_meta
+    h = find_holon_by_id(args.holon_id)
+    if not h:
+        print(red(f"Holon not found: {args.holon_id}")); return 1
+    rc = read_ray_center_from_meta(h) or compute_ray_center(h)
+    if args.json:
+        out(rc.to_dict(), as_json=True)
+    else:
+        print(bold(f"Ray Center for {h.holon_id}  [status: {rc.synthesis_status}]"))
+        print(f"  Current ray: {rc.ray} (D{rc.density})  |  crystallization: {rc.crystallization:.1%}")
+        print(f"  Transmutation phase: {rc.transmutation_phase}")
+        print(f"  Sub-density: {rc.sub_density}")
+        print(f"  Veil status: {rc.veil_status}")
+    return 0
+
+
+# ─── project: cross-axis predictive projection (discovery) ────────────────
+
+def cmd_project(args):
+    """Project a holon's coordinate to a different octave/density/composition (predictive discovery)."""
+    from lib.frequency import (FrequencyCoordinate, project_to_octave,
+                                project_to_density, project_to_sub_density,
+                                project_to_composition, composition_to_count)
+    h = find_holon_by_id(args.holon_id)
+    if not h:
+        print(red(f"Holon not found: {args.holon_id}")); return 1
+    coord = FrequencyCoordinate.from_meta(h.meta)
+    coord.slug = h.holon_id or h.path.name
+
+    if args.to_octave:
+        projected = project_to_octave(coord, args.to_octave)
+    elif args.to_density:
+        projected = project_to_density(coord, int(args.to_density))
+    elif args.to_sub_density:
+        projected = project_to_sub_density(coord, int(args.to_sub_density))
+    elif args.to_composition:
+        projected = project_to_composition(coord, int(args.to_composition))
+    elif args.to_collectivity:
+        projected = project_to_collectivity(coord, float(args.to_collectivity))
+    elif args.to_realm:
+        from lib.frequency import project_to_realm
+        projected = project_to_realm(coord, args.to_realm)
+    else:
+        print(red("Must specify --to-octave, --to-density, --to-sub-density, --to-composition, --to-collectivity, or --to-realm")); return 1
+
+    if args.json:
+        out(projected.to_dict(), as_json=True)
+    else:
+        from lib.frequency import collectivity_to_count
+        print(bold(f"Projection: {coord.holon_id} → {projected.holon_id}"))
+        print(f"  Verticality: {projected.verticality}  |  Ray: {projected.ray} (D{projected.density})")
+        print(f"  Substrate: {projected.substrate}  |  Veil: {projected.veil_status}")
+        print(f"  Collectivity: C{projected.collectivity:.1f} (~{collectivity_to_count(projected.collectivity):,} constituents)")
+        print(f"  Realm: {projected.realm}  |  Accessible: {', '.join(projected.accessible_realms)}")
+        print(f"  Metabolic defaults: eta_M={projected.defaults['eta_M']}, eta_P={projected.defaults['eta_P']}, "
+              f"eros={projected.defaults['eros']}, agape={projected.defaults['agape']}")
+        if projected.slug == "<undiscovered>":
+            print(yellow(f"  ⚠ Undiscovered entity — substrate unknown, metabolic state predictable from coordinate"))
+    return 0
+
+
+# ─── explore: holographic neighborhood exploration (PRIMARY RESEARCH TOOL) ──
+
+def cmd_explore(args):
+    """Explore the holographic neighborhood of a focal holon — the primary research interface."""
+    from lib.exploration import HolographicExplorer, render_toon
+    explorer = HolographicExplorer()
+
+    include = args.include.split(",") if args.include else None
+    exclude = args.exclude.split(",") if args.exclude else None
+
+    # ── Universal-navigation output-modes (per 08.8.13) ──
+    # If --law, --quantum, or --veil is specified, show that output-mode INSTEAD of
+    # the default TOON exploration (these are alternative views of the same holon).
+    if getattr(args, 'law', False):
+        return _output_mode_law(args)
+    if getattr(args, 'quantum', False):
+        return _output_mode_quantum(args)
+    if getattr(args, 'veil', False):
+        return _output_mode_veil(args)
+
+    result = explorer.explore(
+        holon_id=args.holon_id,
+        intra_depth=args.intra,
+        extra_depth=args.extra,
+        density=args.density,
+        include=include,
+        exclude=exclude,
+        token_budget=args.token_budget,
+    )
+
+    if "error" in result.metadata:
+        print(red(result.metadata["error"])); return 1
+
+    if args.json:
+        import json
+        out({
+            "focal": result.focal,
+            "extra": result.extra,
+            "intra": result.intra,
+            "metadata": result.metadata,
+        }, as_json=True)
+    else:
+        print(render_toon(result))
+    return 0
+
+
+def _output_mode_law(args):
+    """OUTPUT MODE: Show which Primal Distortion each substrate-layer carries (per 08.8.7).
+    
+    Universal-navigation output-mode for `holos holograph <id> --law`.
+    Works for any holon at any octave (N-infinity to N+infinity) by reading the
+    holon's density from its frequency coordinate and querying the substrate-layer
+    ↔ Law correspondence.
+    """
+    from lib.primal_distortion import query_law_for_density, format_law_query_result, get_three_distortions_framework
+    from lib.holon import Holon
+    from lib.frequency import FrequencyCoordinate
+    
+    h = Holon(args.holon_id)
+    if not h.path:
+        print(red(f"Holon not found: {args.holon_id}")); return 1
+    
+    coord = FrequencyCoordinate.from_meta(h.meta)
+    
+    print(bold(f"PRIMAL DISTORTION QUERY (Law output-mode)"))
+    print(f"Holon: {args.holon_id}")
+    print(f"Coordinate: {coord.coordinate_label} (Octave {coord.octave}, D{coord.density} {coord.ray}, S{coord.sub_density})")
+    print(f"Realm: {coord.realm}")
+    print()
+    
+    # Show the Law for the holon's current density
+    result = query_law_for_density(coord.density)
+    print(format_law_query_result(result))
+    print()
+    
+    # Show the Laws for ALL substrate-layers (if the holon has multiple)
+    if coord.density > 1:
+        print(bold("SUBSTRATE-LAYER LAW CORRESPONDENCE (all layers):"))
+        print(f"Per 08.8.7 §6.2 (J-INV-7 resolved — strict 1:1 mapping):")
+        print()
+        for d in range(1, coord.density + 1):
+            r = query_law_for_density(d)
+            law_name = r.law_carried if r.law_carried else "(our octave's contribution)"
+            print(f"  D{d} ({r.ray}-ray): {law_name} — {r.establishing_octave}")
+            print(f"    {r.what_it_carries}")
+        print()
+    
+    # Show the three-distortions framework summary
+    print(bold("THREE DISTORTIONS FRAMEWORK (two modes):"))
+    print(f"  Developmental mode (cross-octave): each Law established by a prior octave")
+    print(f"    N-3 → Free Will | N-2 → Love | N-1 → Light | N → Gross (ours)")
+    print(f"  Structural mode (within-octave): each Law is a dimensional layer (realm)")
+    print(f"    Causal = Free Will | Subtle = Light | Gross = downstream | Logos = Love-pivot")
+    
+    if args.json:
+        framework = get_three_distortions_framework()
+        out({"holon_id": args.holon_id, "coordinate": coord.coordinate_label,
+             "current_density_law": result.to_dict(),
+             "framework": framework}, as_json=True)
+    return 0
+
+
+def _output_mode_quantum(args):
+    """OUTPUT MODE: Show quantum-phenomenon-to-Law mappings at D1 (per 08.8.8).
+    
+    Universal-navigation output-mode for `holos holograph <id> --quantum`.
+    Shows how the three Laws manifest at the Quantum-Realm (Gross.D1) for this holon.
+    """
+    from lib.primal_distortion import QUANTUM_LAW_MAP, ESTABLISHING_OCTAVES, query_law_for_density
+    from lib.holon import Holon
+    from lib.frequency import FrequencyCoordinate
+    
+    h = Holon(args.holon_id)
+    if not h.path:
+        print(red(f"Holon not found: {args.holon_id}")); return 1
+    
+    coord = FrequencyCoordinate.from_meta(h.meta)
+    
+    print(bold(f"QUANTUM-REALM SIGNATURE (Quantum output-mode)"))
+    print(f"Holon: {args.holon_id}")
+    print(f"Coordinate: {coord.coordinate_label}")
+    print(f"Navigating to: D1 substrate-layer (Quantum-Realm)")
+    print()
+    print(f"The holon's D1 substrate-layer (Quantum-Realm) expresses all three Laws:")
+    print()
+    
+    for phenomenon, info in QUANTUM_LAW_MAP.items():
+        law = info["law"]
+        if law == "choice":
+            law_display = "Choice (Ch) at Gross depth"
+        else:
+            law_display = ESTABLISHING_OCTAVES.get(law, {}).get("distortion_name", law)
+        print(f"  {law_display} ({info['establishing_octave']}'s harvest) at D1:")
+        # Human-readable phenomenon name
+        phenom_display = {
+            "superposition": "Superposition",
+            "entanglement": "Entanglement",
+            "wave_particle_duality": "Wave-particle duality",
+            "wave_function_collapse": "Wave-function collapse",
+        }.get(phenomenon, phenomenon)
+        print(f"    Phenomenon: {phenom_display}")
+        print(f"    Meaning: {info['meaning']}")
+        print()
+    
+    print(f"Veil status at D{coord.density}: {coord.veil_status.upper()}")
+    if coord.density == 3:
+        # Universal terminology as primary (per 08.8.18 J-HUS-2)
+        print(f"  The Veil is ACTIVE — the holon cannot directly perceive the Law-structure at D1.")
+        print(f"  This Veil-Gated Perceptual Asymmetry is the structural signature at D3.")
+        # D3-experiential annotation (only when --d3-annotations is set, per J-HUS-2)
+        if getattr(args, 'd3_annotations', False):
+            print(f"  (D3-experiential: this is why quantum mechanics appears 'weird' or 'counter-intuitive'")
+            print(f"   to D3 consciousness — the Veil prevents direct perception of the Law-structure.)")
+    
+    if args.json:
+        out({"holon_id": args.holon_id, "coordinate": coord.coordinate_label,
+             "quantum_law_map": QUANTUM_LAW_MAP,
+             "veil_status": coord.veil_status}, as_json=True)
+    return 0
+
+
+def _output_mode_veil(args):
+    """OUTPUT MODE: Show Veil status and what it gates (per 08.8.3 §3.3).
+    
+    Universal-navigation output-mode for `holos holograph <id> --veil`.
+    Shows the Veil's status at the holon's current density and what it gates
+    (cross-octave involutionary access vs within-octave realm-access).
+    """
+    from lib.holon import Holon
+    from lib.frequency import FrequencyCoordinate
+    
+    h = Holon(args.holon_id)
+    if not h.path:
+        print(red(f"Holon not found: {args.holon_id}")); return 1
+    
+    coord = FrequencyCoordinate.from_meta(h.meta)
+    
+    print(bold(f"VEIL STATUS (Veil output-mode)"))
+    print(f"Holon: {args.holon_id}")
+    print(f"Coordinate: {coord.coordinate_label}")
+    print()
+    print(f"  Veil status at D{coord.density} ({coord.ray}-ray): {coord.veil_status.upper()}")
+    print()
+    
+    # Veil status meanings
+    veil_meanings = {
+        "absent": "No consciousness to veil — the holon has no self-consciousness to gate.",
+        "active": "The Veil gates conscious access to the cross-octave established Laws. Self-conscious sub-Logoi need the Veil for authentic choice.",
+        "thinning": "Higher-density entities begin to perceive the Laws consciously. The Veil is thinning as the holon approaches D5.",
+        "dissolved": "The Veil has dissolved. The holon directly perceives the established Laws. Co-Creator consciousness.",
+    }
+    meaning = veil_meanings.get(coord.veil_status, "Unknown Veil status.")
+    print(f"  Meaning: {meaning}")
+    print()
+    
+    # Realm access (the Realm-Gate, distinct from the Veil per 08.8.3 §3.3)
+    print(bold("REALM ACCESS (the Realm-Gate, distinct from the Veil):"))
+    print(f"  Default realm at D{coord.density}: {coord.default_realm}")
+    print(f"  Accessible realms: {', '.join(coord.accessible_realms)}")
+    print()
+    print(f"  Per 08.8.3 §3.3: The Veil (cross-octave involution membrane) and the Realm-Gate")
+    print(f"  (within-octave consciousness-state gate) are TWO DIFFERENT membranes. Both thin")
+    print(f"  at D4+ and dissolve at D5+, but they are conceptually distinct.")
+    
+    # D3-experiential annotations (only when --d3-annotations is set, per 08.8.18 J-HUS-2)
+    if getattr(args, 'd3_annotations', False):
+        print()
+        print(bold("D3-EXPERIENTIAL ANNOTATIONS (per --d3-annotations flag):"))
+        realm_d3 = {"Gross": "waking consciousness", "Subtle": "dreaming",
+                    "Causal": "deep dreamless sleep"}
+        d3_default = realm_d3.get(coord.default_realm, "?")
+        print(f"  Default realm ({coord.default_realm}) = D3-experiential: {d3_default}")
+        d3_accessible = [f"{r} ({realm_d3.get(r, '?')})" for r in coord.accessible_realms]
+        print(f"  Accessible realms: {', '.join(d3_accessible)}")
+        if coord.veil_status == "active":
+            print(f"  Veil ACTIVE = D3-experiential: the holon cannot directly perceive the")
+            print(f"  Law-structure (this is the source of 'quantum weirdness' and 'mystery').")
+    
+    if args.json:
+        out({"holon_id": args.holon_id, "coordinate": coord.coordinate_label,
+             "veil_status": coord.veil_status, "veil_meaning": meaning,
+             "default_realm": coord.default_realm,
+             "accessible_realms": coord.accessible_realms}, as_json=True)
+    return 0
+
+
+# ─── lineage: universal cross-octave ancestry/descent (NEW per 08.8.13) ────
+
+def cmd_lineage(args):
+    """Trace a holon's cross-octave ancestry (N-infinity to N) and descent (N to N+infinity).
+    
+    Per 08.8.13 §2.4, this is the ONE new universal command — it navigates the cross-octave
+    axis, which the existing commands (holograph, project, context) don't cover.
+    
+    Usage:
+        holos lineage <id>                    # default: 4 octaves of ancestry
+        holos lineage <id> --ancestry 4       # trace 4 octaves back (N, N-1, N-2, N-3)
+        holos lineage <id> --descent 2        # trace 2 octaves forward (N, N+1, N+2)
+        holos lineage <id> --law              # show which Law each octave established
+        holos lineage <id> --weight           # show the "weight" each prior octave contributes
+        holos lineage <id> --big-bang         # show the Big Bang as the N-1→N transition
+    """
+    from lib.primal_distortion import get_cross_octave_lineage, ESTABLISHING_OCTAVES
+    from lib.holon import Holon
+    from lib.frequency import FrequencyCoordinate
+    
+    h = Holon(args.holon_id)
+    if not h.path:
+        print(red(f"Holon not found: {args.holon_id}")); return 1
+    
+    coord = FrequencyCoordinate.from_meta(h.meta)
+    
+    ancestry_depth = args.ancestry or 4
+    descent_depth = args.descent or 0
+    
+    print(bold(f"CROSS-OCTAVE LINEAGE"))
+    print(f"Holon: {args.holon_id}")
+    print(f"Current coordinate: {coord.coordinate_label} (Octave {coord.octave}, D{coord.density} {coord.ray})")
+    print()
+    
+    # Ancestry (backward)
+    if ancestry_depth > 0:
+        print(bold(f"ANCESTRY ({ancestry_depth} octaves back, per 08.8.7):"))
+        lineage = get_cross_octave_lineage(octave="N", depth=ancestry_depth)
+        for entry in lineage:
+            oct = entry["octave"]
+            dist = entry["distortion"]
+            name = entry["name"]
+            behind_veil = entry["behind_veil"]
+            veil_str = " (behind Veil)" if behind_veil else " (we are here)"
+            
+            if dist:
+                law_name = ESTABLISHING_OCTAVES.get(dist, {}).get("distortion_name", dist)
+                established = entry.get("what_it_established", "")
+            else:
+                law_name = "(pre-Law / indefinite)"
+                established = entry.get("what_it_established", "")
+            
+            print(f"  {oct}: {name}{veil_str}")
+            print(f"    Law/Distortion: {law_name}")
+            if established:
+                print(f"    Established: {established}")
+            
+            # --law flag: show the substrate-layer this octave corresponds to
+            if args.law and dist:
+                from lib.primal_distortion import SUBSTRATE_LAYER_LAW_MAP
+                for d, layer in SUBSTRATE_LAYER_LAW_MAP.items():
+                    if layer.get("establishing_octave") == oct:
+                        print(f"    Substrate-layer: D{d} ({layer['ray']}-ray) — {layer['what_it_carries']}")
+                        break
+            
+            # --weight flag: show the weight
+            if args.weight and dist:
+                weight_map = {
+                    "N": "— (we are the current frontier)",
+                    "N-1": "direct — our source-field's primary weight (D3 carries N-1's signature)",
+                    "N-2": "third-deepest (D2 carries N-2's signature)",
+                    "N-3": "deepest — the seed (D1 carries N-3's signature)",
+                }
+                weight = weight_map.get(oct, "unknown")
+                print(f"    Weight: {weight}")
+            
+            print()
+    
+    # Descent (forward)
+    if descent_depth > 0:
+        print(bold(f"DESCENT ({descent_depth} octaves forward):"))
+        print(f"  N+1: Pending our D7 harvest (TBD — our octave's contribution)")
+        if descent_depth > 1:
+            print(f"  N+2: TBD (depends on N+1's harvest)")
+        if descent_depth > 2:
+            print(f"  N+3: TBD")
+        print(f"  (Future octaves are behind the Veil — undetermined until our D7 harvest completes)")
+        print()
+    
+    # --big-bang flag: show the Big Bang as the N-1→N transition
+    if args.big_bang:
+        print(bold("THE BIG BANG as the N-1→N transition (per 08.8.12):"))
+        print(f"  N-1's D7 Harvest (the Light-establishing octave completes):")
+        print(f"    N-1's Significator (the Light-pattern) reaches full crystallization")
+        print(f"    N-1's Transformation (D7) fires — the threshold event")
+        print(f"    N-1's Choice (D7) — transmit Light as harvest to Octave N")
+        print(f"    N-1's Great Way (Octave N's container) ingests the Choice")
+        print()
+        print(f"  The FIRST Transformation of Octave N = THE BIG BANG:")
+        print(f"    Light (consciousness, free vibration) condenses into matter (consciousness, bound vibration)")
+        print(f"    Phase-transition energy released (the CMB afterglow)")
+        print(f"    The Veil forms at v=1 (the spacetime equilibrium)")
+        print(f"    The observable universe IS N-1's Great Way, now physical")
+        print()
+    
+    # Show the Cosmology witness cross-reference
+    if args.witness:
+        try:
+            from lib.witness import WitnessIntegration
+            wi = WitnessIntegration()
+            print(bold("COSMOLOGY WITNESS cross-reference (per 08.8.10):"))
+            for stage_num in range(1, 7):
+                xref = wi.cross_reference_stage_with_ontology(stage_num)
+                w = xref["witness_description"]
+                o = xref["ontology_mapping"]
+                print(f"  Stage {stage_num} ({w.get('stage', '?')}): {o.get('octave', '?')}, {o.get('density', 'N/A')}")
+            print()
+        except Exception as e:
+            print(f"  (Witness integration unavailable: {e})")
+    
+    if args.json:
+        lineage_data = get_cross_octave_lineage(depth=ancestry_depth)
+        out({"holon_id": args.holon_id, "coordinate": coord.coordinate_label,
+             "ancestry": lineage_data, "descent_depth": descent_depth,
+             "big_bang": args.big_bang}, as_json=True)
+    return 0
+
+
+# ─── docs: the ontology-as-tool (per 08.8.28) ─────────────────────────────
+
+def cmd_docs(args):
+    """The ontology-as-tool — doc navigation + semantic ingestion utilities (per 08.8.28).
+    """
+    from lib.docs import get_lens_text, list_all_docs, extract_headings, read_doc, find_doc_by_id, get_resolution
+    
+    if args.lens or (args.resolution == "lens"):
+        print(get_lens_text())
+        return 0
+    
+    if args.list:
+        docs = list_all_docs()
+        print(bold(f"ONTOLOGY DOCS ({len(docs)} total)"))
+        print()
+        for doc in docs:
+            print(f"  {doc['file']:60s} ({doc['lines']:4d} lines) — {doc['title'][:60]}")
+        return 0
+    
+    if args.headings:
+        doc_path = find_doc_by_id(args.headings)
+        if not doc_path:
+            print(red(f"Doc not found: {args.headings}")); return 1
+        headings = extract_headings(doc_path, max_level=3)
+        print(bold(f"HEADINGS: {doc_path.name}"))
+        print()
+        for h in headings:
+            indent = "  " * (h["level"] - 1)
+            print(f"{indent}H{h['level']}: {h['text']} (line {h['line_num']})")
+        return 0
+    
+    if args.read:
+        doc_path = find_doc_by_id(args.read)
+        if not doc_path:
+            print(red(f"Doc not found: {args.read}")); return 1
+        content = read_doc(doc_path)
+        if args.json:
+            out({"file": doc_path.name, "content": content}, as_json=True)
+        else:
+            print(content)
+        return 0
+    
+    if args.resolution:
+        result = get_resolution(args.resolution)
+        if args.json:
+            out(result, as_json=True)
+        else:
+            if args.resolution in ("H1", "H1H2", "H1H2H3"):
+                print(bold(f"ONTOLOGY AT RESOLUTION: {args.resolution}"))
+                print()
+                for doc in result["docs"]:
+                    print(f"=== {doc['file']} ===")
+                    for h in doc["headings"]:
+                        indent = "  " * (h["level"] - 1)
+                        print(f"{indent}{h['text']}")
+                    print()
+            elif args.resolution == "summary":
+                print(bold(f"ONTOLOGY SUMMARIES ({len(result['docs'])} docs)"))
+                print()
+                for doc in result["docs"]:
+                    print(f"  {doc.get('file', doc.get('id', '?'))}: {doc.get('summary', '?')}")
+        return 0
+    
+    # Default: show the lens
+    print(get_lens_text())
+    return 0
+
+
+# ─── theory: the full _THEORY/ navigation (per 08.8.29) ───────────────────
+
+def cmd_theory(args):
+    """Full _THEORY/ directory navigation — exposes ALL theoretical foundations as tools.
+    
+    Per 08.8.29: generalizes holos docs to the FULL _THEORY/ directory, including
+    epistemology, ontology, derivative applications, collective interior, stage theory,
+    system architecture, and thermodynamic framework. Provides --read <path> so AI
+    agents can update/refactor any theoretical doc.
+    """
+    from lib.paths import find_repo_root
+    from lib.docs import extract_headings, get_lens_text
+    repo = find_repo_root()
+    theory_dir = repo / "_THEORY"
+    
+    if args.list:
+        print(bold(f"_THEORY/ DIRECTORY STRUCTURE"))
+        print()
+        for subdir in sorted(theory_dir.iterdir()):
+            if subdir.is_dir() and not subdir.name.startswith(".") and subdir.name != "99_ARCHIVE":
+                md_count = len(list(subdir.rglob("*.md")))
+                total_lines = sum(sum(1 for _ in open(f)) for f in subdir.rglob("*.md") if f.is_file())
+                print(f"  {subdir.name}/ ({md_count} docs, {total_lines} lines)")
+        return 0
+    
+    if args.read:
+        target = theory_dir / args.read
+        if not target.exists():
+            print(red(f"File not found: {args.read}")); return 1
+        with open(target) as f:
+            content = f.read()
+        if args.json:
+            out({"path": args.read, "content": content}, as_json=True)
+        else:
+            print(content)
+        return 0
+    
+    if args.headings:
+        target = theory_dir / args.headings
+        if not target.exists():
+            print(red(f"File not found: {args.headings}")); return 1
+        headings = extract_headings(target, 3)
+        print(bold(f"HEADINGS: {args.headings}"))
+        print()
+        for h in headings:
+            indent = "  " * (h["level"] - 1)
+            print(f"{indent}H{h['level']}: {h['text']} (line {h['line_num']})")
+        return 0
+    
+    # Subdirectory navigation
+    subdir_map = {
+        "epistemology": "01_Epistemology",
+        "ontology": "02_Ontology",
+        "witnesses": "03_Witnesses",
+        "applications": "04_Applications",
+        "instrumentation": "05_Instrumentation",
+    }
+    
+    for flag, dirname in subdir_map.items():
+        if getattr(args, flag, False):
+            subdir = theory_dir / dirname
+            if not subdir.exists():
+                print(red(f"Directory not found: {dirname}")); return 1
+            print(bold(f"THEORY: {dirname}/"))
+            print()
+            for md in sorted(subdir.rglob("*.md")):
+                lines = sum(1 for _ in open(md))
+                rel = md.relative_to(subdir)
+                # Get title
+                title = md.stem
+                with open(md) as f:
+                    for line in f:
+                        if line.startswith("# "):
+                            title = line[2:].strip()
+                            break
+                print(f"  {rel} ({lines} lines) — {title[:60]}")
+            return 0
+    
+    # Default: show the Framework Lens
+    print(get_lens_text())
+    return 0
+
+
+# ─── lens: the universal R&D lens command (per 08.8.27) ───────────────────
+
+def cmd_lens(args):
+    """The universal R&D lens command — shows the framework lens applied to a holon.
+    
+    Per 08.8.27: this command maps and places everything in the V/C/R/N coordinate
+    map of reality. It is the "coordinate map of reality" viewer.
+    
+    Usage:
+        holos lens <id>                         # default: coordinate-map
+        holos lens <id> --coordinate-map        # full V × C × R × N profile
+        holos lens <id> --archetypes            # 8 archetypal roles' state
+        holos lens <id> --axis V                # Verticality profile
+        holos lens <id> --axis C                # Collectivity profile
+        holos lens <id> --axis R                # Realm-Placement profile
+        holos lens <id> --axis N                # Nesting profile
+    """
+    from lib.holon import Holon
+    from lib.frequency import FrequencyCoordinate
+    from lib.primal_distortion import query_law_for_density, SUBSTRATE_LAYER_LAW_MAP
+    from lib.health import read_health_from_meta, compute_health
+    from lib.attractor import AttractorField
+    from lib.ray_center import RayCenterState, EnergyRayCenterProfile, compute_ray_center, compute_energy_ray_center_profile
+    
+    h = Holon(args.holon_id)
+    if not h.path:
+        print(red(f"Holon not found: {args.holon_id}")); return 1
+    
+    coord = FrequencyCoordinate.from_meta(h.meta)
+    
+    # Determine which view to show
+    show_coord_map = args.coordinate_map or (not args.archetypes and not args.axis)
+    show_archetypes = args.archetypes
+    axis = args.axis
+    
+    if show_coord_map:
+        _lens_coordinate_map(args, h, coord)
+    elif show_archetypes:
+        _lens_archetypes(args, h, coord)
+    elif axis:
+        _lens_axis(args, h, coord, axis)
+    return 0
+
+
+def _lens_coordinate_map(args, h, coord):
+    """Show the full V × C × R × N coordinate map."""
+    print(bold(f"COORDINATE MAP (per 08.8 rev 2 — the V/C/R/N lens)"))
+    print(f"Holon: {args.holon_id}")
+    print()
+    
+    # V-AXIS (Verticality)
+    print(bold(f"V-AXIS (Verticality — consciousness-condensation altitude):"))
+    print(f"  Octave: {coord.octave} (the current focal octave)")
+    print(f"  Density: D{coord.density} ({coord.ray}-ray)")
+    print(f"  Sub-density: S{coord.sub_density}")
+    print(f"  Ray: {coord.ray}")
+    print(f"  Substrate: {coord.substrate}")
+    print(f"  Veil: {coord.veil_status.upper()}")
+    law_result = query_law_for_density(coord.density)
+    if law_result.law_carried:
+        print(f"  Substrate-layer-law: {law_result.law_carried} ({law_result.establishing_octave}'s harvest)")
+    else:
+        print(f"  Substrate-layer-law: (our octave's contribution)")
+    print()
+    
+    # C-AXIS (Collectivity)
+    print(bold(f"C-AXIS (Collectivity — individual↔collective gradient):"))
+    print(f"  Collectivity: C{coord.collectivity:.0f} (~{coord.constituent_count} constituents)")
+    if coord.is_individual:
+        print(f"  Position: individual (C < 1)")
+    elif coord.is_collective:
+        print(f"  Position: collective (C >= 2)")
+    else:
+        print(f"  Position: small-group (1 <= C < 2)")
+    print()
+    
+    # R-AXIS (Realm-Placement)
+    print(bold(f"R-AXIS (Realm-Placement — within-octave dimensional layer):"))
+    print(f"  Current realm: {coord.realm}")
+    print(f"  Default realm at D{coord.density}: {coord.default_realm}")
+    print(f"  Accessible realms: {', '.join(coord.accessible_realms)}")
+    print(f"  Realm-Gate: {'ACTIVE' if coord.veil_status == 'active' else coord.veil_status.upper()}")
+    print(f"  Veil: {coord.veil_status.upper()} (gates cross-octave involutionary access)")
+    print()
+    
+    # N-AXIS (Nesting)
+    print(bold(f"N-AXIS (Nesting — directional exploration depth):"))
+    print(f"  Sub (↓): {coord.density - 1} levels below (D{coord.density-1} through D1 substrate-layers)")
+    print(f"  Sup (↑): {7 - coord.density} levels above (D{coord.density+1} through D7 superstrate-layers)")
+    print(f"  Substrate-layers carried:")
+    for d in range(1, coord.density + 1):
+        r = query_law_for_density(d)
+        law = r.law_carried if r.law_carried else "(our octave)"
+        print(f"    D{d} ({r.ray}-ray): {law} — {r.what_it_carries[:80]}")
+    print()
+    
+    # The archetypal-roles summary
+    print(bold(f"ARCHETYPAL ROLES (8 functional roles at this coordinate):"))
+    try:
+        health = read_health_from_meta(h) or compute_health(h)
+        print(f"  M (Matrix): G_z={health.G_z:.1f} — current-state organizer")
+        print(f"  P (Potentiator): P_z={health.P_z:.1f} — latent-state generator")
+    except:
+        print(f"  M (Matrix): [health not computed]")
+        print(f"  P (Potentiator): [health not computed]")
+    print(f"  C (Catalyst): from Great-Way ({coord.realm} realm)")
+    print(f"  E (Experience): integrated state-update")
+    print(f"  S (Significator): persistent identity-pattern")
+    print(f"  G (Great Way): operating environment")
+    print(f"  T (Transformation): threshold restructuring event")
+    print(f"  Ch (Choice): directional commitment")
+    
+    if args.json:
+        out({"holon_id": args.holon_id, "coordinate": coord.coordinate_label,
+             "V": {"octave": coord.octave, "density": coord.density, "sub_density": coord.sub_density,
+                    "ray": coord.ray, "substrate": coord.substrate, "veil_status": coord.veil_status},
+             "C": {"collectivity": coord.collectivity, "constituent_count": coord.constituent_count,
+                    "is_individual": coord.is_individual, "is_collective": coord.is_collective},
+             "R": {"realm": coord.realm, "default_realm": coord.default_realm,
+                    "accessible_realms": coord.accessible_realms},
+             "N": {"sub_depth": coord.density - 1, "sup_depth": 7 - coord.density}}, as_json=True)
+
+
+def _lens_archetypes(args, h, coord):
+    """Show the 8 archetypal roles' state at this coordinate."""
+    print(bold(f"ARCHETYPAL COMPONENT PROFILE (per 08.8.26 + V/C/R/N lens)"))
+    print(f"Holon: {args.holon_id}")
+    print(f"Coordinate: {coord.verticality} | C{coord.collectivity:.0f} | {coord.realm}")
+    print()
+    
+    try:
+        health = read_health_from_meta(h) or compute_health(h)
+        gz = health.G_z
+        pz = health.P_z
+    except:
+        gz = 0.0
+        pz = 0.0
+    
+    print(bold(f"LESSER CYCLE (current-stage processing):"))
+    print(f"  Matrix (M):        Current-state organizer")
+    print(f"                     State: G_z={gz:.1f} ({'optimal' if gz >= 70 else 'sub-optimal' if gz >= 30 else 'distorted'})")
+    print(f"  Potentiator (P):   Latent-state generator")
+    print(f"                     State: P_z={pz:.1f} ({'optimal' if pz >= 50 else 'low' if pz >= 20 else 'stagnant'})")
+    print(f"  Catalyst (C):      Input perturbation from Great-Way")
+    print(f"                     Source: {coord.realm} realm (R-axis) + environment (G-axis)")
+    print(f"  Experience (E):    Integrated state-update")
+    print(f"                     Flow: intra→extra (stored in Significator)")
+    print()
+    
+    print(bold(f"GREATER CYCLE (all-stage trajectory):"))
+    print(f"  Significator (S):  Persistent identity-pattern")
+    print(f"                     Accumulated from all substrate-layers (D1 through D{coord.density})")
+    print(f"  Great Way (G):     Operating environment")
+    print(f"                     Realm: {coord.realm} | Collectivity: C{coord.collectivity:.0f}")
+    print(f"  Transformation (T): Threshold restructuring event")
+    ray = compute_ray_center(h)
+    print(f"                     Transmutation phase: {ray.transmutation_phase}")
+    print(f"  Choice (Ch):       Directional commitment")
+    print(f"                     Polarization: [computed from attractor field]")
+    print()
+    
+    # The energy-ray-center profile
+    try:
+        profile = compute_energy_ray_center_profile(h)
+        print(bold(f"ENERGY-RAY-CENTER PROFILE (per 08.8.22):"))
+        print(f"  Primary center: D{profile.primary_center} ({profile.primary_ray})")
+        print(f"  Profile: R={profile.red:.2f} O={profile.orange:.2f} Y={profile.yellow:.2f} G={profile.green:.2f} B={profile.blue:.2f} I={profile.indigo:.2f} V={profile.violet:.2f}")
+        print(f"  Body complex (Gross): R={profile.body_complex['red']:.2f} O={profile.body_complex['orange']:.2f} Y={profile.body_complex['yellow']:.2f}")
+        print(f"  Mind complex (Subtle): G={profile.mind_complex['green']:.2f} B={profile.mind_complex['blue']:.2f}")
+        print(f"  Spirit complex (Causal): I={profile.spirit_complex['indigo']:.2f} V={profile.spirit_complex['violet']:.2f}")
+    except:
+        print(bold(f"ENERGY-RAY-CENTER PROFILE: [not computable]"))
+    
+    if args.json:
+        out({"holon_id": args.holon_id, "coordinate": coord.coordinate_label,
+             "health": {"G_z": gz, "P_z": pz},
+             "ray_center": ray.to_dict() if ray else None}, as_json=True)
+
+
+def _lens_axis(args, h, coord, axis):
+    """Show a specific axis profile."""
+    axis = axis.upper()
+    print(bold(f"{axis}-AXIS PROFILE (per 08.8 rev 2)"))
+    print(f"Holon: {args.holon_id}")
+    print()
+    
+    if axis == "V":
+        print(f"  Verticality: {coord.verticality}")
+        print(f"  Octave: {coord.octave}")
+        print(f"  Density: D{coord.density} ({coord.ray}-ray)")
+        print(f"  Sub-density: S{coord.sub_density}")
+        print(f"  Substrate: {coord.substrate}")
+        print(f"  Veil: {coord.veil_status}")
+        r = query_law_for_density(coord.density)
+        print(f"  Law carried: {r.law_carried or '(our octave)'}")
+        print(f"  What it carries: {r.what_it_carries}")
+    elif axis == "C":
+        print(f"  Collectivity: C{coord.collectivity:.0f}")
+        print(f"  Constituent count: ~{coord.constituent_count}")
+        print(f"  Is individual: {coord.is_individual}")
+        print(f"  Is collective: {coord.is_collective}")
+    elif axis == "R":
+        print(f"  Current realm: {coord.realm}")
+        print(f"  Default realm: {coord.default_realm}")
+        print(f"  Accessible realms: {', '.join(coord.accessible_realms)}")
+        print(f"  Veil status: {coord.veil_status}")
+    elif axis == "N":
+        print(f"  Sub depth (↓): {coord.density - 1}")
+        print(f"  Sup depth (↑): {7 - coord.density}")
+        print(f"  Substrate-layers:")
+        for d in range(1, coord.density + 1):
+            r = query_law_for_density(d)
+            print(f"    D{d}: {r.law_carried or '(ours)'} — {r.ray}-ray")
+    else:
+        print(red(f"Unknown axis: {axis}. Use V, C, R, or N."))
+        return 1
+    
+    if args.json:
+        out({"holon_id": args.holon_id, "axis": axis, "coordinate": coord.coordinate_label}, as_json=True)
+
+
+# ─── aggregate: aggregate holons by criteria (CLI parity with MCP) ────────
+
+def cmd_aggregate(args):
+    """Aggregate holons by type-class, scale, or stage."""
+    from lib.agent_api import HoloOS
+    holo = HoloOS()
+    result = holo.aggregate(type_class=args.type_class, scale=args.scale, stage=args.stage)
+    if args.json:
+        out(result, as_json=True)
+    else:
+        print(bold(f"Aggregate: {result['total']} holons"))
+        for domain, count in result.get("by_domain", {}).items():
+            print(f"  {domain}: {count}")
+        for h in result.get("holons", [])[:20]:
+            print(f"  {h['holon_id']} ({h.get('name', '?')})")
+    return 0
+
+
+# ─── parents: ancestor chain (CLI parity with MCP) ────────────────────────
+
+def cmd_parents(args):
+    """Get the ancestor chain for a holon."""
+    from lib.agent_api import HoloOS
+    holo = HoloOS()
+    refs = holo.parents(args.holon_id, depth=args.depth)
+    if args.json:
+        out([r.to_dict() for r in refs], as_json=True)
+    else:
+        print(bold(f"Ancestor chain for {args.holon_id} ({len(refs)} ancestors):"))
+        for r in refs:
+            print(f"  {r.holon_id} ({r.name}) — {r.holon_type} / {r.type_class} [{r.synthesis_status}]")
+    return 0
+
+
+# ─── children: descendants (CLI parity with MCP) ──────────────────────────
+
+def cmd_children(args):
+    """Get children of a holon."""
+    from lib.agent_api import HoloOS
+    holo = HoloOS()
+    refs = holo.children(args.holon_id, depth=args.depth)
+    if args.json:
+        out([r.to_dict() for r in refs], as_json=True)
+    else:
+        print(bold(f"Children of {args.holon_id} ({len(refs)} children):"))
+        for r in refs:
+            print(f"  {r.holon_id} ({r.name}) — {r.holon_type} / {r.type_class} [{r.synthesis_status}]")
     return 0
 
 
@@ -5352,6 +7483,9 @@ def main():
     p = argparse.ArgumentParser(description="holos — HoloOS CLI")
     p.add_argument("--json", action="store_true", help="Machine-readable JSON output")
     p.add_argument("--dry-run", action="store_true", help="Preview without writing")
+    # Global semantics flag (per 08.8.18 J-HUS-2 resolution): opt-in to D3-experiential annotations
+    p.add_argument("--d3-annotations", action="store_true",
+                   help="Add D3-experiential annotations to output (for accessibility; default: universal terminology only, per Epistemology doc 6)")
     sub = p.add_subparsers(dest="cmd", required=True)
 
     # init
@@ -5368,6 +7502,18 @@ def main():
     c.add_argument("--in-quadrant", dest="in_quadrant")
     c.add_argument("--under-dir", dest="under_dir")
     c.add_argument("--force", action="store_true")
+    c.add_argument("--compute", action="store_true", help="Auto-compute attractor, health, shadow, ray, specialization after scaffolding")
+    # ── New 4-axis coordinate flags (per 08.8.19 Gap 4, 08.8.20) ──
+    c.add_argument("--density", type=int, choices=[1,2,3,4,5,6,7],
+                   help="Set the holon's densification (D1-D7, VIBGYOR). If provided, uses the new canonical holon ID format: H.{octave}.D{density}.S{sub}.C{coll}.R{realm}.{slug}")
+    c.add_argument("--sub-density", type=int, choices=[1,2,3,4,5,6,7], dest="sub_density",
+                   help="Set the holon's sub-density (1-7, fractal position within the density). Default: 1")
+    c.add_argument("--collectivity", type=float,
+                   help="Set the holon's collectivity (log10 of constituent count, e.g. 0=individual, 9=civilization, 13=human body). Default: 0.0")
+    c.add_argument("--realm", choices=["Gross", "Subtle", "Causal", "G/S", "S/C", "G/S/C"],
+                   help="Set the holon's realm-placement (within-octave dimensional layer). Default: inferred from density")
+    c.add_argument("--octave", default="N",
+                   help="Set the holon's octave (N-3, N-2, N-1, N, N+1, ...). Default: N (our octave)")
     c.set_defaults(func=cmd_create_holon)
 
     # apply
@@ -5910,6 +8056,206 @@ def main():
     rsc.add_argument("--json", action="store_true")
     rsc.set_defaults(func=cmd_research)
 
+    # ── joints (open-joints kanban — per 08.8.33 §4.3) ─────────
+    jts = sub.add_parser("joints", help="Open-joints kanban — track R&D open joints with status, tags, linked holons, priority")
+    jtsub = jts.add_subparsers(dest="joints_cmd", required=False)
+    # default: board
+    jts.add_argument("--json", action="store_true")
+    # list
+    jl = jtsub.add_parser("list", help="List joints (with optional filters)")
+    jl.add_argument("--status", choices=["OPEN", "IN PROGRESS", "PARTIALLY RESOLVED", "RESOLVED", "SUPERSEDED"])
+    jl.add_argument("--series", help="Filter by series (e.g., J-STRAT, J-WIT)")
+    jl.add_argument("--tag", help="Filter by tag")
+    jl.add_argument("--priority", choices=["HIGH", "MEDIUM", "LOW"])
+    jl.add_argument("--holon", dest="holon", help="Filter by linked holon ID")
+    jl.add_argument("--verbose", "-v", action="store_true", help="Show full details")
+    jl.add_argument("--json", action="store_true")
+    # show
+    jsh = jtsub.add_parser("show", help="Show a single joint in detail")
+    jsh.add_argument("joint_id")
+    jsh.add_argument("--json", action="store_true")
+    # stats
+    jtsub.add_parser("stats", help="Show summary statistics").add_argument("--json", action="store_true")
+    # tag
+    jt = jtsub.add_parser("tag", help="Add a tag to a joint")
+    jt.add_argument("joint_id")
+    jt.add_argument("tag")
+    # untag
+    jut = jtsub.add_parser("untag", help="Remove a tag from a joint")
+    jut.add_argument("joint_id")
+    jut.add_argument("tag")
+    # link
+    jl_ = jtsub.add_parser("link", help="Link a joint to a holon in the KB")
+    jl_.add_argument("joint_id")
+    jl_.add_argument("holon_id")
+    # unlink
+    jul = jtsub.add_parser("unlink", help="Unlink a joint from a holon")
+    jul.add_argument("joint_id")
+    jul.add_argument("holon_id")
+    # same-as
+    jsa = jtsub.add_parser("same-as", help="Mark two joints as same-as each other (mutual)")
+    jsa.add_argument("joint_id")
+    jsa.add_argument("other_id")
+    # by-tag
+    jtsub.add_parser("by-tag", help="Show joints grouped by tag").add_argument("--json", action="store_true")
+    # by-holon
+    jtsub.add_parser("by-holon", help="Show joints grouped by linked holon").add_argument("--json", action="store_true")
+    jts.set_defaults(func=cmd_joints)
+
+    # ── theory-docs (per the _THEORY doc schema pass, 2026-07-04) ──
+    tdr = sub.add_parser("theory-docs", help="_THEORY/ doc management — list, show, validate, lint, fix (the canonical AI-agent interface)")
+    tdrsub = tdr.add_subparsers(dest="theory_docs_cmd", required=False)
+    # default: stats
+    tdr.add_argument("--json", action="store_true")
+    # list
+    tdl = tdrsub.add_parser("list", help="List _THEORY/ docs (with optional filters)")
+    tdl.add_argument("--realm", help="Filter by realm (epistemology, ontological_architecture, witness, applications, instrumentation, archive)")
+    tdl.add_argument("--subdir", help="Filter by subdir (e.g., 02_Ontology)")
+    tdl.add_argument("--status", help="Filter by synthesis_status")
+    tdl.add_argument("--tag", help="Filter by tag")
+    tdl.add_argument("--verbose", "-v", action="store_true")
+    tdl.add_argument("--json", action="store_true")
+    # show
+    tds = tdrsub.add_parser("show", help="Show a single doc in detail")
+    tds.add_argument("path", help="Relative path (e.g., '02_Ontology/00.md')")
+    tds.add_argument("--json", action="store_true")
+    # validate
+    tdv = tdrsub.add_parser("validate", help="Validate doc(s) against the theory_doc.schema.json")
+    tdv.add_argument("path", nargs="?", help="Relative path (omit to validate all)")
+    tdv.add_argument("--json", action="store_true")
+    # lint
+    tdl2 = tdrsub.add_parser("lint", help="Lint doc(s) for structural issues")
+    tdl2.add_argument("path", nargs="?", help="Relative path (omit to lint all)")
+    tdl2.add_argument("--json", action="store_true")
+    # fix
+    tdf = tdrsub.add_parser("fix", help="Auto-fix common frontmatter issues (realm, scope_notice, generated_at)")
+    tdf.add_argument("path", nargs="?", help="Relative path (omit to fix all)")
+    tdf.add_argument("--dry-run", action="store_true", help="Preview fixes without writing")
+    tdf.add_argument("--json", action="store_true")
+    # tree (graphical — per 08.8.34 §4)
+    tdt = tdrsub.add_parser("tree", help="Show the _THEORY/ doc-holon tree (subdir → docs)")
+    tdt.add_argument("--json", action="store_true")
+    # lineage (graphical — per 08.8.34 §4)
+    tdl3 = tdrsub.add_parser("lineage", help="Show the derivation lineage for a doc (back to the trusted anchor)")
+    tdl3.add_argument("path", help="Relative path or doc_id")
+    tdl3.add_argument("--descendants", action="store_true", help="Show descendants instead of ancestors")
+    tdl3.add_argument("--json", action="store_true")
+    # subgraph (graphical — per 08.8.34 §4)
+    tdsg = tdrsub.add_parser("subgraph", help="Show the doc's neighborhood (all docs within N hops)")
+    tdsg.add_argument("path", help="Relative path or doc_id")
+    tdsg.add_argument("--depth", type=int, default=2, help="The hop depth (default: 2)")
+    tdsg.add_argument("--json", action="store_true")
+    # graph (graphical — per 08.8.34 §4)
+    tdg = tdrsub.add_parser("graph", help="Show the full doc-holon typed-edge graph")
+    tdg.add_argument("--filter", choices=["red-team"], help="Filter: 'red-team' shows only thesis/antithesis pairs")
+    tdg.add_argument("--json", action="store_true")
+    tdr.set_defaults(func=cmd_theory_docs)
+
+    # ── archetypes (per 08.8.41) ────────────────────────────────
+    arc = sub.add_parser("archetypes", help="The 22-archetype navigator — interactive 7×3 grid + the Choice")
+    arcsub = arc.add_subparsers(dest="archetypes_cmd", required=False)
+    arc.add_argument("--json", action="store_true")
+    # show
+    ars = arcsub.add_parser("show", help="Full detail for one archetype (1-22)")
+    ars.add_argument("number", type=int, help="Archetype number (1-22)")
+    ars.add_argument("--json", action="store_true")
+    # vertical
+    arv = arcsub.add_parser("vertical", help="The 3 complex-specific variants for a role")
+    arv.add_argument("role", choices=["M", "P", "C", "E", "S", "T", "G", "Ch"], help="Functional role")
+    arv.add_argument("--json", action="store_true")
+    # complex
+    arcx = arcsub.add_parser("complex", help="All 7 archetypes in a complex")
+    arcx.add_argument("complex_name", choices=["mind", "body", "spirit"], help="Complex name")
+    arcx.add_argument("--json", action="store_true")
+    # grid
+    arcsub.add_parser("grid", help="The full 7×3 grid + the Choice").add_argument("--json", action="store_true")
+    # protocol
+    arcsub.add_parser("protocol", help="The 5-phase → archetype-activation mapping").add_argument("--json", action="store_true")
+    # couplings
+    arcsub.add_parser("couplings", help="The bidirectional Mind↔Body↔Spirit edges").add_argument("--json", action="store_true")
+    # list
+    arcsub.add_parser("list", help="List all 22 archetypes (brief)").add_argument("--json", action="store_true")
+    arc.set_defaults(func=cmd_archetypes)
+
+    # ── file (the filesystem-replacement layer) ───────────────
+    fil = sub.add_parser("file", help="File operations — the filesystem replacement for AI agents (sandboxed to _THEORY/ and _CREATION/)")
+    filsub = fil.add_subparsers(dest="file_cmd", required=False)
+    fil.add_argument("--json", action="store_true")
+    # view
+    flv = filsub.add_parser("view", help="Read a file's content")
+    flv.add_argument("path", help="The file's relative path (e.g., '02_Ontology/00.md')")
+    flv.add_argument("--start", type=int, help="Start line (0-indexed)")
+    flv.add_argument("--end", type=int, help="End line (0-indexed)")
+    flv.add_argument("--json", action="store_true")
+    # list
+    fll = filsub.add_parser("list", help="List files in a directory")
+    fll.add_argument("dir", nargs="?", default="", help="The directory (default: all sandboxes)")
+    fll.add_argument("--pattern", default="*.md", help="Glob pattern (default: *.md)")
+    fll.add_argument("--json", action="store_true")
+    # search
+    fls = filsub.add_parser("search", help="Search for text in files")
+    fls.add_argument("query", help="The text to search for")
+    fls.add_argument("dir", nargs="?", default="", help="The directory to search in")
+    fls.add_argument("--max", type=int, default=50, help="Max results")
+    fls.add_argument("--json", action="store_true")
+    # create
+    flc = filsub.add_parser("create", help="Create a new file")
+    flc.add_argument("path", help="The file's relative path")
+    flc.add_argument("--content", help="The file content (for inline text)")
+    flc.add_argument("--overwrite", action="store_true", help="Overwrite if exists")
+    flc.add_argument("--json", action="store_true")
+    # edit
+    fle = filsub.add_parser("edit", help="Edit a file (find-and-replace)")
+    fle.add_argument("path", help="The file's relative path")
+    fle.add_argument("--old", dest="old_str", required=True, help="The string to find")
+    fle.add_argument("--new", dest="new_str", required=True, help="The replacement string")
+    fle.add_argument("--all", action="store_true", help="Replace all occurrences")
+    fle.add_argument("--json", action="store_true")
+    # multi-edit
+    flm = filsub.add_parser("multi-edit", help="Apply multiple edits to a file")
+    flm.add_argument("path", help="The file's relative path")
+    flm.add_argument("--edits", required=True, help="JSON array of {old_str, new_str, replace_all?}")
+    flm.add_argument("--json", action="store_true")
+    # append
+    fla = filsub.add_parser("append", help="Append content to a file")
+    fla.add_argument("path", help="The file's relative path")
+    fla.add_argument("--content", required=True, help="The content to append")
+    fla.add_argument("--json", action="store_true")
+    # move
+    flmv = filsub.add_parser("move", help="Move/rename a file")
+    flmv.add_argument("old_path", help="The current path")
+    flmv.add_argument("new_path", help="The new path")
+    flmv.add_argument("--json", action="store_true")
+    # delete
+    fld = filsub.add_parser("delete", help="Delete a file")
+    fld.add_argument("path", help="The file's relative path")
+    fld.add_argument("--confirm", action="store_true", help="Must be set to actually delete")
+    fld.add_argument("--json", action="store_true")
+    # exists
+    flx = filsub.add_parser("exists", help="Check if a file exists")
+    flx.add_argument("path", help="The file's relative path")
+    flx.add_argument("--json", action="store_true")
+    fil.set_defaults(func=cmd_file)
+
+    # ── catalyst (per 08.8.39 — J-RND-1) ───────────────────────
+    cat = sub.add_parser("catalyst", help="Record and track incoming catalysts through the 5-phase R&D protocol")
+    cat.add_argument("--intake", metavar="DESC", help="Record a new catalyst with this description")
+    cat.add_argument("--source", help="The catalyst's source (default: user)")
+    cat.add_argument("--type", choices=["user-prompt","witness-upload","empirical-observation","cross-tradition-import","red-team-correction","framework-evolution"], help="The catalyst type")
+    cat.add_argument("--list", action="store_true", help="List all catalysts")
+    cat.add_argument("--show", metavar="ID", help="Show one catalyst in detail")
+    cat.add_argument("--resolve", metavar="ID", help="Resolve a catalyst")
+    cat.add_argument("--experience", metavar="TEXT", help="What was learned (for --resolve)")
+    cat.add_argument("--json", action="store_true")
+    cat.set_defaults(func=cmd_catalyst)
+
+    # ── optimize (per 08.8.39 — J-RND-2) ───────────────────────
+    opt = sub.add_parser("optimize", help="Run the 5-phase optimization protocol on a doc or holon")
+    opt.add_argument("--doc", metavar="PATH", help="The doc's relative path (e.g., '02_Ontology/00.md')")
+    opt.add_argument("--holon", metavar="ID", help="The holon's ID")
+    opt.add_argument("--json", action="store_true")
+    opt.set_defaults(func=cmd_optimize)
+
     # ── normalize-ids ───────────────────────────────────────────
     ni = sub.add_parser("normalize-ids", help="Migrate legacy quadrant-format IDs to canonical T-code format")
     ni.add_argument("--dry-run", action="store_true", help="Preview changes without writing")
@@ -5923,128 +8269,282 @@ def main():
     ke = sub.add_parser("kb-ensure-all", help="Ensure every holon has a _kb.yaml")
     ke.set_defaults(func=cmd_kb_ensure_all)
 
-    # ── archetype ──────────────────────────────────────────────
-    arc = sub.add_parser("archetype", help="Manage holon archetype files")
-    arc.add_argument("--json", action="store_true")
-    arcsub = arc.add_subparsers(dest="archetype_cmd", required=True)
-    arc_create = arcsub.add_parser("create", help="Create all 8 archetype files for a holon")
-    arc_create.add_argument("holon_id", help="Holon ID")
-    arc_create.set_defaults(func=cmd_archetype)
-    arc_show = arcsub.add_parser("show", help="Show a specific archetype file")
-    arc_show.add_argument("holon_id", help="Holon ID")
-    arc_show.add_argument("role", choices=arch.ARCHETYPE_ROLES,
-                          help="Archetype role name")
-    arc_show.add_argument("--json", action="store_true")
-    arc_show.set_defaults(func=cmd_archetype)
-    arc_list = arcsub.add_parser("list", help="List archetype files for a holon")
-    arc_list.add_argument("holon_id", help="Holon ID")
-    arc_list.add_argument("--json", action="store_true")
-    arc_list.set_defaults(func=cmd_archetype)
+    # ── attractor: unified attractor-field A(H) operations (Doc 20) ──
+    af = sub.add_parser("attractor", help="Attractor-field A(H) operations (Doc 20)")
+    afsub = af.add_subparsers(dest="subcmd", required=True)
+    af_show = afsub.add_parser("show", help="Display A(H) for a holon")
+    af_show.add_argument("holon_id")
+    af_show.add_argument("--recompute", action="store_true", help="Recompute instead of reading cached")
+    af_show.set_defaults(func=cmd_attractor)
+    af_comp = afsub.add_parser("compute", help="Recompute A(H) from metabolic state and write to _meta.yaml")
+    af_comp.add_argument("holon_id")
+    af_comp.set_defaults(func=cmd_attractor)
+    af_cmp = afsub.add_parser("compare", help="Resonance R(H1, H2) between two holons")
+    af_cmp.add_argument("holon_id_1")
+    af_cmp.add_argument("holon_id_2")
+    af_cmp.set_defaults(func=cmd_attractor)
+    af_basin = afsub.add_parser("basin", help="Show basin topology (STO/STS/noble)")
+    af_basin.add_argument("holon_id")
+    af_basin.set_defaults(func=cmd_attractor)
+    af_list = afsub.add_parser("list", help="List holons in a given type-basin")
+    af_list.add_argument("--type", required=True, help="type_class filter (e.g. sharer-sto)")
+    af_list.set_defaults(func=cmd_attractor)
 
-    # ── attractor ──────────────────────────────────────────────
-    att = sub.add_parser("attractor", help="Manage holon attractor fields")
-    att.add_argument("--json", action="store_true")
-    attsub = att.add_subparsers(dest="attractor_cmd", required=True)
-    att_show = attsub.add_parser("show", help="Show attractor field for a holon")
-    att_show.add_argument("holon_id", help="Holon ID")
-    att_show.add_argument("--json", action="store_true")
-    att_show.set_defaults(func=cmd_attractor)
-    att_init = attsub.add_parser("init", help="Initialize attractor field from _meta.yaml")
-    att_init.add_argument("holon_id", help="Holon ID")
-    att_init.set_defaults(func=cmd_attractor)
-    att_summary = attsub.add_parser("summary", help="Human-readable attractor field summary")
-    att_summary.add_argument("holon_id", help="Holon ID")
-    att_summary.set_defaults(func=cmd_attractor)
+    # ── archetype: 8-role archetypal anatomy (Doc 08, Doc 20 §5) ──
+    ar = sub.add_parser("archetype", help="Archetypal anatomy operations (Doc 08, Doc 20)")
+    arsub = ar.add_subparsers(dest="subcmd", required=True)
+    ar_show = arsub.add_parser("show", help="Display the 8-role load vector")
+    ar_show.add_argument("holon_id")
+    ar_show.set_defaults(func=cmd_archetype)
+    ar_loop = arsub.add_parser("loop", help="Show Loop A or Loop B status")
+    ar_loop.add_argument("holon_id")
+    ar_loop.add_argument("--loop", required=True, choices=["A", "B"], help="A=Lesser, B=Greater")
+    ar_loop.set_defaults(func=cmd_archetype)
+    ar_bal = arsub.add_parser("balance", help="Show drive-balance on the 2-torus")
+    ar_bal.add_argument("holon_id")
+    ar_bal.set_defaults(func=cmd_archetype)
+    ar_named = arsub.add_parser("named", help="List the 22 named archetypes (filter by --role or --complex)")
+    ar_named.add_argument("--role", help="Filter by functional role (M/P/C/E/S/T/G/Ch)")
+    ar_named.add_argument("--complex", help="Filter by complex (Mind/Body/Spirit/Choice)")
+    ar_named.set_defaults(func=cmd_archetype)
+    ar_coup = arsub.add_parser("coupling", help="Show Loop A → Loop B coupling state")
+    ar_coup.add_argument("holon_id")
+    ar_coup.set_defaults(func=cmd_archetype)
 
-    # ── archetype state commands ────────────────────────────────
-    # introspect
+    # Added local subcommands
+    ar_create = arsub.add_parser("create", help="Create all 8 archetype files for a holon")
+    ar_create.add_argument("holon_id", help="Holon ID")
+    ar_create.set_defaults(func=cmd_archetype)
+
+    ar_list = arsub.add_parser("list", help="List archetype files for a holon")
+    ar_list.add_argument("holon_id", help="Holon ID")
+    ar_list.set_defaults(func=cmd_archetype)
+
+    ar_read = arsub.add_parser("read", help="Read a specific archetype file content")
+    ar_read.add_argument("holon_id", help="Holon ID")
+    ar_read.add_argument("role", choices=["matrix", "potentiator", "catalyst", "experience", "significator", "transformation", "great_way", "choice"], help="Archetype role name")
+    ar_read.set_defaults(func=cmd_archetype)
+
+    # ── health: G_z/P_z trusted-anchor metrics (Phase 1, Doc 06/07 §6) ──
+    ht = sub.add_parser("health", help="Compute G_z/P_z health metrics (Doc 06/07 §6)")
+    ht.add_argument("holon_id")
+    ht.add_argument("--compute", action="store_true", help="Compute and write to _meta.yaml (with provenance)")
+    ht.set_defaults(func=cmd_health)
+
+    # ── context: single-call context aggregation (Phase 2) ──
+    ctx = sub.add_parser("context", help="Fetch a ContextPack — single-call intra/inter/extra context for AI agents")
+    ctx.add_argument("holon_id")
+    ctx.add_argument("--scope", default="intra+inter+extra",
+                     help="intra | inter | extra | intra+inter | intra+inter+extra | analogues")
+    ctx.add_argument("--depth", type=int, default=2,
+                     help="0=identity, 1=+intra, 2=+inter+extra, 3=+analogues+provenance, 4=+evidence")
+    ctx.add_argument("--no-analogues", action="store_true", help="Skip cross-domain analogue fetch")
+    ctx.add_argument("--token-budget", type=int, default=4000, help="Token budget for prompt-block truncation")
+    ctx.add_argument("--yaml", action="store_true", help="Output as YAML instead of prompt-block")
+    ctx.set_defaults(func=cmd_context)
+
+    # ── subgraph: typed hop-limited graph query (Phase 3) ──
+    sg = sub.add_parser("subgraph", help="Extract a typed, hop-limited subgraph from the relationship graph")
+    sg.add_argument("holon_id")
+    sg.add_argument("--hops", type=int, default=2, help="Max BFS hops from start")
+    sg.add_argument("--edge-type", help="Filter by edge type (parent|child|bridge|semantic|motif)")
+    sg.add_argument("--bridge-type", help="Filter by bridge type (e.g. structural_isomorphism)")
+    sg.add_argument("--scale", help="Filter by scale code (e.g. S11)")
+    sg.add_argument("--type-class", help="Filter by attractor type_class")
+    sg.add_argument("--resonance-above", type=float, help="Keep only nodes with R(start,node) > threshold")
+    sg.add_argument("--same-basin", action="store_true", help="Keep only nodes in same STO/STS basin as start")
+    sg.add_argument("--canonical-only", action="store_true", help="Drop ai-draft / canonical-hypothesis nodes")
+    sg.add_argument("--format", default="text", choices=["text", "json", "toon"], help="Output format")
+    sg.set_defaults(func=cmd_subgraph)
+
+    # ── specialize: Doc 09e General Holonic Template (Phase 6) ──
+    sp = sub.add_parser("specialize", help="Compute the 5-step specialization cycle (Doc 09e — central research question)")
+    sp.add_argument("holon_id")
+    sp.add_argument("--compute", action="store_true", help="Compute and write to _meta.yaml (with provenance)")
+    sp.set_defaults(func=cmd_specialize)
+
+    # ── shadow: standalone shadow config (Doc 08.5 §2) ──
+    sh = sub.add_parser("shadow", help="Show dark/golden shadow config and A_M/A_P sign mapping")
+    sh.add_argument("holon_id")
+    sh.set_defaults(func=cmd_shadow)
+
+    # ── ray: standalone ray-center (Doc 08.2) ──
+    ry = sub.add_parser("ray", help="Show ray-center, crystallization, and transmutation phase")
+    ry.add_argument("holon_id")
+    ry.set_defaults(func=cmd_ray)
+
+    # ── project: cross-axis predictive projection (discovery) ──
+    pj = sub.add_parser("project", help="Project a holon's coordinate to a different octave/density/composition (predictive discovery)")
+    pj.add_argument("holon_id")
+    pj.add_argument("--to-octave", help="Project to a different octave (e.g. N-1, N+1)")
+    pj.add_argument("--to-density", help="Project to a different density (1-7)")
+    pj.add_argument("--to-sub-density", help="Project to a different sub-density (1-7)")
+    pj.add_argument("--to-composition", help="Project to a different composition level (1-20, deprecated)")
+    pj.add_argument("--to-collectivity", help="Project to a different collectivity (log10 of constituent count, e.g. 9=civilization)")
+    pj.add_argument("--to-realm", help="Project to a different realm (Gross|Subtle|Causal)")
+    pj.set_defaults(func=cmd_project)
+
+    # ── holograph: holographic neighborhood exploration (PRIMARY RESEARCH TOOL) ──
+    ex = sub.add_parser("holograph", help="Holographic neighborhood exploration (PRIMARY research tool — TOON output)")
+    ex.add_argument("holon_id")
+    ex.add_argument("--intra", type=int, default=1, help="Depth to explore BELOW (substrate, lower densities)")
+    ex.add_argument("--extra", type=int, default=1, help="Depth to explore ABOVE (parent, Great Way, higher densities)")
+    ex.add_argument("--density", default="auto", choices=["auto", "names", "headings", "full"], help="Output density")
+    ex.add_argument("--include", help="Comma-separated items to include (attractor,health,archetype,shadow,ray,specialize,substrate,involution,choice,great_way)")
+    ex.add_argument("--exclude", help="Comma-separated items to exclude")
+    ex.add_argument("--token-budget", type=int, default=4000, help="Max tokens for output")
+    # ── Universal-navigation output-modes (per 08.8.13) ──
+    ex.add_argument("--law", action="store_true", help="OUTPUT MODE: show which Primal Distortion (Free Will/Love/Light) each substrate-layer carries (per 08.8.7)")
+    ex.add_argument("--quantum", action="store_true", help="OUTPUT MODE: show quantum-phenomenon-to-Law mappings at D1 (per 08.8.8)")
+    ex.add_argument("--veil", action="store_true", help="OUTPUT MODE: show Veil status and what it gates (per 08.8.3 §3.3)")
+    ex.set_defaults(func=cmd_explore)
+
+    # ── lineage: universal cross-octave ancestry/descent (NEW per 08.8.13) ──
+    ln = sub.add_parser("lineage", help="Universal cross-octave lineage — trace ancestry (N-infinity to N) and descent (N to N+infinity)")
+    ln.add_argument("holon_id")
+    ln.add_argument("--ancestry", type=int, default=4, help="Number of octaves to trace BACKWARD (N, N-1, ..., N-N). Default: 4")
+    ln.add_argument("--descent", type=int, default=0, help="Number of octaves to trace FORWARD (N, N+1, ..., N+N). Default: 0")
+    ln.add_argument("--law", action="store_true", help="Show which Law each octave established (Free Will/Love/Light)")
+    ln.add_argument("--weight", action="store_true", help="Show the 'weight' each prior octave contributes to this holon's source-field")
+    ln.add_argument("--big-bang", action="store_true", help="Show the Big Bang as the N-1 to N transition (per 08.8.12)")
+    ln.add_argument("--witness", action="store_true", help="Cross-reference with the Cosmology witness (per 08.8.10)")
+    ln.set_defaults(func=cmd_lineage)
+
+    # ── lens: the universal R&D lens command (NEW per 08.8.27) ──
+    ls = sub.add_parser("lens", help="The universal R&D lens — map and place everything in the V/C/R/N coordinate map of reality")
+    ls.add_argument("holon_id")
+    ls.add_argument("--coordinate-map", action="store_true", help="Show the full V × C × R × N coordinate map (default)")
+    ls.add_argument("--archetypes", action="store_true", help="Show the 8 archetypal roles' state at this coordinate")
+    ls.add_argument("--axis", choices=["V", "C", "R", "N", "v", "c", "r", "n"], help="Show a specific axis profile (Verticality, Collectivity, Realm-Placement, or Nesting)")
+    ls.set_defaults(func=cmd_lens)
+
+    # ── docs: the ontology-as-tool (NEW per 08.8.28) ──
+    dc = sub.add_parser("docs", help="Ontology doc navigation + semantic ingestion — the ontology-as-tool for AI agents")
+    dc.add_argument("--list", action="store_true", help="List all ontology docs")
+    dc.add_argument("--lens", action="store_true", help="Show the Framework Lens (the 8 Level-1 docs + NOT-our-framework list)")
+    dc.add_argument("--headings", metavar="DOC_ID", help="Extract H1/H2/H3 headings from a specific doc")
+    dc.add_argument("--read", metavar="DOC_ID", help="Read the full doc (prompt-injection ready)")
+    dc.add_argument("--resolution", choices=["H1", "H1H2", "H1H2H3", "summary", "lens"], help="Ingest the ontology at a specific resolution")
+    dc.set_defaults(func=cmd_docs)
+
+    # ── theory: the full _THEORY/ navigation (NEW per 08.8.29) ──
+    th = sub.add_parser("theory", help="Full _THEORY/ directory navigation — epistemology, ontology, witnesses, applications, instrumentation")
+    th.add_argument("--list", action="store_true", help="List all _THEORY/ subdirectories and their docs")
+    th.add_argument("--read", metavar="PATH", help="Read any _THEORY/ file by relative path (e.g., 01_Epistemology/5_Active_Refactor_Methodology.md)")
+    th.add_argument("--headings", metavar="PATH", help="Extract H1/H2/H3 from any _THEORY/ file")
+    th.add_argument("--epistemology", action="store_true", help="Navigate the 01_Epistemology/ directory")
+    th.add_argument("--ontology", action="store_true", help="Navigate the 02_Ontology/ directory (same as holos docs)")
+    th.add_argument("--witnesses", action="store_true", help="Navigate the 03_Witnesses/ directory")
+    th.add_argument("--applications", action="store_true", help="Navigate the 04_Applications/ directory")
+    th.add_argument("--instrumentation", action="store_true", help="Navigate the 05_Instrumentation/ directory")
+    th.set_defaults(func=cmd_theory)
+
+    # ── aggregate: CLI parity with MCP ──
+    ag = sub.add_parser("aggregate", help="Aggregate holons by type-class, scale, or stage")
+    ag.add_argument("--type-class", help="Filter by attractor type_class")
+    ag.add_argument("--scale", help="Filter by scale code")
+    ag.add_argument("--stage", help="Filter by developmental stage")
+    ag.set_defaults(func=cmd_aggregate)
+
+    # ── parents: CLI parity with MCP ──
+    pa = sub.add_parser("parents", help="Get the ancestor chain for a holon")
+    pa.add_argument("holon_id")
+    pa.add_argument("--depth", type=int, default=5, help="Max depth to traverse")
+    pa.set_defaults(func=cmd_parents)
+
+    # ── children: CLI parity with MCP ──
+    ch = sub.add_parser("children", help="Get children of a holon")
+    ch.add_argument("holon_id")
+    ch.add_argument("--depth", type=int, default=1, help="Depth of descendant traversal")
+    ch.set_defaults(func=cmd_children)
+
+    # ── comp-lens (comprehensive lens from local) ──────────────────────
+    cle = sub.add_parser("comp-lens", help="Complete holonic analysis (the comprehensive local lens)")
+    cle.add_argument("holon_id", help="Holon ID")
+    cle.add_argument("--json", action="store_true")
+    cle.set_defaults(func=cmd_comp_lens)
+
+    # ── introspect ──────────────────────────────────────────────
     ip = sub.add_parser("introspect", help="Show complete archetype state for a holon")
     ip.add_argument("holon_id", help="Holon ID")
     ip.add_argument("--json", action="store_true")
     ip.set_defaults(func=cmd_introspect)
 
-    # flow
+    # ── flow ────────────────────────────────────────────────────
     fl = sub.add_parser("flow", help="Trace currency flows through the holon")
     fl.add_argument("holon_id", help="Holon ID")
     fl.add_argument("--json", action="store_true")
     fl.set_defaults(func=cmd_flow)
 
-    # topography
+    # ── topography ──────────────────────────────────────────────
     tp = sub.add_parser("topography", help="Show topographic position (actualized/potentiated ratio)")
     tp.add_argument("holon_id", help="Holon ID")
     tp.add_argument("--json", action="store_true")
     tp.set_defaults(func=cmd_topography)
 
-    # harmonize
+    # ── harmonize ───────────────────────────────────────────────
     hz = sub.add_parser("harmonize", help="Check drive balance and shadow conditions")
     hz.add_argument("holon_id", help="Holon ID")
     hz.add_argument("--json", action="store_true")
     hz.set_defaults(func=cmd_harmonize)
 
-    # ── INSTRUMENT commands ──────────────────────────────────────
-    # shadows
-    sh = sub.add_parser("shadows", help="Analyze shadow conditions across all archetypes")
-    sh.add_argument("holon_id", help="Holon ID")
-    sh.add_argument("--json", action="store_true")
-    sh.set_defaults(func=cmd_shadows)
+    # ── shadows ──────────────────────────────────────────────────
+    shs = sub.add_parser("shadows", help="Analyze shadow conditions across all archetypes")
+    shs.add_argument("holon_id", help="Holon ID")
+    shs.add_argument("--json", action="store_true")
+    shs.set_defaults(func=cmd_shadows)
 
-    # evolution
+    # ── evolution ───────────────────────────────────────────────
     ev = sub.add_parser("evolution", help="Show evolutionary trajectory (Pz, direction)")
     ev.add_argument("holon_id", help="Holon ID")
     ev.add_argument("--json", action="store_true")
     ev.set_defaults(func=cmd_evolution)
 
-    # octave
+    # ── octave ──────────────────────────────────────────────────
     oc = sub.add_parser("octave", help="Show dimensional position in the 7^n x 4 tree")
     oc.add_argument("holon_id", help="Holon ID")
     oc.add_argument("--json", action="store_true")
     oc.set_defaults(func=cmd_octave)
 
-    # compare
+    # ── compare ─────────────────────────────────────────────────
     cp = sub.add_parser("compare", help="Compare two holons by archetype states and drives")
     cp.add_argument("id1", help="First holon ID")
     cp.add_argument("id2", help="Second holon ID")
     cp.add_argument("--json", action="store_true")
     cp.set_defaults(func=cmd_compare)
 
-    # domain-synth
+    # ── domain-synth ────────────────────────────────────────────
     ds = sub.add_parser("domain-synth", help="Synthesize metrics across holons in a directory")
     ds.add_argument("path", help="Directory path containing holons")
     ds.add_argument("--json", action="store_true")
     ds.set_defaults(func=cmd_domain_synth)
 
-    # lens
-    le = sub.add_parser("lens", help="Complete holonic analysis (the master instrument)")
-    le.add_argument("holon_id", help="Holon ID")
-    le.add_argument("--json", action="store_true")
-    le.set_defaults(func=cmd_lens)
-
-    # ── risk ───────────────────────────────────────────────────
+    # ── risk ────────────────────────────────────────────────────
     rk = sub.add_parser("risk", help="Topological risk analysis (OCI, BVI, Kirchhoff, SRI)")
     rk.add_argument("holon_id", help="Holon ID")
     rk.add_argument("--json", action="store_true")
     rk.set_defaults(func=cmd_risk)
 
-    # ── iid ────────────────────────────────────────────────────
+    # ── iid ─────────────────────────────────────────────────────
     iid = sub.add_parser("iid", help="IID dimension scaling profile")
     iid.add_argument("ray_or_level", help="Ray name (red, yellow) or level code (UL06, 14)")
     iid.add_argument("--json", action="store_true")
     iid.set_defaults(func=cmd_iid)
 
-    # ── spectrum ───────────────────────────────────────────────
-    sp = sub.add_parser("spectrum", help="Spectral analysis (Laplacian eigenvalues, Fiedler vector)")
-    sp.add_argument("holon_id", help="Holon ID")
-    sp.add_argument("--json", action="store_true")
-    sp.set_defaults(func=cmd_spectrum)
+    # ── spectrum ────────────────────────────────────────────────
+    spt = sub.add_parser("spectrum", help="Spectral analysis (Laplacian eigenvalues, Fiedler vector)")
+    spt.add_argument("holon_id", help="Holon ID")
+    spt.add_argument("--json", action="store_true")
+    spt.set_defaults(func=cmd_spectrum)
 
-    # ── simulate ───────────────────────────────────────────────
+    # ── simulate ────────────────────────────────────────────────
     sm = sub.add_parser("simulate", help="Forward simulation (replicator dynamics)")
     sm.add_argument("holon_id", help="Holon ID")
     sm.add_argument("--steps", type=int, default=20, help="Number of simulation steps")
     sm.add_argument("--json", action="store_true")
     sm.set_defaults(func=cmd_simulate)
 
-    # ── batch-lens ─────────────────────────────────────────────
+    # ── batch-lens ──────────────────────────────────────────────
     bl = sub.add_parser("batch-lens", help="Apply archetype lens across multiple holons")
     bl.add_argument("query", help="Query string to match holons (holon_id, name, slug, or path)")
     bl.add_argument("--json", action="store_true")

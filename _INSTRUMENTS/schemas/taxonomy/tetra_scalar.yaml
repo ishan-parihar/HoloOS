@@ -1,27 +1,108 @@
-# HoloOS Taxonomy — Tetra-Scalar Metrics (v4)
-# Quadrant-aware evaluative dimensions for holistic holon assessment.
 tetra_scalar:
   UL:
-    consciousness_depth:            { description: "Depth of interior awareness and self-reflection",          range: [0.0, 1.0] }
-    shadow_density:                 { description: "How much shadow material remains unintegrated",           range: [0.0, 1.0] }
-    epistemological_veil:           { description: "How heavy the veil on own interior is",                   range: [0.0, 1.0] }
-    significator_coherence:         { description: "How integrated the persistent self-pattern is",           range: [0.0, 1.0] }
-    contact_boundary_quality:       { description: "Quality of contact boundary regulation (0=rigid, 1=fluid)", range: [0.0, 1.0] }
+    consciousness_depth:
+      description: Depth of interior awareness and self-reflection
+      range:
+      - 0.0
+      - 1.0
+    shadow_density:
+      description: How much shadow material remains unintegrated
+      range:
+      - 0.0
+      - 1.0
+    epistemological_veil:
+      description: How heavy the veil on own interior is
+      range:
+      - 0.0
+      - 1.0
+    significator_coherence:
+      description: How integrated the persistent self-pattern is
+      range:
+      - 0.0
+      - 1.0
+    contact_boundary_quality:
+      description: Quality of contact boundary regulation (0=rigid, 1=fluid)
+      range:
+      - 0.0
+      - 1.0
   UR:
-    behavioral_complexity:          { description: "Complexity of observable behavioral patterns",            range: [0.0, 1.0] }
-    decision_cycle_speed:           { description: "How fast decisions are made under normal conditions",     range: [0.0, 1.0] }
-    stress_response_quality:        { description: "Quality of response under pressure",                      range: [0.0, 1.0] }
-    performance_consistency:        { description: "Reliability of output over time",                         range: [0.0, 1.0] }
-    catalyst_processing_efficiency: { description: "How efficiently catalyst is metabolized behaviorally",   range: [0.0, 1.0] }
+    behavioral_complexity:
+      description: Complexity of observable behavioral patterns
+      range:
+      - 0.0
+      - 1.0
+    decision_cycle_speed:
+      description: How fast decisions are made under normal conditions
+      range:
+      - 0.0
+      - 1.0
+    stress_response_quality:
+      description: Quality of response under pressure
+      range:
+      - 0.0
+      - 1.0
+    performance_consistency:
+      description: Reliability of output over time
+      range:
+      - 0.0
+      - 1.0
+    catalyst_processing_efficiency:
+      description: How efficiently catalyst is metabolized behaviorally
+      range:
+      - 0.0
+      - 1.0
   LL:
-    cultural_differentiation:       { description: "Diversity and complexity of shared meaning",              range: [0.0, 1.0] }
-    intersubjective_coherence:      { description: "Depth of genuine meeting between subjects",              range: [0.0, 1.0] }
-    projection_ecology_health:      { description: "How conscious the projection dynamics are",              range: [0.0, 1.0] }
-    relational_resilience:          { description: "Ability to maintain quality contact under stress",        range: [0.0, 1.0] }
-    collective_gestalt_health:      { description: "Health of collective gestalt (interruptions resolved)",  range: [0.0, 1.0] }
+    cultural_differentiation:
+      description: Diversity and complexity of shared meaning
+      range:
+      - 0.0
+      - 1.0
+    intersubjective_coherence:
+      description: Depth of genuine meeting between subjects
+      range:
+      - 0.0
+      - 1.0
+    projection_ecology_health:
+      description: How conscious the projection dynamics are
+      range:
+      - 0.0
+      - 1.0
+    relational_resilience:
+      description: Ability to maintain quality contact under stress
+      range:
+      - 0.0
+      - 1.0
+    collective_gestalt_health:
+      description: Health of collective gestalt (interruptions resolved)
+      range:
+      - 0.0
+      - 1.0
   LR:
-    structural_complexity:          { description: "Complexity of systems and institutions",                  range: [0.0, 1.0] }
-    integration_capacity:           { description: "Ability to integrate new elements into existing systems", range: [0.0, 1.0] }
-    boundary_maintenance_quality:   { description: "Quality of structural boundary regulation",              range: [0.0, 1.0] }
-    evolutionary_pressure_response: { description: "Quality of response to evolutionary pressures",           range: [0.0, 1.0] }
-    resource_allocation_efficiency: { description: "Efficiency of resource distribution mechanisms",         range: [0.0, 1.0] }
+    structural_complexity:
+      description: Complexity of systems and institutions
+      range:
+      - 0.0
+      - 1.0
+    integration_capacity:
+      description: Ability to integrate new elements into existing systems
+      range:
+      - 0.0
+      - 1.0
+    boundary_maintenance_quality:
+      description: Quality of structural boundary regulation
+      range:
+      - 0.0
+      - 1.0
+    evolutionary_pressure_response:
+      description: Quality of response to evolutionary pressures
+      range:
+      - 0.0
+      - 1.0
+    resource_allocation_efficiency:
+      description: Efficiency of resource distribution mechanisms
+      range:
+      - 0.0
+      - 1.0
+_deprecated: true
+_deprecated_reason: "Per 08.8.24 \xA72, the tetra-scalar is a QIM-era legacy artifact.\
+  \ Retained for backward compat."

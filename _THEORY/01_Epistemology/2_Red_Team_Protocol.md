@@ -1,12 +1,12 @@
 ---
 synthesis_status: canonical
 generated_by: epistemology-method-of-inquiry
-generated_at: 2026-06-01T00:00:00Z
+generated_at: 2026-06-01 00:00:00+00:00
 realm: epistemology
 holon_id: meta-theory-core
-subtitle: "Detecting Fabrication, Gating Admission, and Tracking Contamination"
+subtitle: Detecting Fabrication, Gating Admission, and Tracking Contamination
+scope_notice: canonical
 ---
-
 # The Red-Team Protocol
 
 Construction produces candidate ontology. This protocol decides whether a candidate is

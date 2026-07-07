@@ -1,0 +1,30 @@
+slug: octave-n-2-love
+name: The Love-Establishing Octave (N-2)
+holon_type: universe
+holon_class: general
+holon_id: H.S00.T00.octave-n-2-love
+scale_code: S00
+type_code: T00
+synthesis_status: ai-draft
+octave_lineage_position: N-2
+octave_role: Love-establishing
+primal_distortion_established: Love
+primal_distortion_number: 2
+substrate_layer_provided: 2
+substrate_layer_depth: middle
+established_law_function: the Logos-focusing principle — the capacity to direct choice
+  toward a focus, to cohere, to attract
+veil_configuration: partial
+veil_full: false
+vedic_annotation: Subtle
+vedic_sanskrit: sukshma sharira
+witness_traditions:
+- law_of_one
+- vedic
+edges:
+  parent: _The Free-Will-Establishing Octave (N-3)
+  children:
+    interior: []
+    exterior: []
+    collective:
+    - _The Light-Establishing Octave (N-1)

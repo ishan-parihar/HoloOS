@@ -1,0 +1,55 @@
+{
+  "metadata": {
+    "concept_id": "DENSITY-2",
+    "concept_name": "Second Density",
+    "density_number": 2,
+    "primary_energy_center": "orange_ray"
+  },
+  "definition": {
+    "primary_definition": "The cycle of growth and movement, inhabited by plant and animal life, characterized by the striving towards light and the development of bisexual reproduction.",
+    "scope": "Plant and animal life, microbial life"
+  },
+  "characteristics": {
+    "key_attributes": [
+      "Growth and movement",
+      "Turning towards the light",
+      "Bisexual reproduction",
+      "Group soul structure (for most species)",
+      "Development of individual identity (in higher stages)"
+    ],
+    "duration": "Billions of years (second longest density)",
+    "consciousness_level": "Awareness of self in relation to environment (instinctual)"
+  },
+  "mechanism": {
+    "evolutionary_process": [
+      "Movement towards light (photosynthesis, phototropism)",
+      "Development of mobility",
+      "Interaction with other-selves (predator/prey, mating)",
+      "Investment by third-density entities (domestication/love) initiating individuation"
+    ],
+    "evolutionary_goal": "To learn the lessons of growth and develop a self capable of making the Choice"
+  },
+  "relationships": [
+    {
+      "target_concept_id": "DENSITY-1",
+      "relationship_type": "evolves_from",
+      "description": "Evolved from the elemental awareness of first density"
+    },
+    {
+      "target_concept_id": "DENSITY-3",
+      "relationship_type": "evolves_into",
+      "description": "Evolves into third density self-consciousness through individuation"
+    },
+    {
+      "target_concept_id": "RAY-ORANGE",
+      "relationship_type": "associated_with",
+      "description": "Strongly associated with orange ray (growth, individual movement, reproduction)"
+    }
+  ],
+  "notes": [
+    {
+      "note_type": "observation",
+      "content": "Pets and domestic animals can become 'ensouled' or individualized through love from third-density entities."
+    }
+  ]
+}

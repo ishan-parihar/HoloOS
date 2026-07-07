@@ -1,8 +1,10 @@
 ---
 synthesis_status: published
 generated_by: refactor-compression
+realm: archive
+scope_notice: provenance-only
+generated_at: 2026-07-04T04:14:27+0530
 ---
-
 # Macro-Scale Architecture of the Archetypal Mind: A Unified Framework for Cosmological Design, Consciousness Evolution, and Integral World-Building
 
 The macro-scale architecture of the archetypal mind addresses the entirety of the eternal lifecycle, focusing on four archetypes: the Significator, Transformation, the Great Way, and The Choice. For a Logos—a prime Creator entity tasked with designing a universe—these function as the foundational blueprint for world-building. To construct a functional reality simulator, the Logos must synthesize metaphysical structures with material-world developmental systems, integrating the cosmological design of consciousness with Ken Wilber's Integral Theory (AQAL), Spiral Dynamics, and PESTLE environmental frameworks. This directly answers the core ontological questions: What kind of being is doing the learning? What polarity is it choosing? How does it fundamentally transform? And in what overarching "world" or context does all this occur?

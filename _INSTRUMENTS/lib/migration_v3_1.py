@@ -80,7 +80,7 @@ def run_migration_v3_1(
     Parameters
     ----------
     universe_root:
-        Root of the _UNIVERSE tree (auto-detected if None).
+        Root of the _CREATION tree (auto-detected if None).
     dry_run:
         If True, only log what would change without writing.
     skip_existing:
