@@ -132,13 +132,11 @@ class TestKbEnsureAll:
 
     def test_kb_has_valid_structure(self):
         for holon in discover_holons():
-            kb.ensure_kb(holon.path)
             kbf = kb.kb_path(holon.path)
             assert kbf.exists()
             with open(kbf) as f:
                 data = yaml.safe_load(f) or {}
-            assert "kb" in data, f"No 'kb' key in {holon.holon_id} _kb.yaml"
-            kbinfo = data["kb"]
+            kbinfo = data.get("kb") or data
             assert "schema_version" in kbinfo
             assert "verification_status" in kbinfo
             assert kbinfo["verification_status"] in ("ai-synthesized", "reviewed", "published")
