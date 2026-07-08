@@ -592,7 +592,13 @@ def validate_timeline_file(holon_path: Path) -> list[tuple[str, str, str]]:
 
 
 def validate_holon_anatomy(holon: Holon) -> list:
-    """Check that a holon has required directories and files."""
+    """Check that a holon has required directories and files.
+
+    Anatomy conventions differ by schema version: schema 6.0 (scaffold_full_kb.py)
+    holons use quadrants/ + evidence/ + synthesis/ + open_questions/; pre-6.0
+    holons use _focal/ + _sub/ + _Evidence/ + _Synthesis/ + _PROFILE.md. Checking
+    the wrong convention against a holon produces permanent false warnings.
+    """
     issues = []
     base = holon.path
 
@@ -602,6 +608,25 @@ def validate_holon_anatomy(holon: Holon) -> list:
 
     # Skip detailed checks for general, stage, or module classes
     if holon.meta.get("holon_class") in ["general", "stage", "module"]:
+        return issues
+
+    schema_version = str(holon.meta.get("kb", {}).get("schema_version", ""))
+    if not schema_version and (base / "_kb.yaml").exists():
+        try:
+            kb_meta = yaml.safe_load((base / "_kb.yaml").read_text()) or {}
+            schema_version = str(kb_meta.get("schema_version", ""))
+        except Exception:
+            pass
+
+    if schema_version >= "6.0":
+        for d in ["quadrants", "evidence", "synthesis", "open_questions"]:
+            if not (base / d).is_dir():
+                issues.append(("info", "anatomy-missing-dir", f"Missing directory: {d}"))
+        qdir = base / "quadrants"
+        if qdir.is_dir():
+            for q in ["UL", "UR", "LL", "LR"]:
+                if not (qdir / f"{q}.yaml").exists():
+                    issues.append(("warning", "anatomy-missing-quadrant", f"Missing quadrant file: quadrants/{q}.yaml"))
         return issues
 
     if not (base / "_PROFILE.md").exists():

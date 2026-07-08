@@ -1,0 +1,21 @@
+holon_id: H.S10.T00.love-realm
+slug: love-realm
+name: Love Octave D1 Realm — Primordial Awareness
+holon_type: concept
+type_code: T00
+holon_class: specific
+stage_of_complexity: S10
+canonical_path: _CREATION/LO/D1
+edges:
+  parent: null
+  children:
+    interior: []
+    exterior: []
+kb:
+  schema_version: '6.0'
+  created: 2026-07-08T08:39:00+0530
+  last_modified: 2026-07-08T08:39:00+0530
+  language: en
+  sensitivity: public
+  verification_status: ai-synthesized
+  trajectory_vector: undetermined

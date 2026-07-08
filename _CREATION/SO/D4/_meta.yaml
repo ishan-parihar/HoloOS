@@ -1,0 +1,21 @@
+holon_id: H.S40.T00.subtle-realm
+slug: subtle-realm
+name: Subtle Octave D4 Realm — Relational Coherence
+holon_type: concept
+type_code: T00
+holon_class: specific
+stage_of_complexity: S40
+canonical_path: _CREATION/SO/D4
+edges:
+  parent: null
+  children:
+    interior: []
+    exterior: []
+kb:
+  schema_version: '6.0'
+  created: 2026-07-08T08:39:13+0530
+  last_modified: 2026-07-08T08:39:13+0530
+  language: en
+  sensitivity: public
+  verification_status: ai-synthesized
+  trajectory_vector: undetermined

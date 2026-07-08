@@ -42,7 +42,7 @@ def default_kb() -> dict:
     now = utc_now_strftime()
     return {
         "kb": {
-            "schema_version": "5.0",
+            "schema_version": "6.0",
             "created": now,
             "last_modified": now,
             "language": "en",
@@ -201,7 +201,7 @@ def reconcile(kb_a: dict, kb_b: dict) -> dict:
     a = kb_a.get("kb", {}) or {}
     b = kb_b.get("kb", {}) or {}
     out: dict[str, Any] = {}
-    out["schema_version"] = a.get("schema_version") or b.get("schema_version") or "5.0"
+    out["schema_version"] = a.get("schema_version") or b.get("schema_version") or "6.0"
     out["created"] = min(filter(None, [a.get("created"), b.get("created")]), default=utc_now_strftime())
     out["last_modified"] = max(filter(None, [a.get("last_modified"), b.get("last_modified")]), default=utc_now_strftime())
     out["language"] = a.get("language") or b.get("language") or "en"

@@ -472,6 +472,7 @@
             "conditioned",
             "hijacked",
             "clarified",
+            "dissolved",
             "undetermined"
           ]
         },
@@ -1208,6 +1209,7 @@
                     "conditioned",
                     "hijacked",
                     "clarified",
+                    "dissolved",
                     "undetermined"
                   ]
                 },
@@ -2247,7 +2249,7 @@
         "holon_type",
         "holon_class",
         "stage_of_complexity",
-        "relations"
+        "edges"
       ]
     },
     {

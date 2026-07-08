@@ -1,0 +1,18 @@
+schema_version: '6.0'
+created: 2026-07-08T08:39:00+0530
+last_modified: 2026-07-08T08:39:00+0530
+language: en
+sensitivity: public
+verification_status: ai-synthesized
+evidence_coverage:
+  primary: 0
+  secondary: 0
+  datasets: 0
+  ai_generated: 1
+research_questions_open: 0
+trajectory_vector: undetermined
+provenance_events:
+- timestamp: 2026-07-08T08:39:00+0530
+  action: created
+  agent: ai-synthesis
+  description: Density-realm holon scaffolded by scaffold_full_kb.py

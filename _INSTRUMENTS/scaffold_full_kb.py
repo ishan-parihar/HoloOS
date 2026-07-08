@@ -17,11 +17,22 @@ Each holon directory gets:
   _meta.yaml, _kb.yaml, 8 archetype state files, quadrants/ (UL/UR/LL/LR.yaml)
   evidence/, synthesis/, open_questions/
 
+Also scaffolds one density-realm holon per (octave, density) at
+_CREATION/{octave}/D{n}/_meta.yaml — the parent every leaf holon's
+edges.parent references. Without it, `holos validate` reports 1,960
+dangling edge-ref errors.
+
 Holon ID format:  H.{scale_code}.{type_code}.{slug}
 Usage:
     python3 _INSTRUMENTS/scaffold_full_kb.py
     python3 _INSTRUMENTS/scaffold_full_kb.py --dry-run
     python3 _INSTRUMENTS/scaffold_full_kb.py --fresh
+
+After regenerating, run the schema migration to consolidate the v4 flat
+blocks (metabolic_dynamics/evolutionary_dynamics/drives_and_shadows) this
+script emits into the current archetypal_mind structure, then validate:
+    holos migrate v4-to-v5 --remove-old-blocks
+    holos validate    # should report 0 errors, 0 warnings
 """
 
 import argparse
@@ -58,11 +69,17 @@ _REPO_ROOT = Path(__file__).resolve().parent.parent
 _VAULT = _REPO_ROOT / "_CREATION"
 
 def fresh():
-    """Delete _CREATION and any stale XO directory for a clean rebuild."""
+    """Delete only the 5 octave lattices this script manages, for a clean rebuild.
+
+    Must NOT touch the rest of _CREATION/ (legacy _Octaves/, _Octave_N* placeholders,
+    top-level docs) — those are separate content this script does not own.
+    """
     import shutil
-    if _VAULT.exists():
-        shutil.rmtree(_VAULT)
-        print(f"Removed {_VAULT}")
+    for octave in OCTAVES:
+        octave_dir = _VAULT / octave
+        if octave_dir.exists():
+            shutil.rmtree(octave_dir)
+            print(f"Removed {octave_dir}")
     # Also remove stale XO if it exists outside _CREATION
     stale_xo = _REPO_ROOT / "XO"
     if stale_xo.exists():
@@ -911,7 +928,7 @@ def build_octave_meta(octave: str, density_num: int, sub_density_num: int,
         "density": d["label"],
         "sub_density": sub_density_num,
         "quadrant": quadrant,
-        "tetra_coordinates": {q: str(sub_density_num) for q in QUADRANT_NAMES},
+        "tetra_coordinates": {q: f"{sub_density_num:02d}" for q in QUADRANT_NAMES},
         "cumulative_consciousness_index": round(drive, 3),
         "holonic_integrity": 0.5,
         "balance_multiplier": 0.5,
@@ -995,16 +1012,9 @@ def build_octave_meta(octave: str, density_num: int, sub_density_num: int,
                 },
             },
         },
-        "quantum_isomorphism": {
-            "boundary_depth_n": sub_density_num,
-            "symmetry_geometry_l": "s",
-            "relational_alignment_ml": 0,
-            "polarity_ms": "undetermined",
-            "holonic_charge_z": 0,
-            "valence": min(2 * sub_density_num * sub_density_num, 8),
-            "bonding_type": "undetermined",
-            "active_bonds": [],
-        },
+        # NOTE: quantum_isomorphism (QIM shell/subshell numerology) intentionally
+        # omitted — per 08.8.24 §2 it is deprecated as a fabricated borrowing
+        # (s/p/d/f orbital numerology relabeling angular-momentum eigenvalues).
         "goldilocks_zone": {
             "contact_boundary_coupling_cc": 0.5,
             "environmental_catalyst_delta_phi": 0.5,
@@ -1047,18 +1057,96 @@ def build_octave_meta(octave: str, density_num: int, sub_density_num: int,
 # Octave scaffold
 # ═══════════════════════════════════════════════════════════════════
 
+def scaffold_realm_holon(octave: str, density_num: int, dry_run: bool = False) -> int:
+    """Scaffold the density-realm holon that groups a density's 7×4 leaf holons.
+
+    Every leaf holon's ``edges.parent`` points at ``H.S{d}0.T00.{prefix}-realm``
+    (set in ``build_octave_meta``); this holon is that target. It lives at
+    ``_CREATION/{octave}/D{d}/_meta.yaml``, one directory above its 49 children,
+    and is itself a root (``edges.parent: null`` — no octave/universe-root layer
+    has been ontologically adjudicated yet; inventing one is a theory decision,
+    not a scaffolding fix).
+
+    NOTE: holon_class must be "specific", not "general" — Holon.holon_id (in
+    lib/holon.py) discards the meta holon_id field for holon_class="general"
+    nodes and synthesizes "_{name}" instead, which would make this holon
+    unreachable by the exact ID leaf holons reference.
+
+    Returns files created (0 or 1).
+    """
+    info = OCTAVES[octave]
+    prefix = info["slug_prefix"]
+    d_info = DENSITIES[density_num]
+    scale_code = f"S{density_num}0"
+    slug = f"{prefix}-realm"
+    realm_path = _VAULT / octave / f"D{density_num}"
+
+    meta = {
+        "holon_id": f"H.{scale_code}.T00.{slug}",
+        "slug": slug,
+        "name": f"{info['label']} D{density_num} Realm — {d_info['name']}",
+        "holon_type": "concept",
+        "type_code": "T00",
+        "holon_class": "specific",
+        "stage_of_complexity": scale_code,
+        "canonical_path": f"_CREATION/{octave}/D{density_num}",
+        "edges": {
+            "parent": None,
+            "children": {"interior": [], "exterior": []},
+        },
+        "kb": {
+            "schema_version": "6.0",
+            "created": _ts(),
+            "last_modified": _ts(),
+            "language": "en",
+            "sensitivity": "public",
+            "verification_status": "ai-synthesized",
+            "trajectory_vector": "undetermined",
+        },
+    }
+
+    kb = {
+        "schema_version": "6.0",
+        "created": meta["kb"]["created"],
+        "last_modified": _ts(),
+        "language": "en",
+        "sensitivity": "public",
+        "verification_status": "ai-synthesized",
+        "evidence_coverage": {"primary": 0, "secondary": 0, "datasets": 0, "ai_generated": 1},
+        "research_questions_open": 0,
+        "trajectory_vector": "undetermined",
+        "provenance_events": [{
+            "timestamp": _ts(),
+            "action": "created",
+            "agent": "ai-synthesis",
+            "description": "Density-realm holon scaffolded by scaffold_full_kb.py",
+        }],
+    }
+
+    if dry_run:
+        return 1
+
+    realm_path.mkdir(parents=True, exist_ok=True)
+    with open(realm_path / "_meta.yaml", "w") as f:
+        yaml.safe_dump(meta, f, sort_keys=False, allow_unicode=True)
+    with open(realm_path / "_kb.yaml", "w") as f:
+        yaml.safe_dump(kb, f, sort_keys=False, allow_unicode=True)
+    return 2
+
+
 def scaffold_octave(octave: str, dry_run: bool = False) -> int:
     """Scaffold one octave (CO, LO, LiO, SO, or GO): 7×7×4 = 196 holons.
-    
+
     Returns total files created.
     """
     info = OCTAVES[octave]
     prefix = info["slug_prefix"]
     total_files = 0
     holon_count = 0
-    
+
     for d_num in range(1, 8):
         d_info = DENSITIES[d_num]
+        total_files += scaffold_realm_holon(octave, d_num, dry_run=dry_run)
         for s_num in range(1, 8):
             s_name = SUB_DENSITY_NAMES[s_num]
             for q in QUADRANT_NAMES:

@@ -13,10 +13,10 @@ density: D6
 sub_density: 6
 quadrant: LR
 tetra_coordinates:
-  UL: '6'
-  UR: '6'
-  LL: '6'
-  LR: '6'
+  UL: '06'
+  UR: '06'
+  LL: '06'
+  LR: '06'
 cumulative_consciousness_index: 0.7
 holonic_integrity: 0.5
 balance_multiplier: 0.5
@@ -28,7 +28,7 @@ edges:
     interior: []
     exterior: []
 provenance_events:
-- timestamp: 2026-06-21T20:55:17+0530
+- timestamp: 2026-07-08T08:39:00+0530
   action: created
   agent: ai-synthesis
   description: Holon scaffolded by scaffold_full_kb.py
@@ -36,67 +36,6 @@ evidence_coverage:
   primary: 0
   secondary: 0
   datasets: 0
-metabolic_dynamics:
-  conscious_will_matrix: clarified
-  latent_emergent_potential: open
-  environmental_inputs:
-    catalyst_ingestion_rate: undetermined
-    processing_quality: undetermined
-    integration_trajectory: undetermined
-  contact_boundary:
-    permeability_state: undetermined
-    distortion_mode: undetermined
-    dominant_unfinished_business: undetermined
-evolutionary_dynamics:
-  persistent_self_pattern:
-    description: undetermined
-    crystallization_degree: undetermined
-  structural_frame_change_status:
-    transition_state: undetermined
-    crucible_intensity: undetermined
-  macro_environmental_container:
-    parent_holon_id: H.S60.T00.causal-realm
-    pestle_alignment:
-      political: undetermined
-      economic: undetermined
-      social: undetermined
-      technological: undetermined
-      legal: undetermined
-      environmental: undetermined
-  teleological_polarity:
-    dominant_orientation: undetermined
-    crystallization_ratio: 0.0
-  epistemological_veil_status: heavy
-drives_and_shadows:
-  drives:
-    primary_vector: undetermined
-    momentum: undetermined
-    inertia: undetermined
-    eros_agape_balance: undetermined
-    agency_communion_balance: undetermined
-    distortion_factors: []
-  shadows:
-    submergent_structural_fractures: []
-    emergent_potential_horizon: []
-    substitute_transcendence_mechanisms: []
-    actualization_resistance: []
-    projection_ecology:
-      dark_targets: []
-      golden_targets: []
-    quadrant_expressions:
-      UL: undetermined
-      UR: undetermined
-      LL: undetermined
-      LR: undetermined
-quantum_isomorphism:
-  boundary_depth_n: 6
-  symmetry_geometry_l: s
-  relational_alignment_ml: 0
-  polarity_ms: undetermined
-  holonic_charge_z: 0
-  valence: 8
-  bonding_type: undetermined
-  active_bonds: []
 goldilocks_zone:
   contact_boundary_coupling_cc: 0.5
   environmental_catalyst_delta_phi: 0.5
@@ -108,8 +47,8 @@ goldilocks_zone:
   scale_transition_status: stable
 kb:
   schema_version: '6.0'
-  created: 2026-06-21T20:55:17+0530
-  last_modified: 2026-06-21T20:55:17+0530
+  created: 2026-07-08T08:39:00+0530
+  last_modified: 2026-07-08T08:39:00+0530
   language: en
   sensitivity: public
   verification_status: ai-synthesized
@@ -125,3 +64,113 @@ holon_class_data:
     agape: 0.7
     agency: 0.7
     communion: 0.8
+archetypal_mind:
+  ground:
+    veil_status: heavy
+    veil_penetration_events: []
+    intelligent_infinity_orientation:
+      description: ''
+      access_quality: undetermined
+  lesser_cycle:
+    matrix:
+      state: clarified
+      dominant_knot_active: null
+      clarification_history: []
+    potentiator:
+      access_level: open
+      blocked_horizons: []
+      gateway_events: []
+    catalyst:
+      active_catalysts: []
+      ingestion_rate: undetermined
+      dominant_unfinished_business: undetermined
+      catalyst_log_ref: _Synthesis/_CATALYST_LOG.jsonl
+    experience:
+      processing_quality: undetermined
+      deviation_events: []
+      integration_trajectory: undetermined
+      experience_log_ref: _Synthesis/_EXPERIENCE_LOG.jsonl
+    contact_boundary:
+      permeability_state: undetermined
+      distortion_mode: undetermined
+      dominant_unfinished_business: undetermined
+    shadows:
+      dark:
+        structural_fractures: []
+        addiction_concentrations: {}
+        allergy_concentrations: {}
+      golden:
+        potential_horizon: []
+        addiction_concentrations: {}
+        allergy_concentrations: {}
+      projection_ecology:
+        dark_targets: []
+        golden_targets: []
+      atman_project:
+        rationalization:
+          active: false
+          intensity: 0.0
+          signature: ''
+        isolation:
+          active: false
+          intensity: 0.0
+          signature: ''
+        desacralizing:
+          active: false
+          intensity: 0.0
+          signature: ''
+        substitution:
+          active: false
+          intensity: 0.0
+          signature: ''
+      jonah_complex:
+        active: false
+        specific_greatness_refused: ''
+  greater_cycle:
+    significator:
+      description: undetermined
+      crystallization_degree: undetermined
+      hierophant_phase: undetermined
+      persistent_pattern_history: []
+      covenant_with_spirit: ''
+    transformation:
+      current_phase: undetermined
+      crucible_intensity: undetermined
+      transformation_history: []
+      active_crucible_ref: null
+    great_way:
+      container_id: H.S60.T00.causal-realm
+      ambient_container_id: null
+      pestle:
+        political:
+          alignment: undetermined
+          catalyst_intensity: 0.0
+        economic:
+          alignment: undetermined
+          catalyst_intensity: 0.0
+        social:
+          alignment: undetermined
+          catalyst_intensity: 0.0
+        technological:
+          alignment: undetermined
+          catalyst_intensity: 0.0
+        legal:
+          alignment: undetermined
+          catalyst_intensity: 0.0
+        environmental:
+          alignment: undetermined
+          catalyst_intensity: 0.0
+      co_creation_partners: []
+      chariot_orientation: undetermined
+    choice:
+      dominant_orientation: undetermined
+      crystallization_ratio: 0.0
+      micro_choice_log_ref: _Synthesis/_CHOICE_LEDGER.jsonl
+      polarity_lock_status: undetermined
+  drives:
+    primary_vector: undetermined
+    momentum: undetermined
+    inertia: undetermined
+    eros_agape_balance: undetermined
+    agency_communion_balance: undetermined
+    distortion_factors: []

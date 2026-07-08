@@ -82,32 +82,39 @@ Explore interactively: `holos archetypes protocol`.
 
 ```
 HoloOS/
-├── _THEORY/                        ← THE FRAMEWORK (148 docs)
-│   ├── 01_Epistemology/            ← 10 docs — the method (grounding, red-team, derivation, semantics)
-│   ├── 02_Ontology/                ← 64 docs — the models (theses + antitheses only)
+├── _THEORY/                        ← THE FRAMEWORK (184 docs, 161 with frontmatter)
+│   ├── 01_Epistemology/            ← 13 docs — the method (grounding, red-team, derivation, semantics)
+│   ├── 02_Ontology/                ← 98 docs — the models (theses + antitheses only)
 │   │   ├── 00.md                   ← The master overview — READ FIRST
-│   │   ├── OPEN_JOINTS.md          ← 287 joints across 33 series — the R&D agenda
+│   │   ├── OPEN_JOINTS.md          ← 287 joints across 33 series — the R&D agenda (`holos joints stats`)
 │   │   ├── 01.x-07.x               ← Foundational docs (origin, engine, archetypes, realms, dynamics)
 │   │   ├── 08.1-08.7               ← Synthesis docs (attractor, frequency, Gz/Pz, polarity)
-│   │   └── 08.8.x                  ← 27 active R&D theses (latest: 08.8.41)
+│   │   └── 08.8.x                  ← active R&D theses (latest: 08.8.45; the R-axis definition
+│   │                                  is unresolved across 08.8/08.8.44/08.8.45/08.8_Realm_As_Prior_Octave —
+│   │                                  see OPEN_JOINTS.md J-VEDICFIX before citing R = Gross|Subtle|Causal)
 │   ├── 03_Witnesses/               ← 18 docs + 51 raw JSONs — corroborating external knowledge
 │   │   ├── 01_law_of_one/          ← 11 wrapper docs (cosmology, densities, rays, archetypes, disciplines)
-│   │   ├── 02_developmental_psychology/  ← placeholder
-│   │   ├── 03_biology/             ← placeholder
-│   │   ├── 04_physics/             ← placeholder
-│   │   └── 05_cross_tradition/     ← placeholder
+│   │   ├── 02_developmental_psychology/  ← placeholder (no independent witness yet)
+│   │   ├── 03_biology/             ← placeholder (no independent witness yet)
+│   │   ├── 04_physics/             ← placeholder (no independent witness yet)
+│   │   └── 05_cross_tradition/     ← placeholder (no independent witness yet)
 │   ├── 04_Applications/            ← 11 docs (civilization assessment, collective patterns)
 │   ├── 05_Instrumentation/         ← 15 docs (CLI/MCP/KB design)
 │   └── 99_ARCHIVE/                 ← 28 docs (stale/superseded/process-artifacts)
-├── _CREATION/                      ← THE KB (scaffolded, sparsely populated)
-│   └── _Octave_N/                  ← D1-D7 + General/
+├── _CREATION/                      ← THE KB
+│   ├── CO/LO/LiO/SO/GO/            ← the live 980-holon lattice (schema 6.0): 5 octaves ×
+│   │                                  7 densities × 7 sub-densities × 4 quadrants, scaffolded
+│   │                                  by scaffold_full_kb.py, 100% template (no authored
+│   │                                  content — this is where new R&D findings get written)
+│   └── _Octaves/                   ← legacy Gen-2 layer with real ai-draft narrative content
+│                                      (octave-n-current, n-1-light, n-2-love, n-3-free-will)
 ├── _INSTRUMENTS/                   ← THE TOOLS
-│   ├── cli/holos.py                ← 154+ subcommands
-│   ├── mcp_server.py               ← 34 MCP tools
-│   ├── lib/                        ← 53 Python modules
+│   ├── cli/holos.py                ← 108 subcommands
+│   ├── mcp_server.py               ← 35 MCP tools
+│   ├── lib/                        ← 59 Python modules
 │   ├── schemas/                    ← 8 JSON schemas + 24 taxonomy YAMLs
 │   └── templates/                  ← 20 Jinja2 templates
-├── _RESEARCH/                      ← Active research (sub-agent syntheses)
+├── _RESEARCH/                      ← Active research (sub-agent syntheses) + worklog.md
 ├── AGENTS.md                       ← THIS FILE
 └── README.md                       ← Project overview
 ```
@@ -171,7 +178,7 @@ holos joints stats                   # Summary statistics
 ### Theory-Docs Management (the _THEORY/ doc validator)
 
 ```bash
-holos theory-docs                    # Stats (148 docs, 139 with frontmatter)
+holos theory-docs                    # Stats (184 docs, 161 with frontmatter)
 holos theory-docs list --subdir 02_Ontology  # List docs by subdir
 holos theory-docs show <path>        # One doc in detail
 holos theory-docs validate           # Validate all docs against the schema
@@ -214,8 +221,11 @@ holos optimize --holon <holon_id>        # Run the 5-phase protocol on a KB holo
 ### KB Scaffolding & Validation
 
 ```bash
-holos create-holon <slug> --name "Name" --type T00 --scale S00 --type-name universe --octave N
-holos create-holon <slug> --name "Name" --type T01 --scale S20 --type-name General-Science --density 3 --realm Subtle --parent <holon_id_or_path>
+# NOTE: create-holon writes the pre-schema-6.0 anatomy (_PROFILE.md/_focal/_sub),
+# not the quadrants/evidence/synthesis/ layout the live 980-holon CO/LO/LiO/SO/GO
+# lattice uses. For new holons inside that lattice, extend scaffold_full_kb.py
+# instead until create-holon is ported to schema 6.0.
+holos create-holon <slug> --name "Name" --type T01 --scale S20 --type-name General-Science --density 3 --parent <holon_id_or_path>
 holos validate                         # Schema + structure validation
 holos status                           # System overview
 holos info <holon_id>                  # Holon details
@@ -237,7 +247,7 @@ holos lens                             # The universal R&D lens (V/C/R/N map)
 
 ## MCP Server
 
-34 tools. Start: `python3 _INSTRUMENTS/mcp_server.py`
+35 tools. Start: `python3 _INSTRUMENTS/mcp_server.py`
 
 Key tools for R&D:
 - `holos_joints` — open-joints kanban (list/show/stats/tag/link/same-as/by-tag/by-holon/board)
@@ -320,8 +330,8 @@ Key tools for R&D:
 
 ### Worklog Protocol
 
-Read `/home/z/my-project/worklog.md` before starting work. Append your work record after
-finishing using the template:
+Read `_RESEARCH/worklog.md` (repo-relative) before starting work. Append your work record
+after finishing using the template:
 
 ```markdown
 ---
@@ -341,15 +351,18 @@ Stage Summary:
 
 ## Infrastructure Status
 
-- **CLI subcommands:** 154+ in `_INSTRUMENTS/cli/holos.py`
-- **MCP tools:** 34 in `_INSTRUMENTS/mcp_server.py`
-- **Lib modules:** 53 in `_INSTRUMENTS/lib/`
+- **CLI subcommands:** 108 in `_INSTRUMENTS/cli/holos.py`
+- **MCP tools:** 35 in `_INSTRUMENTS/mcp_server.py`
+- **Lib modules:** 59 in `_INSTRUMENTS/lib/`
 - **Schemas:** 8 JSON schemas + 24 taxonomy YAMLs in `_INSTRUMENTS/schemas/`
 - **Templates:** 20 Jinja2 templates in `_INSTRUMENTS/templates/`
-- **Ontology docs:** 64 in `_THEORY/02_Ontology/` (27 active R&D: 08.8 through 08.8.41)
-- **Witness docs:** 18 + 51 raw JSONs in `_THEORY/03_Witnesses/`
-- **Open joints:** 287 across 33 series (15 resolved, 263 open, 7 in progress)
-- **KB:** scaffolded (`_CREATION/_Octave_N/` with D1-D7 + General/), sparsely populated
+- **Ontology docs:** 98 in `_THEORY/02_Ontology/` (latest R&D thesis: 08.8.45 — see the R-axis
+  caveat above; `holos theory-docs` for live stats)
+- **Witness docs:** 18 + 51 raw JSONs in `_THEORY/03_Witnesses/` (Law of One only —
+  the 4 other witness dirs are placeholders; see the epistemology audit in memory/worklog)
+- **Open joints:** 287 across 33 series — run `holos joints stats` for the live breakdown
+- **KB:** `_CREATION/{CO,LO,LiO,SO,GO}/` — 980-holon schema-6.0 lattice, `holos validate`
+  clean (0 errors, 0 warnings); 100% template, no authored content yet
 
 ---
 
@@ -366,7 +379,7 @@ Stage Summary:
 | Run the 5-phase protocol | `holos optimize --doc <path>` |
 | Validate all docs | `holos theory-docs validate` |
 | Validate the KB | `holos validate` |
-| Scaffold a holon | `holos create-holon <slug> --name "Name" --type T00 --scale S00 --type-name universe --octave N` |
+| Scaffold a holon | `holos create-holon <slug> --name "Name" --type T01 --scale S20 --type-name General-Science --density 3` |
 | Read a specific doc | `holos docs --read <doc_id>` or `holos theory --read <path>` |
 | Read the epistemology | `_THEORY/01_Epistemology/0_Method_of_Holonic_Inquiry.md` |
 | Read the ontology overview | `_THEORY/02_Ontology/00.md` |

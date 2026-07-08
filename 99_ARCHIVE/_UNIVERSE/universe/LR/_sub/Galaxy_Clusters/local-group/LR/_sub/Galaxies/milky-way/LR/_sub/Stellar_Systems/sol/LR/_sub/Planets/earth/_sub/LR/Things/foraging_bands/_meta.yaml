@@ -1,0 +1,114 @@
+holon_id: H.S10.T10.foraging-bands
+slug: foraging_bands
+name: Foraging Bands
+holon_type: Demographic
+type_code: T10
+holon_class: specific
+stage_of_complexity: S10
+cumulative_consciousness_index: 0.5
+holonic_integrity: 0.5
+balance_multiplier: 1.0
+aliases: []
+relations:
+  vertical:
+    superstrate: H.S03.T12.earth
+    general_parent: _Things
+    substrates:
+      interior: []
+      exterior: []
+    canonical_path: _UNIVERSE/universe/LR/_sub/Galaxy_Clusters/local-group/LR/_sub/Galaxies/milky-way/LR/_sub/Stellar_Systems/sol/LR/_sub/Planets/earth/_sub/LR/Things/foraging_bands
+metabolic_dynamics:
+  conscious_will_matrix: undetermined
+  latent_emergent_potential: undetermined
+  environmental_inputs:
+    catalyst_ingestion_rate: undetermined
+    processing_quality: undetermined
+    integration_trajectory: undetermined
+  contact_boundary:
+    permeability_state: undetermined
+    distortion_mode: undetermined
+    dominant_unfinished_business: undetermined
+evolutionary_dynamics:
+  persistent_self_pattern:
+    description: undetermined
+    crystallization_degree: undetermined
+  structural_frame_change_status:
+    transition_state: undetermined
+    crucible_intensity: undetermined
+  macro_environmental_container:
+    parent_holon_id: H.S03.T12.earth
+    pestle_alignment:
+      political: undetermined
+      economic: undetermined
+      social: undetermined
+      technological: undetermined
+      legal: undetermined
+      environmental: undetermined
+  teleological_polarity:
+    dominant_orientation: undetermined
+    crystallization_ratio: 0.0
+  epistemological_veil_status: heavy
+drives_and_shadows:
+  drives:
+    primary_vector: undetermined
+    momentum: undetermined
+    inertia: undetermined
+    eros_agape_balance: undetermined
+    agency_communion_balance: undetermined
+    distortion_factors: []
+  shadows:
+    submergent_structural_fractures: []
+    emergent_potential_horizon: []
+    substitute_transcendence_mechanisms: []
+    actualization_resistance: []
+    projection_ecology:
+      dark_targets: []
+      golden_targets: []
+    quadrant_expressions:
+      UL: undetermined
+      UR: undetermined
+      LL: undetermined
+      LR: undetermined
+quantum_isomorphism:
+  boundary_depth_n: 10
+  symmetry_geometry_l: d
+  relational_alignment_ml: 0
+  polarity_ms: undetermined
+  holonic_charge_z: 0
+  valence: 4
+  bonding_type: undetermined
+  active_bonds: []
+goldilocks_zone:
+  contact_boundary_coupling_cc: 0.5
+  environmental_catalyst_delta_phi: 0.5
+  resonance_intensity_i_res: 0.5
+  gamma_scaling_constant: 1.0
+  coupling_threshold_min: 0.2
+  coupling_threshold_max: 0.8
+  pathology_state: undetermined
+  scale_transition_status: stable
+kb:
+  schema_version: '4.0'
+  created: 2026-05-29T14:47:33+0530
+  last_modified: 2026-05-29T14:47:33+0530
+  language: en
+  sensitivity: public
+  verification_status: ai-synthesized
+  trajectory_vector: undetermined
+center_of_gravity_stage: L1
+stage:
+  primary_axis: spiral_dynamics
+  center_of_gravity:
+  - L1
+  - L2
+  - L3
+  - L4
+  - L5a
+  - L5ap
+  - L5b
+  - L6a
+  - L6b
+  - L6bp
+  - L6bpp
+  - L7
+  - L8

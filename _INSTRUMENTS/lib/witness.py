@@ -52,7 +52,10 @@ class WitnessIntegration:
                     break
                 current = current.parent
             if repo_root is None:
-                repo_root = "/home/z/my-project/HoloOS"
+                # AGENTS.md walk-up failed (unexpected); fall back to the
+                # structural relation of this file: lib/witness.py is two
+                # levels under the repo root (_INSTRUMENTS/lib/witness.py).
+                repo_root = str(Path(__file__).resolve().parent.parent.parent)
         
         self.repo_root = repo_root
         self.witness_path = witness_path or str(Path(repo_root) / DEFAULT_WITNESS_PATH)
@@ -64,10 +67,11 @@ class WitnessIntegration:
         if self._witness_data is None:
             path = Path(self.witness_path)
             if not path.exists():
-                # Fallback: try the canonical location
+                # Fallback: try the canonical location relative to repo_root,
+                # then relative to the process CWD.
                 fallbacks = [
-                    Path("/home/z/my-project/HoloOS/_THEORY/03_Witnesses/01_law_of_one/_raw/cosmology.json"),
-                    Path("_THEORY/03_Witnesses/01_law_of_one/_raw/cosmology.json"),
+                    Path(self.repo_root) / DEFAULT_WITNESS_PATH,
+                    Path(DEFAULT_WITNESS_PATH),
                 ]
                 for fb in fallbacks:
                     if fb.exists():

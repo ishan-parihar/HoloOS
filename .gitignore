@@ -13,6 +13,10 @@ graphify-out/.graphify_*
 # Generated search index
 .holos_index.db
 
+# Per-holon lesser/greater cycle phase state (lib/cycle_state.py) — derived
+# runtime state, regenerates to defaults on demand, not authored KB content
+_State_History/
+
 # Agent working directories
 .agents/
 .sisyphus/
@@ -30,6 +34,9 @@ Thumbs.db
 # Environment
 .env
 .env.local
+
+# Local personal-tool config (machine-specific Notion/LifeOS data-source bindings)
+lifeos.config.json
 
 # Node
 node_modules/

@@ -68,27 +68,28 @@ python3 _INSTRUMENTS/mcp_server.py
 
 ```
 HoloOS/
-├── _THEORY/                        ← THE FRAMEWORK (148 docs)
-│   ├── 01_Epistemology/            ← 10 docs — the method
-│   ├── 02_Ontology/                ← 64 docs — the models (theses + antitheses only)
+├── _THEORY/                        ← THE FRAMEWORK (184 docs, 161 with frontmatter)
+│   ├── 01_Epistemology/            ← 13 docs — the method
+│   ├── 02_Ontology/                ← 98 docs — the models (theses + antitheses only)
 │   │   ├── 00.md                   ← The master overview — READ FIRST
 │   │   ├── OPEN_JOINTS.md          ← 287 joints across 33 series — the R&D agenda
-│   │   └── 08.8.x                  ← 27 active R&D theses (08.8 → 08.8.41)
+│   │   └── 08.8.x                  ← active R&D theses (latest: 08.8.45)
 │   ├── 03_Witnesses/               ← 18 docs + 51 raw JSONs — corroborating knowledge
 │   │   └── 01_law_of_one/          ← 11 wrapper docs (cosmology, archetypes, disciplines)
 │   ├── 04_Applications/            ← 11 docs (civilization assessment, collective patterns)
 │   ├── 05_Instrumentation/         ← 15 docs (CLI/MCP/KB design)
 │   └── 99_ARCHIVE/                 ← 28 docs (stale/superseded/process-artifacts)
-├── _CREATION/                      ← THE KB (scaffolded, sparsely populated)
-├── _INSTRUMENTS/                   ← THE TOOLS (154+ CLI subcommands, 34 MCP tools, 53 lib modules)
-├── _RESEARCH/                      ← Active research (sub-agent syntheses)
+├── _CREATION/                      ← THE KB: 980-holon schema-6.0 lattice (CO/LO/LiO/SO/GO
+│                                      octaves), `holos validate`-clean, template-only so far
+├── _INSTRUMENTS/                   ← THE TOOLS (108 CLI subcommands, 35 MCP tools, 59 lib modules)
+├── _RESEARCH/                      ← Active research (sub-agent syntheses) + worklog.md
 ├── AGENTS.md                       ← OPERATIONAL GUIDE for AI agents ← READ THIS
 └── README.md                       ← This file
 ```
 
 ---
 
-## The CLI (154+ subcommands)
+## The CLI (108 subcommands)
 
 ```bash
 # Orientation
@@ -117,14 +118,16 @@ holos archetypes show 1              # Full detail for archetype 1 (Matrix of th
 holos archetypes vertical M          # 3 complex-specific variants for the Matrix role
 holos archetypes protocol            # 5-phase → archetype-activation mapping
 
-# KB scaffolding
-holos create-holon universe --name "Universe" --type T00 --scale S00 --type-name universe --octave N
-holos create-holon psychology --name "Psychology" --type T01 --scale S20 --type-name General-Science --density 3 --realm Subtle --parent _CREATION/universe
+# KB scaffolding — NOTE: `create-holon` writes the pre-schema-6.0 anatomy
+# (_PROFILE.md/_focal/_sub), not the quadrants/evidence/synthesis/ layout the
+# live 980-holon lattice uses. For new holons inside CO/LO/LiO/SO/GO, extend
+# scaffold_full_kb.py instead until create-holon is ported to schema 6.0.
+holos create-holon <slug> --name "<Name>" --type T01 --scale S20 --type-name General-Science --density 3 --parent <path_or_holon_id>
 ```
 
 ---
 
-## The MCP Server (34 tools)
+## The MCP Server (35 tools)
 
 ```bash
 python3 _INSTRUMENTS/mcp_server.py   # stdio transport (for Claude Desktop)
@@ -139,12 +142,12 @@ Key tools: `holos_joints`, `holos_theory_docs`, `holos_archetypes`, `holos_catal
 
 ## Current Status
 
-- **Ontology:** 64 docs (27 active R&D theses from 08.8 to 08.8.41)
-- **Witnesses:** 11 Law-of-One wrapper docs + 51 raw JSONs (cosmology, densities, rays, Higher Self, M/B/S Totality, healing, energy transfers, disciplines of Mind/Body/Spirit, 22 archetypes)
-- **Open joints:** 287 across 33 series (15 resolved, 263 open, 7 in progress)
-- **CLI:** 154+ subcommands
-- **MCP:** 34 tools
-- **KB:** scaffolded, sparsely populated (next: scaffold psychology general-holon)
+- **Ontology:** 98 docs (latest R&D thesis: 08.8.45 — R-axis definition unresolved, see AGENTS.md)
+- **Witnesses:** 11 Law-of-One wrapper docs + 51 raw JSONs (cosmology, densities, rays, Higher Self, M/B/S Totality, healing, energy transfers, disciplines of Mind/Body/Spirit, 22 archetypes); the other 4 witness traditions are unpopulated placeholders
+- **Open joints:** 287 across 33 series — `holos joints stats` for the live breakdown
+- **CLI:** 108 subcommands
+- **MCP:** 35 tools
+- **KB:** 980-holon schema-6.0 lattice (`CO/LO/LiO/SO/GO`), `holos validate` clean, template-only (next: populate evidence/synthesis/ per holon as R&D findings land)
 
 ---
 

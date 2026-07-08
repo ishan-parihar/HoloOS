@@ -1,0 +1,21 @@
+holon_id: H.S70.T00.gross-realm
+slug: gross-realm
+name: Gross Octave D7 Realm — Unity Consciousness
+holon_type: concept
+type_code: T00
+holon_class: specific
+stage_of_complexity: S70
+canonical_path: _CREATION/GO/D7
+edges:
+  parent: null
+  children:
+    interior: []
+    exterior: []
+kb:
+  schema_version: '6.0'
+  created: 2026-07-08T08:39:20+0530
+  last_modified: 2026-07-08T08:39:20+0530
+  language: en
+  sensitivity: public
+  verification_status: ai-synthesized
+  trajectory_vector: undetermined
