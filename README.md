@@ -48,7 +48,7 @@ pip install pyyaml jsonschema inquirer jinja2 networkx
 # Orient
 python3 _INSTRUMENTS/cli/holos.py docs --lens           # The 8-doc Framework Lens
 python3 _INSTRUMENTS/cli/holos.py joints stats           # 287 open joints across 33 series
-python3 _INSTRUMENTS/cli/holos.py theory-docs            # 148 docs, 139 with frontmatter
+python3 _INSTRUMENTS/cli/holos.py theory-docs            # 184 docs, 161 with frontmatter
 python3 _INSTRUMENTS/cli/holos.py archetypes             # The 7×3 archetype grid + the Choice
 
 # R&D workflow

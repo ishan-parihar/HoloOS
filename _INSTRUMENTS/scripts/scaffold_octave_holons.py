@@ -280,7 +280,7 @@ def create_meta_yaml(octave: dict) -> str:
 
 
 def main():
-    base = Path("/home/z/my-project/HoloOS/_CREATION/_Octaves")
+    base = Path(__file__).resolve().parents[2] / "_CREATION/_Octaves"
     for octave in OCTAVES:
         odir = base / octave["slug"]
         odir.mkdir(parents=True, exist_ok=True)

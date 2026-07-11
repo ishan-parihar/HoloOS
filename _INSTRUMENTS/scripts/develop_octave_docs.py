@@ -293,7 +293,7 @@ Sub-Logoi at galactic inception, as an experiment to make the Choice significant
 
 def write_narrative(octave_slug: str, data: dict):
     """Write the _NARRATIVE.md for an octave-holon."""
-    path = Path(f"/home/z/my-project/HoloOS/_CREATION/_Octaves/{octave_slug}/_NARRATIVE.md")
+    path = Path(__file__).resolve().parents[2] / f"_CREATION/_Octaves/{octave_slug}/_NARRATIVE.md"
     content = f"""---
 doc_id: {octave_slug}.narrative
 doc_type: narrative-arc
@@ -355,7 +355,7 @@ chain. Its role: **{data['role']}**.
 
 def write_relations(octave_slug: str, data: dict):
     """Write the _RELATIONS.md for an octave-holon."""
-    path = Path(f"/home/z/my-project/HoloOS/_CREATION/_Octaves/{octave_slug}/_RELATIONS.md")
+    path = Path(__file__).resolve().parents[2] / f"_CREATION/_Octaves/{octave_slug}/_RELATIONS.md"
     content = f"""---
 doc_id: {octave_slug}.relations
 doc_type: relations
@@ -427,7 +427,7 @@ ai_assisted: true
 
 def write_open_questions(octave_slug: str, data: dict):
     """Write the _OPEN_QUESTIONS.md for an octave-holon."""
-    path = Path(f"/home/z/my-project/HoloOS/_CREATION/_Octaves/{octave_slug}/_OPEN_QUESTIONS.md")
+    path = Path(__file__).resolve().parents[2] / f"_CREATION/_Octaves/{octave_slug}/_OPEN_QUESTIONS.md"
     content = f"""---
 doc_id: {octave_slug}.open_questions
 doc_type: open-questions
@@ -516,7 +516,7 @@ subsequent octaves?
 
 def write_coverage(octave_slug: str, data: dict):
     """Write the _COVERAGE.md for an octave-holon."""
-    path = Path(f"/home/z/my-project/HoloOS/_CREATION/_Octaves/{octave_slug}/_COVERAGE.md")
+    path = Path(__file__).resolve().parents[2] / f"_CREATION/_Octaves/{octave_slug}/_COVERAGE.md"
     content = f"""---
 doc_id: {octave_slug}.coverage
 doc_type: coverage

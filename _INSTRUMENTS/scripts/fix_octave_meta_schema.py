@@ -129,7 +129,7 @@ def create_valid_meta(slug: str, data: dict) -> dict:
 
 
 def main():
-    base = Path("/home/z/my-project/HoloOS/_CREATION/_Octaves")
+    base = Path(__file__).resolve().parents[2] / "_CREATION/_Octaves"
     for slug, data in OCTAVES.items():
         odir = base / slug
         if not odir.exists():

@@ -9,7 +9,7 @@ to accept the new canonical format: H.{octave}.D{density}.S{sub}.C{coll}.R{realm
 import json
 from pathlib import Path
 
-SCHEMA_PATH = Path("/home/z/my-project/HoloOS/_INSTRUMENTS/schemas/holon_meta.schema.json")
+SCHEMA_PATH = Path(__file__).resolve().parents[1] / "_INSTRUMENTS/schemas/holon_meta.schema.json"
 
 def main():
     with open(SCHEMA_PATH) as f:

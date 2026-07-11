@@ -6,12 +6,12 @@ scheme (12, 13, 14, 15, 16, 17, 18, 19, 09a-09g) in their related_documents bloc
 inline citations. This script performs the mechanical find-and-replace.
 
 Usage:
-    python /home/z/my-project/HoloOS/scripts/fix_stale_doc_refs.py
+    python scripts/fix_stale_doc_refs.py
 """
 
 from pathlib import Path
 
-ONTOLOGY_DIR = Path("/home/z/my-project/HoloOS/_THEORY/02_Ontology")
+ONTOLOGY_DIR = Path(__file__).resolve().parents[1] / "_THEORY/02_Ontology"
 
 # The mapping — order matters (longest first to avoid partial matches)
 REPLACEMENTS = [
