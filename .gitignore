@@ -74,3 +74,12 @@ vault/
 # ONNX cache (large model files)
 _INSTRUMENTS/.onnx-cache/
 
+
+# Confidentiality: AI session/agent artifacts
+.opencode/
+.pi/
+.claude/
+.cortexkit/
+.contexty/
+.hive/
+.memsearch/
